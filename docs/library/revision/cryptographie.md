@@ -3,10 +3,79 @@ title: Révision — Cryptographie
 revision: cyber/cryptographie
 domaine: Cyber
 sources:
+- Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 - Révision/Cryptographie — questions de révision.md
 ---
 
-## Questions essentielles
+## Certificats numériques et PKI en entreprise
+
+*D'après le cours [Certificats numériques et PKI en entreprise](../cyber/cryptographie/certificats-numeriques-et-pki-en-entreprise/index.md)*
+
+### Questions essentielles
+
+**Qu'est-ce qu'un certificat numérique ?**
+Un document signé par une autorité de certification qui associe une identité (utilisateur, machine, serveur) à une clé publique, avec une période de validité et des usages autorisés. Il ne contient jamais la clé privée.
+
+**Quelle est la différence entre clé publique et clé privée ?**
+Elles forment une paire. La clé publique est diffusée (dans le certificat) et sert à vérifier les signatures et à chiffrer pour le titulaire ; la clé privée reste secrète et sert à signer, à déchiffrer et à prouver son identité.
+
+**Qu'est-ce qu'une PKI ?**
+L'ensemble des autorités, des services, des procédures et des politiques qui délivrent, renouvellent et révoquent les certificats. En entreprise Windows : AD CS, avec une racine hors ligne et une ou plusieurs autorités émettrices.
+
+**Comment un système valide-t-il un certificat ?**
+Il construit la chaîne jusqu'à une racine approuvée, vérifie chaque signature, les dates, les contraintes, la révocation (CRL ou OCSP), les usages (KU, EKU) et le nom (SAN), puis applique les règles de l'application.
+
+**Quelle est la différence entre CRL et OCSP ?**
+La CRL est une liste signée des certificats révoqués, publiée périodiquement et mise en cache ; OCSP interroge un répondeur pour le statut d'un certificat précis, en temps réel.
+
+**À quoi servent le TPM, le token USB et le HSM ?**
+À protéger la clé privée contre la copie : le TPM dans le poste, le token chez l'utilisateur, le HSM pour les clés des infrastructures (AC, services de signature).
+
+### Questions complémentaires
+
+**Pourquoi la racine est-elle hors ligne ?**
+Sa compromission invaliderait toute la hiérarchie. Hors ligne, sa clé n'est exposée que lors des rares signatures d'AC intermédiaires et des publications de CRL.
+
+**Qu'est-ce qu'un modèle de certificat AD CS et quel risque présente-t-il ?**
+Un gabarit qui définit titulaire, usages, clé et permissions. Un modèle trop permissif (sujet fourni par le demandeur, EKU d'authentification, inscription ouverte, sans approbation) permet d'obtenir un certificat au nom d'un administrateur : c'est ESC1.
+
+**Qu'est-ce que le mapping fort des certificats ?**
+Depuis KB5014754, le contrôleur de domaine exige un lien vérifiable entre le certificat et le compte, en pratique l'extension SID ajoutée par AD CS. Il empêche d'associer un certificat au mauvais compte par simple correspondance de nom.
+
+**Un certificat de signature expire : que deviennent les documents signés ?**
+Ils restent vérifiables si la signature est horodatée et si les éléments de validation ont été conservés (format LT ou LTA).
+
+**Que faire quand un token est perdu ?**
+Révoquer ses certificats (motif *Key Compromise* si une utilisation est possible), publier la CRL, fournir un nouveau token avec de nouvelles clés, et récupérer les clés de chiffrement archivées si des données doivent être relues.
+
+### Questions les plus probables en entretien
+
+**Comment surveilles-tu une PKI dans le cadre du MCS ?**
+Inventaire des AC, des modèles et des certificats ; alertes sur les échéances des certificats serveur, des AC et des CRL ; republication planifiée de la CRL de la racine ; revue des modèles et des permissions ; audit de l'AC envoyé au SIEM ; correctifs et sauvegardes testées.
+
+**Quelles traces une demande de certificat laisse-t-elle ?**
+Sur l'AC, si l'audit est activé : 4886 (demande reçue), 4887 (délivré), 4888 (refusé), 4899 et 4900 (modèle modifié). Sur le contrôleur de domaine : 4768 avec les champs du certificat pour une authentification PKINIT, et les événements 39 à 41 du KDC pour les problèmes de mapping.
+
+### Réponses flash
+
+| Question | Réponse |
+|---|---|
+| Le certificat contient-il la clé privée ? | Non |
+| On signe avec… | La clé privée |
+| On vérifie avec… | La clé publique |
+| Fichier qui peut contenir une clé privée | PFX / P12, PEM, KEY |
+| Champ qui porte le nom vérifié par TLS | SAN |
+| Usage applicatif d'un certificat | EKU |
+| Supprimer un certificat le révoque-t-il ? | Non |
+| Où est la racine dans une PKI sécurisée ? | Hors ligne |
+| Protocole d'enrôlement des MDM | SCEP |
+| Protocole d'automatisation TLS | ACME |
+| Console de l'état d'une PKI AD CS | `pkiview.msc` |
+| Commande de diagnostic de chaîne et révocation | `certutil -verify -urlfetch` |
+
+## Cryptographie
+
+### Questions essentielles
 
 - **Question :** Quelle est la différence entre encodage, chiffrement et hachage ?
     - **Réponse type :** L'encodage transforme le format sans sécurité — Base64 est réversible sans clé, c'est du transport. Le chiffrement protège la confidentialité — c'est réversible uniquement avec la clé (AES, RSA). Le hachage produit une empreinte irréversible — on ne peut pas retrouver l'entrée à partir du hash (SHA-256, bcrypt). En entretien, ne jamais dire que Base64 est du chiffrement, et ne jamais dire qu'il faut "chiffrer" les mots de passe — il faut les hasher.
@@ -23,7 +92,7 @@ sources:
 - **Question :** Expliquez la chaîne de confiance TLS.
     - **Réponse type :** Le certificat du site est signé par une CA intermédiaire, elle-même signée par une CA racine. La CA racine est préinstallée dans le trust store du navigateur ou de l'OS. Le navigateur vérifie la chaîne : le certificat est-il valide, non expiré, le domaine correspond-il au SAN, la CA est-elle de confiance. Si la chaîne est brisée ou le certificat invalide, le navigateur affiche un avertissement — un possible MITM.
 
-## Questions complémentaires
+### Questions complémentaires
 
 - **Question :** Pourquoi ECB est-il dangereux et quel mode utiliser ?
     - **Réponse type :** ECB chiffre chaque bloc indépendamment — deux blocs identiques en clair donnent deux blocs identiques en chiffré, donc les patterns sont visibles (l'exemple classique c'est le pingouin). Le mode recommandé c'est AES-GCM : c'est un mode AEAD qui fournit confidentialité, intégrité et authenticité en une seule opération, et c'est le standard de TLS 1.3.
@@ -31,7 +100,7 @@ sources:
 - **Question :** C'est quoi un HMAC et quelle est la différence avec un hash simple ?
     - **Réponse type :** Un hash simple vérifie l'intégrité — le fichier n'a pas été modifié. Mais n'importe qui peut calculer un hash. Un HMAC (Hash-based Message Authentication Code) utilise une clé secrète : seul celui qui a la clé peut produire et vérifier un HMAC valide. Ça ajoute l'authenticité à l'intégrité — on sait non seulement que le message n'a pas été modifié, mais aussi qu'il vient de quelqu'un qui possède la clé.
 
-## Questions les plus probables en entretien
+### Questions les plus probables en entretien
 
 1. Encodage vs chiffrement vs hachage ?
 2. Mécanisme hybride (asymétrique + symétrique) ?
@@ -40,7 +109,7 @@ sources:
 5. Chaîne de confiance TLS ?
 6. AES-GCM vs AES-CBC ?
 
-## Réponses flash
+### Réponses flash
 
 - **Triade** → Encodage (réversible sans clé, pas de sécurité). Chiffrement (réversible avec clé). Hachage (irréversible).
 - **Hybride** → Asymétrique = échange de clé. Symétrique = chiffrement du trafic. Modèle TLS/SSH/GPG.

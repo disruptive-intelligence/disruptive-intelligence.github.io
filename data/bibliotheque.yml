@@ -55,9 +55,10 @@
           notes: [HUMINT & social engineering]
     - id: cryptographie
       label: 🔐 Cryptographie
-      description: Les bases du chiffrement et de ses usages.
-      mots: [cryptographie, chiffrement, post-quantique]
-      notes: []
+      description: Les bases du chiffrement et de ses usages — certificats, PKI, signature électronique.
+      debut: Certificats numériques et PKI en entreprise
+      mots: [cryptographie, chiffrement, post-quantique, certificat, certificats, PKI, IGC, signature électronique, eIDAS, TLS]
+      notes: [Certificats numériques et PKI en entreprise]
     - id: forensic
       label: 🧬 Forensic
       description: Collecter et analyser les traces d'un incident sur disque, en mémoire et dans les journaux.
@@ -74,6 +75,7 @@
         - label: 🔑 Identités & accès
           description: "Qui peut accéder à quoi, et comment le prouver."
           notes: [Identités et contrôle d'accès]
+          liens: [Certificats numériques et PKI en entreprise]
         - label: 🧩 Applications
           description: "Sécuriser le code, les API et la chaîne de livraison."
           notes: [Sécurité applicative (AppSec)]
@@ -193,6 +195,7 @@
       description: L'annuaire au cœur des SI Windows — fonctionnement, attaques, défense.
       mots: [Active Directory, Entra ID, Kerberos]
       notes: [Active Directory]
+      liens: [Certificats numériques et PKI en entreprise]
     - id: reseau
       label: 🌐 Réseau
       description: Modèle OSI, protocoles, adressage et encapsulation ; lire les journaux réseau en investigation.
