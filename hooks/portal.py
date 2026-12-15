@@ -1176,13 +1176,24 @@ def resources_carousel(themes, src):
     return carousel([cards])
 
 
+def journal_player(src, from_src):
+    if src != STATE.get("journal"):
+        return ""
+    path = posixpath.relpath(f"audio/{Path(src).stem}.mp3", url_of(from_src) or ".")
+    return (f'<div class="kw-journal"><strong>Écouter l’essentiel</strong>'
+            f'<a download href="{path}">Télécharger le MP3</a>'
+            f'<audio controls preload="none" aria-label="Journal du matin" src="{path}"></audio>'
+            '<small>Journal audio · Voix de synthèse Estelle · Kyutai</small></div>')
+
+
 def essentiel_block(it, from_src):
     """Accueil : l'encadré « L'essentiel » du dernier brief, quand il existe (depuis le 29/09)."""
     if not it.get("essentiel"):
         return ""
     lis = "".join(f"<li>{esc(re.sub(r'[*`]', '', x))}</li>" for x in it["essentiel"])
     return (f'<div class="kw-essentiel"><p class="kw-essentiel__title">L\'essentiel du {it["date"].day} '
-            f'{short_month(it["date"])} <a href="{href(from_src, it["src"])}">lire le brief →</a></p><ul>{lis}</ul></div>')
+            f'{short_month(it["date"])} <a href="{href(from_src, it["src"])}">lire le brief →</a></p>'
+            f'{journal_player(it["src"], from_src)}<ul>{lis}</ul></div>')
 
 
 NEWS_SRC = "nouveautes.md"
@@ -4392,6 +4403,13 @@ def on_config(config):
     root = Path(config.config_file_path).parent
     docs_dir = Path(config.docs_dir)
     items = load_content(docs_dir)
+    STATE["journal"] = None
+    if items["veille"]:
+        latest = items["veille"][0]["src"]
+        audio = root / ".cache" / "journal" / (Path(latest).stem + ".mp3")
+        if audio.is_file() and audio.stat().st_size:
+            STATE["journal"] = latest
+            STATE["audio"] = audio
     themes = load_yaml(root / "data" / "ressources.yml", [])
     sources = load_yaml(root / "data" / "sources.yml", [])
     STATE["aliases"] = {a.strip(): s["name"] for s in sources for a in s.get("aliases") or []}
@@ -4498,7 +4516,9 @@ def decorate_page(markdown, page, config):
     """Briefs : sommaire, fils, fraîcheur. Analyses et dossiers : en-tête et métadonnées repliées."""
     src = page.file.src_uri
     if src.startswith("veille/") and re.match(r"veille/\d{4}/\d{2}/", src):
-        return decorate_brief(markdown, src)
+        body = decorate_brief(markdown, src)
+        player = journal_player(src, src)
+        return re.sub(r"^# .+$", lambda m: m[0] + "\n\n" + player, body, count=1, flags=re.M) if player else body
     if re.fullmatch(r"(analyses|dossiers)/[^/]+\.md", src) and page.meta.get("kind") in ("analysis", "dossier"):
         return decorate_document(markdown, page)
     if src.startswith("library/") and page.meta.get("source"):
@@ -4599,6 +4619,9 @@ def on_post_build(config):
 
 
 def on_files(files, config):
+    if STATE.get("journal"):
+        audio = STATE["audio"]
+        files.append(File.generated(config, f"audio/{audio.name}", abs_src_path=str(audio)))
     for src_uri, content in STATE.get("pages", []):
         existing = files.get_file_from_path(src_uri)
         if existing:

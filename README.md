@@ -128,3 +128,21 @@ Ce dépôt est **public**. Jamais d'IP réelles de lab, flags, mots de passe, to
 machines ; uniquement de la connaissance générique. Le workflow de publication scanne tout
 l'historique avec gitleaks (`.gitleaks.toml` : règles par défaut + flags de CTF et IP de lab
 HackTheBox, seule exception : `docs/start/conventions.md`) et refuse de déployer en cas de fuite.
+
+## Journal audio de la dernière édition
+
+Le brouillon de veille-agent fournit un paragraphe oral par point de L’essentiel dans
+`journal_audio`. Le rendu insère les paragraphes séparés par des sauts de ligne dans
+une chaîne YAML publique. En leur absence, le script lit les puces de L’essentiel.
+
+À chaque déploiement, Actions réutilise le MP3 si le brief et le générateur sont identiques.
+Sinon Pocket TTS (français, Estelle, CPU) génère les passages et FFmpeg normalise le volume.
+Seule la dernière édition comporte un lecteur, sur l’accueil et la page du brief.
+Le MP3 reste dans le cache et le site déployé. En cas d’échec, le texte est publié seul
+et le déploiement suivant retente la synthèse. Pour régénérer un audio déjà en cache,
+supprimer le cache Actions correspondant ou changer le préfixe de clé dans deploy.yml.
+
+Test local avec Pocket TTS et FFmpeg dans le PATH, depuis la racine du portail :
+
+    python scripts/journal.py docs/veille/AAAA/MM/AAAA-MM-JJ.md
+    mkdocs build --strict

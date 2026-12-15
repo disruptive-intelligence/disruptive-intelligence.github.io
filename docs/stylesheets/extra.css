@@ -1758,3 +1758,14 @@ body[data-md-color-scheme="default"]::after {
 .md-typeset .kw-eol.is-past { opacity: .6; }
 .md-typeset .kw-vcard--eol { border-top: 3px solid #e0b12a; }
 .md-typeset table.kw-eol-table { font-size: .68rem; }
+
+/* Dernière édition, sur l’accueil et dans le brief. */
+.md-typeset .kw-journal {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .45rem;
+  margin: .7rem 0; padding: .75rem; background: var(--kw-panel);
+  border: 1px solid var(--kw-line); border-radius: .65rem;
+}
+.md-typeset .kw-journal strong { margin-right: auto; }
+.md-typeset .kw-journal a, .md-typeset .kw-journal small { font-size: .67rem; }
+.md-typeset .kw-journal audio { display: block; width: 100%; min-width: 0; height: 42px; }
+.md-typeset .kw-journal small { color: var(--md-default-fg-color--light); }

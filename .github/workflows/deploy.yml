@@ -37,6 +37,43 @@ jobs:
       - name: Installation MkDocs
         run: pip install -r requirements.txt
 
+      - name: Identifier le dernier brief
+        id: edition
+        continue-on-error: true
+        run: |
+          brief=$(git ls-files 'docs/veille/????/??/????-??-??.md' | sort | tail -1)
+          test -f "$brief"
+          echo "brief=$brief" >> "$GITHUB_OUTPUT"
+          echo "key=$(sha256sum "$brief" scripts/journal.py | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+
+      - name: Réutiliser le journal de cette édition
+        if: steps.edition.outputs.key != ''
+        id: journal
+        uses: actions/cache@v4
+        continue-on-error: true
+        with:
+          path: .cache/journal/*.mp3
+          key: estelle-v1-${{ steps.edition.outputs.key }}
+
+      - name: Générer le journal avec Estelle sur CPU
+        if: steps.edition.outputs.key != '' && steps.journal.outputs.cache-hit != 'true'
+        id: synthese
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          BRIEF: ${{ steps.edition.outputs.brief }}
+        run: |
+          pkg=pocket-tts-3.3.0-x86_64-unknown-linux-gnu
+          curl -fsSL --retry 2 --max-time 30 "https://github.com/kyutai-labs/pocket-tts/releases/download/v4.0.1/$pkg.tar.gz" -o "$RUNNER_TEMP/tts.tar.gz"
+          echo "9abff0aa138a804e44052952d8c3bdaae247fb267ca8f4b83fe178897d1a0559  $RUNNER_TEMP/tts.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/tts.tar.gz" -C "$RUNNER_TEMP" "$pkg/pocket-tts"
+          pip install --only-binary=:all: imageio-ffmpeg==0.6.0
+          python scripts/journal.py "$BRIEF" --engine "$RUNNER_TEMP/$pkg/pocket-tts" --ffmpeg "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')"
+
+      - name: Signaler une édition sans son
+        if: steps.synthese.outcome == 'failure' || steps.edition.outcome == 'failure'
+        run: echo "::warning::Journal audio indisponible. Publication du brief écrit maintenue."
+
       - name: "Build strict (échoue au moindre lien cassé)"
         run: mkdocs build --strict
 
