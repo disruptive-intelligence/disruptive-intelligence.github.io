@@ -1,5 +1,5 @@
 ---
-title: 'Chapitre 16 — Valider un certificat : ce que fait le système'
+title: 'Chapitre 26 — Valider un certificat : ce que fait le système'
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:

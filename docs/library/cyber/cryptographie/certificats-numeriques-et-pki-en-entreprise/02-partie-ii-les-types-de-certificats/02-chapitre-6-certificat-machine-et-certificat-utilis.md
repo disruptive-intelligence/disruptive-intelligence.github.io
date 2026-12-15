@@ -1,5 +1,5 @@
 ---
-title: Chapitre 5 — Certificat machine et certificat utilisateur
+title: Chapitre 6 — Certificat machine et certificat utilisateur
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:

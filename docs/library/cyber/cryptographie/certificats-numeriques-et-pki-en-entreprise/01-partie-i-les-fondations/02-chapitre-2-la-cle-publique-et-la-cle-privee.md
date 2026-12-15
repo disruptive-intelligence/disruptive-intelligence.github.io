@@ -45,7 +45,7 @@ Pour la **signature**, le sens est inversé : tu utilises ta clé privée pour c
 
 **Le certificat ne contient jamais la clé privée.** Il contient la clé publique, des informations d'identité, des usages et la signature de l'autorité qui l'a délivré.
 
-En revanche, un **fichier** peut regrouper les deux : un conteneur PFX / PKCS#12 contient le certificat **et** sa clé privée (chapitre 20). C'est la source de nombreuses confusions : « envoie-moi le certificat » peut vouloir dire « envoie-moi le `.cer` » (sans risque) ou « envoie-moi le `.pfx` » (un secret).
+En revanche, un **fichier** peut regrouper les deux : un conteneur PFX / PKCS#12 contient le certificat **et** sa clé privée (chapitre 31). C'est la source de nombreuses confusions : « envoie-moi le certificat » peut vouloir dire « envoie-moi le `.cer` » (sans risque) ou « envoie-moi le `.pfx` » (un secret).
 
 !!! tip "À retenir"
     Récupérer le certificat de quelqu'un ne permet pas de se faire passer pour lui. Récupérer sa **clé privée**, si.

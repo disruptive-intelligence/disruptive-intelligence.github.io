@@ -1,5 +1,5 @@
 ---
-title: Chapitre 23 — Inspecter et diagnostiquer les certificats sous Windows
+title: Chapitre 34 — Inspecter et diagnostiquer les certificats sous Windows
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:

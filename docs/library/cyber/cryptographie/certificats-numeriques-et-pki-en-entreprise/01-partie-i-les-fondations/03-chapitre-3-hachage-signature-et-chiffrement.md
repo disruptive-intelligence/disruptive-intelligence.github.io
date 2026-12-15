@@ -65,7 +65,7 @@ flowchart LR
 5. Il vérifie la signature avec la clé publique contenue dans le certificat.
 6. Si les deux correspondent, le document n'a pas été modifié et il a bien été signé avec la clé privée associée au certificat.
 
-Il reste ensuite à vérifier que le **certificat** lui-même est digne de confiance (chapitre 16) : une signature mathématiquement correcte faite avec un certificat autosigné par un inconnu ne prouve rien.
+Il reste ensuite à vérifier que le **certificat** lui-même est digne de confiance (chapitre 26) : une signature mathématiquement correcte faite avec un certificat autosigné par un inconnu ne prouve rien.
 
 Un certificat est lui-même un document signé : l'autorité de certification signe l'empreinte de son contenu avec **sa** clé privée. C'est exactement le même mécanisme.
 

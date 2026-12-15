@@ -1,5 +1,5 @@
 ---
-title: Partie VI — Authentification moderne et signature électronique
+title: Partie VI — AUTHENTIFICATION moderne et SIGNATURE électronique
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:
@@ -7,7 +7,7 @@ up:
   - index.md
 ---
 
-## Chapitre 26 — Windows Hello for Business
+## Chapitre 37 — Windows Hello for Business
 
 Windows Hello for Business permet de s'authentifier avec un **PIN**, une **empreinte digitale** ou une **reconnaissance faciale**, en s'appuyant sur une paire de clés cryptographiques protégée de préférence par le TPM.
 
@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 
-Le geste biométrique ou le PIN ne quittent jamais le poste : ils servent seulement à **déverrouiller l'usage** de la clé privée dans le TPM. C'est ensuite la clé qui prouve l'identité au serveur, par le mécanisme de défi-réponse vu au chapitre 6.
+Le geste biométrique ou le PIN ne quittent jamais le poste : ils servent seulement à **déverrouiller l'usage** de la clé privée dans le TPM. C'est ensuite la clé qui prouve l'identité au serveur, par le mécanisme de défi-réponse vu au chapitre 8.
 
 ### Le PIN Windows Hello n'est pas un mot de passe
 
@@ -47,7 +47,7 @@ Windows Hello for Business n'implique donc pas systématiquement un certificat u
 Remarque de sécurité : l'attribut `msDS-KeyCredentialLink` est sensible. Un compte capable de l'écrire sur un autre compte peut y ajouter sa propre clé et s'authentifier à sa place (*Shadow Credentials*). Les droits d'écriture sur cet attribut doivent être restreints, et ses modifications surveillées (événement 5136 de modification d'objet AD, si l'audit est configuré).
 
 
-## Chapitre 27 — Smart Card Logon, cartes virtuelles et authentification par certificat
+## Chapitre 38 — Smart Card Logon, cartes virtuelles et authentification par certificat
 
 ### L'ouverture de session par carte à puce
 
@@ -66,7 +66,7 @@ sequenceDiagram
 ```
 
 
-Le contrôleur de domaine vérifie le certificat, la preuve de possession de la clé privée et l'**association entre le certificat et le compte** Active Directory (*Certificate Mapping*, chapitre 25). Le contrôleur de domaine présente lui aussi son propre certificat (modèle *Kerberos Authentication*) : le poste l'authentifie en retour.
+Le contrôleur de domaine vérifie le certificat, la preuve de possession de la clé privée et l'**association entre le certificat et le compte** Active Directory (*Certificate Mapping*, chapitre 36). Le contrôleur de domaine présente lui aussi son propre certificat (modèle *Kerberos Authentication*) : le poste l'authentifie en retour.
 
 Options utiles :
 
@@ -92,7 +92,7 @@ Microsoft oriente aujourd'hui vers Windows Hello for Business pour ce besoin.
 Microsoft Entra ID sait authentifier directement un utilisateur par certificat X.509 (*Certificate-Based Authentication*, **CBA**), sans AD FS : l'entreprise déclare ses AC dans Entra ID, et l'utilisateur présente son certificat (carte à puce, token, certificat poussé par Intune) lors de la connexion à Microsoft 365. Le certificat peut compter comme authentification multifacteur, selon la configuration.
 
 
-## Chapitre 28 — Authentification et autorisation
+## Chapitre 39 — Authentification et autorisation
 
 Il ne faut pas confondre ces deux concepts :
 
@@ -113,7 +113,7 @@ Les moyens d'authentification se classent selon leur résistance à l'hameçonna
 | Clé FIDO2 / passkey | Oui | Clé liée au nom de domaine du site |
 
 
-## Chapitre 29 — La signature électronique et sa valeur juridique
+## Chapitre 40 — La signature électronique et sa valeur juridique
 
 ### Le règlement eIDAS
 

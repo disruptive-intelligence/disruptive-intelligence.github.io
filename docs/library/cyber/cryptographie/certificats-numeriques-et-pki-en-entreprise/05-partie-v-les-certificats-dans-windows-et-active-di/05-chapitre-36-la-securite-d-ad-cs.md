@@ -1,5 +1,5 @@
 ---
-title: Chapitre 25 — La sécurité d'AD CS
+title: Chapitre 36 — La sécurité d'AD CS
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:

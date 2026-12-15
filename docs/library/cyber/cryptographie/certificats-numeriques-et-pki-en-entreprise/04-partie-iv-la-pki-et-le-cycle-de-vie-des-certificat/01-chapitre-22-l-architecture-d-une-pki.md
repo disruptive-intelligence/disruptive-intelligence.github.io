@@ -1,5 +1,5 @@
 ---
-title: Chapitre 15 — L'architecture d'une PKI
+title: Chapitre 22 — L'architecture d'une PKI
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:
@@ -70,7 +70,7 @@ Si le chemin ne peut pas être validé, le certificat est rejeté, **même si sa
 | Certificats personnalisés | Selon les besoins internes | Selon les politiques de l'autorité |
 | Exemples | Microsoft AD CS, EJBCA, step-ca | DigiCert, Let's Encrypt, GlobalSign, Sectigo |
 
-Une entreprise utilise souvent les trois en même temps : une PKI interne pour ses postes de travail, une autorité publique pour ses sites Internet, et un **prestataire de services de confiance qualifié** pour certaines signatures électroniques (chapitre 29). Il existe aussi des PKI privées hébergées ou administrées par un fournisseur.
+Une entreprise utilise souvent les trois en même temps : une PKI interne pour ses postes de travail, une autorité publique pour ses sites Internet, et un **prestataire de services de confiance qualifié** pour certaines signatures électroniques (chapitre 40). Il existe aussi des PKI privées hébergées ou administrées par un fournisseur.
 
 ## Les composants et acronymes d'une PKI
 

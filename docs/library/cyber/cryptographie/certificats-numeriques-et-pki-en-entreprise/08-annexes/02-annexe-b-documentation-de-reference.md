@@ -22,4 +22,8 @@ up:
 | [Microsoft Learn — Windows Hello for Business](https://learn.microsoft.com/windows/security/identity-protection/hello-for-business/) | Modèles de confiance, déploiement |
 | [SpecterOps — Certified Pre-Owned](https://posts.specterops.io/certified-pre-owned-d95910965cd2) | Étude des mauvaises configurations d'AD CS (ESC) |
 | [Règlement eIDAS](https://eur-lex.europa.eu/eli/reg/2014/910/oj) | Signature électronique et services de confiance |
+| [ANSSI — Documents du RGS v2.0](https://cyber.gouv.fr/reglementation/reglementation-identite-confiance-numerique/securite-echanges-voie-electronique/referentiel-general-de-securite/documents-referentiel-general-de-securite/) | PC Types : certificats de personne, services applicatifs, horodatage |
+| [NIST SP 800-157](https://csrc.nist.gov/pubs/sp/800/157/r1/final) | Certificats dérivés sur terminaux mobiles |
+| [RFC 2986](https://datatracker.ietf.org/doc/html/rfc2986) | Format de la CSR (PKCS#10) |
+| [IGC des ministères économiques et financiers](https://igc1.finances.gouv.fr/) | Politiques publiées, exemple de l'annexe C |
 | [ANSSI — Obtenir un certificat de signature électronique](https://cyber.gouv.fr/reglementation/reglementation-identite-confiance-numerique/securite-echanges-voie-electronique/reglement-eidas/obtenir-certificat-signature-electronique/) | Certificats qualifiés et prestataires |

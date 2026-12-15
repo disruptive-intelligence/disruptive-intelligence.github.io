@@ -1,5 +1,5 @@
 ---
-title: Chapitre 18 — Renouvellement, révocation et expiration
+title: Chapitre 29 — Renouvellement, révocation et expiration
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:

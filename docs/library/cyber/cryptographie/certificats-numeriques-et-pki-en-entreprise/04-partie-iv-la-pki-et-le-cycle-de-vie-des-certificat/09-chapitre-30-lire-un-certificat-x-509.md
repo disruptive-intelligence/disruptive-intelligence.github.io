@@ -1,5 +1,5 @@
 ---
-title: Chapitre 19 — Lire un certificat X.509
+title: Chapitre 30 — Lire un certificat X.509
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:
@@ -47,7 +47,7 @@ up:
 | OU | Organizational Unit | Informatique |
 | C | Country | FR |
 
-Le **SAN** est le champ qui compte pour la validation des noms de serveurs TLS et pour l'identification des utilisateurs à l'ouverture de session. C'est aussi un champ sensible : une AC qui laisse le demandeur choisir librement le SAN lui permet de demander un certificat au nom de n'importe qui (chapitre 25).
+Le **SAN** est le champ qui compte pour la validation des noms de serveurs TLS et pour l'identification des utilisateurs à l'ouverture de session. C'est aussi un champ sensible : une AC qui laisse le demandeur choisir librement le SAN lui permet de demander un certificat au nom de n'importe qui (chapitre 36).
 
 ## Key Usage (KU)
 
@@ -78,6 +78,12 @@ L'EKU précise la **finalité applicative** du certificat. Chaque usage est dés
 | Smart Card Logon | 1.3.6.1.4.1.311.20.2.2 |
 | PKINIT Client Authentication | 1.3.6.1.5.2.3.4 |
 | Certificate Request Agent (agent d'inscription) | 1.3.6.1.4.1.311.20.2.1 |
+| KDC Authentication (contrôleur de domaine) | 1.3.6.1.5.2.3.5 |
+| Document Signing | 1.3.6.1.4.1.311.10.3.12 |
+| Encrypting File System | 1.3.6.1.4.1.311.10.3.4 |
+| EFS Recovery | 1.3.6.1.4.1.311.10.3.4.1 |
+| Key Recovery Agent | 1.3.6.1.4.1.311.21.6 |
+| IP Security IKE Intermediate (VPN IPsec) | 1.3.6.1.5.5.8.2.2 |
 | Any Purpose | 2.5.29.37.0 |
 
 Lorsque les extensions KU et EKU sont toutes les deux présentes, l'usage doit être compatible avec **les deux**. Un certificat **sans EKU** ou avec **Any Purpose** est accepté pour tous les usages applicatifs : c'est pratique, mais dangereux sur un modèle que des utilisateurs peuvent demander.

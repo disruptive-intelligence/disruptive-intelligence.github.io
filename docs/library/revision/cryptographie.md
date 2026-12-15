@@ -48,6 +48,12 @@ Ils restent vérifiables si la signature est horodatée et si les éléments de 
 **Que faire quand un token est perdu ?**
 Révoquer ses certificats (motif *Key Compromise* si une utilisation est possible), publier la CRL, fournir un nouveau token avec de nouvelles clés, et récupérer les clés de chiffrement archivées si des données doivent être relues.
 
+**Quelle est la différence entre une AE, une AE déléguée et un mandataire de certification ?**
+L'AE vérifie l'identité des porteurs et archive les dossiers. L'AED assure une partie de ce rôle par délégation, sur le périmètre d'une direction ou d'un site, avec un poste d'enregistrement et un certificat opérateur. Le mandataire, désigné par une entité cliente, vérifie l'identité des porteurs de son entité et dépose leurs dossiers, sans accès aux clés.
+
+**Pourquoi un agent a-t-il deux certificats sur sa carte ?**
+Un certificat d'authentification et de signature, dont la clé est générée dans la carte et n'en sort jamais ; un certificat de confidentialité, dont la clé est générée et séquestrée par l'AC pour pouvoir être recouvrée. Les deux usages ont des besoins opposés.
+
 ### Questions les plus probables en entretien
 
 **Comment surveilles-tu une PKI dans le cadre du MCS ?**

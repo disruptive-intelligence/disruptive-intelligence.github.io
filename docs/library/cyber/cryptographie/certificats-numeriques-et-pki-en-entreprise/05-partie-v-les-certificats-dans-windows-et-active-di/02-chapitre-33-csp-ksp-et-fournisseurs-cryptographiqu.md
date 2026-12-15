@@ -1,5 +1,5 @@
 ---
-title: Chapitre 22 — CSP, KSP et fournisseurs cryptographiques
+title: Chapitre 33 — CSP, KSP et fournisseurs cryptographiques
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:

@@ -1,5 +1,5 @@
 ---
-title: 'Chapitre 20 — Les formats de fichiers : CER, CRT, PEM, PFX, P12…'
+title: 'Chapitre 31 — Les formats de fichiers : CER, CRT, PEM, PFX, P12…'
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:

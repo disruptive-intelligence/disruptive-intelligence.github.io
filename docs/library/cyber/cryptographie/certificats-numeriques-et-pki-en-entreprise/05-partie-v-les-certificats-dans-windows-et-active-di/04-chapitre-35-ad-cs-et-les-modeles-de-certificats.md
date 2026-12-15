@@ -1,5 +1,5 @@
 ---
-title: Chapitre 24 — AD CS et les modèles de certificats
+title: Chapitre 35 — AD CS et les modèles de certificats
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:

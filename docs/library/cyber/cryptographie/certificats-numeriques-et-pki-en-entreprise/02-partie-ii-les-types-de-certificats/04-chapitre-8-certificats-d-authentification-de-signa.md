@@ -1,5 +1,5 @@
 ---
-title: Chapitre 6 — Certificats d'authentification, de signature et de chiffrement
+title: Chapitre 8 — Certificats d'authentification, de signature et de chiffrement
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:
@@ -31,6 +31,17 @@ sequenceDiagram
 
 C'est essentiel, car n'importe qui peut récupérer une copie d'un certificat public : il est envoyé en clair à chaque connexion. **Posséder le certificat public ne permet pas de se faire passer pour son propriétaire.** Le défi étant aléatoire et différent à chaque fois, une réponse enregistrée ne peut pas non plus être rejouée.
 
+Les mêmes mécanismes servent dans de nombreux contextes :
+
+| Contexte | Mécanisme | EKU attendu |
+|---|---|---|
+| Ouverture de session Windows par carte ou Windows Hello | Kerberos PKINIT auprès du contrôleur de domaine | Smart Card Logon, Client Authentication |
+| VPN utilisateur | Authentification IKEv2 ou TLS au concentrateur | Client Authentication |
+| Wi-Fi et réseau filaire | 802.1X, EAP-TLS auprès du serveur RADIUS | Client Authentication |
+| Application web ou API | mTLS (chapitre 10) | Client Authentication |
+| Microsoft 365, Entra ID | Authentification par certificat (CBA) | Client Authentication |
+| Origine d'un mail | Signature S/MIME | Email Protection |
+
 ## Le certificat de signature électronique
 
 Il permet de **signer numériquement** des données ou des documents :
@@ -52,11 +63,24 @@ La signature permet d'établir :
 
 **Une signature électronique ne chiffre pas le document.** Il peut rester lisible par tout le monde. Signer et chiffrer sont deux opérations distinctes, qu'on peut combiner.
 
-La valeur juridique d'une signature dépend du niveau de garantie (règlement eIDAS, chapitre 29).
+La valeur juridique d'une signature dépend du niveau de garantie (règlement eIDAS, chapitre 40).
 
-## Le certificat de chiffrement
+Ce qu'on signe détermine le format de la signature :
 
-Son rôle est de **protéger la confidentialité** des données. Exemple d'un échange de mails entre Jean et Sophie :
+| Objet signé | Format | Où on le rencontre |
+|---|---|---|
+| Document PDF | PAdES | Contrats, arrêtés, parapheurs électroniques |
+| Document ou flux XML | XAdES | Échanges entre administrations, factures structurées |
+| Fichier quelconque | CAdES (fichier `.p7s` à côté du document) | Réponses aux marchés publics, archives |
+| Mail | S/MIME | Outlook, Thunderbird |
+
+Dans les organisations, la signature des documents passe souvent par un **parapheur électronique** : le document circule de signataire en signataire, chacun signe avec sa carte ou son token, et le parapheur conserve le circuit de validation.
+
+Une particularité des administrations françaises : le **certificat double usage**, qui sert à la fois à l'authentification et à la signature avec une même clé. C'est acceptable, car les deux usages exigent le même contrôle exclusif du porteur ; seule la clé de confidentialité doit rester séparée (chapitre 5).
+
+## Le certificat de chiffrement (ou de confidentialité)
+
+Son rôle est de **protéger la confidentialité** des données. Les politiques de certification françaises parlent de **certificat de confidentialité**. Exemple d'un échange de mails entre Jean et Sophie :
 
 ```mermaid
 sequenceDiagram
@@ -78,8 +102,31 @@ Pour envoyer un mail chiffré, il faut disposer du **certificat du destinataire*
 !!! warning "Perte de la clé de chiffrement = perte des données"
     Lorsqu'une clé privée de chiffrement est définitivement perdue (token cassé, poste réinstallé, TPM effacé), les
     données chiffrées avec la clé publique correspondante deviennent **irrécupérables**. C'est pourquoi les entreprises
-    mettent en place un **archivage sécurisé des clés de chiffrement** (*Key Archival*, agent KRA, chapitre 15).
+    mettent en place un **archivage sécurisé des clés de chiffrement** (*Key Archival*, agent KRA, chapitre 22).
     On n'archive jamais une clé de **signature** : elle doit rester sous le seul contrôle de son titulaire.
+
+Les usages courants du certificat de confidentialité :
+
+| Usage | Exemple |
+|---|---|
+| Messagerie chiffrée | S/MIME dans Outlook |
+| Chiffrement de fichiers | EFS sous Windows ; produits de chiffrement de fichiers et de conteneurs qualifiés par l'ANSSI, répandus dans l'administration |
+| Partage de documents sensibles | Chiffrement pour une liste de destinataires, chacun avec son certificat |
+| Applications métier | Pièces jointes chiffrées pour un service destinataire |
+
+## Le séquestre et le recouvrement
+
+Le **séquestre** consiste, pour l'AC, à garder une copie protégée de la clé privée de confidentialité ; le **recouvrement** consiste à la restituer, sur demande validée. Comme l'AC doit garder la clé, c'est souvent **elle** qui la génère, dans son HSM, avant de l'injecter dans la carte ou le token du porteur : le porteur ne fait pas de CSR pour ce certificat.
+
+| Question | Réponse habituelle des politiques |
+|---|---|
+| Le porteur est-il informé ? | Oui, dans les CGU qu'il accepte ; le séquestre est souvent systématique |
+| Combien de temps la clé est-elle gardée ? | Au moins la durée de vie du certificat, souvent bien plus (dix ans, par exemple) |
+| Qui peut demander le recouvrement ? | Le porteur (nouvelle carte, ancien message à relire), son employeur par un représentant habilité (porteur absent ou parti), l'autorité judiciaire |
+| Comment est-il fait ? | Par un opérateur de recouvrement habilité, après vérification de l'identité et du droit du demandeur ; l'opération est journalisée |
+| Que devient l'ancienne clé au renouvellement ? | Elle est conservée à côté de la nouvelle, dans un autre emplacement de la carte, pour relire les anciens messages |
+
+Certaines IGC délèguent le séquestre à une **autorité de séquestre déléguée** par direction, qui génère, conserve et recouvre les clés de son périmètre (annexe C).
 
 ## Pourquoi séparer signature et chiffrement ?
 

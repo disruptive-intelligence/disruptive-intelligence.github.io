@@ -1,5 +1,5 @@
 ---
-title: Chapitre 7 — Le certificat serveur TLS et le mTLS
+title: Chapitre 10 — Le certificat serveur TLS et le mTLS
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 note: Certificats numériques et PKI en entreprise
 up:
@@ -65,7 +65,7 @@ Les navigateurs et les autorités publiques (réunis dans le **CA/Browser Forum*
 | 15 mars 2027 | 100 jours |
 | 15 mars 2029 | 47 jours |
 
-Conséquence pratique : un renouvellement manuel annuel n'est plus tenable. Les certificats publics se renouvellent par **ACME** (chapitre 17). Cette règle ne s'impose pas aux PKI internes, qui fixent leurs propres durées.
+Conséquence pratique : un renouvellement manuel annuel n'est plus tenable. Les certificats publics se renouvellent par **ACME** (chapitre 27). Cette règle ne s'impose pas aux PKI internes, qui fixent leurs propres durées.
 
 ## La transparence des certificats (Certificate Transparency)
 
@@ -75,6 +75,54 @@ Tout certificat TLS délivré par une autorité publique est inscrit dans des **
 - Pour l'attaquant et l'OSINT : ces journaux révèlent les sous-domaines d'une organisation (`vpn.`, `preprod.`, `admin.`), ce qui en fait une source classique de reconnaissance.
 
 Les certificats d'une PKI interne n'y figurent pas.
+
+## Les niveaux de validation des certificats publics
+
+Une autorité publique ne vérifie pas toujours la même chose avant de délivrer un certificat serveur :
+
+| Niveau | Ce que l'autorité vérifie | Ce qu'on lit dans le certificat | Usage |
+|---|---|---|---|
+| **DV** (*Domain Validation*) | Le demandeur contrôle le nom de domaine (défi ACME, enregistrement DNS, mail) | Seulement le nom de domaine | La grande majorité des sites ; gratuit avec Let's Encrypt |
+| **OV** (*Organization Validation*) | En plus, l'existence de l'organisation (registre du commerce, SIREN) | Le nom de l'organisation dans le sujet | Sites d'entreprise, d'administration |
+| **EV** (*Extended Validation*) | Contrôles approfondis de l'organisation et du demandeur | Nom, numéro d'immatriculation, pays | Banques, grands services en ligne ; les navigateurs n'affichent plus de barre verte |
+| **QWAC** | Certificat qualifié eIDAS d'authentification de site web | Mentions eIDAS (*QcStatements*) | Exigé dans certains secteurs réglementés européens (paiement) |
+
+Pour le navigateur, un DV et un EV chiffrent exactement de la même façon : la différence porte sur **ce que l'autorité a vérifié** de l'identité du site.
+
+## Les autorités publiques
+
+| Autorité | Particularité |
+|---|---|
+| Let's Encrypt | Gratuite, uniquement DV, entièrement automatisée par ACME |
+| DigiCert | Une des plus grandes autorités commerciales |
+| **Sectigo** | Une des plus grandes autorités commerciales en volume (voir ci-dessous) |
+| GlobalSign | Autorité commerciale historique |
+| HARICA | Autorité académique grecque ; fournit depuis 2025 les certificats du réseau de la recherche européen |
+| Certigna, et d'autres prestataires français | Autorités françaises, également prestataires qualifiés eIDAS pour la signature et le cachet |
+
+## Zoom : Sectigo
+
+| Aspect | Ce qu'il faut savoir |
+|---|---|
+| Origine | Ancienne activité d'autorité de certification de Comodo, devenue Sectigo en 2018 |
+| Certificats TLS | DV, OV, EV ; émetteurs reconnaissables (« Sectigo RSA Domain Validation Secure Server CA », « Sectigo Public Server Authentication CA… ») |
+| Autres certificats | S/MIME, signature de code (livrée sur token ou dans un HSM), signature de documents |
+| Gestion de parc | *Sectigo Certificate Manager* : inventaire des certificats, découverte sur le réseau, renouvellement automatique (ACME, SCEP, EST), autorités privées hébergées |
+| Recherche et enseignement | A fourni de 2020 à 2024 les certificats du service européen TCS de GÉANT, distribués en France par RENATER aux universités ; le service est passé chez HARICA en 2025 |
+| Rachat d'Entrust | En 2024, Chrome a cessé de faire confiance aux nouveaux certificats TLS d'Entrust ; Entrust a vendu son activité de certificats publics à Sectigo (annonce en janvier 2025, migration des clients terminée en septembre 2025) |
+
+Ce dernier épisode illustre un point essentiel : la confiance dans une autorité publique est **accordée par les navigateurs**, et peut être retirée. Une organisation qui dépend d'une seule autorité doit pouvoir en changer rapidement, ce qui suppose un inventaire de ses certificats et un renouvellement automatisé.
+
+## Certificat serveur interne ou public ?
+
+| Situation | Émetteur | Pourquoi |
+|---|---|---|
+| Intranet, application interne, nom en `.local` ou `.lan` | PKI interne | Une autorité publique refuse les noms internes ; la racine interne est déjà sur les postes |
+| Site accessible depuis Internet par des tiers | Autorité publique | Les navigateurs des visiteurs ne connaissent pas la racine interne |
+| Serveur interne au nom public, consulté seulement par les postes de l'entreprise | Au choix | La PKI interne évite de publier le nom dans les journaux CT |
+| Interface d'administration d'un équipement | PKI interne | Remplacer le certificat autosigné d'usine |
+
+Chaque certificat serveur doit avoir un **responsable** nommément désigné, qui reçoit les alertes d'expiration et répond de l'usage de la clé : c'est le « responsable du certificat serveur » des politiques administratives (chapitre 28).
 
 ## Le certificat client et le mTLS
 
