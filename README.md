@@ -157,9 +157,17 @@ et fournit les textes aux deux formats. Le site ne requiert aucun PC allumé.
 Le lecteur unique conserve la position de chaque format pendant la visite et adapte le
 lien de téléchargement. Les chapitres sont affichés uniquement sur la version longue.
 
-La page `library/revision/du-jour/` propose six questions selon la date de Paris.
-Les trente fiches de `data/revision-jour.yml` reviennent par cycles de cinq jours,
-avec une nouvelle combinaison à chaque cycle. Les pages de questions par rubrique
-restent disponibles séparément. Ajouter les fiches par six, dans cet ordre de champs :
-rubrique, notion, question, explication, exemple, réponse orale et approfondissement.
-Le navigateur conserve uniquement le bilan de la dernière séance.
+La page `library/revision/du-jour/` est calculée lors du déploiement selon la date de Paris.
+Du lundi au samedi, quatre questions portent sur le thème du jour et deux servent
+de rappels. Le dimanche, les six places sont ouvertes à la révision générale.
+Le calendrier et les thèmes de rappel par défaut sont dans STUDY_WEEK, dans hooks/portal.py.
+
+La sélection locale donne priorité aux échéances les plus anciennes, puis aux
+notions inédites. Si le thème est épuisé, la prochaine échéance complète le groupe.
+Les délais de 1, 5 et 14 jours sont des cibles. Les rappels en attente sont reportés
+aux séances suivantes si toutes les places sont prises. Le bilan reste dans le
+navigateur courant. Un second clic sur une note annule la notation du jour.
+
+Chaque fiche de data/revision-jour.yml contient la rubrique, un titre unique et stable
+utilisé pour le suivi, la question, l’explication, un exemple, la réponse orale et un
+approfondissement. Les pages de questions par rubrique restent disponibles séparément.

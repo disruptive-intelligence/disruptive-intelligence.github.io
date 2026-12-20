@@ -360,3 +360,291 @@
   - Un contrôle TCP vérifie surtout qu’une connexion est possible. Un contrôle HTTP peut vérifier une réponse applicative,
     son statut et son délai. Je distingue la vitalité du processus de sa capacité à recevoir du trafic. Des délais
     et plusieurs échecs consécutifs limitent les retraits injustifiés lors de ralentissements passagers.
+- - reseau
+  - Routage
+  - Comment un poste choisit-il entre deux routes vers la même destination ?
+  - Il consulte sa table de routage et retient d’abord le préfixe correspondant le plus long. La route par défaut
+    couvre les destinations sans entrée plus précise.
+  - Pour joindre 10.1.2.3, une route vers 10.1.2.0/24 passe avant celle vers 10.0.0.0/8, même si cette dernière
+    possède une meilleure métrique.
+  - Je retiens la route la plus spécifique. À préfixe égal, les préférences et la métrique permettent de départager
+    les routes.
+  - L’entrée retenue donne l’interface de sortie et, selon le cas, un prochain saut. Pour une route directement
+    connectée, le poste remet la trame au destinataire local. Pour une route indirecte, il doit atteindre le routeur
+    indiqué. La disponibilité du chemin de retour reste à vérifier séparément.
+- - reseau
+  - Commutation
+  - Comment un commutateur apprend-il sur quel port se trouve une machine ?
+  - Le commutateur associe l’adresse MAC source des trames reçues à leur port d’entrée, dans le VLAN concerné. Ces
+    associations dynamiques expirent après une période d’inactivité.
+  - Lorsque le poste B répond à A, le commutateur apprend où se trouve B. Les prochaines trames de A vers B peuvent
+    être envoyées directement sur le bon port.
+  - Le commutateur apprend avec la MAC source et transmet selon la MAC de destination, dans le VLAN de la trame.
+  - Si la destination unicast est encore inconnue, le commutateur diffuse la trame sur les autres ports autorisés
+    du VLAN. Quand la destination est connue, il utilise le port enregistré. Cette table de commutation est distincte
+    du cache ARP des postes, qui associe des adresses IPv4 à des adresses MAC.
+- - reseau
+  - Sous-réseaux
+  - Dans un réseau IPv4 en /26, combien d’adresses peut-on attribuer aux postes ?
+  - Une adresse IPv4 comporte 32 bits. Le préfixe /26 réserve 26 bits au réseau et laisse 6 bits aux adresses de
+    ce bloc, soit 64 possibilités.
+  - Dans 192.0.2.64/26, le réseau commence à .64, la diffusion est .127 et les adresses usuelles des hôtes vont
+    de .65 à .126.
+  - Un /26 contient 64 adresses. Sur un sous-réseau classique, deux sont réservées au réseau et à la diffusion,
+    il reste donc 62 adresses utilisables.
+  - Le masque correspondant est 255.255.255.192. Les blocs commencent tous les 64 dans le dernier octet. La passerelle
+    utilise elle aussi une adresse disponible. Pour dimensionner un parc, il faut retrancher les adresses réservées
+    aux équipements et prévoir la croissance du nombre de postes.
+- - windows
+  - Jeton d’accès
+  - Pourquoi un administrateur Windows doit-il parfois confirmer une élévation ?
+  - Lorsque le contrôle de compte utilisateur est actif en mode d’approbation administrateur, une application ordinaire
+    démarre généralement avec un jeton filtré. Les privilèges administratifs ne sont alors pas tous disponibles.
+  - Un éditeur de texte ouvert depuis le bureau peut lire un fichier dans un répertoire protégé sans pouvoir y enregistrer
+    une modification.
+  - Avec le contrôle de compte utilisateur, un administrateur travaille normalement avec un jeton filtré. L’élévation
+    lance un processus avec les droits supplémentaires nécessaires.
+  - Le jeton appartient au contexte du processus. Élever un programme ne donne pas les mêmes privilèges à toutes
+    les applications déjà ouvertes. Pour expliquer un refus, je vérifie donc l’identité, le niveau d’élévation du
+    processus et les autorisations de la ressource demandée.
+- - windows
+  - Registre
+  - Pourquoi une préférence Windows peut-elle changer selon la personne connectée ?
+  - Le Registre sépare notamment les paramètres propres à l’utilisateur et ceux de la machine. HKEY_CURRENT_USER
+    correspond à la ruche de l’utilisateur courant. HKEY_LOCAL_MACHINE contient des paramètres communs à l’ordinateur.
+  - Une application peut mémoriser la langue dans le profil de chacun et conserver son chemin d’installation au
+    niveau de la machine.
+  - Je distingue les paramètres du profil courant, sous HKCU, de ceux de la machine, sous HKLM. Une stratégie peut
+    aussi imposer une valeur.
+  - Une application détermine quelles clés elle consulte et dans quel ordre. Une stratégie d’entreprise peut réappliquer
+    un paramètre à chaque actualisation. Je compare le comportement sur deux profils du même ordinateur puis sur
+    un autre poste pour isoler l’origine de la différence.
+- - windows
+  - Observateur d’événements
+  - Quel journal Windows consulter pour comprendre pourquoi un service ne démarre plus ?
+  - Le journal Système contient les événements du gestionnaire de services. Le journal Application peut fournir
+    la cause interne de l’échec. D’autres journaux spécialisés dépendent du composant concerné.
+  - Un événement Système indique un arrêt inattendu. À la même seconde, l’application signale une configuration
+    invalide. Les deux traces documentent des étapes différentes du même incident.
+  - Je commence par le journal Système, puis je rapproche l’événement des traces applicatives à la même heure pour
+    identifier la cause.
+  - Je relève le fournisseur, l’identifiant d’événement, la machine et le message complet. Un identifiant seul est
+    ambigu sans son fournisseur. Je replace ensuite les événements dans leur chronologie et les compare à la dernière
+    modification connue, par exemple un changement de compte de service.
+- - linux
+  - Descripteurs de fichiers
+  - Pourquoi une application Linux peut-elle échouer avec « trop de fichiers ouverts » alors que le disque est vide
+    ?
+  - Un descripteur est un numéro par lequel un processus référence une ressource ouverte. Les fichiers, sockets
+    et tubes consomment tous des descripteurs. Une limite par processus peut être atteinte indépendamment du stockage
+    disponible.
+  - Un service ouvre une connexion à chaque requête sans la refermer. Il finit par refuser des clients alors que
+    le système de fichiers dispose encore d’espace.
+  - Je vérifie le nombre de descripteurs ouverts et la limite du processus. Des connexions réseau mal refermées
+    peuvent aussi épuiser cette limite.
+  - Il faut distinguer une charge normale élevée d’une fuite. Je compare le nombre de ressources ouvertes avant,
+    pendant et après un pic de trafic. Une hausse continue sans retour au niveau initial oriente vers un défaut
+    de libération. Relever la limite peut alors seulement retarder le prochain incident.
+- - active-directory
+  - Contrôleur de domaine
+  - Quel rôle joue un contrôleur de domaine au-delà de la connexion des utilisateurs ?
+  - Un contrôleur héberge une copie de l’annuaire du domaine. Il fournit notamment des services d’authentification
+    et répond aux consultations des objets, des groupes et de leurs attributs.
+  - Quand un administrateur modifie un groupe sur un contrôleur, les autres contrôleurs reçoivent ensuite le changement
+    par réplication.
+  - Un contrôleur de domaine héberge l’annuaire, participe à l’authentification et réplique les informations avec
+    les autres contrôleurs du domaine.
+  - Les applications peuvent interroger l’annuaire via LDAP tandis que Kerberos intervient dans l’authentification.
+    Un contrôleur héberge aussi des éléments nécessaires aux stratégies de groupe. Disposer de plusieurs contrôleurs
+    améliore la disponibilité, à condition que la réplication et la résolution DNS fonctionnent correctement.
+- - active-directory
+  - DNS et domaine
+  - Comment un poste trouve-t-il un contrôleur de domaine ?
+  - Le client utilise les enregistrements de service DNS publiés pour le domaine. Ceux-ci identifient les serveurs
+    qui proposent les services recherchés, notamment LDAP et Kerberos.
+  - Un poste peut accéder à Internet tout en échouant à joindre son domaine si son résolveur ignore la zone DNS
+    interne.
+  - Le poste interroge le DNS pour découvrir les services du domaine, puis sélectionne un contrôleur disponible
+    en tenant compte de son site.
+  - La découverte associe les enregistrements SRV aux noms et adresses des serveurs. Le site Active Directory permet
+    de privilégier un contrôleur proche du poste. Pour diagnostiquer un échec, je distingue la découverte DNS, la
+    résolution du nom du contrôleur et la disponibilité effective de ses services.
+- - active-directory
+  - Unités d’organisation
+  - Pourquoi placer des ordinateurs dans une unité d’organisation plutôt que simplement dans un groupe ?
+  - Une unité d’organisation structure les objets d’un domaine et sert de périmètre de délégation ou de liaison
+    des stratégies. Un groupe rassemble des membres auxquels on peut notamment attribuer des autorisations.
+  - Les ordinateurs d’une agence peuvent hériter d’une stratégie depuis leur unité tandis que le personnel accède
+    aux dossiers métier grâce à ses groupes.
+  - L’unité d’organisation sert à administrer les objets et à cibler les stratégies. Le groupe sert notamment à
+    attribuer des droits à plusieurs identités.
+  - Un objet occupe une position dans l’arborescence du domaine mais peut appartenir à plusieurs groupes. Déplacer
+    un ordinateur peut modifier les stratégies dont il hérite. Modifier son appartenance à un groupe peut changer
+    les ressources autorisées sans changer sa position dans l’annuaire.
+- - active-directory
+  - Réplication
+  - Pourquoi une modification de groupe peut-elle ne pas être immédiatement visible sur un autre site ?
+  - Les contrôleurs échangent les changements par réplication. Selon la topologie, les liens entre sites et leur
+    planification, deux contrôleurs peuvent temporairement présenter des états différents.
+  - Un groupe est mis à jour à Paris. Le contrôleur consulté depuis Lyon peut recevoir la modification un peu plus
+    tard, puis la session utilisateur peut encore conserver un ancien jeton.
+  - Je distingue le délai de réplication de l’annuaire et le renouvellement des informations de sécurité de la session
+    utilisateur.
+  - Je vérifie d’abord si les deux contrôleurs ont la même vue du groupe. Si c’est le cas, je contrôle l’identité
+    réellement employée par le service et la date de création du contexte d’accès. Une session ancienne peut conserver
+    des appartenances qui ne correspondent plus à l’état actuel de l’annuaire.
+- - active-directory
+  - Forêt et domaine
+  - Que représente une forêt par rapport à un domaine Active Directory ?
+  - Le domaine est une partition de l’annuaire contenant notamment ses comptes et ses groupes. La forêt rassemble
+    un ou plusieurs domaines partageant un schéma et une configuration commune.
+  - Deux filiales peuvent gérer leurs propres utilisateurs dans deux domaines tout en partageant les définitions
+    de classes d’objets de la forêt.
+  - Un domaine organise ses propres objets et identités. Une forêt réunit des domaines qui partagent un schéma,
+    une configuration et des relations de confiance.
+  - Les relations de confiance permettent la reconnaissance des identités entre domaines de la forêt. Elles n’accordent
+    pas automatiquement l’accès à une ressource. L’autorisation dépend toujours des groupes, des permissions et
+    des règles appliquées sur la ressource cible.
+- - cryptographie
+  - Chaîne de confiance
+  - Comment un navigateur décide-t-il de faire confiance au certificat d’un site ?
+  - Le serveur présente son certificat et généralement les certificats intermédiaires nécessaires. Le navigateur
+    cherche à construire une chaîne valide vers une autorité racine de confiance.
+  - Un certificat signé par une autorité reconnue peut être refusé si son nom ne correspond pas au domaine demandé.
+  - Je vérifie la chaîne de confiance, les dates de validité, le nom du site et les usages autorisés du certificat.
+  - Chaque signature de certificat relie une clé publique à des informations certifiées par l’autorité émettrice.
+    Le navigateur vérifie aussi les contraintes des certificats intermédiaires. Pendant la connexion, le serveur
+    doit prouver qu’il détient la clé privée associée. La confiance dans le certificat ne suffit pas à garantir
+    la qualité du contenu publié.
+- - cryptographie
+  - Encodage et chiffrement
+  - Pourquoi un texte en Base64 reste-t-il lisible par toute personne qui le reçoit ?
+  - L’encodage change la représentation des données selon une convention publique. Le chiffrement vise la confidentialité
+    et fait intervenir une clé. Le hachage produit une empreinte servant notamment à comparer des contenus.
+  - Un fichier binaire encodé en Base64 peut être transporté dans un champ texte puis reconstitué par le destinataire
+    sans aucun secret.
+  - Base64 sert au transport de données. Le décodage est public. Pour protéger la confidentialité, il faut un chiffrement
+    et une gestion adaptée des clés.
+  - Je commence par identifier l’objectif recherché. Pour transporter des octets dans un document texte, un encodage
+    suffit. Pour limiter la lecture aux destinataires autorisés, on utilise un mécanisme de chiffrement. Pour vérifier
+    une origine, on choisit en complément un mécanisme d’authentification approprié.
+- - cryptographie
+  - Authentification de message
+  - À quoi sert un HMAC quand deux services échangent des messages ?
+  - Les deux services partagent un secret. L’émetteur calcule un code d’authentification sur le message. Le destinataire
+    le recalcule et compare les valeurs avec une fonction de vérification adaptée.
+  - Lors d’une notification de paiement, le serveur vérifie le code reçu sur le corps exact de la requête avant
+    d’en traiter le contenu.
+  - Un HMAC vérifie l’intégrité du message et sa provenance parmi les détenteurs du secret. Le contenu peut rester
+    lisible.
+  - Les deux parties peuvent produire un code valide puisqu’elles possèdent le même secret. Le mécanisme ne permet
+    donc pas de départager ces parties devant un tiers. Une application doit aussi traiter séparément la fraîcheur
+    des messages, par exemple en vérifiant un horodatage authentifié et un identifiant unique.
+- - cryptographie
+  - Chiffrement symétrique
+  - Quand parle-t-on de chiffrement symétrique plutôt qu’asymétrique ?
+  - Avec le chiffrement symétrique, les correspondants utilisent le même secret pour protéger et retrouver les données.
+    Un schéma asymétrique de chiffrement utilise la clé publique du destinataire et la clé privée correspondante.
+  - Pour envoyer un document volumineux, une application peut le protéger avec une clé symétrique puis protéger
+    cette clé pour chaque destinataire.
+  - Le symétrique repose sur un secret partagé. L’asymétrique utilise deux clés liées, dont une peut être distribuée
+    publiquement. Les deux approches se complètent.
+  - Le principal enjeu opérationnel du symétrique est de partager et protéger la clé. Avec une clé publique, il
+    faut établir à qui elle appartient avant de lui faire confiance. Dans les deux cas, je prévois la protection
+    des secrets et leur renouvellement pendant toute la durée de vie des données.
+- - cryptographie
+  - Renouvellement de certificat
+  - Pourquoi faut-il contrôler un certificat après son renouvellement ?
+  - L’émission d’un nouveau certificat et sa mise en service sont deux opérations distinctes. Il faut vérifier que
+    le bon certificat est présenté à chaque point de terminaison et que sa chaîne est complète.
+  - Une application derrière deux répartiteurs peut présenter alternativement un certificat récent et un ancien
+    si un seul équipement a été mis à jour.
+  - Je vérifie le certificat réellement servi aux clients, son domaine, ses dates et sa chaîne de confiance, sur
+    chaque point de terminaison.
+  - Je repère où se termine la connexion TLS, par exemple sur un répartiteur, un proxy ou le serveur lui-même. Je
+    compare ensuite le certificat présenté à celui attendu depuis le point de vue du client. Une surveillance de
+    l’expiration permet de repérer une instance oubliée avant l’échéance.
+- - hardening
+  - Périmètre du pentest
+  - Que faut-il clarifier avant le début d’un test d’intrusion ?
+  - Le donneur d’ordre et les intervenants formalisent l’autorisation, les objectifs, les actifs inclus, les exclusions,
+    les horaires et les limites opérationnelles. Ils identifient les interlocuteurs habilités à interrompre la mission.
+  - Une plateforme de préproduction peut être autorisée alors que le service de paiement tiers utilisé par cette
+    plateforme reste hors périmètre.
+  - Je confirme l’autorisation écrite, les limites du test et la procédure d’arrêt. Je fais clarifier toute ambiguïté
+    avant de poursuivre.
+  - Le cadrage précise aussi le traitement des données, leur durée de conservation et les modalités de restitution.
+    Une escalade de décision doit être prévue si un service devient instable ou si une dépendance imprévue apparaît.
+    Le périmètre doit rester traçable pendant toute la mission.
+- - hardening
+  - Restitution du pentest
+  - Que doit contenir une fiche de constat utile à une équipe de correction ?
+  - Une bonne fiche identifie la ressource concernée, les conditions observées et la conséquence pour l’organisation.
+    Elle sépare les faits établis des impacts possibles et propose une mesure corrective vérifiable.
+  - Un rapport peut montrer qu’un accès subsiste après un changement de fonction, préciser les données concernées
+    et proposer une revue des droits par le responsable métier.
+  - Je présente le constat, sa preuve, son impact métier, la correction proposée et le critère qui permettra de
+    confirmer sa résolution.
+  - Je conserve uniquement les preuves nécessaires et je masque les données personnelles ou confidentielles. Je
+    précise le niveau de confiance et les limites de l’observation. La recommandation doit pouvoir être attribuée
+    à une équipe, planifiée et contrôlée sans dépendre d’une interprétation implicite du rapport.
+- - detection
+  - Priorisation des risques
+  - Comment prioriser deux constats de sécurité de gravité technique similaire ?
+  - Je rapproche la gravité technique du contexte réel. La criticité du service, les données concernées, l’exposition
+    et les mesures de protection déjà présentes influencent l’urgence de la correction.
+  - Une application métier très utilisée et un environnement de démonstration isolé peuvent nécessiter des délais
+    de correction différents malgré un même niveau de gravité initial.
+  - Je compare l’exposition, l’impact métier et les protections existantes. Je documente ensuite la priorité et
+    le risque qui subsiste en attendant la correction.
+  - Je vérifie la qualité des informations disponibles et je distingue les mesures effectivement contrôlées des
+    protections seulement déclarées. Si une correction immédiate menace la continuité d’activité, une mesure temporaire
+    peut être envisagée avec une échéance, un responsable et un suivi explicite.
+- - hardening
+  - Contre-vérification
+  - Comment clôturer un constat après une correction de sécurité ?
+  - On repart du périmètre initial, du résultat attendu et du critère de validation convenu. L’équipe contrôle la
+    version ou la configuration réellement déployée et vérifie que les usages légitimes fonctionnent toujours.
+  - Après une révision des habilitations, un ancien membre du service doit perdre son accès tandis qu’un membre
+    autorisé doit conserver le sien.
+  - Je vérifie la correction effective et l’absence de régression, puis je joins une preuve datée et je précise
+    le risque résiduel.
+  - Il faut distinguer une correction complète, une correction partielle et une mesure compensatoire. Si un environnement
+    n’a pas pu être vérifié, je le signale explicitement. La clôture s’appuie sur des éléments observables et identifie
+    la personne responsable de l’acceptation d’un éventuel risque résiduel.
+- - linux
+  - Démarrage des services
+  - Quelle différence entre un service actif et un service activé dans systemd ?
+  - L’état actif décrit la situation actuelle du service. L’activation configure son démarrage par les dépendances
+    prévues, généralement lors du démarrage du système.
+  - Une application lancée manuellement peut fonctionner toute la journée puis ne pas revenir après le redémarrage
+    de la machine si rien ne demande son lancement.
+  - Actif signifie que le service fonctionne actuellement. Activé signifie qu’il est prévu de le lancer automatiquement
+    dans certaines conditions.
+  - Je vérifie séparément son état, sa configuration de démarrage et le résultat de sa dernière exécution. Un service
+    activé peut être arrêté ou en échec. Inversement, un service désactivé peut être demandé par une autre unité,
+    par une socket ou par un administrateur.
+- - linux
+  - Charge système
+  - Une charge moyenne élevée signifie-t-elle toujours que le processeur est saturé ?
+  - Sous Linux, la charge moyenne tient compte des tâches exécutables et des tâches en attente non interruptible,
+    souvent liées aux entrées-sorties. Elle reflète donc plusieurs formes de contention.
+  - Un stockage très lent peut faire monter la charge alors que les processeurs passent encore une partie de leur
+    temps au repos.
+  - Je compare la charge au nombre de processeurs disponibles et à leur utilisation. Des tâches en attente de stockage
+    peuvent aussi augmenter cette valeur.
+  - Je rapproche les moyennes sur une, cinq et quinze minutes pour distinguer un pic d’une tendance durable. Je
+    regarde ensuite l’activité des processeurs, les files d’attente et les temps de réponse du stockage. Une seule
+    moyenne ne permet pas de désigner le composant responsable.
+- - linux
+  - Propriétaire et groupe
+  - Comment Linux choisit-il les permissions classiques à appliquer pour accéder à un fichier ?
+  - Pour un processus ordinaire sans privilèges particuliers et en l’absence d’ACL étendue, le système utilise la
+    classe propriétaire si l’identité correspond, sinon la classe groupe si un groupe correspond, sinon les autres.
+  - Un propriétaire dont les droits sont en lecture seule ne récupère pas automatiquement l’écriture accordée au
+    groupe du fichier, même s’il en est membre.
+  - Le système choisit la première classe applicable parmi propriétaire, groupe et autres. Les droits de ces trois
+    classes ne s’additionnent pas.
+  - Il faut aussi vérifier la traversée des répertoires qui composent le chemin et les groupes effectifs du processus.
+    Des ACL étendues, des restrictions de montage ou une politique de sécurité obligatoire peuvent ajouter des conditions
+    supplémentaires. Je vérifie donc le contexte exact de l’application concernée.

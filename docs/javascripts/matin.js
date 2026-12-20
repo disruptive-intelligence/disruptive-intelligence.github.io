@@ -38,33 +38,91 @@
   });
   const session = document.querySelector(".kw-study");
   if (!session) return;
-  const ratings = Array.from(document.querySelectorAll(".kw-rating"));
-  const key = "di-revision-jour-v2";
-  let choices = {};
+  const { cards, plan } = JSON.parse(session.dataset.study);
+  const key = "di-revision-v3";
+  const day = session.dataset.day;
+  const intervals = [14, 5, 1];
+  function dueDate(choice) {
+    const d = new Date(day + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() + intervals[choice]);
+    return d.toISOString().slice(0, 10);
+  }
+  let history = {};
+  let saved;
   try {
-    const saved = JSON.parse(localStorage.getItem(key));
-    if (saved && saved.day === session.dataset.day && saved.choices) choices = saved.choices;
+    saved = JSON.parse(localStorage.getItem(key));
+    if (saved && saved.history && typeof saved.history === "object") history = saved.history;
   } catch {}
+  const record = i => history[cards[i].title];
+  function rank(i) {
+    const r = record(i);
+    if (!r) return "1";
+    return (r.due <= day ? "0" : "2") + r.due;
+  }
+  function prioritize(indices) {
+    return [...indices].sort((a, b) => rank(a).localeCompare(rank(b)));
+  }
+  // Figer la séance du jour, même après une note ou une nouvelle publication.
+  const byName = new Map(cards.map((card, i) => [card.title, i]));
+  let ids = saved?.day === day && Array.isArray(saved.names)
+    ? saved.names.map(name => byName.get(name)) : [];
+  if (ids.length !== 6 || new Set(ids).size !== 6 || ids.includes(undefined)) {
+    ids = prioritize(plan.focus).slice(0, 4);
+    ids.push(...prioritize(plan.pool).slice(0, 6 - ids.length));
+  }
+  const names = ids.map(i => cards[i].title);
+  const before = saved?.day === day ? (saved.before || {}) :
+    Object.fromEntries(ids.filter(i => record(i)).map(i => [cards[i].title, record(i)]));
+  const rows = [...document.querySelectorAll(".kw-drill")];
+  const status = session.querySelector("span");
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify({day, history, names, before}));
+    } catch {
+      document.querySelector(".kw-intervals").textContent = "Stockage indisponible. Le bilan reste sur cette page.";
+    }
+  }
   function update() {
     let count = 0;
-    const review = [];
-    ratings.forEach((row, i) => {
-      row.hidden = false;
-      if (choices[i] !== undefined) count++;
-      if (choices[i] === 1) review.push(row.closest("section").querySelector("h2").textContent.slice(5));
-      row.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(choices[i] === j)));
+    rows.forEach((row, i) => {
+      const current = record(ids[i]);
+      const rated = current?.day === day;
+      if (rated) count++;
+      row.querySelectorAll("button").forEach((b, j) =>
+        b.setAttribute("aria-pressed", String(rated && current.choice === j)));
+      row.querySelector(".kw-rating small").textContent = rated
+        ? "Échéance le " + current.due.split("-").reverse().join("/")
+        : current?.due <= day ? "Rappel arrivé à échéance" : "";
     });
     session.querySelector("progress").value = count;
-    session.querySelector("span").textContent = count + " sur " + ratings.length +
-      (count === ratings.length ? " · Séance terminée" : "") + (review.length ? " · À revoir — " + review.join(", ") : "");
+    status.textContent = count + " sur 6" + (count === 6 ? " · Séance terminée" : "");
   }
-  ratings.forEach((row, i) => row.querySelectorAll("button").forEach((b, j) => {
-    b.addEventListener("click", () => {
-      if (choices[i] === j) delete choices[i];
-      else choices[i] = j;
-      try { localStorage.setItem(key, JSON.stringify({day: session.dataset.day, choices})); } catch {}
-      update();
+  rows.forEach((row, i) => {
+    const card = cards[ids[i]];
+    row.querySelector("h2").textContent = "0" + (i + 1) + " · " + card.title;
+    row.querySelector("p").textContent = card.prompt;
+    const [oral, detailed] = row.querySelectorAll("details");
+    oral.querySelector("p").textContent = card.oral;
+    const paragraphs = detailed.querySelectorAll("p");
+    paragraphs[0].textContent = card.explanation;
+    paragraphs[1].textContent = card.detail;
+    paragraphs[2].querySelector("span").textContent = card.example;
+    detailed.querySelector("a").href = card.link;
+    row.querySelector(".kw-rating").hidden = false;
+    row.querySelectorAll("button").forEach((b, choice) => {
+      b.addEventListener("click", () => {
+        const previous = history[card.title];
+        if (previous?.day === day && previous.choice === choice) {
+          if (before[card.title]) history[card.title] = before[card.title];
+          else delete history[card.title];
+        } else {
+          history[card.title] = { day, choice, due: dueDate(choice) };
+        }
+        save();
+        update();
+      });
     });
-  }));
+  });
+  save();
   update();
 })();

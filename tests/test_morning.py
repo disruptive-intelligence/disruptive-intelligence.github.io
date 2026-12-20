@@ -1,4 +1,3 @@
-import re
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -12,24 +11,35 @@ class MorningTests(unittest.TestCase):
         docs = Path("docs")
         cards = portal.load_yaml(Path("data/revision-jour.yml"), [])
         revisions = portal.load_revisions(docs, [])
-        previous = None
-        seen = set()
-        for i in range(18):
-            day = date(2026, 12, 20) + timedelta(days=i)
+        expected = ["Réseau", "Windows", "Cryptographie", "Active Directory",
+                    "Pentest et sécurité défensive", "Linux", "Révision générale"]
+        self.assertEqual(len(set(c[1] for c in cards)), len(cards))
+        for card in cards:
+            self.assertTrue((docs / portal.REVISION_DIR / (card[0] + ".md")).exists())
+        previous = {}
+        for i in range(28):
+            day = date(2026, 12, 21) + timedelta(days=i)
             page, text = portal.daily_session(docs, cards, revisions, day)
             self.assertEqual(page, portal.DAILY)
             self.assertEqual(text.count("<details>"), 12)
             self.assertIn(f'data-day="{day}"', text)
             self.assertEqual(text.count("Réponse orale"), 6)
             self.assertEqual(text.count("Réponse détaillée"), 6)
-            self.assertNotIn("entretien", text.lower())
-            pair = set(re.findall(r"<h2>0[1-6] · (.*?)</h2>", text))
-            self.assertEqual(len(pair), 6)
-            if previous:
-                self.assertFalse(pair & previous)
-            previous = pair
-            seen.update(pair)
-        self.assertEqual(len(seen), len(cards))
+            self.assertEqual(text.count(">À consolider</button>"), 6)
+            plan = portal.study_plan(cards, day)
+            self.assertEqual(plan["theme"], expected[i % 7])
+            self.assertEqual(len(set(plan["default"])), 6)
+            self.assertTrue(set(plan["pool"]).isdisjoint(plan["focus"]))
+            self.assertEqual(set(plan["pool"] + plan["focus"]), set(range(len(cards))))
+            if day.weekday() == 6:
+                self.assertFalse(plan["focus"])
+                self.assertEqual(len({cards[j][0] for j in plan["default"]}), 6)
+            else:
+                focus = set(plan["focus"][:4])
+                self.assertEqual(len(focus), 4)
+                self.assertEqual(focus, set(plan["default"][:4]))
+                self.assertFalse(focus & previous.get(day.weekday(), set()))
+                previous[day.weekday()] = focus
 
     def test_tracks_are_independent(self):
         brief = "veille/2026/12/2026-12-20.md"

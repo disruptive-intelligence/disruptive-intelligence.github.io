@@ -1807,3 +1807,7 @@ body[data-md-color-scheme="default"]::after {
 }
 .md-typeset .kw-drill details + details { margin-top: .5rem; }
 .md-typeset .kw-drill details + details summary { background-color: var(--kw-soft); }
+.md-typeset .kw-week li[aria-current=day] { color: var(--kw-link); font-weight: 700; }
+.md-typeset .kw-rating small { width: 100%; }
+.md-typeset .kw-intervals { font-size: .73rem; }
+.md-typeset .kw-drill .kw-rating button[aria-pressed=true] { background: var(--kw-link); color: var(--md-default-bg-color); }

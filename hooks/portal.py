@@ -3182,25 +3182,78 @@ def daily_link(src):
     return f'<a class="kw-daily-link" href="{href(src, DAILY)}">Révision du jour · 6 questions →</a>'
 
 
+# Lundi à dimanche. Les rappels par défaut cèdent leur place aux échéances personnelles.
+STUDY_WEEK = [
+    ("Réseau", ("reseau",), (1, 5)),
+    ("Windows", ("windows",), (0, 3)),
+    ("Cryptographie", ("cryptographie",), (5, 1)),
+    ("Active Directory", ("active-directory",), (5, 0)),
+    ("Pentest et sécurité défensive", ("hardening", "detection", "forensic"), (3, 1)),
+    ("Linux", ("linux",), (0, 1)),
+    ("Révision générale", (), ()),
+]
+
+
+def study_plan(cards, day):
+    weekday = day.weekday()
+    week = (day - date(2026, 12, 21)).days // 7
+    theme, _, review = STUDY_WEEK[weekday]
+    def group(index):
+        ids = [i for i, card in enumerate(cards) if card[0] in STUDY_WEEK[index][1]]
+        # Alterner les questions de mission et de défense le vendredi.
+        if index == 4:
+            ids = [i for pair in zip(ids[:4], ids[4:8]) for i in pair] + ids[8:]
+        return ids
+    def rotate(pool, n):
+        pos = n % len(pool)
+        return pool[pos:] + pool[:pos]
+    if weekday == 6:
+        focus = []
+        preferred = [rotate(group(i), week + i)[0] for i in range(6)]
+        extra = [i for i, card in enumerate(cards) if card[0] in ("conteneurs", "infrastructure")]
+        if extra:
+            preferred[week % 6] = extra[week % len(extra)]
+    else:
+        focus = rotate(group(weekday), week * 4)
+        preferred = [rotate(group(i), week + weekday + i)[0] for i in review]
+    others = rotate(list(range(len(cards))), (day.toordinal() * 7))
+    pool = list(dict.fromkeys(preferred + [i for i in others if i not in focus]))
+    return dict(theme=theme, focus=focus, pool=pool, default=focus[:4] + pool[:6-len(focus[:4])])
+
+
 def daily_session(docs, cards, revisions, day):
-    """Six notions par jour, avec une rotation des groupes à chaque cycle."""
-    cycle, slot = divmod((day - date(2026, 12, 20)).days, len(cards) // 6)
-    selected = [cards[6 * ((slot + cycle * (i % 3)) % (len(cards) // 6)) + i] for i in range(6)]
+    plan = study_plan(cards, day)
     stamp = day.isoformat()
-    parts = [f"# Révision du jour\n\n{day:%d/%m/%Y} · 6 questions · 5 minutes à l’oral, puis approfondis à ton rythme.",
-             f'<div class="kw-study" data-day="{stamp}"><progress max="6" value="0"></progress>'
-             '<span role="status">0 sur 6</span></div>']
-    for n, (slug, title, prompt, explanation, example, oral, detail) in enumerate(selected, 1):
+    bank = []
+    for slug, title, prompt, explanation, example, oral, detail in cards:
         source = f"{REVISION_DIR}/{slug}.md"
         if title == "NTLM":
             source = "library/it/active-directory/active-directory/02-partie-ii-authentification/02-chapitre-5-ntlm-le-protocole-herite-qui-refuse-de.md"
-        parts.append(f'<section class="kw-drill"><h2>{n:02} · {esc(title)}</h2><p>{esc(prompt)}</p>'
-                     f'<details><summary>Réponse orale</summary><p>{esc(oral)}</p></details>'
-                     f'<details><summary>Réponse détaillée</summary><p>{esc(explanation)}</p>'
-                     f'<p>{esc(detail)}</p><p><strong>En pratique</strong> · {esc(example)}</p>'
-                     f'<a href="{href(DAILY, source)}">Approfondir dans la bibliothèque →</a></details>'
+        bank.append(dict(title=title, prompt=prompt, explanation=explanation, example=example,
+                         oral=oral, detail=detail, link=href(DAILY, source)))
+    payload = esc(json.dumps(dict(cards=bank, plan=plan), ensure_ascii=False))
+    schedule = "".join(f'<li{" aria-current=day" if i == day.weekday() else ""}>{name} · {esc(theme)}</li>'
+                       for i, (name, (theme, _, _)) in enumerate(zip(
+                           ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"], STUDY_WEEK)))
+    caption = "6 questions transversales" if day.weekday() == 6 else "4 questions et 2 rappels"
+    parts = [f"# Révision du jour\n\n{day:%d/%m/%Y} · **{plan['theme']}** · {caption} · 5 minutes à l’oral",
+             f'<details class="kw-week"><summary>Programme de la semaine</summary><ul>{schedule}</ul></details>',
+             f'<div class="kw-study" data-day="{stamp}" data-study="{payload}"><progress max="6" value="0"></progress>'
+             '<span role="status">0 sur 6</span></div>',
+             '<p class="kw-muted kw-intervals">Acquis · 14 jours &nbsp; / &nbsp; À consolider · 5 jours &nbsp; / &nbsp; À revoir · demain. '
+             'Les rappels échus passent en priorité sur ce navigateur.</p>']
+    for n, index in enumerate(plan["default"], 1):
+        item = bank[index]
+        if n == 5 and plan["focus"]:
+            parts.append('<h2 class="kw-reminders">Rappels</h2>')
+        parts.append(f'<section class="kw-drill"><h2>{n:02} · {esc(item["title"])}</h2><p>{esc(item["prompt"])}</p>'
+                     f'<details><summary>Réponse orale</summary><p>{esc(item["oral"])}</p></details>'
+                     f'<details><summary>Réponse détaillée</summary><p>{esc(item["explanation"])}</p>'
+                     f'<p>{esc(item["detail"])}</p><p><strong>En pratique</strong> · <span>{esc(item["example"])}</span></p>'
+                     f'<a href="{item["link"]}">Approfondir dans la bibliothèque →</a></details>'
                      '<div class="kw-rating" hidden><button type="button">Acquis</button>'
-                     '<button type="button">À revoir</button></div></section>')
+                     '<button type="button">À consolider</button><button type="button">À revoir</button>'
+                     '<small aria-live="polite"></small></div></section>')
     parts.append(f'<a href="{href(DAILY, REVISION_INDEX)}">Toutes les révisions →</a>')
     return DAILY, "\n\n".join(parts)
 
