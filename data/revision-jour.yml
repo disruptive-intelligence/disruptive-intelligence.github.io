@@ -1,19 +1,362 @@
-# Rubrique de la bibliothèque, notion, question orale, explication, exemple concret.
-- [active-directory, Kerberos, "Après la connexion à Windows, comment accèdes-tu à un partage sans ressaisir ton mot de passe ?", "Le contrôleur de domaine délivre un ticket initial, le TGT. Le client s’en sert pour demander un ticket destiné au service. Le service vérifie ce ticket puis contrôle les autorisations.", "Un ticket valide prouve ton identité. Les droits du partage peuvent encore te refuser l’écriture."]
-- [reseau, ARP, "Tu contactes une machine située sur un autre réseau IPv4. Quelle adresse MAC ton poste cherche-t-il ?", "La table de routage désigne le prochain saut. Sur Ethernet, ARP permet de trouver la MAC de ce voisin à partir de son adresse IPv4 si elle manque dans le cache.", "Vers Internet, la trame part à la MAC de la passerelle. Le paquet conserve comme destination l’adresse IP du serveur distant."]
-- [cryptographie, Chiffrement hybride, "Pourquoi une connexion sécurisée combine-t-elle mécanismes asymétriques et chiffrement symétrique ?", "Une paire de clés publique et privée permet notamment l’authentification. Un accord de clés permet de dériver des secrets partagés. Le chiffrement symétrique protège ensuite efficacement les données.", "Dans une connexion TLS moderne avec certificat, le serveur signe des éléments de la négociation. Les clés de trafic protègent ensuite les requêtes HTTP."]
-- [windows, NTLM, "Comment expliquer NTLM et le distinguer de Kerberos ?", "NTLM utilise un défi envoyé par le serveur. Le client calcule une réponse à partir du défi et d’un secret lié au compte. Le mot de passe ne circule pas en clair. Kerberos utilise des tickets délivrés par un tiers de confiance.", "En domaine, le serveur peut demander au contrôleur de domaine de valider la réponse NTLM."]
-- [linux, Permissions, "Que signifie le droit d’exécution sur un répertoire ?", "Sur un répertoire, ce droit permet de le traverser pour atteindre un nom connu. Le droit de lecture permet d’en lister les entrées. Les permissions du fichier restent distinctes.", "Un utilisateur peut ouvrir un fichier dont il connaît le chemin sans pouvoir lister le dossier parent, si les droits nécessaires sont réunis."]
-- [conteneurs, Image et conteneur, "Quelle différence fais-tu entre une image et un conteneur ?", "L’image décrit le système de fichiers initial et les paramètres de lancement. Le conteneur est une instance de cette image, avec son propre état et une couche inscriptible.", "Deux conteneurs issus de la même image peuvent évoluer séparément. Un volume externe peut conserver les données après leur suppression."]
-- [reseau, DNS, "À quoi sert le TTL d’un enregistrement DNS ?", "Il fixe la durée pendant laquelle un résolveur peut garder la réponse en cache. Modifier la zone de référence ne vide pas les caches qui ont déjà reçu une réponse.", "Avant une migration, on réduit le TTL assez tôt pour que les anciennes réponses expirent avant la bascule."]
-- [active-directory, Stratégies de groupe, "Pourquoi deux utilisateurs du même domaine peuvent-ils recevoir des paramètres différents ?", "Une GPO contient des paramètres utilisateur et ordinateur. Les liens aux sites, domaines et unités d’organisation déterminent sa portée. Des filtres et la priorité des stratégies affinent le résultat.", "Une règle liée à l’unité des postes comptables peut cibler les ordinateurs qui s’y trouvent sans concerner les autres postes."]
-- [windows, Processus et threads, "Qu’est-ce que Windows planifie réellement sur un processeur ?", "Le processus regroupe les ressources et l’espace d’adressage. Le thread est une unité d’exécution planifiée par le système. Les threads d’un même processus partagent sa mémoire.", "Une application peut garder son interface réactive en confiant une opération longue à un autre thread."]
-- [cryptographie, Signature numérique, "Signer un document le rend-il confidentiel ?", "La clé privée sert à signer. La clé publique permet de vérifier la signature et l’intégrité du contenu signé. Pour attribuer la signature à une personne, il faut aussi établir le lien entre cette personne et la clé.", "Un éditeur peut publier un logiciel lisible par tous et permettre à chacun de vérifier son origine."]
-- [infrastructure, Sauvegarde, "Comment distinguer RPO et RTO pendant une reprise ?", "Le RPO décrit la perte de données maximale acceptable exprimée en temps. Le RTO décrit le délai visé pour rétablir le service après une interruption.", "Un RPO de quinze minutes et un RTO de deux heures imposent de limiter la perte à quinze minutes de données et de rétablir le service en deux heures."]
-- [detection, Journaux, "Pourquoi synchroniser les horloges avant de corréler des événements ?", "Un même échange produit des traces sur plusieurs machines. Un décalage d’horloge peut inverser la chronologie apparente. Il faut aussi distinguer l’heure de l’événement de celle de son ingestion.", "Un serveur qui avance de deux minutes peut faire apparaître une connexion après la réponse qu’elle a déclenchée."]
-- [reseau, TCP et UDP, "Quand choisirais-tu UDP pour une application temps réel ?", "TCP fournit un flux ordonné avec retransmission. UDP transporte des datagrammes sans garantie de livraison ni d’ordre. L’application choisit comment gérer les pertes.", "En visioconférence, une trame audio devenue trop ancienne peut être moins utile que la suivante."]
-- [linux, Système de fichiers, "Pourquoi distinguer les répertoires /etc et /var ?", "Le premier regroupe la configuration du système. Le second accueille des données qui évoluent en fonctionnement, comme des journaux, des caches et des files d’attente.", "Pour un service en erreur, je compare sa configuration dans /etc aux événements qu’il a enregistrés dans ses journaux."]
-- [windows, Droits effectifs, "Quelle différence entre authentification et autorisation ?", "L’authentification vérifie une identité. L’autorisation décide si cette identité peut réaliser une opération sur une ressource en tenant compte de ses droits.", "Une session Windows ouverte avec succès peut donner accès à un dossier en lecture seule."]
-- [conteneurs, Isolation, "Pourquoi distingue-t-on les espaces de noms Linux des groupes de contrôle ?", "Les espaces de noms séparent ce que les processus voient, comme les interfaces réseau ou les identifiants de processus. Les groupes de contrôle comptabilisent et limitent certaines ressources.", "Un conteneur peut disposer de sa propre vue réseau tout en ayant une limite de mémoire imposée par l’hôte."]
-- [hardening, Moindre privilège, "Comment appliquer le moindre privilège à un service ?", "On identifie les opérations nécessaires, on choisit une identité dédiée et on accorde les droits utiles sur les ressources concernées. On vérifie ensuite le fonctionnement et on révise les droits dans le temps.", "Un service de consultation peut disposer du droit de lecture sur ses données sans avoir le droit de les modifier."]
-- [forensic, Mémoire vive, "Pourquoi la mémoire vive et le disque donnent-ils deux visions différentes d’une machine ?", "La mémoire reflète une partie de l’état courant, notamment les processus et les connexions. Le disque conserve les fichiers et les traces qui ont été écrites. L’arrêt fait perdre des données volatiles.", "Une application ouverte avec un document non enregistré illustre la différence entre état en mémoire et dernière version écrite."]
+- - active-directory
+  - Kerberos
+  - Après la connexion à Windows, comment accèdes-tu à un partage sans ressaisir ton mot de passe ?
+  - Le contrôleur de domaine délivre un ticket initial, le TGT. Le client s’en sert pour demander un ticket destiné
+    au service. Le service vérifie ce ticket puis contrôle les autorisations.
+  - Un ticket valide prouve ton identité. Les droits du partage peuvent encore te refuser l’écriture.
+  - Kerberos me donne un ticket initial à la connexion. Windows l’utilise ensuite pour obtenir un ticket propre
+    au partage. Le serveur vérifie mon identité et mes droits.
+  - Dans un domaine Active Directory, le centre de distribution de clés, ou KDC, est hébergé par les contrôleurs
+    de domaine. Le TGT est destiné au KDC. Pour un partage SMB, Windows demande un ticket associé au service CIFS
+    du serveur. Le client présente ce ticket avec un authentificateur. Le serveur peut alors reconnaître l’utilisateur
+    sans recevoir son mot de passe. Les tickets ont une durée de vie limitée.
+- - reseau
+  - ARP
+  - Tu contactes une machine située sur un autre réseau IPv4. Quelle adresse MAC ton poste cherche-t-il ?
+  - La table de routage désigne le prochain saut. Sur Ethernet, ARP permet de trouver la MAC de ce voisin à partir
+    de son adresse IPv4 si elle manque dans le cache.
+  - Vers Internet, la trame part à la MAC de la passerelle. Le paquet conserve comme destination l’adresse IP du
+    serveur distant.
+  - Je cherche la MAC du prochain saut, généralement ma passerelle. ARP ne traverse pas le routeur pour aller chercher
+    celle du serveur distant.
+  - Le poste compare la destination aux routes disponibles et retient la route la plus spécifique. Pour une destination
+    directement joignable, le voisin est le destinataire lui-même. Sinon, c’est le routeur indiqué par la route.
+    Si le cache ne contient aucune correspondance, le poste diffuse une requête sur son segment. Le voisin répond
+    et le poste mémorise temporairement l’association.
+- - cryptographie
+  - Chiffrement hybride
+  - Pourquoi une connexion sécurisée combine-t-elle mécanismes asymétriques et chiffrement symétrique ?
+  - Une paire de clés publique et privée permet notamment l’authentification. Un accord de clés permet de dériver
+    des secrets partagés. Le chiffrement symétrique protège ensuite efficacement les données.
+  - Dans une connexion TLS moderne avec certificat, le serveur signe des éléments de la négociation. Les clés de
+    trafic protègent ensuite les requêtes HTTP.
+  - L’asymétrique sert notamment à authentifier les participants et à établir des secrets. Le symétrique prend ensuite
+    le relais pour protéger efficacement les échanges.
+  - Il faut distinguer trois fonctions. Le certificat associe une identité à une clé publique. Une signature permet
+    au serveur de prouver qu’il détient la clé privée correspondante. Dans une négociation TLS 1.3 classique avec
+    échange éphémère, les deux parties calculent un secret commun et en dérivent des clés distinctes pour chaque
+    sens de communication. Un chiffrement authentifié protège alors la confidentialité et l’intégrité des messages.
+- - windows
+  - NTLM
+  - Comment expliquer NTLM et le distinguer de Kerberos ?
+  - NTLM utilise un défi envoyé par le serveur. Le client calcule une réponse à partir du défi et d’un secret lié
+    au compte. Le mot de passe ne circule pas en clair. Kerberos utilise des tickets délivrés par un tiers de confiance.
+  - En domaine, le serveur peut demander au contrôleur de domaine de valider la réponse NTLM.
+  - NTLM repose sur un défi et une réponse calculée à partir du secret du compte. Kerberos utilise un service central
+    qui délivre des tickets pour les services visés.
+  - La négociation commence par le choix des capacités communes. Le serveur fournit ensuite une valeur aléatoire
+    et le client lui renvoie une preuve liée à ce défi. Pour un compte local, la machine peut vérifier la réponse
+    elle-même. Pour un compte de domaine, elle peut déléguer cette vérification au contrôleur de domaine. Cette
+    validation ne détermine pas les droits sur les fichiers.
+- - linux
+  - Permissions
+  - Que signifie le droit d’exécution sur un répertoire ?
+  - Sur un répertoire, ce droit permet de le traverser pour atteindre un nom connu. Le droit de lecture permet d’en
+    lister les entrées. Les permissions du fichier restent distinctes.
+  - Un utilisateur peut ouvrir un fichier dont il connaît le chemin sans pouvoir lister le dossier parent, si les
+    droits nécessaires sont réunis.
+  - Sur un dossier, le droit d’exécution permet de traverser le chemin. La lecture autorise la liste des noms. Ce
+    sont deux permissions distinctes.
+  - Le noyau vérifie la traversée de chaque répertoire du chemin avant d’évaluer l’accès au fichier final. Pour
+    créer ou supprimer une entrée, ce sont surtout les droits d’écriture et de traversée du dossier parent qui comptent.
+    D’autres règles, comme une liste de contrôle d’accès ou le sticky bit, peuvent encore limiter l’opération.
+- - conteneurs
+  - Image et conteneur
+  - Quelle différence fais-tu entre une image et un conteneur ?
+  - L’image décrit le système de fichiers initial et les paramètres de lancement. Le conteneur est une instance
+    de cette image, avec son propre état et une couche inscriptible.
+  - Deux conteneurs issus de la même image peuvent évoluer séparément. Un volume externe peut conserver les données
+    après leur suppression.
+  - Une image sert de modèle. Quand je démarre un conteneur, je crée une instance avec ses propres processus et
+    un espace d’écriture séparé.
+  - Les couches de l’image restent en lecture seule et peuvent être partagées entre plusieurs instances. Les modifications
+    locales sont placées dans une couche propre au conteneur. Un arrêt suivi d’un redémarrage conserve cette couche.
+    La suppression du conteneur la fait disparaître. Pour les données durables, il faut donc prévoir un stockage
+    dont le cycle de vie est indépendant.
+- - reseau
+  - DNS
+  - À quoi sert le TTL d’un enregistrement DNS ?
+  - Il fixe la durée pendant laquelle un résolveur peut garder la réponse en cache. Modifier la zone de référence
+    ne vide pas les caches qui ont déjà reçu une réponse.
+  - Avant une migration, on réduit le TTL assez tôt pour que les anciennes réponses expirent avant la bascule.
+  - Le TTL indique combien de temps une réponse DNS peut rester en cache. Une modification ne se propage donc pas
+    forcément au même instant pour tous les utilisateurs.
+  - Le serveur faisant autorité publie une durée en secondes. Le résolveur qui conserve la réponse décompte cette
+    durée et peut réutiliser sa copie tant qu’elle reste valide. À expiration, une nouvelle demande déclenche normalement
+    une résolution. Deux résolveurs ayant obtenu la réponse à des heures différentes peuvent donc basculer à des
+    instants différents.
+- - active-directory
+  - Stratégies de groupe
+  - Pourquoi deux utilisateurs du même domaine peuvent-ils recevoir des paramètres différents ?
+  - Une GPO contient des paramètres utilisateur et ordinateur. Les liens aux sites, domaines et unités d’organisation
+    déterminent sa portée. Des filtres et la priorité des stratégies affinent le résultat.
+  - Une règle liée à l’unité des postes comptables peut cibler les ordinateurs qui s’y trouvent sans concerner les
+    autres postes.
+  - Une stratégie dépend du périmètre auquel elle est liée, des filtres et de sa priorité. Deux utilisateurs du
+    même domaine peuvent donc avoir des paramètres différents.
+  - On distingue les paramètres ordinateur, généralement appliqués au démarrage, et les paramètres utilisateur,
+    généralement appliqués à l’ouverture de session. Des actualisations ont aussi lieu en arrière-plan. En cas de
+    conflit, il faut regarder l’ordre de traitement et l’héritage. Pour comprendre un écart, je vérifie le résultat
+    effectif sur le poste concerné.
+- - windows
+  - Processus et threads
+  - Qu’est-ce que Windows planifie réellement sur un processeur ?
+  - Le processus regroupe les ressources et l’espace d’adressage. Le thread est une unité d’exécution planifiée
+    par le système. Les threads d’un même processus partagent sa mémoire.
+  - Une application peut garder son interface réactive en confiant une opération longue à un autre thread.
+  - Windows planifie les threads. Le processus fournit les ressources communes, tandis que chaque thread possède
+    son propre contexte d’exécution.
+  - Chaque thread dispose notamment de sa pile et de l’état de ses registres. Le planificateur choisit parmi les
+    threads prêts à s’exécuter selon les priorités et les processeurs disponibles. Un thread bloqué sur une entrée-sortie
+    peut laisser la place à un autre. Le partage de mémoire impose de synchroniser les accès concurrents aux données
+    modifiables.
+- - cryptographie
+  - Signature numérique
+  - Signer un document le rend-il confidentiel ?
+  - La clé privée sert à signer. La clé publique permet de vérifier la signature et l’intégrité du contenu signé.
+    Pour attribuer la signature à une personne, il faut aussi établir le lien entre cette personne et la clé.
+  - Un éditeur peut publier un logiciel lisible par tous et permettre à chacun de vérifier son origine.
+  - Une signature permet de vérifier l’origine et l’intégrité du document si la clé de vérification est fiable.
+    Il faut le chiffrer séparément pour en protéger la lecture.
+  - Le destinataire vérifie d’abord à qui appartient la clé publique, par exemple grâce à une chaîne de certificats
+    de confiance. Il vérifie ensuite la signature sur le contenu reçu. Toute modification du contenu couvert invalide
+    cette vérification. La validité technique de la signature ne garantit ni la véracité du document, ni l’innocuité
+    d’un programme signé.
+- - infrastructure
+  - Sauvegarde
+  - Comment distinguer RPO et RTO pendant une reprise ?
+  - Le RPO décrit la perte de données maximale acceptable exprimée en temps. Le RTO décrit le délai visé pour rétablir
+    le service après une interruption.
+  - Un RPO de quinze minutes et un RTO de deux heures imposent de limiter la perte à quinze minutes de données et
+    de rétablir le service en deux heures.
+  - Le RPO mesure combien de données on accepte de perdre dans le temps. Le RTO mesure combien de temps le service
+    peut rester indisponible.
+  - On traduit ces objectifs en choix opérationnels. Le premier oriente la fréquence des sauvegardes et de la réplication.
+    Le second tient compte du temps de détection, de décision, de restauration et de validation côté métier. Un
+    test de reprise chronométré permet de vérifier que la copie restaurée est assez récente et que le service fonctionne
+    réellement.
+- - detection
+  - Journaux
+  - Pourquoi synchroniser les horloges avant de corréler des événements ?
+  - Un même échange produit des traces sur plusieurs machines. Un décalage d’horloge peut inverser la chronologie
+    apparente. Il faut aussi distinguer l’heure de l’événement de celle de son ingestion.
+  - Un serveur qui avance de deux minutes peut faire apparaître une connexion après la réponse qu’elle a déclenchée.
+  - Je synchronise les horloges pour reconstruire les événements dans le bon ordre et je distingue l’heure de production
+    de l’heure de collecte.
+  - Les machines peuvent enregistrer des dates locales dans des fuseaux différents. Je normalise les horodatages
+    en UTC tout en conservant la valeur originale et le fuseau. La collecte peut être retardée par une file ou une
+    coupure réseau. Pour relier deux traces, je croise donc l’heure avec un identifiant de session ou de requête.
+- - reseau
+  - TCP et UDP
+  - Quand choisirais-tu UDP pour une application temps réel ?
+  - TCP fournit un flux ordonné avec retransmission. UDP transporte des datagrammes sans garantie de livraison ni
+    d’ordre. L’application choisit comment gérer les pertes.
+  - En visioconférence, une trame audio devenue trop ancienne peut être moins utile que la suivante.
+  - TCP fournit un flux ordonné et fiable. UDP laisse à l’application le choix de traiter les pertes, ce qui convient
+    à certains échanges sensibles à la latence.
+  - TCP numérote les octets et retransmet les données manquantes. Une perte peut donc retarder la remise des octets
+    suivants à l’application. Avec UDP, chaque datagramme est indépendant. Un protocole applicatif peut ajouter
+    un numéro de séquence, une correction des pertes ou une retransmission ciblée. Le choix dépend du coût d’un
+    retard par rapport à celui d’une perte.
+- - linux
+  - Système de fichiers
+  - Pourquoi distinguer les répertoires /etc et /var ?
+  - Le premier regroupe la configuration du système. Le second accueille des données qui évoluent en fonctionnement,
+    comme des journaux, des caches et des files d’attente.
+  - Pour un service en erreur, je compare sa configuration dans /etc aux événements qu’il a enregistrés dans ses
+    journaux.
+  - Je consulte /etc pour la configuration du système et /var pour les données qui évoluent pendant son fonctionnement,
+    notamment les journaux.
+  - Cette séparation aide à identifier la cause d’un dysfonctionnement. Un fichier de configuration décrit le comportement
+    attendu, alors que les traces renseignent sur ce qui s’est réellement produit. Selon le service, les événements
+    peuvent aussi se trouver dans le journal système. Je vérifie enfin que la configuration modifiée a bien été
+    rechargée.
+- - windows
+  - Droits effectifs
+  - Quelle différence entre authentification et autorisation ?
+  - L’authentification vérifie une identité. L’autorisation décide si cette identité peut réaliser une opération
+    sur une ressource en tenant compte de ses droits.
+  - Une session Windows ouverte avec succès peut donner accès à un dossier en lecture seule.
+  - L’authentification établit qui je suis. L’autorisation décide ensuite de ce que je peux faire sur la ressource
+    demandée.
+  - Sous Windows, le jeton d’accès contient notamment les identifiants de sécurité de l’utilisateur et de ses groupes.
+    Pour ouvrir un fichier, le système compare les droits demandés aux entrées de contrôle d’accès. Sur un partage
+    distant, les permissions du partage et celles du système de fichiers interviennent toutes les deux.
+- - conteneurs
+  - Isolation
+  - Pourquoi distingue-t-on les espaces de noms Linux des groupes de contrôle ?
+  - Les espaces de noms séparent ce que les processus voient, comme les interfaces réseau ou les identifiants de
+    processus. Les groupes de contrôle comptabilisent et limitent certaines ressources.
+  - Un conteneur peut disposer de sa propre vue réseau tout en ayant une limite de mémoire imposée par l’hôte.
+  - Les espaces de noms déterminent ce qu’un processus voit. Les groupes de contrôle mesurent ou limitent les ressources
+    qu’il peut consommer.
+  - Un espace de noms peut donner à un processus sa propre vue des montages, du réseau ou des identifiants de processus.
+    Les groupes de contrôle organisent les processus en une hiérarchie et répartissent des ressources comme le temps
+    processeur ou la mémoire. Ces mécanismes sont complémentaires et reposent sur le même noyau hôte.
+- - hardening
+  - Moindre privilège
+  - Comment appliquer le moindre privilège à un service ?
+  - On identifie les opérations nécessaires, on choisit une identité dédiée et on accorde les droits utiles sur
+    les ressources concernées. On vérifie ensuite le fonctionnement et on révise les droits dans le temps.
+  - Un service de consultation peut disposer du droit de lecture sur ses données sans avoir le droit de les modifier.
+  - J’accorde à chaque service une identité dédiée et les seuls droits nécessaires à sa mission. Je vérifie régulièrement
+    qu’ils restent justifiés.
+  - Je distingue la lecture de la configuration, l’écriture des journaux et l’accès aux données métier. Pour chaque
+    besoin, je précise la ressource, l’action et la durée. Après validation du fonctionnement normal, je vérifie
+    aussi qu’une opération hors périmètre reste refusée. Une évolution du service peut permettre de retirer d’anciens
+    droits.
+- - forensic
+  - Mémoire vive
+  - Pourquoi la mémoire vive et le disque donnent-ils deux visions différentes d’une machine ?
+  - La mémoire reflète une partie de l’état courant, notamment les processus et les connexions. Le disque conserve
+    les fichiers et les traces qui ont été écrites. L’arrêt fait perdre des données volatiles.
+  - Une application ouverte avec un document non enregistré illustre la différence entre état en mémoire et dernière
+    version écrite.
+  - La mémoire montre surtout l’état en cours. Le disque conserve ce qui a été écrit. Les deux sources se complètent
+    pour comprendre l’activité d’une machine.
+  - Une modification peut exister dans un tampon mémoire avant son enregistrement sur disque. Inversement, des fichiers
+    conservés sur le disque peuvent être absents de la mémoire si aucune application ne les utilise. Pour interpréter
+    une différence, je précise l’instant de chaque observation et je tiens compte des écritures différées du système.
+- - reseau
+  - DHCP
+  - Comment un poste neuf obtient-il sa première configuration IPv4 ?
+  - Le client diffuse une demande de découverte. Un serveur lui propose une configuration. Le client demande l’offre
+    choisie et le serveur confirme le bail.
+  - Si plusieurs VLAN partagent un serveur, un relais DHCP transmet les demandes entre chaque réseau et le serveur.
+  - Le poste découvre un serveur DHCP, reçoit une offre, la demande puis obtient une confirmation. Il dispose alors
+    d’une adresse pour une durée limitée.
+  - Le bail contient notamment l’adresse IP et sa durée. Les options peuvent fournir le masque, la passerelle et
+    les résolveurs DNS. Avant expiration, le client tente de renouveler son bail. Sans réponse, il élargit sa demande
+    aux autres serveurs disponibles. Une adresse configurée ne suffit donc pas à garantir que la résolution de noms
+    fonctionne.
+- - windows
+  - Services Windows
+  - Pourquoi une application fonctionne-t-elle en session utilisateur mais échoue-t-elle comme service ?
+  - Un service s’exécute dans le contexte du compte configuré par le gestionnaire de services. Ses droits, son environnement
+    et son accès au réseau peuvent différer de ceux de la personne connectée.
+  - Un lecteur réseau monté dans la session de l’utilisateur peut être absent du contexte du service. Un chemin
+    réseau explicite permet de tester les droits de la bonne identité.
+  - Je vérifie d’abord le compte du service, ses permissions et les ressources disponibles dans son contexte, puis
+    les journaux de démarrage.
+  - Je sépare les problèmes de lancement des problèmes d’accès après démarrage. Je vérifie les dépendances, les
+    chemins absolus, le répertoire de travail et les autorisations sur les fichiers. J’examine ensuite les événements
+    du gestionnaire de services et les journaux applicatifs pour retrouver l’étape exacte qui échoue.
+- - linux
+  - Liens Linux
+  - Que devient un lien si on supprime le fichier d’origine ?
+  - Un lien physique associe un nom à un inode existant. Un lien symbolique contient un chemin qui est résolu lors
+    de l’accès.
+  - Deux noms physiques d’un même fichier voient les mêmes modifications. Remplacer le fichier par un nouvel inode
+    peut en revanche les dissocier.
+  - Un lien physique continue de pointer vers les données. Un lien symbolique devient cassé si le chemin cible disparaît.
+  - La suppression d’un nom réduit le compteur de liens physiques. Les données restent accessibles tant qu’un autre
+    nom les référence ou qu’un processus garde le fichier ouvert. Un lien symbolique ne contribue pas au compteur
+    de sa cible. Il peut aussi traverser les systèmes de fichiers, contrairement au lien physique ordinaire.
+- - infrastructure
+  - Disponibilité
+  - Pourquoi une réplique ne remplace-t-elle pas une sauvegarde ?
+  - La réplication maintient une seconde copie opérationnelle pour reprendre le service. Une sauvegarde conserve
+    un état antérieur que l’on pourra restaurer.
+  - Après une suppression accidentelle, la réplique peut déjà avoir perdu la donnée. Une sauvegarde antérieure permet
+    de la retrouver.
+  - La réplique réduit l’interruption lors d’une panne. La sauvegarde me permet de revenir avant une erreur qui
+    aurait été répliquée.
+  - La réplication synchrone attend une confirmation de la cible, tandis que la réplication asynchrone peut introduire
+    un décalage. Dans les deux cas, les changements légitimes comme les erreurs peuvent être propagés. Il faut donc
+    définir une rétention, protéger les copies et tester la restauration au niveau de l’application.
+- - active-directory
+  - Groupes AD
+  - Pourquoi attribuer les droits à des groupes plutôt que directement aux utilisateurs ?
+  - Un groupe traduit un rôle ou une autorisation. Il permet de modifier les membres sans réécrire les droits sur
+    chaque ressource.
+  - Une personne qui rejoint la comptabilité peut hériter des accès du service par son appartenance à un groupe
+    métier.
+  - Je regroupe les personnes par rôle et j’attribue les droits aux groupes d’accès. Les changements de poste deviennent
+    plus simples à gérer et à auditer.
+  - Dans un domaine, le modèle AGDLP relie comptes, groupes globaux, groupes locaux de domaine puis permissions.
+    Les groupes globaux portent les rôles métier. Les groupes locaux de domaine regroupent les bénéficiaires d’un
+    droit sur une ressource précise. Il faut aussi contrôler les appartenances imbriquées lors des revues d’accès.
+- - detection
+  - Faux positifs
+  - Quelle différence entre un faux positif et une activité légitime correctement détectée ?
+  - Tout dépend du comportement précis que la règle affirme reconnaître. Une action autorisée peut satisfaire les
+    conditions techniques sans constituer un incident.
+  - Une sauvegarde planifiée peut entraîner une forte lecture de fichiers. Le volume est réel, mais son interprétation
+    dépend du contexte.
+  - Je compare le signal à ce que la règle est censée prouver. Une alerte exacte peut correspondre à une opération
+    normale et autorisée.
+  - Je vérifie le compte, la machine, l’horaire et les changements planifiés. Si la règle décrit correctement l’événement,
+    je documente le contexte qui explique sa légitimité. Si elle prétend identifier un incident absent, j’examine
+    les critères qui ont conduit à cette conclusion et je mesure l’effet de toute modification sur les cas connus.
+- - cryptographie
+  - Empreinte et intégrité
+  - Une empreinte publiée à côté d’un fichier suffit-elle à prouver son origine ?
+  - Une empreinte permet de comparer un contenu à une valeur attendue. La confiance dépend de la manière dont cette
+    valeur a été obtenue.
+  - Un éditeur peut signer son manifeste de téléchargement. Je vérifie sa signature avec une clé de confiance avant
+    de comparer les empreintes.
+  - Je peux vérifier que le fichier correspond à une empreinte, mais je dois aussi pouvoir faire confiance à la
+    source de cette empreinte.
+  - Je sépare l’intégrité du fichier et l’authenticité de la référence. Une comparaison détecte une différence,
+    sans en expliquer la cause. Une signature vérifiable ou un canal indépendant de confiance permet de rattacher
+    la valeur attendue à son émetteur. Il reste à vérifier la version et la plateforme du fichier.
+- - reseau
+  - VLAN
+  - Deux machines branchées au même commutateur sont-elles forcément voisines sur le réseau ?
+  - Un commutateur peut séparer ses ports en plusieurs réseaux logiques de niveau deux. Chaque VLAN forme un domaine
+    de diffusion distinct.
+  - Deux postes du même étage, l’un dans le VLAN invité et l’autre dans le VLAN interne, peuvent être raccordés
+    au même équipement sans partager les diffusions ARP.
+  - Un même commutateur peut héberger plusieurs VLAN. Pour passer de l’un à l’autre, il faut du routage et des règles
+    qui autorisent le trafic.
+  - Un port d’accès rattache généralement un équipement à un seul VLAN. Un lien de transport peut acheminer plusieurs
+    VLAN avec des étiquettes 802.1Q. Un routeur ou un commutateur de niveau trois assure la communication entre
+    sous-réseaux. Le découpage doit être complété par des règles de filtrage adaptées.
+- - windows
+  - Mémoire virtuelle
+  - Pourquoi un processus peut-il réserver plus de mémoire qu’il n’en occupe en RAM ?
+  - L’espace d’adressage virtuel permet de réserver des plages sans rendre toutes leurs pages résidentes en mémoire
+    physique.
+  - Un programme peut réserver un grand tampon puis n’utiliser que quelques pages. Sa taille virtuelle et son occupation
+    physique seront alors très différentes.
+  - La réservation concerne des adresses virtuelles. Seules certaines pages doivent être présentes en RAM à un instant
+    donné.
+  - Je distingue l’espace réservé, la mémoire engagée et le jeu de travail. L’engagement correspond à une garantie
+    de stockage par le système. Le jeu de travail regroupe les pages actuellement résidentes pour le processus.
+    Un défaut de page peut être résolu en mémoire sans forcément provoquer une lecture sur disque.
+- - conteneurs
+  - Persistance
+  - Quand choisir un volume plutôt que la couche d’écriture du conteneur ?
+  - La couche inscriptible appartient à l’instance. Les données qui doivent survivre au remplacement de cette instance
+    ont besoin d’un stockage indépendant.
+  - Lors d’une mise à jour, la nouvelle instance d’une base de données peut retrouver les fichiers d’un volume existant
+    si le format reste compatible.
+  - Je garde les fichiers temporaires dans le conteneur et je place les données durables dans un volume sauvegardé
+    séparément.
+  - Un volume géré simplifie le rattachement aux conteneurs successifs. Un montage de dossier donne un contrôle
+    direct sur un chemin de l’hôte. Dans les deux cas, je vérifie le propriétaire, les permissions et la cohérence
+    des données au moment de la copie. Le montage seul ne fournit aucune sauvegarde.
+- - linux
+  - Espace disque
+  - Pourquoi un disque reste-t-il plein après la suppression d’un gros journal ?
+  - La suppression retire un nom du répertoire. Si un processus garde le fichier ouvert, le système conserve ses
+    données jusqu’à la fermeture du dernier descripteur, sous réserve qu’il ne reste aucun lien physique.
+  - Un service peut continuer à écrire dans l’ancien journal après une rotation. La réouverture des journaux par
+    le service libère alors le fichier devenu invisible.
+  - Je recherche un fichier supprimé mais encore ouvert. Il ne figure plus dans le répertoire, pourtant ses blocs
+    occupent toujours le système de fichiers.
+  - La mesure globale du système de fichiers et la somme des fichiers visibles peuvent donc diverger. Je vérifie
+    également les points de montage, les instantanés et les blocs réservés. Si un processus tient encore un journal
+    ouvert, je privilégie la procédure de réouverture prévue par le service.
+- - infrastructure
+  - Répartition de charge
+  - Comment éviter d’envoyer des requêtes à une instance qui répond mal ?
+  - Un répartiteur de charge sélectionne des instances disponibles en fonction d’une politique de distribution et
+    de contrôles de santé.
+  - Une application peut accepter une connexion réseau tout en étant incapable de traiter une requête parce que
+    son initialisation est incomplète.
+  - Je configure un contrôle de disponibilité représentatif du service et des seuils pour retirer puis réintégrer
+    les instances sans oscillation.
+  - Un contrôle TCP vérifie surtout qu’une connexion est possible. Un contrôle HTTP peut vérifier une réponse applicative,
+    son statut et son délai. Je distingue la vitalité du processus de sa capacité à recevoir du trafic. Des délais
+    et plusieurs échecs consécutifs limitent les retraits injustifiés lors de ralentissements passagers.

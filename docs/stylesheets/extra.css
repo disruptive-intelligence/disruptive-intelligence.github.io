@@ -1793,3 +1793,17 @@ body[data-md-color-scheme="default"]::after {
 .md-typeset .kw-drill details { margin-bottom: 0; font-size: .8rem; }
 .md-typeset .kw-rating { padding: .7rem 0; }
 .md-typeset .kw-study progress { accent-color: var(--kw-link); width: 7rem; }
+.md-typeset .kw-journal select {
+  max-width: 100%; padding: .3rem .6rem; color: var(--kw-link);
+  background: var(--kw-soft); border: 1px solid var(--kw-line);
+  border-radius: .4rem; font: inherit; font-size: .75rem; cursor: pointer;
+}
+.md-typeset .kw-journal strong { margin-right: .25rem; }
+.md-typeset .kw-journal a { margin-left: auto; }
+.md-typeset a.kw-daily-link {
+  display: block; width: fit-content; margin: 1.4rem 0 0 auto; padding: .3rem 0;
+  background: none; border: 0; font-size: .76rem; text-decoration: underline;
+  text-underline-offset: .2rem;
+}
+.md-typeset .kw-drill details + details { margin-top: .5rem; }
+.md-typeset .kw-drill details + details summary { background-color: var(--kw-soft); }

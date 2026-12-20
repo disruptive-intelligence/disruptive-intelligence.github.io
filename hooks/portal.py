@@ -1179,13 +1179,12 @@ def resources_carousel(themes, src):
 def journal_player(src, from_src):
     if src != STATE.get("journal"):
         return ""
-    tracks = []
+    tracks, chapters = [], ""
     for audio in STATE["audio"]:
         path = posixpath.relpath(f"audio/{audio.name}", url_of(from_src) or ".")
-        title = "Écouter l’essentiel"
-        chapters = ""
+        title = "L’essentiel"
         if audio.stem.endswith("-long"):
-            title = "Version longue · 20 sujets et leurs enjeux"
+            title = "Version longue"
             marks = audio.with_suffix(".txt")
             times = marks.read_text(encoding="ascii").split() if marks.exists() else []
             if len(times) == 4 and all(re.fullmatch(r"\d+(?:\.\d+)?", t) for t in times):
@@ -1193,12 +1192,17 @@ def journal_player(src, from_src):
                 chapters = '<div class="kw-chapters" hidden>' + "".join(
                     f'<button type="button" data-seek="{t}">{label}</button>'
                     for label, t in zip(labels, times)) + "</div>"
-        tracks.append(f'<div class="kw-journal"><strong>{title}</strong>'
-                      f'<a download href="{path}" aria-label="Télécharger le MP3 · {title}">Télécharger le MP3</a>'
-                      f'<audio controls preload="metadata" aria-label="{title}" src="{path}"></audio>'
-                      f'{chapters}</div>')
-    return ('<div class="kw-audio">' + "".join(tracks)
-            + '<small>Journal audio · Voix de synthèse Estelle · Kyutai</small></div>')
+        tracks.append((path, title))
+    path, title = tracks[0]
+    picker = esc(title)
+    if len(tracks) > 1:
+        picker = ('<select aria-label="Format du journal">' + "".join(
+            f'<option value="{url}">{label}</option>' for url, label in tracks)
+            + '</select>')
+    return (f'<div class="kw-audio"><div class="kw-journal"><strong>Journal audio</strong>{picker}'
+            f'<a download href="{path}">Télécharger le MP3</a>'
+            f'<audio controls preload="metadata" aria-label="{title}" src="{path}"></audio>'
+            f'{chapters}</div><small>Voix de synthèse Estelle · Kyutai</small></div>')
 
 
 def essentiel_block(it, from_src):
@@ -1208,7 +1212,7 @@ def essentiel_block(it, from_src):
     lis = "".join(f"<li>{esc(re.sub(r'[*`]', '', x))}</li>" for x in it["essentiel"])
     return (f'<div class="kw-essentiel"><p class="kw-essentiel__title">L\'essentiel du {it["date"].day} '
             f'{short_month(it["date"])} <a href="{href(from_src, it["src"])}">lire le brief →</a></p>'
-            f'{journal_player(it["src"], from_src)}<ul>{lis}</ul></div>{daily_link(from_src)}')
+            f'{journal_player(it["src"], from_src)}<ul>{lis}</ul></div>')
 
 
 NEWS_SRC = "nouveautes.md"
@@ -1438,6 +1442,7 @@ hide:
 {section_bar("Bibliothèque & cheat sheets")}
 <div class="kw-wiki">{wiki_cards}</div>
 {section_bar("Quoi de neuf", more=("Tout voir →", "nouveautes/")) + '<ul class="kw-news kw-news--home">' + "".join(news_line(n, src) for n in news) + "</ul>" if news else ""}
+{daily_link(src)}
 """
 
 
@@ -2563,11 +2568,11 @@ hide:
   - footer
 ---
 {lib_masthead(src, len(all_notes))}
-{daily_link(src)}
 {library_box(src)}<div class="kw-bv-fallback">{home_sommaire(library, src, recent)}</div>
 {section_bar("S'entraîner et réviser")}{lib_practice(src)}
 
 <span class="kw-muted">Les liens externes sélectionnés (outils, sites, lectures) sont dans [🧭 Ressources]({posixpath.relpath(RESSOURCES_SRC, "library")}).</span>
+{daily_link(src)}
 """
 
 
@@ -3174,48 +3179,29 @@ DAILY = f"{REVISION_DIR}/du-jour.md"
 def daily_link(src):
     if not STATE.get("daily"):
         return ""
-    return (f'<a class="kw-daily-link" href="{href(src, DAILY)}">'
-            '<strong>Révision du jour</strong><span>5 min · Deux notions et un entretien →</span></a>')
+    return f'<a class="kw-daily-link" href="{href(src, DAILY)}">Révision du jour · 6 questions →</a>'
 
 
 def daily_session(docs, cards, revisions, day):
-    """Un tour des fiches en neuf jours. Les questions suivent leur propre rotation."""
-    offset = (day - date(2026, 12, 20)).days
-    pair = [cards[(2 * offset + i) % len(cards)] for i in range(2)]
-    pool = []
-    for r in revisions:
-        body = (docs / r["src"]).read_text(encoding="utf-8")
-        for q, a in re.findall(r"^- \*\*Question :(?:\*\*)? (.+)\n +(?:- )?\*\*Réponse type :\*\* (.+)$", body, re.M):
-            if 25 <= len(a.split()) <= 135 and not re.search(r"https?://|<|>\s*<", q + a):
-                pool.append((r["src"], q.removesuffix("**"), a))
-    if not pool:
-        return None
-    pool.sort(key=lambda t: hashlib.sha256(t[1].encode()).digest())
-    excluded = {c[0] for c in pair}
-    for i in range(len(pool)):
-        src, question, answer = pool[(offset + i * 7) % len(pool)]
-        if Path(src).stem not in excluded:
-            break
+    """Six notions par jour, avec une rotation des groupes à chaque cycle."""
+    cycle, slot = divmod((day - date(2026, 12, 20)).days, len(cards) // 6)
+    selected = [cards[6 * ((slot + cycle * (i % 3)) % (len(cards) // 6)) + i] for i in range(6)]
     stamp = day.isoformat()
-    blocks = []
-    for n, (slug, title, prompt, explanation, example) in enumerate(pair, 1):
+    parts = [f"# Révision du jour\n\n{day:%d/%m/%Y} · 6 questions · 5 minutes à l’oral, puis approfondis à ton rythme.",
+             f'<div class="kw-study" data-day="{stamp}"><progress max="6" value="0"></progress>'
+             '<span role="status">0 sur 6</span></div>']
+    for n, (slug, title, prompt, explanation, example, oral, detail) in enumerate(selected, 1):
         source = f"{REVISION_DIR}/{slug}.md"
         if title == "NTLM":
             source = "library/it/active-directory/active-directory/02-partie-ii-authentification/02-chapitre-5-ntlm-le-protocole-herite-qui-refuse-de.md"
-        blocks.append((f"0{n} · {title}", prompt, explanation, example, source))
-    blocks.append(("03 · En entretien", question.replace("\x60", ""), re.sub(r"[*\x60]", "", answer), "", src))
-    parts = [f"# Révision du jour\n\n{day:%d/%m/%Y} · 5 minutes · Réponds à voix haute avant de lire la correction.",
-             f'<div class="kw-study" data-day="{stamp}"><progress max="3" value="0"></progress>'
-             '<span role="status">0 sur 3</span></div>']
-    for n, (label, question, answer, example, src) in enumerate(blocks):
-        extra = f'<p><strong>En pratique</strong> · {esc(example)}</p>' if example else ""
-        hint = "90 secondes" if n < 2 else "2 minutes · Réponds en 45 secondes, puis compare."
-        parts.append(f'<section class="kw-drill"><small>{hint}</small><h2>{esc(label)}</h2>'
-                     f'<p>{esc(question)}</p><details><summary>Voir la réponse</summary>'
-                     f'<p>{esc(answer)}</p>{extra}<a href="{href(DAILY, src)}">Approfondir dans la bibliothèque →</a>'
-                     f'<div class="kw-rating" hidden><button type="button">Acquis</button>'
-                     f'<button type="button">À revoir</button></div></details></section>')
-    parts.append(f'<a href="{href(DAILY, REVISION_INDEX)}">Toutes les questions d’entretien →</a>')
+        parts.append(f'<section class="kw-drill"><h2>{n:02} · {esc(title)}</h2><p>{esc(prompt)}</p>'
+                     f'<details><summary>Réponse orale</summary><p>{esc(oral)}</p></details>'
+                     f'<details><summary>Réponse détaillée</summary><p>{esc(explanation)}</p>'
+                     f'<p>{esc(detail)}</p><p><strong>En pratique</strong> · {esc(example)}</p>'
+                     f'<a href="{href(DAILY, source)}">Approfondir dans la bibliothèque →</a></details>'
+                     '<div class="kw-rating" hidden><button type="button">Acquis</button>'
+                     '<button type="button">À revoir</button></div></section>')
+    parts.append(f'<a href="{href(DAILY, REVISION_INDEX)}">Toutes les révisions →</a>')
     return DAILY, "\n\n".join(parts)
 
 
@@ -3268,12 +3254,11 @@ def page_revision_index():
             f'<span class="kw-note-meta">{r["questions"]} questions</span></li>' for r in lst) + "</ul>\n"
     return REVISION_INDEX, f"""# 📝 Révision
 
-{daily_link(REVISION_INDEX)}
-
 Les questions types d'entretien de mes cours, avec une réponse courte à savoir dire à voix haute.
 Elles restent écrites dans les cours (annexe « Questions types d'entretien ») et sont regroupées ici par
 domaine ; chaque page renvoie au cours d'origine.
-{body}"""
+{body}
+{daily_link(REVISION_INDEX)}"""
 
 
 def decorate_revision(markdown, page):
@@ -4597,7 +4582,7 @@ def decorate_page(markdown, page, config):
         body = decorate_brief(markdown, src)
         player = journal_player(src, src)
         if player:
-            player += daily_link(src)
+            body += "\n\n" + daily_link(src)
         return re.sub(r"^# .+$", lambda m: m[0] + "\n\n" + player, body, count=1, flags=re.M) if player else body
     if re.fullmatch(r"(analyses|dossiers)/[^/]+\.md", src) and page.meta.get("kind") in ("analysis", "dossier"):
         return decorate_document(markdown, page)

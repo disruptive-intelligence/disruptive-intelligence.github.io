@@ -154,9 +154,12 @@ c’est important » dans l’ordre du brief. Il écrit un second MP3 et les qua
 de navigation. Les deux formats ont des caches Actions distincts. Un brief incomplet
 peut conserver sa version courte même si la génération longue est ignorée.
 
-À chaque construction du site, `library/revision/du-jour/` propose deux fiches de
-`data/revision-jour.yml` et une question extraite des pages de révision. La date de
-Paris détermine la sélection. Les dix-huit fiches reviennent après neuf jours et
-les questions suivent une rotation distincte. Ajouter les fiches par paires, avec
-le nom de la rubrique, la notion, la question, la réponse et un exemple concret.
-Les boutons de bilan conservent uniquement la dernière séance dans le navigateur.
+Le lecteur unique conserve la position de chaque format pendant la visite et adapte le
+lien de téléchargement. Les chapitres sont affichés uniquement sur la version longue.
+
+La page `library/revision/du-jour/` propose six questions selon la date de Paris.
+Les trente fiches de `data/revision-jour.yml` reviennent par cycles de cinq jours,
+avec une nouvelle combinaison à chaque cycle. Les pages de questions par rubrique
+restent disponibles séparément. Ajouter les fiches par six, dans cet ordre de champs :
+rubrique, notion, question, explication, exemple, réponse orale et approfondissement.
+Le navigateur conserve uniquement le bilan de la dernière séance.
