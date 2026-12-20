@@ -1,0 +1,114 @@
+name: Journal OmniVoice
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/veille/*/*/*.md'
+      - 'data/omnivoice/**'
+      - 'scripts/journal.py'
+      - 'scripts/omnivoice.py'
+      - 'scripts/installer-omnivoice.sh'
+      - '.github/workflows/journal.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '35 7 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: journal-omnivoice
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-26.04
+    outputs:
+      brief: ${{ steps.edition.outputs.brief }}
+      key: ${{ steps.edition.outputs.key }}
+      cached: ${{ steps.audio.outputs.cache-hit }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: edition
+        run: |
+          brief=$(git ls-files 'docs/veille/????/??/????-??-??.md' | sort | tail -1)
+          test -f "$brief"
+          echo "brief=$brief" >> "$GITHUB_OUTPUT"
+          echo "key=$(sha256sum "$brief" scripts/journal.py scripts/omnivoice.py scripts/installer-omnivoice.sh data/omnivoice/* | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: audio
+        with:
+          path: .cache/louis
+          key: louis-v1-${{ steps.edition.outputs.key }}
+          lookup-only: true
+      - uses: actions/cache@v4
+        if: steps.audio.outputs.cache-hit != 'true'
+        id: models
+        with:
+          key: omni-linux-${{ hashFiles('scripts/installer-omnivoice.sh') }}
+          path: .cache/omni
+      - if: steps.audio.outputs.cache-hit != 'true' && steps.models.outputs.cache-hit != 'true'
+        run: bash scripts/installer-omnivoice.sh
+      - if: steps.audio.outputs.cache-hit != 'true'
+        run: |
+          bin="$PWD/.cache/omni/opt/VoiceStudio/resources/bin"
+          LD_LIBRARY_PATH="$bin" "$bin/omnivoice-tts-linux-x86_64" --help
+
+  voix:
+    needs: prepare
+    if: needs.prepare.outputs.cached != 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          key: omni-linux-${{ hashFiles('scripts/installer-omnivoice.sh') }}
+          path: .cache/omni
+          fail-on-cache-miss: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Synthèse des passages
+        env:
+          BRIEF: ${{ needs.prepare.outputs.brief }}
+        run: |
+          pip install PyYAML==6.0.3
+          bin="$PWD/.cache/omni/opt/VoiceStudio/resources/bin"
+          export LD_LIBRARY_PATH="$bin"
+          python scripts/omnivoice.py "$BRIEF" --part ${{ matrix.part }} --engine "$bin/omnivoice-tts-linux-x86_64"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: segment-${{ matrix.part }}
+          path: segments/*.wav
+          if-no-files-found: error
+          retention-days: 1
+
+  assemble:
+    needs: [prepare, voix]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: segment-*
+          merge-multiple: true
+          path: segments
+      - name: Normalisation et chapitres
+        env:
+          BRIEF: ${{ needs.prepare.outputs.brief }}
+        run: |
+          pip install PyYAML==6.0.3 imageio-ffmpeg==0.6.0
+          python scripts/omnivoice.py "$BRIEF" --ffmpeg "$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')"
+      - uses: actions/cache/save@v4
+        with:
+          path: .cache/louis
+          key: louis-v1-${{ needs.prepare.outputs.key }}
