@@ -16,10 +16,10 @@ def render(line, output, engine, models):
     subprocess.run([
         engine, "--model", models / "omnivoice-base-Q8_0.gguf",
         "--codec", models / "omnivoice-tokenizer-Q8_0.gguf",
-        "--lang", "French", "--seed", "42", "--steps", "32",
+        "--lang", "French", "--seed", "42", "--steps", "12",
         "--ref-wav", VOICE / "louis.wav", "--ref-text", VOICE / "louis.txt",
         "-o", output,
-    ], input=line.encode("utf8"), check=True, timeout=600)
+    ], input=line.encode("utf8"), check=True, timeout=1200)
 
 
 def assemble(files, dest, ffmpeg):
