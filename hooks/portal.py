@@ -1202,7 +1202,7 @@ def journal_player(src, from_src):
     return (f'<div class="kw-audio"><div class="kw-journal"><strong>Journal audio</strong>{picker}'
             f'<a download href="{path}">Télécharger le MP3</a>'
             f'<audio controls preload="metadata" aria-label="{title}" src="{path}"></audio>'
-            f'{chapters}</div><small>Voix de synthèse Estelle · Kyutai</small></div>')
+            f'{chapters}</div><small>Voix de synthèse masculine · OmniVoice</small></div>')
 
 
 def essentiel_block(it, from_src):
@@ -4459,7 +4459,7 @@ def on_config(config):
     STATE["journal"] = None
     if items["veille"]:
         latest = items["veille"][0]["src"]
-        paths = [root / ".cache" / "journal" / (Path(latest).stem + suffix)
+        paths = [root / ".cache" / "louis" / (Path(latest).stem + "-louis" + suffix)
                  for suffix in (".mp3", "-long.mp3")]
         STATE["audio"] = [p for p in paths if p.is_file() and p.stat().st_size]
         if STATE["audio"]:
@@ -4581,7 +4581,7 @@ def decorate_page(markdown, page, config):
     if src.startswith("veille/") and re.match(r"veille/\d{4}/\d{2}/", src):
         body = decorate_brief(markdown, src)
         player = journal_player(src, src)
-        if player:
+        if src == STATE["items"]["veille"][0]["src"]:
             body += "\n\n" + daily_link(src)
         return re.sub(r"^# .+$", lambda m: m[0] + "\n\n" + player, body, count=1, flags=re.M) if player else body
     if re.fullmatch(r"(analyses|dossiers)/[^/]+\.md", src) and page.meta.get("kind") in ("analysis", "dossier"):

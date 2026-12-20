@@ -5,6 +5,10 @@ name: Deploy portal
 on:
   push:
     branches: [main]
+  workflow_run:
+    workflows: ["Journal OmniVoice"]
+    branches: [main]
+    types: [completed]
   workflow_dispatch:        # bouton "Run workflow" pour relancer à la main
   schedule:                 # veille vulnérabilités : flux relus (CERT-FR, CERT Santé, KEV…) — 6 h 15, 9 h 15, 12 h 15, 15 h 15 et 18 h 15 heure d'hiver
     - cron: "15 5,8,11,14,17 * * *"
@@ -20,6 +24,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -44,62 +49,20 @@ jobs:
           brief=$(git ls-files 'docs/veille/????/??/????-??-??.md' | sort | tail -1)
           test -f "$brief"
           echo "brief=$brief" >> "$GITHUB_OUTPUT"
-          echo "day=$(basename "$brief" .md)" >> "$GITHUB_OUTPUT"
-          echo "key=$(sha256sum "$brief" scripts/journal.py | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          echo "key=$(sha256sum "$brief" scripts/journal.py scripts/omnivoice.py scripts/installer-omnivoice.sh data/omnivoice/* | sha256sum | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
 
-      - name: Réutiliser le journal de cette édition
+      - name: Récupérer les deux pistes OmniVoice du brief exact
+        id: audio
         if: steps.edition.outputs.key != ''
-        id: journal
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         continue-on-error: true
         with:
-          path: .cache/journal/${{ steps.edition.outputs.day }}.mp3
-          key: estelle-v1-${{ steps.edition.outputs.key }}
+          path: .cache/louis
+          key: louis-v1-${{ steps.edition.outputs.key }}
 
-      - name: Réutiliser la version longue et ses chapitres
-        if: steps.edition.outputs.key != ''
-        id: long
-        uses: actions/cache@v4
-        continue-on-error: true
-        with:
-          path: .cache/journal/${{ steps.edition.outputs.day }}-long.*
-          key: estelle-long-v1-${{ steps.edition.outputs.key }}
-
-      - name: Installer Estelle sur CPU
-        if: steps.edition.outputs.key != '' && (steps.journal.outputs.cache-hit != 'true' || steps.long.outputs.cache-hit != 'true')
-        id: moteur
-        continue-on-error: true
-        timeout-minutes: 2
-        run: |
-          pkg=pocket-tts-3.3.0-x86_64-unknown-linux-gnu
-          curl -fsSL --retry 2 --max-time 30 "https://github.com/kyutai-labs/pocket-tts/releases/download/v4.0.1/$pkg.tar.gz" -o "$RUNNER_TEMP/tts.tar.gz"
-          echo "9abff0aa138a804e44052952d8c3bdaae247fb267ca8f4b83fe178897d1a0559  $RUNNER_TEMP/tts.tar.gz" | sha256sum -c -
-          tar -xzf "$RUNNER_TEMP/tts.tar.gz" -C "$RUNNER_TEMP" "$pkg/pocket-tts"
-          pip install --only-binary=:all: imageio-ffmpeg==0.6.0
-          echo "$RUNNER_TEMP/$pkg" >> "$GITHUB_PATH"
-          echo "FFMPEG=$(python -c 'import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())')" >> "$GITHUB_ENV"
-
-      - name: Générer l’essentiel
-        if: steps.moteur.outcome == 'success' && steps.journal.outputs.cache-hit != 'true'
-        id: synthese
-        continue-on-error: true
-        timeout-minutes: 3
-        env:
-          BRIEF: ${{ steps.edition.outputs.brief }}
-        run: python scripts/journal.py "$BRIEF" --ffmpeg "$FFMPEG"
-
-      - name: Générer les vingt sujets et leurs enjeux
-        if: steps.moteur.outcome == 'success' && steps.long.outputs.cache-hit != 'true'
-        id: integral
-        continue-on-error: true
-        timeout-minutes: 5
-        env:
-          BRIEF: ${{ steps.edition.outputs.brief }}
-        run: python scripts/journal.py "$BRIEF" --long --ffmpeg "$FFMPEG"
-
-      - name: Signaler une édition sans son
-        if: steps.synthese.outcome == 'failure' || steps.edition.outcome == 'failure' || steps.moteur.outcome == 'failure' || steps.integral.outcome == 'failure'
-        run: echo "::warning::Audio incomplet. Publication du brief écrit et des pistes disponibles."
+      - name: Publication écrite en attendant la synthèse
+        if: steps.audio.outputs.cache-hit != 'true'
+        run: echo "Le journal audio sera ajouté après synthèse."
 
       - name: "Build strict (échoue au moindre lien cassé)"
         run: mkdocs build --strict

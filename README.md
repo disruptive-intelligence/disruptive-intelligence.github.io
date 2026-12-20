@@ -135,24 +135,24 @@ Le brouillon de veille-agent fournit un paragraphe oral par point de L’essenti
 `journal_audio`. Le rendu insère les paragraphes séparés par des sauts de ligne dans
 une chaîne YAML publique. En leur absence, le script lit les puces de L’essentiel.
 
-À chaque déploiement, Actions réutilise le MP3 si le brief et le générateur sont identiques.
-Sinon Pocket TTS (français, Estelle, CPU) génère les passages et FFmpeg normalise le volume.
-Seule la dernière édition comporte un lecteur, sur l’accueil et la page du brief.
-Le MP3 reste dans le cache et le site déployé. En cas d’échec, le texte est publié seul
-et le déploiement suivant retente la synthèse. Pour régénérer un audio déjà en cache,
-supprimer le cache Actions correspondant ou changer le préfixe de clé dans deploy.yml.
+Le workflow Journal OmniVoice produit la version courte et les vingt titres avec
+leurs enjeux. La voix de référence est un extrait synthétique de 6,43 secondes du
+test masculin local (graine 42, 32 étapes, français). La synthèse quotidienne utilise 12 étapes sur CPU avec
+le moteur [OmniVoice](https://github.com/k2-fsa/OmniVoice) de VoiceStudio 0.6.1
+et les [poids GGUF Q8 de Serveurperso](https://huggingface.co/Serveurperso/OmniVoice-GGUF)
+à la révision 361609388ae572a820d085185bbbe2a2aac4b30e.
+Les empreintes du paquet Linux et des deux modèles sont contrôlées avant exécution.
 
-Test local avec Pocket TTS et FFmpeg dans le PATH, depuis la racine du portail :
+Le déploiement du texte reste indépendant. La fin de la synthèse déclenche un second
+déploiement qui récupère les deux MP3 et les repères des quatre rubriques depuis
+le cache de cette édition. La clé inclut les sources du générateur et la référence.
+Les déploiements suivants réutilisent ces fichiers. En cas d’échec, relancer les
+tâches en erreur du workflow audio. Une vérification quotidienne à 7 h 35 UTC
+relance la synthèse si le cache manque. Les commandes de test Linux figurent dans
+`.github/workflows/journal.yml`. Le script journal.py conserve l’ancien test local
+et fournit les textes aux deux formats. Le site ne requiert aucun PC allumé.
 
-    python scripts/journal.py docs/veille/AAAA/MM/AAAA-MM-JJ.md
-    mkdocs build --strict
-
-### Version longue et révision du jour
-
-Avec `--long`, le générateur reprend les vingt titres et leurs paragraphes « Pourquoi
-c’est important » dans l’ordre du brief. Il écrit un second MP3 et les quatre repères
-de navigation. Les deux formats ont des caches Actions distincts. Un brief incomplet
-peut conserver sa version courte même si la génération longue est ignorée.
+### Révision du jour et lecteur
 
 Le lecteur unique conserve la position de chaque format pendant la visite et adapte le
 lien de téléchargement. Les chapitres sont affichés uniquement sur la version longue.
