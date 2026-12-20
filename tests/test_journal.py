@@ -1,10 +1,22 @@
 import unittest
 from datetime import date
 
-from scripts.journal import narration
+from pathlib import Path
+from scripts.journal import narration, long_narration
 
 
 class JournalTests(unittest.TestCase):
+    def test_long_editions(self):
+        for day in range(15, 21):
+            edition = date(2026, 12, day)
+            source = Path(f"docs/veille/2026/12/{edition}.md").read_text(encoding="utf-8")
+            lines = long_narration(source, edition)
+            self.assertEqual(len(lines), 20)
+            self.assertTrue(lines[10].startswith("Cybersécurité."))
+            self.assertNotIn("<!--", " ".join(lines))
+            with self.assertRaises(ValueError):
+                long_narration(source.replace("### ▸ ", "", 1), edition)
+
     def render(self, extra="", day="2026-12-15"):
         source = f"""---
 date: 2026-12-15

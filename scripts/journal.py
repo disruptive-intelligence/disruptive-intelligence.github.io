@@ -43,13 +43,54 @@ def narration(source, day):
     return [intro, *map(oral, lines)]
 
 
-def generate(brief, engine, ffmpeg):
-    lines = narration(brief.read_text(encoding="utf-8"), date.fromisoformat(brief.stem))
-    dest = Path(".cache/journal") / (brief.stem + ".mp3")
+RUBRICS = ("Technologies", "Intelligence artificielle et technologies de rupture",
+           "Cybersécurité", "Géopolitique et intelligence économique")
+
+
+def long_narration(source, day):
+    """Les vingt titres et leurs enjeux, sans les liens, notes ni métadonnées."""
+    _, header, body = source.split("---\n", 2)
+    meta = yaml.safe_load(header)
+    if str(meta["date"]) != day.isoformat() or meta["kind"] != "veille":
+        raise ValueError("Édition incohérente")
+    intro = (f"Bonjour. Voici le journal du {DAYS[day.weekday()]} "
+             f"{'premier' if day.day == 1 else day.day} {MONTHS[day.month - 1]} {day.year}. "
+             "Au programme, vingt actualités et leurs enjeux.")
+    lines = []
+    sections = re.split(r"^## ", body, flags=re.M)[1:5]
+    for i, section in enumerate(sections):
+        topics = re.split(r"^### ▸ ", section, flags=re.M)[1:]
+        if len(topics) != 5:
+            raise ValueError("Rubrique incomplète")
+        for j, topic in enumerate(topics):
+            title = topic.splitlines()[0].strip().rstrip(".")
+            why = re.search(r"^\*\*Pourquoi c['’]est important :\*\* (.+)$", topic, re.M)
+            if not title or not why:
+                raise ValueError("Titre ou enjeu manquant")
+            lead = (intro + " " if not lines else "") + (RUBRICS[i] + ". " if j == 0 else "")
+            text = oral(f"{lead}{title}. {why[1]}")
+            text = re.sub(r"(?<=\d) (?=\d{3}\b)", "", text)
+            text = re.sub(r"\bLLM\b", "grands modèles de langage", text)
+            text = re.sub(r"(\d+) Go\b", r"\1 gigaoctets", text)
+            if len(text) > 1200 or "://" in text:
+                raise ValueError("Passage à vérifier")
+            lines.append(text)
+    if len(lines) != 20:
+        raise ValueError("Édition incomplète")
+    return lines
+
+
+def generate(brief, engine, ffmpeg, extended=False):
+    script = long_narration if extended else narration
+    lines = script(brief.read_text(encoding="utf-8"), date.fromisoformat(brief.stem))
+    dest = Path(".cache/journal") / (brief.stem + ("-long.mp3" if extended else ".mp3"))
     dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         pcm = bytearray()
+        chapters = []
         for i, line in enumerate(lines):
+            if extended and i % 5 == 0:
+                chapters.append(round(len(pcm) / 48000, 2))
             wav = Path(tmp) / f"{i}.wav"
             subprocess.run([engine, "generate", "--language", "french", "--voice", "estelle",
                             "--text", line, "--output-path", wav], check=True, timeout=100)
@@ -62,6 +103,8 @@ def generate(brief, engine, ffmpeg):
         subprocess.run([ffmpeg, "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1",
                         "-i", "-", "-af", "loudnorm=I=-17:TP=-2:LRA=9", "-ar", "44100",
                         "-b:a", "112k", output], input=pcm, check=True, timeout=30)
+        if extended:
+            dest.with_suffix(".txt").write_text(" ".join(map(str, chapters)), encoding="ascii")
         os.replace(output, dest)
     print(f"{dest} · {len(pcm) / 48000:.1f} s")
 
@@ -71,5 +114,6 @@ if __name__ == "__main__":
     parser.add_argument("brief", type=Path)
     parser.add_argument("--engine", default="pocket-tts")
     parser.add_argument("--ffmpeg", default="ffmpeg")
+    parser.add_argument("--long", action="store_true", help="Vingt titres et enjeux")
     args = parser.parse_args()
-    generate(args.brief, args.engine, args.ffmpeg)
+    generate(args.brief, args.engine, args.ffmpeg, args.long)

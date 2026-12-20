@@ -1179,11 +1179,26 @@ def resources_carousel(themes, src):
 def journal_player(src, from_src):
     if src != STATE.get("journal"):
         return ""
-    path = posixpath.relpath(f"audio/{Path(src).stem}.mp3", url_of(from_src) or ".")
-    return (f'<div class="kw-journal"><strong>Écouter l’essentiel</strong>'
-            f'<a download href="{path}">Télécharger le MP3</a>'
-            f'<audio controls preload="none" aria-label="Journal du matin" src="{path}"></audio>'
-            '<small>Journal audio · Voix de synthèse Estelle · Kyutai</small></div>')
+    tracks = []
+    for audio in STATE["audio"]:
+        path = posixpath.relpath(f"audio/{audio.name}", url_of(from_src) or ".")
+        title = "Écouter l’essentiel"
+        chapters = ""
+        if audio.stem.endswith("-long"):
+            title = "Version longue · 20 sujets et leurs enjeux"
+            marks = audio.with_suffix(".txt")
+            times = marks.read_text(encoding="ascii").split() if marks.exists() else []
+            if len(times) == 4 and all(re.fullmatch(r"\d+(?:\.\d+)?", t) for t in times):
+                labels = ["Tech", "IA", "Cyber", "Géopolitique"]
+                chapters = '<div class="kw-chapters" hidden>' + "".join(
+                    f'<button type="button" data-seek="{t}">{label}</button>'
+                    for label, t in zip(labels, times)) + "</div>"
+        tracks.append(f'<div class="kw-journal"><strong>{title}</strong>'
+                      f'<a download href="{path}" aria-label="Télécharger le MP3 · {title}">Télécharger le MP3</a>'
+                      f'<audio controls preload="metadata" aria-label="{title}" src="{path}"></audio>'
+                      f'{chapters}</div>')
+    return ('<div class="kw-audio">' + "".join(tracks)
+            + '<small>Journal audio · Voix de synthèse Estelle · Kyutai</small></div>')
 
 
 def essentiel_block(it, from_src):
@@ -1193,7 +1208,7 @@ def essentiel_block(it, from_src):
     lis = "".join(f"<li>{esc(re.sub(r'[*`]', '', x))}</li>" for x in it["essentiel"])
     return (f'<div class="kw-essentiel"><p class="kw-essentiel__title">L\'essentiel du {it["date"].day} '
             f'{short_month(it["date"])} <a href="{href(from_src, it["src"])}">lire le brief →</a></p>'
-            f'{journal_player(it["src"], from_src)}<ul>{lis}</ul></div>')
+            f'{journal_player(it["src"], from_src)}<ul>{lis}</ul></div>{daily_link(from_src)}')
 
 
 NEWS_SRC = "nouveautes.md"
@@ -2548,6 +2563,7 @@ hide:
   - footer
 ---
 {lib_masthead(src, len(all_notes))}
+{daily_link(src)}
 {library_box(src)}<div class="kw-bv-fallback">{home_sommaire(library, src, recent)}</div>
 {section_bar("S'entraîner et réviser")}{lib_practice(src)}
 
@@ -3152,6 +3168,55 @@ def lab_skills(lab_src):
 
 REVISION_DIR = "library/revision"
 REVISION_INDEX = f"{REVISION_DIR}/index.md"
+DAILY = f"{REVISION_DIR}/du-jour.md"
+
+
+def daily_link(src):
+    if not STATE.get("daily"):
+        return ""
+    return (f'<a class="kw-daily-link" href="{href(src, DAILY)}">'
+            '<strong>Révision du jour</strong><span>5 min · Deux notions et un entretien →</span></a>')
+
+
+def daily_session(docs, cards, revisions, day):
+    """Un tour des fiches en neuf jours. Les questions suivent leur propre rotation."""
+    offset = (day - date(2026, 12, 20)).days
+    pair = [cards[(2 * offset + i) % len(cards)] for i in range(2)]
+    pool = []
+    for r in revisions:
+        body = (docs / r["src"]).read_text(encoding="utf-8")
+        for q, a in re.findall(r"^- \*\*Question :(?:\*\*)? (.+)\n +(?:- )?\*\*Réponse type :\*\* (.+)$", body, re.M):
+            if 25 <= len(a.split()) <= 135 and not re.search(r"https?://|<|>\s*<", q + a):
+                pool.append((r["src"], q.removesuffix("**"), a))
+    if not pool:
+        return None
+    pool.sort(key=lambda t: hashlib.sha256(t[1].encode()).digest())
+    excluded = {c[0] for c in pair}
+    for i in range(len(pool)):
+        src, question, answer = pool[(offset + i * 7) % len(pool)]
+        if Path(src).stem not in excluded:
+            break
+    stamp = day.isoformat()
+    blocks = []
+    for n, (slug, title, prompt, explanation, example) in enumerate(pair, 1):
+        source = f"{REVISION_DIR}/{slug}.md"
+        if title == "NTLM":
+            source = "library/it/active-directory/active-directory/02-partie-ii-authentification/02-chapitre-5-ntlm-le-protocole-herite-qui-refuse-de.md"
+        blocks.append((f"0{n} · {title}", prompt, explanation, example, source))
+    blocks.append(("03 · En entretien", question.replace("\x60", ""), re.sub(r"[*\x60]", "", answer), "", src))
+    parts = [f"# Révision du jour\n\n{day:%d/%m/%Y} · 5 minutes · Réponds à voix haute avant de lire la correction.",
+             f'<div class="kw-study" data-day="{stamp}"><progress max="3" value="0"></progress>'
+             '<span role="status">0 sur 3</span></div>']
+    for n, (label, question, answer, example, src) in enumerate(blocks):
+        extra = f'<p><strong>En pratique</strong> · {esc(example)}</p>' if example else ""
+        hint = "90 secondes" if n < 2 else "2 minutes · Réponds en 45 secondes, puis compare."
+        parts.append(f'<section class="kw-drill"><small>{hint}</small><h2>{esc(label)}</h2>'
+                     f'<p>{esc(question)}</p><details><summary>Voir la réponse</summary>'
+                     f'<p>{esc(answer)}</p>{extra}<a href="{href(DAILY, src)}">Approfondir dans la bibliothèque →</a>'
+                     f'<div class="kw-rating" hidden><button type="button">Acquis</button>'
+                     f'<button type="button">À revoir</button></div></details></section>')
+    parts.append(f'<a href="{href(DAILY, REVISION_INDEX)}">Toutes les questions d’entretien →</a>')
+    return DAILY, "\n\n".join(parts)
 
 
 def load_revisions(docs_dir, library):
@@ -3177,7 +3242,8 @@ def revision_nav():
     by_domain = {}
     for r in revisions:
         by_domain.setdefault(r["domain"], []).append({r["label"]: r["src"]})
-    return [{"📝 Révision": [REVISION_INDEX] + [{d: entries} for d, entries in by_domain.items()]}]
+    daily = [{"Révision du jour": DAILY}] if STATE.get("daily") else []
+    return [{"📝 Révision": [REVISION_INDEX] + daily + [{d: entries} for d, entries in by_domain.items()]}]
 
 
 def revision_card(src):
@@ -3201,6 +3267,8 @@ def page_revision_index():
             f'<li class="is-done"><a href="{href(REVISION_INDEX, r["src"])}">{esc(r["label"])}</a>'
             f'<span class="kw-note-meta">{r["questions"]} questions</span></li>' for r in lst) + "</ul>\n"
     return REVISION_INDEX, f"""# 📝 Révision
+
+{daily_link(REVISION_INDEX)}
 
 Les questions types d'entretien de mes cours, avec une réponse courte à savoir dire à voix haute.
 Elles restent écrites dans les cours (annexe « Questions types d'entretien ») et sont regroupées ici par
@@ -4406,10 +4474,11 @@ def on_config(config):
     STATE["journal"] = None
     if items["veille"]:
         latest = items["veille"][0]["src"]
-        audio = root / ".cache" / "journal" / (Path(latest).stem + ".mp3")
-        if audio.is_file() and audio.stat().st_size:
+        paths = [root / ".cache" / "journal" / (Path(latest).stem + suffix)
+                 for suffix in (".mp3", "-long.mp3")]
+        STATE["audio"] = [p for p in paths if p.is_file() and p.stat().st_size]
+        if STATE["audio"]:
             STATE["journal"] = latest
-            STATE["audio"] = audio
     themes = load_yaml(root / "data" / "ressources.yml", [])
     sources = load_yaml(root / "data" / "sources.yml", [])
     STATE["aliases"] = {a.strip(): s["name"] for s in sources for a in s.get("aliases") or []}
@@ -4435,6 +4504,13 @@ def on_config(config):
     STATE["notes_by_src"] = {n["src"]: n for d in library for c in d["categories"] for n in c["notes"]}
     STATE["note_urls"] = {url_of(src): n["title"] for src, n in STATE["notes_by_src"].items() if n["imported"]}
     STATE["revisions"] = load_revisions(docs_dir, library)
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+    try:
+        today = datetime.now(ZoneInfo("Europe/Paris")).date()
+    except ZoneInfoNotFoundError:
+        today = date.today()
+    cards = load_yaml(root / "data/revision-jour.yml", [])
+    STATE["daily"] = daily_session(docs_dir, cards, STATE["revisions"], today) if cards else None
     STATE["labs"] = load_labs(docs_dir, library)
     STATE["subjects"], STATE["subjects_by_page"] = load_subjects(root, docs_dir)
     glossary = add_fiche_terms(glossary, library)
@@ -4463,6 +4539,8 @@ def on_config(config):
     pages.append(page_home(items, themes, glossary))
     if STATE["revisions"]:
         pages.append(page_revision_index())
+        if STATE["daily"]:
+            pages.append(STATE["daily"])
     if STATE["labs"]:
         pages.append(page_labs_index())
     pages.append(glossary_data(glossary))
@@ -4518,6 +4596,8 @@ def decorate_page(markdown, page, config):
     if src.startswith("veille/") and re.match(r"veille/\d{4}/\d{2}/", src):
         body = decorate_brief(markdown, src)
         player = journal_player(src, src)
+        if player:
+            player += daily_link(src)
         return re.sub(r"^# .+$", lambda m: m[0] + "\n\n" + player, body, count=1, flags=re.M) if player else body
     if re.fullmatch(r"(analyses|dossiers)/[^/]+\.md", src) and page.meta.get("kind") in ("analysis", "dossier"):
         return decorate_document(markdown, page)
@@ -4620,8 +4700,8 @@ def on_post_build(config):
 
 def on_files(files, config):
     if STATE.get("journal"):
-        audio = STATE["audio"]
-        files.append(File.generated(config, f"audio/{audio.name}", abs_src_path=str(audio)))
+        for audio in STATE["audio"]:
+            files.append(File.generated(config, f"audio/{audio.name}", abs_src_path=str(audio)))
     for src_uri, content in STATE.get("pages", []):
         existing = files.get_file_from_path(src_uri)
         if existing:

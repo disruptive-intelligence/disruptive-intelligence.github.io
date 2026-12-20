@@ -146,3 +146,17 @@ Test local avec Pocket TTS et FFmpeg dans le PATH, depuis la racine du portail :
 
     python scripts/journal.py docs/veille/AAAA/MM/AAAA-MM-JJ.md
     mkdocs build --strict
+
+### Version longue et révision du jour
+
+Avec `--long`, le générateur reprend les vingt titres et leurs paragraphes « Pourquoi
+c’est important » dans l’ordre du brief. Il écrit un second MP3 et les quatre repères
+de navigation. Les deux formats ont des caches Actions distincts. Un brief incomplet
+peut conserver sa version courte même si la génération longue est ignorée.
+
+À chaque construction du site, `library/revision/du-jour/` propose deux fiches de
+`data/revision-jour.yml` et une question extraite des pages de révision. La date de
+Paris détermine la sélection. Les dix-huit fiches reviennent après neuf jours et
+les questions suivent une rotation distincte. Ajouter les fiches par paires, avec
+le nom de la rubrique, la notion, la question, la réponse et un exemple concret.
+Les boutons de bilan conservent uniquement la dernière séance dans le navigateur.
