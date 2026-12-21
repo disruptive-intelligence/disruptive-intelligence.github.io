@@ -107,3 +107,5 @@ library/it/windows/demasquer-un-faux-processus-parent-ppid-spoofing/index.html: 
 library/it/windows/reperer-un-acces-a-lsass/index.html: cheatsheets/windows/reperer-une-attaque/reperer-un-acces-a-lsass.md
 # Analyse renommée (22 novembre 2026)
 analyses/universite-de-montreal-la-geolocalisation-une-donnee-a-part-qui-appelle-un-droit-de-ne-pas-etre-suivi/index.html: analyses/etre-localise-en-permanence-techniques-usages-et-risques-de-la-geolocalisation.md
+# Dossier renommé (21 décembre 2026)
+dossiers/octopus-os-ce-que-six-simulations-disent-et-ne-disent-pas-des-agents-d-ia-laisses-seuls/index.html: dossiers/seules-sur-terre-quand-les-intelligences-artificielles-n-ont-plus-personne-a-qui-obeir.md
