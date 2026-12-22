@@ -42,7 +42,7 @@ up:
 
 | Plateforme | Techniques clés |
 |-----------|----------------|
-| **Google** | site: filetype: intitle: inurl: AROUND(n) before:/after: cache: "exact" -exclusion |
+| **Google** | site: filetype: intitle: inurl: AROUND(n) before:/after: "exact" -exclusion |
 | **Facebook** | site:facebook.com + dorks, extraction d'ID, groupes publics, check-ins |
 | **Instagram** | Profils publics via web app, hashtags, localisation, tagged people, stories (capturer immédiatement) |
 | **LinkedIn** | site:linkedin.com (évite la notification), recommandations, réseau de connexions |

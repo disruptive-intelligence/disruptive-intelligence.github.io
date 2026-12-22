@@ -30,7 +30,7 @@ Le calendrier de référence, tel qu’indiqué par la Commission européenne, p
 
 ## 20.3 Obligations pour les systèmes haut risque
 
-Les systèmes haut risque doivent respecter des exigences strictes : système de gestion des risques, gouvernance des données, documentation technique détaillée, journalisation (logging), transparence et information des déployeurs, supervision humaine, exactitude, robustesse et cybersécurité, et évaluation de conformité (auto-évaluation ou par un organisme notifié selon les cas). Le marquage CE est requis avant la mise sur le marché. Les sanctions peuvent atteindre 35 M€ ou 7 % du CA mondial.
+Les systèmes haut risque doivent respecter des exigences strictes : système de gestion des risques, gouvernance des données, documentation technique détaillée, journalisation (logging), transparence et information des déployeurs, supervision humaine, exactitude, robustesse et cybersécurité, et évaluation de conformité (auto-évaluation ou par un organisme notifié selon les cas). Le marquage CE est requis avant la mise sur le marché. Les sanctions peuvent atteindre 15 M€ ou 3 % du CA mondial pour ces obligations ; le plafond de 35 M€ ou 7 % vise les pratiques interdites.
 
 ## 20.4 Obligations GPAI
 

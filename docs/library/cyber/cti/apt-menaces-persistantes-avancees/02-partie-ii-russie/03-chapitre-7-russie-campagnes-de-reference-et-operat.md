@@ -29,7 +29,7 @@ Ce chapitre présente les campagnes russes les plus emblématiques, en compléme
 
 **Propagation mondiale** : de l’Ukraine, NotPetya se propage aux multinationales ayant des bureaux en Ukraine, puis à leur réseau global. Victimes notables : **Maersk** (~300 M$ de dommages, opérations maritimes mondiales paralysées), **Merck** (~870 M$), **FedEx/TNT Express** (~400 M$), **Saint-Gobain** (~380 M$), **Mondelez** (~150 M$), et des dizaines d’autres. Dommages mondiaux estimés à **10+ milliards de dollars**.
 
-**Attribution** : CIA (attribution interne juin 2017, publicisée février 2018), UK NCSC et DoD (février 2018), US Treasury (sanctions 2018), Five Eyes. Reconnu formellement comme « la cyberattaque la plus destructrice de l’histoire » par les autorités américaines.
+**Attribution** : CIA (évaluation interne révélée par la presse en janvier 2018), Royaume-Uni et Maison-Blanche (février 2018), US Treasury (sanctions 2018), Five Eyes. Reconnu formellement comme « la cyberattaque la plus destructrice de l’histoire » par les autorités américaines.
 
 **Leçons** : la supply chain d’un petit éditeur peut produire un impact mondial. Le destructif peut être masqué en criminalité. Les dommages collatéraux d’une opération étatique peuvent dépasser massivement les objectifs initiaux (NotPetya était initialement ciblé sur l’Ukraine, l’ampleur mondiale semble avoir été anticipée mais assumée).
 

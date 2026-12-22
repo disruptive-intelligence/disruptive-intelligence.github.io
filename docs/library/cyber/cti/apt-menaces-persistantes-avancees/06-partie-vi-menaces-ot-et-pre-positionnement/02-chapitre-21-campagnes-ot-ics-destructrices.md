@@ -150,15 +150,15 @@ Ce chapitre documente les campagnes OT emblématiques dans un ordre globalement 
 - **Le paiement de rançon peut être partiellement récupéré** : coopération FBI/exchanges/blockchain intelligence.
 - **Conséquences macroéconomiques** : une cyberattaque sur une infrastructure critique peut produire des effets au niveau sociétal (pénuries, urgence).
 
-## 21.7 CosmicEnergy — malware Sandworm découvert 2023
+## 21.7 CosmicEnergy — malware OT découvert en 2023
 
-**Acteur** : Sandworm (probablement). **Découverte** : Mandiant a publié en mai 2023 l’analyse d’un nouveau malware OT nommé **CosmicEnergy**, trouvé sur **VirusTotal** (uploadé par quelqu’un — probablement l’auteur, un chercheur, ou une victime).
+**Acteur** : non établi. Mandiant n’a pas assez d’éléments pour l’attribuer et avance l’hypothèse d’un outil d’exercice lié à Rostelecom-Solar, une société russe de cybersécurité ([analyse de Mandiant](https://cloud.google.com/blog/topics/threat-intelligence/cosmicenergy-ot-malware-russian-response)). **Découverte** : Mandiant a publié en mai 2023 l’analyse d’un nouveau malware OT nommé **CosmicEnergy**, trouvé sur **VirusTotal** (uploadé par quelqu’un — probablement l’auteur, un chercheur, ou une victime).
 
-**Capacités** : CosmicEnergy cible les **systèmes de protection IEC 60870-5-104** — similaire à Industroyer mais avec des différences techniques suggérant une évolution distincte. Peut envoyer des commandes IEC 104 pour ouvrir/fermer des équipements.
+**Capacités** : CosmicEnergy cible les **systèmes de protection IEC 60870-5-104** — similaire à Industroyer mais avec des différences techniques qui en font un outil distinct. Peut envoyer des commandes IEC 104 pour ouvrir/fermer des équipements.
 
 **Incertitude** : l’utilisation opérationnelle de CosmicEnergy n’est pas confirmée publiquement — il peut s’agir d’un malware en développement, d’un outil de red team russe, ou d’un malware qui n’a pas encore été déployé.
 
-**Signification** : démonstration que le **développement d’outils OT offensifs continue**. Sandworm (ou des acteurs apparentés) investit dans une nouvelle génération de capacités OT. La menace reste active et évolutive.
+**Signification** : démonstration que le **développement d’outils OT offensifs continue**. Même un outil conçu pour l’exercice peut être détourné contre de vraies installations. La menace reste active et évolutive.
 
 ## 21.8 Attaques récentes 2024-2025
 

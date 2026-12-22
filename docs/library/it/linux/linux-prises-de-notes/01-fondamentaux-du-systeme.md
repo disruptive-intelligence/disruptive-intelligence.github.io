@@ -41,7 +41,7 @@ up:
 | /boot | Contient bootloader, exécutable du noyau et les fichiers requis pour démarrer. Ex : Config GRUB… |
 | /dev | Contient fichiers de périphériques pour accéder aux périphériques matériel connectés. |
 | /etc | Fichiers de configuration systèmes locaux et des apps. |
-| /home | Chaque user possède sous-dossier. Ex : /home/cam |
+| /home | Chaque user possède sous-dossier. Ex : /home/alice |
 | /lib | Bibliothèques partagées nécessaires au démarrage du système. |
 | /media | Point de montage des médias amovibles. |
 | /mnt | Point de montage temporaire pour systèmes de fichiers. |

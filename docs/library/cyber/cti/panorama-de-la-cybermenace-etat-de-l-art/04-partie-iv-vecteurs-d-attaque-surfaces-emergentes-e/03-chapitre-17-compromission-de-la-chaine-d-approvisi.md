@@ -45,7 +45,7 @@ Les Software Bills of Materials (SBOM) — inventaires exhaustifs des composants
 >
 > Deux hypothèses se forment :
 > — Hypothèse A : un acteur étatique chinois a exploité le même accès initial que l'affilié Qilin (les credentials du prestataire), indépendamment de l'attaque ransomware. C'est le scénario de « victimes multiples du même IAB ».
-> — Hypothèse B : l'affilié Qilin est lui-même un opérateur hybride mêlant ransomware (gain financier) et espionnage (pour un commanditaire étatique). C'est le scénario NailoLocker/ShadowPad documenté par l'ANSSI et Orange CyberDefense.
+> — Hypothèse B : l'affilié Qilin est lui-même un opérateur hybride mêlant ransomware (gain financier) et espionnage (pour un commanditaire étatique). C'est le scénario NailaoLocker/ShadowPad documenté par l'ANSSI et Orange CyberDefense.
 >
 > Sophie ne peut pas trancher entre les deux hypothèses avec les données disponibles. Elle rédige un assessment à confiance basse distinguant explicitement les deux scénarios et recommande une escalade vers l'ANSSI (qui a l'expertise et les données comparatives nécessaires). Le RSSI Marc Vidal réalise la gravité : « Si c'est le scénario B, on n'est pas face à un simple ransomware — on est face à une opération d'espionnage étatique qui utilise le ransomware comme couverture. »
 

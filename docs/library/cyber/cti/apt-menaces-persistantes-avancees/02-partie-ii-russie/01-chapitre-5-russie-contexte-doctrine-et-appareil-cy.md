@@ -101,7 +101,7 @@ L’invasion de l’Ukraine en février 2022 a eu des effets sur l’appareil cy
 
 **Pression sur le cybercrime russophone** : les sanctions occidentales ont rendu plus difficile le blanchiment et la conversion des gains ransomware. Plusieurs groupes ransomware ont déplacé leurs opérations vers les cibles occidentales avec une intensité accrue. Inversement, certains opérateurs ont été observés quittant la Russie pour des juridictions plus neutres (Dubaï, Serbie), signe d’une fragilisation de l’écosystème.
 
-**Durcissement de l’OPSEC** : post-invasion, plusieurs groupes russes ont adapté leur tradecraft. APT29 a intensifié ses campagnes OAuth et l’abus de services cloud légitimes. Sandworm a diversifié son malware (CosmicEnergy découvert 2023, variants HermeticWiper, AcidRain contre Viasat).
+**Durcissement de l’OPSEC** : post-invasion, plusieurs groupes russes ont adapté leur tradecraft. APT29 a intensifié ses campagnes OAuth et l’abus de services cloud légitimes. Sandworm a diversifié son malware (variants HermeticWiper, AcidRain contre Viasat).
 
 L’écosystème russe en 2025-2026 reste le plus actif au monde en volume d’opérations destructives documentées, avec une pression réciproque entre les services (qui doivent démontrer leur valeur opérationnelle) et les défenseurs occidentaux qui ont gagné en maturité d’attribution et de détection.
 

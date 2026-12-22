@@ -2,7 +2,7 @@
 title: CTI — les fondamentaux
 source: Cyber/01 CTI & renseignement/Menace cyber/CTI — les fondamentaux.md
 format: cours
-revue: '2026-04-08'
+revue: '2026-12-22'
 ---
 
 *Du renseignement brut à l'intelligence actionnable*

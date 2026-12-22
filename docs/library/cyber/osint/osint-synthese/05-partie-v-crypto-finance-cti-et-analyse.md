@@ -91,7 +91,7 @@ X/Twitter quasi inaccessible sans API payante, LinkedIn bloque les profils OSINT
 
 ### 19.2 Stratégies d'adaptation
 
-L'archivage anticipé (capturer AVANT que les données ne deviennent inaccessibles), les APIs alternatives (Nitter pour X — instances en déclin mais encore utiles à date, unddit pour Reddit supprimé), les moteurs alternatifs (Yandex, Baidu), le Google Cache, la recherche multi-langues (translitération, moteurs locaux). Chaque stratégie a une durée de vie — l'adaptabilité est la compétence, pas la connaissance d'un outil spécifique.
+L'archivage anticipé (capturer AVANT que les données ne deviennent inaccessibles), les APIs alternatives (Nitter pour X — instances en déclin mais encore utiles à date, unddit pour Reddit supprimé), les moteurs alternatifs (Yandex, Baidu), la recherche multi-langues (translitération, moteurs locaux). Chaque stratégie a une durée de vie — l'adaptabilité est la compétence, pas la connaissance d'un outil spécifique.
 
 ### 19.3 Automatisation Python
 

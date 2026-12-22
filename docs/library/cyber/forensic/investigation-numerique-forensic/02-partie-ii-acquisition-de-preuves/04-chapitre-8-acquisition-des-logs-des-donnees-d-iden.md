@@ -35,7 +35,7 @@ Les **logs de réplication AD** sont essentiels pour détecter le DCSync (Event 
 
 **Microsoft 365 :** l'Unified Audit Log (UAL) est exportable via PowerShell (`Search-UnifiedAuditLog`) ou via le portail Purview Compliance. La rétention dépend de la licence (180 jours en E3, jusqu'à 365 jours en E5). Le Sign-in Log est exportable via le portail Entra ID ou via l'API Microsoft Graph. L'eDiscovery permet de placer un **legal hold** sur des boîtes mail (préservation contre suppression) et d'exporter des données ciblées.
 
-**AWS :** CloudTrail enregistre chaque appel API (exportable en JSON — `aws cloudtrail lookup-events`). Les VPC Flow Logs capturent les métadonnées réseau. Les S3 Access Logs tracent les accès aux buckets. Les EBS Snapshots permettent de capturer l'état d'un volume sans arrêter l'instance.
+**AWS :** CloudTrail enregistre par défaut les appels API de gestion (exportables en JSON — `aws cloudtrail lookup-events`, 90 jours). Les accès aux données, comme `GetObject` sur S3, sont des *data events* : ils ne sont journalisés que si un trail ou un event data store a été configuré pour les capturer, et n'apparaissent jamais dans `lookup-events`. Les VPC Flow Logs capturent les métadonnées réseau. Les S3 Access Logs tracent les accès aux buckets. Les EBS Snapshots permettent de capturer l'état d'un volume sans arrêter l'instance.
 
 Les **limitations de rétention** sont un piège fréquent : si le dwell time dépasse la rétention des logs cloud, les premières actions de l'attaquant sont perdues. La vérification de la rétention effective (pas théorique) doit être faite dès le début de l'investigation.
 
@@ -47,7 +47,7 @@ Les **limitations de rétention** sont un piège fréquent : si le dwell time d�
 >
 > **AD :** Export des Event Logs Security et System de DC01 via PowerShell (wevtutil). Snapshot volume shadow copy de DC01 pour acquisition du ntds.dit. Exécution d'ADTimeline pour reconstituer la chronologie des modifications AD.
 >
-> **Cloud :** NovaPharma utilise AWS pour le stockage des données R&D (S3) et Microsoft 365 (E3) pour la messagerie. Export du UAL M365 via PowerShell (180 jours disponibles — suffisant pour couvrir la fenêtre J-60 à J). Export de CloudTrail AWS (90 jours par défaut, mais NovaPharma avait configuré un trail vers S3 avec rétention longue — les 12 derniers mois sont disponibles).
+> **Cloud :** NovaPharma utilise AWS pour le stockage des données R&D (S3) et Microsoft 365 (E3) pour la messagerie. Export du UAL M365 via PowerShell (180 jours disponibles — suffisant pour couvrir la fenêtre J-60 à J). Export de CloudTrail AWS (90 jours d'événements de gestion par défaut, mais NovaPharma avait configuré un trail vers S3 avec rétention longue, data events S3 inclus — les 12 derniers mois sont disponibles, accès aux objets compris).
 >
 > Premier résultat CloudTrail : 347 appels `GetObject` sur le bucket `projets-molecule-np427` en 5 jours (J-5 à J-1), depuis un rôle IAM légitime (`svc-backup-role`) mais utilisé depuis l'IP externe `103.xx.xx.xx` — le C2. Les access keys ont été exfiltrées du serveur R&D Linux par l'attaquant.
 

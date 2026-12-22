@@ -12,12 +12,12 @@ up:
 | Artefact | Localisation | Outil de parsing | Ce qu'il révèle | Limites |
 |----------|-------------|-----------------|-----------------|---------|
 | MFT | `$MFT` (racine NTFS) | MFTECmd | Tous les fichiers avec timestamps $SI et $FN, détection timestomping | Volume massif (millions d'entrées) |
-| $UsnJrnl | `$Extend\$UsnJrnl:$J` | MFTECmd | Modifications de fichiers (création, suppression, renommage) avec compte utilisateur | Taille limitée, rotation |
+| $UsnJrnl | `$Extend\$UsnJrnl:$J` | MFTECmd | Modifications de fichiers (création, suppression, renommage) avec date | Taille limitée, rotation |
 | Prefetch | `C:\Windows\Prefetch\` | PECmd | Programmes exécutés (8 dernières dates, nb exécutions) | Désactivé sur Windows Server |
-| Amcache | `C:\Windows\appcompat\Programs\Amcache.hve` | AmcacheParser | Programmes avec hash SHA1 | Pas de compteur d'exécutions |
-| ShimCache | Registre SYSTEM (AppCompatCache) | AppCompatCacheParser | Programmes exécutés avec timestamp | Persisté au shutdown uniquement |
+| Amcache | `C:\Windows\appcompat\Programs\Amcache.hve` | AmcacheParser | Programmes présents ou installés, avec hash SHA1 | Ne prouve pas l'exécution |
+| ShimCache | Registre SYSTEM (AppCompatCache) | AppCompatCacheParser | Chemins de programmes avec date de modification du fichier | Ne prouve pas l'exécution, persisté au shutdown uniquement |
 | BAM/DAM | Registre SYSTEM (bam\State) | RegRipper, RECmd | Programmes exécutés avec timestamp UTC précis | Win10 1709+ / Server 2016+ |
-| SRUM | `C:\Windows\System32\SRU\SRUDB.dat` | SrumECmd | Consommation réseau/CPU par processus (30-60 jours) | Base SQLite, rotation |
+| SRUM | `C:\Windows\System32\SRU\SRUDB.dat` | SrumECmd | Consommation réseau/CPU par processus (30-60 jours) | Base ESE, rotation |
 | Registre Run | NTUSER.DAT / SOFTWARE | RegRipper, RECmd | Persistence (programmes au démarrage) | L'attaquant peut nettoyer |
 | UserAssist | NTUSER.DAT | RegRipper | Programmes exécutés via GUI (compteur + timestamp) | Encodé ROT13, GUI uniquement |
 | ShellBags | NTUSER.DAT + UsrClass.dat | SBECmd | Dossiers navigués dans l'explorateur | Pas le contenu des fichiers |

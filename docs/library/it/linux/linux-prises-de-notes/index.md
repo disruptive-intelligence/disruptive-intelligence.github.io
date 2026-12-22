@@ -2,7 +2,7 @@
 title: Linux — prises de notes
 source: IT/01 Linux/Linux — prises de notes.md
 format: synthese
-revue: '2026-09-30'
+revue: '2026-12-22'
 revision: library/revision/linux.md
 ---
 

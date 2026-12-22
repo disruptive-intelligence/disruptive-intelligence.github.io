@@ -25,15 +25,15 @@ Quand l'AD on-premise est synchronisé avec Entra ID via **Azure AD Connect**, l
 
 ## 21.3 Investigation AWS
 
-Les sources forensic AWS incluent **CloudTrail** (chaque appel API est enregistré : `GetObject` sur S3, `RunInstances` pour les EC2, `CreateUser` pour IAM — avec l'IP source, l'identité appelante, et le timestamp), les **VPC Flow Logs** (métadonnées réseau — source, destination, port, volume, accept/reject), les **S3 Access Logs** (accès aux buckets — qui a accédé à quel objet, quand), et les **EBS Snapshots** (pour la préservation de l'état d'un volume sans arrêter l'instance).
+Les sources forensic AWS incluent **CloudTrail** (appels API de gestion enregistrés par défaut : `RunInstances` pour les EC2, `CreateUser` pour IAM — avec l'IP source, l'identité appelante, et le timestamp ; les accès aux données comme `GetObject` sur S3 sont des *data events*, à activer explicitement), les **VPC Flow Logs** (métadonnées réseau — source, destination, port, volume, accept/reject), les **S3 Access Logs** (accès aux buckets — qui a accédé à quel objet, quand), et les **EBS Snapshots** (pour la préservation de l'état d'un volume sans arrêter l'instance).
 
-L'investigation AWS se concentre sur les questions d'identité : quel utilisateur IAM ou quel rôle a été utilisé ? depuis quelle IP ? les access keys sont-elles les mêmes que celles présentes sur un serveur compromis ? (corrélation on-premise → cloud). La rétention par défaut de CloudTrail est de 90 jours — au-delà, il faut un trail configuré vers S3 ou CloudWatch.
+L'investigation AWS se concentre sur les questions d'identité : quel utilisateur IAM ou quel rôle a été utilisé ? depuis quelle IP ? les access keys sont-elles les mêmes que celles présentes sur un serveur compromis ? (corrélation on-premise → cloud). L'historique par défaut de CloudTrail couvre 90 jours d'événements de gestion — au-delà, ou pour les *data events*, il faut un trail configuré vers S3 ou CloudWatch, mis en place avant l'incident.
 
 ## 21.4 Fil rouge — MUSIC BOX : le pivot vers le cloud
 
 > **🔬 MUSIC BOX — Épisode 18**
 >
-> L'investigation cloud confirme l'exfiltration. CloudTrail montre 347 appels `GetObject` sur le bucket `projets-molecule-np427` en 5 jours, depuis le rôle IAM `svc-backup-role` mais avec des access keys (`AKIA...`) qui correspondent à celles trouvées dans le fichier `~/.aws/credentials` du serveur Linux SRV-RD-01. L'attaquant a exfiltré les données R&D via le serveur Linux compromis, en utilisant les credentials AWS stockées sur le serveur.
+> L'investigation cloud confirme l'exfiltration. CloudTrail (trail configuré avec les data events S3) montre 347 appels `GetObject` sur le bucket `projets-molecule-np427` en 5 jours, depuis le rôle IAM `svc-backup-role` mais avec des access keys (`AKIA...`) qui correspondent à celles trouvées dans le fichier `~/.aws/credentials` du serveur Linux SRV-RD-01. L'attaquant a exfiltré les données R&D via le serveur Linux compromis, en utilisant les credentials AWS stockées sur le serveur.
 >
 > M365 : le UAL montre une connexion au compte `j.mallet@novapharma.com` depuis l'IP C2 `103.xx.xx.xx` à J-20 (token volé via le credential dump de mimikatz). L'attaquant a accédé à 15 emails contenant des informations sur la stratégie de brevet de NovaPharma pour la molécule NP-427. Aucune règle de forwarding n'a été créée — l'accès était ponctuel et ciblé.
 

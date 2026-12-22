@@ -47,9 +47,9 @@ Le ciblage européen s'étend aux processus électoraux. Les élections dans plu
 
 ## 7.5 — La convergence état-cybercrime
 
-NailoLocker et le brouillage des frontières
+NailaoLocker et le brouillage des frontières
 
-L'un des cas les plus révélateurs de la convergence étatique-criminelle est documenté par Orange CyberDefense, Fortinet et Trendmicro : la distribution du ransomware NailoLocker en Europe via les backdoors ShadowPad et PlugX — des outils historiquement associés à l'espionnage chinois, mais dans un contexte d'opération où les éléments d'attribution sont ambigus.
+L'un des cas les plus révélateurs de la convergence étatique-criminelle est documenté par Orange CyberDefense, Fortinet et Trendmicro : la distribution du ransomware NailaoLocker en Europe via les backdoors ShadowPad et PlugX — des outils historiquement associés à l'espionnage chinois, mais dans un contexte d'opération où les éléments d'attribution sont ambigus. Orange Cyberdefense rattache la campagne à un acteur lié à la Chine, avec un niveau de confiance moyen.
 
 L'ANSSI documente un phénomène similaire côté russe : des outils d'espionnage étatiques utilisés en conjonction avec du ransomware, et des acteurs de cyberespionnage qui « adoptent des pratiques qui caractérisaient jusqu'à présent davantage » les cybercriminels. Le groupe ChamelGang illustre cette convergence — documenté par SentinelOne comme un groupe d'espionnage ciblant les infrastructures critiques avec du ransomware.
 

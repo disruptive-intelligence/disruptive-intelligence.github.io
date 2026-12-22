@@ -88,7 +88,7 @@ up:
 
 | Catégorie ENISA | Domaine CERT-EU | Exemples |
 |----------------|----------------|----------|
-| Ransomware | Cybercrime | Akira, SafePay, Qilin, DragonForce, NailoLocker |
+| Ransomware | Cybercrime | Akira, SafePay, Qilin, DragonForce, NailaoLocker |
 | Malware | Multi-domaine | ShadowPad, PlugX, Lumma Stealer, Cobalt Strike |
 | Ingénierie sociale | Multi-domaine | Phishing, vishing, smishing, BEC, pig butchering |
 | Menaces sur les données | Multi-domaine | Data breach, exfiltration, vente de données |

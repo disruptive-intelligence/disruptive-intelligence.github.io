@@ -9,11 +9,11 @@ up:
 
 ## Chapitre 27 — Cas de synthèse n°1 : la convergence étatique-criminel
 
-**Contexte** : En février 2025, un groupe pharmaceutique européen détecte un ransomware (NailoLocker) sur le réseau de sa filiale en Asie du Sud-Est. L'investigation forensique révèle la présence simultanée de backdoors ShadowPad et PlugX — outils historiquement associés à l'espionnage chinois. Le cas est basé sur des incidents réels documentés par Orange CyberDefense, Fortinet et Trendmicro en 2025, ainsi que par l'ANSSI.
+**Contexte** : En février 2025, un groupe pharmaceutique européen détecte un ransomware (NailaoLocker) sur le réseau de sa filiale en Asie du Sud-Est. L'investigation forensique révèle la présence simultanée de backdoors ShadowPad et PlugX — outils historiquement associés à l'espionnage chinois. Le cas est basé sur des incidents réels documentés par Orange CyberDefense, Fortinet et Trendmicro en 2025, ainsi que par l'ANSSI.
 
-**Chaîne d'attaque** : Exploitation d'une vulnérabilité dans un VPN Fortinet non patché (CVE connue, patch disponible depuis 3 mois) → déploiement de ShadowPad comme backdoor persistante → reconnaissance réseau et exfiltration de données R&D pendant 6 semaines → déploiement de NailoLocker comme couverture/monétisation. L'exfiltration de données précède le ransomware — le ransomware sert de diversion.
+**Chaîne d'attaque** : Exploitation d'une vulnérabilité dans un VPN Fortinet non patché (CVE connue, patch disponible depuis 3 mois) → déploiement de ShadowPad comme backdoor persistante → reconnaissance réseau et exfiltration de données R&D pendant 6 semaines → déploiement de NailaoLocker comme couverture/monétisation. L'exfiltration de données précède le ransomware — le ransomware sert de diversion.
 
-**Analyse d'attribution** : L'attribution est complexe. ShadowPad est historiquement associé aux acteurs chinois, mais l'outil a été utilisé par au moins cinq groupes distincts. PlugX est encore plus répandu. NailoLocker est un ransomware relativement peu sophistiqué. Trois hypothèses sont considérées :
+**Analyse d'attribution** : L'attribution est complexe. ShadowPad est historiquement associé aux acteurs chinois, mais l'outil a été utilisé par au moins cinq groupes distincts. PlugX est encore plus répandu. NailaoLocker est un ransomware relativement peu sophistiqué. Trois hypothèses sont considérées :
 
 - Hypothèse A (confiance modérée) : un acteur étatique chinois a conduit l'espionnage et déployé le ransomware comme couverture.
 - Hypothèse B (confiance basse) : un affilié ransomware indépendant a acheté un accès déjà compromis par un acteur étatique (scénario « victimes multiples du même accès »).

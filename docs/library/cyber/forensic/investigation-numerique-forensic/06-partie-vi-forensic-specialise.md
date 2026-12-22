@@ -58,7 +58,7 @@ L'anti-forensics regroupe les techniques de l'attaquant pour empêcher, ralentir
 
 > **🔬 MUSIC BOX — Épisode 20**
 >
-> L'attaquant a tenté de couvrir ses traces. **Timestomping détecté :** les timestamps $SI de 47 fichiers dans `/projets/molecule-np427/` montrent des dates de création en 2022, mais les timestamps $FN indiquent 2024 (détecté via MFTECmd). **Log clearing :** Event ID 1102 détecté sur DC01 à J-1, 03h42 — le Security Log a été effacé. Mais les événements antérieurs étaient centralisés dans le SIEM Splunk — l'anti-forensics a échoué. **Suppression de fichiers :** 47 fichiers supprimés dans le répertoire de recherche — mais le $UsnJrnl conserve les noms, dates, et comptes associés aux suppressions.
+> L'attaquant a tenté de couvrir ses traces. **Timestomping détecté :** sur WKS-RD-047 (volume NTFS), 47 fichiers de recherche copiés localement affichent des dates de création $SI en 2022, mais les timestamps $FN correspondent à la période de l'intrusion en 2026 (détecté via MFTECmd). **Log clearing :** Event ID 1102 détecté sur DC01 à J-1, 03h42 — le Security Log a été effacé. Mais les événements antérieurs étaient centralisés dans le SIEM Splunk — l'anti-forensics a échoué. **Suppression de fichiers :** ces 47 copies ont ensuite été supprimées de WKS-RD-047 — mais le $UsnJrnl conserve les noms et les dates des suppressions.
 
 ---
 

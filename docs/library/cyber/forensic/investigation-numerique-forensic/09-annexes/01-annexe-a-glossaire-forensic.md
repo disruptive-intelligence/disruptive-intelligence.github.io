@@ -13,7 +13,7 @@ up:
 |-------|-----------|
 | **ADS** | Alternate Data Stream — flux de données secondaire attaché à un fichier NTFS, invisible dans l'explorateur |
 | **AFU / BFU** | After First Unlock / Before First Unlock — états d'un mobile chiffré déterminant l'accessibilité des données |
-| **Amcache** | Ruche registre Windows enregistrant les programmes exécutés avec hash SHA1 |
+| **Amcache** | Ruche registre Windows recensant les programmes installés ou présents, avec hash SHA1 (preuve de présence) |
 | **Anti-forensics** | Techniques utilisées pour empêcher, ralentir ou tromper l'investigation forensic |
 | **Artefact** | Trace numérique laissée par une action sur un système — exploitable pour l'investigation |
 | **Autopsy** | Plateforme open source de disk forensics, interface graphique de The Sleuth Kit |
@@ -58,7 +58,7 @@ up:
 | **RegRipper** | Outil d'extraction automatisée d'artefacts depuis le registre Windows |
 | **Scoping** | Délimitation du périmètre d'une investigation forensic |
 | **ShellBags** | Artefacts du registre Windows enregistrant la navigation dans l'explorateur |
-| **ShimCache** | AppCompatCache — artefact Windows d'historique d'exécution de programmes |
+| **ShimCache** | AppCompatCache — artefact Windows listant des chemins de programmes (preuve de présence, pas d'exécution sous Windows 10/11) |
 | **Slack space** | Espace résiduel en fin de cluster, contenant potentiellement des fragments de fichiers |
 | **SRUM** | System Resource Usage Monitor — base de données Windows de consommation de ressources par processus |
 | **$STANDARD_INFORMATION** | Attribut MFT contenant les timestamps MACB du fichier (falsifiable par timestomping) |

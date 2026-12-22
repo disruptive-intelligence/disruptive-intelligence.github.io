@@ -2,7 +2,7 @@
 title: FININT — investigation financière
 source: Cyber/02 OSINT/Finance & cryptoactifs/FININT — investigation financière.md
 format: cours
-revue: '2026-05-25'
+revue: '2026-12-22'
 ---
 
 *Suivre l’argent dans l’économie réelle — Registres, sociétés, bénéficiaires effectifs, flux bancaires, criminalité financière et asset recovery*

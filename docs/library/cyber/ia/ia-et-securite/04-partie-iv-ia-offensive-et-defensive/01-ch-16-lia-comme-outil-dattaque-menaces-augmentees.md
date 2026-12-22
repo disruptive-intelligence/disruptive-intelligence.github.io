@@ -27,7 +27,7 @@ Les défenses incluent la vérification hors-bande (rappeler sur le numéro conn
 
 ## 16.3 Code malveillant généré par IA
 
-Les LLMs peuvent générer du code malveillant — malware, exploits, scripts d’attaque. Les guardrails des fournisseurs freinent les demandes directes mais sont contournables par des techniques de jailbreak. Le premier cas de ransomware assisté par IA a été documenté par ESET en août 2025 : des attaquants avaient utilisé un LLM pour développer et obfusquer leur payload.
+Les LLMs peuvent générer du code malveillant — malware, exploits, scripts d’attaque. Les guardrails des fournisseurs freinent les demandes directes mais sont contournables par des techniques de jailbreak. En août 2025, ESET a signalé PromptLock, présenté comme le premier ransomware piloté par IA : il s’agissait en fait d’un [prototype de recherche de l’université de New York](https://engineering.nyu.edu/news/ai-powered-ransomware-sparked-concern-was-nyus-work), qui utilise un LLM pour générer ses scripts à l’exécution, et non d’une attaque réelle.
 
 Au-delà de la génération directe, l’IA facilite la réécriture et l’obfuscation de malware existant : un malware connu peut être réécrit par un LLM pour contourner les signatures antivirus tout en conservant sa fonctionnalité. Le polymorphisme assisté par IA rend les approches de détection par signature de moins en moins efficaces.
 

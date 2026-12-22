@@ -12,9 +12,9 @@ up:
 
 ## Chapitre 5 — Moteurs de recherche et Google Dorking
 
-Les moteurs : **Google** (index le plus large, opérateurs avancés), **Bing** (indexe des résultats différents — toujours tester les deux), **Yandex** (supérieur pour la reconnaissance faciale et le contenu non-anglophone), **DuckDuckGo** (agrège Bing sans tracking), **Baidu** (contenu chinois). Les **Google Dorks** : site:, filetype:, intitle:, inurl:, AROUND(n), before:/after:, cache:, "exact phrase", -exclusion. Les dorks par objectif : documents financiers, organigrammes, emails exposés, directory listings, mentions officielles, recherche temporelle.
+Les moteurs : **Google** (index le plus large, opérateurs avancés), **Bing** (indexe des résultats différents — toujours tester les deux), **Yandex** (supérieur pour la reconnaissance faciale et le contenu non-anglophone), **DuckDuckGo** (agrège Bing sans tracking), **Baidu** (contenu chinois). Les **Google Dorks** : site:, filetype:, intitle:, inurl:, AROUND(n), before:/after:, "exact phrase", -exclusion. Les dorks par objectif : documents financiers, organigrammes, emails exposés, directory listings, mentions officielles, recherche temporelle.
 
-L'**archivage web** : Wayback Machine (retrouver des contenus supprimés, comparer les versions passées — l'outil de vérification temporelle le plus puissant), archive.today (capture instantanée), Google Cache (dernière version indexée).
+L'**archivage web** : Wayback Machine (retrouver des contenus supprimés, comparer les versions passées — l'outil de vérification temporelle le plus puissant), archive.today (capture instantanée). Le cache de Google et l'opérateur `cache:` ont été supprimés en 2024.
 
 **Limites et faux positifs :** les dorks ne renvoient que ce que Google a indexé — le contenu non indexé (deep web) est invisible. Les résultats sont influencés par la personnalisation, la localisation et le filtre SafeSearch. Un résultat Google n'est pas une preuve — c'est une piste à vérifier.
 

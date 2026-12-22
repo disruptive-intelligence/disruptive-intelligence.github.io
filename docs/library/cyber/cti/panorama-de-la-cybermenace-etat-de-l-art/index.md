@@ -2,7 +2,7 @@
 title: Panorama de la cybermenace — état de l'art
 source: Cyber/01 CTI & renseignement/Menace cyber/Panorama de la cybermenace — état de l'art.md
 format: cours
-revue: '2026-04-15'
+revue: '2026-12-22'
 ---
 
 *Acteurs, écosystèmes, méthodes d'analyse et stratégies de résilience (2025–2026)*

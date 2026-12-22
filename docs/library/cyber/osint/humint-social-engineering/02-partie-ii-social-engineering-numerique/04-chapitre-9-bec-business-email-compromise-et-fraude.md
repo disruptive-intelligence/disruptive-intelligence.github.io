@@ -11,7 +11,7 @@ up:
 
 ## 9.1 Le BEC comme menace n°1 en pertes financières
 
-Le Business Email Compromise est la forme de cybercriminalité la plus coûteuse au monde en termes de pertes financières directes. Les données de l'IC3 (Internet Crime Complaint Center) du FBI indiquent des pertes cumulées de plusieurs milliards de dollars par an aux États-Unis seuls. En France, les pertes liées à la fraude au président et aux arnaques au fournisseur se chiffrent en centaines de millions d'euros annuellement.
+Le Business Email Compromise est l'une des formes de cybercriminalité les plus coûteuses en pertes financières directes, derrière la fraude à l'investissement. Les données de l'IC3 (Internet Crime Complaint Center) du FBI indiquent environ 3 milliards de dollars de pertes déclarées en 2025. En France, les pertes liées à la fraude au président et aux arnaques au fournisseur se chiffrent en centaines de millions d'euros annuellement.
 
 Le BEC est redoutable parce qu'il ne repose sur aucun composant technique sophistiqué : pas de malware, pas de vulnérabilité logicielle, pas de zero-day. C'est une attaque de pure manipulation humaine — un email suffisamment crédible pour déclencher un virement vers un compte contrôlé par l'attaquant. La détection technique est donc intrinsèquement limitée : l'email ne contient ni lien malveillant ni pièce jointe piégée — seulement du texte convaincant.
 

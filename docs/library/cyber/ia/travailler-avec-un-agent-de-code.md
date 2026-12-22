@@ -2,7 +2,7 @@
 title: Travailler avec un agent de code
 source: Cyber/09 IA & sécurité/Travailler avec un agent de code.md
 format: synthese
-revue: '2026-09-06'
+revue: '2026-12-22'
 ---
 
 - Créer projet 
@@ -44,7 +44,7 @@ revue: '2026-09-06'
     - créer emplacement dédié : mkdir -p ~/.local/npm
         - npm config set prefix ~/.local/npm
         - npm config get prefix
-            - /home/cam/.local/npm
+            - /home/UTILISATEUR/.local/npm
     - echo 'export PATH="$HOME/.local/npm/bin:$PATH"' >> ~/.zshrc
         - source ~/.zshrc
             - echo $PATH
@@ -286,16 +286,16 @@ On veut que **`AGENTS.md` gagne**.
 Ensuite, si ton PDF est par exemple sur le bureau Windows :
 
 ```
-pdftotext "/mnt/c/Users/camil/Desktop/mon-article.pdf" \
-"/mnt/c/Users/camil/Desktop/Github/veille-agent/inbox/mon-article.txt"
+pdftotext "/mnt/c/Users/UTILISATEUR/Desktop/mon-article.pdf" \
+"inbox/mon-article.txt"
 ```
 
 
 Pour un document complexe avec tableaux ou mise en page, essaie plutôt :
 
 ```
-pdftotext -layout "/mnt/c/Users/camil/Desktop/mon-article.pdf" \
-"/mnt/c/Users/camil/Desktop/Github/veille-agent/inbox/mon-article.txt"
+pdftotext -layout "/mnt/c/Users/UTILISATEUR/Desktop/mon-article.pdf" \
+"inbox/mon-article.txt"
 ```
 
 

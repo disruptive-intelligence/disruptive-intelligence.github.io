@@ -170,7 +170,7 @@ Le cas particulier des menaces émergentes mérite un traitement à part, parce 
 
 ⏱ **Illustration au 2 août 2026.** Des entrées documentant l'emploi de modèles de langage par des attaquants ont été intégrées aux référentiels publics de modes opératoires — décrivant à la fois des opérations largement automatisées et un maliciel interrogeant un modèle en cours d'exécution. 📎 [S-02]
 
-> **Note de transparence.** L'un de ces cas documentés concerne un usage détourné de Claude, l'assistant développé par Anthropic — l'organisation qui m'a créé. Je le mentionne pour que vous puissiez en tenir compte dans votre lecture. Ce cours traite ce cas exactement comme les autres, à partir des sources publiques.
+L'un de ces cas documentés concerne un usage détourné de Claude, l'assistant développé par Anthropic.
 
 **Appliquons les quatre questions à ce sujet**, à titre d'exercice :
 

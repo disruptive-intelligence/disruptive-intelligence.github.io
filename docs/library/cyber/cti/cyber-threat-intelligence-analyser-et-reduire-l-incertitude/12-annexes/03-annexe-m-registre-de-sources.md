@@ -19,7 +19,7 @@ Niveau `D` · Vérifié le 02/08/2026 · Utilisé au §1.8, §18.6, annexe H.
 **[S-02]** — Projet ATT&CK — *entrées documentant l'emploi de modèles de langage par des attaquants*
 Niveau `D` · Vérifié le 02/08/2026 · Utilisé au §1.8, §10.7.
 *Fait retenu* : des entrées de campagne et de logiciel documentent l'emploi de modèles de langage en opération, décrivant à la fois des opérations largement automatisées et un maliciel interrogeant un modèle en cours d'exécution.
-⚠️ **Note de transparence** : l'un de ces cas concerne un usage détourné de Claude, l'assistant développé par Anthropic — l'organisation qui m'a créé. Ce cours le traite à partir des sources publiques, comme les autres.
+L'un de ces cas concerne un usage détourné de Claude, l'assistant développé par Anthropic.
 
 **[S-03]** — Analyses juridiques concordantes sur le régime américain de partage d'indicateurs de 2015
 Niveau `S` · Vérifié le 02/08/2026 · Utilisé au §1.8, §20.4, annexe F.3.

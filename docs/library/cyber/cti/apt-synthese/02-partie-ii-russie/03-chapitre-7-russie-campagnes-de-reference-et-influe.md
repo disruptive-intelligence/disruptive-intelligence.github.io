@@ -29,6 +29,6 @@ L'**Internet Research Agency** (IRA), basée à Saint-Pétersbourg, est la ferme
 
 > **⚡ BLACKOUT — Épisode 3**
 >
-> Camille (l'analyste CTI en charge) compare les TTP de BLACKOUT avec les profils russes. Les patterns de beaconing (intervalles de 32 minutes avec jitter de 10 %) sont similaires à ceux documentés par ESET sur Sandworm/CaddyWiper (2022). La victimologie (opérateur d'énergie européen) est cohérente avec le ciblage Sandworm. Le pivot vers l'OT est une signature Sandworm. Mais l'exploitation d'Ivanti et l'absence de malware custom sont atypiques pour Sandworm (qui utilise typiquement des outils custom — Industroyer, CaddyWiper). L'hypothèse Sandworm/GRU est posée comme H1 avec confiance modérée.
+> Camille (l'analyste CTI en charge) compare les TTP de BLACKOUT avec les profils russes. Les patterns de beaconing (intervalles de 32 minutes avec jitter de 10 %) sont similaires à ceux documentés sur des campagnes attribuées à Sandworm. La victimologie (opérateur d'énergie européen) est cohérente avec le ciblage Sandworm. Le pivot vers l'OT est une signature Sandworm. Mais l'exploitation d'Ivanti et l'absence de malware custom sont atypiques pour Sandworm (qui utilise typiquement des outils custom — Industroyer, CaddyWiper). L'hypothèse Sandworm/GRU est posée comme H1 avec confiance modérée.
 
 ---

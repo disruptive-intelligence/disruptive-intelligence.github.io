@@ -20,7 +20,7 @@ sources:
     - **Réponse type :** L'ordre de volatilité dicte la priorité de collecte : on commence par ce qui disparaît le plus vite. La mémoire RAM est la plus volatile — elle contient les processus en cours, les clés de chiffrement, les connexions réseau, et elle disparaît au redémarrage. Ensuite les logs système, le cache, les fichiers temporaires, puis le disque dur. En pratique : d'abord le dump RAM (DumpIt), puis le triage KAPE pour les artefacts, puis l'image disque complète. Et surtout, ne jamais éteindre une machine avant d'avoir capturé la mémoire.
 
 - **Question :** Quels sont les principaux artefacts Windows que vous analysez ?
-    - **Réponse type :** Pour l'exécution : le Prefetch (programmes exécutés avec dates), l'Amcache et le ShimCache (historique d'exécution avec hash), les Event Logs (4688 création de processus, Sysmon). Pour l'activité utilisateur : les ShellBags (navigation explorateur), les Jump Lists (fichiers récents par application), les fichiers LNK (raccourcis avec chemins et dates). Pour la persistence : les clés Run/RunOnce du registre, les services, les tâches planifiées. La MFT pour la timeline de tous les fichiers. Les outils Eric Zimmerman (MFTECmd, PECmd, AmcacheParser) sont la référence pour parser tout ça.
+    - **Réponse type :** Pour l'exécution : le Prefetch (programmes exécutés avec dates), les Event Logs (4688 création de processus, Sysmon). L'Amcache (avec hash SHA1) et le ShimCache prouvent la présence d'un programme et complètent le faisceau. Pour l'activité utilisateur : les ShellBags (navigation explorateur), les Jump Lists (fichiers récents par application), les fichiers LNK (raccourcis avec chemins et dates). Pour la persistence : les clés Run/RunOnce du registre, les services, les tâches planifiées. La MFT pour la timeline de tous les fichiers. Les outils Eric Zimmerman (MFTECmd, PECmd, AmcacheParser) sont la référence pour parser tout ça.
 
 - **Question :** Comment détectez-vous le timestomping ?
     - **Réponse type :** Le timestomping consiste à modifier les timestamps des fichiers pour masquer l'activité. Sous NTFS, il y a deux jeux de timestamps : $STANDARD_INFORMATION (modifiable par l'utilisateur) et $FILE_NAME (modifiable uniquement par le kernel). Si les deux divergent — par exemple si $SI montre une date ancienne mais $FN montre une date récente — c'est un signe de manipulation. MFTECmd extrait les deux et la comparaison est immédiate.
@@ -47,7 +47,7 @@ sources:
 - **Forensic vs triage** → Judiciaire = exhaustivité, preuve recevable, chaîne de custody. DFIR = rapidité, contenir la menace. Les deux s'articulent.
 - **Chaîne de custody** → Qui, quand, comment, où. Hash (MD5 + SHA-256). Rupture = preuve contestable.
 - **Volatilité** → RAM → cache → logs → fichiers temp → disque. D'abord DumpIt, puis KAPE, puis image disque.
-- **Artefacts Windows** → Prefetch, Amcache, ShimCache (exécution). ShellBags, LNK, Jump Lists (activité). Run keys, services, tasks (persistence). MFT (timeline).
+- **Artefacts Windows** → Prefetch (exécution). Amcache, ShimCache (présence). ShellBags, LNK, Jump Lists (activité). Run keys, services, tasks (persistence). MFT (timeline).
 - **Timestomping** → Comparer $STANDARD_INFORMATION vs $FILE_NAME dans la MFT. Divergence = manipulation.
 - **Outils** → KAPE (triage), Velociraptor (collecte à distance), FTK Imager (image E01), DumpIt (RAM), Volatility 3 (analyse mémoire), Eric Zimmerman tools (parsing).
 

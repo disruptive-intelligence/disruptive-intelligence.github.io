@@ -2,7 +2,7 @@
 title: HUMINT & social engineering
 source: Cyber/02 OSINT/Facteur humain/HUMINT & social engineering.md
 format: cours
-revue: '2026-04-08'
+revue: '2026-12-22'
 ---
 
 **Cours de référence — Niveau expert opérationnel**

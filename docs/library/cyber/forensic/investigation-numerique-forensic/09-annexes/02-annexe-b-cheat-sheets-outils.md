@@ -54,8 +54,8 @@ vol -f memory.raw windows.hashdump
 vol -f memory.raw windows.lsadump
 
 # Extraction
-vol -f memory.raw windows.procdump --pid 7284 --dump-dir output/
-vol -f memory.raw windows.dumpfiles --pid 7284 --dump-dir output/
+vol -f memory.raw -o output/ windows.pslist --pid 7284 --dump
+vol -f memory.raw -o output/ windows.dumpfiles --pid 7284
 ```
 
 
@@ -71,7 +71,7 @@ PECmd.exe -d 'C:\Windows\Prefetch' --csv output/ --csvf prefetch.csv
 # Amcache (programmes avec hash)
 AmcacheParser.exe -f Amcache.hve --csv output/ --csvf amcache.csv
 
-# ShimCache (historique d'exécution)
+# ShimCache (présence de programmes)
 AppCompatCacheParser.exe -f SYSTEM --csv output/ --csvf shimcache.csv
 
 # ShellBags (navigation explorateur)

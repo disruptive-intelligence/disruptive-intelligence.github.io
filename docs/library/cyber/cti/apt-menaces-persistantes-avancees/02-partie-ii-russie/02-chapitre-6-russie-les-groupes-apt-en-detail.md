@@ -67,7 +67,7 @@ Ce chapitre approfondit le profil des six groupes APT russes les plus importants
 **TTP signature** :
 
 - **Wipers** : Sandworm est le groupe au monde qui a déployé le plus de wipers différents. **NotPetya / ExPetr** (2017, wiper masqué en ransomware, propagation via supply chain M.E.Doc + EternalBlue), **CaddyWiper** (2022, wiper destructif Ukraine), **HermeticWiper / FoxBlade** (février 2022, veille de l’invasion), **IsaacWiper** (février 2022), **AcidRain** (février 2022, contre les terminaux satellites Viasat KA-SAT — impact collatéral sur les éoliennes allemandes qui utilisaient le même opérateur). Plusieurs variants récents non publiquement catalogués.
-- **Attaques OT/ICS** : **Industroyer / CrashOverride** (2016, premier malware ciblant les protocoles industriels IEC 60870-5-104 et IEC 61850 pour provoquer un blackout), **Industroyer2** (2022, tentative déjouée par CERT-UA et ESET), **CosmicEnergy** (2023, découvert par Mandiant — malware OT conçu pour attaquer les systèmes de protection IEC 60870-5-104, capacités similaires à Industroyer mais avec des différences techniques suggérant une nouvelle branche de développement). Détaillé au Ch.21.
+- **Attaques OT/ICS** : **Industroyer / CrashOverride** (2016, premier malware ciblant les protocoles industriels IEC 60870-5-104 et IEC 61850 pour provoquer un blackout), **Industroyer2** (2022, tentative déjouée par CERT-UA et ESET). À part, **CosmicEnergy** (2023, découvert par Mandiant — malware OT conçu pour attaquer les systèmes de protection IEC 60870-5-104, capacités similaires à Industroyer mais sans lien établi avec Sandworm). Détaillé au Ch.21.
 - **Supply chain** : compromission de M.E.Doc (logiciel comptable ukrainien utilisé par des milliers d’organisations) pour la propagation initiale de NotPetya — paradigme supply chain.
 - **Exploitation d’edge devices et routeurs** : **Cyclops Blink** (botnet 2022 sur routeurs ASUS et WatchGuard — démantelé par le FBI).
 - **Mouvement latéral classique** : Mimikatz, PsExec, RDP.
@@ -80,12 +80,12 @@ Ce chapitre approfondit le profil des six groupes APT russes les plus importants
 **Campagnes majeures** :
 
 - **Ukraine 2015-2016** : BlackEnergy et Industroyer (Ch.21).
-- **NotPetya** (juin 2017) : déployé initialement via M.E.Doc en Ukraine, propagation mondiale en heures via EternalBlue et credentials Windows. Dommages mondiaux estimés à 10+ milliards de dollars (Maersk, Merck, FedEx/TNT Express, Saint-Gobain, etc.). Attribution publique par CIA (juin 2017), UK NCSC et DoD (février 2018). Reconnaissance formelle comme « la cyberattaque la plus destructrice de l’histoire » par les États-Unis.
+- **NotPetya** (juin 2017) : déployé initialement via M.E.Doc en Ukraine, propagation mondiale en heures via EternalBlue et credentials Windows. Dommages mondiaux estimés à 10+ milliards de dollars (Maersk, Merck, FedEx/TNT Express, Saint-Gobain, etc.). Attribution au GRU par la CIA (révélée par la presse en janvier 2018), puis attribution publique par le Royaume-Uni et la Maison-Blanche (février 2018). Reconnaissance formelle comme « la cyberattaque la plus destructrice de l’histoire » par les États-Unis.
 - **Olympic Destroyer** (2018) : ciblage des Jeux Olympiques d’hiver de Pyeongchang, en représailles à l’exclusion de la délégation russe pour dopage. Plusieurs composants techniques des JO compromis (site web, système Wi-Fi du stade olympique, systèmes de télévision). False flags multiples (code Lazarus, infrastructure iranienne).
 - **Campagne Ukraine 2022-présent** : série continue de wipers, tentatives sur les infrastructures critiques (Industroyer2 déjouée), ciblage des télécoms et des médias, opérations OT sur les réseaux électriques ukrainiens coordonnées avec des frappes militaires.
 - **Viasat KA-SAT (février 2022)** : attaque via **AcidRain** contre les terminaux satellite du fournisseur Viasat, timing synchronisé avec l’invasion. Impact principal : communications militaires ukrainiennes. Impact collatéral notable : 5 800 éoliennes allemandes utilisant le même service de connectivité satellite, inopérables pendant plusieurs semaines. Attribution publique par UE, UK, US (mai 2022).
 
-**Évolution récente (2024-2026)** : Sandworm reste actif en Ukraine et étend son ciblage aux alliés. CosmicEnergy (2023) révèle une continuité de R&D sur les malwares OT. Des rapports Mandiant et Microsoft de 2024 suggèrent une professionnalisation croissante et un élargissement géographique (ciblage documenté de l’Europe de l’Ouest, y compris la France et l’Allemagne).
+**Évolution récente (2024-2026)** : Sandworm reste actif en Ukraine et étend son ciblage aux alliés. Des rapports Mandiant et Microsoft de 2024 suggèrent une professionnalisation croissante et un élargissement géographique (ciblage documenté de l’Europe de l’Ouest, y compris la France et l’Allemagne).
 
 ## 6.4 GRU Unit 29155
 
@@ -135,7 +135,7 @@ Ce chapitre approfondit le profil des six groupes APT russes les plus importants
 - **German Federal Foreign Office** (2017-2018) : compromission du réseau du ministère allemand des affaires étrangères, accès maintenu plusieurs mois.
 - **Opération Medusa** (mai 2023, côté défense) : démantèlement du malware Snake par le FBI. Le FBI a développé un outil (PERSEUS) qui exploite des fonctionnalités de Snake lui-même pour rendre le malware inopérant sur les machines infectées, sans interagir avec les systèmes au-delà. Coordination internationale (États affectés notifiés). Opération citée comme un modèle d’action offensive law enforcement contre un malware APT.
 
-**Évolution récente (2024-2026)** : Turla a continué ses opérations avec des outils post-Snake. Un rapport Microsoft de novembre 2023 a détaillé des compromissions continues de ministères ukrainiens et européens par Secret Blizzard, utilisant des techniques post-Snake (détournements d’infrastructure d’Andromeda — un ancien crimeware — pour piggybacker sur les infections existantes). Le modèle opérationnel Turla — sophistication extrême, patience, piggybacking — reste actif.
+**Évolution récente (2024-2026)** : Turla a continué ses opérations avec des outils post-Snake. En janvier 2023, Mandiant a décrit le détournement d’infrastructure d’Andromeda — un ancien crimeware — pour piggybacker sur des infections existantes en Ukraine. En décembre 2024, Microsoft a montré que Secret Blizzard continuait dans cette voie : bots Amadey et backdoor d’un autre acteur russe (Storm-1837) réutilisés contre des cibles ukrainiennes, infrastructure du groupe pakistanais Storm-0156 compromise. Le modèle opérationnel Turla — sophistication extrême, patience, piggybacking — reste actif.
 
 ## 6.6 Gamaredon / Aqua Blizzard (FSB Centre 18)
 
@@ -160,21 +160,22 @@ Ce chapitre approfondit le profil des six groupes APT russes les plus importants
 
 **Attribution** : attribué à la Russie avec haute confiance, rattachement spécifique au FSB Centre 16 (selon des analyses US) ou à une entité distincte — la clarté d’attribution inter-services russes est moins nette que pour APT28/APT29.
 
-**Mission** : ciblage énergie historique. Reconnaissance et pré-positionnement dans le secteur énergie (électricité, pétrole, gaz, nucléaire) aux US et en Europe. Pas d’action destructive publiquement documentée, mais patterns cohérents avec une préparation de capacités.
+**Mission** : ciblage énergie historique. Reconnaissance et pré-positionnement dans le secteur énergie (électricité, pétrole, gaz, nucléaire) aux US et en Europe. Longtemps sans action destructive publiquement documentée, avec des patterns cohérents avec une préparation de capacités ; ce constat a changé avec l’attaque de décembre 2025 en Pologne (voir ci-dessous).
 
 **TTP signature** :
 
 - Watering hole sur des sites de publications industrielles fréquentés par les ingénieurs énergie.
-- Compromission supply chain via des éditeurs de logiciels industriels (compromission d’**eWON Talk2M** en 2017).
+- Compromission supply chain via des éditeurs de logiciels industriels (campagne Havex, 2013-2014 : installeurs piégés, dont celui d’**eWON Talk2M** en janvier 2014).
 - Exploitation SMB, Mimikatz.
-- Développement de connaissances opérationnelles sur les systèmes ICS des cibles (reconnaissance approfondie, pas d’action destructive).
+- Développement de connaissances opérationnelles sur les systèmes ICS des cibles (reconnaissance approfondie).
 
 **Campagnes majeures** :
 
 - **Opérations énergie US 2017-2018** : advisory conjoint US-CERT/FBI en mars 2018 détaille une campagne russe de pré-positionnement dans le secteur énergie US, avec des accès confirmés dans plusieurs organisations. Pas de destructive action.
 - **Cibles énergie européenne** : ciblage documenté de sociétés énergie britanniques, allemandes, italiennes (2016-2020).
+- **Secteur énergétique polonais (29 décembre 2025)** : attaque destructive contre plus de 30 parcs éoliens et photovoltaïques, une grande centrale de cogénération et une entreprise industrielle. Côté parcs, des équipements de contrôle ont été endommagés, sans arrêt de la production ; à la centrale, l’EDR a bloqué le wiper. [CERT Polska](https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/) relie l’infrastructure au cluster Static Tundra / Berserk Bear / Dragonfly et y voit sa première action destructive décrite publiquement. [ESET](https://www.eset.com/us/about/newsroom/research/eset-research-russian-sandwormapt-attacks-energy-company-poland-with-dynowiper/) attribue de son côté le wiper DynoWiper à Sandworm : l’attribution reste discutée.
 
-**Évolution récente** : activité Dragonfly moins documentée publiquement depuis 2020, mais le ciblage énergie par la Russie s’est poursuivi (notamment via Sandworm). Certains analystes considèrent que Dragonfly a été réorganisé ou fusionné dans d’autres structures cyber russes post-2022.
+**Évolution récente** : activité Dragonfly moins documentée publiquement entre 2020 et l’attaque polonaise de fin 2025, mais le ciblage énergie par la Russie s’est poursuivi (notamment via Sandworm). Certains analystes considèrent que Dragonfly a été réorganisé ou fusionné dans d’autres structures cyber russes post-2022.
 
 ## 6.8 Évolution de l’écosystème russe post-invasion ukrainienne
 
@@ -186,7 +187,7 @@ Post-février 2022, plusieurs évolutions structurantes :
 
 **Pression économique sur le cybercrime russophone** : sanctions, restrictions de blanchiment, pression sur les cryptomonnaies ont fragilisé l’écosystème. Certains groupes se sont reconstitués, d’autres ont migré vers d’autres juridictions.
 
-**Professionnalisation continue** : le GRU Units 26165 et 74455 ont adapté leurs TTP, développé de nouveaux malwares (CosmicEnergy, variants de wipers), et sophistiqué leur ciblage. APT29 a renforcé son tradecraft cloud/identity.
+**Professionnalisation continue** : le GRU Units 26165 et 74455 ont adapté leurs TTP, développé de nouveaux malwares (Industroyer2, variants de wipers), et sophistiqué leur ciblage. APT29 a renforcé son tradecraft cloud/identity.
 
 **Visibilité accrue côté défense** : la coopération entre les services occidentaux et l’Ukraine (notamment via Microsoft Threat Intelligence, Mandiant, ESET) a produit un volume de documentation sans précédent sur les APT russes. Ce qui permet aux défenseurs occidentaux d’anticiper les tactiques.
 

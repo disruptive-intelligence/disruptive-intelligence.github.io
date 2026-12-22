@@ -43,12 +43,14 @@ L'ACH est la technique analytique structurée la plus importante pour l'analyste
 > | DLL sideloading (technique spécifique observée) | C | C | C | N |
 > | Pas de ransomware, pas d'exfiltration financière | C | C | C | I |
 > | Infrastructure C2 dans ASN Serverius (NL) | C | N | C | C |
-> | Patterns de beaconing similaires à Sandworm/CaddyWiper | C | I | N | N |
+> | Patterns de beaconing similaires à des campagnes attribuées à Sandworm | C | I | N | N |
 > | Horaires d'activité UTC+3 | C | I | C | N |
 > | Aucun outil custom chinois dans les artefacts | N | I | N | N |
 > | Victimologie cohérente avec les objectifs GRU post-2022 | C | N | N | I |
 >
-> **Résultat :** H4 (cybercriminel) est éliminée (3 incohérences fortes). H2 (Chine) est affaiblie (3 incohérences — patterns de beaconing non chinois, horaires non chinois, pas d'outil chinois). H3 (mercenaire) reste possible mais peu étayée. H1 (GRU/Sandworm) est l'hypothèse la moins réfutée — conclusion avec **confiance modérée** (les TTP et la victimologie convergent, mais pas de preuve technique directe comme un outil Sandworm identifié ou un IoC partagé confirmé).
+> **Résultat :** H4 (cybercriminel) est éliminée (4 incohérences). H2 (Chine) est affaiblie (3 incohérences — patterns de beaconing non chinois, horaires non chinois, pas d'outil chinois). H1 (GRU/Sandworm) et H3 (mercenaire) n'ont aucune incohérence : la matrice seule ne les départage pas (étape 6).
+>
+> **Ce qui départage H1 et H3 :** Élise complète la collecte. L'infrastructure C2 partage un registrar et un pattern de nommage avec des campagnes attribuées à Sandworm, alors qu'aucun élément ne pointe vers un prestataire précis. H1 est retenue avec **confiance modérée** : les TTP et la victimologie convergent, mais il n'y a pas de preuve technique directe comme un outil Sandworm identifié. H3 reste ouverte.
 
 ## 10.3 Autres TAS
 

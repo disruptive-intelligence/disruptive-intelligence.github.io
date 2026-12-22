@@ -59,7 +59,7 @@ Cette section n’est pas un aveu de faiblesse : c’est un **élément de quali
 
 ## Limites — méta
 
-Même les limites évoluent : un registre fermé peut s’ouvrir (pression réglementaire, leak), une source nouvelle peut apparaître (DAC8 pour les transactions crypto, base UBO post-AMLA), une décision de justice peut élargir l’accès. L’analyste maintient une veille permanente sur l’évolution des sources (chapitre 30 — non, en l’occurrence chapitre 50).
+Même les limites évoluent : un registre fermé peut s’ouvrir (pression réglementaire, leak), une source nouvelle peut apparaître (DAC8 pour les transactions crypto, base UBO post-AMLA), une décision de justice peut élargir l’accès. L’analyste maintient une veille permanente sur l’évolution des sources (chapitre 50).
 
 ## Lien avec le fil rouge
 
