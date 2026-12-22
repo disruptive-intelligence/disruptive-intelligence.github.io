@@ -37,7 +37,11 @@ C'est la distinction fondatrice du chapitre, et la faute la plus fréquente du m
 
 ## 9.2 Le langage estimatif : pourquoi « possible » ne veut rien dire
 
-**Le problème.** Les mots de probabilité sont interprétés très différemment d'une personne à l'autre. Des études menées dans plusieurs contextes professionnels montrent que des expressions comme *probable*, *possible* ou *vraisemblable* recouvrent, selon les lecteurs, des fourchettes qui vont du quasi-certain au peu vraisemblable — et que ces écarts persistent y compris entre professionnels du même domaine.
+**Le problème.** Les mots de probabilité sont interprétés très différemment d'une personne à l'autre. 
+
+**L'épisode fondateur** : en 1951, une estimation de la CIA juge qu'une attaque soviétique contre la Yougoslavie est « une possibilité sérieuse ». Sherman Kent, qui dirige le bureau des estimations, pense à 65 chances sur 100. Il interroge les analystes qui ont validé le texte avec lui : leurs réponses vont de 20 à 80 %. Ils avaient signé la même phrase sans être d'accord.[^kent]
+
+Kent propose alors une échelle chiffrée. Elle sera refusée à l'époque ; les services américains et britanniques en ont une aujourd'hui.
 
 **Le cas de « possible »** mérite un traitement à part : il est le mot le plus employé et le moins informatif de la langue analytique. *Possible* signifie littéralement « non exclu », ce qui est vrai de presque tout. Une phrase qui dit « il est possible que X » n'a transmis aucune information au lecteur.
 
@@ -68,11 +72,39 @@ Prenez une phrase de votre produit contenant un mot de probabilité, et remplace
 
 1. **Un seul mot par affirmation.** Pas de « probable à très probable » — c'est un refus déguisé de trancher.
 2. **Le mot porte sur une affirmation précise.** « Probable que le prestataire soit compromis » et « probable que nous soyons touchés » sont deux affirmations distinctes qui appellent deux calibrages.
-3. **Les chiffres sont indicatifs, pas calculés.** Ne les faites pas figurer comme des résultats — ils donneraient une fausse précision.
+3. **Les chiffres sont des estimations, pas des résultats de calcul.** Dites-le une fois, dans l'échelle.
 4. **L'échelle est publiée**, ou elle est inutile.
 
-⚠️ **PIÈGE — la fausse précision**
-« Nous estimons à 73 % la probabilité que… » n'est pas plus rigoureux que « probable ». C'est moins rigoureux, parce que le chiffre suggère un calcul qui n'a pas eu lieu. Réservez les valeurs numériques précises aux cas où elles proviennent réellement d'un dénombrement.
+### Les deux échelles de référence
+
+| Échelle | Degrés, du plus faible au plus fort |
+|---|---|
+| **ICD 203** (États-Unis) | 1-5 % · 5-20 % · 20-45 % · 45-55 % · 55-80 % · 80-95 % · 95-99 % |
+| **PHIA** (Royaume-Uni) | 0-5 % · 10-20 % · 25-35 % · 40-50 % · 55-75 % · 80-90 % · 95-100 % |
+| **Ce cours** | < 10 % · 10-25 % · 25-45 % · 45-55 % · 55-75 % · 75-90 % · > 90 % |
+
+- **L'échelle britannique laisse des vides volontaires** entre les degrés : ils obligent à choisir.[^phia]
+- **Le même mot ne couvre pas la même plage.** *Likely* va jusqu'à 80 % outre-Atlantique et s'arrête à 75 % à Londres. Avant de reprendre une estimation étrangère, regardez son échelle.
+- Peu importe celle que vous retenez, tant qu'il n'y en a **qu'une** et qu'elle est jointe au produit.
+
+⚠️ **PIÈGE — le « 50-50 » qui veut dire « je ne sais pas »**
+Interrogées sur une probabilité, beaucoup de personnes répondent 50 % pour dire qu'elles n'ont aucune idée. C'est un effet mesuré, et il fausse les moyennes.[^fifty]
+
+- **« Aussi probable qu'improbable »** est une estimation : des éléments existent des deux côtés et se compensent.
+- **« Nous ne sommes pas en mesure d'estimer »** est un constat : la base manque.
+- Le test : *puis-je citer ce qui pèse dans chaque sens ?* Si non, c'est la seconde formule.
+
+### Un mot ou un chiffre ?
+
+Un chiffre n'est pas moins rigoureux qu'un mot. Une étude portant sur **888 328 prévisions géopolitiques** montre que les arrondir aux catégories verbales habituelles fait perdre de l'exactitude.[^friedman18]
+
+| Situation | Forme conseillée |
+|---|---|
+| Produit diffusé à des non-spécialistes | Le mot de l'échelle, avec sa fourchette |
+| Décision chiffrée (budget, assurance, arbitrage) | Une fourchette : « 60 à 70 % » |
+| Registre interne, pour mesurer son calibrage (§35.6) | **Un chiffre, toujours** : un mot ne se note pas |
+
+⚠️ Le vrai risque du chiffre est ailleurs : « 73 % » peut laisser croire à un calcul. Écrivez *« nous estimons, à dire d'analyste, entre 70 et 75 % »*, et le malentendu disparaît.
 
 ## 9.4 Sur quoi repose un niveau de confiance
 
@@ -93,10 +125,15 @@ La confiance n'est pas une impression. Elle s'appuie sur quatre facteurs, et l'e
 | **Moyenne** | Base correcte avec des lacunes identifiées | Sources limitées ou partiellement corroborées, ou raisonnement reposant sur un présupposé non vérifié |
 | **Faible** | Base fragile | Source unique, information ancienne, ou nombreux présupposés |
 
+✅ **BONNE PRATIQUE (P0) — la confiance dans sa propre phrase**
+La norme américaine ICD 203 interdit de placer un degré de probabilité et un niveau de confiance **dans la même phrase**.[^icd203] La raison est pratique : « nous estimons avec une confiance élevée qu'il est peu probable que… » se lit facilement de travers. Deux phrases suffisent :
+
+> *Nous estimons **probable** que X. Confiance **moyenne** : deux sources, dont l'indépendance n'est pas établie.*
+
 ✅ **BONNE PRATIQUE (P0) — la confiance s'explique en une ligne**
 N'écrivez jamais un niveau seul. Écrivez toujours *pourquoi*.
 
-> *— confiance moyenne, fondée sur deux sources dont l'indépendance n'est pas établie et sur un présupposé non vérifié quant au périmètre de nos journaux.*
+> *Confiance moyenne, fondée sur deux sources dont l'indépendance n'est pas établie et sur un présupposé non vérifié quant au périmètre de nos journaux.*
 
 Cette ligne coûte quinze secondes. Elle transforme une étiquette en information exploitable : le lecteur sait **quoi faire pour améliorer la confiance**.
 
@@ -117,7 +154,7 @@ C'est la difficulté pratique du chapitre, et elle est réelle : beaucoup d'anal
 
 ```
 1. Ce que nous savons        « Nous observons X, établi par Y. »
-2. Ce que nous estimons      « Nous estimons probable Z — confiance moyenne, parce que… »
+2. Ce que nous estimons      « Nous estimons probable Z. Confiance moyenne, parce que… »
 3. Ce que nous ignorons      « Nous ne pouvons pas déterminer W, faute de V. »
 4. Ce qui trancherait        « L'accès à V permettrait de conclure sous N jours. »
 ```
@@ -127,7 +164,7 @@ C'est la difficulté pratique du chapitre, et elle est réelle : beaucoup d'anal
 
 🎯 **ET MAINTENANT ?**
 *Votre direction vous demande en réunion : « est-ce qu'on est visés, oui ou non ? ». Que répondez-vous ?*
-**Réponse** : jamais « oui » ni « non », et jamais « c'est compliqué ». La formulation qui fonctionne tient en trois phrases : *« Nous n'avons aucune observation d'activité dirigée contre nous — c'est établi, nos journaux couvrent la période. Nous estimons probable que nous entrions dans le périmètre d'une campagne opportuniste en cours, avec une confiance moyenne. La question qui trancherait est celle du vecteur d'entrée employé chez les victimes connues ; nous l'avons posée et attendons la réponse sous 48 heures. »* Vous n'avez pas répondu oui ou non, et votre interlocuteur sait exactement où il en est.
+**Réponse** : jamais « oui » ni « non », et jamais « c'est compliqué ». La formulation qui fonctionne tient en trois phrases : *« Nous n'avons aucune observation d'activité dirigée contre nous — c'est établi, nos journaux couvrent la période. Nous estimons probable que nous entrions dans le périmètre d'une campagne opportuniste en cours. Notre confiance est moyenne : une seule des victimes connues est documentée. La question qui trancherait est celle du vecteur d'entrée employé chez les victimes connues ; nous l'avons posée et attendons la réponse sous 48 heures. »* Vous n'avez pas répondu oui ou non, et votre interlocuteur sait exactement où il en est.
 
 ## 9.6 ⚠️ Les formulations à bannir, et par quoi les remplacer
 
@@ -152,7 +189,7 @@ Document d'une page, publié en annexe de chaque produit et validé une fois.
 | Registre | Formulation | Emploi |
 |---|---|---|
 | Fait | *Nous observons / Le journal enregistre* | Constaté, vérifiable, daté |
-| Estimation | *Nous estimons [mot] que… — confiance [niveau], parce que…* | Jugement argumenté |
+| Estimation | *Nous estimons [mot] que… Confiance [niveau], parce que…* | Jugement argumenté |
 | Ignorance | *Nous ne disposons pas d'éléments permettant de déterminer…* | Quand c'est le cas |
 
 **Section 2 — Échelle de probabilité** — les sept expressions du §9.3, avec fourchettes indicatives.
@@ -161,11 +198,12 @@ Document d'une page, publié en annexe de chaque produit et validé une fois.
 
 **Section 4 — Règles**
 
-1. Toute estimation porte un mot de probabilité **et** un niveau de confiance.
+1. Toute estimation porte un mot de probabilité **et** un niveau de confiance, dans **deux phrases distinctes**.
 2. Le niveau de confiance est **toujours expliqué en une ligne**.
 3. Un seul mot par affirmation.
 4. Les trois axes ne sont jamais fusionnés.
 5. Toute évaluation destinée à déclencher une action comporte une clause de réfutation.
+6. « Nous ne sommes pas en mesure d'estimer » est une réponse admise. « 50-50 » ne la remplace pas.
 
 ## 9.8 🔴 FIL ROUGE — octobre 2029 : mettre un mot sur « probable »
 
@@ -205,18 +243,24 @@ Le 3 octobre, Sonia Weber, directrice des systèmes d'information, pose une ques
 
 **Livrable de l'épisode.** L'échelle de calibrage d'HELIOMED, une page, annexée à tout produit. Elle figure en annexe C.
 
-→ La suite en 🔴 §10.8, quand deux sources « indépendantes » se révéleront n'en être qu'une.
+→ La suite en 🔴 §10.10, quand deux sources « indépendantes » se révéleront n'en être qu'une.
 
 ## Synthèse mentale du chapitre 9
 
-Probabilité, confiance et gravité sont trois axes indépendants, et la faute la plus fréquente du métier consiste à les fusionner en un adjectif — « menace critique » ne dit ni si c'est probable, ni si c'est établi. La combinaison la plus utile à transmettre est celle d'une gravité élevée avec une confiance faible : elle appelle une vérification, pas une mobilisation. Les mots de probabilité sont interprétés très différemment selon les lecteurs, et « possible » signifie « non exclu », donc presque rien : le test consiste à remplacer le mot et voir si la phrase perd du sens. Une échelle fermée de sept expressions et trois niveaux de confiance, publiée en annexe de chaque produit, résout le problème — à condition que le niveau de confiance soit toujours expliqué en une ligne. Enfin, exprimer une incertitude ne dessert pas quand elle est structurée en quatre temps : ce que nous savons, ce que nous estimons, ce que nous ignorons, ce qui trancherait. La différence entre paraître subir sa question et paraître la maîtriser n'est pas le niveau de connaissance, c'est la structure.
+Probabilité, confiance et gravité sont trois axes indépendants, et la faute la plus fréquente du métier consiste à les fusionner en un adjectif — « menace critique » ne dit ni si c'est probable, ni si c'est établi. La combinaison la plus utile à transmettre est celle d'une gravité élevée avec une confiance faible : elle appelle une vérification, pas une mobilisation. Les mots de probabilité sont interprétés très différemment selon les lecteurs, et « possible » signifie « non exclu », donc presque rien : le test consiste à remplacer le mot et voir si la phrase perd du sens. Une échelle fermée de sept expressions et trois niveaux de confiance, publiée en annexe de chaque produit, résout le problème — à condition que la confiance ait sa propre phrase et qu'elle soit expliquée en une ligne. « Aussi probable qu'improbable » est une estimation ; quand la base manque, on écrit qu'on ne peut pas estimer. Enfin, exprimer une incertitude ne dessert pas quand elle est structurée en quatre temps : ce que nous savons, ce que nous estimons, ce que nous ignorons, ce qui trancherait. La différence entre paraître subir sa question et paraître la maîtriser n'est pas le niveau de connaissance, c'est la structure.
 
 **Trois questions de vérification**
 
 1. Une source unique annonce une menace majeure contre votre organisation. Comment calibrez-vous, et quelle décision cela appelle-t-il ?
-2. Pourquoi « nous estimons à 73 % la probabilité que » est-il moins rigoureux que « probable » ?
+2. Quand préférer un chiffre à un mot de l'échelle, et comment éviter qu'il soit pris pour un calcul ?
 3. Votre direction exige une réponse par oui ou non. Construisez une réponse en trois phrases qui ne soit ni un oui, ni un non, ni une dérobade.
 
 → **Chapitre 10 — Évaluer une source et une information** : deux axes à ne jamais fusionner, et le mécanisme par lequel trois sources n'en font qu'une.
+
+[^kent]: S. Kent, *Words of Estimative Probability*, *Studies in Intelligence*, 1964. [Texte (CIA)](https://www.cia.gov/resources/csi/static/Words-of-Estimative-Probability.pdf)
+[^phia]: Professional Head of Intelligence Assessment, *Explaining uncertainty in UK intelligence assessment*. [Lire](https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment)
+[^fifty]: W. Bruine de Bruin, P. S. Fischbeck, N. A. Stiber et B. Fischhoff, *What Number is "Fifty-Fifty"?*, *Risk Analysis*, 2002. [Notice](https://ideas.repec.org/a/wly/riskan/v22y2002i4p713-723.html)
+[^friedman18]: J. A. Friedman et al., *The Value of Precision in Probability Assessment*, *International Studies Quarterly*, 2018. [Notice](https://www.hks.harvard.edu/publications/value-precision-probability-assessment-evidence-large-scale-geopolitical-forecasting)
+[^icd203]: Office of the Director of National Intelligence, *Intelligence Community Directive 203 — Analytic Standards*. [Texte](https://archive.dni.gov/files/documents/ICD/ICD-203.pdf)
 
 ---

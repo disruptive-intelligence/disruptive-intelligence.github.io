@@ -9,17 +9,20 @@ up:
   - index.md
 ---
 
+**Admiralty (code de)** — Cotation croisant la fiabilité de la source (A à F) et la crédibilité de l'information (1 à 6). F et 6 signifient « ne peut être jugé ». §10.2
 **Alerte** — Produit qui interrompt le rythme normal et déclenche une action immédiate. Quatre conditions cumulatives. §27.1
 **Analyse d'hypothèses concurrentes** — Technique consistant à évaluer plusieurs hypothèses contre les mêmes éléments, en cherchant ce qui discrimine. §8.2
 **Ancrage** — Biais par lequel la première information reçue fixe le cadre d'interprétation. §7.3
 **Applicabilité** — Le produit, la version ou la configuration concernés existent-ils chez vous. Première condition du passage du général au « nous ». §19.4
 **Archivage motivé** — Décision de ne pas traiter un élément, avec son motif écrit. Ce qui distingue une décision d'un oubli. §15.4
 **Attribution** — Rattachement d'une activité à son auteur. Quatre niveaux ; les deux derniers concernent rarement un défenseur. §13.1
+**ATT&CK** — Référentiel public du MITRE décrivant les tactiques et techniques observées. §18.2
 **Avocat du diable** — Rôle explicitement attribué consistant à attaquer la conclusion retenue. §8.5
 **Axiome** — L'un des six énoncés fondateurs du chapitre 4, réutilisés dans tout le cours.
 **Besoin prioritaire de renseignement** — Question formulée par un décideur nommé, éclairant une décision datée. §14.1
 **Biais du client** — Production, sans intention consciente, du renseignement que le destinataire attend. §7.7
 **Boucle analytique** — Question → collecte → analyse → jugement → décision → retour. Le modèle mental du cours. §1.2
+**Brier (score de)** — Moyenne des carrés des écarts entre probabilité annoncée et résultat. 0 est parfait. §35.6
 **Calibrage** — Expression explicite de la probabilité et du niveau de confiance. §9
 **Campagne** — Ensemble d'activités regroupées **par l'analyste** parce qu'elles partagent assez de caractéristiques pour être raisonnées ensemble. Construction analytique, pas objet du monde. §19.1
 **Chaîne d'attaque** — Modèle linéaire d'étapes. Utile pour expliquer. §18.3
@@ -31,12 +34,15 @@ up:
 **Connaissance** — Information intégrée à un ensemble extérieur. Troisième des cinq objets. §2.1
 **Consensus prématuré** — Convergence rapide d'un groupe avant que des alternatives aient été formulées. §12.6
 **Corroboration** — Confirmation par une source **indépendante**. À distinguer de la reprise. §10.4
+**CRA** — Règlement européen sur la cyberrésilience : signalement des failles exploitées sous 24 h, 72 h, puis rapport final. §33.5
 **Destinataire** — Personne nommée à qui un produit est adressé. Sans lui, il n'y a pas de renseignement. §1.1
 **Différer** — Décision de ne pas trancher faute d'information, avec une action de collecte. À distinguer de *surveiller*. §29.1
 **Diamant (modèle du)** — Modèle à quatre sommets, utile pour relier. §18.3
 **Donnée** — Fait brut, sans contexte. Premier des cinq objets. §2.1
 **Empreinte informationnelle** — Ce que votre organisation révèle d'elle-même, licitement observable. §34
+**EPSS** — Probabilité, recalculée chaque jour, qu'une vulnérabilité soit exploitée dans les 30 jours. §31.4
 **Estimation** — Jugement argumenté, calibré. À distinguer d'un fait. §6.4
+**Fréquence de base** — Proportion de cas où une situation se produit en général, avant tout indice particulier. §6.2, §7.4
 **Fatigue d'alerte** — Dégradation progressive de la réaction aux alertes, produite par les alertes injustifiées. §27.4
 **Fatigue de veille** — Épuisement de la capacité de lecture, dont le remède est de réduire les sources. §21.4
 **Fiabilité** — Qualité de la **source**. Distincte de la crédibilité, qui porte sur l'information. §10.1
@@ -45,23 +51,31 @@ up:
 **Hypothèse clé** — Présupposé tenu pour acquis sans avoir été formulé, et qui effondre le raisonnement s'il est faux. §8.6
 **Ignorer** — Décision la plus fréquente. Légitime, à condition d'être tracée. §29.5
 **Indicateur** — Élément technique observable. Bas de la pyramide de la difficulté, péremption rapide. §3.3
+**Infostealer** — Maliciel qui copie mots de passe enregistrés et cookies de session. §34.2
 **Jugement analytique** — Évaluation argumentée, calibrée et réfutable. Cinquième des cinq objets. §2.1
+**KEV** — Catalogue des vulnérabilités dont l'exploitation est avérée, tenu par la CISA. §31.2
 **Marquage de diffusion** — Ce que le destinataire peut retransmettre. Distinct de la permission d'action. §20.5
 **Niveau opérationnel** — Le plus utile et le moins produit, parce qu'il exige de connaître la menace **et** votre organisation. §3.4
 **Niveau stratégique** — Le plus demandé et le plus mal fait. §3.5
 **Niveau tactique** — Le plus périssable et le plus vendu. §3.3
 **Non mesuré** — Ce dont on ignore l'état. Ne devient jamais « conforme » ni « absent » par défaut.
-**Permission d'action** — Ce que le destinataire a le droit de faire d'une information. §20.5
+**ORB** — Réseau de relais (serveurs loués, équipements compromis) partagé par plusieurs groupes. §24.3
+**PAP** — *Permissible Actions Protocol*. Ce que le destinataire a le droit de faire d'une information. §20.5
+**PIR** — *Priority Intelligence Requirement*. Voir besoin prioritaire de renseignement. §14.1
 **Pivot** — Découverte d'éléments liés à partir d'un élément connu. Exploitable au premier niveau. §24.2
 **Plan de collecte** — Tableau reliant chaque question à une source, une fréquence, un responsable. Sa colonne la plus utile : « déjà couvert ». §14.4
 **Probabilité** — Estimation sur le monde. Distincte de la confiance. §9.1
 **Produit** — Tout livrable diffusé par la fonction. Cinq types. §5.3
 **Pyramide de la difficulté** — Hiérarchie des objets détectables selon leur coût de contournement. §18.4
+**Rapport de vraisemblance** — Combien de fois un indice est plus attendu si l'hypothèse est vraie que si elle est fausse. Mesure sa force. §6.2
 **Renseignement** — Connaissance répondant à un besoin de décision identifié. Quatrième des cinq objets. §2.1
 **Reprise** — Source qui n'apporte aucun élément propre. Présumée telle jusqu'à preuve du contraire. §10.10
-**Retour d'expérience analytique** — Relecture de ses propres estimations pour vérifier l'alignement confiance/justesse. Segment ⑥. §35.6
+**Retour d'expérience analytique** — Relecture de ses propres estimations : les probabilités se jugent sur une série, la confiance sur la solidité du dossier. Segment ⑥. §35.6
 **Revue par les pairs** — Relecture en six points formels, douze minutes. Le relecteur n'a pas besoin d'être analyste. §12.2
+**STIX / TAXII** — Format et protocole d'échange du renseignement. §36.2
 **Surveiller** — Décision de définir ce qui déclencherait une action. À distinguer de *différer*. §29.1
+**TLP** — *Traffic Light Protocol*. À qui une information peut être transmise. §20.5
+**UNC** — Groupe d'activités non rattaché à un acteur connu, chez Mandiant. §13.2
 **Veille** — Suivi de sources. **N'est pas du renseignement** : trois questions le distinguent. §1.4
 
 ---
@@ -73,7 +87,7 @@ up:
 
 
 ### B.1 Catalogue d'exploitation avérée
-**Apporte** le signal le plus fort du domaine : l'exploitation observée · **Ne donne pas** votre applicabilité, ni le contexte · **Fiabilité** élevée · **Fraîcheur** bonne · **Effort** très faible, 5 min/jour · **Piège** il arrive tard : quand c'est publié, l'exploitation est massive (§19.3).
+**Apporte** le signal le plus fort du domaine : l'exploitation observée · **Ne donne pas** votre applicabilité, ni le contexte · **Fiabilité** élevée · **Fraîcheur** bonne · **Effort** très faible, 5 min/jour · **Piège** il arrive tard : l'exploitation a souvent commencé bien avant (§19.3). Chercher aussi une compromission antérieure.
 
 
 ### B.2 Avis des éditeurs de vos produits
@@ -184,7 +198,7 @@ up:
 |---|---|---|---|---|---|
 | | | | | | |
 
-**Lecture** : on **élimine** les hypothèses portant un `−−`, on ne retient pas celle qui a le plus de `++`.
+**Lecture** : on ne retient pas l'hypothèse qui a le plus de `++`, on écarte celles que contredit un `−−` **dont la source est solide**. Avant d'écarter, refaire la lecture sans cet élément : si la conclusion change, elle repose sur lui seul (§8.2).
 
 **Hypothèses clés** *(ce que je tiens pour acquis)* :
 
@@ -274,7 +288,7 @@ up:
 
 ### D.3 — Matrice d'hypothèses concurrentes
 
-Voir §C.5. En-tête à compléter : question analytique · demandeur · date · **date de réexamen** · analyste · relecteur.
+Voir l'annexe C.5. En-tête à compléter : question analytique · demandeur · date · **date de réexamen** · analyste · relecteur.
 
 
 ### D.4 — Évaluation
@@ -282,7 +296,7 @@ Voir §C.5. En-tête à compléter : question analytique · demandeur · date ·
 | Section | Contenu | Longueur |
 |---|---|---|
 | En-tête | Question · demandeur · date · **réexamen** · analyste · relecteur | 3 lignes |
-| **Réponse en une phrase** | `[Nous estimons] [probabilité] [affirmation] — [confiance], [pourquoi]` | 1 phrase |
+| **Réponse courte** | `[Nous estimons] [probabilité] [affirmation].` puis `Confiance [niveau] : [pourquoi].` | 2 phrases |
 | **Ce que cela implique** | 3 à 5 lignes | 5 lignes |
 | **Ce que nous observons** | Faits, source, date. Aucun verbe d'intention | ½ p. |
 | **Ce que nous en estimons** | Hypothèses · discrimination · conclusion · hypothèse suivante | ½ à 1 p. |
@@ -402,7 +416,7 @@ INDICATEURS        [en annexe, avec date · source · confiance · action]
 
 ## Annexe E — Familles d'outils
 
-> ⏱ **Annexe versionnée — vérifiée le 2 août 2026.** Péremption recommandée : 12 mois.
+> ⏱ **Annexe versionnée — vérifiée le 22 décembre 2026.** Péremption recommandée : 12 mois.
 > Organisée par **famille**. Aucun tarif : les prix se négocient, dépendent du périmètre et se périment. Seuls les modèles de facturation sont structurants.
 
 
@@ -424,9 +438,11 @@ INDICATEURS        [en annexe, avec date · source · confiance · action]
 
 | Objet | Rôle | Ce qu'il exprime mal |
 |---|---|---|
-| **STIX** | Représentation d'objets et de relations | **Le raisonnement, la nuance, la confiance argumentée** |
-| **TAXII** | Protocole d'échange | — |
-| Formats d'analyste alternatifs | Contexte, appréciation | Standardisation moindre |
+| **STIX 2.1** | Objets, relations, niveau de confiance de 0 à 100 | **La justification** de cette confiance |
+| **TAXII 2.1** | Protocole d'échange | — |
+| **Format MISP** | Événements et attributs, partage en communauté | Les relations complexes |
+| **Sigma · YARA · Suricata** | Règles de détection : journaux, fichiers, réseau | Le contexte de la menace |
+| **CSAF / VEX** | Avis de sécurité lisibles par une machine | L'exploitation observée |
 
 
 ### E.3 Critères de sélection, par ordre
@@ -445,7 +461,7 @@ INDICATEURS        [en annexe, avec date · source · confiance · action]
 
 ## Annexe F — Cadre juridique
 
-> ⏱ **Annexe versionnée — vérifiée le 2 août 2026.** Ce document ne constitue pas un avis juridique. Il indique quelles questions poser, à qui, et dans quel ordre.
+> ⏱ **Annexe versionnée — vérifiée le 22 décembre 2026.** Ce document ne constitue pas un avis juridique. Il indique quelles questions poser, à qui, et dans quel ordre.
 
 
 ### F.1 Les quatre questions préalables à toute collecte
@@ -470,11 +486,20 @@ INDICATEURS        [en annexe, avec date · source · confiance · action]
 | **Communication externe** | Ce qui engage l'organisation · validation requise | Juridique + direction |
 
 
-### F.3 ⏱ État daté
+### F.3 ⏱ Textes et échéances
 
-Un régime de protection majeur du partage d'indicateurs, en vigueur depuis dix ans dans une juridiction de référence, a **expiré fin septembre 2025**, a fait l'objet de **deux prolongations sans modification de fond**, et arrive à échéance à la **fin du mois de septembre 2026** — soit huit semaines après la rédaction de ce document. Pendant la période de vacance, le partage a continué, mais plusieurs organisations ont réduit ce qu'elles transmettaient. 📎 [S-03]
+| Texte | Ce qu'il change pour le CTI | Détail |
+|---|---|---|
+| **Code pénal**, art. 323-1, 323-3, 321-1, 226-4-1 | Limites de la collecte | §20.1 |
+| **RGPD** | Données de personnes dans les indicateurs et les fuites | §20.2 |
+| **NIS2**, art. 29 · **DORA**, art. 45 | Partage volontaire encouragé, participation signalée à l'autorité | §20.4 |
+| **CRA**, art. 14 | Failles exploitées signalées depuis le 11 septembre 2026 | §33.5 |
+| **Code des assurances**, art. L. 12-10-1 | Plainte sous 72 h pour être indemnisé | §13.5 |
+| **CISA 2015** (États-Unis) | Protection du partage, en vigueur jusqu'au **19 mars 2027** | §20.4 |
 
-**L'enseignement qui survivra à l'issue** : le cadre du partage peut disparaître. Prévoyez une clause de réexamen, et ne construisez pas un processus qui dépende d'un régime particulier.
+⚠️ **La transposition française de NIS2** a été adoptée définitivement par le Parlement mi-décembre 2026. Vérifiez la promulgation et les décrets avant de citer un article.
+
+**Le principe** : un cadre de partage peut disparaître. Prévoyez une clause de réexamen, et ne construisez pas un processus qui dépende d'un seul régime.
 
 
 ### F.4 Les sept interdits
@@ -484,7 +509,7 @@ Un régime de protection majeur du partage d'indicateurs, en vigueur depuis dix 
 | 1 | Accéder à un système sans autorisation, même pour observer |
 | 2 | Acheter des données volées ou un accès |
 | 3 | Conduire une action offensive, même en riposte |
-| 4 | Usurper une identité pour obtenir de l'information |
+| 4 | Usurper l'identité d'une personne ou d'une entreprise réelle |
 | 5 | Conserver sans finalité des données personnelles collectées |
 | 6 | Transmettre en violation d'un marquage reçu |
 | 7 | Attribuer publiquement sans base solide |
@@ -494,8 +519,10 @@ Un régime de protection majeur du partage d'indicateurs, en vigueur depuis dix 
 
 | Dimension | Question | Niveaux indicatifs |
 |---|---|---|
-| **Diffusion** | À qui puis-je le retransmettre ? | libre · communauté · organisation · destinataire seul |
-| **Action** | Qu'ai-je le droit d'en faire ? | agir · agir en interne · analyser seulement · rien sans accord |
+| **Diffusion (TLP 2.0)** | À qui puis-je le retransmettre ? | `CLEAR` · `GREEN` · `AMBER` · `AMBER+STRICT` · `RED` |
+| **Action (PAP)** | Qu'ai-je le droit d'en faire ? | `CLEAR` · `GREEN` · `AMBER` · `RED` |
+
+Le détail de chaque couleur est au §20.5.
 
 ⚠️ Marquer tout au niveau le plus restrictif rend votre renseignement inutilisable et vous coupe des échanges. Le marquage se décide **par produit**.
 
@@ -504,7 +531,7 @@ Un régime de protection majeur du partage d'indicateurs, en vigueur depuis dix 
 
 ## Annexe G — Catalogue des pièges analytiques
 
-*Quarante-cinq pièges, classés par étape de la boucle. Pour chacun : le mécanisme, et le contrôle qui le détecte.*
+*Quarante-six pièges, classés par étape de la boucle. Pour chacun : le mécanisme, et le contrôle qui le détecte.*
 
 
 ### G.1 Question et besoin

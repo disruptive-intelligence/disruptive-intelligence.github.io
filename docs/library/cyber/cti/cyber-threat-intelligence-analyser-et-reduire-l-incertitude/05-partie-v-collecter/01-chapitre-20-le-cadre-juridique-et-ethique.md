@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-> ⏱ **Chapitre partiellement périssable.** Les principes durables sont au §20.1, §20.2 et §20.7. Les éléments datés figurent au §20.4, en bloc identifié. Ce chapitre ne remplace pas un avis juridique : il vous apprend **quelles questions poser, et à qui**.
+> ⏱ **Chapitre partiellement périssable.** Les principes durables sont au §20.1, §20.2 et §20.7. Les éléments datés figurent au §20.4, en bloc identifié. Les textes cités sont français et européens, sauf mention contraire. Ce chapitre ne remplace pas un avis juridique : il vous apprend **quelles questions poser, et à qui**.
 
 ## 20.1 Ce qui distingue une collecte licite d'une collecte problématique
 
@@ -31,6 +31,25 @@ up:
 ⚠️ **PIÈGE — la confusion entre accessible et public**
 Un document accessible parce qu'un serveur est mal configuré n'est pas un document public. Un espace nécessitant une inscription, même gratuite, n'est pas un espace public. Un forum accessible via un lien non listé n'est pas un espace public. **Le critère n'est pas la difficulté d'accès, c'est l'intention de mise à disposition.**
 
+### Ce que dit le droit français
+
+| Texte | Ce qu'il vise | Ce que cela touche en CTI |
+|---|---|---|
+| **Code pénal, art. 323-1** | Accéder **ou se maintenir** frauduleusement dans un système | Entrer dans une console d'attaquant laissée ouverte, tester un accès trouvé dans une fuite |
+| **Art. 323-3** | Extraire, détenir, reproduire ou transmettre frauduleusement des données | Aspirer un partage exposé par erreur |
+| **Art. 321-1** | Recel : détenir en connaissance de cause le produit d'une infraction | Acheter ou conserver une base volée |
+| **Art. 226-4-1** | Usurper l'identité **d'un tiers** | Se faire passer pour une personne ou une entreprise réelle |
+
+**Le cas qui fixe la limite : l'affaire Bluetouff.** Un internaute télécharge des documents d'une agence publique, trouvés par un moteur de recherche à cause d'un défaut de configuration.
+
+- L'**accès** frauduleux est écarté : le système était ouvert par erreur.
+- Le **maintien** et le **vol de données** sont retenus : en remontant l'arborescence, il avait vu une page d'authentification. Il savait donc que l'espace était protégé.
+- La Cour de cassation confirme le 20 mai 2015.[^bluetouff]
+
+**La règle pratique** : dès que vous comprenez que l'espace n'était pas destiné au public, vous arrêtez, vous notez, vous prévenez.
+
+**Et si vous découvrez la faille d'un autre ?** L'article L. 2321-4 du Code de la défense permet de la signaler de bonne foi à l'ANSSI, qui protège votre identité et n'a pas à saisir le parquet.[^anssivuln] Il ne couvre pas une exploration faite « pour voir ».
+
 ## 20.2 Sources ouvertes et données à caractère personnel
 
 C'est le sujet le plus mal traité du domaine, et il concerne toutes les organisations.
@@ -50,7 +69,12 @@ C'est le sujet le plus mal traité du domaine, et il concerne toutes les organis
 ✅ **BONNE PRATIQUE (P0) — associer le délégué à la protection des données dès le début**
 Pas au moment du contrôle, pas quand un problème survient : **au moment de construire le plan de collecte**. Trois raisons : il connaît les bases légales mobilisables, il sait ce qui a déjà été déclaré dans l'organisation, et son avis écrit vous protège. Une fonction CTI qui découvre le sujet après dix-huit mois de collecte se retrouve à devoir purger, ce qui est bien plus coûteux que de cadrer au départ.
 
-**Le cas particulier des fuites de données** : disposer d'un jeu de données divulguées contenant des informations personnelles est un traitement, avec toutes ses obligations. Beaucoup d'organisations le font sans l'avoir instruit. La question à poser : *pour quelle finalité, pendant combien de temps, et qui y a accès ?*
+**Le cas particulier des fuites de données** : disposer d'un jeu de données divulguées contenant des informations personnelles est un traitement, avec toutes ses obligations. La question à poser : *pour quelle finalité, pendant combien de temps, et qui y a accès ?*
+
+- **La CNIL demande de vérifier l'origine d'une base avant de la réutiliser.** Si elle est manifestement issue d'une fuite ou d'une intrusion, elle ne peut pas être réutilisée, et le recel n'est pas loin.[^cnilbases]
+- **La solution praticable** : ne pas détenir la base. Interrogez un service qui répond seulement *« ces comptes de votre domaine y figurent »*, après avoir vérifié que le domaine est le vôtre.
+- **Une adresse IP ou un pseudonyme est-il une donnée personnelle ?** Cela dépend de qui la détient. Depuis l'arrêt *CEPD c. CRU* (CJUE, 4 septembre 2025), une donnée pseudonymisée peut ne pas être personnelle pour un destinataire qui n'a aucun moyen raisonnable de réidentifier la personne.[^srb] Pour celui qui l'a collectée, elle le reste.
+- **La base légale habituelle est l'intérêt légitime.** Le considérant 49 du RGPD cite expressément la sécurité des réseaux. Il faut quand même écrire la mise en balance.
 
 ## 20.3 Accéder à des espaces criminels : ce qui est possible, pour qui
 
@@ -59,10 +83,18 @@ Pas au moment du contrôle, pas quand un problème survient : **au moment de con
 | Activité | Pour une organisation ordinaire | Remarque |
 |---|---|---|
 | Consulter un espace accessible sans inscription | **Possible**, avec précautions techniques | Documenter l'accès |
-| S'inscrire sous une identité fictive | **À instruire juridiquement** | Peut constituer une intrusion selon la juridiction |
+| S'inscrire sous une identité **fictive** | **À instruire juridiquement** | Admis dans certains cadres, jamais avec l'identité d'une personne réelle ni avec un compte volé |
 | Interagir, poser des questions | **Fortement déconseillé** | Sort de la collecte passive |
-| Acheter des données ou un accès | **Non** | Financement d'activité criminelle, recel |
+| Acheter des données ou un accès | **Non** | Financement d'activité criminelle, recel, et parfois sanctions internationales |
 | Négocier avec un acteur | **Non** — sauf cadre spécifique de gestion de crise | Relève d'autres métiers |
+
+**Ce que dit le guide américain, souvent cité.** Le ministère de la Justice a publié en 2020 le document le plus concret sur le sujet. Il porte sur le droit fédéral américain : il ne vous couvre pas en France, mais ses distinctions sont utiles.[^doj]
+
+- Lire passivement un forum pose peu de problèmes. Y entrer avec un compte volé ou par une faille en pose un immédiatement.
+- Un pseudonyme ou un personnage inventé n'est pas en soi une infraction. **Prendre l'identité d'une personne réelle** en est une autre affaire.
+- Poser des questions sur une activité criminelle peut attirer l'attention des enquêteurs. D'où la recommandation : des **règles d'engagement écrites**, un journal de ce qui est fait, un contact établi avec les autorités.
+
+En France, l'enquête sous pseudonyme est une prérogative d'enquêteurs habilités. Une entreprise n'a pas d'équivalent : l'avis juridique écrit n'est pas une formalité.
 
 **Ce qui est réellement accessible sans y aller** : une part importante de ce qui circule dans ces espaces est reprise, analysée et publiée par des chercheurs, des éditeurs et des dispositifs sectoriels. **Le rendement de la collecte directe est faible pour une organisation ordinaire**, et le risque juridique et opérationnel est réel.
 
@@ -70,13 +102,20 @@ Pas au moment du contrôle, pas quand un problème survient : **au moment de con
 
 ## 20.4 ⏱ Les régimes de partage
 
-*Bloc daté, vérifié le 2 août 2026. Le principe du §20.5 lui survit.*
+*Bloc daté, vérifié le 22 décembre 2026. Le principe du §20.5 lui survit.*
 
-**Le fait structurant** : le partage d'informations sur les menaces entre organisations soulève des questions juridiques — divulgation d'informations, responsabilité, données personnelles, concurrence — et plusieurs juridictions ont créé des régimes de protection pour l'encourager.
+**Le fait structurant** : le partage d'informations sur les menaces soulève des questions de responsabilité, de données personnelles et de concurrence. Plusieurs textes l'encadrent ou l'encouragent.
 
-**Ce qui est vérifié à la date de rédaction** : un régime de protection majeur, en vigueur depuis dix ans dans une juridiction de référence, a expiré fin septembre 2025, a fait l'objet de deux prolongations successives sans modification de fond, et arrive à échéance à la fin du mois de septembre 2026 — soit huit semaines après la rédaction de ce chapitre. 📎 [S-03]
+| Texte | Ce qu'il prévoit | Portée |
+|---|---|---|
+| **NIS2, art. 29** | Partage **volontaire** entre entités, au sein de communautés de confiance ; la participation est signalée à l'autorité compétente | Union européenne, entités concernées |
+| **DORA, art. 45** | Même logique pour la finance, avec notification à l'autorité | Secteur financier européen |
+| **RGPD** | Ne bloque pas le partage, mais s'y applique | Tous |
+| **CISA 2015** (États-Unis) | Protège les entreprises qui partagent des indicateurs contre certaines poursuites | Droit américain |
 
-**L'effet observé pendant la période de vacance** : le partage a continué, mais les organisations ont réévalué leur exposition, certaines réduisant ce qu'elles transmettaient.
+**Le cas américain montre qu'un cadre peut disparaître.** La loi de 2015 a expiré le 30 septembre 2025, puis a été rétablie et prolongée par étapes courtes. La dernière prolongation, signée le 12 décembre 2026, court jusqu'au **19 mars 2027**. Un renouvellement de dix ans est en discussion.[^cisa2015-2]
+
+**L'effet observé pendant la période de vacance** : le partage a continué, mais des organisations ont réévalué leur exposition, certaines réduisant ce qu'elles transmettaient.
 
 **L'enseignement durable, indépendant de l'issue** :
 
@@ -92,14 +131,23 @@ Pas au moment du contrôle, pas quand un problème survient : **au moment de con
 
 **Le besoin** : quand vous recevez une information, savoir ce que vous avez le droit d'en faire ; quand vous en transmettez une, le dire.
 
-**Deux mécanismes distincts, souvent confondus** :
+**Deux mécanismes distincts, souvent confondus.** Le **TLP** (*Traffic Light Protocol*, version 2.0 du FIRST) répond à *« à qui puis-je le transmettre ? »*. Le **PAP** (*Permissible Actions Protocol*, issu de la communauté MISP) répond à *« qu'ai-je le droit d'en faire ? »*.[^tlp][^pap]
 
-| Mécanisme | Répond à | Exemple de niveaux |
+| Couleur | TLP : à qui ? | PAP : quelles actions ? |
 |---|---|---|
-| **Protocole de diffusion** | *À qui puis-je le transmettre ?* | Diffusion libre · communauté · organisation · destinataire uniquement |
-| **Permission d'action** | *Qu'ai-je le droit d'en faire ?* | Agir · agir en interne · analyser seulement · ne rien faire sans accord |
+| **RED** | Aux seuls destinataires présents ou nommés | Rien de visible de l'extérieur : recherche dans ses propres journaux |
+| **AMBER+STRICT** | À votre organisation seule | *(n'existe pas en PAP)* |
+| **AMBER** | À votre organisation et à ses clients, selon le besoin d'en connaître | Vérifications passives, par des services tiers qui ne touchent pas la cible |
+| **GREEN** | À votre communauté, pas en public | Actions visibles permises : bloquer, tester une connexion |
+| **CLEAR** | À tous | Aucune restriction |
 
-**Pourquoi les deux sont nécessaires** : une information peut être largement diffusable et pourtant non actionnable — parce qu'agir dessus révélerait qu'elle vous a été transmise, ou compromettrait une opération en cours.
+**Pourquoi les deux sont nécessaires** : une information peut être largement diffusable et pourtant non actionnable. Bloquer un domaine marqué `TLP:GREEN` et `PAP:RED` avertit l'attaquant que sa campagne est connue, alors qu'une enquête est peut-être en cours.
+
+**Trois erreurs courantes :**
+
+- **Écrire `TLP:WHITE`** : la couleur s'appelle `CLEAR` depuis 2022.
+- **Prendre `AMBER` pour « interne ».** Si vous voulez interdire la transmission à un prestataire ou à une filiale, il faut `AMBER+STRICT`.
+- **Téléverser sur une plateforme publique un fichier marqué `AMBER`.** C'est une diffusion au monde entier (§32.6).
 
 ⚠️ **PIÈGE — le marquage par défaut le plus restrictif**
 Une organisation qui marque tout au niveau le plus fermé rend son renseignement inutilisable, et se coupe des échanges — la réciprocité étant la règle dans les dispositifs de partage. Le marquage se décide **par produit**, en fonction de ce qui est réellement sensible.
@@ -108,7 +156,7 @@ Une organisation qui marque tout au niveau le plus fermé rend son renseignement
 
 **Le constat** : les dispositifs de partage sectoriel existent, fonctionnent, et sont sous-utilisés par leurs membres. Ce n'est pas de la mauvaise volonté.
 
-**Les cinq freins réels** :
+**Les cinq freins réels** (le premier est chiffré : dans l'enquête SANS 2026, 55 % des équipes n'ont pas de processus de partage validé par leur juridique[^sans26-2]) :
 
 | Frein | Mécanisme | Ce qui le lève |
 |---|---|---|
@@ -141,7 +189,7 @@ Sept interdits. Ils sont brefs, et ils ne souffrent pas d'exception dans le cadr
 | 1 | **Accéder à un système sans autorisation**, même pour observer | Infraction dans la quasi-totalité des juridictions |
 | 2 | **Acheter des données volées** ou un accès | Financement d'activité criminelle, recel |
 | 3 | **Conduire une action offensive**, même en riposte | Illégal, et contre-productif |
-| 4 | **Usurper une identité** pour obtenir de l'information | Sort du cadre de la collecte, expose pénalement |
+| 4 | **Usurper l'identité d'une personne ou d'une entreprise réelle** | Délit autonome (art. 226-4-1 du Code pénal). Un pseudonyme inventé relève, lui, du §20.3 |
 | 5 | **Conserver sans finalité** des données personnelles collectées | Manquement au régime de protection |
 | 6 | **Transmettre en violation d'un marquage** reçu | Détruit la confiance, et engage la responsabilité |
 | 7 | **Attribuer publiquement** sans base solide | §13.6 |
@@ -150,13 +198,13 @@ Sept interdits. Ils sont brefs, et ils ne souffrent pas d'exception dans le cadr
 
 🎯 **ET MAINTENANT ?**
 *Un collaborateur vous signale qu'il a trouvé, sur un espace criminel accessible sans inscription, un jeu de données contenant des identifiants de votre organisation. Que faites-vous ?*
-**Réponse** : quatre choses, dans cet ordre. *Vous ne téléchargez pas le jeu complet* — il contient des données personnelles de tiers, et sa détention est un traitement à instruire. *Vous documentez la découverte* : date, emplacement, ce qui a été vu, par qui. *Vous saisissez le délégué à la protection des données et le juridique* avant toute exploitation. *Vous traitez le risque immédiat* sans attendre : rotation des identifiants concernés, qui ne nécessite pas de détenir la fuite — il suffit de savoir quels comptes figurent dedans. C'est exactement ce qu'HELIOMED a fait au §17.9.
+**Réponse** : quatre choses, dans cet ordre. *Vous ne téléchargez pas le jeu complet* — il contient des données personnelles de tiers, et sa détention est un traitement à instruire. *Vous documentez la découverte* : date, emplacement, ce qui a été vu, par qui. *Vous saisissez le délégué à la protection des données et le juridique* avant toute exploitation. *Vous traitez le risque immédiat* sans attendre : rotation des identifiants concernés **et révocation de leurs sessions**, ce qui ne nécessite pas de détenir la fuite — il suffit de savoir quels comptes figurent dedans. C'est exactement ce qu'HELIOMED a fait au §17.9.
 
 ## 20.8 🔴 FIL ROUGE — septembre 2029
 
 l'obstacle est juridique, pas technique
 
-En septembre 2029, Claire Nadeau décide de faire adhérer HELIOMED à un dispositif de partage sectoriel santé. La démarche paraît simple : un formulaire, une cotisation, un accès.
+L'adhésion d'HELIOMED à un dispositif de partage sectoriel santé a été décidée en juin (§21.6). En septembre 2029, Claire Nadeau l'engage. La démarche paraît simple : un formulaire, une cotisation, un accès.
 
 **Elle prend quatre mois.**
 
@@ -179,9 +227,9 @@ Autrement dit : **la discipline de calibrage du chapitre 9, adoptée pour des ra
 
 | Catégorie | Ce qu'on transmet | Marquage par défaut |
 |---|---|---|
-| **A — Indicateurs techniques** | Adresses, domaines, empreintes, sans contexte victime | Diffusion communauté |
-| **B — Modes opératoires** | Techniques observées, séquences, sans identification | Diffusion communauté |
-| **C — Éléments d'incident propre** | **Décision au cas par cas, par Claire** | Restreint |
+| **A — Indicateurs techniques** | Adresses, domaines, empreintes, sans contexte victime | `TLP:GREEN` |
+| **B — Modes opératoires** | Techniques observées, séquences, sans identification | `TLP:GREEN` |
+| **C — Éléments d'incident propre** | **Décision au cas par cas, par Claire** | `TLP:AMBER+STRICT` ou `RED` |
 
 Plus une règle transverse : toute transmission porte un niveau de confiance et une date.
 
@@ -196,7 +244,7 @@ Plus une règle transverse : toute transmission porte un niveau de confiance et 
 
 **Le rapport de 1 pour 2,7 est présenté sans gêne au comité.** C'est le §20.6 : une organisation qui débute consomme davantage qu'elle ne produit, et c'est acceptable dès lors qu'elle produit. Les 34 transmissions d'HELIOMED sont majoritairement des indicateurs de catégorie A — peu coûteux, et suffisants pour établir la réciprocité.
 
-**Les quatre alertes reçues avant publication publique** sont ce qui justifie l'adhésion à elles seules : quatre fois, HELIOMED a su avant que ce ne soit public. C'est le §19.3 — une information reçue à l'étape ③ vaut beaucoup plus qu'à l'étape ⑥.
+**Les quatre alertes reçues avant publication publique** sont ce qui justifie l'adhésion à elles seules : quatre fois, HELIOMED a su avant que ce ne soit public. C'est le §19.3 — une information reçue avant l'exploitation massive vaut beaucoup plus qu'après.
 
 **Livrable de l'épisode.** La note de trois catégories, l'inscription au registre des traitements, et la règle du niveau de confiance systématique — annexe F.
 
@@ -213,5 +261,15 @@ Consulter ce qui est publiquement accessible n'est pas accéder à ce qui ne vou
 3. Vous recevez plus que vous ne donnez dans un dispositif sectoriel. Est-ce un problème ? À quelle condition ?
 
 → **Chapitre 21 — Les sources ouvertes** : ce qu'elles couvrent réellement, et pourquoi la majorité de vos besoins y trouve réponse.
+
+[^bluetouff]: Cour de cassation, chambre criminelle, 20 mai 2015, n° 14-81.336. [Analyse du Petit Juriste](https://www.lepetitjuriste.fr/laffaire-bluetouff-condamne-pour-vol-de-donnees-librement-accessibles/)
+[^anssivuln]: ANSSI, *Déclaration de vulnérabilités*. [Lire](https://cyber.gouv.fr/reglementation/cybersecurite-systemes-dinformation/declaration-de-vulnerabilites/)
+[^cnilbases]: CNIL, *Réutilisation de bases de données : les vérifications nécessaires pour respecter la loi*, 23 janvier 2025. [Lire](https://www.cnil.fr/fr/reutilisation-de-bases-de-donnees-les-verifications-necessaires-pour-respecter-la-loi)
+[^srb]: CJUE, 4 septembre 2025, affaire C-413/23 P, *CEPD c. CRU*. [EUR-Lex](https://eur-lex.europa.eu/eli/C/2025/5551/oj/eng)
+[^doj]: U.S. Department of Justice, Cybersecurity Unit, *Legal Considerations when Gathering Online Cyber Threat Intelligence and Purchasing Data from Illicit Sources*, février 2020. [Lire](https://www.justice.gov/media/1053511/dl)
+[^cisa2015-2]: Hall Render, *Looking ahead to 2027*, 22 décembre 2026. [Lire](https://hallrender.com/2026/12/22/looking-ahead-to-2027-what-health-care-leaders-need-to-know-about-privacy-cybersecurity-and-ai/)
+[^tlp]: FIRST, *Traffic Light Protocol (TLP) version 2.0*. [Lire](https://www.first.org/tlp/)
+[^pap]: MISP Project, taxonomie *Permissible Actions Protocol*. [Consulter](https://github.com/MISP/misp-taxonomies/tree/main/PAP)
+[^sans26-2]: SANS Institute, *2026 Cyber Threat Intelligence Survey*. [Principaux résultats](https://www.sans.org/research/cyber-threat-intelligence-report)
 
 ---

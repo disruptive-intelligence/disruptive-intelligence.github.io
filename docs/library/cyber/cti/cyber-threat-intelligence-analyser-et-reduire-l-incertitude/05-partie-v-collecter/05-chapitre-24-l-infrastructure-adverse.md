@@ -19,7 +19,7 @@ up:
 |---|---|---|
 | Adresses | Hébergement, commande, exfiltration | Jours à mois |
 | Noms de domaine | Résolution, apparence légitime | Semaines à mois |
-| Certificats | Chiffrement, crédibilité | Mois |
+| Certificats | Chiffrement, crédibilité | Semaines à mois ; 200 jours au plus depuis mars 2026, 47 jours en 2029 |
 | Hébergeurs et fournisseurs | Le socle | Longue |
 | Empreintes de services exposés | Configuration caractéristique d'un outil | Variable |
 | Adresses de messagerie | Enregistrement de domaines, contact | Variable |
@@ -39,6 +39,17 @@ Un domaine connu
 ```
 
 
+**Tous les pivots n'ont pas la même force.** Du plus solide au plus fragile :
+
+1. **Une clé privée réutilisée** (même clé publique dans plusieurs certificats, même clé SSH de serveur) : il faut la posséder, donc c'est le même opérateur ou un déploiement copié.
+2. **Un certificat qui couvre plusieurs domaines** : demandé en une fois, par quelqu'un qui contrôlait tous ces domaines.
+3. **Une configuration rare** : page d'erreur modifiée, en-têtes inhabituels, port exotique. Solide si elle est vraiment rare, ce qui se vérifie en comptant les résultats.
+4. **Une empreinte TLS (JARM, JA4)** : désigne un logiciel et sa configuration, **pas une personne**. Des milliers de serveurs légitimes peuvent la partager.[^ja4]
+5. **La même adresse IP** : ne vaut rien sans connaître la colocation.
+6. **Le même bureau d'enregistrement ou le même hébergeur** : presque rien.
+
+**Le réflexe** : avant d'exploiter un pivot, comptez combien de résultats il renvoie. Douze serveurs, c'est une piste. Quarante mille, c'est un produit du commerce.
+
 **Ce que le pivot produit** : à partir d'un indicateur unique, un ensemble de plusieurs dizaines d'éléments potentiellement liés.
 
 **Ce qu'il ne produit pas** : la certitude que ces éléments sont liés à la même opération. Chaque pivot est une **hypothèse de lien**, à évaluer comme telle.
@@ -51,13 +62,27 @@ Pivoter depuis un élément découvert par pivot multiplie l'incertitude. Au tro
 | Source | Ce qu'elle apporte | Limite majeure |
 |---|---|---|
 | Résolution de noms passive | Historique des associations domaine/adresse | Couverture partielle, variable selon les régions |
-| Journaux de certificats | Les noms couverts par un certificat public | Ne voit que le public |
-| Registres d'enregistrement | Déposant, dates | **Largement anonymisés** aujourd'hui |
+| Journaux de certificats (*Certificate Transparency*) | Tous les noms couverts par un certificat public, dès son émission | Ne voit que le public ; un certificat générique (`*.domaine`) masque les noms précis |
+| Registres d'enregistrement (RDAP, successeur du WHOIS) | Dates, bureau d'enregistrement, serveurs de noms | Déposant **presque toujours masqué**. Les dates restent la donnée utile |
 | Balayage d'Internet | Services exposés, configurations, empreintes | Photographie datée, souvent hebdomadaire |
 | Bases de réputation | Signalements antérieurs | Faible qualité, forte circularité |
 | Analyse de maliciel | Ce que le code contacte | Nécessite l'échantillon et la compétence |
 
 **Le point commun de ces sources** : elles décrivent l'infrastructure **telle qu'elle était au moment de l'observation**. Une adresse associée à une activité malveillante en mars peut être parfaitement légitime en juin.
+
+### Quand l'adresse ne désigne plus l'attaquant
+
+Trois évolutions affaiblissent l'adresse IP comme indicateur :
+
+- **Les réseaux de relais (ORB).** Des acteurs liés à la Chine passent par des réseaux partagés de serveurs loués et d'équipements compromis (routeurs, objets connectés). Une adresse peut n'y rester que 31 jours, et plusieurs groupes empruntent le même réseau.[^orb] **L'adresse désigne le réseau, pas le groupe.**
+- **Les proxys résidentiels.** Le trafic sort par la connexion d'un particulier, dans la bonne ville, chez le bon opérateur. La règle « connexion depuis un pays inhabituel » ne voit rien.
+- **Les services légitimes.** Commande par une messagerie, dépôt de fichiers chez un grand hébergeur, page servie par un réseau de diffusion. Le domaine est irréprochable, et le bloquer est souvent impossible.
+
+**Ce que vous pouvez faire à la place :**
+
+- chercher la **rupture d'habitude** d'un compte (nouvel appareil, nouveau type de client, deux sessions incompatibles) plutôt que l'adresse ;
+- suivre un réseau de relais comme un objet à part entière, avec sa propre fiche ;
+- pour les services légitimes, alerter sur **qui** les utilise : un serveur de base de données n'a pas de raison de contacter une messagerie.
 
 ## 24.4 Durée de vie et conséquence sur vos blocages
 
@@ -182,7 +207,7 @@ Balayage de 203.0.113.44 : 341 sites hébergés
 |---|---|---|
 | ①, ②, ③ | **90 jours**, réexamen le 15 août | La dernière observation date du 05/05 ; l'infrastructure est probablement déjà abandonnée |
 
-**La justification à écrire** : *« blocage de trois domaines liés par certificat commun et date de création, activité observée du 09/03 au 05/05/2030. Adresse d'hébergement non bloquée : 341 sites colocataires dont plusieurs légitimes antérieurs à 2020. Réexamen le 15/08/2030. »*
+**La justification à écrire** : *« blocage de trois domaines liés par certificat commun et date de création (09 et 10/03/2030), résolutions observées du 11/03 au 05/05/2030. Adresse d'hébergement non bloquée : 341 sites colocataires dont plusieurs légitimes antérieurs à 2020. Réexamen le 15/08/2030. »*
 
 **Les trois erreurs attendues**
 
@@ -236,5 +261,8 @@ Après l'incident de février (§23.7), Nour dispose de quatorze indicateurs. El
 > - **conduire un pivot d'infrastructure** au premier niveau, vérifier une colocation, et savoir quand un graphe ne sert à rien.
 >
 > **Ce que vous ne savez pas encore** : comment écrire tout cela pour que quelqu'un le lise, le comprenne et décide. C'est l'objet de la Partie VI.
+
+[^ja4]: FoxIO, suite d'empreintes réseau *JA4+*. [Documentation](https://github.com/FoxIO-LLC/ja4)
+[^orb]: Mandiant, *IOC Extinction? China-Nexus Cyber Espionage Actors Use ORB Networks to Raise Cost on Defenders*, 2024. [Lire](https://cloud.google.com/blog/topics/threat-intelligence/china-nexus-espionage-orb-networks)
 
 ---

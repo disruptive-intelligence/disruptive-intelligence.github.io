@@ -44,7 +44,12 @@ Une page, pas davantage. L'essentiel tient dans le fait que **la chaîne d'attaq
 
 **Les trois conséquences pour l'analyste** :
 
-1. **L'entrée et l'exploitation peuvent être séparées de plusieurs mois.** Un accès obtenu en janvier peut être revendu et exploité en juin. Une intrusion détectée n'est pas nécessairement récente, et le vecteur d'entrée peut avoir été refermé depuis longtemps par un correctif appliqué entre-temps.
+1. **Le délai entre l'entrée et l'exploitation est imprévisible.** Deux marchés coexistent :
+    - *L'accès mis en vente* : obtenu en janvier, revendu et exploité en juin. Le vecteur d'entrée peut avoir été corrigé entre-temps.
+    - *L'accès livré sur commande* : l'opérateur travaille directement avec celui qui ouvre la porte. En 2025, le délai médian de passation était de **22 secondes**, contre plus de 8 heures en 2022.[^mtrends26-2]
+
+    Conséquence : une alerte « mineure » (publicité piégée, voleur d'identifiants) peut être le début d'un rançongiciel. Elle se traite dans l'heure, pas dans la semaine.
+
 2. **Le mode opératoire n'identifie pas un acteur unique.** Le même outil, la même infrastructure et la même technique peuvent servir plusieurs opérateurs indépendants. C'est le §13.3.
 3. **La cible n'a pas toujours été choisie.** Un courtier collecte des accès opportunistement, puis les propose. Beaucoup d'organisations attaquées n'ont jamais été « ciblées » — elles ont été **disponibles**.
 
@@ -90,7 +95,7 @@ Trois facteurs, indépendants, à évaluer séparément.
 | Pourrions-nous payer une rançon rapidement ? | |
 | Un arrêt de combien de temps devient-il insoutenable ? | |
 | Combien de nos clients dépendent de nous ? | |
-| Quelle est notre surface exposée ? *(ch. 22)* | |
+| Quelle est notre surface exposée ? *(ch. 34)* | |
 | Sommes-nous nommés publiquement quelque part ? | |
 
 **Cet exercice ne produit pas un score.** Il produit une conversation avec les métiers, et c'est son intérêt : il est fréquent que la direction découvre à cette occasion que l'organisation est plus visible qu'elle ne le pensait.
@@ -125,7 +130,7 @@ Par honnêteté sur son périmètre volontairement restreint :
 
 ## Synthèse mentale du chapitre 16
 
-La plupart des attaques sont des opérations, avec des coûts et une rentabilité attendue : un adversaire rationnel ne choisit pas la cible la plus intéressante mais celle dont le rapport gain/coût d'accès est le plus favorable. La chaîne est fragmentée entre développeurs, courtiers d'accès et opérateurs, ce qui a trois conséquences — l'entrée et l'exploitation peuvent être séparées de plusieurs mois, le mode opératoire n'identifie pas un acteur unique, et beaucoup d'organisations attaquées n'ont jamais été ciblées mais **disponibles**. Chaque mesure qui augmente le coût d'une étape déplace l'adversaire opportuniste vers une autre cible, ce qui ne vaut plus face à un adversaire déterminé. Trois facteurs font d'une organisation une cible — valeur, accessibilité, visibilité — et le troisième est le plus mal évalué : beaucoup d'organisations se croient discrètes et sont parfaitement identifiables. Enfin, la gravité technique ne dit rien du coût d'exploitation, et c'est le coût qui décide de l'ordre dans lequel les vulnérabilités sont exploitées.
+La plupart des attaques sont des opérations, avec des coûts et une rentabilité attendue : un adversaire rationnel ne choisit pas la cible la plus intéressante mais celle dont le rapport gain/coût d'accès est le plus favorable. La chaîne est fragmentée entre développeurs, courtiers d'accès et opérateurs, ce qui a trois conséquences — le délai entre l'entrée et l'exploitation va de quelques secondes à plusieurs mois, le mode opératoire n'identifie pas un acteur unique, et beaucoup d'organisations attaquées n'ont jamais été ciblées mais **disponibles**. Chaque mesure qui augmente le coût d'une étape déplace l'adversaire opportuniste vers une autre cible, ce qui ne vaut plus face à un adversaire déterminé. Trois facteurs font d'une organisation une cible — valeur, accessibilité, visibilité — et le troisième est le plus mal évalué : beaucoup d'organisations se croient discrètes et sont parfaitement identifiables. Enfin, la gravité technique ne dit rien du coût d'exploitation, et c'est le coût qui décide de l'ordre dans lequel les vulnérabilités sont exploitées.
 
 **Trois questions de vérification**
 
@@ -134,5 +139,7 @@ La plupart des attaques sont des opérations, avec des coûts et une rentabilit�
 3. Vous arbitrez un investissement en sécurité. Reformulez le critère de choix en termes de coût pour l'adversaire.
 
 → **Chapitre 17 — Les acteurs, par leur logique** : comment raisonner sur un adversaire sans jamais avoir besoin de son nom.
+
+[^mtrends26-2]: Mandiant (Google Cloud), *M-Trends 2026*, mars 2026 ; données d'intrusions traitées en 2025. [Présentation](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026)
 
 ---

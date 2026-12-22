@@ -48,7 +48,22 @@ up:
 | **Communautés et réseaux professionnels** | Signaux faibles, retours d'expérience | Excellente | **Faible** | Élevé — bruit important |
 | **Presse spécialisée** | Alerte rapide | Excellente | Faible (§10.5) | Faible |
 
-**Les trois premières lignes, plus la quatrième, couvrent à elles seules le besoin de priorisation de la remédiation** — qui est, dans la plupart des organisations, le besoin le plus productif. Elles sont gratuites et demandent peu d'effort.
+### Des sources réelles pour commencer
+
+| Besoin | Sources gratuites | Ce qu'il faut savoir |
+|---|---|---|
+| **Exploitation avérée** | Catalogue **KEV** de la CISA, KEV communautaire de **VulnCheck**, base européenne **EUVD** | Aucun n'est complet : croisez-en au moins deux |
+| **Probabilité d'exploitation** | **EPSS** (FIRST) | Un score quotidien à 30 jours, pas une mesure de gravité |
+| **Description des failles** | **CVE.org**, **NVD** | Depuis avril 2026, le NVD n'enrichit plus tout : une fiche sans score n'est pas une faille bénigne |
+| **Alertes et contexte français** | **CERT-FR** : alertes, avis, rapports sur la menace | Les *alertes* demandent une action, les *avis* informent |
+| **Vos produits** | Bulletins des éditeurs, au format **CSAF** quand il existe | Lisible par une machine, donc rapprochable de l'inventaire |
+| **Indicateurs techniques** | **abuse.ch** (URLhaus, ThreatFox, MalwareBazaar), flux **MISP** publics | Contributions ouvertes : vérifier avant de bloquer |
+| **Techniques et groupes** | **MITRE ATT&CK**, rapports annuels (Mandiant, Verizon, ENISA, ANSSI) | Chaque rapport décrit les clients de son auteur, pas le monde |
+| **Votre secteur** | **CERT Santé**, M-CERT (maritime), CERT Aviation, CSIRT régionaux ; annuaire de l'**InterCERT France** | Souvent gratuits, et sous-utilisés |
+
+**Lire deux rapports annuels côte à côte est un bon exercice.** En 2026, Mandiant place l'exploitation de vulnérabilités en tête avec 32 % des intrusions dont le vecteur est connu. Verizon la place aussi en tête, à 31 %.[^mtrends26-4][^dbir26-3] Les deux chiffres se ressemblent, mais portent sur des populations différentes : des interventions de réponse à incident d'un côté, des violations de données collectées auprès de nombreux partenaires de l'autre.
+
+**Les trois premières lignes du premier tableau, plus la quatrième, couvrent à elles seules le besoin de priorisation de la remédiation** — qui est, dans la plupart des organisations, le besoin le plus productif. Elles sont gratuites et demandent peu d'effort.
 
 ⚠️ **PIÈGE — les réseaux professionnels comme source principale**
 Ils sont excellents pour repérer un signal faible et détestables comme source de renseignement : pas de vérification, pas de provenance, amplification des affirmations spectaculaires, et forte circularité (§10.4). Ils servent à **repérer**, jamais à **établir**.
@@ -113,6 +128,7 @@ Ils sont excellents pour repérer un signal faible et détestables comme source 
 - **Le biais de publication.** On publie ce qui est spectaculaire, nouveau, ou commercialement intéressant. Le banal et le récurrent — qui produisent la majorité des incidents — sont sous-représentés.
 - **La couverture inégale.** Certains secteurs, certaines géographies et certains types de produits sont bien couverts ; d'autres ne le sont pas du tout.
 - **La circularité** (§10.4), particulièrement forte en sources ouvertes.
+- **Le biais de clientèle.** Un éditeur voit ce que ses capteurs voient : ses clients, ses pays, ses produits.
 - **Rien sur vous.** C'est la limite fondamentale, et elle justifie le chapitre 23.
 
 🎯 **ET MAINTENANT ?**
@@ -158,7 +174,7 @@ Aucun n'avait produit d'alerte, parce que personne n'avait relié le flux à l'i
 
 **Livrable de l'épisode.** La matrice de couverture besoin par besoin, gratuit contre payant — annexe C. Et l'exploitation effective du flux existant, qui devient le besoin B-01 opérationnel.
 
-→ La suite en 🔴 §22.6, avec le test comparatif d'avril 2030.
+→ La suite en 🔴 §22.7, avec le test comparatif d'avril 2030.
 
 ## Synthèse mentale du chapitre 21
 
@@ -169,5 +185,8 @@ Pour une organisation ordinaire, les sources ouvertes couvrent la majorité des 
 1. Vous disposez de deux heures par semaine. Quelles quatre sources retenez-vous, et quels besoins couvrent-elles ?
 2. Votre file de veille a une semaine de retard. Que faites-vous, et pourquoi ajouter du temps est la mauvaise réponse ?
 3. Un flux gratuit est ingéré par votre outil depuis deux ans. Quelle vérification faites-vous avant d'envisager une souscription payante ?
+
+[^mtrends26-4]: Mandiant (Google Cloud), *M-Trends 2026*, mars 2026 ; données d'intrusions traitées en 2025. [Présentation](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026)
+[^dbir26-3]: Verizon, *2026 Data Breach Investigations Report*. [Page du rapport](https://www.verizon.com/business/resources/reports/dbir/)
 
 ---

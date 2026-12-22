@@ -13,6 +13,14 @@ up:
 
 **Ce que c'est** : une question, formulée par un décideur identifié, à laquelle la fonction CTI s'engage à répondre, et qui éclaire une décision qu'il doit prendre.
 
+**Les sigles que vous rencontrerez** :
+
+| Sigle | Sens | Dans ce cours |
+|---|---|---|
+| **PIR** (*Priority Intelligence Requirement*) | Le besoin prioritaire d'un décideur | Besoin prioritaire de renseignement |
+| **EEI** (*Essential Element of Information*) | L'élément précis qui permet d'y répondre | Question renseignement (§14.3) |
+| **RFI** (*Request for Information*) | Une demande ponctuelle, hors plan | Demande entrante, traitée dans la file (§15.4) |
+
 **Les cinq propriétés d'un besoin bien formulé** :
 
 | Propriété | Test | Contre-exemple |

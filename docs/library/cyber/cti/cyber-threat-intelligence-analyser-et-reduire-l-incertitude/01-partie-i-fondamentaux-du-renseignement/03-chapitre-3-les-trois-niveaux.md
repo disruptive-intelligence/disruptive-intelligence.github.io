@@ -13,8 +13,6 @@ up:
 
 Le renseignement se produit à trois niveaux. Cette distinction n'est pas académique : elle détermine **le destinataire, la question, le format, la durée de vie, la méthode et l'incertitude tolérable**. La confondre est la deuxième cause d'inutilité du domaine, après l'absence de besoin exprimé.
 
-🖼 **SCHÉMA — Les trois niveaux du CTI.** *Trois bandeaux horizontaux superposés, du stratégique en haut au tactique en bas, avec sur l'axe vertical l'horizon temporel et sur l'axe horizontal le degré d'incertitude tolérable. Faire apparaître que les deux varient en sens inverse.*
-
 | | **Stratégique** | **Opérationnel** | **Tactique** |
 |---|---|---|---|
 | **Qui décide** | Direction générale, comité de direction | RSSI, responsable MCS, responsable produit | Détection, réponse à incident |
@@ -25,6 +23,17 @@ Le renseignement se produit à trois niveaux. Cette distinction n'est pas acadé
 | **Conséquence d'une erreur** | Un budget mal orienté pendant des années | Un effort de remédiation mal placé | Une alerte manquée, ou du bruit |
 | **Incertitude tolérable** | **Élevée** | Moyenne | **Faible** |
 | **Volume produit** | 2 à 6 par an | 1 à 4 par mois | Continu |
+
+⚠️ **Trois ou quatre niveaux ?** Beaucoup de référentiels en comptent quatre, et le mot « tactique » y change de sens. Correspondance :
+
+| Modèle à quatre niveaux | Contenu | Dans ce cours |
+|---|---|---|
+| **Technique** | Indicateurs : adresses, domaines, empreintes | Tactique |
+| **Tactique** | TTP : comment l'adversaire procède | Tactique quand il devient une règle, opérationnel quand il oriente un trimestre |
+| **Opérationnel** | Campagnes, attaques imminentes, intentions | Opérationnel |
+| **Stratégique** | Tendances, risque, investissement | Stratégique |
+
+Devant un document extérieur, vérifiez toujours lequel des deux modèles est employé. Un « rapport tactique » peut désigner une liste d'adresses ou une description de comportement.
 
 ## 3.2 Pourquoi l'incertitude tolérable varie en sens inverse de l'horizon
 
@@ -157,7 +166,7 @@ Les trois sont diffusés le 5 juin. Malik programme une campagne de correctifs d
 
 **Livrable de l'épisode.** Trois modèles de produits, un par niveau, qui deviendront le standard d'HELIOMED — ils figurent en annexe D.
 
-→ La suite en 🔴 §4.7, quand Nour relira sa première note et y trouvera quatre affirmations qu'elle ne peut pas justifier.
+→ La suite en 🔴 §4.9, quand Nour relira sa première note et y trouvera quatre affirmations qu'elle ne peut pas justifier.
 
 ## Synthèse mentale du chapitre 3
 

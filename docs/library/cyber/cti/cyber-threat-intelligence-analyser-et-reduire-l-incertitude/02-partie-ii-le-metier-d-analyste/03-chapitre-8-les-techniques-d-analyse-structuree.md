@@ -48,11 +48,21 @@ La technique centrale du métier. Voici la méthode complète, en sept étapes.
 
 **Étape 5 — Lire les colonnes, pas les lignes.** C'est le renversement méthodologique de la technique.
 
-> **On ne retient pas l'hypothèse qui a le plus de `++`. On élimine celles qui ont des `−−`.**
+> **On ne retient pas l'hypothèse qui a le plus de `++`. On écarte d'abord celles que des éléments solides contredisent.**
 
-Une hypothèse qui explique tout n'est pas nécessairement forte : elle est peut-être seulement vague. Une hypothèse contredite par un seul élément solide est éliminée, même si dix autres éléments la soutiennent.
+Une hypothèse qui explique tout n'est pas nécessairement forte : elle est peut-être seulement vague.
+
+**Un `−−` n'élimine que s'il est lui-même solide.** Avant d'écarter une hypothèse, trois questions :
+
+1. **L'élément est-il établi ?** Un `−−` fondé sur une source douteuse affaiblit, il n'élimine pas.
+2. **Peut-il être fabriqué ?** Un adversaire peut planter un indice pour vous faire écarter la bonne hypothèse (§13.3).
+3. **La contradiction est-elle réelle ?** L'élément rend-il l'hypothèse *impossible*, ou seulement *moins probable* ?
+
+« Éliminée » signifie donc : *écartée en l'état du dossier*. Si l'élément tombe, l'hypothèse revient.
 
 **Étape 6 — Identifier ce qui manque.** Quelle information, si vous l'obteniez, produirait un `−−` quelque part ? C'est votre priorité de collecte — et c'est la jonction avec le chapitre 14.
+
+**Étape 6 bis — Tester la sensibilité.** Retirez l'élément le plus décisif et relisez la matrice. Si la conclusion s'inverse, elle repose sur un seul élément : écrivez-le, et vérifiez cet élément en priorité.
 
 **Étape 7 — Conclure.** L'hypothèse retenue, celle qui vient ensuite, ce qui les départagerait, et le niveau de confiance.
 
@@ -65,7 +75,21 @@ Une hypothèse qui explique tout n'est pas nécessairement forte : elle est peut
 | ③ … | `+` | `−` | `−−` |
 | **Verdict** | Tient | **Éliminée** (②) | Affaiblie (③) |
 
-**Ce que la lecture en colonnes révèle immédiatement** : ici, l'hypothèse B est éliminée par un seul élément, quelle que soit la quantité de soutien qu'elle recueille par ailleurs. C'est exactement ce qui s'est passé au mini-lab 2 avec l'appartenance du poste.
+**Ce que la lecture en colonnes révèle immédiatement** : ici, l'hypothèse B tombe sur un seul élément, parce qu'il est vérifié et réellement incompatible, quelle que soit la quantité de soutien qu'elle recueille par ailleurs. C'est exactement ce qui s'est passé au mini-lab 2 avec l'appartenance du poste.
+
+### Ce que la recherche dit de la méthode
+
+L'analyse d'hypothèses concurrentes (ACH) vient de Richards Heuer, ancien de la CIA. Elle est enseignée partout. Les essais contrôlés sont pourtant décevants :
+
+- **Exactitude (2018)** : les analystes qui employaient l'ACH étaient un peu moins cohérents et un peu moins exacts que le groupe témoin. Ce qui marchait : corriger la cohérence des estimations, puis agréger plusieurs jugements. L'erreur moyenne baissait alors de 61 %.[^mandel18]
+- **Application (2019)**, sur 50 analystes : ceux qui avaient été formés n'en suivaient pas toutes les étapes, et l'effet sur le biais de confirmation était incertain.[^dhami19]
+- **Cohérence (2020)**, sur 227 participants : aucun avantage par rapport à l'absence de méthode.[^karvetski20-2]
+
+**Ce qu'on en retient :**
+
+- La matrice est un outil de **transparence** : elle rend le raisonnement lisible, donc contestable. Elle ne garantit pas la justesse.
+- Le gain d'exactitude vient d'ailleurs : faire estimer **séparément** deux ou trois personnes, puis rapprocher les réponses (§12.2).
+- Compter les `+` et les `−` comme des points est une erreur : des lignes redondantes pèsent alors double.
 
 ## 8.3 Génération d'hypothèses et test de complétude
 
@@ -186,8 +210,8 @@ Modèle complet, à reprendre en annexe C.
 
 **Lecture**
 
-| Hypothèse | Éliminée par | Verdict |
-|---|---|---|
+| Hypothèse | Contredite par | Solidité de l'élément | Verdict |
+|---|---|---|---|
 
 **Hypothèses clés** *(ce que je tiens pour acquis)*
 
@@ -196,7 +220,8 @@ Modèle complet, à reprendre en annexe C.
 
 **Conclusion**
 
-- Hypothèse retenue : … — **confiance** : …
+- Hypothèse retenue, avec sa probabilité : …
+- Niveau de confiance, et pourquoi : …
 - Hypothèse suivante la plus probable : …
 - **Ce qui trancherait** : …
 - **Ce qui invaliderait cette conclusion** : …
@@ -225,7 +250,7 @@ Six semaines après l'épisode de juillet (§7.9), un nouveau signalement arrive
 | ① | Trois clients touchés en un mois | `+` | `+` | `++` |
 | ② | Deux sur trois sont des fabricants de dispositifs médicaux | `++` | `+` | `0` |
 | ③ | **Le troisième est un équipementier automobile** | `−−` | `+` | `+` |
-| ④ | Les trois utilisent le même prestataire d'infogérance — le partenaire | `0` | `0` | `++` |
+| ④ | Les trois utilisent le même prestataire d'infogérance — le partenaire | `−` | `0` | `++` |
 | ⑤ | Aucune revendication publique | `+` | `+` | `+` |
 | ⑥ | Le partenaire n'a pas signalé d'incident chez lui | `0` | `0` | `−` |
 
@@ -233,7 +258,7 @@ Six semaines après l'épisode de juillet (§7.9), un nouveau signalement arrive
 
 | Hypothèse | Verdict |
 |---|---|
-| **H-A** | **Éliminée** par ③. Un équipementier automobile n'entre pas dans un ciblage sectoriel médical |
+| **H-A** | **Fortement affaiblie** par ③ : un ciblage sectoriel médical n'explique pas un équipementier automobile, sauf à supposer deux affaires distinctes. ④ l'affaiblit aussi, parce que H-C explique ce point commun et que H-A le laisse au hasard |
 | H-B | Tient. Aucun élément ne la contredit |
 | **H-C** | **La plus soutenue** — ① et ④ la prédisent fortement. Affaiblie par ⑥, mais faiblement : une organisation peut ignorer sa propre compromission |
 
@@ -249,9 +274,9 @@ Six semaines après l'épisode de juillet (§7.9), un nouveau signalement arrive
 
 **La conclusion produite**
 
-> *Nous estimons **probable** que ces trois intrusions procèdent d'une compromission du prestataire commun plutôt que d'un ciblage sectoriel — **confiance moyenne**, fondée sur la présence d'une victime hors secteur et sur le prestataire partagé, affaiblie par l'absence de signalement du prestataire lui-même.*
+> *Nous estimons **probable** que ces trois intrusions procèdent d'une compromission du prestataire commun plutôt que d'un ciblage sectoriel. Confiance **moyenne**, fondée sur la présence d'une victime hors secteur et sur le prestataire partagé, affaiblie par l'absence de signalement du prestataire lui-même.*
 >
-> *L'hypothèse d'un ciblage sectoriel est **écartée** : l'une des trois victimes est un équipementier automobile.*
+> *Nous estimons **peu probable** l'hypothèse d'un ciblage sectoriel : l'une des trois victimes est un équipementier automobile, et le prestataire commun explique mieux l'ensemble.*
 >
 > *HELIOMED est exposée à cette hypothèse : le prestataire concerné administre notre parc bureautique.*
 >
@@ -269,18 +294,22 @@ Six semaines après l'épisode de juillet (§7.9), un nouveau signalement arrive
 
 **Livrable de l'épisode.** La matrice complète, versée au dossier — et la question de dix minutes au partenaire, devenue un réflexe : *avez-vous la liste complète des victimes ?*
 
-→ La suite en 🔴 §9.7, quand il faudra mettre un mot sur « probable » et « confiance moyenne ».
+→ La suite en 🔴 §9.8, quand il faudra mettre un mot sur « probable » et « confiance moyenne ».
 
 ## Synthèse mentale du chapitre 8
 
-On structure parce que la mémoire de travail est limitée : au-delà de trois hypothèses et cinq éléments, on simplifie sans s'en apercevoir, et la simplification retient le saillant plutôt que le discriminant. Une technique n'apporte pas la justesse, elle apporte la contestabilité — une matrice remplie d'éléments faux produit une conclusion fausse proprement documentée. Le renversement méthodologique de l'analyse d'hypothèses concurrentes tient dans une phrase : on ne retient pas l'hypothèse la plus soutenue, on élimine celles qui sont contredites. La génération d'hypothèses se teste par trois questions — en ai-je une bénigne, une désagréable, une ennuyeuse — et leur absence signale une matrice déjà orientée. L'analyse des hypothèses clés attaque le raisonnement à sa base pour quinze minutes de travail : c'est le meilleur rendement du chapitre. Enfin, la proportionnalité est une compétence analytique : une méthode qui coûte plus que la décision qu'elle éclaire discrédite la méthode.
+On structure parce que la mémoire de travail est limitée : au-delà de trois hypothèses et cinq éléments, on simplifie sans s'en apercevoir, et la simplification retient le saillant plutôt que le discriminant. Une technique n'apporte pas la justesse, elle apporte la contestabilité — une matrice remplie d'éléments faux produit une conclusion fausse proprement documentée. Le renversement méthodologique de l'analyse d'hypothèses concurrentes tient dans une phrase : on ne retient pas l'hypothèse la plus soutenue, on écarte celles que des éléments solides contredisent. Les essais contrôlés montrent que la méthode rend le raisonnement transparent sans le rendre plus exact ; l'exactitude vient surtout de l'agrégation de jugements indépendants. La génération d'hypothèses se teste par trois questions — en ai-je une bénigne, une désagréable, une ennuyeuse — et leur absence signale une matrice déjà orientée. L'analyse des hypothèses clés attaque le raisonnement à sa base pour quinze minutes de travail : c'est le meilleur rendement du chapitre. Enfin, la proportionnalité est une compétence analytique : une méthode qui coûte plus que la décision qu'elle éclaire discrédite la méthode.
 
 **Trois questions de vérification**
 
-1. Une hypothèse est soutenue par huit éléments et contredite par un seul. Que faites-vous, et pourquoi ce n'est pas une question de comptage ?
+1. Une hypothèse est soutenue par huit éléments et contredite par un seul. Quelles questions posez-vous sur cet élément avant d'écarter l'hypothèse, et pourquoi n'est-ce pas une question de comptage ?
 2. Vous avez trois hypothèses et aucune n'est bénigne. Qu'est-ce que cela révèle, et que faites-vous avant de remplir la matrice ?
 3. Une décision de blocage est attendue dans une heure. Quelles techniques employez-vous, et laquelle écartez-vous malgré son intérêt ?
 
 → **Chapitre 9 — Calibrer** : mettre un mot sur « probable », un chiffre derrière « confiance moyenne », et cesser de confondre la solidité d'une conclusion avec la gravité de son objet.
+
+[^mandel18]: D. R. Mandel, C. W. Karvetski et M. K. Dhami, *Boosting intelligence analysts' judgment accuracy: What works, what fails?*, *Judgment and Decision Making*, 2018. [Lire](https://www.cambridge.org/core/journals/judgment-and-decision-making/article/boosting-intelligence-analysts-judgment-accuracy-what-works-what-fails/1530E9DAE8F42B2E8FC2B5FE374DB50F)
+[^dhami19]: M. K. Dhami, I. K. Belton et D. R. Mandel, *The "analysis of competing hypotheses" in intelligence analysis*, *Applied Cognitive Psychology*, 2019. [Notice](https://strathprints.strath.ac.uk/69049/)
+[^karvetski20-2]: C. W. Karvetski et D. R. Mandel, *Coherence of probability judgments from uncertain evidence: Does ACH help?*, *Judgment and Decision Making*, 2020. [Lire](https://www.cambridge.org/core/product/9ED40E4658EE77914D2C7A265154B59A/core-reader)
 
 ---

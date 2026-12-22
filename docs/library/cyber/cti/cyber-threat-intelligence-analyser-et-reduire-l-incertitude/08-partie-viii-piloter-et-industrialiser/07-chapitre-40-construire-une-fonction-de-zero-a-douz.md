@@ -130,46 +130,25 @@ Avant tout plan, situez l'organisation. Cinq questions, et les réponses se trou
 
 #### 40.9 La chaîne complète, en une page
 
-🖼 **SCHÉMA — La boucle analytique complète.** *Poster récapitulatif pleine page, reprenant les six segments avec leurs chapitres. Destiné à l'impression séparée.*
-
-```
-  ┌─ ① QUESTION ───────────────────────────────────────────────┐
-  │  Besoins prioritaires (14) ─► Plan de collecte (14)         │
-  │  Trois niveaux (3) · Cinq objets (2) · Axiomes (4)          │
-  └──────────────────────────┬─────────────────────────────────┘
-                             ▼
-  ┌─ ② COLLECTE ───────────────────────────────────────────────┐
-  │  Cadre juridique (20) ─► Sources ouvertes (21)              │
-  │  Sources payantes (22) · Renseignement interne (23)         │
-  │  Infrastructure adverse (24)                                │
-  └──────────────────────────┬─────────────────────────────────┘
-                             ▼
-  ┌─ ③ ANALYSE ────────────────────────────────────────────────┐
-  │  Hypothèses concurrentes (6, 8) ─► Biais (7)                │
-  │  Évaluation de source (10) · Acteurs (17) · Modèles (18)    │
-  │  Économie de la menace (16) · Campagnes (19)                │
-  └──────────────────────────┬─────────────────────────────────┘
-                             ▼
-  ┌─ ④ JUGEMENT ───────────────────────────────────────────────┐
-  │  Calibrer (9) ─► Produire un jugement (11) ─► Relire (12)   │
-  │  Écrire (25) · Adapter (26) · Alerter (27) · Partager (28)  │
-  └──────────────────────────┬─────────────────────────────────┘
-                             ▼
-  ┌─ ⑤ DÉCISION ───────────────────────────────────────────────┐
-  │  Cinq décisions (29) ─► Détection (30) · Vulnérabilités (31)│
-  │  Réponse à incident (32) · Produit (33)                     │
-  └──────────────────────────┬─────────────────────────────────┘
-                             ▼
-  ┌─ ⑥ RETOUR ─────────────────────────────────────────────────┐
-  │  Mesurer (35) ─► Retour d'expérience analytique (35.6)      │
-  │  Empreinte (34) · Économie (37) · Organisation (38)         │
-  └──────────────────────────┬─────────────────────────────────┘
-                             │
-                    nouvelle incertitude
-                             │
-                             └──────────► retour en ①
+```mermaid
+flowchart TD
+    Q["① QUESTION<br/>ch. 2, 3, 14"] --> C["② COLLECTE<br/>ch. 20 à 24"]
+    C --> A["③ ANALYSE<br/>ch. 6 à 8, 10, 16 à 19"]
+    A --> J["④ JUGEMENT<br/>ch. 9, 11, 12, 25 à 28"]
+    J --> D["⑤ DÉCISION<br/>ch. 29 à 33"]
+    D --> R["⑥ RETOUR<br/>ch. 34, 35, 37, 38"]
+    R -->|nouvelle incertitude| Q
 ```
 
+
+| Étape | Les chapitres, dans l'ordre d'usage |
+|---|---|
+| **① Question** | Cinq objets (2) · trois niveaux (3) · axiomes (4) · besoins et plan de collecte (14) |
+| **② Collecte** | Cadre juridique (20) · sources ouvertes (21), payantes (22), internes (23) · infrastructure adverse (24) |
+| **③ Analyse** | Hypothèses (6, 8) · biais (7) · évaluation de source (10) · économie de la menace (16) · acteurs (17) · modèles (18) · campagnes (19) |
+| **④ Jugement** | Calibrer (9) · conclure (11) · relire (12) · écrire (25) · adapter (26) · alerter (27) · partager (28) |
+| **⑤ Décision** | Cinq décisions (29) · détection (30) · vulnérabilités (31) · incident (32) · produit (33) |
+| **⑥ Retour** | Empreinte (34) · mesure (35) · économie (37) · organisation (38) |
 
 **Les huit règles qui résument le cours**
 
@@ -202,13 +181,13 @@ Trente-deux mois après sa prise de poste, Nour rédige un document que Claire l
 >
 > **1. Ne souscris rien pendant trois mois.** Tout ce dont tu as besoin est déjà là, et personne ne le lit. Ta première valeur, c'est de le lire.
 >
-> **2. Va voir les gens avant de lire quoi que ce soit.** Pose-leur deux questions : quelles décisions te manquent, et qu'est-ce qui t'a surpris cette année. Tu auras tes besoins en une semaine.
+> **2. Va voir les gens avant de lire quoi que ce soit.** Pose-leur deux questions : quelles décisions prends-tu avec une information qui te manque, et qu'est-ce qui t'a surpris cette année. Tu auras tes besoins en une semaine.
 >
 > **3. Le premier rapport que tu produiras ne sera pas lu.** Ce n'est pas grave, et ce n'est pas parce qu'il est mauvais. C'est parce que tu commenceras par le contexte. Mets la conclusion en premier.
 >
-> **4. Tu te tromperas, et probablement dans les six premiers mois.** Écris ce qui invaliderait tes analyses **avant** de te tromper. C'est la ligne qui t'aurait sauvée, et c'est celle qu'on oublie.
+> **4. Tu te tromperas, et probablement dans les six premiers mois.** Écris ce qui invaliderait tes analyses **avant** de te tromper. C'est la ligne qui m'aurait sauvée, et c'est celle qu'on oublie.
 >
-> **5. Quand quelqu'un te demandera qui nous attaque, ne réponds pas.** Explique-lui pourquoi la question ne change rien, et donne-lui ce qui change quelque chose.
+> **5. Quand quelqu'un te demandera qui nous attaque, ne réponds pas.** Explique-lui que nos mesures dépendent de ce qui a été fait, et donne-lui ce qui change quelque chose.
 >
 > **6. La plupart de ton travail consistera à archiver des choses.** Écris toujours pourquoi. C'est ce qui distingue une décision d'un oubli, et tu ne t'en rendras compte que le jour où on te posera la question.
 >
@@ -230,7 +209,7 @@ Trente-deux mois après sa prise de poste, Nour rédige un document que Claire l
 >
 > - **auditer ce que votre organisation révèle d'elle-même**, et distinguer les mesures utiles du repli ;
 > - **mesurer une fonction** par ses décisions modifiées et non par sa production ;
-> - **conduire un retour d'expérience analytique**, et juger l'alignement entre confiance et justesse ;
+> - **conduire un retour d'expérience analytique**, en jugeant séparément les probabilités et les niveaux de confiance ;
 > - **placer les outils à leur place** : ils accélèrent, ils ne raisonnent pas ;
 > - **chiffrer une fonction**, y compris le temps des destinataires ;
 > - **organiser la fonction** selon l'origine des besoins, et reconnaître l'anti-pattern de la veille documentaire ;

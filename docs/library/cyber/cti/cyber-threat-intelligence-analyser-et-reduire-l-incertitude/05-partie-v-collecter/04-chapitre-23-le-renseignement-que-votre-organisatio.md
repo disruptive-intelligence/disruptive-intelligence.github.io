@@ -69,7 +69,15 @@ Une page, produite systématiquement à la clôture, **par la fonction CTI et no
 | Courriels bloqués | Thématiques, expéditeurs, pièces jointes | Campagnes visant vos collaborateurs |
 | Alertes de faible sévérité | Ce qui n'est pas remonté | Signaux faibles agrégés |
 
-**La ligne la plus utile est la troisième.** Les tentatives d'exploitation bloquées en frontal vous disent **quelles vulnérabilités des acteurs cherchent activement chez vous** — c'est-à-dire le renseignement le plus directement actionnable qui soit pour la priorisation de la remédiation (§29). Cette donnée existe dans la quasi-totalité des organisations et n'est presque jamais exploitée.
+**La ligne la plus utile est la troisième.** Les tentatives d'exploitation bloquées en frontal vous disent **quelles vulnérabilités sont essayées contre vos services** — un renseignement directement actionnable pour la priorisation de la remédiation (§31).
+
+⚠️ **Mais « essayé contre vous » ne veut pas dire « vous êtes visé ».** Une adresse publique reçoit en permanence des balayages automatiques adressés à tout Internet. Trois critères séparent le bruit du signal :
+
+- la même source essaie des chemins **propres à votre application** ;
+- les tentatives portent sur un produit que vous utilisez **et pas sur les autres** ;
+- l'adresse n'est pas connue des services qui recensent les balayeurs (GreyNoise, par exemple).
+
+ Cette donnée existe dans la quasi-totalité des organisations et n'est presque jamais exploitée.
 
 🧪 **EN PRATIQUE — l'exercice mensuel en trente minutes**
 
@@ -149,16 +157,16 @@ Le 3 février, HELIOMED subit un incident : un poste de la R&D de Nantes est com
 |---|---|---|
 | **Vecteur** | Pièce jointe, macro, exécution après avertissement ignoré. La politique de blocage des macros existe mais **exclut le service R&D depuis 2027** | Exclusion réexaminée et supprimée en mars |
 | **Séquence** | 6 techniques identifiées, dont 3 non couvertes par la détection | Trois règles écrites en mars |
-| **Indicateurs** | 14, dont 9 encore valides à la date de la fiche | Partagés au dispositif sectoriel le 26 février |
+| **Indicateurs** | 14, dont 9 encore valides à la date de la fiche | Partagés au dispositif sectoriel en mars, après accord du comité (§28.7) |
 | **Ce qui a arrêté** | L'alerte sur accès inhabituel au dépôt de code — **règle écrite six mois plus tôt sur la base du besoin B-05** | **Argumentaire d'investissement en détection** |
-| **Ce qui n'a pas détecté** | L'accès initial, la persistance, le mouvement latéral — 11 jours d'invisibilité | Analyse d'écart §18.8 confirmée par le réel |
+| **Ce qui n'a pas détecté** | L'accès initial, la persistance, le mouvement latéral — 11 jours d'invisibilité | Premier constat d'écart, à l'origine de la cartographie de juin (§18.8) |
 | **Délai entrée → détection** | **11 jours** | Premier indicateur de capacité chiffré |
 | **Ce que cela change** | 4 décisions listées | — |
 
 **Ce que la fiche produit, et que le rapport de vingt-deux pages n'avait pas produit** :
 
 1. **L'exclusion de 2027 est réexaminée.** Elle figurait dans le rapport de réponse comme une observation technique ; la fiche la formule comme une décision à revoir, avec un destinataire.
-2. **Trois règles de détection sont écrites.** Le rapport listait les techniques ; la fiche les croise avec la cartographie du §18.8 et identifie lesquelles manquaient.
+2. **Trois règles de détection sont écrites.** Le rapport listait les techniques ; la fiche les compare aux règles existantes et identifie lesquelles manquaient. La cartographie complète suivra en juin (§18.8).
 3. **Les indicateurs sont partagés.** Neuf sur quatorze étaient encore valides — deux membres du dispositif sectoriel signalent une activité correspondante dans les trois semaines suivantes.
 4. **L'argument d'investissement change de nature.** Ce n'est plus « il faudrait investir en détection », c'est *« la règle qui nous a sauvés a été écrite en août à partir d'un besoin exprimé en mai ; nous en avons trois autres en attente »*.
 
@@ -185,7 +193,7 @@ Trente-huit éléments exploités issus de quatre incidents. Le coût de product
 
 **Livrable de l'épisode.** La fiche de renseignement post-incident en huit sections, et le critère de déclenchement — annexe D.
 
-→ La suite en 🔴 §24.5, quand un pivot d'infrastructure produira une découverte et deux faux positifs.
+→ La suite en 🔴 §24.8, quand un pivot d'infrastructure produira une découverte et deux faux positifs.
 
 ## Synthèse mentale du chapitre 23
 

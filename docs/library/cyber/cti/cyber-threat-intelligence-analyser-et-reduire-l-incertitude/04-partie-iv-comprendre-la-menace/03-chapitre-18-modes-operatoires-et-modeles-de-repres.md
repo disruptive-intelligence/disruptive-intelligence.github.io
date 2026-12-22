@@ -35,6 +35,11 @@ TACTIQUE      le but poursuivi à cette étape
 ```
 
 
+**La référence de fait est MITRE ATT&CK.** Ordres de grandeur de la matrice Enterprise, version 20 (octobre 2026) : **15 tactiques, 227 techniques, 479 sous-techniques**, 178 groupes et 57 campagnes documentés.[^attack20-2]
+
+- Depuis la version 18, chaque technique renvoie à des **stratégies de détection** (*detection strategies*) et à des analyses (*analytics*) qui précisent quels journaux regarder. C'est le lien direct avec le chapitre 30.
+- Autour d'ATT&CK, trois projets utiles : **D3FEND** (les contre-mesures), **ATLAS** (les attaques contre les systèmes d'IA) et **Attack Flow** (l'enchaînement des techniques dans le temps).
+
 **Ce qui fait leur force** : ils décrivent des **comportements observés**, pas des menaces théoriques. Chaque entrée est adossée à des cas documentés.
 
 **Ce qui fait leur limite, et qui découle directement de la force précédente** :
@@ -57,9 +62,9 @@ Deux autres modèles courants, avec leur domaine d'utilité propre.
 
 | Modèle | Ce qu'il représente | Quand il est utile | Sa limite |
 |---|---|---|---|
-| **Chaîne d'attaque** | Une séquence linéaire d'étapes, de la reconnaissance à l'objectif | **Communiquer** avec des non-spécialistes · raisonner sur les points d'interruption | Les intrusions réelles ne sont ni linéaires ni complètes |
-| **Modèle du diamant** | Quatre sommets — adversaire, infrastructure, capacité, victime — et leurs relations | **Pivoter** : d'un sommet connu vers les autres · relier des incidents | Ne dit rien de la chronologie |
-| **Référentiel de techniques** | Un catalogue structuré de comportements | Décrire, mesurer, comparer | Volumineux, et sans hiérarchie de gravité |
+| **Chaîne d'attaque** (*Cyber Kill Chain*, Lockheed Martin, 2011) | Une séquence linéaire d'étapes, de la reconnaissance à l'objectif | **Communiquer** avec des non-spécialistes · raisonner sur les points d'interruption | Les intrusions réelles ne sont ni linéaires ni complètes |
+| **Modèle du diamant** (*Diamond Model*, 2013) | Quatre sommets — adversaire, infrastructure, capacité, victime — et leurs relations | **Pivoter** : d'un sommet connu vers les autres · relier des incidents | Ne dit rien de la chronologie |
+| **Référentiel de techniques** (ATT&CK) | Un catalogue structuré de comportements | Décrire, mesurer, comparer | Volumineux, et sans hiérarchie de gravité |
 
 **La règle de choix**, qui évite l'essentiel des débats stériles :
 
@@ -69,7 +74,7 @@ Ces trois modèles ne sont pas concurrents. Les employer ensemble sur un même i
 
 ## 18.4 La pyramide de la difficulté
 
-**Le principe** : tous les éléments qu'on peut détecter n'ont pas la même valeur, parce qu'ils ne coûtent pas la même chose à l'adversaire pour être changés.
+**Le principe** : tous les éléments qu'on peut détecter n'ont pas la même valeur, parce qu'ils ne coûtent pas la même chose à l'adversaire pour être changés. C'est la *Pyramid of Pain* de David Bianco (2013).
 
 ```
                     ▲  COÛT POUR L'ADVERSAIRE
@@ -88,7 +93,7 @@ Ces trois modèles ne sont pas concurrents. Les employer ensemble sur un même i
 
 | Niveau | Durée de vie | Coût de détection | Rendement |
 |---|---|---|---|
-| Empreinte de fichier | Une variante | Très faible | **Très faible** |
+| Empreinte de fichier | Une variante | Très faible | Très faible **en prévention**, réel **en recherche rétrospective** : une correspondance est quasi certaine |
 | Adresse | Jours à semaines | Faible | Faible |
 | Nom de domaine | Semaines | Faible | Faible |
 | Artefact d'hôte | Mois | Moyen | Moyen |
@@ -96,6 +101,8 @@ Ces trois modèles ne sont pas concurrents. Les employer ensemble sur un même i
 | **Comportement** | **Années** | **Élevé** | **Très élevé** |
 
 **La conséquence sur la production de renseignement** : un jeu de cent indicateurs techniques vaut moins qu'une description précise de trois comportements. Le premier se périme en semaines et produit des faux positifs ; le second oriente durablement la détection.
+
+**Tous les comportements ne se valent pas.** « Exécution de PowerShell » est un comportement, et une règle dessus est inexploitable. Le projet *Summiting the Pyramid* du MITRE propose de noter la robustesse d'une règle : dépend-elle d'un détail que l'adversaire change en une minute (un nom de fichier, une option de ligne de commande), ou de ce qu'il ne peut pas éviter (l'appel système, l'objet d'annuaire touché) ?[^summiting]
 
 ⚠️ **PIÈGE — le volume d'indicateurs comme mesure de valeur**
 C'est le §3.3, et c'est le mode de facturation de nombreuses offres commerciales. Un flux se vend au volume parce que le volume est mesurable ; sa valeur, elle, se situe en haut de la pyramide, là où le volume est faible.
@@ -139,7 +146,14 @@ Pour chaque case cartographiée :
 | **Le niveau de couverture** — totale, partielle, théorique | « Couvert » sans nuance est presque toujours faux |
 | **La version du référentiel** utilisée | Pour savoir ce qui devra être remappé |
 
-⏱ **ÉTAT DE L'ART (vérifié le 2 août 2026)** — Le principal référentiel public de tactiques et techniques a connu en avril 2026 une évolution structurelle : l'une de ses tactiques historiques a été **scindée en deux**, l'une conservant l'identifiant d'origine. Une table de correspondance a été publiée. Toute cartographie, règle ou publication antérieure y faisant référence doit être remappée. 📎 [S-01]
+⏱ **ÉTAT DE L'ART (vérifié le 22 décembre 2026)** — Deux versions d'ATT&CK en huit mois.[^attack19-2][^attack20-2]
+
+| Version | Changement structurel | Ce que vous devez faire |
+|---|---|---|
+| **v19** (avril 2026) | *Defense Evasion* disparaît. Elle devient *Stealth* (TA0005, identifiant conservé) et *Defense Impairment* (TA0112) | Reprendre toute règle étiquetée TA0005 : une partie relève désormais de TA0112 |
+| **v20** (octobre 2026) | Techniques liées à l'IA : injection de prompt indirecte (T1698) et directe (T1699), exfiltration assistée par IA (T1700), neutralisation des défenses autonomes (T1685.007) | Ajouter vos agents et assistants à la cartographie : ils ont des accès, donc ils ont des techniques |
+
+⚠️ **Le piège de la v19** : TA0005 existe toujours, avec un autre nom et un autre contenu. Aucun outil ne signalera d'erreur sur une étiquette périmée.
 
 **Ce que cet événement illustre**, et c'est l'enseignement à retenir quand la version aura changé : **un remaniement structurel d'un référentiel n'est pas un événement exceptionnel**, c'est un événement périodique. La question n'est pas de savoir s'il se reproduira, mais si votre cartographie porte les attributs qui permettront de la remapper — notamment le quatrième.
 
@@ -158,7 +172,7 @@ Pour chaque case cartographiée :
 | Exécution | 14 | **12** | **86 %** |
 | Persistance | 20 | 7 | 35 % |
 | Élévation de privilèges | 14 | 6 | 43 % |
-| Contournement des défenses | 43 | 8 | 19 % |
+| Contournement des défenses *(ancien nom)* | 43 | 8 | 19 % |
 | Accès aux identifiants | 17 | 5 | 29 % |
 | Découverte | 32 | 3 | 9 % |
 | Mouvement latéral | 9 | 4 | 44 % |
@@ -176,7 +190,8 @@ Pour chaque case cartographiée :
 · 3 reposent sur une source applicative.
 · Aucune des 70 règles n'a de date de test enregistrée.
 · La cartographie a été établie il y a 14 mois.
-· Le référentiel a connu une évolution majeure il y a 4 mois.
+· Le référentiel a connu une évolution majeure il y a 4 mois
+  (la tactique « contournement des défenses » a été scindée en deux).
 · Les 3 derniers incidents de l'organisation ont impliqué :
     accès initial via identifiants valides · découverte · mouvement
     latéral · exfiltration.
@@ -211,13 +226,17 @@ Le croisement entre les taux et les sources de journaux est sans ambiguïté :
 
 **52 des 70 règles reposent sur une seule source.** L'organisation ne couvre pas ce qui est risqué : elle couvre **ce qu'elle voit**, et elle ne voit qu'un poste de travail.
 
-**La confirmation vient des incidents réels** : les trois derniers ont impliqué identifiants valides, découverte, mouvement latéral et exfiltration — soit quatre tactiques dont les taux sont respectivement 29 %, 9 %, 44 % et 22 %. **La cartographie est excellente là où rien ne s'est passé.**
+**La confirmation vient des incidents réels** : les trois derniers ont impliqué identifiants valides, découverte, mouvement latéral et exfiltration — avec des taux de 9 % pour la découverte, 44 % pour le mouvement latéral et 22 % pour l'exfiltration.
+
+**Le cas des identifiants valides est le plus trompeur.** La technique (T1078) relève notamment de *l'accès initial*, affiché à **82 %**. Or une connexion avec un vrai mot de passe ne déclenche aucune des règles du poste de travail : elle se voit dans les journaux d'annuaire et d'authentification, qui n'alimentent que 6 règles. Le meilleur taux du tableau cache donc le trou par lequel les trois incidents sont entrés.
+
+**La cartographie est excellente là où rien ne s'est passé.**
 
 **(c) Les trois priorités**
 
 | Priorité | Action | Justification |
 |---|---|---|
-| **1** | **Obtenir les journaux d'annuaire complets** | Débloque simultanément *accès aux identifiants*, *découverte* et *mouvement latéral* — les trois tactiques présentes dans les incidents réels. Une source, trois tactiques |
+| **1** | **Obtenir les journaux d'annuaire complets** | Rend visibles l'usage d'*identifiants valides*, la *découverte* et le *mouvement latéral* — trois des quatre étapes des incidents réels. Une source, trois étapes |
 | **2** | **Tester les 70 règles existantes** | Une couverture déclarée non testée est une hypothèse. Le taux réel est inconnu, et il est certainement inférieur à 33 % |
 | **3** | **Remapper la cartographie** sur la version courante du référentiel | 4 mois après une évolution majeure, une partie des correspondances est fausse |
 
@@ -258,11 +277,11 @@ Nour et le référent détection conduisent le premier exercice de cartographie 
 | Atteinte à la plateforme de télésuivi via les serveurs applicatifs | Partielle |
 | Activité sur le réseau industriel | **Aucune source de journaux** |
 
-**Ce que l'exercice établit** : HELIOMED détecte bien ce qui se passe sur les postes de travail — parce que c'est là que les journaux existent — et ne détecte rien de ce qui correspond aux deux incidents réellement survenus en dix-huit mois.
+**Ce que l'exercice établit** : HELIOMED détecte bien ce qui se passe sur les postes de travail — parce que c'est là que les journaux existent — et ne couvre que marginalement les trois chemins réellement empruntés en neuf mois : le prestataire (septembre 2029), la pièce jointe en R&D (février 2030) et les identifiants issus d'une fuite (mai 2030). En février, une seule règle a fonctionné, au bout de onze jours (§23.7).
 
 **La réaction du référent détection**, qu'il faut noter parce qu'elle est saine :
 
-> *« Je savais que je manquais de sources. Je ne savais pas que mes 41 % ne couvraient rien de ce qui nous est arrivé. »*
+> *« Je savais que je manquais de sources. Je ne savais pas que mes 41 % passaient à côté de presque tout ce qui nous est arrivé. »*
 
 **Les trois décisions**, priorisées par source plutôt que par technique :
 
@@ -280,7 +299,7 @@ Nour et le référent détection conduisent le premier exercice de cartographie 
 
 **Livrable de l'épisode.** La cartographie d'HELIOMED avec ses quatre attributs par case (§18.6), et la règle du test obligatoire avant déclaration de couverture.
 
-→ La suite en 🔴 §19.5, quand plusieurs signalements isolés se révéleront être une seule campagne.
+→ La suite en 🔴 §19.6, quand plusieurs signalements isolés se révéleront être une seule campagne.
 
 ## Synthèse mentale du chapitre 18
 
@@ -293,5 +312,9 @@ Un modèle apporte un langage partagé, la comparabilité, la mesurabilité et l
 3. Votre taux de couverture passe de 41 à 33 % après tests. Comment le présentez-vous à une direction ?
 
 → **Chapitre 19 — Les campagnes** : comment plusieurs signalements isolés deviennent un objet unique, et ce que cela change.
+
+[^attack20-2]: MITRE ATT&CK, notes de version d'octobre 2026 (v20). [Lire](https://attack.mitre.org/resources/updates/updates-october-2026/)
+[^summiting]: MITRE, Center for Threat-Informed Defense, *Summiting the Pyramid*. [Projet](https://ctid.mitre.org/projects/summiting-the-pyramid/)
+[^attack19-2]: MITRE ATT&CK, notes de version d'avril 2026 (v19). [Lire](https://attack.mitre.org/resources/updates/updates-april-2026/)
 
 ---

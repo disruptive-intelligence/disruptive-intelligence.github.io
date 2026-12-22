@@ -79,7 +79,7 @@ up:
 | **Ordre de priorisation changé** | Comparaison avant/après (§31.6) |
 | **Délai gagné** | Avance sur la publication publique (§22.3, test 3) |
 | **Menaces neutralisées documentées** | Les archivages pour neutralisation (§29.9) |
-| **Vérifications ayant évité une mobilisation** | Le cas de §8.9 : une journée au lieu de neuf mille euros |
+| **Vérifications ayant évité une mobilisation** | Le cas du §8.9 : une journée de vérification, à comparer aux 9 000 € du §7.9 |
 
 **Ce qui n'est pas mesurable, et qu'il faut renoncer à mesurer** :
 
@@ -96,25 +96,39 @@ Deux lignes par produit diffusé : *quelle décision a été prise, et qu'aurait
 
 **Ce que c'est** : relire ses propres estimations passées et vérifier si elles étaient justes.
 
-**La méthode**, semestrielle, deux heures :
+**La méthode**, semestrielle, deux heures. Elle comporte **deux questions différentes**, qu'on ne traite pas de la même façon.
 
-```
-1. Reprendre les 10 dernières évaluations calibrées
-2. Pour chacune : que s'est-il passé réellement ?
-3. L'estimation était-elle juste ? La CONFIANCE était-elle juste ?
-4. Quel biais, quelle lacune, quelle méthode a manqué ?
-5. Qu'est-ce qui change dans ma pratique ?
-```
+### Question 1 — mes probabilités sont-elles bien réglées ?
 
+**On ne peut pas juger une probabilité sur un seul cas.** Dire « 70 % » et voir l'événement ne pas se produire n'est pas une erreur : cela doit arriver trois fois sur dix. La question ne se juge que sur une série.
 
-**La distinction de l'étape 3 est essentielle** : une estimation fausse avec une confiance faible correctement exprimée est un **bon travail**. Une estimation juste avec une confiance excessive est un **mauvais travail** — c'est avoir raison par accident (§7.9).
+1. **Écrire chaque estimation avec un chiffre, une échéance et un critère de vérification.** « La faille X sera au catalogue KEV avant le 31 mars : 70 %. » Sans critère, on ne peut rien vérifier.
+2. **Regrouper par niveau.** Parmi toutes vos estimations à « 70 % environ », combien se sont réalisées ? Bien réglé : 7 sur 10. Neuf sur dix : vous êtes trop prudent. Quatre sur dix : vous êtes trop sûr de vous.
+3. **Calculer un score de Brier** pour suivre le progrès : la moyenne des carrés des écarts entre la probabilité annoncée et le résultat (1 si réalisé, 0 sinon). Zéro est parfait ; répondre toujours 50 % donne 0,25.
 
-| | Estimation juste | Estimation fausse |
+| Estimation | Résultat | Écart au carré |
 |---|---|---|
-| **Confiance élevée** | ✅ Excellent | ❌ **Le pire cas** — surconfiance |
-| **Confiance faible** | ⚠️ Correct, mais la confiance était sous-évaluée | ✅ **Bon travail** — l'incertitude était annoncée |
+| 80 % | réalisé (1) | (0,8 − 1)² = 0,04 |
+| 30 % | non réalisé (0) | (0,3 − 0)² = 0,09 |
+| 90 % | non réalisé (0) | (0,9 − 0)² = 0,81 |
+| | **Moyenne** | **0,31** |
 
-**Ce que ce tableau change** : on ne juge pas un analyste sur son taux d'exactitude, mais sur **l'alignement entre sa confiance annoncée et sa justesse réelle**. C'est le §2.5, rendu mesurable.
+**Une seule certitude mal placée ruine le score**, et c'est voulu : le Brier punit la surconfiance.
+
+⚠️ **Dix estimations ne suffisent pas.** Avec dix cas, 6 ou 8 réussites sur 10 ne se distinguent pas. En dessous d'une cinquantaine, regardez les erreurs une à une plutôt que le taux.
+
+### Question 2 — mon niveau de confiance était-il justifié ?
+
+La confiance porte sur la **solidité de la base** (§9.1), pas sur le résultat. On la vérifie donc en relisant le dossier, pas en regardant ce qui est arrivé.
+
+| | La base était solide | La base était fragile |
+|---|---|---|
+| **Confiance élevée annoncée** | ✅ Justifié, même si l'événement n'a pas eu lieu | ❌ **Le pire cas**, même si vous avez eu raison |
+| **Confiance faible annoncée** | ⚠️ Trop prudent : le lecteur a sous-estimé votre travail | ✅ **Bon travail**, même si vous vous êtes trompé |
+
+**Le piège à éviter** : juger une analyse à son résultat. Une conclusion juste tirée d'une base fragile est un coup de chance, et la chance ne se répète pas.
+
+**Les trois questions de clôture** : quel biais a joué ? quelle information manquait et était accessible ? qu'est-ce que je change ?
 
 ## 35.7 ✅ Livrable — Le tableau de bord CTI
 
@@ -127,7 +141,7 @@ Une page, trimestrielle, six indicateurs.
 | **Taux de lecture et de réponse** | Usage | n % |
 | **Décisions modifiées** | Impact | n, avec 3 exemples |
 | **Menaces neutralisées documentées** | Impact | n, avec la mesure qui protège |
-| **Alignement confiance / justesse** | Retour | Résultat du dernier retour d'expérience |
+| **Réglage des estimations** | Retour | Score de Brier ou revue des erreurs · niveaux de confiance justifiés, n sur n |
 
 **Les trois dernières lignes sont celles qui répondent à la question du financeur.** Les trois premières décrivent l'activité ; elles ne suffisent pas.
 
@@ -151,11 +165,11 @@ En avril 2029, Karim Lebrun avait validé le poste de Nour à une condition : *d
 | — dont décisions d'investissement éclairées | 2 |
 | **Menaces documentées neutralisées par une mesure existante** | 89 |
 | **Avance moyenne sur publication publique** *(source sectorielle)* | 4,1 jours |
-| Alignement confiance / justesse *(dernier retour d'expérience)* | 8 sur 10 estimations correctement calibrées |
+| Niveaux de confiance jugés justifiés à la relecture *(dernier retour d'expérience)* | 8 sur 10 |
 
 **Les deux chiffres qui emportent la décision**, et ce ne sont pas ceux attendus :
 
-**Les 6 mobilisations évitées.** Chacune est chiffrée. La première — juillet 2029 — a coûté 9 000 € parce qu'elle n'a pas été évitée. Les six suivantes ont été évitées par vérification, pour un coût cumulé estimé de deux journées-homme.
+**Les 6 mobilisations évitées.** Chacune est chiffrée. Elles se comparent à celle de juillet 2029, qui n'a pas été évitée et a coûté 9 000 €. Les six suivantes l'ont été par vérification, pour un coût cumulé estimé à deux journées-homme.
 
 **Les 89 neutralisations documentées.** Elles ne prouvent pas que le CTI a protégé quoi que ce soit — c'est le dispositif de sécurité qui protège. Mais elles **documentent que les mesures en place fonctionnent contre des menaces réelles**, ce qu'aucun autre dispositif ne produisait.
 
@@ -181,7 +195,7 @@ En avril 2029, Karim Lebrun avait validé le poste de Nour à une condition : *d
 
 ## Synthèse mentale du chapitre 35
 
-Le CTI produit de meilleures décisions, et une meilleure décision ne se voit pas — surtout quand elle consiste à ne rien faire. Trois familles d'indicateurs existent, et la corrélation entre facilité et valeur est inverse : la production est facile à mesurer et sans valeur, l'impact est difficile et décisif. Le nombre d'alertes émises est le faux indicateur le plus pervers, parce qu'il devrait diminuer avec la maturité. Mesurer l'usage est le compromis praticable, et sa donnée la plus précieuse est la récurrence des manques signalés — quatre destinataires signalant la même absence désignent une lacune invisible autrement. Le registre des décisions, deux lignes par produit, est la seule démonstration qui résiste à un arbitrage budgétaire. Enfin, le retour d'expérience analytique juge l'alignement entre confiance annoncée et justesse réelle, pas le taux d'exactitude : une estimation fausse avec une confiance faible correctement exprimée est un bon travail ; une estimation juste avec une confiance excessive est le pire cas.
+Le CTI produit de meilleures décisions, et une meilleure décision ne se voit pas — surtout quand elle consiste à ne rien faire. Trois familles d'indicateurs existent, et la corrélation entre facilité et valeur est inverse : la production est facile à mesurer et sans valeur, l'impact est difficile et décisif. Le nombre d'alertes émises est le faux indicateur le plus pervers, parce qu'il devrait diminuer avec la maturité. Mesurer l'usage est le compromis praticable, et sa donnée la plus précieuse est la récurrence des manques signalés — quatre destinataires signalant la même absence désignent une lacune invisible autrement. Le registre des décisions, deux lignes par produit, est la seule démonstration qui résiste à un arbitrage budgétaire. Enfin, le retour d'expérience analytique pose deux questions distinctes. Les probabilités se jugent sur une série, avec un score de Brier. Le niveau de confiance se juge sur la solidité du dossier, pas sur le résultat : avoir raison sur une base fragile, avec une confiance élevée, est le pire cas.
 
 **Trois questions de vérification**
 

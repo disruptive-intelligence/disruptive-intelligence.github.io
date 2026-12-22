@@ -43,25 +43,15 @@ Quatre éléments de cette définition font tout le travail.
 
 Un seul schéma décrit le métier. Chaque partie de ce cours travaille un segment de cette boucle, et chaque chapitre indique lequel.
 
-🖼 **SCHÉMA — La boucle analytique.** *Diagramme circulaire à six nœuds. Le nœud ① QUESTION est visuellement dominant : taille supérieure, couleur distincte. Flèche de retour « nouvelle incertitude ».*
-
-```
-                    ┌───────────────────────────────────┐
-                    │                                   │
-                    ▼                                   │
-      ╔═══════════════════╗                             │
-      ║  ①  QUESTION      ║──► ② COLLECTE ──► ③ ANALYSE │
-      ║  de quoi ai-je    ║    où chercher,    hypothèses,
-      ║  besoin de savoir ║    jusqu'où        biais,
-      ║  pour décider ?   ║                    méthode   │
-      ╚═══════════════════╝                        │     │
-                                                   ▼     │
-      ⑥ RETOUR ◄────── ⑤ DÉCISION ◄────── ④ JUGEMENT    │
-      qu'ai-je appris   agir, préparer,    conclusion    │
-      sur ma propre     surveiller,        + confiance   │
-      analyse ?         ignorer, différer  exprimée      │
-             │                                           │
-             └──────► nouvelle incertitude ──────────────┘
+```mermaid
+flowchart TD
+    Q["① QUESTION<br/>que faut-il savoir ?"] --> C["② COLLECTE<br/>où chercher ?"]
+    C --> A["③ ANALYSE<br/>quelles hypothèses ?"]
+    A --> J["④ JUGEMENT<br/>quelle confiance ?"]
+    J --> D["⑤ DÉCISION<br/>qu'est-ce qui change ?"]
+    D --> R["⑥ RETOUR<br/>avais-je raison ?"]
+    R -->|nouvelle incertitude| Q
+    A -.->|il manque un élément| C
 ```
 
 
@@ -175,38 +165,55 @@ Il faut le dire explicitement, parce que le mot « renseignement » recouvre des
 | Les équipes d'attribution spécialisées | Métier distinct, exigeant des sources et des durées inaccessibles à une organisation ordinaire |
 | La recherche offensive et l'analyse de maliciels | Disciplines voisines et complémentaires, avec leurs propres cours |
 | L'investigation numérique | Le CTI l'alimente et s'en nourrit, mais c'est un autre métier |
-| Le renseignement d'origine humaine | Hors du champ légal et déontologique d'une organisation privée |
+| Le renseignement humain clandestin | Infiltration, recrutement de sources, fausse identité opérationnelle : risque pénal et humain qu'une organisation ordinaire ne sait pas porter. Parler à ses pairs, à un fournisseur ou à un CERT reste permis, et c'est l'une des meilleures sources (chapitre 28) |
 
 **Ce que cela change concrètement** : quand ce cours dit qu'une pratique est déconseillée ou impossible, cela vaut **pour une organisation ordinaire**. Une agence gouvernementale ou une équipe spécialisée peut faire autrement, avec d'autres moyens et un autre cadre. Le chapitre 13, sur l'attribution, est celui où cette distinction compte le plus.
 
-## 1.8 ⏱ État de l'art du domaine au 2 août 2026
+## 1.8 ⏱ État de l'art du domaine au 22 décembre 2026
 
-*Bloc périssable. À réviser en priorité lors de la prochaine revue.*
+**La vitesse a changé d'ordre de grandeur**
 
-**Ce qui a changé récemment**
+- **L'exploitation de vulnérabilités est le premier vecteur d'entrée** dans les deux grands jeux de données annuels : 32 % des intrusions chez Mandiant, 31 % des compromissions dans le DBIR de Verizon.[^mtrends26][^dbir26]
+- **L'exploitation précède souvent le correctif.** Mandiant estime le délai moyen d'exploitation à −7 jours en 2025 : l'attaque commence, en moyenne, une semaine avant la publication du correctif.[^mtrendsblog]
+- **La passation d'accès est devenue immédiate.** Quand un groupe obtient l'accès et qu'un autre l'exploite, le délai médian est de 22 secondes en 2025, contre plus de 8 heures en 2022. L'accès n'est plus vendu puis repris : il est livré.[^mtrends26]
+- **La remédiation ne suit pas.** 26 % des vulnérabilités du catalogue KEV sont entièrement corrigées, avec un délai médian de 43 jours.[^dbir26]
 
-- **Les référentiels de modes opératoires évoluent structurellement, et pas seulement par ajout.** La principale base publique de tactiques et techniques a scindé en avril 2026 l'une de ses tactiques historiques en deux tactiques distinctes, dont l'une conserve l'identifiant d'origine. Conséquence directe : toute cartographie de couverture, toute règle et tout rapport y faisant référence doivent être remappés. 📎 [S-01]
-- **Les modes opératoires assistés par des modèles de langage sont entrés dans les référentiels publics**, avec des entrées documentant à la fois des campagnes largement automatisées et un maliciel interrogeant un modèle en opération. 📎 [S-02]
-- **Le cadre juridique du partage d'indicateurs est instable dans plusieurs juridictions.** Un régime de protection majeur a expiré, été prolongé deux fois, et arrive à échéance sous quelques semaines à la date de rédaction. 📎 [S-03]
+**L'IA est passée de l'assistance à l'exécution**
 
-**Ce qui émerge**
+- **Des cadres d'attaque à agents sont employés dans des intrusions réelles** depuis août 2026 au moins : ARTEX, PentAGI, CAIRN. Une campagne passe du premier compte compromis à l'accès profond en quatre heures environ, une fois en quinze minutes.[^artexgtig]
+- **Les techniques restent connues, c'est leur enchaînement qui accélère.** Le chapitre 10 en fait un cas d'évaluation complet.
+- **L'analyste devient lui-même une cible.** Un modèle qui résume du contenu collecté lit aussi les instructions qu'un adversaire y a cachées (§36.5).
 
-- La production de renseignement par des outils automatisés augmente le volume disponible sans augmenter proportionnellement sa qualité — ce qui déplace l'effort de la collecte vers **l'évaluation de source** (chapitre 10).
-- Les exigences réglementaires de maîtrise de la chaîne d'approvisionnement font entrer le renseignement sur les fournisseurs dans le périmètre d'organisations qui n'en faisaient pas.
+**Les référentiels ont bougé**
 
-**Ce qui reste stable, et le restera**
+- **ATT&CK v19 (avril 2026)** a scindé *Defense Evasion* en deux tactiques : *Stealth* (TA0005, identifiant conservé) et *Defense Impairment* (TA0112). **ATT&CK v20 (octobre 2026)** ajoute l'injection de prompt directe et indirecte, l'exfiltration assistée par IA et la neutralisation des défenses autonomes.[^attack19][^attack20]
+- Conséquence : toute cartographie, règle ou étiquette antérieure à avril 2026 est à reprendre (§18.6).
 
-Le besoin précède la collecte. La confiance s'exprime. Les faits sont observés et les jugements argumentés. Un renseignement sans destinataire ne sert à rien. Ces principes étaient vrais avant l'informatique, ils le seront après les référentiels cités dans ce cours.
+**Le droit s'est rapproché de l'analyste**
+
+- **Règlement sur la cyberrésilience (CRA)** : depuis le 11 septembre 2026, un fabricant signale une vulnérabilité activement exploitée de son produit en 24 heures. Le renseignement déclenche donc une obligation légale (§33.5).[^cra]
+- **NIS2 en France** : la loi Résilience a été adoptée définitivement le 15 décembre 2026. La promulgation et les décrets sont attendus.[^resilience]
+- **États-Unis** : la loi de 2015 qui protège le partage d'indicateurs a expiré le 30 septembre 2025, puis a survécu de prolongation en prolongation. L'échéance actuelle est le 19 mars 2027 (§20.4).[^cisa2015]
+
+**Ce que disent les praticiens** (enquête SANS 2026, 401 répondants et 67 dirigeants) : 91 % des RSSI jugent le CTI utile, 26 % disent qu'il influence nettement leurs décisions. L'écart entre les deux est le sujet de ce cours.[^sans26]
+
+**Ce qui reste stable**
+
+- Le besoin précède la collecte.
+- La confiance s'exprime.
+- Les faits s'observent, les jugements s'argumentent.
+- Un renseignement sans destinataire ne sert à rien.
 
 **Ce qui devient obsolète**
 
 - Le pilotage d'une fonction CTI par le volume d'indicateurs ingérés.
+- Le blocage d'adresses IP comme mesure principale, face aux réseaux de relais et aux proxys résidentiels (§24.4).
 - Le catalogue d'acteurs appris par cœur, périmé en dix-huit mois.
-- L'idée qu'une plateforme technique constitue à elle seule une capacité de renseignement.
+- L'idée qu'une plateforme constitue à elle seule une capacité de renseignement.
 
 ## 1.9 Comment lire ce cours
 
-Quarante chapitres, trois cas de synthèse, neuf mini-labs, treize annexes. Le document n'est pas conçu pour être lu d'un trait.
+Quarante chapitres, trois cas de synthèse, huit mini-labs, treize annexes. Le document n'est pas conçu pour être lu d'un trait.
 
 - **Partie I (ch. 1-5)** : à lire dans l'ordre, sans exception. Elle installe le langage.
 - **Partie II (ch. 6-13)** : le cœur. À lire dans l'ordre également.
@@ -214,7 +221,17 @@ Quarante chapitres, trois cas de synthèse, neuf mini-labs, treize annexes. Le d
 - **Partie VIII** : à traiter en dernier, en situation.
 - **Annexes** : outils de travail, pas compléments.
 
-Une matrice de parcours par profil figure en tête du document.
+**Parcours par profil**
+
+| Profil | À lire d'abord | Ensuite |
+|---|---|---|
+| **Analyste CTI débutant** | Parties I et II, dans l'ordre | Chapitres 14, 20, 25, puis les cas A et B |
+| **Analyste SOC, détection** | Chapitres 4, 6, 9 | 18, 24, 30, 32 |
+| **Gestion des vulnérabilités** | Chapitres 3, 9 | 19, 29, 31 |
+| **RSSI** | Chapitres 1, 3, 9 | 14, 26, 27, 35, 37, 38 |
+| **Produit, sécurité produit** | Chapitres 3, 9, 19 | 33 et cas A |
+| **Seul ou à temps partiel** | Chapitres 1, 3, 9 | 39, 40 et cas C |
+| **Déjà en poste, pour se corriger** | Chapitres 7 à 13 | Cas B, annexes G et L |
 
 ## 1.10 La phrase fondatrice
 
@@ -268,5 +285,16 @@ Le problème du renseignement n'est pas la rareté de l'information mais son abo
 3. Un bulletin signale une vulnérabilité exploitée sur un produit que vous n'utilisez pas. Que faites-vous, et pourquoi cette réponse compte-t-elle malgré son apparente inutilité ?
 
 → **Chapitre 2 — Qu'est-ce qu'un renseignement** : les cinq objets que presque tout le monde confond, suivis sur un même événement de bout en bout.
+
+[^mtrends26]: Mandiant (Google Cloud), *M-Trends 2026*, mars 2026 ; données d'intrusions traitées en 2025. [Présentation](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026)
+[^dbir26]: Verizon, *2026 Data Breach Investigations Report*. [Page du rapport](https://www.verizon.com/business/resources/reports/dbir/)
+[^mtrendsblog]: Google Cloud, *M-Trends 2026: Data, Insights, and Strategies From the Frontlines*, mars 2026. [Lire](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026)
+[^artexgtig]: Google Threat Intelligence Group, *ARTEX and Friends: Enter Agentic Offensive Frameworks*, 30 octobre 2026. [Lire](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)
+[^attack19]: MITRE ATT&CK, notes de version d'avril 2026 (v19). [Lire](https://attack.mitre.org/resources/updates/updates-april-2026/)
+[^attack20]: MITRE ATT&CK, notes de version d'octobre 2026 (v20). [Lire](https://attack.mitre.org/resources/updates/updates-october-2026/)
+[^cra]: Règlement (UE) 2024/2847, articles 2 et 14. [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/2847/2024-11-20/eng)
+[^resilience]: Adoption définitive de la loi Résilience au Sénat le 15 décembre 2026. [Presse Agence](https://presseagence.fr/paris-cybersecurite-le-parlement-adopte-definitivement-la-loi-resilience-et-la-directive-nis-2/)
+[^cisa2015]: Hall Render, *Looking ahead to 2027*, 22 décembre 2026. [Lire](https://hallrender.com/2026/12/22/looking-ahead-to-2027-what-health-care-leaders-need-to-know-about-privacy-cybersecurity-and-ai/)
+[^sans26]: SANS Institute, *2026 Cyber Threat Intelligence Survey*. [Principaux résultats](https://www.sans.org/research/cyber-threat-intelligence-report)
 
 ---

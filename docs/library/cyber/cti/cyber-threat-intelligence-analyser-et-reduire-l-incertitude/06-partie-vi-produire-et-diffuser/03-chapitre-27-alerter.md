@@ -63,7 +63,7 @@ Alerter « au cas où », pour ne pas être celui qui n'a pas prévenu, est un r
 
 > **Alerte — exploitation active d'une vulnérabilité affectant nos passerelles d'accès distant**
 >
-> Une vulnérabilité affectant la version installée sur nos deux passerelles fait l'objet d'une exploitation active confirmée depuis ce matin — confiance élevée, avis constructeur et signalement du centre de réponse national.
+> Une vulnérabilité affectant la version installée sur nos deux passerelles fait l'objet d'une exploitation active confirmée depuis ce matin. Confiance **élevée**, avis constructeur et signalement du centre de réponse national.
 >
 > **Nous sommes concernés** : version 4.2.11 installée sur GW-VPN-01 et 02, service publié sur Internet, 210 utilisateurs.
 >
@@ -94,7 +94,7 @@ Alerter « au cas où », pour ne pas être celui qui n'a pas prévenu, est un r
 | Alerter sans applicabilité établie | §7.9 du fil rouge |
 | Alerter sans action possible | Le destinataire subit |
 | Alerter par prudence | §27.1 |
-| Alerter sur une source unique non vérifiée | La rétractation détruit le crédit |
+| Alerter sur une source unique **non vérifiée** | La rétractation détruit le crédit. L'avis de l'éditeur du produit ou d'une autorité suffit, lui, à établir une faille |
 | **Ne pas clore l'alerte** | Le destinataire ne sait pas quand c'est fini |
 
 **La cinquième est la plus négligée.** Une alerte ouverte indéfiniment maintient un état de mobilisation qui s'épuise. La clôture est une obligation : *« l'alerte du 22 juillet est close, le correctif est déployé et vérifié, aucune activité n'a été observée »*.
@@ -113,11 +113,11 @@ Alerter « au cas où », pour ne pas être celui qui n'a pas prévenu, est un r
 
 🎯 **ET MAINTENANT ?**
 *Un dispositif sectoriel diffuse une alerte critique. Vous vérifiez : la vulnérabilité concerne un produit que vous utilisez, mais aucun correctif n'existe et aucune mesure d'atténuation n'est identifiée. Alertez-vous ?*
-**Réponse** : non — pas au sens d'une alerte. Les conditions 1 et 2 sont remplies, la 3 ne l'est pas : le destinataire ne peut rien faire maintenant. Ce que vous produisez est une **information avec un engagement** : *« vulnérabilité sans correctif affectant [produit], nous suivons quotidiennement, nous alerterons dès qu'une action sera possible — prochaine mise à jour vendredi »*. Vous avez informé sans mobiliser, et vous avez conservé votre capacité à alerter pour le moment où elle servira. C'est exactement ce que la condition 3 protège.
+**Réponse** : vérifiez d'abord qu'il n'y a vraiment rien à faire. Couper l'exposition, restreindre les adresses autorisées, renforcer la journalisation ou chercher des traces d'exploitation sont des actions. Si l'une est possible et que la faille est exploitée, c'est une alerte. **S'il ne reste vraiment rien**, ce n'en est pas une. Les conditions 1 et 2 sont remplies, la 3 ne l'est pas : le destinataire ne peut rien faire maintenant. Ce que vous produisez est une **information avec un engagement** : *« vulnérabilité sans correctif affectant [produit], nous suivons quotidiennement, nous alerterons dès qu'une action sera possible — prochaine mise à jour vendredi »*. Vous avez informé sans mobiliser, et vous avez conservé votre capacité à alerter pour le moment où elle servira. C'est exactement ce que la condition 3 protège.
 
 ## 27.6 🔴 FIL ROUGE — octobre 2030 : l'alerte de trop
 
-Entre mai et septembre 2030, Nour émet **sept alertes**. Le rythme s'est accéléré après le succès de juillet (§26.9) — l'alerte de juillet a bien fonctionné, elle a produit une mobilisation efficace, et la fonction a gagné en légitimité.
+Entre mai et octobre 2030, Nour émet **sept alertes**. Le rythme s'est accéléré après le succès de juillet (§26.9) — l'alerte de juillet a bien fonctionné, elle a produit une mobilisation efficace, et la fonction a gagné en légitimité.
 
 **L'alerte du 2 octobre** porte sur une campagne visant le secteur, avec une applicabilité incertaine : le vecteur décrit concerne un composant qu'HELIOMED utilise, mais dans une configuration possiblement non affectée. Nour alerte quand même, par prudence.
 
@@ -172,7 +172,7 @@ Entre mai et septembre 2030, Nour émet **sept alertes**. Le rythme s'est accél
 
 ## Synthèse mentale du chapitre 27
 
-Une alerte est un produit qui interrompt, et ce statut consomme un crédit d'attention cumulatif : une fonction qui alerte trop finit par ne plus être capable d'alerter. Quatre conditions cumulatives la justifient, et la troisième — l'action est-elle possible maintenant ? — est celle qu'on néglige : alerter sur une menace contre laquelle rien ne peut être fait produit de l'anxiété, pas de l'action. Les deux erreurs ne sont pas symétriques : le coût d'une fausse alerte paraît acceptable parce qu'il est visible, mais son coût différé est l'érosion du crédit, laquelle produira plus tard l'alerte manquée. Une alerte tient en cinq à dix lignes et ne contient ni acteur, ni mécanisme, ni indicateurs — elle ne informe pas, elle déclenche. La clôture explicite est une obligation, faute de quoi la mobilisation s'épuise. Enfin, revenir soi-même sur une alerte injustifiée préserve la capacité à alerter ; ne jamais y revenir la détruit lentement.
+Une alerte est un produit qui interrompt, et ce statut consomme un crédit d'attention cumulatif : une fonction qui alerte trop finit par ne plus être capable d'alerter. Quatre conditions cumulatives la justifient, et la troisième — l'action est-elle possible maintenant ? — est celle qu'on néglige : alerter sur une menace contre laquelle rien ne peut être fait produit de l'anxiété, pas de l'action. Les deux erreurs ne sont pas symétriques : le coût d'une fausse alerte paraît acceptable parce qu'il est visible, mais son coût différé est l'érosion du crédit, laquelle produira plus tard l'alerte manquée. Une alerte tient en cinq à dix lignes et ne contient ni acteur, ni mécanisme, ni indicateurs — elle n'informe pas, elle déclenche. La clôture explicite est une obligation, faute de quoi la mobilisation s'épuise. Enfin, revenir soi-même sur une alerte injustifiée préserve la capacité à alerter ; ne jamais y revenir la détruit lentement.
 
 **Trois questions de vérification**
 

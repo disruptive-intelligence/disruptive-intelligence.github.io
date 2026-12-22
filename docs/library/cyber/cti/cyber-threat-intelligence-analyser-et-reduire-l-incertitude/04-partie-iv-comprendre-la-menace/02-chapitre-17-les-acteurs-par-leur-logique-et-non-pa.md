@@ -33,18 +33,24 @@ Ces quatre paramètres se déduisent de l'observation, sans jamais nommer person
 
 **Ce que cela permet de prévoir** : un comportement opportuniste, une préférence pour le volume, une progression rapide et bruyante, un abandon face à la résistance, et une monétisation directe — chiffrement, extorsion, revente, fraude.
 
+⚠️ **L'extorsion sans chiffrement casse ce schéma.** Des groupes volent les données, ne chiffrent rien, et ne se manifestent que plus tard. La campagne Clop contre Oracle E-Business Suite en est l'exemple : exploitation dès l'été 2025, courriels d'extorsion fin septembre.[^clop] Donc :
+
+- **Une intrusion silencieuse n'est pas forcément de l'espionnage.**
+- **L'absence de demande de rançon après deux semaines ne prouve rien.**
+- Le signal à chercher est le volume sortant et l'accès aux partages de fichiers, pas le chiffrement.
+
 **La conséquence défensive la plus utile** : contre un acteur contraint par la rentabilité, **augmenter le coût suffit**. Il ne s'agit pas de rendre l'attaque impossible, mais de la rendre moins rentable que la cible suivante.
 
 ## 17.3 Les acteurs étatiques
 
 | Paramètre | Valeur typique |
 |---|---|
-| Objectif | Renseignement, positionnement, parfois sabotage — **non financier** |
+| Objectif | Renseignement, positionnement, parfois sabotage. **Le plus souvent non financier** — la Corée du Nord est l'exception majeure : vol de cryptoactifs et faux salariés informatiques financent l'État |
 | Moyens | Élevés, développement propre possible |
 | Horizon | **Long** — des mois, parfois des années |
 | Contrainte | **La discrétion.** Être découvert a un coût politique |
 
-**Ce que cela permet de prévoir** : une progression lente, un souci de persistance, un évitement des actions bruyantes, un ciblage sélectif, et une absence de monétisation directe.
+**Ce que cela permet de prévoir** : une progression lente, un souci de persistance, un évitement des actions bruyantes, un ciblage sélectif, et, sauf exception nord-coréenne, une absence de monétisation directe.
 
 ⚠️ **PIÈGE — l'attribution étatique par sophistication**
 « C'était sophistiqué, donc c'est étatique » est un raisonnement circulaire et faux. Des acteurs criminels emploient des techniques avancées ; des acteurs étatiques emploient régulièrement des techniques banales, précisément parce qu'elles fonctionnent et qu'elles ne les distinguent pas. **La sophistication n'est pas un marqueur d'origine.**
@@ -114,7 +120,8 @@ C'est la situation normale. Voici la méthode, en quatre questions.
                → chiffrement, exfiltration, persistance, rien ?
 
 2. HORIZON     Combien de temps entre l'entrée et l'action ?
-               → heures = opportuniste · mois = patient
+               → heures = opportuniste · mois = patient,
+                 ou accès revendu, ou vol de données sans chiffrement
 
 3. MOYENS      L'outillage est-il public, acheté, ou propre ?
                → public = faibles moyens ou volonté de se fondre
@@ -129,7 +136,7 @@ C'est la situation normale. Voici la méthode, en quatre questions.
 
 🎯 **ET MAINTENANT ?**
 *Un incident est en cours. L'équipe de réponse vous demande : « à qui on a affaire ? ». Que répondez-vous dans l'heure ?*
-**Réponse** : jamais un nom. Les quatre paramètres, avec ce que vous observez. *« L'accès date d'au moins six semaines et rien n'a été chiffré : horizon long, objectif probablement non financier. L'outillage est public, ce qui n'indique pas des moyens faibles — cela peut être délibéré. Aucune action bruyante n'a été relevée : la discrétion semble prioritaire. En conséquence, nous recommandons de privilégier la recherche de persistance et l'analyse des accès plutôt que la restauration immédiate. »* Ce profil est opérationnel dans l'heure, et il oriente réellement les opérations — ce qu'un nom n'aurait pas fait.
+**Réponse** : jamais un nom. Les quatre paramètres, avec ce que vous observez. *« L'accès date d'au moins six semaines et rien n'a été chiffré : horizon long. Deux explications restent ouvertes, l'espionnage et le vol de données en vue d'une extorsion ; le volume sortant les départagera. L'outillage est public, ce qui n'indique pas des moyens faibles — cela peut être délibéré. Aucune action bruyante n'a été relevée : la discrétion semble prioritaire. En conséquence, nous recommandons de privilégier la recherche de persistance et l'analyse des accès plutôt que la restauration immédiate. »* Ce profil est opérationnel dans l'heure, et il oriente réellement les opérations — ce qu'un nom n'aurait pas fait.
 
 ## 17.9 🔴 FIL ROUGE — mai 2030 : « pourquoi nous ? »
 
@@ -143,11 +150,11 @@ Le 6 mai, HELIOMED subit une tentative d'intrusion. Le vecteur : un compte de pr
 
 **Ce qu'elle répond**, en appliquant les quatre paramètres et le §16.4 :
 
-> *Nous n'avons probablement pas été visés en particulier — confiance moyenne.*
+> *Nous n'avons probablement pas été visés en particulier. Confiance moyenne : les comptes essayés figuraient tous dans la même fuite.*
 >
 > *Les identifiants employés proviennent d'une fuite publique de mars, contenant environ deux cent mille comptes de nombreuses organisations. La tentative a eu lieu à 04 h 12, dans une série de tentatives séquentielles sur quatorze comptes de notre domaine, tous présents dans cette fuite. Aucun compte absent de la fuite n'a été essayé.*
 >
-> *Ce profil correspond à une exploitation automatisée de la fuite, sans sélection préalable de cible. **Nous n'étions pas choisis, nous étions présents dans la liste.***
+> *Ce profil correspond à une exploitation automatisée de la fuite, sans sélection préalable de cible.* **Nous n'étions pas choisis, nous étions présents dans la liste.**
 >
 > *Ce qui invaliderait cette évaluation : la découverte de tentatives sur des comptes absents de la fuite · une reconnaissance préalable de notre infrastructure · un ciblage d'actifs spécifiques plutôt que du portail générique.*
 
@@ -161,7 +168,7 @@ Résultat, en deux jours : **quarante et un comptes** d'HELIOMED figurent dans l
 
 > *« Donc la bonne question n'était pas "pourquoi nous", c'était "qu'est-ce qui traîne chez nous". »*
 
-**Les trois décisions** : rotation des trente-sept comptes concernés · surveillance systématique des fuites contenant le nom de domaine d'HELIOMED, ajoutée au plan de collecte comme besoin B-07 · revue des annuaires secondaires, portée au dispositif de MCS.
+**Les trois décisions** : rotation des trente-sept comptes concernés, avec **révocation des sessions ouvertes** (changer le mot de passe ne ferme pas une session déjà volée) · surveillance systématique des fuites contenant le nom de domaine d'HELIOMED, ajoutée au plan de collecte comme besoin B-07 · revue des annuaires secondaires, portée au dispositif de MCS.
 
 **Ce que Nour note.** L'évaluation n'a nommé personne, et elle a produit trois décisions. Un nom en aurait produit zéro.
 
@@ -180,5 +187,7 @@ Ce qui est utile chez un acteur n'est pas son identité mais ce qui le contraint
 1. Une intrusion emploie un outillage public et progresse lentement sans rien chiffrer. Que déduisez-vous, et qu'est-ce que vous ne déduisez pas ?
 2. Pourquoi « c'était sophistiqué, donc c'est étatique » est-il un raisonnement fautif, et dans les deux sens ?
 3. Votre direction demande « pourquoi nous ? ». Reformulez la question de manière à ce qu'elle produise des décisions.
+
+[^clop]: Campagne d'extorsion visant les clients d'Oracle E-Business Suite, octobre 2025. [CyberScoop](https://cyberscoop.com/clop-claims-oracle-customers-data-theft/)
 
 ---

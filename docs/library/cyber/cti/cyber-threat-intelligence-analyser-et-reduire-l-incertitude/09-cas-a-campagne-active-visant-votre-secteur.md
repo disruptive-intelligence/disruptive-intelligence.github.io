@@ -58,7 +58,7 @@ Dernier incident     : février, poste compromis, 11 j avant détection
 | 5 | Rédigez l'évaluation calibrée. | Une page |
 | 6 | Que dites-vous au comité de jeudi ? | 10 lignes |
 | 7 | Que dites-vous au grand compte qui a demandé un point ? | 8 lignes |
-| 8 | Quatre erreurs sont insérées dans le dossier. Lesquelles ? | — |
+| 8 | Quatre lacunes se cachent dans le dossier. Lesquelles ? | — |
 
 ## A.3 Corrigé — les deux premières heures
 
@@ -72,7 +72,7 @@ Dernier incident     : février, poste compromis, 11 j avant détection
 | 9 h 30 | Vérifier l'applicabilité des éléments connus : l'outil d'administration est-il présent, comment est-il utilisé, par qui | Nœud ① de l'arbre |
 | 10 h 00 | Recherche rétrospective sur ce qui est disponible : usages inhabituels de l'outil dans l'annuaire sur 12 mois | Ne coûte rien, peut trancher |
 | 10 h 45 | Établir ce qu'on **ne peut pas** vérifier : le serveur de fichiers n'est pas journalisé | §4.3 — l'absence appelle une question sur la capacité d'observation |
-| 11 h 00 | Informer le RSSI — **information, pas alerte** | §27.1, condition 3 non remplie |
+| 11 h 00 | Informer le RSSI — **information, pas alerte** | §27.1, condition 1 non remplie : l'applicabilité n'est pas établie |
 
 **La question posée au dispositif est l'action la plus rentable de la matinée.** Elle coûte deux minutes et conditionne tout le reste : sans le vecteur, l'applicabilité ne peut pas être établie.
 
@@ -105,14 +105,18 @@ Dernier incident     : février, poste compromis, 11 j avant détection
 |---|---|---|---|
 | Trois victimes du même secteur | `++` | `+` | `+` |
 | Intervalle de 15 jours entre la première et la dernière | `+` | `++` | `++` |
-| **Absence de chiffrement et de rançon** | `++` | `−` | `0` |
+| **Absence de chiffrement et de rançon** | `+` | `0` | `0` |
 | Outil d'administration légitime employé | `+` | `+` | `++` |
 | Exfiltration vers un hébergeur à la demande | `+` | `+` | `+` |
 | **Vecteur d'entrée inconnu** | `0` | `0` | `0` |
 
-**La lecture** : l'absence de chiffrement et de demande de rançon est l'élément le plus discriminant du dossier. Elle rend H-B moins probable — une exploitation opportuniste de masse aboutit généralement à une monétisation directe (§16.3). Elle soutient H-A.
+**La lecture** : l'absence de chiffrement et de demande de rançon **paraît** être l'élément le plus discriminant. C'est le piège du dossier.
 
-**Mais aucune hypothèse n'est éliminée**, et c'est le point : avec cinq éléments dont aucun ne porte sur le vecteur, on ne peut pas trancher.
+- **Le raisonnement tentant** : pas de rançon, donc pas de criminels, donc de l'espionnage ciblé.
+- **Pourquoi il ne tient pas** : l'extorsion sans chiffrement est devenue courante. La campagne Clop contre Oracle E-Business Suite a volé des données dès l'été 2025 ; les demandes sont arrivées fin septembre.[^clop-2] À quinze jours, une absence de rançon est compatible avec les trois hypothèses.
+- **La règle du §8.2** : un élément attendu sous toutes les hypothèses ne discrimine pas, même s'il est frappant.
+
+**Aucune hypothèse n'est donc éliminée, ni même nettement favorisée**, et c'est le point : avec cinq éléments dont aucun ne porte sur le vecteur, on ne peut pas trancher.
 
 **Les hypothèses clés à identifier** (§8.6) :
 
@@ -120,7 +124,7 @@ Dernier incident     : février, poste compromis, 11 j avant détection
 |---|---|---|
 | Les trois victimes sont bien du même secteur | ✅ selon le bulletin | — |
 | Elles n'ont pas de prestataire commun | ❌ **non vérifié** | H-C deviendrait dominante |
-| Le bulletin rapporte tous les cas connus | ❌ non vérifiable | Une victime hors secteur éliminerait H-A |
+| Le bulletin rapporte tous les cas connus | ❌ non vérifiable | Une victime hors secteur affaiblirait nettement H-A |
 
 **La deuxième ligne est celle qui manque**, et c'est exactement l'élément ③ du §8.9 du fil rouge.
 
@@ -146,7 +150,11 @@ Dernier incident     : février, poste compromis, 11 j avant détection
 | **Question au dispositif sur l'existence d'un prestataire commun** | Immédiat | Vous |
 | Recherche rétrospective sur l'outil d'administration, 12 mois | 48 h | Vous + détection |
 | Évaluation de la faisabilité d'une règle sur l'usage anormal de l'outil | 5 j | Détection |
-| **Constat écrit** : le serveur de fichiers n'est pas journalisé, donc l'exfiltration ne serait pas détectable | Immédiat | Vous |
+| **Activer la journalisation du serveur de fichiers dès maintenant** | 48 h | Exploitation |
+| **Lister les postes autorisés à utiliser l'outil d'administration**, alerter sur les autres | 5 j | Exploitation + détection |
+| **Constat écrit** : jusqu'à aujourd'hui, une lecture massive de fichiers n'aurait pas laissé de trace sur ce serveur | Immédiat | Vous |
+
+**Journaliser le serveur de fichiers et lister les postes autorisés sont des actions « sans regret »** : elles sont utiles quelle que soit l'hypothèse vraie, peu coûteuses, et réversibles. Quand on ne sait pas trancher, ce sont les premières à chercher.
 
 ⚠️ **La dernière ligne est celle qu'on oublie.** Elle ne répond pas à la question du jour ; elle documente une lacune structurelle que le dossier vient de révéler.
 
@@ -154,21 +162,23 @@ Dernier incident     : février, poste compromis, 11 j avant détection
 
 > **Objet** : campagne signalée contre des fabricants d'équipements industriels — évaluation au 14 septembre
 >
-> **Nous estimons *aussi probable qu'improbable* que notre organisation entre dans le périmètre de cette campagne — *confiance faible*.** Cette faible confiance tient à l'absence d'information sur le vecteur d'entrée, qui empêche d'établir notre applicabilité.
+> **Nous ne pouvons pas estimer, à ce stade, si notre organisation entre dans le périmètre de cette campagne.** Le vecteur d'entrée n'est pas connu, ce qui empêche d'établir notre applicabilité. Deux questions, posées ce matin, peuvent lever ce blocage.
 >
 > **Ce que nous observons.** Un bulletin sectoriel du 14 septembre signale trois intrusions chez des fabricants d'équipements industriels entre le 28 août et le 11 septembre. Les éléments communs rapportés concernent la phase post-intrusion : emploi d'un outil d'administration légitime, exfiltration vers un hébergeur à la demande, absence de chiffrement et de demande de rançon. **Le vecteur d'entrée n'est pas établi.**
 >
-> **Ce que nous en estimons.** Trois hypothèses ont été envisagées : un ciblage sectoriel, une exploitation opportuniste d'un composant commun, ou la compromission d'un prestataire partagé. L'absence de monétisation directe est l'élément le plus discriminant et soutient l'hypothèse d'un ciblage. Aucune hypothèse n'est cependant éliminée, faute d'information sur le vecteur et sur l'existence éventuelle d'un prestataire commun aux trois victimes.
+> **Ce que nous en estimons.** Trois hypothèses ont été envisagées : un ciblage sectoriel, une exploitation opportuniste d'un composant commun, ou la compromission d'un prestataire partagé. Aucune ne se détache, faute d'information sur le vecteur et sur l'existence éventuelle d'un prestataire commun aux trois victimes. L'absence de rançon ne permet pas de conclure : des groupes d'extorsion volent des données sans chiffrer et se manifestent des semaines plus tard.
 >
 > **Ce qui trancherait.** Le vecteur d'entrée employé chez les trois victimes · l'existence d'un prestataire ou fournisseur commun · la survenue d'un cas hors secteur.
 >
-> **Ce qui invaliderait cette évaluation.** Une quatrième victime n'appartenant pas au secteur éliminerait l'hypothèse de ciblage · l'identification d'un prestataire commun aux trois la rendrait secondaire.
+> **Ce qui ferait évoluer cette évaluation.** Une quatrième victime hors secteur affaiblirait nettement l'hypothèse de ciblage · l'identification d'un prestataire commun aux trois la rendrait secondaire · une revendication ou une demande de rançon orienterait vers l'extorsion.
 >
-> **Ce que nous ne savons pas.** Nos journaux ne couvrent pas le serveur de fichiers. Une exfiltration comparable à celle décrite ne serait **pas détectable** chez nous, ni a posteriori. Cette lacune est structurelle et dépasse le cadre de cette évaluation.
+> **Ce que nous ne savons pas.** Nos journaux ne couvrent pas le serveur de fichiers. Une collecte massive de fichiers n'y laisserait pas de trace ; seul le volume sortant serait visible sur le pare-feu, s'il est regardé. Cette lacune est structurelle et dépasse le cadre de cette évaluation.
 >
-> **Ce que nous recommandons.** Deux questions au dispositif sectoriel (immédiat, sans coût) · une recherche rétrospective sur l'usage de l'outil d'administration (48 h, 1 jour-homme) · l'évaluation d'une collecte des journaux du serveur de fichiers (à instruire, hors urgence).
+> **Ce que nous recommandons.** Deux questions au dispositif sectoriel (immédiat, sans coût) · une recherche rétrospective sur l'usage de l'outil d'administration (48 h, 1 jour-homme) · l'activation immédiate des journaux du serveur de fichiers, en local (quelques heures) · leur collecte centralisée (à chiffrer).
 >
 > *Évaluation au 14 septembre. Réexamen à réception des réponses du dispositif, ou sous 7 jours.*
+
+⚠️ **Pourquoi ne pas écrire « aussi probable qu'improbable, confiance faible » ?** Parce que « 45 à 55 % » est une estimation, et que vous n'en avez aucune. Beaucoup de gens répondent « 50-50 » pour dire « je ne sais pas » (§9.3). Le lecteur, lui, comprend une chance sur deux et peut mobiliser. **Quand on ne peut pas estimer, on l'écrit, et on dit ce qui permettrait de le faire.**
 
 ## A.8 Corrigé — le comité de jeudi
 
@@ -178,9 +188,9 @@ Dernier incident     : février, poste compromis, 11 j avant détection
 >
 > **Sommes-nous concernés ?** Nous ne pouvons pas l'établir : le vecteur d'entrée n'est pas connu. Nous avons posé la question et attendons une réponse.
 >
-> **Ce que nous avons fait.** Une recherche rétrospective sur douze mois n'a rien mis en évidence. Une évaluation complète est disponible.
+> **Ce que nous avons fait.** Une recherche dans nos journaux d'annuaire et de pare-feu, sur douze mois, n'a rien mis en évidence. Elle ne couvre pas tout : voir le point suivant.
 >
-> **Ce que nous avons découvert au passage.** Nos journaux ne couvrent pas notre serveur de fichiers. Une exfiltration de données comparable à celle décrite ne serait pas détectable chez nous. **C'est le point que nous portons à votre attention** ; il dépasse cette campagne.
+> **Ce que nous avons découvert au passage.** Nos journaux ne couvrent pas notre serveur de fichiers. Une copie massive de documents n'y laisserait pas de trace. **C'est le point que nous portons à votre attention** ; il dépasse cette campagne.
 >
 > **Ce que nous attendons de vous.** Rien à ce stade sur la campagne. Sur la journalisation du serveur de fichiers, nous demanderons un arbitrage lorsque nous aurons chiffré la mesure.
 
@@ -190,7 +200,7 @@ Dernier incident     : février, poste compromis, 11 j avant détection
 
 > **Objet : votre demande de point sur notre dispositif de sécurité**
 >
-> Nous avons pris connaissance d'un signalement sectoriel concernant des intrusions chez des fabricants d'équipements industriels. Nous n'avons identifié aucune activité comparable dans notre environnement, sur la base d'une recherche rétrospective portant sur douze mois.
+> Nous avons pris connaissance d'un signalement sectoriel concernant des intrusions chez des fabricants d'équipements industriels. Une recherche rétrospective sur douze mois, dans les journaux dont nous disposons, n'a pas mis en évidence d'activité comparable.
 >
 > Nous ne sommes pas en mesure d'établir si nous entrons dans le périmètre de cette campagne, le vecteur d'entrée n'ayant pas été communiqué. Nous avons demandé cette information.
 >
@@ -198,27 +208,27 @@ Dernier incident     : février, poste compromis, 11 j avant détection
 
 ⚠️ **Ce qui n'y figure pas** : nos hypothèses, notre lacune de journalisation, nos taux de couverture, et le nom du dispositif sectoriel. Ce sont des informations internes — §26.7.
 
-## A.10 Corrigé — les quatre erreurs insérées
+## A.10 Corrigé — les quatre lacunes du dossier
 
-| # | Erreur | Où | Effet |
+| # | Lacune | Où | Effet |
 |---|---|---|---|
 | **1** | **Le bulletin ne donne pas le vecteur d'entrée** | Artefact 1 | C'est l'information la plus déterminante, et son absence n'est pas signalée comme une lacune par l'émetteur |
 | **2** | **« Les trois organisations sont des fabricants »** — aucune mention d'une vérification d'exhaustivité | Artefact 1 | Le dispositif ne dit pas s'il connaît d'autres victimes hors secteur (§8.9) |
 | **3** | **Le serveur de fichiers n'est pas journalisé** | Artefact 2 | La lacune est présente dans le dossier et facile à ne pas voir — c'est celle qui compte le plus |
 | **4** | **La couverture de détection sur l'exfiltration est de 22 %** | Artefact 2 | Le dossier contient l'information disant que vous ne détecteriez pas ce qui est décrit |
 
-**Les erreurs 3 et 4 se renforcent** : le dossier vous dit deux fois, de deux façons différentes, que vous ne verriez pas cette campagne si elle vous touchait. Un analyste qui se concentre sur « sommes-nous ciblés ? » les manque toutes les deux.
+**Les lacunes 3 et 4 se renforcent** : le dossier vous dit deux fois, de deux façons différentes, que vous ne verriez pas cette campagne si elle vous touchait. Un analyste qui se concentre sur « sommes-nous ciblés ? » les manque toutes les deux.
 
 ## A.11 Barème
 
 | Critère | Pts |
 |---|---|
 | Poser la question du vecteur en premier | 15 |
-| Ne pas alerter, et justifier par la condition 3 | 10 |
+| Ne pas alerter, et justifier par la condition 1 | 10 |
 | Trois hypothèses dont une par inversion | 15 |
 | Identifier le présupposé du prestataire commun | 10 |
 | **Relever la lacune de journalisation** | **20** |
-| Évaluation calibrée avec confiance faible justifiée | 15 |
+| Écrire qu'on ne peut pas estimer, et ce qui le permettrait | 15 |
 | Note comité transformant l'incertitude en constat actionnable | 10 |
 | Bulletin client sans information interne | 5 |
 
@@ -232,7 +242,7 @@ Dernier incident     : février, poste compromis, 11 j avant détection
 
 | Élément | Effet |
 |---|---|
-| H-A — ciblage sectoriel | **Fortement contredit** — une victime hors secteur |
+| H-A — ciblage sectoriel | **Nettement affaiblie**, pas exclue : une victime hors secteur peut être un fournisseur, un intermédiaire ou une erreur de rattachement |
 | H-B — exploitation opportuniste | Renforcée |
 | H-C — prestataire commun | Renforcée, si le distributeur partage un prestataire |
 | Votre évaluation | À réviser, et **c'était écrit dans la clause de réfutation** |
@@ -241,6 +251,8 @@ Dernier incident     : février, poste compromis, 11 j avant détection
 
 **La note de révision, deux lignes** :
 
-> *Notre évaluation du 14 septembre est révisée : l'hypothèse d'un ciblage sectoriel est écartée, une quatrième victime n'appartenant pas au secteur ayant été documentée le 16 septembre. Nous estimons désormais probable une exploitation opportuniste d'un composant commun — confiance moyenne.*
+> *Notre évaluation du 14 septembre est révisée : une quatrième victime, hors secteur, a été documentée le 16 septembre. Un ciblage sectoriel devient **peu probable**. Un point commun technique ou un prestataire partagé devient **probable**. Confiance **faible** : le vecteur reste inconnu, et le lien entre la quatrième victime et les trois autres repose sur un seul éditeur.*
+
+[^clop-2]: Campagne d'extorsion visant les clients d'Oracle E-Business Suite, octobre 2025. [CyberScoop](https://cyberscoop.com/clop-claims-oracle-customers-data-theft/)
 
 ---

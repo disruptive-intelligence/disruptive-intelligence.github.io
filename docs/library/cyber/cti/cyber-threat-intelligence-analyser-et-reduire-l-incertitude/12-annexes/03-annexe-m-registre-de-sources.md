@@ -9,26 +9,19 @@ up:
   - index.md
 ---
 
-> ⏱ **Annexe versionnée — dernière vérification : 2 août 2026.**
-> Niveau : `T` texte juridique · `D` documentation officielle · `N` norme ou standard · `S` source secondaire.
+> ⏱ **Annexe versionnée — dernière vérification : 22 décembre 2026.** Les autres sources figurent en notes, à la fin de chaque chapitre.
 
-**[S-01]** — Projet ATT&CK (MITRE) — *notes de version v18 et v19*
-Niveau `D` · Vérifié le 02/08/2026 · Utilisé au §1.8, §18.6, annexe H.
-*Fait retenu* : la version 19, publiée le 28 avril 2026, scinde la tactique historique *Defense Evasion* en deux tactiques distinctes — *Stealth*, conservant l'identifiant TA0005, et *Defense Impairment*, TA0112. Volumétrie Entreprise : 15 tactiques, 222 techniques, 475 sous-techniques. La version 18, d'octobre 2025, avait introduit les objets *Detection Strategies* et *Analytics*. Une table de correspondance a été publiée pour le remappage.
-
-**[S-02]** — Projet ATT&CK — *entrées documentant l'emploi de modèles de langage par des attaquants*
-Niveau `D` · Vérifié le 02/08/2026 · Utilisé au §1.8, §10.7.
-*Fait retenu* : des entrées de campagne et de logiciel documentent l'emploi de modèles de langage en opération, décrivant à la fois des opérations largement automatisées et un maliciel interrogeant un modèle en cours d'exécution.
-L'un de ces cas concerne un usage détourné de Claude, l'assistant développé par Anthropic.
-
-**[S-03]** — Analyses juridiques concordantes sur le régime américain de partage d'indicateurs de 2015
-Niveau `S` · Vérifié le 02/08/2026 · Utilisé au §1.8, §20.4, annexe F.3.
-*Faits retenus* : le régime a expiré le 30 septembre 2025 · une première prolongation l'a porté au 30 janvier 2026 · une seconde au 30 septembre 2026 · aucune modification de fond n'a été apportée · pendant la période de vacance, le partage a continué avec une exposition juridique réévaluée par les participants.
-⚠️ **Décision engageante** : à prendre sur le texte lui-même et sur avis juridique, jamais sur ces analyses.
-
-**[S-04]** — OASIS — *STIX 2.1 et TAXII 2.1*
-Niveau `N` · Vérifié le 02/08/2026 · Utilisé au §36.2, annexe E.2.
-*Fait retenu* : standards OASIS stables depuis 2021.
+| Thème | Source | Ce qu'elle fonde |
+|---|---|---|
+| Techniques d'attaque | [MITRE ATT&CK, mises à jour d'octobre 2026](https://attack.mitre.org/resources/updates/updates-october-2026/) | §18 |
+| État de la menace | [Mandiant, M-Trends 2026](https://cloud.google.com/security/resources/m-trends) | §16, §19, §21 |
+| État de la menace | [Verizon, DBIR 2026](https://www.verizon.com/business/resources/reports/dbir/) | §10.7, §19, §31 |
+| Expression de l'incertitude | [Échelle PHIA, gouvernement britannique](https://www.gov.uk/government/publications/explaining-uncertainty-in-uk-intelligence-assessment/explaining-uncertainty-in-uk-intelligence-assessment) | §9 |
+| Analyse structurée | [Mandel, Karvetski et Dhami, 2018](https://www.cambridge.org/core/journals/judgment-and-decision-making/article/boosting-intelligence-analysts-judgment-accuracy-what-works-what-fails/1530E9DAE8F42B2E8FC2B5FE374DB50F) | §8 |
+| Attribution | [Unit 42, cadre d'attribution](https://unit42.paloaltonetworks.com/unit-42-attribution-framework/) | §13 |
+| Marquage | [FIRST, TLP 2.0](https://www.first.org/tlp/) · [MISP, PAP](https://github.com/MISP/misp-taxonomies/tree/main/PAP) | §20.5 |
+| Produits numériques | [Règlement (UE) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/2024-11-20/eng) | §33.5 |
+| Formats | [OASIS, STIX 2.1](https://docs.oasis-open.org/cti/stix/v2.1/os/stix-v2.1-os.html) | §36.2 |
 
 
 ## M.1 Ce qui n'est pas sourcé, et l'est assumé
@@ -37,7 +30,7 @@ Les éléments suivants relèvent d'une **doctrine proposée par ce cours**, non
 
 | Élément | Où |
 |---|---|
-| L'échelle de probabilité en sept expressions et ses fourchettes | §9.3 |
+| L'échelle de probabilité en sept expressions et ses fourchettes, comparée aux échelles officielles | §9.3 |
 | L'échelle de confiance en trois niveaux | §9.4 |
 | Les quatre conditions d'une alerte justifiée | §27.1 |
 | Le repère de 2 à 6 alertes par an | §27.2 |
@@ -52,11 +45,9 @@ Les éléments suivants relèvent d'une **doctrine proposée par ce cours**, non
 
 ## M.2 À revérifier en priorité
 
-| Priorité | Source | Motif |
+| Priorité | Objet | Motif |
 |---|---|---|
-| **1** | [S-03] | Échéance à huit semaines de la rédaction |
-| **2** | [S-01] | Les référentiels évoluent structurellement, et pas seulement par ajout |
-| **3** | [S-02] | Domaine en évolution rapide, forte couverture médiatique |
-| 4 | [S-04] | Stable, revérification annuelle suffisante |
-
----
+| **1** | Loi américaine CISA 2015 | Échéance au 19 mars 2027 |
+| **2** | Transposition française de NIS2 | Promulgation et décrets |
+| **3** | Attaques à agents (§10.7) | Domaine qui change en quelques mois |
+| **4** | ATT&CK | Une version majeure tous les six mois |

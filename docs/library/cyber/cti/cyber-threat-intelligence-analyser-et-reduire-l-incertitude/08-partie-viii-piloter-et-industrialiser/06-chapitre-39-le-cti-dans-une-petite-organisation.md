@@ -19,7 +19,7 @@ up:
 
 | Activité | Temps hebdomadaire | Faisable ? |
 |---|---|---|
-| Veille sur quatre sources (§21.6) | 1 h 40 | ✅ |
+| Veille sur quatre sources (§21.5) | 1 h 40 | ✅ |
 | Rapprochement avec l'inventaire | 30 min | ✅ |
 | Un produit court par mois | 30 min amorti | ✅ |
 | Répondre aux questions posées | Variable | ✅ |
@@ -84,12 +84,12 @@ CE QUE NOUS DEMANDONS
 
 | # | Geste | Temps | Effet |
 |---|---|---|---|
-| **1** | Rapprocher le catalogue d'exploitation avérée avec votre inventaire | 15 min/jour | Le meilleur rapport effort/valeur du domaine |
+| **1** | Rapprocher le catalogue d'exploitation avérée avec votre inventaire | 5 à 15 min/jour | Le meilleur rapport effort/valeur du domaine |
 | **2** | Relire vos incidents des 18 derniers mois | 2 jours, une fois | Vos angles morts réels (§23.5) |
 | **3** | Exploiter vos tentatives d'exploitation bloquées | 30 min/mois | Ce qui est testé contre vous (§23.3) |
 | **4** | Adhérer à un dispositif sectoriel et poser des questions | 30 min/semaine | L'antériorité, et l'entraide |
 
-**Aucun des quatre ne coûte d'argent.** Trois d'entre eux exploitent des données que vous possédez déjà.
+**Les trois premiers ne coûtent rien**, et deux exploitent des données que vous possédez déjà. Le quatrième coûte parfois une adhésion ; plusieurs dispositifs publics sont gratuits (§21.2).
 
 🎯 **ET MAINTENANT ?**
 *Vous êtes administrateur système dans une organisation de 120 personnes. On vous demande de « faire du CTI ». Vous avez trois heures par semaine. Par quoi commencez-vous ?*
@@ -135,7 +135,7 @@ En 2031, HELIOMED propose à ses clients un modèle de dispositif CTI minimal, �
 
 ## Synthèse mentale du chapitre 39
 
-Deux à quatre heures par semaine suffisent à couvrir la veille sur quatre sources, le rapprochement avec l'inventaire, un produit mensuel et une revue de file — et ne suffisent pas à l'analyse structurée systématique, au suivi de campagnes ni à la production stratégique. Trois sources gratuites couvrent l'essentiel, plus une adhésion sectorielle si le secteur en dispose. Le produit minimal tient en une page et cinq sections, dont la plus importante en petite structure est *ce que nous avons vérifié et qui ne nous concerne pas* — elle démontre que le travail a lieu. Ce à quoi on renonce doit être écrit avec son motif, sinon c'est une lacune et non une décision. Enfin, les quatre gestes au meilleur rendement ne coûtent aucun argent et trois d'entre eux exploitent des données que vous possédez déjà.
+Deux à quatre heures par semaine suffisent à couvrir la veille sur quatre sources, le rapprochement avec l'inventaire, un produit mensuel et une revue de file — et ne suffisent pas à l'analyse structurée systématique, au suivi de campagnes ni à la production stratégique. Trois sources gratuites couvrent l'essentiel, plus une adhésion sectorielle si le secteur en dispose. Le produit minimal tient en une page et cinq sections, dont la plus importante en petite structure est *ce que nous avons vérifié et qui ne nous concerne pas* — elle démontre que le travail a lieu. Ce à quoi on renonce doit être écrit avec son motif, sinon c'est une lacune et non une décision. Enfin, trois des quatre gestes au meilleur rendement ne coûtent rien, et deux exploitent des données que vous possédez déjà.
 
 **Trois questions de vérification**
 

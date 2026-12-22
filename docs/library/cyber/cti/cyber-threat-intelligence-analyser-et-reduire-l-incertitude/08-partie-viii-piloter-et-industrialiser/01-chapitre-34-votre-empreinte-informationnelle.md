@@ -33,9 +33,12 @@ up:
 | Type | Ce qu'il révèle | Ce qu'on peut faire |
 |---|---|---|
 | Fuite chez un tiers contenant vos identifiants | Vos comptes, vos formats, parfois des mots de passe | Rotation, surveillance (§17.9) |
+| **Journal d'un voleur d'identifiants** (*infostealer*) | Mots de passe enregistrés, **cookies de session**, adresses des portails internes, nom du poste | Révoquer les sessions **et** changer les mots de passe, puis traiter le poste, souvent personnel |
 | Fuite chez un fournisseur | Vos données confiées | Réclamation contractuelle, notification |
 | Document interne publié par erreur | Ce qu'il contient, et vos processus | Retrait, évaluation d'impact |
-| Dépôt de code exposé | Secrets, architecture, dépendances | **Rotation immédiate des secrets** |
+| Dépôt de code exposé | Secrets, architecture, dépendances | **Rotation immédiate des secrets**. Supprimer le fichier ne suffit pas : l'historique Git et les copies le conservent |
+
+⚠️ **Un cookie volé contourne l'authentification multifacteur.** Il représente une session **déjà** authentifiée. Changer le mot de passe ne la ferme pas toujours : il faut révoquer explicitement les sessions et les jetons. C'est le geste qui a manqué à la DGFiP (§28.1).
 
 **Le suivi des fuites contenant votre nom de domaine** est l'un des rares besoins que les sources ouvertes ne couvrent pas et que le payant couvre bien (§22.2). C'est aussi celui dont le rapport valeur/prix est le plus favorable.
 
@@ -67,10 +70,10 @@ Le point le plus contre-intuitif du chapitre, esquissé au §28.6.
 | Surveiller les fuites contenant votre domaine | Moyen | **Élevée** | **À faire** |
 | Auditer ce qui est visible de vous depuis l'extérieur | Moyen | Élevée | **À faire** (annuel) |
 | Restreindre les interventions en conférence | Moyen | Faible | Non — coût culturel disproportionné |
-| Anonymiser vos certificats publics | Élevé | Faible | Non |
+| Masquer vos noms d'hôtes dans les certificats | Moyen | Faible à moyenne | **Au cas par cas** : autorité interne pour les noms internes. Un certificat générique masque les noms mais étend le risque si sa clé est volée |
 | Cesser de partager en sectoriel | Faible | **Négative** | **Non** |
 
-**La ligne du milieu marque la frontière.** Au-dessus : des mesures peu coûteuses et utiles. En dessous : des mesures qui dégradent le fonctionnement de l'organisation pour un gain marginal.
+**La frontière passe après la quatrième ligne.** Au-dessus : des mesures peu coûteuses et utiles. En dessous : des mesures qui dégradent le fonctionnement de l'organisation pour un gain marginal.
 
 🎯 **ET MAINTENANT ?**
 *Votre direction, alertée par ce sujet, propose de cesser toute publication technique et toute participation aux conférences. Que répondez-vous ?*
@@ -97,7 +100,7 @@ Nour conduit le premier audit d'empreinte informationnelle d'HELIOMED, en trois 
 
 **2. Les onze noms d'hôtes de recette.** Ils apparaissent dans les journaux de certificats publics, et deux d'entre eux résolvent vers des adresses joignables. C'est transmis au dispositif de gestion des vulnérabilités : deux environnements de recette étaient accessibles depuis Internet, ce qu'aucun scan interne n'avait signalé.
 
-**3. La troisième fuite.** Elle contient 22 comptes, dont 4 encore actifs. Rotation immédiate.
+**3. La troisième fuite.** Elle contient 22 comptes, dont 4 encore actifs. Sessions révoquées, mots de passe changés, activité des quatre comptes relue sur 90 jours : rien d'anormal.
 
 **Ce que l'audit ne produit pas** : aucune recommandation de restreindre la communication ou les interventions publiques. Nour l'écrit explicitement dans sa note, par anticipation :
 

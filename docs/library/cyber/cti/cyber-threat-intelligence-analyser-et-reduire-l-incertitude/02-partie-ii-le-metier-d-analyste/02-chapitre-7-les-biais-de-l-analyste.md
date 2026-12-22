@@ -135,7 +135,7 @@ Grille de relecture. Elle figure en annexe C, et se lit en cinq minutes sur n'im
 
 ## 7.9 🔴 FIL ROUGE — juillet 2029 : les trois biais de Nour
 
-Le 11 juillet, un dispositif de partage sectoriel diffuse une alerte : une campagne de rançongiciel viserait les fournisseurs de dispositifs médicaux européens. Deux victimes sont mentionnées, sans être nommées.
+Le 11 juillet, un dispositif de partage sectoriel publie sur son site une alerte en diffusion libre : une campagne de rançongiciel viserait les fournisseurs de dispositifs médicaux européens. Deux victimes sont mentionnées, sans être nommées.
 
 Nour produit en deux jours une évaluation de quatre pages. Sa conclusion :
 
@@ -170,7 +170,7 @@ Claire fait appliquer la procédure : mobilisation de l'exploitation, surveillan
 
 1. **La clause de réfutation devient obligatoire** sur toute évaluation destinée à déclencher une action — une ligne, non négociable.
 2. **Le niveau de confiance devient obligatoire** sur toute affirmation d'évaluation (chapitre 9).
-3. **Le seuil de déclenchement d'une mobilisation** est écrit : une source unique, non corroborée, ne déclenche pas de mobilisation — elle déclenche une **vérification**. C'est le chapitre 27.
+3. **Le seuil de déclenchement d'une mobilisation** est écrit : une source unique, non corroborée et sans accès direct aux faits, ne déclenche pas de mobilisation — elle déclenche une **vérification**. L'avis d'un éditeur sur son propre produit ou l'alerte d'un CERT national n'entre pas dans ce cas : une seule suffit. C'est le chapitre 27.
 
 **Ce que Nour écrit dans son carnet** :
 

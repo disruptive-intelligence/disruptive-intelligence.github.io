@@ -167,7 +167,7 @@ Neuf conclusions modifiées pour dix heures de relecture. Aucun autre dispositif
 
 **Livrable de l'épisode.** La grille de relecture en six points, une demi-page, avec la règle du relecteur tournant — annexe C.
 
-→ **Fin de la Partie II, prochain chapitre excepté.** La suite en 🔴 §13.8, quand un client demandera de nommer un coupable.
+→ La suite en 🔴 §13.8, quand un client demandera de nommer un coupable.
 
 ## Synthèse mentale du chapitre 12
 

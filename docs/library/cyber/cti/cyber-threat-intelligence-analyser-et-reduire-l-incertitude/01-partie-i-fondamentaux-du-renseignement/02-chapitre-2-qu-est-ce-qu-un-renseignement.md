@@ -62,9 +62,9 @@ La plupart des cours donnent des définitions séparées. Nous allons faire l'in
 
 ### Étape 5 — Le jugement analytique
 
-> *Nous estimons **probable** que cette activité relève d'une campagne opportuniste visant l'ensemble des passerelles de ce constructeur exposées sur Internet, et non d'un ciblage spécifique d'HELIOMED — **confiance moyenne**, fondée sur deux sources dont l'indépendance reste à confirmer, sur l'absence de sélection apparente de nos comptes réels, et sur l'ampleur du phénomène décrit publiquement.*
+> *Nous estimons **probable** que cette activité relève d'une campagne opportuniste visant l'ensemble des passerelles de ce constructeur exposées sur Internet, et non d'un ciblage spécifique d'HELIOMED. Confiance **moyenne**, fondée sur deux sources dont l'indépendance reste à confirmer, sur l'absence de sélection apparente de nos comptes réels, et sur l'ampleur du phénomène décrit publiquement.*
 >
-> *Nous estimons **peu probable** qu'un accès ait été obtenu, l'authentification multifacteur étant active — **confiance élevée**, cette mesure étant vérifiée et journalisée.*
+> *Nous estimons **peu probable** qu'un accès ait été obtenu, l'authentification multifacteur étant active. Confiance **élevée**, cette mesure étant vérifiée et journalisée.*
 >
 > *Cette évaluation serait remise en cause si : des comptes réellement existants étaient ciblés · une authentification aboutissait · l'activité persistait au-delà de la campagne décrite publiquement.*
 
@@ -192,7 +192,7 @@ Ce bulletin a été reçu. Il a été lu par deux personnes. Il n'a produit aucu
 
 **Ce qui aurait été un jugement analytique** — étape 5 :
 
-> *Nous estimons élevée la probabilité que cette passerelle soit sondée dans les jours qui viennent, l'exploitation étant automatisée et notre service étant découvrable publiquement — confiance élevée, l'exploitation étant confirmée par la source d'origine et notre exposition étant vérifiée.*
+> *Nous estimons élevée la probabilité que cette passerelle soit sondée dans les jours qui viennent, l'exploitation étant automatisée et notre service étant découvrable publiquement. Confiance **élevée**, l'exploitation étant confirmée par la source d'origine et notre exposition étant vérifiée.*
 
 **Le fait qui emporte la décision.** Claire vérifie l'inventaire : le correctif a été appliqué le 3 mars, treize jours après la publication du bulletin, dans le cadre de la campagne mensuelle ordinaire de maintien en condition de sécurité. Pas parce que quelqu'un avait rapproché le bulletin de l'inventaire — **personne ne l'avait fait** — mais parce que le processus de correctifs a fini par y arriver.
 

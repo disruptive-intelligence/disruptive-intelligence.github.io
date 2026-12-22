@@ -11,7 +11,7 @@ up:
 
 ## 11.1 Décrire et évaluer
 
-Le chapitre 6 a posé l'axiome : une analyse est une hypothèse argumentée, pas une description. Voici comment on en fabrique une.
+Le §4.5 a posé l'axiome : une analyse est une hypothèse argumentée, pas une description. Voici comment on en fabrique une.
 
 **La différence, en une comparaison :**
 
@@ -132,7 +132,7 @@ Quatre formes, toutes fréquentes, toutes reconnaissables.
 
 🎯 **ET MAINTENANT ?**
 *Vous relisez votre évaluation et la conclusion dit : « la situation appelle une surveillance accrue et une vigilance particulière sur les accès distants ». Que faites-vous ?*
-**Réponse** : vous la réécrivez, parce qu'elle ne contient ni évaluation ni recommandation exploitable. La version utilisable sépare les deux : *« Nous estimons probable que les accès distants constituent le vecteur privilégié de cette campagne — confiance moyenne, fondée sur deux victimes documentées. Nous recommandons trois actions : recherche rétrospective sur 90 jours des authentifications depuis des origines inhabituelles (2 jours-homme) · vérification de l'activation de l'authentification multifacteur sur les 4 comptes de service concernés (2 heures) · règle d'alerte sur les authentifications hors plage horaire (1 jour). »* La différence n'est pas la longueur : c'est qu'on peut décider.
+**Réponse** : vous la réécrivez, parce qu'elle ne contient ni évaluation ni recommandation exploitable. La version utilisable sépare les deux : *« Nous estimons probable que les accès distants constituent le vecteur privilégié de cette campagne. Confiance **moyenne**, fondée sur deux victimes documentées. Nous recommandons trois actions : recherche rétrospective sur 90 jours des authentifications depuis des origines inhabituelles (2 jours-homme) · vérification de l'activation de l'authentification multifacteur sur les 4 comptes de service concernés (2 heures) · règle d'alerte sur les authentifications hors plage horaire (1 jour). »* La différence n'est pas la longueur : c'est qu'on peut décider.
 
 ## 11.7 ✅ Livrable — Structure d'une évaluation
 
@@ -160,11 +160,11 @@ Nour dispose de peu d'éléments : les journaux du client sur 30 jours, la versi
 
 **Son évaluation, structurée selon le §11.7** :
 
-> **Réponse en une phrase.** *Nous estimons peu probable que ces redémarrages résultent d'une compromission — confiance moyenne.*
+> **Réponse en une phrase.** *Nous estimons peu probable que ces redémarrages résultent d'une compromission. Confiance **moyenne**.*
 >
 > **Ce que nous observons.** Deux redémarrages non planifiés en trois semaines chez un client · trois clients sur quarante-trois ayant signalé des redémarrages ce trimestre · aucun élément anormal dans les journaux disponibles · la version installée correspond à la version courante · aucun signalement de vulnérabilité affectant ce produit.
 >
-> **Ce que nous en estimons.** Trois hypothèses ont été envisagées. *Compromission* : aucun élément à l'appui, mais les journaux ne couvrent que 30 jours et ne tracent pas les modifications de configuration. *Défaut logiciel* : compatible avec la répartition sur trois clients distincts, et avec l'absence d'élément dans les journaux. *Cause environnementale locale* — alimentation, réseau, température : compatible chez un client, moins probable sur trois sites différents. Nous retenons le défaut logiciel, **peu probable** pour la compromission, **confiance moyenne**.
+> **Ce que nous en estimons.** Trois hypothèses ont été envisagées. *Compromission* : aucun élément à l'appui, mais les journaux ne couvrent que 30 jours et ne tracent pas les modifications de configuration. *Défaut logiciel* : compatible avec la répartition sur trois clients distincts, et avec l'absence d'élément dans les journaux. *Cause environnementale locale* — alimentation, réseau, température : compatible chez un client, moins probable sur trois sites différents. Nous retenons le défaut logiciel, **peu probable** pour la compromission. Confiance **moyenne**.
 >
 > **Ce qui invaliderait cette analyse.** *— Un quatrième client signalant des redémarrages avec un profil d'usage différent · une modification de configuration non expliquée sur l'un des équipements · **la découverte que les trois clients concernés partagent une caractéristique que nous n'avons pas identifiée**.*
 >
@@ -178,7 +178,7 @@ Nour dispose de peu d'éléments : les journaux du client sur 30 jours, la versi
 
 **La conclusion révisée**, le 11 décembre :
 
-> *Nous estimons très probable que ces redémarrages soient liés au module de synchronisation optionnel — confiance élevée, fondée sur la correspondance exacte entre les trois clients concernés et les trois seuls clients ayant activé cette option.*
+> *Nous estimons très probable que ces redémarrages soient liés au module de synchronisation optionnel. Confiance **élevée**, fondée sur la correspondance exacte entre les trois clients concernés et les trois seuls clients ayant activé cette option.*
 
 Le développement identifie une semaine plus tard une fuite de mémoire dans ce module, corrigée en janvier. Aucune compromission, aucune obligation de signalement.
 

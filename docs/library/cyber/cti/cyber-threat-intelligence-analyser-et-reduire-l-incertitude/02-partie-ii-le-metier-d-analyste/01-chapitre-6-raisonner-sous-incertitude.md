@@ -70,8 +70,38 @@ Quatre mots employés comme synonymes, et qui ne le sont pas.
 
 **La conséquence sur l'écriture** : le mot « preuve » ne doit apparaître dans un produit que lorsqu'il est mérité. Employé pour désigner un indice, il fait passer un faisceau pour une démonstration. Préférez *élément*, *indice*, *observation compatible avec*.
 
-⚠️ **PIÈGE — l'accumulation d'indices faibles**
-Dix indices faibles ne font pas un indice fort. Ils peuvent même n'en faire aucun, s'ils sont tous compatibles avec l'hypothèse concurrente. La question n'est jamais *combien d'éléments vont dans mon sens*, mais *combien d'éléments ne vont que dans mon sens*.
+### Ce qui fait la force d'un indice
+
+Un indice vaut par son **rapport de vraisemblance** : combien de fois est-il plus attendu si l'hypothèse A est vraie que si B est vraie ?
+
+| Rapport | Lecture | Exemple |
+|---|---|---|
+| **1** | N'apporte rien, même spectaculaire | « Ils ont utilisé PowerShell » : attendu partout |
+| **2 à 3** | Indice faible | Un horaire d'activité compatible avec un fuseau |
+| **10** | Indice fort | Une configuration rare partagée par deux intrusions |
+| **100 et plus** | Proche de la preuve | Une clé privée de C2 réutilisée |
+
+**Trois conséquences pratiques :**
+
+- **Dix indices de rapport 1 valent zéro.** Leur nombre impressionne et n'apporte rien.
+- **Des indices faibles mais indépendants se multiplient.** Trois indices de rapport 3, réellement indépendants, donnent 27. Un faisceau peut donc être solide.
+- **Des indices dépendants ne comptent qu'une fois.** Trois adresses du même hébergeur, trois rapports issus de la même télémétrie : un seul indice. Le piège est mesuré : dans une expérience, des participants utilisant une matrice d'hypothèses ont traité deux indices parfaitement redondants comme deux indices distincts.[^karvetski20]
+
+### Le point de départ compte autant que l'indice
+
+La force d'un indice s'applique à une **fréquence de base** (§7.4). Exemple : dans votre contexte, 2 intrusions sur 100 relèvent d'un acteur étatique.
+
+| Indices réunis | Rapport cumulé | Probabilité qui en résulte |
+|---|---|---|
+| Aucun | 1 | 2 % |
+| Un indice fort | 10 | **17 %** |
+| Deux indices forts indépendants | 100 | 67 % |
+| Trois indices forts indépendants | 1 000 | 95 % |
+
+Un indice « dix fois plus attendu » ne rend donc pas l'hypothèse probable : il la fait passer de 2 % à 17 %. Ces valeurs servent à raisonner, pas à être publiées.
+
+⚠️ **PIÈGE — l'accumulation d'indices**
+La question n'est pas *combien d'éléments vont dans mon sens*, mais *combien vont **seulement** dans mon sens*, et *combien sont indépendants*.
 
 ## 6.3 Le raisonnement abductif : puissant et piégeux
 
@@ -109,7 +139,7 @@ Trois registres, à ne jamais mélanger dans une même phrase.
 | Registre | Formulation type | Condition d'emploi |
 |---|---|---|
 | **Affirmer** | *Nous observons que…* / *Le journal enregistre…* | Un fait constaté, vérifiable, daté |
-| **Estimer** | *Nous estimons probable que… — confiance moyenne* | Un jugement argumenté, calibré |
+| **Estimer** | *Nous estimons probable que… Confiance moyenne, parce que…* | Un jugement argumenté, calibré |
 | **Ignorer** | *Nous ne disposons pas d'éléments permettant de déterminer si…* | Quand c'est le cas — et c'est fréquent |
 
 **Le troisième registre est le plus difficile à employer**, pour une raison qui n'a rien d'analytique : il donne l'impression de ne pas faire son travail. C'est faux, et c'est exactement l'inverse.
@@ -201,9 +231,9 @@ L'élément ⑥ **soutient fortement C** pour les événements ① et ②, mais 
 
 **La conclusion attendue** — et remarquez qu'elle n'est pas univoque :
 
-> *Nous estimons que les événements ① et ② sont vraisemblablement liés au déploiement du 13 novembre — confiance moyenne, fondée sur la concomitance et sur la nature des accès, cohérente avec le fonctionnement de l'application.*
+> *Nous estimons que les événements ① et ② sont vraisemblablement liés au déploiement du 13 novembre. Confiance **moyenne**, fondée sur la concomitance et sur la nature des accès, cohérente avec le fonctionnement de l'application.*
 >
-> *L'événement ③ n'est expliqué par aucune hypothèse légitime identifiée et constitue le point d'attention prioritaire — confiance élevée sur le fait, aucune conclusion sur sa cause.*
+> *L'événement ③ n'est expliqué par aucune hypothèse légitime identifiée et constitue le point d'attention prioritaire. Confiance **élevée** sur le fait, aucune conclusion sur sa cause.*
 >
 > *L'hypothèse d'une menace interne liée au départ du 8 novembre est **écartée** : le poste concerné n'est pas celui du salarié.*
 >
@@ -226,5 +256,7 @@ Une hypothèse est une explication candidate, et le raisonnement spontané n'en 
 3. Comment écrire « nous ne savons pas » dans un produit destiné à une direction, sans donner l'impression de n'avoir pas travaillé ?
 
 → **Chapitre 7 — Les biais de l'analyste** : sept mécanismes normaux du raisonnement, illustrés chacun par un extrait de produit réel.
+
+[^karvetski20]: C. W. Karvetski et D. R. Mandel, *Coherence of probability judgments from uncertain evidence: Does ACH help?*, *Judgment and Decision Making*, 2020. [Lire](https://www.cambridge.org/core/product/9ED40E4658EE77914D2C7A265154B59A/core-reader)
 
 ---

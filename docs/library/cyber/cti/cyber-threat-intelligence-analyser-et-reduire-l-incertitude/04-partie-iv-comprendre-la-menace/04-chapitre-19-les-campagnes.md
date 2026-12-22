@@ -47,36 +47,36 @@ Tous les critères ne se valent pas, et c'est ici que le chapitre 18 se rejoue.
 
 ## 19.3 Le cycle de vie d'une vulnérabilité exploitée
 
-Comprendre ce cycle permet de savoir **où vous en êtes** quand une information vous parvient — et donc combien de temps il vous reste.
+Comprendre ce cycle permet de savoir **où vous en êtes** quand une information vous parvient — et donc combien de temps il vous reste. Il existe **deux parcours**, et les confondre fait perdre des jours.
 
-```
-①  Découverte           par un chercheur, un éditeur, ou un attaquant
-        ↓
-②  Publication          avis, correctif disponible
-        ↓  ← délai variable : heures à mois
-③  Analyse publique     décomposition du correctif, compréhension du défaut
-        ↓  ← délai souvent court
-④  Code d'exploitation  publié, vendu, ou développé
-        ↓
-⑤  Exploitation ciblée  quelques cas, souvent invisibles
-        ↓
-⑥  Exploitation massive automatisée, opportuniste
-        ↓
-⑦  Persistance          la vulnérabilité reste exploitée des années
-                        sur les systèmes non corrigés
+```mermaid
+flowchart TD
+    D["Découverte"] --> Z{"Par qui ?"}
+    Z -->|un attaquant| E0["Exploitation discrète<br/>aucun correctif"]
+    E0 --> P0["Publication en urgence"]
+    Z -->|un chercheur| P1["Publication<br/>avec correctif"]
+    P1 --> A["Analyse du correctif"]
+    A --> X["Code d'exploitation"]
+    P0 --> M["Exploitation massive"]
+    X --> M
+    M --> T["Longue traîne<br/>des années"]
 ```
 
 
-**Les quatre observations qui comptent** :
+| Parcours | Ordre des événements | Ce qu'il faut faire |
+|---|---|---|
+| **N-day** (chercheur d'abord) | Publication, puis exploitation | Corriger avant le code d'exploitation : une course, souvent de quelques jours |
+| **0-day** (attaquant d'abord) | **Exploitation, puis publication** | Corriger **et chercher une compromission antérieure** : le correctif n'expulse personne |
 
-| Observation | Conséquence |
-|---|---|
-| Le délai ②→⑥ est **très variable** — d'heures à jamais | Il dépend de l'automatisabilité et du déploiement (§16.3), pas de la gravité |
-| L'étape ⑤ est **souvent invisible** | Quand vous apprenez qu'une vulnérabilité est exploitée, vous êtes déjà en ⑥ |
-| L'étape ⑦ dure des années | Une vulnérabilité ancienne reste un vecteur majeur |
-| Une information reçue à l'étape ③ vaut beaucoup plus qu'à l'étape ⑥ | C'est ce que le renseignement sectoriel peut apporter |
+**Les cinq observations qui comptent** :
 
-**La question à poser devant toute information de ce type** : *à quelle étape sommes-nous ?* La réponse détermine s'il vous reste des semaines ou des heures.
+- **Le 0-day n'est plus marginal.** Mandiant estime le délai moyen d'exploitation à −7 jours en 2025 : en moyenne, l'exploitation précède le correctif.[^mtrends26-3] C'est une moyenne tirée par les 0-day, pas une règle pour chaque faille.
+- **Le délai publication → exploitation massive va de quelques heures à jamais.** Il dépend de l'automatisabilité et du déploiement (§16.3), pas de la gravité.
+- **L'exploitation ciblée est souvent invisible.** Quand vous apprenez qu'une faille est exploitée, supposez qu'elle l'est depuis des semaines.
+- **La longue traîne dure des années.** 80 % des vulnérabilités du catalogue KEV exploitées en continu ont été enregistrées avant 2024.[^dbir26-2]
+- **Une faille ancienne peut se réveiller.** La probabilité de nouvelle exploitation baisse environ de moitié après 30 jours de calme, encore de moitié à 90 jours, puis vers neuf mois. Une reprise récente pèse donc plus qu'une date de publication.[^dbir26-2]
+
+**La question à poser devant toute information de ce type** : *sur quel parcours, et à quelle étape sommes-nous ?* La réponse détermine s'il vous reste des semaines, des heures, ou s'il faut déjà chercher un intrus.
 
 ## 19.4 Ce qui fait passer une menace du général au « nous »
 
@@ -138,7 +138,7 @@ Elle remarque que les deux clients concernés utilisent la même version d'Helio
 |---|---|---|
 | Même vulnérabilité exploitée | **Oui** — la bibliothèque | Moyenne |
 | Même séquence de comportements | **Oui** — tentatives d'authentification suivies de dégradation de performance | **Élevée** |
-| Même infrastructure | Non vérifié | — |
+| Même infrastructure | Non vérifiée | — |
 | Même secteur | Oui | Faible — écarté comme critère |
 
 **Deux critères indépendants, dont un de solidité élevée.** Le regroupement tient.
@@ -156,7 +156,7 @@ Elle remarque que les deux clients concernés utilisent la même version d'Helio
 
 **L'évaluation produite le 22 juillet**, avec les cinq blocs du §11.2 :
 
-> *Nous estimons **très probable** que les trois signalements procèdent d'une exploitation de la vulnérabilité signalée le 11 juillet, affectant une bibliothèque embarquée dans trois versions déployées d'HelioLink — **confiance élevée**, fondée sur la correspondance des versions, sur la cohérence de la séquence observée chez deux clients distincts, et sur la description publique du mécanisme.*
+> *Nous estimons **très probable** que les trois signalements procèdent d'une exploitation de la vulnérabilité signalée le 11 juillet, affectant une bibliothèque embarquée dans trois versions déployées d'HelioLink. Confiance **élevée**, fondée sur la correspondance des versions, sur la cohérence de la séquence observée chez deux clients distincts, et sur la description publique du mécanisme.*
 >
 > *Quarante-trois clients utilisent une version affectée. Le vecteur est accessible ; l'authentification multifacteur limite l'exploitation sans l'empêcher.*
 >
@@ -171,7 +171,7 @@ Elle remarque que les deux clients concernés utilisent la même version d'Helio
 | Notification aux 43 clients concernés, avec mesure d'atténuation immédiate | Sécurité produit | 48 h |
 | Évaluation de l'obligation de signalement réglementaire | Sécurité produit + juridique | 24 h |
 
-**L'obligation de signalement s'applique** : une vulnérabilité activement exploitée affectant un produit mis sur le marché. La procédure préparée en 2028 est déclenchée pour la première fois en conditions réelles, dans les délais.
+**L'obligation de signalement s'applique** : HelioLink et HelioBox sont des produits numériques mis sur le marché, et une vulnérabilité de l'un d'eux est activement exploitée. Le règlement sur la cyberrésilience impose une alerte sous 24 heures (§33.5). Les pompes PX-40, dispositifs médicaux, en sont exclues et relèvent de la vigilance médicale : la qualification se fait **produit par produit**. La procédure est déclenchée pour la première fois en conditions réelles, dans les délais.
 
 **Ce que Claire relève au comité du 30 juillet.** Le rapprochement n'a pas été produit par un outil, ni par une source payante. Il a été produit par **quinze minutes de relecture hebdomadaire** d'une file dont 87 % du contenu est archivé.
 
@@ -197,5 +197,8 @@ Elle remarque que les deux clients concernés utilisent la même version d'Helio
 > - **regrouper des signalements en campagne** avec deux critères indépendants, et vérifier les quatre conditions qui font passer une menace du général au « nous ».
 >
 > **Ce que vous ne savez pas encore** : où chercher, dans quel cadre juridique, et à quel prix. C'est l'objet de la Partie V.
+
+[^mtrends26-3]: Mandiant (Google Cloud), *M-Trends 2026*, mars 2026 ; données d'intrusions traitées en 2025. [Présentation](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026)
+[^dbir26-2]: Verizon, *2026 Data Breach Investigations Report*. [Page du rapport](https://www.verizon.com/business/resources/reports/dbir/)
 
 ---

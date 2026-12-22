@@ -34,7 +34,18 @@ Une source réputée bénéficie d'un crédit qui s'étend à tout ce qu'elle pu
 
 ## 10.2 Les grilles de cotation, et leur usage réel
 
-Il existe des grilles classiques croisant un axe de fiabilité de source, noté de A à F, et un axe de crédibilité de l'information, noté de 1 à 6. On obtient des cotations du type `B2` ou `C3`.
+La grille de référence est le **code de l'Amirauté** (*Admiralty Code*), repris par la doctrine de renseignement de l'OTAN. Elle croise la fiabilité de la source (A à F) et la crédibilité de l'information (1 à 6). On obtient des cotations du type `B2` ou `C3`.[^admiralty]
+
+| Source | Signification | Information | Signification |
+|---|---|---|---|
+| **A** | Totalement fiable | **1** | Confirmée par d'autres sources |
+| **B** | Habituellement fiable | **2** | Probablement vraie |
+| **C** | Assez fiable | **3** | Possiblement vraie |
+| **D** | Pas toujours fiable | **4** | Douteuse |
+| **E** | Peu sûre | **5** | Improbable |
+| **F** | **Ne peut être jugée** | **6** | **Ne peut être jugée** |
+
+⚠️ **F et 6 ne sont pas les plus mauvaises notes.** Elles signifient *« je n'ai pas de quoi juger »*. Une source nouvelle est `F`, pas `E` : la première peut être excellente, la seconde a déjà trompé.
 
 **Ce qu'elles apportent** : un vocabulaire commun, une discipline d'évaluation, et une trace.
 
@@ -43,9 +54,17 @@ Il existe des grilles classiques croisant un axe de fiabilité de source, noté 
 | Limite | Manifestation |
 |---|---|
 | La cotation devient mécanique | On note `B2` par habitude, sans réévaluer |
-| L'échelle est trop fine | Six niveaux sur chaque axe donnent 36 combinaisons ; personne ne distingue un `C3` d'un `C4` |
+| L'échelle est plus fine que le jugement | 36 combinaisons possibles ; peu de personnes savent expliquer ce qui sépare un `C3` d'un `C4` |
+| Les deux axes se contaminent | On note rarement `A5` ou `E1` : la réputation de la source déteint sur l'information |
 | Elle masque le raisonnement | La cote remplace l'explication, alors qu'elle devrait l'accompagner |
 | Elle est rarement lue | Le destinataire voit `B2` et n'en fait rien, faute de connaître l'échelle |
+
+**Ce que montrent les tests** : 74 analystes du renseignement et 175 non-spécialistes ont évalué des informations avec cette grille. La question posée était celle de la constance : une même personne, face à la même information, redonne-t-elle le même jugement ? L'étude n'établit pas clairement que des cotes plus cohérentes rendent le jugement plus stable.[^kelly25] La cote seule ne suffit donc pas : c'est la phrase qui l'accompagne qui porte l'information.
+
+**Deux usages qui la rendent utile :**
+
+- **Des valeurs par défaut écrites.** L'équipe Unit 42 de Palo Alto Networks fixe des cotes de départ par type d'élément (sa propre télémétrie en A, une adresse IP en crédibilité 4) et exige une justification pour s'en écarter.[^unit42]
+- **Une traduction dans vos outils.** STIX 2.1 prévoit une table de conversion entre la crédibilité Admiralty et son champ `confidence` (0 à 100) : 1 devient 90, 2 devient 70, 3 devient 50, 4 devient 30, 5 devient 10, et 6 reste sans valeur (§36.2).
 
 ✅ **BONNE PRATIQUE (P1) — la version courte qui fonctionne**
 Dans une organisation qui débute, une échelle à trois niveaux par axe suffit, **accompagnée d'une phrase**. Ce qui importe n'est pas la finesse de la cote, c'est que l'évaluation ait été **faite consciemment** et qu'elle soit **explicable**.
@@ -115,6 +134,20 @@ Le piège le plus coûteux du métier, parce qu'il produit exactement la sensati
 *Trois publications de trois éditeurs différents, parues en dix jours, affirment qu'un acteur cible votre secteur. Que faites-vous avant d'y croire ?*
 **Réponse** : vous ouvrez les trois et vous cherchez les références. Quinze minutes. Trois issues possibles : elles citent toutes la même source antérieure — vous avez **une** source, et vous l'écrivez ; chacune apporte des victimes ou des observations distinctes — vous avez une vraie corroboration, et votre confiance monte ; aucune ne cite quoi que ce soit — vous avez **zéro** source évaluable, ce qui est la situation la plus fréquente et la moins reconnue.
 
+### Cas réel : ARTEX, combien de sources ?
+
+Automne 2026, un outil d'intrusion à agents, ARTEX, fait l'objet de plusieurs publications concordantes. Le réflexe est de conclure à une corroboration forte.
+
+| Publication | Ce qu'elle apporte en propre | Ce qu'elle reprend |
+|---|---|---|
+| **Wiz** (octobre 2026) | Une campagne observée chez ses clients, des délais mesurés | — |
+| **Google (GTIG, Mandiant)**, 30 octobre | Des réponses à incident, des journaux analysés | La campagne et les délais de Wiz |
+| **FBI, alerte FLASH**, 13 novembre | Un cadrage officiel, une synthèse des techniques | **Cite Google et d'autres publications en notes** |
+
+**La lecture correcte** : deux sources primaires (Wiz et Mandiant) et une synthèse officielle qui s'appuie sur elles.[^artexfbi][^artexgtig-2] L'alerte du FBI a de la valeur : elle signale que l'autorité juge le sujet sérieux. Mais elle ne compte pas comme une troisième observation indépendante, et ses propres notes de bas de page le disent.
+
+**À retenir** : une autorité publique peut être une reprise. On lui applique le même test qu'aux autres.
+
 ## 10.5 Les sources intéressées
 
 Toute source a un intérêt. Le savoir ne disqualifie personne — l'ignorer fausse l'évaluation.
@@ -151,7 +184,7 @@ Un éditeur constate ce que ses capteurs voient, chez ses clients. Si sa client�
 
 ## 10.7 ⏱ Évaluer une affirmation sur une menace nouvelle
 
-*Bloc daté. Vérifié le 2 août 2026.*
+*Exemple vérifié le 22 décembre 2026.*
 
 Le cas particulier des menaces émergentes mérite un traitement à part, parce que c'est là que l'écart entre la couverture et les faits établis est le plus grand.
 
@@ -168,26 +201,34 @@ Le cas particulier des menaces émergentes mérite un traitement à part, parce 
 
 **La quatrième est la plus importante et la moins posée.** Une nouveauté qui ne modifie ni le vecteur d'entrée, ni les techniques employées, ni les mesures de défense pertinentes est un sujet d'analyse intéressant et une non-information opérationnelle.
 
-⏱ **Illustration au 2 août 2026.** Des entrées documentant l'emploi de modèles de langage par des attaquants ont été intégrées aux référentiels publics de modes opératoires — décrivant à la fois des opérations largement automatisées et un maliciel interrogeant un modèle en cours d'exécution. 📎 [S-02]
+⏱ **Application : « les attaquants utilisent désormais l'IA »** (au 22 décembre 2026)
 
-L'un de ces cas documentés concerne un usage détourné de Claude, l'assistant développé par Anthropic.
+**Les cas documentés, du plus ancien au plus récent :**
 
-**Appliquons les quatre questions à ce sujet**, à titre d'exercice :
+- **Maliciels qui interrogent un modèle pendant leur exécution** : PROMPTFLUX et PROMPTSTEAL, décrits par Google en 2025.
+- **GTG-1002** (novembre 2025) : Anthropic décrit un détournement de Claude contre une trentaine d'organisations, avec 80 à 90 % des tâches tactiques exécutées par le modèle.[^gtg1002] Il précise que le modèle exagérait souvent ses résultats, ce qui obligeait les attaquants à tout vérifier. Le rapport ne contient aucun indicateur technique : une vérification extérieure est donc difficile.
+- **ARTEX et cadres comparables** (depuis août 2026) : des intrusions traitées par Mandiant, une campagne suivie par Wiz, une alerte du FBI.[^artexgtig-2][^artexfbi]
 
-| Question | Réponse au 2 août 2026 |
+**Appliquons les quatre questions :**
+
+| Question | Réponse au 22 décembre 2026 |
 |---|---|
-| Combien de cas documentés ? | **Un petit nombre**, individuellement documentés |
-| Par qui ? | Par les fournisseurs des modèles concernés, avec un accès direct à leur télémétrie — donc une observation de première main, sur **leur** périmètre |
-| Qu'est-ce qui change dans le mode opératoire ? | Principalement une **automatisation et une accélération** d'étapes existantes ; les techniques d'intrusion documentées restent celles des référentiels |
-| Qu'est-ce que cela change pour ma défense ? | **Peu de choses à ce stade** : les vecteurs d'entrée et les mesures pertinentes sont inchangés. L'effet principal est une possible réduction des délais |
+| Combien de cas ? | Assez pour parler d'un usage installé, pas d'un usage majoritaire. Le DBIR 2026 trouve surtout des attaquants assistés sur des techniques courantes ; moins de 2,5 % des usages portent sur des techniques rares |
+| Documentés par qui ? | D'abord les fournisseurs de modèles, sur leur propre périmètre. Depuis l'automne, aussi des équipes de réponse à incident, qui voient les traces chez les victimes |
+| Qu'est-ce qui change dans le mode opératoire ? | **La vitesse et le nombre de cibles simultanées**, pas les techniques. Les actions partent par rafales de 2 à 25 secondes, très bruyantes |
+| Qu'est-ce que cela change pour ma défense ? | **Les délais.** De quatre heures à quinze minutes entre le premier compte et l'accès profond : un tri d'alertes le lendemain matin arrive trop tard |
 
-**La conclusion analytique honnête** ressemble donc à ceci :
+**La conclusion analytique** :
 
-> *Nous estimons **probable** que l'emploi de modèles de langage réduise les délais entre la découverte d'une vulnérabilité et son exploitation à grande échelle — **confiance faible**, le nombre de cas documentés étant restreint et l'observation provenant d'un petit nombre d'acteurs disposant d'un accès privilégié à leur propre télémétrie.*
+> *Nous estimons **très probable** que les cadres d'attaque à agents réduisent le délai entre le premier accès et l'accès profond. Confiance **moyenne** : deux équipes ont observé le phénomène directement, mais sur un nombre limité d'intrusions.*
 >
-> *Nous n'identifions à ce stade aucune modification des mesures de défense pertinentes. Le sujet appelle une surveillance, pas une réorientation.*
+> *Les mesures de fond restent les mêmes. Trois points passent en priorité : la révocation automatique des sessions et des comptes, l'alerte sur les rafales d'appels d'API et de tests de permissions, et la maîtrise des identités non humaines (comptes de service, clés, jetons).*
+>
+> *Ce qui invaliderait : des intrusions à agents discrètes, qui ne produiraient plus ces rafales.*
 
-**Ce que cet exemple enseigne**, au-delà de son objet : une menace peut être réelle, correctement documentée, et **sans conséquence opérationnelle immédiate**. Savoir écrire cela est une compétence — et c'est l'inverse de ce que produit la pression médiatique.
+**Ce que la même analyse disait un an plus tôt.** Fin 2025, avec peu de cas et une seule catégorie de source, la bonne conclusion était : *confiance faible, à surveiller, aucune réorientation*. Les deux évaluations sont correctes, chacune à sa date. C'est l'axiome du §4.4 : un renseignement est périssable.
+
+**Ce que cet exemple enseigne**, au-delà de son objet : une menace peut être réelle, correctement documentée, et **sans conséquence opérationnelle immédiate**, puis en avoir une douze mois plus tard. Savoir écrire cela est une compétence — et c'est l'inverse de ce que produit la pression médiatique.
 
 ## 10.8 ✅ Livrable — Fiche d'évaluation de source
 
@@ -284,7 +325,7 @@ C'est le §4.6 en action, sur quatorze jours.
 
 > *Quatre publications font état d'un ciblage du secteur des équipements médicaux par un acteur désigné TEMPEST-14. **Nous n'identifions qu'une seule source primaire** : l'évaluation d'un éditeur du 12 janvier, elle-même donnée avec une confiance modérée, fondée sur une similarité d'infrastructure observée chez un client, et précisant qu'aucune victime du secteur n'a été confirmée. Les trois autres publications en dérivent.*
 >
-> *Nous estimons **aussi probable qu'improbable** que ce ciblage soit avéré — **confiance faible**, pour les raisons ci-dessus.*
+> *Cette base ne permet pas d'estimer si le ciblage est avéré : la source est unique, et aucune victime du secteur n'est confirmée.*
 >
 > *Nous ne recommandons pas de mobilisation. Nous recommandons deux vérifications : demander à l'éditeur si des victimes ont été confirmées depuis le 12 janvier · interroger le dispositif sectoriel sur l'existence d'observations propres à ses membres.*
 >
@@ -321,7 +362,7 @@ Elle dispose de trois publications. Elle applique la procédure du §10.3 — d�
 | Éléments factuels distincts | ? | 3 victimes (A) + 1 analyse technique (C) |
 | Confiance retenue | *aurait été* élevée | **moyenne** |
 
-**Ce qui change concrètement.** L'éditeur C est une corroboration réelle — il apporte une analyse technique indépendante du mécanisme, qu'il a produite lui-même. L'éditeur B n'ajoute rien. La confiance passe d'élevée à moyenne, et l'évaluation le dit explicitement.
+**Ce qui change concrètement.** Le chercheur C est une corroboration réelle — il apporte une analyse technique indépendante du mécanisme, qu'il a produite lui-même. L'éditeur B n'ajoute rien. La confiance passe d'élevée à moyenne, et l'évaluation le dit explicitement.
 
 **La question posée en comité par Claire** : *« si tu n'avais pas écrit à l'éditeur B, qu'aurais-tu conclu ? »*
 
@@ -335,11 +376,11 @@ Réponse de Nour : confiance élevée, sur trois sources. Coût de la vérificat
 
 **Livrable de l'épisode.** La fiche d'évaluation de source du §10.8, intégrée au processus, avec la règle de la reprise présumée.
 
-→ La suite en 🔴 §11.7, quand une évaluation devra dire ce qui l'invaliderait — et que cette ligne changera la décision.
+→ La suite en 🔴 §11.8, quand une évaluation devra dire ce qui l'invaliderait — et que cette ligne changera la décision.
 
 ## Synthèse mentale du chapitre 10
 
-Fiabilité et crédibilité sont deux axes distincts : une source fiable peut transmettre une information fausse, et la fiabilité s'évalue par domaine, jamais globalement. Les grilles de cotation apportent un vocabulaire commun mais deviennent mécaniques ; ce qui compte n'est pas la finesse de la cote mais que l'évaluation ait été faite consciemment et soit explicable en une phrase. Remonter une chaîne de provenance est le travail le plus rentable du chapitre, et la question qui s'arrête le plus souvent sur du vide est la quatrième : sur quoi la source d'origine fonde-t-elle son affirmation ? La circularité produit exactement la sensation qu'on recherche — la confirmation — et le test décisif tient en une question : si je retirais cette source, resterait-il quelque chose ? Toute source a un intérêt, ce qui n'autorise pas le cynisme mais impose une lecture différenciée : retenir l'analyse technique, interroger l'évaluation de portée. Enfin, une menace peut être réelle, correctement documentée, et sans conséquence opérationnelle immédiate — savoir l'écrire est une compétence.
+Fiabilité et crédibilité sont deux axes distincts : une source fiable peut transmettre une information fausse, et la fiabilité s'évalue par domaine, jamais globalement. Le code de l'Amirauté apporte un vocabulaire commun mais devient mécanique, et `F` ou `6` y signifient « ne peut être jugé », pas « mauvais » ; ce qui compte n'est pas la finesse de la cote mais que l'évaluation ait été faite consciemment et soit explicable en une phrase. Remonter une chaîne de provenance est le travail le plus rentable du chapitre, et la question qui s'arrête le plus souvent sur du vide est la quatrième : sur quoi la source d'origine fonde-t-elle son affirmation ? La circularité produit exactement la sensation qu'on recherche — la confirmation — et le test décisif tient en une question : si je retirais cette source, resterait-il quelque chose ? Toute source a un intérêt, ce qui n'autorise pas le cynisme mais impose une lecture différenciée : retenir l'analyse technique, interroger l'évaluation de portée. Enfin, une menace peut être réelle, correctement documentée, et sans conséquence opérationnelle immédiate — savoir l'écrire est une compétence.
 
 **Trois questions de vérification**
 
@@ -348,5 +389,12 @@ Fiabilité et crédibilité sont deux axes distincts : une source fiable peut tr
 3. Une source réputée affirme quelque chose d'invraisemblable. Est-ce le cas le plus embarrassant ou le plus intéressant, et pourquoi ?
 
 → **Chapitre 11 — Produire un jugement analytique** : construire une évaluation qui s'engage, se conteste et se révise.
+
+[^admiralty]: Échelles Admiralty telles que reprises dans la taxonomie MISP. [Consulter](https://github.com/MISP/misp-taxonomies/tree/main/admiralty-scale)
+[^kelly25]: M. O. Kelly, D. V. Budescu, M. K. Dhami et D. R. Mandel, *The effect of source reliability and information credibility on judgments of information quality in intelligence analysis*, *Judgment and Decision Making*, 2025. [Lire](https://www.cambridge.org/core/product/E67548E8010A47345C3439D45D9EC6B3/core-reader)
+[^unit42]: Palo Alto Networks, Unit 42, *Introducing Unit 42's Attribution Framework*, 31 juillet 2025. [Lire](https://unit42.paloaltonetworks.com/unit-42-attribution-framework/)
+[^artexfbi]: FBI, *FLASH-20261113-001 — Threat Overview of ARTEX Autonomous Penetration Testing Framework*, TLP:CLEAR, 13 novembre 2026. [Lire](https://www.ic3.gov/CSA/2026/261113.pdf)
+[^artexgtig-2]: Google Threat Intelligence Group, *ARTEX and Friends: Enter Agentic Offensive Frameworks*, 30 octobre 2026. [Lire](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)
+[^gtg1002]: Anthropic, *Disrupting the first reported AI-orchestrated cyber espionage campaign*, novembre 2025. [Lire](https://www.anthropic.com/news/disrupting-AI-espionage)
 
 ---

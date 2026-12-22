@@ -113,7 +113,7 @@ Non prioritaire — [identifiant] — composant non déployé chez nous
 
 **L'analyse fournie** — le matériau commun, à ne pas modifier :
 
-> **Conclusion.** Nous estimons **très probable** qu'une vulnérabilité affectant une bibliothèque d'authentification largement diffusée soit activement exploitée contre des organisations de notre secteur — **confiance élevée** : trois victimes documentées par deux sources indépendantes, mécanisme d'exploitation décrit publiquement, et signalements concordants de deux de nos clients.
+> **Conclusion.** Nous estimons **très probable** qu'une vulnérabilité affectant une bibliothèque d'authentification largement diffusée soit activement exploitée contre des organisations de notre secteur. Confiance **élevée** : trois victimes documentées par deux sources indépendantes, mécanisme d'exploitation décrit publiquement, et signalements concordants de deux de nos clients.
 >
 > **Applicabilité.** La bibliothèque est embarquée dans trois de nos cinq versions déployées de notre produit principal. 43 clients utilisent une version affectée. Elle est également présente sur deux de nos serveurs applicatifs internes.
 >
@@ -125,7 +125,7 @@ Non prioritaire — [identifiant] — composant non déployé chez nous
 >
 > **Indicateurs.** 11 disponibles, première observation 28 juin, dernière 19 juillet.
 >
-> **Obligation.** Une vulnérabilité activement exploitée affectant un produit mis sur le marché déclenche une obligation de signalement, délai d'alerte précoce 24 h.
+> **Obligation.** Une vulnérabilité activement exploitée affectant un produit mis sur le marché déclenche une obligation de signalement, délai d'alerte précoce 24 h (règlement sur la cyberrésilience, §33.5).
 
 **Consigne** : produisez cinq livrables — direction générale, exploitation, détection, sécurité produit, clients. Respectez les longueurs cibles.
 
@@ -137,7 +137,7 @@ Non prioritaire — [identifiant] — composant non déployé chez nous
 
 > **Objet : vulnérabilité exploitée affectant notre produit — signalement réglementaire en cours**
 >
-> Nous estimons très probable qu'une vulnérabilité affectant une bibliothèque intégrée à notre produit principal soit activement exploitée contre des organisations de notre secteur — confiance élevée.
+> Nous estimons très probable qu'une vulnérabilité affectant une bibliothèque intégrée à notre produit principal soit activement exploitée contre des organisations de notre secteur. Confiance **élevée**.
 >
 > **Ce que cela implique.** 43 clients utilisent une version concernée. Un correctif sera disponible sous 6 jours. Une obligation réglementaire de signalement s'applique et sera honorée dans le délai de 24 heures.
 >
@@ -149,7 +149,7 @@ Non prioritaire — [identifiant] — composant non déployé chez nous
 
 **② Exploitation et gestion des vulnérabilités — 6 lignes**
 
-> **Priorité 1** — [bibliothèque, version] — **exploitée activement**, présente sur 2 serveurs applicatifs internes exposés. Correctif disponible. À traiter sous 72 h.
+> **Priorité 1** — [bibliothèque, version] — **exploitée activement**, présente sur 2 serveurs applicatifs internes exposés. Correctif disponible. À traiter **sous 24 h**, puis rechercher une compromission antérieure : le correctif n'expulse pas un attaquant déjà entré.
 >
 > **Non prioritaire** — aucune autre occurrence de cette bibliothèque n'a été identifiée dans le parc interne. Vérification faite le 22 juillet sur l'inventaire complet.
 >
@@ -210,7 +210,7 @@ L'épisode du §19.6 — trois signalements formant une campagne — produit sa 
 
 | Tâche | Durée |
 |---|---|
-| Analyse consolidée | 1 h 40 |
+| Analyse consolidée | 1 h 30 |
 | Bulletin direction | 8 min |
 | Bulletin exploitation | 5 min |
 | Bulletin détection | 20 min — la mise en forme des indicateurs |

@@ -13,11 +13,11 @@ up:
 |---|---|---|---|
 | 19 | L'hypothèse unique | Le cerveau en produit une et la confirme | Trois hypothèses écrites ? |
 | 20 | Chercher ce qui confirme | Au lieu de ce qui discrimine | Éléments compatibles avec toutes ? |
-| 21 | L'accumulation d'indices faibles | Dix faibles ne font pas un fort | Combien ne vont **que** dans mon sens ? |
+| 21 | L'accumulation d'indices faibles | Ils sont dépendants, ou attendus sous toutes les hypothèses | Combien sont indépendants **et** discriminants ? |
 | 22 | La plausibilité prise pour la probabilité | Le récit cohérent convainc | Quelle observation la rendrait fausse ? |
 | 23 | L'explication irréfutable | Aucune observation ne pourrait l'infirmer | C'est un défaut, pas une qualité |
 | 24 | **Le regroupement par secteur** | Critère faible pris pour fort | Une victime hors secteur ? |
-| 25 | Confirmation | « Plusieurs éléments confirment » | Grille §C.4 |
+| 25 | Confirmation | « Plusieurs éléments confirment » | Grille, annexe C.4 |
 | 26 | Ancrage | La conclusion du premier jour survit | Ordre inversé, tiendrait-elle ? |
 | 27 | Disponibilité | Explication sophistiquée par défaut | Fréquence de base ? |
 | 28 | Saillance | Le romanesque prime sur le décisif | Quel élément discrimine ? |
@@ -37,7 +37,8 @@ up:
 | 36 | Refuser de conclure | Prudence apparente, transfert réel | Le destinataire doit analyser |
 | 37 | Juger sans le dire | Appréciation présentée comme fait | Séparation des sections |
 | 38 | « Possible » | Signifie « non exclu », donc rien | Test du remplacement |
-| 39 | La fausse précision | « 73 % » sans calcul | Le chiffre suggère une méthode absente |
+| 39 | La fausse précision | « 73 % » sans base ni échéance | Pourrait-on vérifier ce chiffre plus tard ? |
+| 39 bis | Le « 50-50 » qui veut dire « je ne sais pas » | Une ignorance présentée comme une estimation | Écrire « nous ne pouvons pas estimer » |
 | 40 | Fusionner les trois axes | « Menace critique » | Probabilité + confiance + gravité séparés |
 | 41 | La clause de réfutation absente | Huit fois sur dix | Section obligatoire |
 | 42 | La conclusion en dernier | Réflexe scolaire | Première phrase |
@@ -50,7 +51,7 @@ up:
 
 ## Annexe H — Sources et calendrier
 
-> ⏱ **Annexe versionnée — vérifiée le 2 août 2026.**
+> ⏱ **Annexe versionnée — vérifiée le 22 décembre 2026.** Les sources sont nommées au §21.2.
 
 
 ### H.1 Les quatre sources qui suffisent
@@ -101,7 +102,9 @@ up:
 
 ### H.5 Formation et compétences
 
-*Aucune certification ne couvre le contenu de ce cours.* Les compétences les plus utiles, par ordre :
+**Des repères existent** : la formation SANS FOR578 et sa certification GCTI, les examens du CREST, les ressources gratuites du groupe CTI du FIRST. Côté lecture, *Psychology of Intelligence Analysis* de Richards Heuer reste la base de l'analyse structurée, et se télécharge gratuitement.
+
+Les compétences les plus utiles, par ordre :
 
 | Compétence | Comment la développer |
 |---|---|
@@ -266,7 +269,7 @@ Rapport final                                │
 | 3 | **Taux de lecture et de réponse** | Usage | Trois questions à J+14 | Taux de réponse ≈ 60 %, c'est normal |
 | 4 | **Décisions modifiées** | Impact | Registre des décisions | Exige le champ « sans nous » |
 | 5 | **Menaces neutralisées documentées** | Impact | Motifs d'archivage | Ne prouve pas que le CTI protège |
-| 6 | **Alignement confiance / justesse** | Retour | Retour d'expérience semestriel | Exige d'avoir calibré |
+| 6 | **Réglage des estimations** | Retour | Retour d'expérience semestriel | Demande des estimations chiffrées et datées |
 
 
 ### K.2 Les faux indicateurs
@@ -283,12 +286,12 @@ Rapport final                                │
 
 ### K.3 Le tableau du retour d'expérience analytique
 
-| | Estimation juste | Estimation fausse |
+| | Base solide | Base fragile |
 |---|---|---|
-| **Confiance élevée** | ✅ Excellent | ❌ **Le pire cas** |
-| **Confiance faible** | ⚠️ Confiance sous-évaluée | ✅ **Bon travail** |
+| **Confiance élevée** | ✅ Justifié | ❌ **Le pire cas**, même avec raison |
+| **Confiance faible** | ⚠️ Trop prudent | ✅ **Bon travail**, même en ayant tort |
 
-**On ne juge pas un analyste sur son taux d'exactitude, mais sur l'alignement entre sa confiance annoncée et sa justesse réelle.**
+**Les probabilités se jugent à part, sur une série** : parmi les estimations à 70 %, environ 7 sur 10 doivent se réaliser. Score de Brier au §35.6.
 
 
 ### K.4 Modèle de maturité, par domaine
@@ -300,7 +303,7 @@ Rapport final                                │
 | **2** | Besoins formulés | Registre des besoins, avec demandeurs nommés |
 | **3** | Production calibrée | Échelle publiée · confiance justifiée · clause de réfutation |
 | **4** | Boucle fermée | Retours demandés · registre des décisions · relecture croisée |
-| **5** | Fonction apprenante | Retour d'expérience analytique · alignement mesuré · besoins révisés |
+| **5** | Fonction apprenante | Retour d'expérience analytique · estimations mesurées · besoins révisés |
 
 **Grille d'auto-évaluation par domaine** :
 
@@ -330,7 +333,7 @@ Rapport final                                │
 | **Intégration et maintenance** | **Oui** |
 | **Temps des destinataires** | **Presque toujours** |
 
-**Calcul du dernier** : `nb produits × nb destinataires × temps de lecture`. Une fonction diffusant 4 produits/mois à 7 destinataires, 20 min chacun, consomme ≈ **45 h/an** de temps de cadres.
+**Calcul du dernier** : `nb produits × nb destinataires × temps de lecture`. Une fonction diffusant 4 produits/mois à 7 destinataires, 20 min chacun, consomme ≈ **110 h/an** de temps de cadres.
 
 ---
 
@@ -339,7 +342,7 @@ Rapport final                                │
 
 
 ### L.1 Avant de diffuser un produit
-☐ La conclusion est-elle en première phrase ? · ☐ Contient-elle probabilité **et** confiance justifiée ? · ☐ Les faits sont-ils séparés des estimations ? · ☐ Y a-t-il une clause de réfutation ? · ☐ Le destinataire sait-il ce qu'on attend de lui ? · ☐ Le produit est-il adapté à **ce** destinataire ? · ☐ Une date de réexamen figure-t-elle ? · ☐ Un retour est-il demandé ? · ☐ La relecture croisée a-t-elle eu lieu ?
+☐ La conclusion est-elle en première phrase ? · ☐ Probabilité **et** confiance justifiée, dans deux phrases distinctes ? · ☐ Les faits sont-ils séparés des estimations ? · ☐ Y a-t-il une clause de réfutation ? · ☐ Le destinataire sait-il ce qu'on attend de lui ? · ☐ Le produit est-il adapté à **ce** destinataire ? · ☐ Une date de réexamen figure-t-elle ? · ☐ Un retour est-il demandé ? · ☐ La relecture croisée a-t-elle eu lieu ?
 
 
 ### L.2 Avant d'alerter
@@ -372,5 +375,13 @@ Rapport final                                │
 
 ### L.9 Les douze premiers mois
 ☐ 3 à 6 besoins avec demandeur et décision · ☐ Inventaire permettant de vérifier l'applicabilité · ☐ File à cinq états avec archivage motivé · ☐ Échelle de calibrage publiée · ☐ Premier produit avec **retour demandé** · ☐ Registre des décisions tenu **dès le premier jour** · ☐ Cadre juridique instruit · ☐ Relecture croisée · ☐ Interfaces détection et vulnérabilités · ☐ Renseignement interne exploité · ☐ Tableau de bord six indicateurs · ☐ Premier retour d'expérience analytique
+
+
+### L.10 Avant de soumettre un échantillon ou de visiter un serveur suspect
+☐ L'**empreinte seule** a-t-elle été recherchée d'abord ? · ☐ Le fichier contient-il des données internes ou personnelles ? · ☐ Le service est-il public ou privé ? · ☐ Le marquage reçu (TLP, PAP) l'autorise-t-il ? · ☐ Mon adresse, mon navigateur ou un lien unique me désignent-ils ?
+
+
+### L.11 Un compte de chez nous figure dans une fuite
+☐ **Sessions et jetons révoqués** ? · ☐ Poste traité s'il est infecté, **avant** le nouveau mot de passe ? · ☐ Mot de passe changé, partout où il était réutilisé ? · ☐ Activité du compte relue sur 90 jours, dans **toutes** les applications ? · ☐ Origine identifiée : service tiers ou poste infecté ?
 
 ---

@@ -38,7 +38,26 @@ up:
 | **Ciblage** | Cohérence des victimes avec un intérêt supposé | Raisonnement circulaire : on attribue à qui « aurait intérêt », ce qui suppose la conclusion |
 | **Renseignement d'origine humaine ou technique étatique** | — | **Hors de portée d'une organisation privée** |
 
-**Le point commun de toutes ces méthodes** : elles établissent des **ressemblances**, jamais des identités. Une ressemblance est un indice au sens du §6.2, et l'accumulation d'indices faibles ne produit pas une preuve (§6.2, piège).
+**Le point commun de toutes ces méthodes** : elles établissent des **ressemblances**, jamais des identités. Une ressemblance est un indice au sens du §6.2 : elle vaut par son rapport de vraisemblance et par son indépendance, pas par son nombre.
+
+### Comment les équipes spécialisées procèdent : par paliers
+
+Personne ne passe directement d'un incident à un nom. Le cadre publié par Unit 42 en 2025 rend les étapes explicites :[^unit42-2]
+
+| Palier | Condition | Étiquette |
+|---|---|---|
+| **Groupe d'activités** | Au moins deux événements liés, justification écrite. L'auteur peut rester inconnu | `CL-STA-0001`, `CL-CRI-…` |
+| **Groupe temporaire** | Un seul acteur derrière l'ensemble, au moins six mois d'observation, éléments contraires examinés | `TGR-…` |
+| **Acteur nommé** | Confiance élevée, sources multiples, les quatre sommets du diamant renseignés | Un nom |
+
+Mandiant applique la même logique avec ses groupes `UNC` (*uncategorized*), qui peuvent rester des années sans être rattachés à un acteur. **Un `UNC` dans un rapport n'est donc pas une lacune : c'est une position honnête.**
+
+### Un acteur, plusieurs noms
+
+- Chaque éditeur découpe selon sa propre télémétrie. **APT29, Cozy Bear, Midnight Blizzard et Cloaked Ursa** désignent des ensembles proches, pas forcément identiques.
+- Depuis juin 2025, Microsoft et CrowdStrike publient une table de correspondance, avec la participation de Google/Mandiant et de Unit 42. Elle aide à traduire les noms ; elle ne crée pas de norme commune.[^noms]
+- **Conséquence** : « trois éditeurs parlent du même groupe » se vérifie. Et une table d'équivalence n'autorise pas à fusionner leurs indicateurs.
+- **Le vocabulaire français est utile ici.** L'ANSSI parle de **mode opératoire d'attaque (MOA)** pour l'ensemble des traces techniques, et réserve l'**imputation** à la désignation d'un responsable, qui est un acte politique.
 
 ⚠️ **PIÈGE — le raisonnement par le ciblage**
 « Cette attaque bénéficie à X, donc X en est l'auteur » est la faiblesse la plus séduisante de la liste, parce qu'elle produit un récit satisfaisant. Elle suppose que l'auteur soit rationnel, informé, et seul à en tirer bénéfice — trois hypothèses rarement vérifiées. Elle est aussi trivialement exploitable par un adversaire qui souhaite être attribué à un autre.
@@ -51,11 +70,17 @@ up:
 
 **Le faux drapeau** est délibéré : l'adversaire imite les caractéristiques d'un autre pour orienter l'attribution. C'est plus rare, plus coûteux, et cela cible précisément les méthodes du §13.2 — artefacts linguistiques, réutilisation d'outils connus, horaires.
 
+**Le cas d'école : Olympic Destroyer (2018).** Le maliciel qui perturbe l'ouverture des Jeux de Pyeongchang contient un en-tête technique, le *Rich header*, identique à celui d'outils du groupe nord-coréen Lazarus. La correspondance est parfaite. Kaspersky montre pourtant que cet en-tête ne correspond pas au code qu'il accompagne : il a été recopié d'un autre fichier pour accuser Lazarus.[^olympic] Trois leçons :
+
+- **Une correspondance parfaite peut être un signal d'alarme**, pas une confirmation.
+- L'artefact a été démasqué par une **incohérence interne**, pas par un indice de plus.
+- Les comportements d'ensemble sont plus coûteux à imiter qu'un artefact isolé.
+
 **Ce qu'il faut en retenir opérationnellement** : *l'ensemble des caractéristiques observables d'une intrusion est falsifiable par un adversaire qui en a la volonté et les moyens*. Toute attribution de niveau 3 ou 4 fondée uniquement sur des éléments techniques est donc réfutable — ce qui ne la rend pas fausse, mais interdit d'y accorder une confiance élevée.
 
 ## 13.4 ⚠️ Pourquoi un défenseur n'en a presque jamais besoin
 
-Voici la démonstration, et c'est le cœur du chapitre.
+Voici la démonstration, et c'est le cœur du chapitre. Elle vaut pour les mesures immédiates ; les exceptions suivent.
 
 **Le test** : prenez les mesures de défense que vous prendriez, et demandez lesquelles changent selon l'auteur.
 
@@ -70,7 +95,18 @@ Voici la démonstration, et c'est le cœur du chapitre.
 | Restaurer et reconstruire | **Non** |
 | Alerter un partenaire exposé | **Non** |
 
-**Aucune.** Les mesures de défense découlent de **ce qui a été fait**, pas de **qui l'a fait**. C'est le niveau 2 de l'attribution — le regroupement opérationnel — qui les informe, jamais le niveau 3 ou 4.
+**Aucune de celles-là.** Les premières mesures découlent de **ce qui a été fait**, pas de **qui l'a fait**. C'est le niveau 2 de l'attribution — le regroupement opérationnel — qui les informe.
+
+**Ce qui change, en revanche, c'est la manière de les conduire**, et cela dépend du **type** d'adversaire, pas de son nom :
+
+| Décision | Adversaire pressé et bruyant (extorsion) | Adversaire patient et discret (espionnage) |
+|---|---|---|
+| **Rythme de l'éviction** | Immédiat : isoler tout de suite, le chiffrement peut suivre en minutes | **Coordonné** : tout couper en une fois, après avoir trouvé les accès de secours. Une éviction partielle le prévient |
+| **Profondeur de la recherche** | Jours à semaines | Mois à années de journaux, si vous les avez |
+| **Discrétion de la réponse** | Secondaire | Essentielle : canaux hors bande, il lit peut-être vos courriels |
+| **Après l'éviction** | Retour à la normale | Surveillance renforcée : il reviendra |
+
+Ces quatre décisions se déduisent des paramètres du §17.8 (horizon, moyens, contrainte). Aucune n'exige de nommer un groupe.
 
 **La conséquence, formulée franchement** : le temps consacré à identifier un auteur est du temps qui n'est pas consacré à comprendre le mode opératoire — lequel, lui, change vos mesures.
 
@@ -82,11 +118,16 @@ Ils existent, et il faut les connaître pour ne pas être dogmatique.
 
 | Cas | Pourquoi l'attribution compte | Qui la produit |
 |---|---|---|
-| **Assurance** | Certaines polices excluent les actes relevant d'un conflit armé ou d'un acteur étatique | L'assureur, pas vous — mais vous fournissez les éléments |
+| **Assurance** | Les polices du marché Lloyd's doivent exclure les attaques soutenues par un État qui dégradent gravement un pays, et prévoir comment l'attribution est établie | L'assureur, selon la méthode du contrat — mais vous fournissez les éléments |
 | **Contentieux** | Une action judiciaire suppose un auteur identifiable | Les autorités et les experts judiciaires |
-| **Sanctions et conformité** | Verser une rançon à une entité sanctionnée expose à des poursuites | Le juridique, sur la base de listes officielles |
+| **Sanctions et conformité** | Verser une rançon à une personne ou un groupe inscrit sur une liste de sanctions (Union européenne, OFAC américain) expose à des poursuites, même sans l'avoir su | Le juridique, sur la base des listes officielles |
 | **Décision politique ou diplomatique** | Hors du champ d'une organisation privée | Les États |
 | **Communication de crise** | Un client ou un régulateur peut demander | **Vous — et c'est le §13.7** |
+
+**Deux points à vérifier à froid, avant l'incident :**
+
+- **La clause d'exclusion de votre police.** Le marché Lloyd's l'impose depuis le 31 mars 2023 et demande que la base d'attribution soit définie. Lisez-la avec le juridique.[^lloyds]
+- **La plainte sous 72 heures.** En France, l'indemnisation d'une cyberattaque suppose une plainte déposée dans les 72 heures après en avoir eu connaissance (article L. 12-10-1 du Code des assurances). Une plainte contre X suffit : aucune attribution n'est requise, et une pré-plainte ne compte pas.[^lopmi]
 
 ⚠️ Dans les trois premiers cas, remarquez que **ce n'est pas vous qui attribuez**. Votre rôle est de fournir des éléments factuels et de ne pas produire d'affirmation que vous ne pouvez pas soutenir. Une attribution hasardeuse figurant dans un document interne peut se retourner contre l'organisation dans une procédure.
 
@@ -124,10 +165,12 @@ La question sera posée. Par une direction, un client, un journaliste, un parten
 
 2. Ce que cela nous permet de FAIRE
    « Cela nous a permis de fermer l'accès, de corriger la faille et de
-     vérifier l'absence de persistance. »
+     chercher d'éventuels accès de secours : nous n'en avons pas trouvé,
+     sur tel périmètre et telle période. »
 
 3. Pourquoi le NOM ne change rien
-   « L'identité de l'auteur ne modifierait aucune de ces mesures. »
+   « Ces mesures dépendent de ce qui a été fait. L'identité de
+     l'auteur ne les modifierait pas. »
 
 4. Ce que nous pouvons dire, honnêtement
    « Le mode opératoire présente des similarités avec des activités
@@ -199,5 +242,11 @@ Le 5 février, le directeur des systèmes d'information du centre hospitalier un
 > - **répondre à « qui nous attaque ? »** sans mentir, sans esquiver, et sans engager votre organisation.
 >
 > **Ce que vous ne savez pas encore** : comment obtenir d'un décideur ce qu'il a réellement besoin de savoir, et comment organiser la collecte qui en découle. C'est l'objet de la Partie III.
+
+[^unit42-2]: Palo Alto Networks, Unit 42, *Introducing Unit 42's Attribution Framework*, 31 juillet 2025. [Lire](https://unit42.paloaltonetworks.com/unit-42-attribution-framework/)
+[^noms]: Microsoft, *Announcing a new strategic collaboration to bring clarity to threat actor naming*, 2 juin 2025. [Lire](https://www.microsoft.com/en-us/security/blog/2025/06/02/announcing-a-new-strategic-collaboration-to-bring-clarity-to-threat-actor-naming)
+[^olympic]: Kaspersky (GReAT), *The devil's in the Rich header*, 8 mars 2018. [Lire](https://securelist.com/the-devils-in-the-rich-header/84348/)
+[^lloyds]: Lloyd's, *Market Bulletin Y5381 — State backed cyber-attack exclusions*, août 2022 ; analyse de Clifford Chance. [Lire](https://www.cliffordchance.com/insights/resources/blogs/insurance-insights/2023/09/lloyds-cyber-war-exclusion.html)
+[^lopmi]: Direction générale du Trésor, FAQ sur l'article L. 12-10-1 du Code des assurances (loi du 24 janvier 2023). [Lire](https://www.tresor.economie.gouv.fr/Institutionnel/Niveau2/Pages/39db1de3-1230-46a0-8e1b-d38a739e0885/files/9065d98f-099e-4eb4-9ba5-23b68cd50feb)
 
 ---

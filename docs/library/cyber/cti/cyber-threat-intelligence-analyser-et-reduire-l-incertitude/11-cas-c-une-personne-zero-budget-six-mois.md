@@ -17,6 +17,8 @@ up:
 
 **Le déclencheur** : un donneur d'ordre public a introduit en janvier une exigence nouvelle dans ses marchés — *« démontrer une capacité de suivi des menaces pertinentes pour l'activité »*. Le renouvellement du marché est en septembre.
 
+**À vérifier avant tout** : avec 210 salariés dans le secteur de la santé, vous pouvez être une entité concernée par **NIS2**. Le CERT Santé accompagne aussi gratuitement les structures de santé et reçoit leurs déclarations d'incident.
+
 **Ce dont vous disposez** :
 
 ```
@@ -96,7 +98,7 @@ Clients              : 1 donneur d'ordre public, 3 mutuelles
 | B-02/2 — ce qui vise notre secteur | Dispositif de partage sectoriel santé | Communautaire | 20 min/sem | Adhésion | ❌ |
 | B-02/3 — ce qui est testé contre nous | **Journaux du pare-feu** | Interne | 30 min/mois | 0 € | ❌ jamais regardé |
 
-**Le total** : environ 2 h 40 par semaine. **Une seule dépense** : l'adhésion sectorielle.
+**Le total** : environ 2 h par semaine de lecture, plus la rédaction mensuelle. **Une seule dépense** : l'adhésion sectorielle.
 
 **Les deux lignes internes** — B-01/3 et B-02/3 — sont gratuites et non exploitées. La seconde, les tentatives d'exploitation bloquées par le pare-feu (§23.3), est celle qui produira le plus vite un résultat visible.
 
@@ -126,7 +128,7 @@ Clients              : 1 donneur d'ordre public, 3 mutuelles
 >
 > **CE QUI NOUS CONCERNE CE MOIS-CI**
 > — Une vulnérabilité activement exploitée affecte notre outil de télégestion, version installée concernée. Correctif disponible. **Application prévue le 18 mars.**
-> — Deux comptes de notre domaine figurent dans une fuite publiée le 4 mars. **Mots de passe réinitialisés le 6 mars.**
+> — Deux comptes de notre domaine figurent dans une fuite publiée le 4 mars. **Sessions fermées et mots de passe réinitialisés le 6 mars ; connexions des 90 derniers jours relues, rien d'anormal.**
 >
 > **CE QUE NOUS AVONS VÉRIFIÉ ET QUI NE NOUS CONCERNE PAS**
 > — Une campagne visant les établissements hospitaliers exploite un logiciel de gestion que nous n'utilisons pas.
@@ -169,7 +171,7 @@ Clients              : 1 donneur d'ordre public, 3 mutuelles
 |---|---|---|
 | **Décisions documentées** | 4 à 8 | L'impact — le seul qui compte |
 | **Menaces vérifiées et écartées** | 15 à 30 | Que le travail a lieu, et ce contre quoi on est protégé |
-| **Temps réellement consacré** | ≈ 2 h 30/semaine | Que le dispositif est soutenable |
+| **Temps réellement consacré** | ≤ 3 h/semaine | Que le dispositif est soutenable |
 
 **Le troisième est souvent omis, et il est décisif dans une petite structure** : un dispositif qui consomme cinq heures par semaine au lieu de trois sera abandonné en un an. Le mesurer permet de le corriger avant l'abandon.
 

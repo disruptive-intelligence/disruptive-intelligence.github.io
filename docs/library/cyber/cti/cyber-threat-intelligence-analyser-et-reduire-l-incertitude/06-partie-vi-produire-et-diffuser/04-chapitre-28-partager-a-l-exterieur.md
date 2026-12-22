@@ -15,13 +15,33 @@ up:
 
 | Gain | Mécanisme |
 |---|---|
-| **L'antériorité** | Savoir avant que ce ne soit public — §19.3, l'étape ③ plutôt que l'étape ⑥ |
+| **L'antériorité** | Savoir avant que ce ne soit public, donc avant l'exploitation massive (§19.3) |
 | **Le contexte sectoriel** | Ce qui vise vos pairs vous concerne probablement |
 | **La validation** | Un pair confirme ou infirme votre analyse |
 
 **Le troisième est sous-estimé.** Un dispositif de partage est aussi un moyen de tester une hypothèse auprès de gens qui observent le même environnement — c'est l'analyse à plusieurs (§12.5) étendue hors de l'organisation.
 
 **Ce qu'on n'y gagne pas** : une couverture exhaustive, une réactivité garantie, ou une information sur ce qui vous vise spécifiquement. Un dispositif sectoriel voit ce que ses membres partagent, ni plus ni moins.
+
+### Cas réel : des marqueurs partagés, traités trop tard
+
+Le piratage de la DGFiP (2026) montre que **recevoir une information ne suffit pas**. D'après le rapport de l'ANSSI publié en septembre 2026 :[^dgfip]
+
+| Date (2026) | Ce qui a été reçu ou vu | Ce qui s'est passé |
+|---|---|---|
+| Mai-juin | Un prestataire de veille signale des comptes compromis | Mots de passe réinitialisés, activité des comptes peu analysée |
+| 9 juin | Un autre ministère, attaqué, partage 17 marqueurs et la liste de ses propres adresses, à surveiller | L'attaquant passe par l'une d'elles, le 7 puis le 22 juin, sans être repéré |
+| 23 juin, 20 h 50 | Une alerte crée un ticket sur le bon compte | Traité le lendemain à 10 h 40 ; l'exfiltration a commencé à 4 h 26 |
+| 24 juin, 10 h 40 | Mot de passe réinitialisé | **La session reste ouverte** et l'exfiltration continue jusqu'au 25, à 2 h 31 |
+| 12 août | L'attaquant revendique le vol sur un forum | C'est ce qui révèle les 11 Go sortis en juin |
+
+**Trois leçons pour une fonction CTI :**
+
+- **Un signalement de compte volé déclenche trois gestes, pas un** : changer le mot de passe, révoquer les sessions, regarder ce que le compte a fait.
+- **Un marqueur reçu doit avoir un délai de traitement écrit.** L'ANSSI estime que le temps d'analyse et de partage aurait dû être réduit au minimum.
+- **Une adresse de confiance peut être un marqueur.** Ici, l'attaquant arrivait par le réseau interne de l'État. Une adresse partenaire signalée se traite en premier, au lieu d'être écartée comme « légitime ».
+
+L'analyse complète est sur le site : [Piratage de la DGFiP](https://disruptive-intelligence.github.io/analyses/piratage-de-la-dgfip-identifiants-voles-reseau-ouvert-supervision-aveugle/).
 
 ## 28.2 Ce qui se partage et ce qui ne se partage pas
 
@@ -144,7 +164,7 @@ Claire tranche pour le partage, avec la formulation exacte validée en séance.
 | Un membre demande des précisions sur le vecteur | 4 jours |
 | **Un membre signale avoir la même exclusion de politique** | 11 jours |
 
-**Le dernier retour est celui que personne n'attendait.** Un membre, en lisant le mode opératoire, a vérifié sa propre configuration et découvert une exclusion équivalente — non partagée par HELIOMED, mais déduite du fait que la macro s'était exécutée.
+**Le dernier retour est celui que personne n'attendait.** Un membre, en lisant le mode opératoire, a compris que la macro n'avait pu s'exécuter que grâce à une exclusion. Il a vérifié sa propre configuration et trouvé la même.
 
 **Ce que Claire en tire**, et qui nuance sa propre décision :
 
@@ -169,5 +189,7 @@ Claire tranche pour le partage, avec la formulation exacte validée en séance.
 > - **décider ce qui se partage élément par élément**, et relire ce que vous transmettez comme si vous étiez le destinataire.
 >
 > **Ce que vous ne savez pas encore** : comment tout cela se transforme en décisions — y compris la décision de ne rien faire, qui est la plus fréquente. C'est l'objet de la Partie VII.
+
+[^dgfip]: ANSSI, *Rapport d'incident — Actes malveillants observés sur le système d'information de la DGFiP*, 23 septembre 2026. [Présentation et rapport](https://cyber.gouv.fr/actualites/lanssi-publie-le-rapport-dincident-sur-les-cyberattaques-ayant-touche-la-dgfip/)
 
 ---

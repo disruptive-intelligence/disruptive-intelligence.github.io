@@ -30,12 +30,17 @@ up:
 | **Flux d'indicateurs** | Volume d'indicateurs techniques, souvent automatisés | **Variable et souvent faible** — §18.4 |
 | **Rapports d'analyse** | Modes opératoires, campagnes, acteurs | Bonne, si l'analyse est de qualité |
 | **Renseignement sectoriel** | Ciblé sur votre secteur | **Élevée**, quand le secteur est bien couvert |
-| **Surveillance de marque et de fuites** | Mentions de votre organisation, données divulguées | **Élevée** — c'est un besoin que rien d'autre ne couvre |
+| **Surveillance de marque et de fuites** | Mentions de votre organisation, données divulguées, journaux de voleurs d'identifiants (*infostealers*) | **Élevée** — c'est un besoin que rien d'autre ne couvre |
 | **Surveillance de surface exposée** | Ce qui est visible de vous depuis l'extérieur | Élevée, et chevauche le MCS |
 | **Accès à des espaces fermés** | Ce qui circule dans des espaces criminels | Élevée si votre besoin le justifie ; §20.3 |
 | **Renseignement sur mesure** | Réponse à vos questions spécifiques | Très élevée, très coûteuse |
 
 **Les trois types dont le rapport valeur/prix est le plus favorable pour une organisation ordinaire** : surveillance de fuites et de marque · renseignement sectoriel · surveillance de surface exposée. Tous trois répondent à des besoins que les sources ouvertes ne couvrent pas.
+
+**Ce que la recherche a mesuré** : une étude de 2020 a comparé deux grands fournisseurs payants. Sur 22 groupes d'attaquants suivis par les deux, leurs indicateurs ne se recoupaient en moyenne qu'à **2,5 à 4 %**. Et quand un indicateur figurait chez les deux, il arrivait chez le second avec environ un mois de retard.[^bouwman] Deux conséquences :
+
+- Un flux payant ne « couvre » pas un acteur : il en montre un fragment.
+- Un faible recouvrement entre deux flux ne prouve pas qu'ils sont tous deux utiles. Il prouve que personne ne voit l'ensemble.
 
 **Le type dont le rapport est le moins favorable** : le flux d'indicateurs en volume. Il est le plus vendu et le plus facile à évaluer sur un critère fallacieux — le nombre.
 
@@ -120,7 +125,7 @@ Trois fournisseurs sont mis en évaluation pendant un mois, sur les cinq tests d
 
 **Ce que le test 3 permet de chiffrer**, et c'est ce qui emporte la décision de Karim Lebrun :
 
-> *Six jours d'avance sur trois signalements produits par ce fournisseur en un mois d'évaluation. Sur le cas de décembre 2029 (§11.8), six jours d'avance auraient permis de notifier les clients avant leur propre constatation — ce qui change la nature de la relation client.*
+> *Six jours d'avance, mesurés sur trois signalements en un mois d'évaluation. Pour une faille affectant un composant de nos produits, six jours correspondent à peu près au temps de préparation d'un correctif : nous pourrions prévenir nos clients avant qu'ils ne nous interrogent.*
 
 **Ce que Nour écrit dans sa note de recommandation**, et qui est repris tel quel :
 
@@ -130,7 +135,7 @@ Trois fournisseurs sont mis en évaluation pendant un mois, sur les cinq tests d
 
 **Livrable de l'épisode.** La grille d'évaluation à cinq tests, versée au référentiel achats d'HELIOMED — annexe D.
 
-→ La suite en 🔴 §23.6, quand un incident interne produira plus de renseignement que douze mois de flux.
+→ La suite en 🔴 §23.7, quand un incident interne produira plus de renseignement que douze mois de flux.
 
 ## Synthèse mentale du chapitre 22
 
@@ -141,5 +146,7 @@ Un flux commercial apporte trois choses — agrégation, accès à des observati
 1. Un fournisseur met en avant un volume de plusieurs millions d'indicateurs. Quelle question posez-vous, et pourquoi le volume n'y répond pas ?
 2. Vous disposez d'un mois d'évaluation. Quel test conduisez-vous en premier, et lequel justifiera la dépense s'il est concluant ?
 3. Le fournisseur le moins cher est aussi celui qui livre le moins d'éléments. Comment défendez-vous ce choix devant un directeur financier ?
+
+[^bouwman]: X. Bouwman et al., *A different cup of TI? The added value of commercial threat intelligence*, USENIX Security 2020. [Lire](https://www.usenix.org/conference/usenixsecurity20/presentation/bouwman)
 
 ---

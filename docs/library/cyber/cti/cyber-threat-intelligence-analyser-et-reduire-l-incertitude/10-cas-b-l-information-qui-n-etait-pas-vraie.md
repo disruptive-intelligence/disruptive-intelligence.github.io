@@ -108,7 +108,7 @@ Alerte, mobilisation, 23 000 €, et information d'un client
 | **§10.6 — évaluer la publication** | La méthodologie n'est pas décrite, le niveau de confiance n'est pas exprimé | 10 min |
 | **§10.8 — éléments propres apportés** | Une seule mention, aucun élément corroborant | 0 |
 
-**Le geste unique qui aurait suffi** : écrire au fournisseur le 23 janvier, avant d'alerter. Cinq minutes, une réponse en quelques jours — et l'alerte aurait été remplacée par une vérification.
+**Le geste unique qui aurait suffi** : écrire au fournisseur le 23 janvier, avant d'alerter, avec trois questions : *quelle adresse, à quelle date, sur quelle base nous l'attribuez-vous ?* Cinq minutes, une réponse en quelques jours — et l'alerte aurait été remplacée par une vérification.
 
 ⚠️ **La difficulté réelle** : le 23 janvier, l'organisation est nommée dans un rapport payant. La pression à agir est maximale, et attendre une réponse paraît irresponsable. **C'est précisément la situation que le §29.4 traite** : gravité élevée, confiance faible non exprimée. La bonne décision était *vérifier en priorité*, pas *mobiliser*.
 
@@ -129,7 +129,7 @@ Alerte, mobilisation, 23 000 €, et information d'un client
 
 **L'évaluation qu'il aurait fallu écrire** :
 
-> *Nous estimons **aussi probable qu'improbable** que notre infrastructure ait fait l'objet d'une reconnaissance par cet acteur — **confiance faible** : source unique, base de l'affirmation non communiquée, et « reconnaissance » ne constitue pas un ciblage.*
+> *Un fournisseur mentionne notre organisation dans un jeu de reconnaissance. **Nous ne pouvons pas encore évaluer cette mention** : la source est unique et n'a pas communiqué la base de son affirmation. Une reconnaissance, même avérée, ne constitue pas un ciblage : toute adresse publique est balayée en permanence.*
 >
 > *Ce qui trancherait : la nature de l'observation, et la confirmation que l'adresse citée nous était attribuée à la date concernée.*
 >
@@ -177,9 +177,9 @@ Alerte, mobilisation, 23 000 €, et information d'un client
 
 | Question | Réponse |
 |---|---|
-| **L'estimation était-elle juste ?** | Non |
-| **La confiance était-elle juste ?** | **Non exprimée** — donc implicitement élevée |
-| Position dans le tableau du §35.6 | **Estimation fausse + confiance élevée = le pire cas** |
+| **La base était-elle solide ?** | Non : une source unique, dont le fondement n'avait pas été demandé |
+| **Quelle confiance était annoncée ?** | **Aucune** — donc implicitement élevée |
+| Position dans le tableau du §35.6 | **Base fragile + confiance élevée = le pire cas** |
 | Quel biais ? | Ancrage sur le nom de l'organisation dans un rapport payant · biais du client — la fonction avait besoin de justifier l'abonnement · absence de recherche d'hypothèse alternative |
 | Quelle méthode a manqué ? | La chaîne de provenance (§10.3) et le calibrage (§9) |
 | Qu'est-ce qui change dans ma pratique ? | *(§B.9)* |
@@ -194,12 +194,21 @@ C'est le §7.7 — et il opère ici sur le fournisseur autant que sur le destina
 |---|---|---|
 | **1** | **Toute mention nominative de l'organisation dans une source externe déclenche une remontée de chaîne avant toute action** | C'est la mesure qui aurait tout évité |
 | **2** | **Aucune évaluation sans niveau de confiance** — champ obligatoire | §9 |
-| **3** | **Aucune alerte sur source unique non vérifiée** — la source unique déclenche une vérification | §27.1, §29.4 |
+| **3** | **Aucune alerte sur une source unique qui ne donne pas sa base.** Exceptions : l'éditeur du produit concerné, et une autorité qui vous notifie nommément | §27.1, §29.4 |
 | **4** | **Toute évaluation destinée à déclencher une action porte une clause de réfutation** | §11.3 |
 | **5** | **Communication externe sur une base non vérifiée : interdite** | Le 5 février n'aurait pas dû avoir lieu |
 | **6** | Revue trimestrielle du fournisseur, avec les cinq tests du §22.3 | La méthodologie non décrite est un signal |
 
 **La mesure 5 mérite un mot** : informer un client « par transparence » sur une information non vérifiée n'est pas de la transparence, c'est un transfert d'incertitude. La transparence consiste à dire ce qu'on sait, avec son niveau de confiance — ce qui, ici, aurait produit un message très différent.
+
+### Et si l'appel vient d'une autorité ?
+
+L'ANSSI, la police ou la gendarmerie préviennent parfois une victime qui ignore tout. C'est une source unique, elle ne dira pas toujours sur quoi elle se fonde, et **il faut pourtant agir**. Des escrocs imitent aussi ces appels. La conduite à tenir :
+
+1. **Noter** le nom, le service, le numéro de dossier. Ne rien confirmer, n'installer aucun outil, ne donner aucun accès.
+2. **Rappeler** par un numéro trouvé vous-même sur le site officiel, jamais par celui qu'on vous donne.
+3. **Demander l'essentiel** : quelle adresse, quel compte ou quel poste, à quelle date, quel marquage de diffusion.
+4. **Vérifier et préserver les journaux tout de suite**, pendant que la confirmation arrive.
 
 ## B.10 Ce que le cas enseigne
 

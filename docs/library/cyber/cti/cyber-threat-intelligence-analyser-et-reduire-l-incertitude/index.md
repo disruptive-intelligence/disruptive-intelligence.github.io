@@ -7,8 +7,7 @@ revue: '2026-12-22'
 
 *Analyser, évaluer et réduire l'incertitude avant de décider*
 
-**Tranches T1 à T8 — Cours intégral, chapitres 1 à 40**
-*Version 1.0 · données vérifiées au 2 août 2026*
+*Faits datés vérifiés au 22 décembre 2026.*
 
 ---
 

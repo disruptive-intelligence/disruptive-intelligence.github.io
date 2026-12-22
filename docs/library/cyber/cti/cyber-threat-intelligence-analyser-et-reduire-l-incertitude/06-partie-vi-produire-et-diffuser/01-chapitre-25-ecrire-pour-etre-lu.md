@@ -26,14 +26,15 @@ Réserver la conclusion pour la fin est un réflexe scolaire profondément ancr�
 
 🧪 **EN PRATIQUE — la première phrase**
 
-Elle contient quatre éléments, et rien d'autre :
+Quatre éléments, en deux phrases courtes : la probabilité dans l'une, la confiance dans l'autre (§9.4).
 
 ```
-[Nous estimons] [mot de probabilité] [l'affirmation] — [confiance], [en une ligne pourquoi]
+[Nous estimons] [mot de probabilité] [l'affirmation].
+Confiance [niveau] : [en une ligne pourquoi].
 ```
 
 
-> *Nous estimons **probable** que la vulnérabilité signalée le 11 juillet soit exploitée contre trois de nos clients — **confiance élevée**, fondée sur la correspondance exacte des versions et sur la cohérence des symptômes observés.*
+> *Nous estimons **probable** que la vulnérabilité signalée le 11 juillet soit exploitée contre trois de nos clients. Confiance **élevée**, fondée sur la correspondance exacte des versions et sur la cohérence des symptômes observés.*
 
 Un lecteur qui s'arrête là a l'essentiel. C'est l'objectif.
 
@@ -125,21 +126,21 @@ La note du 22 mai fait onze pages. Elle est bien documentée, correctement raiso
 
 > *« La campagne dite [X] a été observée pour la première fois en février 2029 par plusieurs éditeurs. Elle vise principalement des établissements de santé européens. Le mode opératoire décrit comprend un accès initial par courriel, suivi d'une phase de reconnaissance… »*
 
-**Le diagnostic** : ce n'est pas trop long, c'est **mal ordonné**. Aucune des trois premières phrases ne dit ce que le lecteur doit faire. La conclusion — *nous ne sommes probablement pas concernés, pour trois raisons* — est page 9.
+**Le diagnostic** : ce n'est pas trop long, c'est **mal ordonné**. Aucune des trois premières phrases ne dit ce que le lecteur doit faire. La conclusion est page 9.
 
 **La réécriture, à contenu identique** :
 
-> *Nous estimons **peu probable** qu'HELIOMED soit concernée par la campagne [X] — **confiance moyenne**.*
+> *Nous estimons **peu probable** qu'HELIOMED soit visée par la campagne [X]. Confiance **moyenne** : le vecteur est connu, mais trois victimes seulement sont documentées.*
 >
-> *Le vecteur d'entrée décrit exploite un progiciel de gestion que nous n'utilisons pas. Les deux victimes documentées sont des distributeurs, non des fabricants. Aucun élément ne suggère un ciblage des fabricants.*
+> *Toutes sont des établissements de santé. Aucun élément ne suggère un ciblage de leurs fournisseurs, et HelioBox n'est pas concernée.*
 >
-> *Ce que cela implique : aucune action immédiate. Nous recommandons de surveiller deux indicateurs de changement, listés page 2.*
+> *Ce que cela implique : trois vulnérabilités exploitées par ce groupe existent chez nous et sont à corriger en priorité (liste page 2). Aucune autre action immédiate.*
 >
 > *Le détail, les sources et les indicateurs figurent ci-après.*
 
-**Quatre-vingt-dix mots.** Le reste du document est inchangé.
+**Moins de cent mots.** Le reste du document est inchangé.
 
-**L'effet** : sur les sept destinataires, six lisent les quatre-vingt-dix mots. Deux ouvrent le détail.
+**L'effet** : sur les sept destinataires, six lisent ces quelques lignes. Deux ouvrent le détail.
 
 **Ce que Nour retient**, et qui est différent de ce qu'elle avait compris au §3.8 :
 
@@ -147,7 +148,7 @@ La note du 22 mai fait onze pages. Elle est bien documentée, correctement raiso
 
 **Livrable de l'épisode.** Le modèle de première phrase en quatre éléments, et la règle des trois titres explicites — annexe D.
 
-→ La suite en 🔴 §26.7, quand un même événement produira cinq bulletins différents.
+→ La suite en 🔴 §26.9, quand un même événement produira cinq bulletins différents.
 
 ## Synthèse mentale du chapitre 25
 

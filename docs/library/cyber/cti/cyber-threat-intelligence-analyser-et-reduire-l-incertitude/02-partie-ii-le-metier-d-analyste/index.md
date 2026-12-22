@@ -11,7 +11,7 @@ up:
 >
 > **Où nous sommes dans la boucle analytique** : segments ③ **ANALYSE** et ④ **JUGEMENT**. Nous ne collectons pas encore — c'est la Partie V. Nous apprenons ce qu'il faut savoir faire du matériau **avant** d'aller le chercher, parce que collecter sans savoir analyser produit du volume et rien d'autre.
 >
-> **Rappel de la règle éditoriale.** Chaque notion introduite ici doit passer un test : *en quoi cela permet-il de produire un meilleur renseignement ?* Vous ne trouverez donc ni développement sur les mécanismes cognitifs, ni digression épistémologique. Chaque biais est illustré par un extrait de produit réel ; chaque technique est présentée avec son coût et le cas où il ne faut pas l'employer.
+> **Chaque notion sert à produire un meilleur renseignement.** Chaque biais est illustré par un extrait de produit réel ; chaque technique est présentée avec son coût et le cas où il ne faut pas l'employer.
 
 ---
 

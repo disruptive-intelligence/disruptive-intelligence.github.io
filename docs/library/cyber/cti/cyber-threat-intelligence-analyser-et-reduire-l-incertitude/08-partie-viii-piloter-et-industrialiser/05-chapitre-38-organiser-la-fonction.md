@@ -49,6 +49,18 @@ up:
 
 **La ligne « direction » mérite un développement.** Un produit stratégique envoyé par écrit a une audience faible ; le même contenu présenté en quinze minutes, avec une question explicite, produit une décision. C'est ce qu'HELIOMED découvre au §37.6.
 
+### Se situer : un référentiel existe
+
+Le **CTI-CMM** (*Cyber Threat Intelligence Capability Maturity Model*) est un modèle de maturité libre, écrit par des praticiens.[^cticmm] Son intérêt est son point de départ : il part des **fonctions servies** (vulnérabilités, réponse à incident, fraude, tiers, direction…) et demande, pour chacune, ce que le renseignement leur apporte. C'est la logique de ce chapitre.
+
+**Trois chiffres pour se comparer**, issus de l'enquête SANS 2026 :[^sans26-4]
+
+- la plupart des équipes comptent **moins de quatre équivalents temps plein** ;
+- 91 % des dirigeants interrogés disent valoriser le renseignement, mais **26 %** lui reconnaissent une influence forte sur leurs décisions ;
+- 43 % des équipes ne suivent pas leur maturité.
+
+L'écart entre les deux premiers pourcentages résume le chapitre 35 : être apprécié n'est pas être utilisé.
+
 ## 38.4 ⚠️ L'anti-pattern : le CTI qui devient une veille documentaire
 
 **Le mécanisme**, en quatre étapes :
@@ -92,7 +104,7 @@ L'ouverture d'un second poste pour 2032 (§35.8) pose une question restée impli
 |---|---|---|
 | B-01 priorisation | MCS | **14** |
 | B-02 mentions produit | Produit | 5 |
-| B-03 ce qui arrive aux pairs | RSSI | 6 |
+| B-03 ce qui arrive aux pairs | RSSI | 4 |
 | B-05 écart de détection | Détection | 4 |
 | B-07 fuites | RSSI | 4 |
 | B-04 orientation investissement | DSI | **0** |
@@ -121,5 +133,8 @@ Le critère de rattachement n'est pas l'organigramme mais l'origine des besoins 
 1. Vos besoins viennent de cinq services différents. Quel critère utilisez-vous pour décider du rattachement, et quelle mesure corrective ajoutez-vous ?
 2. Pourquoi le rattachement à la détection est-il le risque le plus fréquent, et que perd-on ?
 3. Un besoin ne produit aucune décision depuis deux ans. Quelle est l'explication la plus probable, et pourquoi l'analyste seul ne peut-il pas la corriger ?
+
+[^cticmm]: *CTI Capability Maturity Model*. [Site du projet](https://cti-cmm.org/)
+[^sans26-4]: SANS Institute, *2026 Cyber Threat Intelligence Survey*. [Principaux résultats](https://www.sans.org/research/cyber-threat-intelligence-report)
 
 ---
