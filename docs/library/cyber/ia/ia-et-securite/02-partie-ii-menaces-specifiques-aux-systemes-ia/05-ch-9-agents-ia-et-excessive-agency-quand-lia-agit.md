@@ -65,4 +65,23 @@ Dans les architectures agentiques, la gestion des secrets est un enjeu critique 
 > 
 > Karim implémente immédiatement : human-in-the-loop obligatoire pour toute action AD, allow-list restrictive (seuls les comptes du groupe « Utilisateurs standard » sont éligibles au reset), interdiction des actions d’envoi d’email par l’agent, et monitoring renforcé des patterns d’injection dans les tickets entrants.
 
+## 9.6 L’OWASP Top 10 des applications agentiques
+
+L’OWASP a publié le 9 décembre 2025 un [Top 10 dédié aux agents](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/). Il complète le Top 10 LLM : là où LLM06 tient en une ligne, il détaille ce qui peut mal tourner quand l’IA planifie, appelle des outils et garde une mémoire.
+
+|Risque|En clair|Contrôle principal|
+|------|--------|------------------|
+|**ASI01** Agent Goal Hijack|Un contenu lu par l’agent détourne son objectif|Traiter tout contenu externe comme non fiable, human-in-the-loop (9.2)|
+|**ASI02** Tool Misuse and Exploitation|Un outil légitime est utilisé à des fins nuisibles|Allow-list d’actions, validation des paramètres (9.2, 9.4)|
+|**ASI03** Identity and Privilege Abuse|L’agent hérite de droits trop larges ou partagés|Identité propre, tokens éphémères et limités (9.5)|
+|**ASI04** Agentic Supply Chain Vulnerabilities|Serveur MCP, outil ou prompt chargé déjà compromis|Audit de chaque serveur MCP avant intégration (9.4)|
+|**ASI05** Unexpected Code Execution (RCE)|Du texte non fiable finit exécuté comme du code|Sandboxing (9.2)|
+|**ASI06** Memory and Context Poisoning|La mémoire ou la base RAG est piégée et influence les actions suivantes|Contrôle de ce qui entre en mémoire, traçabilité des sources|
+|**ASI07** Insecure Inter-Agent Communication|Les messages entre agents sont usurpés ou rejoués|Authentification mutuelle, intégrité des messages|
+|**ASI08** Cascading Failures|L’erreur d’un agent se propage à tous ceux qui lui font confiance|Circuit breaker, limites par agent (9.2)|
+|**ASI09** Human-Agent Trust Exploitation|L’humain valide une action dangereuse parce que l’agent est convaincant|Afficher l’action réelle et ses paramètres, pas seulement son résumé|
+|**ASI10** Rogue Agents|L’agent sort de son cadre tout en paraissant normal|Logging exhaustif, kill switch (9.2)|
+
+L’épisode 7 illustre ASI01 (le ticket piégé change l’objectif de l’agent) et ASI03 (l’agent pouvait toucher un compte administrateur).
+
 -----

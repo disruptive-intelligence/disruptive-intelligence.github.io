@@ -34,7 +34,7 @@ Plutôt qu'une simple liste, chaque Event ID est expliqué avec son contexte, so
 | **4688** | Security | Création de processus (+ ligne de commande si GPO) |
 | **7045** | System | Service installé |
 | **4698** | Security | Tâche planifiée créée |
-| **4769** | Security (DC) | Ticket de service Kerberos demandé (RC4 = Kerberoasting) |
+| **4769** | Security (DC) | Ticket de service Kerberos demandé (RC4 ou volume anormal = Kerberoasting) |
 | **1102** | Security | Security Log effacé |
 
 ### 4624 — Successful Logon
@@ -166,6 +166,7 @@ Security (DC)
 
 - Avec **encryption type `0x17` (RC4)** : signature du **Kerberoasting**.
 - Volume élevé de 4769 RC4 depuis une seule machine → l'attaquant demande des TGS pour craquer les mots de passe des comptes de service.
+- Depuis [les mises à jour d'avril 2026](https://support.microsoft.com/kb/5073381), les contrôleurs de domaine n'émettent plus de ticket RC4 par défaut. Un 4769 en RC4 devient rare, donc plus suspect (ou signe d'un compte configuré en RC4). Chercher aussi l'**AES** (`0x11`, `0x12`) : une même machine qui demande des tickets pour beaucoup de comptes de service en peu de temps.
 - Détail au Ch.20 (AD forensics).
 
 ### 1102 — Security Log Cleared

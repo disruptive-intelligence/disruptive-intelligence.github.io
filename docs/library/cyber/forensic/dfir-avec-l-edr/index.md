@@ -3,7 +3,7 @@ title: DFIR avec l'EDR
 source: Cyber/04 Forensic/DFIR avec l'EDR.md
 format: cours
 provenance: LetsDefend
-revue: '2026-10-17'
+revue: '2026-12-22'
 ---
 
 Ce cours montre comment un EDR sert l'investigation numérique et la réponse à incident (DFIR) : configurer la collecte (dont Sysmon et ses Event IDs), les règles de détection et les alertes, répondre et préserver les preuves, analyser un comportement et remonter à la cause racine, puis trois cas pratiques (ransomware, vol d'identifiants, persistance). Il se termine par un lab sur un journal Sysmon exporté.

@@ -33,7 +33,7 @@ Cas type complémentaire : surveiller un leak site ransomware ciblant son secteu
 - Disparition / fragilité — signaux disruption LE.
 - Pages témoignages / preuves de paiement — marketing groupe.
 
-**Forums prioritaires** : XSS, Exploit, BreachForums, RAMP. Recherches sur :
+**Forums prioritaires** : XSS (sur Tor depuis la saisie de 2025), Exploit, les successeurs éventuels de BreachForums et de RAMP. Vérifier leur état avant chaque campagne de recherche. Recherches sur :
 
 - Mots-clés santé, healthcare, médical, hospital, pharma, mutuelle, assurance santé.
 - Géographie France, Europe.

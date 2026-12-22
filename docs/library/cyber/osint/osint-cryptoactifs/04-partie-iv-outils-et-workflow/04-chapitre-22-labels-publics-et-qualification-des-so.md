@@ -169,7 +169,7 @@ Les **sanctions OFAC** méritent traitement spécial.
 
 **Cas notables** :
 
-- **Tornado Cash** : sanctionné août 2022. Adresses des smart contracts incluses.
+- **Tornado Cash** : sanctionné août 2022, adresses des smart contracts incluses. Retiré de la liste en mars 2025 (Ch.44).
 - **Garantex** (exchange) : sanctionné avril 2022.
 - **Suex** (exchange) : sanctionné septembre 2021.
 - **Bitzlato** : sanctionné janvier 2023.

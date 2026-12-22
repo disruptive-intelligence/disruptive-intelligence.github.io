@@ -73,7 +73,7 @@ up:
 | Outil | Accès | Description | Ch. | Vérif. | Risque |
 |---|---|---|---|---|---|
 | Claude (Anthropic) | Freemium / Payant | LLM analyste | 60 | 2026-05 | Moyen (générations successives) |
-| ChatGPT / GPT-4 (OpenAI) | Freemium / Payant | LLM | 60 | 2026-05 | Moyen |
+| ChatGPT (OpenAI) | Freemium / Payant | LLM | 60 | 2026-05 | Moyen |
 | Gemini (Google) | Freemium / Payant | LLM | 60 | 2026-05 | Moyen |
 | Mistral | Freemium / Payant | LLM européen | 60, 65 | 2026-05 | Moyen |
 | Llama 3.3 / 4 (Meta) | Open source local | LLM local | 65 | 2026-05 | Moyen (générations) |

@@ -82,7 +82,7 @@ La persistence moderne va bien au-delà des clés Run/RunOnce classiques.
 
 ## 3.5 Defense evasion
 
-La defense evasion évolue en symbiose avec les EDR et les mécanismes de détection.
+La defense evasion (tactiques Stealth et Defense Impairment depuis ATT&CK v19) évolue en symbiose avec les EDR et les mécanismes de détection.
 
 **Obfuscation** (T1027) à plusieurs niveaux : scripts PowerShell en base64 (détecté par beaucoup d’EDR aujourd’hui, donc combiné avec d’autres techniques), obfuscation XOR, chiffrement AES des payloads, strings chiffrées dans les binaires, noms de variables et fonctions randomisés, control-flow flattening.
 
@@ -94,7 +94,7 @@ La defense evasion évolue en symbiose avec les EDR et les mécanismes de détec
 
 **Timestomping** (T1070.006) : modifier les timestamps des fichiers malveillants pour qu’ils ressemblent à des fichiers système anciens, échappant aux analyses temporelles des investigateurs.
 
-**Log Clearing** (T1070.001) : nettoyage des logs Windows (Security, System, Application, Sysmon). Détectable si les logs sont exfiltrés en temps réel vers un SIEM — d’où l’importance du log forwarding.
+**Log Clearing** (T1685.005, ancienne T1070.001) : nettoyage des logs Windows (Security, System, Application, Sysmon). Détectable si les logs sont exfiltrés en temps réel vers un SIEM — d’où l’importance du log forwarding.
 
 **Masquerading** (T1036) : nommer les fichiers malveillants avec des noms de binaires légitimes (svchost.exe placé dans un répertoire non standard, fichier malveillant nommé « Microsoft Update »), ou modifier les métadonnées (champ Description, CompanyName).
 
@@ -138,7 +138,7 @@ L’OPSEC distingue l’APT mature de l’amateur.
 
 ATT&CK est à la fois un langage commun et une base de connaissance exploitable opérationnellement.
 
-**Lire une matrice ATT&CK** : les colonnes sont les 14 tactiques (objectifs adversaires), les lignes sous chaque colonne sont les techniques et sous-techniques. Une intrusion est « cartographiée » en sélectionnant les techniques effectivement observées.
+**Lire une matrice ATT&CK** : les colonnes sont les 15 tactiques (objectifs adversaires), les lignes sous chaque colonne sont les techniques et sous-techniques. Une intrusion est « cartographiée » en sélectionnant les techniques effectivement observées.
 
 **Utiliser ATT&CK pour la défense** : mapper les détections existantes (quelles techniques votre SIEM/EDR/NDR détecte déjà, avec quelle fiabilité), identifier les **gaps** (quelles techniques importantes ne sont pas détectées), construire un **détection roadmap** priorisé par fréquence d’usage et impact. Des outils comme **ATT&CK Navigator** permettent la visualisation interactive.
 

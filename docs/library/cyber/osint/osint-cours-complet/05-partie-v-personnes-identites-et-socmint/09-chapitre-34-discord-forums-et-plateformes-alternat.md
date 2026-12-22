@@ -80,9 +80,9 @@ Au-delà de 4chan, plusieurs forums hostent des activités borderline ou crimine
 
 **Exemples (compréhension, pas accès).**
 
-- **BreachForums** et ses successeurs (vente de leaks).
+- **BreachForums** et ses successeurs (vente de leaks ; domaines saisis en octobre 2025).
 - **RaidForums** (historique, fermé par LEA 2022).
-- **XSS, Exploit** (forums russophones cybercriminels).
+- **XSS, Exploit** (forums russophones cybercriminels ; domaine public d'XSS saisi en juillet 2025, forum reparu sur Tor).
 - **Dread** (forum dark web, accessible via Tor).
 
 **Approche OSINT.**

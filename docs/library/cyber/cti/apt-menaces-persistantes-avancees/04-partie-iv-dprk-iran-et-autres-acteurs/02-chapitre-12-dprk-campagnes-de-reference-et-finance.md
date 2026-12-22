@@ -133,7 +133,7 @@ Une fois les crypto-actifs volés, la DPRK doit les **convertir en devises utili
 
 **Étape 1 — Obfuscation on-chain** :
 
-- **Mixers / tumblers** : **Tornado Cash** (Ethereum, sanctionné par l’OFAC en août 2022 — première sanction d’un smart contract dans l’histoire), **Wasabi Wallet** (Bitcoin), **Samourai Wallet** (Bitcoin, fermé par les autorités en avril 2024).
+- **Mixers / tumblers** : **Tornado Cash** (Ethereum, sanctionné par l’OFAC en août 2022 — première sanction d’un smart contract dans l’histoire —, puis retiré de la liste en mars 2025), **Wasabi Wallet** (Bitcoin), **Samourai Wallet** (Bitcoin, fermé par les autorités en avril 2024).
 - **Bridges cross-chain** : transfert entre blockchains (Ethereum → BNB Chain → TRON) pour complexifier le suivi.
 - **Privacy coins** : conversion vers Monero (très difficile à tracer).
 - **DeFi non-KYC** : swaps via des protocoles décentralisés qui n’exigent pas d’identification.
@@ -150,7 +150,7 @@ Une fois les crypto-actifs volés, la DPRK doit les **convertir en devises utili
 
 **Contre-mesures** :
 
-- **Sanctions OFAC ciblées** : sanction de Tornado Cash (2022), sanction d’adresses crypto spécifiques, sanction d’OTC desks impliqués, sanction de ressortissants (incluant des facilitators chinois et russes).
+- **Sanctions OFAC ciblées** : sanction de Tornado Cash (2022, levée en mars 2025), sanction d’adresses crypto spécifiques, sanction d’OTC desks impliqués, sanction de ressortissants (incluant des facilitators chinois et russes).
 - **Coopération exchanges** : les exchanges majeurs (Binance, Coinbase, Kraken) ont renforcé leur KYC, gelent les fonds sur signalement, collaborent avec le FBI. Binance a gelé plus de 4 milliards de dollars liés à des activités illicites entre 2022 et 2024.
 - **Intelligence blockchain** : Chainalysis, TRM Labs, Elliptic fournissent aux autorités des capacités de suivi on-chain. Les attaquants DPRK adaptent leurs techniques en continu.
 

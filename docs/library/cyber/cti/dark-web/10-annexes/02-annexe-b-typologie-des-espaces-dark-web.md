@@ -14,7 +14,7 @@ up:
 | Type | Exemples | Caractéristiques principales |
 |---|---|---|
 | Généralistes cybercrime russophone | XSS Forum, Exploit.in | Vouching strict, vétérans, tout type d'activité |
-| Généralistes cybercrime anglophone | BreachForums (multiple instances) | Plus accessible, vente de données dominante |
+| Généralistes cybercrime anglophone | BreachForums (multiple instances, domaines saisis en octobre 2025) | Plus accessible, vente de données dominante |
 | Spécialisés carding | BriansClub, WWH Club | Fraude bancaire, dumps |
 | Spécialisés données | IndustrialLeaks (fictif), BreachForums (data leaks section) | Vente de breaches, accès |
 | Hacktivisme | Variés selon causes | Coordination idéologique, revendications |

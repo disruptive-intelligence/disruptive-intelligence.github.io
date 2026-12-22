@@ -85,7 +85,7 @@ Maîtriser le vocabulaire est la condition pour comprendre le reste du cours, ma
 
 **Bridge**. Pont permettant le transfert d’actifs entre blockchains. Wormhole, Multichain (compromis 2023), Stargate, etc. Souvent ciblé par hacks (cf Ronin, Ch.43). Détaillé Ch.33.
 
-**Mixer / Tumbler**. Service mélangeant les fonds de plusieurs utilisateurs pour casser la traçabilité. Tornado Cash (sanctionné 2022), Helix (saisi 2020), Bitcoin Fog (saisi 2021), Chipmixer (saisi 2023), Samourai (saisi 2024). Détaillé Ch.31.
+**Mixer / Tumbler**. Service mélangeant les fonds de plusieurs utilisateurs pour casser la traçabilité. Tornado Cash (sanctionné de 2022 à 2025), Helix (saisi 2020), Bitcoin Fog (saisi 2021), Chipmixer (saisi 2023), Samourai (saisi 2024). Détaillé Ch.31.
 
 **CoinJoin**. Technique de mélange Bitcoin coopérative (sans custodian central). Wasabi, Samourai. Détaillé Ch.32.
 
@@ -105,7 +105,7 @@ Maîtriser le vocabulaire est la condition pour comprendre le reste du cours, ma
 
 **MiCA (Markets in Crypto-Assets)**. Règlement UE 2023/1114, entré en vigueur progressivement à partir de 2024. Cadre réglementaire crypto unifié pour l’UE.
 
-**Sanctions OFAC**. Sanctions américaines ciblant entités, individus, et désormais adresses crypto. Tornado Cash (août 2022), Garantex, Suex, Bitzlato, multiples wallets Lazarus.
+**Sanctions OFAC**. Sanctions américaines ciblant entités, individus, et désormais adresses crypto. Tornado Cash (août 2022, levée en mars 2025), Garantex, Suex, Bitzlato, multiples wallets Lazarus.
 
 **TRACFIN**. Cellule française de renseignement financier. Reçoit les déclarations de soupçon des assujettis (banques, VASP). Cadre français de lutte AML/CFT.
 

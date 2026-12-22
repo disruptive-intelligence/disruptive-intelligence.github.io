@@ -61,7 +61,7 @@ Six grandes catégories d'espaces dark web, détaillées en Partie III.
 
 L'écosystème dark web est structuré par **plusieurs blocs linguistiques** largement cloisonnés.
 
-**Bloc russophone** : le plus large historiquement. Forums majeurs (XSS, Exploit.in, RAMP historique), marchés (Hydra historique, successeurs), opérateurs ransomware (LockBit, Conti, ALPHV). La ligne russophone inclut ex-URSS (Russie, Bélarus, Ukraine pré-2022, Kazakhstan, etc.). Règle opérationnelle tacite des groupes russophones : **ne pas cibler la CEI** (Communauté des États indépendants) — règle respectée en grande partie, traduite dans le code de certains ransomware (vérification de la langue du clavier, exclusion des locales russophones).
+**Bloc russophone** : le plus large historiquement. Forums majeurs (XSS, Exploit.in, RAMP jusqu'à sa saisie en janvier 2026), marchés (Hydra historique, successeurs), opérateurs ransomware (LockBit, Conti, ALPHV). La ligne russophone inclut ex-URSS (Russie, Bélarus, Ukraine pré-2022, Kazakhstan, etc.). Règle opérationnelle tacite des groupes russophones : **ne pas cibler la CEI** (Communauté des États indépendants) — règle respectée en grande partie, traduite dans le code de certains ransomware (vérification de la langue du clavier, exclusion des locales russophones).
 
 **Bloc anglophone** : historiquement dominant pour les marchés généralistes (Silk Road, AlphaBay, Dream), devenu plus discret post-grandes saisies. Forums anglophones majeurs (BreachForums multiple, RaidForums historique).
 

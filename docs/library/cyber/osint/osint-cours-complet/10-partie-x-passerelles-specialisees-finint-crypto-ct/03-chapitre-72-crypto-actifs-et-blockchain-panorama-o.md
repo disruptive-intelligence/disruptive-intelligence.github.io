@@ -92,7 +92,7 @@ Une adresse n'est jamais directement liée à une personne physique en source ou
 
 ## 72.6 Sanctions et crypto
 
-**OFAC** sanctionne des adresses crypto spécifiques (Tornado Cash 2022, ChipMixer 2023, etc.).
+**OFAC** sanctionne des adresses crypto spécifiques (Blender.io 2022, Sinbad 2023, Tornado Cash de 2022 à 2025, etc.).
 
 **Outils.**
 
@@ -163,10 +163,10 @@ Toute investigation crypto au-delà du triage doit être conduite avec la profon
 
 **Mixers (mélangeurs).** Services qui mélangent crypto de plusieurs utilisateurs pour casser le lien on-chain.
 
-- **Tornado Cash** : ETH, sanctionné OFAC août 2022. Toujours utilisé après sanction (smart contracts publics).
-- **ChipMixer** : sanctionné 2023.
+- **Tornado Cash** : ETH, sanctionné OFAC d'août 2022 à mars 2025. Resté utilisé pendant la sanction (smart contracts publics).
+- **ChipMixer** : saisi en mars 2023 (Allemagne, États-Unis, Europol).
 - **Sinbad** (BTC) : sanctionné 2023, successeur de Blender.io.
-- **Wasabi Wallet / Samourai Wallet** : wallets BTC avec CoinJoin.
+- **Wasabi Wallet / Samourai Wallet** : wallets BTC avec CoinJoin. Samourai saisi en avril 2024 ; coordinateur principal de Wasabi fermé en juin 2024.
 - **Monero** : par design, anonymat natif.
 
 **Bridges (passerelles cross-chain).** Permettent conversion entre blockchains. Utilisés pour obfuscation.

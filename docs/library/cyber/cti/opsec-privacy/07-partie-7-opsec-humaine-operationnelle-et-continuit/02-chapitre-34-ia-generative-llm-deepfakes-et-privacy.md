@@ -48,7 +48,7 @@ L’alternative privacy : faire tourner un LLM **sur ta machine**. Le prompt ne 
 - **LM Studio** : interface graphique, profil grand public.
 - **llama.cpp** : moteur d’inférence efficace, base de plusieurs solutions.
 
-**Performance** : sur Mac M-series ou laptop avec GPU récent, modèles 7-13B donnent qualité utilisable. Modèles 70B exigent matériel sérieux mais possibles. Qualité légèrement inférieure aux frontières (GPT-4, Claude 4, Gemini 2.5) mais en progression rapide.
+**Performance** : sur Mac M-series ou laptop avec GPU récent, modèles 7-13B donnent qualité utilisable. Modèles 70B exigent matériel sérieux mais possibles. Qualité légèrement inférieure aux frontières (GPT, Claude, Gemini) mais en progression rapide.
 
 **Pour qui** : profils qui traitent des informations confidentielles et veulent rester maîtres. Excellent pour analyse de documents sensibles, brainstorming privé, drafting de notes confidentielles.
 

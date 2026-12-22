@@ -189,7 +189,7 @@ up:
 
 **Prête-nom** — Personne apparaissant officiellement sans exercer le contrôle réel.
 
-**PSAN / CASP** — Prestataire de Services sur Actifs Numériques (France, régime PACTE 2019) / Crypto-Asset Service Provider (terminologie MiCA). MiCA est entré en application le 30/12/2024 pour les nouveaux acteurs ; période transitoire jusqu’au 01/07/2026 pour les acteurs déjà enregistrés.
+**PSAN / CASP** — Prestataire de Services sur Actifs Numériques (France, régime PACTE 2019) / Crypto-Asset Service Provider (terminologie MiCA). MiCA est entré en application le 30/12/2024 pour les nouveaux acteurs ; période transitoire terminée le 01/07/2026 pour les acteurs déjà enregistrés.
 
 **PSC** — People with Significant Control (UK, équivalent UBO).
 
@@ -235,7 +235,7 @@ up:
 
 **UBO** — Ultimate Beneficial Owner. Bénéficiaire effectif ultime.
 
-**VOP** — Verification of Payee. Vérification du nom du bénéficiaire SEPA. Déploiement progressif dans l’UE : obligatoire pour PSP zone euro à compter d’octobre 2025, et juillet 2027 pour PSP hors zone euro (règlement Instant Payments).
+**VOP** — Verification of Payee. Vérification du nom du bénéficiaire SEPA. Obligatoire pour PSP zone euro depuis octobre 2025, et à compter de juillet 2027 pour PSP hors zone euro (règlement Instant Payments).
 
 **WEP** — Words of Estimative Probability. Échelle de calibration de confiance.
 

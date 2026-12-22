@@ -41,7 +41,7 @@ Le BEC est un volet majeur de la fraude moderne. Pour la victime (PME, ETI, gran
 
 - Virement vers IBAN nouveau, montant inhabituel, libellé urgent.
 - Demandes en dehors des heures ouvrées.
-- Discrépance entre nom du bénéficiaire affiché et titulaire réel du compte (la **Verification of Payee** — VOP — devient progressivement obligatoire dans l’UE avec le règlement sur les paiements instantanés ; pour les PSP de la zone euro, l’échéance opérationnelle majeure est **octobre 2025** ; pour les PSP hors zone euro, **juillet 2027**. Au moment où l’analyste travaille, le déploiement effectif varie selon les PSP).
+- Discrépance entre nom du bénéficiaire affiché et titulaire réel du compte (la **Verification of Payee** — VOP — est obligatoire pour les PSP de la zone euro depuis le **9 octobre 2025**, avec le règlement sur les paiements instantanés ; elle le sera pour les PSP hors zone euro en **juillet 2027**).
 - Activité immédiate de fractionnement et de cashout sur le compte bénéficiaire.
 
 **En réaction** (essentielle, urgente) :

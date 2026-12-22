@@ -78,17 +78,19 @@ Schéma type (mixer historique type Helix, Bitcoin Fog) :
 
 **Août 2022** : OFAC sanctionne Tornado Cash. Justifications : usage massif par Lazarus et autres acteurs criminels, blanchiment de centaines de millions USD.
 
-**Implications** :
+**Implications, tant que la sanction a duré** :
 
 - Adresses smart contracts Tornado sur SDN list.
 - Interactions avec ces adresses depuis US persons = violation.
 - Multiple plateformes (DEX, frontend wallets) ont retiré l’accès.
 - Volume utilisateurs a chuté.
 
+**Mars 2025** : après une décision de justice défavorable, le Trésor américain [retire Tornado Cash de la liste](https://www.venable.com/insights/publications/2025/04/a-legal-whirlwind-settles-treasury-lifts-sanctions). Interagir avec les contrats n’est plus interdit en soi (détail au Ch.44).
+
 **Procès des développeurs** :
 
-- **Alexey Pertsev** : développeur Tornado, arrêté Pays-Bas août 2022. **Condamné mai 2024** à 5 ans 4 mois prison pour blanchiment.
-- **Roman Storm** : co-développeur, inculpé US août 2023. **Procès US 2024-2025** en cours, verdict attendu / partiellement rendu selon évolution.
+- **Alexey Pertsev** : développeur Tornado, arrêté Pays-Bas août 2022. **Condamné mai 2024** à 5 ans 4 mois prison pour blanchiment. Appel en cours.
+- **Roman Storm** : co-développeur, inculpé US août 2023. **Coupable en août 2025** d’un chef sur trois (transmission d’argent sans licence) ; [nouveau procès fixé au 26 avril 2027](https://decrypt.co/376577/roman-storms-tornado-cash-retrial-pushed-to-april-2027) sur les deux autres.
 - **Roman Semenov** : autre co-développeur, sanctionné OFAC 2023, en fuite.
 
 **Débat** : développeurs de logiciel open source vs responsabilité légale. Tornado est code immutable, fonctionne sans intervention. Les développeurs ont écrit le code mais ne le contrôlent plus. Question juridique structurante.
@@ -133,7 +135,7 @@ Bien que Tornado casse le lien direct, **analyse statistique** peut réduire l�
 
 **Sinbad.io** (sanctionné OFAC novembre 2023) : successeur d’autres mixers démantelés.
 
-**Samourai Wallet** (saisi avril 2024) : opérateurs Keonne Rodriguez et William Hill inculpés US.
+**Samourai Wallet** (saisi avril 2024) : opérateurs Keonne Rodriguez et William Hill condamnés aux US en novembre 2025 à 5 et 4 ans de prison.
 
 **Pour l’enquêteur** : démantèlements créent **opportunités d’analyse** post-saisie. Logs récupérés permettent dé-mixage rétroactif. Multiple cas où des fonds ransomware historiques ont été tracés grâce à logs Helix / Bitcoin Fog post-saisie.
 
@@ -157,7 +159,7 @@ Bien que Tornado casse le lien direct, **analyse statistique** peut réduire l�
 
 **Pre-sanctions août 2022** : Tornado Cash utilisé massivement, par Lazarus et nombreux autres acteurs. Volume mensuel : centaines de M USD.
 
-**Post-sanctions** : volume a chuté drastiquement. Mais Tornado **continue à fonctionner** (code immutable). Acteurs critiques (Lazarus) continuent à l’utiliser malgré sanctions, acceptant la pression sur off-ramps.
+**Post-sanctions** : volume a chuté drastiquement. Mais Tornado **continue à fonctionner** (code immutable). Acteurs critiques (Lazarus) ont continué à l’utiliser malgré les sanctions, acceptant la pression sur off-ramps. La sanction a été levée en mars 2025.
 
 **Migrations** : certains acteurs ont migré vers :
 
@@ -172,7 +174,7 @@ Bien que Tornado casse le lien direct, **analyse statistique** peut réduire l�
 
 **Côté plateforme** : Many DEX et frontends ont implémenté blocages des adresses Tornado post-sanctions.
 
-**Côté autorités** : poursuite des opérateurs (Pertsev, Storm), sanctions continues.
+**Côté autorités** : poursuite des opérateurs (Pertsev, Storm, fondateurs de Samourai), sanctions contre les services custodial (Sinbad, Blender.io).
 
 ## 31.10 Fil rouge — MIXSHADOW : analyse Tornado
 

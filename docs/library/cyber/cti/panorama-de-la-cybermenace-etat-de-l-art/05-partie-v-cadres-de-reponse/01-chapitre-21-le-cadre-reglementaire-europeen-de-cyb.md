@@ -15,7 +15,7 @@ La directive NIS2 (Network and Information Security 2) constitue le socle régle
 
 La distinction entre **entités essentielles** (soumises à un régime de supervision complet) et **entités importantes** (régime allégé) détermine le niveau d'obligations. L'article 21 impose des mesures de gestion des risques proportionnées et appropriées, couvrant : l'analyse des risques, la gestion des incidents, la continuité d'activité, la sécurité de la chaîne d'approvisionnement, la gestion des vulnérabilités, les pratiques de base en cyber-hygiène, l'utilisation de la cryptographie, la sécurité des ressources humaines, et les politiques de contrôle d'accès.
 
-La transposition dans les droits nationaux est en cours, avec des variations significatives entre États membres. L'ANSSI note que les réglementations françaises et européennes — NIS2 et le CRA — « permettent de définir et imposer des socles de mesures de sécurité et d'élever le niveau de maturité global de la Nation ».
+La transposition varie sensiblement d'un État membre à l'autre. En France, la [loi Résilience](https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-relatif-a-la-resilience-des-infrastructures-critiques-et-au-renforcement-de-la-cybersecurite.html) a été définitivement adoptée le 15 décembre 2026 ; sa promulgation et ses décrets restent à venir. L'ANSSI note que les réglementations françaises et européennes — NIS2 et le CRA — « permettent de définir et imposer des socles de mesures de sécurité et d'élever le niveau de maturité global de la Nation ».
 
 Pour le praticien, NIS2 fait du CTL un livrable quasi-obligatoire : la gestion des risques « tenant compte de l'état de l'art » suppose une connaissance actualisée du paysage de menace. Un RSSI qui ne dispose pas d'un CTL ne peut pas démontrer que ses mesures de sécurité sont proportionnées aux menaces réelles.
 
@@ -23,7 +23,7 @@ Pour le praticien, NIS2 fait du CTL un livrable quasi-obligatoire : la gestion d
 
 Le CRA, publié au Journal officiel en novembre 2024, est la première législation européenne imposant des exigences de cybersécurité pour les produits avec des éléments numériques tout au long de leur cycle de vie. L'ENISA note que le CRA « devrait avoir un impact significatif sur le développement, les opérations et le décommissionnement des systèmes spatiaux ». Le CRA est décrit par Microsoft comme potentiellement le « gold standard » mondial de la cybersécurité des produits, à l'instar de ce que le RGPD a été pour la protection des données.
 
-Les obligations incluent la sécurité par conception et par défaut, la gestion des vulnérabilités tout au long du cycle de vie, la notification des vulnérabilités activement exploitées, et la génération de SBOM (Software Bills of Materials). Pour les fabricants, cela implique une transformation des processus de développement et de maintenance.
+Les obligations incluent la sécurité par conception et par défaut, la gestion des vulnérabilités tout au long du cycle de vie, la notification des vulnérabilités activement exploitées, et la génération de SBOM (Software Bills of Materials). Le [signalement des vulnérabilités activement exploitées et des incidents graves](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) est obligatoire depuis le 11 septembre 2026 (alerte sous 24 h, notification sous 72 h) ; le reste s'applique au 11 décembre 2027. Pour les fabricants, cela implique une transformation des processus de développement et de maintenance.
 
 ## 21.3 — DORA : résilience du secteur financier
 

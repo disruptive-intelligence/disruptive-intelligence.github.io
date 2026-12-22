@@ -46,7 +46,7 @@ LSASS Memory                → sub-technique précise
 
 ![image 6.png](../../../../assets/modeles-d-analyse-de-la-menace-image-6.png)
 
-La matrice Enterprise possède **14 tactics** :
+La matrice Enterprise possède **15 tactics** depuis avril 2026 (14 avant : **Defense Evasion** a été scindée en deux) :
 
 |Tactic|Objectif|Exemple|
 |---|---|---|
@@ -56,7 +56,8 @@ La matrice Enterprise possède **14 tactics** :
 |**Execution**|Exécuter du code ou des commandes sur la cible.|PowerShell, macro Office, script|
 |**Persistence**|Maintenir l’accès malgré reboot/logout.|Scheduled Task, clé `Run`, service malveillant|
 |**Privilege Escalation**|Obtenir des privilèges plus élevés.|User → Administrator/SYSTEM via service mal configuré|
-|**Defense Evasion**|Contourner ou éviter les protections/détections.|Obfuscation, désactivation AV, suppression de logs|
+|**Stealth** (ex-Defense Evasion)|Se cacher, se fondre dans l’activité normale.|Obfuscation, masquerading, process injection|
+|**Defense Impairment** (ex-Defense Evasion)|Dégrader ou désactiver les protections/détections.|Désactivation AV, suppression de logs|
 |**Credential Access**|Récupérer des identifiants ou secrets.|Dump LSASS, SAM, Kerberos tickets|
 |**Discovery**|Cartographier et comprendre l’environnement compromis.|`whoami`, `hostname`, `ipconfig`, `net user`|
 |**Lateral Movement**|Se déplacer vers d’autres machines du réseau.|RDP, SMB, WinRM, PsExec|
@@ -159,7 +160,7 @@ Initial Access
   ↓
 Execution
   ↓
-Persistence / PrivEsc / Defense Evasion
+Persistence / PrivEsc / Stealth / Defense Impairment
   ↓
 Credential Access / Discovery
   ↓

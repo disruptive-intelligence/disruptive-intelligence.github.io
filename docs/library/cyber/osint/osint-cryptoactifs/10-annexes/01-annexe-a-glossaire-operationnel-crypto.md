@@ -187,7 +187,7 @@ up:
 
 **Tor**. Réseau d’anonymisation web (cf cours Dark Web).
 
-**Tornado Cash**. Mixer décentralisé Ethereum sanctionné OFAC août 2022.
+**Tornado Cash**. Mixer décentralisé Ethereum, sanctionné par l’OFAC d’août 2022 à mars 2025.
 
 **TRACFIN**. Cellule française de renseignement financier.
 

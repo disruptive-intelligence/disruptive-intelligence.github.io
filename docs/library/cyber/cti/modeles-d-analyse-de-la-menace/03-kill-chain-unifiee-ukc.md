@@ -50,6 +50,7 @@ Obtenir premier point d’entrée dans la cible
 
 - Techniques pour **éviter la détection** par les antivirus, EDR, ou IDS.
 - Exemples : obfuscation, chiffrement, timestomping, désactivation de logs.
+- Depuis [avril 2026 (v19)](https://attack.mitre.org/resources/updates/updates-april-2026/), ATT&CK scinde cette tactique en deux : **Stealth** (TA0005), se cacher, et **Defense Impairment** (TA0112), dégrader ou désactiver les protections.
 
 ### 7️⃣ Command & Control (TA0011)
 

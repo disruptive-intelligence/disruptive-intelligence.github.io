@@ -63,7 +63,7 @@ Ces frameworks sont complémentaires avec MITRE ATT&CK. La Kill Chain donne la v
 
 ## 3.6 — L'EUVD : un nouvel outil de coordination pan-européen (2025)
 
-L'European Union Vulnerability Database (EUVD), lancée en 2025, est un nouvel outil de coordination pan-européen pour la gestion des vulnérabilités. Complémentaire du catalogue KEV (Known Exploited Vulnerabilities) de la CISA américaine et du système CVE du NIST, l'EUVD vise à fournir une perspective européenne sur les vulnérabilités exploitées, en intégrant les signalements des CERT nationaux européens et les obligations de notification prévues par NIS2 et le CRA.
+L'European Union Vulnerability Database (EUVD), lancée en 2025, est un nouvel outil de coordination pan-européen pour la gestion des vulnérabilités. Complémentaire du catalogue KEV (Known Exploited Vulnerabilities) de la CISA américaine et du système CVE, opéré par MITRE et financé par la CISA, l'EUVD vise à fournir une perspective européenne sur les vulnérabilités exploitées, en intégrant les signalements des CERT nationaux européens et les obligations de notification prévues par NIS2 et le CRA.
 
 Pour le praticien, l'EUVD s'inscrit dans un écosystème de gestion des vulnérabilités qui inclut : le CVE (identification), le CVSS (scoring de sévérité), l'EPSS (probabilité d'exploitation), le KEV CISA (confirmation d'exploitation active), et désormais l'EUVD (perspective européenne). L'articulation entre ces outils est un enjeu opérationnel : prioriser les vulnérabilités en combinant leur sévérité technique (CVSS), leur probabilité d'exploitation (EPSS) et leur exploitation confirmée (KEV/EUVD) est significativement plus efficace qu'un simple classement par score CVSS.
 

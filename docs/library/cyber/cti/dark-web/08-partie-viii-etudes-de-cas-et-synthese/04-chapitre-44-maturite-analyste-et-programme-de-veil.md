@@ -161,7 +161,7 @@ L'écosystème dark web change vite — un programme statique se déclassait. É
 
 **IA offensive et défensive**. Évolution rapide. Veille sur outils, formations équipe.
 
-**Réglementaire**. NIS 2 transposée 2024-2025, AI Act, Cyber Resilience Act, DORA. Implications pour le programme.
+**Réglementaire**. NIS 2 (loi française adoptée en décembre 2026, décrets à venir), AI Act, Cyber Resilience Act, DORA. Implications pour le programme.
 
 **Géopolitique**. Tensions Russie-Occident, Chine-Taiwan, Moyen-Orient — affectent l'activité dark web. Veille géopolitique parallèle.
 

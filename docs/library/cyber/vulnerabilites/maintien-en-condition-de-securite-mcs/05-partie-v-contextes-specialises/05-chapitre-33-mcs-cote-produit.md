@@ -85,9 +85,9 @@ Dans les deux cas, l'important n'est pas l'identifiant mais **l'avis** : un iden
 
 ## 33.5 ⚖️ ⏱ Les obligations de signalement
 
-*Bloc périssable, vérifié le 30/07/2026.*
+*Bloc périssable, vérifié le 22/12/2026.*
 
-Le règlement européen sur la cyberrésilience impose aux fabricants de produits comportant des éléments numériques des obligations de signalement — **article 14 du règlement** — applicables **à compter du 11 septembre 2026**, soit, à la date de vérification de ce bloc, une échéance encore à venir.
+Le règlement européen sur la cyberrésilience impose aux fabricants de produits comportant des éléments numériques des obligations de signalement — **article 14 du règlement** — applicables **depuis le 11 septembre 2026**.
 
 **Deux déclencheurs seulement**, et il faut les connaître précisément car ils sont plus étroits qu'on ne le croit :
 

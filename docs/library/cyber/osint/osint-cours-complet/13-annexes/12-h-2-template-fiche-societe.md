@@ -1159,9 +1159,9 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 
 #### N.1 — LLMs commerciaux cloud
 
-**Claude (Anthropic).** Modèles : Claude Opus 4.7, Claude Sonnet 4.6, Claude Haiku 4.5. Forces : raisonnement structuré, capacités d'instruction precise, multimodal (texte + image), sécurité. Usages OSINT : analyse de corpus, extraction d'entités, raisonnement ACH-style, vérification de cohérence. Tarification : freemium / abonnement / API. Niveau OPSEC : standard cloud (sensible à enquêtes confidentielles).
+**Claude (Anthropic).** Gammes Opus, Sonnet et Haiku, du plus puissant au plus rapide. Forces : raisonnement structuré, capacités d'instruction precise, multimodal (texte + image), sécurité. Usages OSINT : analyse de corpus, extraction d'entités, raisonnement ACH-style, vérification de cohérence. Tarification : freemium / abonnement / API. Niveau OPSEC : standard cloud (sensible à enquêtes confidentielles).
 
-**ChatGPT / GPT-4 / o-series (OpenAI).** Multimodal très mature, écosystème riche. Usages OSINT : tous standards + génération de code. API mature.
+**ChatGPT (OpenAI).** Multimodal très mature, écosystème riche. Usages OSINT : tous standards + génération de code. API mature.
 
 **Gemini (Google).** Multimodal natif, intégration Google Search, contexte long (jusqu'à 1M tokens). Usages OSINT : analyse de très longs corpus.
 
@@ -1192,7 +1192,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 
 #### N.3 — LLMs multimodaux (vision)
 
-**GPT-4V (OpenAI).** Standard mature multimodal.
+**GPT (OpenAI).** Standard mature multimodal.
 
 **Claude (avec vision).** Capacités équivalentes en analyse d'images.
 
@@ -1334,7 +1334,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 
 **Pour cabinet moyen.**
 
-- Mix LLMs locaux + Claude / GPT-4 abonnements.
+- Mix LLMs locaux + abonnements Claude / ChatGPT.
 - Outils standards payants (Pappers Pro, OpenCorporates, DomainTools).
 - Détection IA payante (Sensity si volume).
 - Maltego.

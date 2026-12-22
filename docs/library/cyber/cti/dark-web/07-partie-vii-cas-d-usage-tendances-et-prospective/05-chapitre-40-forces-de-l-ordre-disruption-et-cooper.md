@@ -65,7 +65,9 @@ Ce chapitre couvre l'autre face — comment les autorités luttent contre l'éco
 
 **Kidflix (mars 2025)**. Plateforme CSAM, coordination internationale, arrestations.
 
-**Saisies BreachForums multiples** (mars 2023, juillet 2024, autres). Pompompurin arrêté, Baphomet arrêté ensuite, ShinyHunters reprend opération, nouvelles actions.
+**Saisies BreachForums multiples** (mars 2023, mai 2024, octobre 2025). Pompompurin arrêté, arrestation de Baphomet annoncée ensuite, ShinyHunters reprend l'opération, quatre administrateurs présumés arrêtés en France en juin 2025.
+
+**XSS (juillet 2025) et RAMP (janvier 2026)**. Administrateur présumé d'XSS arrêté à Kiev, domaine saisi ; RAMP saisi par le FBI.
 
 **Pavel Durov (août 2024)**. Arrestation en France. Inculpation pour complicité dans diffusion de contenus illicites via Telegram. Impact massif sur Telegram (durcissement modération, coopération accrue avec autorités). Procédure ouverte, en cours.
 
@@ -109,7 +111,7 @@ Plutôt que viser élimination (impossible), la doctrine occidentale émergente 
 
 **Augmentation des coûts opérationnels** : forces les acteurs à investir plus en OPSEC, infrastructure résiliente, fragmentation. Réduit ROI criminel.
 
-**Réduction des espaces sûrs** : sanctions ciblées (Tornado Cash, Garantex, Bitzlato, Suex), coopération sur juridictions précédemment permissives.
+**Réduction des espaces sûrs** : sanctions ciblées (Garantex, Bitzlato, Suex ; Tornado Cash de 2022 à 2025), coopération sur juridictions précédemment permissives.
 
 **Dissuasion par publicité** : grandes opérations communiquées créent doute chez acteurs, démontrent capacités.
 

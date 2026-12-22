@@ -57,7 +57,7 @@ Le **CoinJoin** est une technique d’anonymisation Bitcoin différente des mixe
 - Mais cycles répétés pour augmenter anonymat cumulatif.
 - Coordinator distinct.
 
-**Saisie avril 2024** : opération US, fondateurs Keonne Rodriguez et William Lonergan Hill inculpés. Infrastructure saisie. Whirlpool stoppé.
+**Saisie avril 2024** : opération US, fondateurs Keonne Rodriguez et William Lonergan Hill inculpés. Infrastructure saisie. Whirlpool stoppé. Les deux fondateurs ont plaidé coupable de complot de transmission d’argent sans licence et ont été condamnés en novembre 2025 à 5 et 4 ans de prison.
 
 **Implications** :
 
@@ -97,7 +97,7 @@ Le **CoinJoin** est une technique d’anonymisation Bitcoin différente des mixe
 |Anonymat     |Modéré                                   |Variable                                                                                  |
 |Logs         |Coordinator a logs (Wasabi)              |Variable                                                                                  |
 |Légalité     |Moins claire mais usage légitime fréquent|Plus contestée                                                                            |
-|Démantèlement|Wasabi continue, Samourai saisi          |Multiple démantèlements (Helix, BitcoinFog, ChipMixer, Tornado sanctionné)                |
+|Démantèlement|Coordinateur principal de Wasabi fermé, Samourai saisi|Multiple démantèlements (Helix, BitcoinFog, ChipMixer) ; Tornado sanctionné de 2022 à 2025|
 
 ## 32.7 Méthode d’enquête face à CoinJoin
 
@@ -115,7 +115,7 @@ Le **CoinJoin** est une technique d’anonymisation Bitcoin différente des mixe
 
 **Saisie Samourai (avril 2024)** : impact majeur. Samourai était populaire. Migration vers Wasabi ou autres alternatives.
 
-**Wasabi** : continue, mais sous pression. Coordinator en juridiction permissive pour minimiser risque. Updates régulières.
+**Wasabi** : le portefeuille continue, mais son éditeur, zkSNACKs, a [fermé son coordinateur CoinJoin le 1er juin 2024](https://blog.wasabiwallet.io/zksnacks-is-discontinuing-its-coinjoin-coordination-service-1st-of-june/). Des coordinateurs tiers, plus petits, ont pris le relais.
 
 **Joinmarket** : alternative décentralisée (pas de coordinator central), moins user-friendly mais plus résiliente.
 

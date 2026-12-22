@@ -71,7 +71,7 @@ Les plateformes maintiennent des bases de données d'adresses **labellisées** �
 - **Darknet markets** : adresses actuelles et historiques de Hydra, AlphaBay, Silk Road, etc.
 - **Ransomware groups** : adresses de collecte de LockBit, Conti, ALPHV, Black Basta, etc.
 - **Scammers** : adresses documentées comme impliquées dans fraudes.
-- **Sanctionnés OFAC** : Tornado Cash, Garantex, Suex, multiple adresses individuelles.
+- **Sanctionnés OFAC** : Garantex, Suex, multiple adresses individuelles (Tornado Cash de 2022 à mars 2025).
 - **Criminels identifiés** : adresses liées à individus inculpés publiquement.
 
 Ces labels alimentent l'analyse. Si une adresse suspecte envoie des fonds à une adresse labellisée « Binance hot wallet », on sait que les fonds sont transités par Binance — potentiel point de requête légale pour KYC.
@@ -104,9 +104,9 @@ Quelques cas emblématiques montrent l'efficacité du traçage.
 
 **Chipmixer (mars 2023)**. Saisie du mixer, avec 46 000 BTC (~2,73 Mrd EUR à l'époque) saisis ou traçables.
 
-**Samourai Wallet (avril 2024)**. Fondateurs (Keonne Rodriguez et William Hill) inculpés, infrastructure saisie.
+**Samourai Wallet (avril 2024)**. Fondateurs (Keonne Rodriguez et William Hill) inculpés, infrastructure saisie. Condamnés en novembre 2025 à 5 et 4 ans de prison pour transmission d'argent sans licence.
 
-**Tornado Cash**. Sanctionné par OFAC (août 2022). Multiple inculpations des développeurs : Alexey Pertsev (Pays-Bas, condamné mai 2024), Roman Storm (US, procès en cours).
+**Tornado Cash**. Sanctionné par OFAC (août 2022), retiré de la liste en mars 2025. Multiple inculpations des développeurs : Alexey Pertsev (Pays-Bas, condamné mai 2024, appel en cours), Roman Storm (US, coupable d'un chef sur trois en août 2025, nouveau procès fixé à avril 2027).
 
 **Suex, Garantex, Bitzlato** : exchanges non-KYC ou à KYC faible sanctionnés par OFAC pour facilitation de blanchiment criminel.
 

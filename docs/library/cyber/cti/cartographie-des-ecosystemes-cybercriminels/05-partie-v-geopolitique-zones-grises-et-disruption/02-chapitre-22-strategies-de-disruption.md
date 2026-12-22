@@ -23,7 +23,7 @@ L'efficacité de la disruption technique dépend de la centralisation de l'écos
 
 ## 22.3 Disruption financière
 
-La disruption financière vise les flux de valeur. La saisie de wallets crypto (le FBI a récupéré environ 2,3 millions de dollars de la rançon Colonial Pipeline en 2021), les sanctions contre les services de mixing (Tornado Cash sanctionné par l'OFAC en 2022, Chipmixer saisi en 2023, Sinbad saisi en 2023), les sanctions contre les exchanges non coopératifs, le gel des comptes des sociétés écrans, et le ciblage des réseaux de mules sont les principales tactiques.
+La disruption financière vise les flux de valeur. La saisie de wallets crypto (le FBI a récupéré environ 2,3 millions de dollars de la rançon Colonial Pipeline en 2021), les sanctions contre les services de mixing (Tornado Cash sanctionné par l'OFAC de 2022 à 2025, Chipmixer saisi en 2023, Sinbad saisi en 2023), les sanctions contre les exchanges non coopératifs, le gel des comptes des sociétés écrans, et le ciblage des réseaux de mules sont les principales tactiques.
 
 ## 22.4 Disruption humaine
 

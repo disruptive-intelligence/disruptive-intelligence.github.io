@@ -2,7 +2,7 @@
 title: Mises à jour Windows et WSUS
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Mises à jour Windows et WSUS.md
 format: cours
-revue: '2026-11-03'
+revue: '2026-12-22'
 ---
 
 Tous les termes qu'on croise en gestion des correctifs Microsoft, ce qu'ils désignent, comment les pièces
@@ -57,7 +57,7 @@ winver          # la fenêtre « À propos de Windows »
 | **24H2** | **26100** | nouveau socle (« Germanium »), le même que Windows Server 2025 |
 | **25H2** | **26200** | 24H2 + enablement package : **mêmes cumulatives** |
 | 26H1 | 28000 | réservée aux nouveaux PC (puces Arm récentes), pas une mise à jour des PC existants |
-| 26H2 | 26300 | en *Release Preview* depuis fin août 2026, par enablement package depuis 24H2 / 25H2 : vérifie son statut sur *Windows release health* |
+| **26H2** | **26300** | publiée le 29 septembre 2026 : 24H2 / 25H2 + enablement package |
 
 **Enablement package** (*eKB*) : tout petit paquet (quelques centaines de Ko) qui **active** des fonctions déjà
 présentes, en sommeil, dans les cumulatives de la version précédente. Un seul redémarrage, et la version change

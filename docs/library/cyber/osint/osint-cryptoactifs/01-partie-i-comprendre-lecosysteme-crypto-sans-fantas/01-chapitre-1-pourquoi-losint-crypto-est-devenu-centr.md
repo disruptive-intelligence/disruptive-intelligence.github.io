@@ -107,7 +107,7 @@ L’écosystème crypto et son investigation ont profondément évolué.
 
 **Essor des stablecoins**. USDT et USDC sont devenus la **monnaie de transaction** de pans entiers de l’écosystème, légitime comme illicite. Le FATF souligne en 2024-2025 que les stablecoins représentent une part majeure des volumes on-chain et une fraction significative des flux illicites observables. TRON est devenu la blockchain dominante pour les flux USDT illicites en volume.
 
-**Pression réglementaire**. MiCA en UE (entrée en vigueur 2024), Travel Rule étendue, sanctions OFAC ciblant des entités crypto (Tornado Cash août 2022, Garantex, Suex, Bitzlato), durcissement KYC sur les exchanges centralisés. L’écosystème devient progressivement **moins anonyme** par couche réglementaire.
+**Pression réglementaire**. MiCA en UE (entrée en vigueur 2024), Travel Rule étendue, sanctions OFAC ciblant des entités crypto (Garantex, Suex, Bitzlato, et Tornado Cash d’août 2022 à mars 2025), durcissement KYC sur les exchanges centralisés. L’écosystème devient progressivement **moins anonyme** par couche réglementaire.
 
 **Intégration IA**. Les outils de blockchain intelligence intègrent du ML pour détection de patterns, automatisation d’attribution, scoring de risque. Côté criminel, l’IA assiste la création de faux profils (pig butchering automatisé), le contournement de KYC.
 

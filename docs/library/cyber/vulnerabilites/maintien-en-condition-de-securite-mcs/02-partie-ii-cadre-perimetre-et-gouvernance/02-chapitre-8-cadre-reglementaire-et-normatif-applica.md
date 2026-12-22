@@ -17,15 +17,15 @@ Ce chapitre n'a pas vocation à faire de vous un juriste. Il répond à trois qu
 
 **Ce dont il s'agit.** La directive européenne dite NIS2 élargit considérablement le périmètre des organisations soumises à des obligations de cybersécurité, par rapport au dispositif précédent. Elle introduit deux catégories — **entités essentielles** et **entités importantes** — définies par secteur d'activité et par taille, avec des régimes de contrôle différents : supervision *a priori* pour les premières, contrôle *a posteriori* sur signalement pour les secondes. Les sanctions prévues sont significatives et la responsabilité des dirigeants est explicitement engagée.
 
-Pour une entreprise privée, les obligations opérationnelles sont principalement mises en œuvre par le droit national de transposition. Le statut exact et les effets d'une directive non transposée dans les délais doivent être vérifiés dans chaque juridiction concernée — ce cours retient la lecture pratique : tant que le texte national n'est pas publié, les obligations opposables restent celles du droit existant.
+Pour une entreprise privée, les obligations opérationnelles sont principalement mises en œuvre par le droit national de transposition. Le statut exact et les effets d'une directive non transposée dans les délais doivent être vérifiés dans chaque juridiction concernée — ce cours retient la lecture pratique : tant que le texte national n'est pas en vigueur, les obligations opposables restent celles du droit existant.
 
-⏱ **ÉTAT DE L'ART — le statut en France au 30/07/2026**
-Le véhicule législatif français de transposition — le projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité, couramment appelé « loi Résilience » — **n'était pas promulgué** à cette date ; le dossier législatif restait ouvert. Le calendrier de transposition européen était donc largement dépassé.
-📎 [S-01] [S-02] — directive et dossier législatif public, consultés le 30/07/2026.
+⏱ **ÉTAT DE L'ART — le statut en France au 22/12/2026**
+Le véhicule législatif français de transposition — le projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité, couramment appelé « loi Résilience » — a été **définitivement adopté le 15 décembre 2026** ([Sénat](https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-relatif-a-la-resilience-des-infrastructures-critiques-et-au-renforcement-de-la-cybersecurite.html)). À cette date de vérification, sa promulgation n'était pas constatée, et une trentaine de décrets d'application restent à paraître ([Dastra](https://www.dastra.eu/fr/blog/loi-resilience-nis2-adoptee/62234)). La directive devait être transposée pour le 17 octobre 2024.
+📎 [S-01] [S-02] — directive et dossier législatif public, consultés le 22/12/2026.
 
-**Ce que cela change pour votre programme de MCS — et c'est le point important du chapitre.** L'absence de texte national applicable ne suspend rien, pour trois raisons :
+**Ce que cela change pour votre programme de MCS — et c'est le point important du chapitre.** L'attente de la promulgation et des décrets ne suspend rien, pour trois raisons :
 
-1. Les délais de mise en conformité, une fois le texte publié, sont courts au regard du temps nécessaire pour construire un inventaire fiable et une propriété d'actif. Une organisation qui attend le texte pour commencer aura déjà perdu.
+1. Les délais de mise en conformité, une fois les textes publiés, sont courts au regard du temps nécessaire pour construire un inventaire fiable et une propriété d'actif. Une organisation qui attend le texte pour commencer aura déjà perdu.
 2. Vos **clients** vous imposeront des exigences avant le régulateur. Une entité soumise doit maîtriser sa chaîne de sous-traitance : les questionnaires arrivent donc en amont de la loi, et ils arrivent déjà.
 3. Les mesures attendues sont, dans leur substance, celles que ce cours décrit — inventaire, gestion des vulnérabilités, gestion des correctifs, maîtrise de la chaîne d'approvisionnement, gestion des incidents. Elles sont utiles indépendamment du texte qui les rendra obligatoires.
 
@@ -61,7 +61,7 @@ Menez dès maintenant une analyse d'écart objectif par objectif, avec trois col
 |---|---|---|
 | Entrée en vigueur | 10 décembre 2024 | Le règlement existe, l'essentiel des obligations est différé |
 | Chapitre relatif aux organismes d'évaluation de la conformité | 11 juin 2026 | Mise en place du dispositif d'évaluation |
-| **Obligations de signalement** | **À compter du 11 septembre 2026** | Vulnérabilités activement exploitées et incidents graves |
+| **Obligations de signalement** | **Depuis le 11 septembre 2026** | Vulnérabilités activement exploitées et incidents graves |
 | Application générale | 11 décembre 2027 | Exigences essentielles de sécurité, marquage, documentation |
 
 **Les délais de signalement, formulés précisément** — c'est le point le plus souvent mal restitué :
@@ -73,7 +73,7 @@ Menez dès maintenant une analyse d'écart objectif par objectif, avec trois col
 | **≤ 14 jours** | Rapport final, pour une **vulnérabilité activement exploitée** | **La mise à disposition d'une mesure corrective ou d'atténuation** — et non la découverte |
 | **≤ 1 mois** | Rapport final, pour un **incident grave** | La notification initiale |
 
-Le signalement s'effectue via une plateforme unique de déclaration au niveau européen, avec routage vers le CSIRT compétent.
+Le signalement s'effectue via une [plateforme unique de déclaration](https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched) gérée par l'ENISA, ouverte depuis le 11 septembre 2026, avec routage vers le CSIRT compétent.
 
 ⚠️ **PIÈGE — croire qu'il s'agit d'une obligation de paperasse**
 Un délai de 24 heures pour l'alerte précoce n'est pas un problème de formulaire : c'est une **exigence de capacité organisationnelle**. Pour le tenir, il faut être capable de détecter qu'une vulnérabilité de son produit est activement exploitée chez des clients, de qualifier le périmètre affecté rapidement, et de disposer d'une chaîne de décision pré-autorisée — y compris un week-end d'août. Cette capacité se construit en mois, pas en jours. Le chapitre 33 en fait un module complet.

@@ -140,7 +140,7 @@ L'expression « augmented analyst » désigne la posture 2026 : analyste **augme
 
 **Claude (Anthropic).** Forces : raisonnement structuré, instructions précises, sécurité.
 
-**ChatGPT / GPT-4 / o-series (OpenAI).** Forces : multimodal mature, écosystème, code.
+**ChatGPT (OpenAI).** Forces : multimodal mature, écosystème, code.
 
 **Gemini (Google).** Forces : multimodal, intégration Google search, contexte long.
 
@@ -150,7 +150,7 @@ L'expression « augmented analyst » désigne la posture 2026 : analyste **augme
 
 **Qwen (Alibaba).** Forces : multilingue chinois fort, open source.
 
-**Choix selon usage.** Pas de modèle universel optimal. Pour OPSEC, LLMs locaux (Ch.65). Pour multimodal complexe, GPT-4V ou Claude. Pour souveraineté EU, Mistral.
+**Choix selon usage.** Pas de modèle universel optimal. Pour OPSEC, LLMs locaux (Ch.65). Pour multimodal complexe, GPT, Claude ou Gemini. Pour souveraineté EU, Mistral.
 
 ## 60.9 Évolution rapide
 

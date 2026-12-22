@@ -13,9 +13,9 @@ up:
 
 | Texte | Qui est concerné | Exigence MCS principale | Preuve attendue | Statut au 30/07/2026 |
 |---|---|---|---|---|
-| **NIS2** (directive UE) | Entités essentielles et importantes, par secteur et taille | Gestion des risques, dont vulnérabilités et correctifs | Politique, inventaire, mesure, incidents | Transposition française **non promulguée** ; dossier législatif ouvert |
+| **NIS2** (directive UE) | Entités essentielles et importantes, par secteur et taille | Gestion des risques, dont vulnérabilités et correctifs | Politique, inventaire, mesure, incidents | Loi Résilience **définitivement adoptée le 15/12/2026** ; promulgation et décrets à venir (vérifié le 22/12/2026) |
 | **ReCyF** (ANSSI) | Entités visées par la transposition | Une vingtaine d'objectifs, avec moyens acceptables de conformité et proportionnalité | Analyse d'écart, preuve par objectif | **Version de travail** du 17/03/2026 — non opposable |
-| **Cyber Resilience Act** — règlement (UE) 2024/2847 | **Fabricants** de produits à éléments numériques (voir aussi importateurs, distributeurs, art. 19-20) | **Art. 13** : gestion des vulnérabilités, période de support, inventaire des composants · **Art. 14** : signalement · **Art. 16** : plateforme unique · **Art. 69** : régime transitoire | Documentation technique, avis publiés, notifications via la plateforme | En vigueur (10/12/2024) · chapitre relatif aux organismes d'évaluation depuis le 11/06/2026 · **art. 14 à compter du 11/09/2026** · application générale au 11/12/2027 [S-04] [S-05] [S-06] |
+| **Cyber Resilience Act** — règlement (UE) 2024/2847 | **Fabricants** de produits à éléments numériques (voir aussi importateurs, distributeurs, art. 19-20) | **Art. 13** : gestion des vulnérabilités, période de support, inventaire des composants · **Art. 14** : signalement · **Art. 16** : plateforme unique · **Art. 69** : régime transitoire | Documentation technique, avis publiés, notifications via la plateforme | En vigueur (10/12/2024) · chapitre relatif aux organismes d'évaluation depuis le 11/06/2026 · **art. 14 applicable depuis le 11/09/2026** · application générale au 11/12/2027 [S-04] [S-05] [S-06] |
 | **ISO/IEC 27001 / 27002** | Volontaire, souvent exigé par les clients | Gestion des vulnérabilités techniques, des configurations, des changements | Processus documenté + preuve d'application sur échantillon | Version 2022 en vigueur |
 | **IEC 62443** | Systèmes industriels : exploitants, intégrateurs, fabricants | Gestion des correctifs adaptée au contexte industriel, zones et conduits | Plan de MCS industriel, répartition des rôles | Série en vigueur |
 | **Hébergement de données de santé** | Hébergeurs, et clients par ricochet | Maintien et traçabilité, obligations contractuelles | Certification, rapports | En vigueur |
@@ -25,7 +25,7 @@ up:
 | **RGPD art. 32** | Tout responsable de traitement | Mesures appropriées à l'état de l'art | Traçabilité des décisions et des écarts | En vigueur |
 | **BOD 26-04 (CISA)** | **Agences civiles fédérales américaines uniquement** | Priorisation par le risque, délais différenciés | — | Publiée le 10/06/2026. **Modèle méthodologique, aucune obligation en Europe** |
 
-**Ce qui reste incertain au 30/07/2026** : le calendrier de promulgation du texte français de transposition · la version définitive du ReCyF et l'éventuelle évolution de ses objectifs · les modalités pratiques d'exercice des obligations de signalement produit.
+**Ce qui reste incertain au 22/12/2026** : la date de promulgation de la loi Résilience et le calendrier de ses décrets · la version définitive du ReCyF et l'éventuelle évolution de ses objectifs.
 
 ---
 

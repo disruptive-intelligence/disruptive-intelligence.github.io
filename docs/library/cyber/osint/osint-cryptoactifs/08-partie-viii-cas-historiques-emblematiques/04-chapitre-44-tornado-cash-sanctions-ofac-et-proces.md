@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-**Tornado Cash** est le cas emblématique de **conflit entre code open source et responsabilité légale**. Sanctions OFAC, démantèlement partiel, procès des développeurs — débat juridique en cours.
+**Tornado Cash** est le cas emblématique de **conflit entre code open source et responsabilité légale**. Sanctions OFAC annulées puis levées, procès des développeurs — débat juridique en cours.
 
 ## 44.1 Le contexte
 
@@ -31,7 +31,7 @@ up:
 - Usage massif par Lazarus (incluant Ronin, Ch.43).
 - Usage par autres acteurs ransomware et fraude.
 
-**Sanctions** :
+**Sanctions (en vigueur jusqu’en mars 2025)** :
 
 - Adresses smart contracts Tornado Cash placées sur SDN list.
 - Toute interaction par US persons interdite.
@@ -41,14 +41,14 @@ up:
 
 - Communauté privacy : réaction forte. Paradigme de **« les développeurs ne sont pas responsables des usages »**.
 - Civil liberties orgs (EFF, Coin Center) attaquent en justice.
-- Multi-application : Coinbase finance partiellement le procès Coin Center vs OFAC.
+- Coinbase finance un second recours, porté par des utilisateurs de Tornado Cash (Van Loon v. Treasury).
 
-**Coin Center vs OFAC** :
+**La contestation en justice** :
 
 - Argument : OFAC outrepasse son mandat en sanctionnant un smart contract immutable (vs une personne / entité).
-- Procès en cours 2023-2024-2025.
-- Premiers verdicts : partiellement favorables aux plaintifs (un juge a noté que les smart contracts immutables ne peuvent pas être « personnes » sanctionnables au sens classique).
-- Évolution complexe, à suivre.
+- **26 novembre 2024** : la cour d’appel fédérale du 5e circuit donne raison aux utilisateurs. Un smart contract immutable n’appartient à personne : ce n’est pas un « bien » que l’OFAC peut bloquer.
+- **21 mars 2025** : le Trésor [lève la sanction](https://www.venable.com/insights/publications/2025/04/a-legal-whirlwind-settles-treasury-lifts-sanctions) et retire les adresses de la SDN list.
+- La décision vise les contrats immutables, pas les mixers en général : un service custodial reste sanctionnable.
 
 ## 44.3 Inculpation et procès Pertsev
 
@@ -69,7 +69,7 @@ up:
 
 - Premier verdict significatif sur responsabilité de développeur de mixer.
 - Précédent juridique majeur EU.
-- Appel en cours.
+- Appel en cours : aucun arrêt connu fin 2026.
 
 ## 44.4 Inculpation Storm aux US
 
@@ -79,12 +79,12 @@ up:
 
 **Arrestation** : Storm arrêté août 2023.
 
-**Procès US — 2024-2025** :
+**Procès US — été 2025** :
 
-- Procès initialement programmé septembre 2024.
-- Reporté à plusieurs reprises.
-- Procès tenu finalement 2025 selon évolution.
-- **Verdict** : à confirmer selon évolution. Au moment de rédaction (2026), procédures en cours / partiellement résolues.
+- Procès initialement programmé septembre 2024, reporté à plusieurs reprises.
+- **Verdict, août 2025** : coupable de complot en vue d’exploiter une activité de transmission d’argent sans licence.
+- Pas d’accord du jury sur les deux autres chefs : blanchiment et violation de sanctions.
+- **Suite** : [nouveau procès fixé au 26 avril 2027](https://decrypt.co/376577/roman-storms-tornado-cash-retrial-pushed-to-april-2027) sur ces deux chefs. Sa demande d’acquittement n’était pas tranchée fin août 2026.
 
 **Roman Semenov** : autre développeur, sanctionné OFAC août 2023, en fuite (juridiction non révélée publiquement).
 
@@ -94,7 +94,7 @@ up:
 
 **Acteurs contournant** :
 
-- Lazarus continue à utiliser Tornado malgré sanctions.
+- Lazarus a continué à utiliser Tornado malgré les sanctions.
 - Autres acteurs criminels conscients du risque.
 
 **Migrations** :
@@ -110,7 +110,7 @@ up:
 **Pour l’industrie crypto** :
 
 - **Développeurs peuvent être tenus responsables** dans certaines juridictions.
-- **Code immutable n’est pas immunité légale**.
+- **Code immutable n’est pas immunité légale** : le contrat n’est plus sanctionné, mais ses développeurs restent poursuivis.
 - Distinction floue entre « outils neutres » et « facilitations volontaires ».
 
 **Pour les utilisateurs** :
@@ -120,7 +120,8 @@ up:
 
 **Pour les enquêteurs** :
 
-- **Tornado Cash post-sanctions** : moins de volume, mais acteurs criminels qui continuent sont **identifiables comme criminels** (interaction avec sanctions = signal fort).
+- **Entre août 2022 et mars 2025** : moins de volume, et une interaction avec un service sanctionné était un signal fort.
+- **Depuis mars 2025** : un passage par Tornado Cash reste un signal de risque à documenter, mais ne prouve plus à lui seul une violation de sanctions. Toujours dater l’interaction.
 - **Multiplications de mixers** rend tracking plus complexe mais aussi chaque service plus exposé.
 
 ## 44.7 Pour l’analyste

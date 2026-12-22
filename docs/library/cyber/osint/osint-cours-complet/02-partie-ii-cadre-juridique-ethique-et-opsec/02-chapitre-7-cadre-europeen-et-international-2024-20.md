@@ -131,7 +131,7 @@ Certaines juridictions présentent des risques particuliers pour l'OSINT.
 
 ## 7.10 MiCA et Travel Rule (cadre crypto)
 
-Le règlement **MiCA** (Markets in Crypto-Assets, applicable progressivement depuis 2024) impose un cadre prudentiel aux **VASPs** (Virtual Asset Service Providers) dans l'UE. Implications OSINT : meilleure visibilité des exchanges régulés, durcissement KYC, traçabilité accrue.
+Le règlement **MiCA** (Markets in Crypto-Assets, applicable progressivement depuis 2024, période transitoire close le 1er juillet 2026) impose un cadre prudentiel aux **VASPs** (Virtual Asset Service Providers) dans l'UE. Implications OSINT : meilleure visibilité des exchanges régulés, durcissement KYC, traçabilité accrue.
 
 La **Travel Rule** (FATF Recommendation 16, transposée en UE) impose que les VASPs échangent des informations sur l'émetteur et le destinataire pour les transferts crypto au-dessus de certains seuils. Implications OSINT : exchanges régulés disposent de plus d'informations sur leurs utilisateurs, ce qui peut être mobilisé en réquisition judiciaire.
 
@@ -143,7 +143,7 @@ La **Travel Rule** (FATF Recommendation 16, transposée en UE) impose que les VA
 |---|---|---|---|
 | RGPD | UE | 2018 | Cadre principal collecte données personnelles |
 | DSA | UE | 2024 | Transparence plateformes, accès chercheurs |
-| AI Act | UE | 2024-2027 | Encadrement IA, marquage contenus, restriction reconnaissance faciale |
+| AI Act | UE | 2025-2028 | Encadrement IA, marquage contenus, restriction reconnaissance faciale |
 | CSDDD | UE | 2024+ | Due diligence supply chain obligatoire |
 | MiCA | UE | 2024 | Cadre VASPs crypto |
 | CCPA/CPRA | Californie | 2020+ | Privacy résidents Californie |

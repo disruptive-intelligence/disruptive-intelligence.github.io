@@ -13,7 +13,7 @@ up:
 
 L’AI Act (Règlement UE 2024/1689) classe les systèmes d’IA en quatre niveaux de risque.
 
-**Risque inacceptable** → interdit. La liste inclut la notation sociale (social scoring), la manipulation subliminale, l’exploitation de vulnérabilités de groupes spécifiques, la reconnaissance faciale en temps réel dans l’espace public par les forces de l’ordre (sauf exceptions), et l’inférence d’émotions sur le lieu de travail ou dans l’éducation (sauf raisons médicales ou de sécurité).
+**Risque inacceptable** → interdit. La liste inclut la notation sociale (social scoring), la manipulation subliminale, l’exploitation de vulnérabilités de groupes spécifiques, la reconnaissance faciale en temps réel dans l’espace public par les forces de l’ordre (sauf exceptions), et l’inférence d’émotions sur le lieu de travail ou dans l’éducation (sauf raisons médicales ou de sécurité). Depuis le 2 décembre 2026 s’y ajoutent les IA qui génèrent des images intimes d’une personne identifiable sans son consentement, et celles qui génèrent des contenus pédocriminels.
 
 **Risque élevé** → conformité stricte. Les systèmes listés à l’Annexe III incluent : biométrie, infrastructures critiques, éducation et formation professionnelle, emploi et gestion du personnel, accès aux services essentiels (banque, assurance), forces de l’ordre, migration et contrôle aux frontières, administration de la justice. Pour NovaSanté, le module de scoring de fraude (qui influence des décisions sur des prestations d’assurance) pourrait relever du « risque élevé » selon l’interprétation de l’accès aux services essentiels.
 
@@ -21,12 +21,21 @@ L’AI Act (Règlement UE 2024/1689) classe les systèmes d’IA en quatre nivea
 
 **Risque minimal** → pas d’obligations spécifiques. La grande majorité des systèmes IA en entreprise relèvent de cette catégorie.
 
-## 20.2 Calendrier d’application (à date)
+## 20.2 Calendrier d’application (au 22 décembre 2026)
 
-Le calendrier de référence, tel qu’indiqué par la Commission européenne, prévoit l’entrée en vigueur le 1er août 2024, les pratiques interdites et les obligations d’AI literacy applicables depuis le 2 février 2025, les obligations GPAI (General Purpose AI) applicables depuis le 2 août 2025, l’application générale (dont les obligations pour les systèmes haut risque) au 2 août 2026, et certaines règles haut risque embarquées dans des produits réglementés jusqu’au 2 août 2027.
+Le règlement est en vigueur depuis le 1er août 2024. Son calendrier a été modifié par le [règlement (UE) 2026/1744](https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo), dit « omnibus numérique sur l’IA », en vigueur depuis le 27 juillet 2026.
+
+|Date|Ce qui s’applique|
+|----|-----------------|
+|2 février 2025|Pratiques interdites, obligation de formation à l’IA (*AI literacy*), formulée de façon plus souple par l’omnibus|
+|2 août 2025|Obligations des fournisseurs de modèles GPAI|
+|2 août 2026|Transparence : signaler un chatbot, étiqueter un deepfake, marquer les contenus générés|
+|2 décembre 2026|Marquage des contenus par les systèmes déjà sur le marché avant août 2026 ; nouvelles interdictions (images intimes non consenties, contenus pédocriminels)|
+|**2 décembre 2027**|Systèmes haut risque de l’Annexe III (prévu à l’origine le 2 août 2026)|
+|**2 août 2028**|Haut risque intégré à des produits réglementés, Annexe I (prévu à l’origine le 2 août 2027)|
 
 > **⚠️ Point de vigilance**
-> Des propositions d’ajustement de l’implémentation et des standards techniques ont été discutées fin 2025 et début 2026. La Commission européenne a notamment proposé un paquet de simplification pouvant décaler le calendrier des règles applicables aux systèmes haut risque jusqu’à 16 mois supplémentaires. Le calendrier ci-dessus est le calendrier de référence à date mais reste susceptible d’ajustements d’implémentation. Le praticien doit suivre les publications de l’AI Office et des autorités nationales (en France, la CNIL se positionne pour assumer le rôle d’autorité de contrôle pour l’AI Act).
+> Le report ne concerne que le haut risque. La transparence, les interdictions et les obligations GPAI s’appliquent déjà. Pour NovaSanté, le module de scoring de fraude a donc jusqu’en décembre 2027, mais un chatbot ouvert aux assurés doit déjà se présenter comme une IA. Le praticien suit les publications de l’AI Office et des autorités nationales, dont la CNIL en France.
 
 ## 20.3 Obligations pour les systèmes haut risque
 
@@ -34,6 +43,6 @@ Les systèmes haut risque doivent respecter des exigences strictes : système de
 
 ## 20.4 Obligations GPAI
 
-Les fournisseurs de modèles GPAI (General Purpose AI — les modèles de fondation comme GPT-4, Claude, Gemini, Mistral Large) ont des obligations spécifiques de documentation technique, de respect du droit d’auteur, de publication d’un résumé du contenu d’entraînement, et de coopération avec les autorités. Les modèles GPAI à risque systémique (dépassant un seuil de compute d’entraînement) ont des obligations renforcées d’évaluation et de reporting.
+Les fournisseurs de modèles GPAI (General Purpose AI — les modèles de fondation comme GPT, Claude, Gemini, Mistral) ont des obligations spécifiques de documentation technique, de respect du droit d’auteur, de publication d’un résumé du contenu d’entraînement, et de coopération avec les autorités. Les modèles GPAI à risque systémique (dépassant un seuil de compute d’entraînement) ont des obligations renforcées d’évaluation et de reporting.
 
 -----

@@ -23,7 +23,7 @@ Les LLMs commerciaux (ChatGPT, Claude, Gemini) sont puissants mais posent des **
 
 ## 65.2 État de l'art LLMs locaux 2026
 
-L'écart entre LLMs commerciaux frontier et LLMs locaux open source s'est **réduit** entre 2023 et 2026. Modèles open source actuels :
+L'écart entre LLMs commerciaux frontier et LLMs locaux open source s'est **réduit** entre 2023 et 2026. Quelques familles open source (les versions changent vite, vérifier la dernière sur la page de l'éditeur) :
 
 - **Llama 3.3 / Llama 4** (Meta) : référence open source.
 - **Mistral Large** (Mistral) : européen.

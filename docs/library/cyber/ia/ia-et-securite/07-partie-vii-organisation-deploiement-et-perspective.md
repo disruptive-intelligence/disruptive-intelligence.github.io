@@ -73,7 +73,7 @@ L’exécution de modèles IA directement sur les terminaux (smartphones, laptop
 
 ### 28.4 Réglementation en durcissement
 
-L’AI Act entre en application progressive jusqu’en 2027. D’autres juridictions développent leurs propres cadres. Les exigences de conformité vont se complexifier et s’uniformiser à l’international. La capacité à démontrer la conformité (documentation technique, AIPD, évaluations de risques, audits) deviendra un facteur différenciant.
+L’AI Act entre en application progressive jusqu’en 2028. D’autres juridictions développent leurs propres cadres. Les exigences de conformité vont se complexifier et s’uniformiser à l’international. La capacité à démontrer la conformité (documentation technique, AIPD, évaluations de risques, audits) deviendra un facteur différenciant.
 
 ### 28.5 Questions ouvertes
 

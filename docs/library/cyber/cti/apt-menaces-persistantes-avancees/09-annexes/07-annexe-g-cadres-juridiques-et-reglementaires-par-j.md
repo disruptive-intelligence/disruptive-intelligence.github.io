@@ -75,7 +75,7 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
     - **Gouvernance** : responsabilité direct au niveau direction (board), formation des dirigeants.
     - **Supply chain** : évaluation des risques fournisseurs.
 - **Sanctions** : jusqu’à **10 M€ ou 2% du CA mondial** pour les EE, 7 M€ ou 1,4% pour les EI.
-- **Transposition** : États membres, avec variations nationales (en France, transposition en cours au moment de la rédaction, avec l’ANSSI comme autorité compétente).
+- **Transposition** : États membres, avec variations nationales (en France, loi Résilience définitivement adoptée le 15 décembre 2026, promulgation et décrets à venir, avec l’ANSSI comme autorité compétente).
 
 **EU Cyber Solidarity Act** — adopté 2024 :
 
@@ -83,7 +83,7 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 - **Mécanisme de réponse d’urgence** (Cyber Emergency Mechanism) : activation en crise majeure, assistance aux États membres.
 - **Réserve cyber européenne** : experts privés mobilisables par l’UE en crise.
 
-**Cyber Resilience Act** — adopté 2024. Obligations de cybersécurité pour les produits connectés (IoT, logiciels) mis sur le marché européen. Responsabilité des fabricants, gestion des vulnérabilités sur cycle de vie, notification de vulnérabilités exploitées.
+**Cyber Resilience Act** — adopté 2024. Obligations de cybersécurité pour les produits connectés (IoT, logiciels) mis sur le marché européen. Responsabilité des fabricants, gestion des vulnérabilités sur cycle de vie, notification de vulnérabilités exploitées ([obligatoire depuis le 11 septembre 2026](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting)). Application générale le 11 décembre 2027.
 
 **EU Cyber Sanctions Regime** — règlement (UE) 2019/796. Cadre permettant des sanctions ciblées (gel des avoirs, interdictions de voyager) contre des personnes et entités impliquées dans des cyberattaques. Utilisé contre opérateurs GRU, MSS, acteurs biélorusses, etc.
 
@@ -116,7 +116,7 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 
 **Binding Operational Directives (BOD) CISA** — contraintes pour les agences fédérales. Exemples :
 
-- **BOD 22-01** : Known Exploited Vulnerabilities catalogue — obligation de patch dans les délais fixés.
+- **[BOD 26-04](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk)** (juin 2026, remplace la BOD 22-01) : obligation de corriger dans des délais fixés selon le risque, à partir notamment du catalogue Known Exploited Vulnerabilities.
 - **BOD 23-01** : Improving Asset Visibility and Vulnerability Detection.
 - **BOD 23-02** : Mitigating the Risk from Internet-Exposed Management Interfaces.
 
@@ -130,7 +130,7 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 **Indictments et sanctions — acteurs ciblés** :
 
 - **Indictments DOJ notables** : Unit 61398/PLA (2014), APT10/MSS Tianjin (2018), APT28/GRU (2018), APT41 (2020), APT40/MSS Hainan (2021), APT31/MSS Hubei (2024), multiples opérateurs DPRK et iraniens.
-- **Sanctions OFAC notables** : Tornado Cash (2022), Integrity Technology Group (2025), multiples adresses crypto Lazarus, entités NSO Group + Intellexa + Candiru (via Entity List Commerce), multiples ressortissants russes/chinois/iraniens/nord-coréens.
+- **Sanctions OFAC notables** : Tornado Cash (2022, levée en 2025), Integrity Technology Group (2025), multiples adresses crypto Lazarus, entités NSO Group + Intellexa + Candiru (via Entity List Commerce), multiples ressortissants russes/chinois/iraniens/nord-coréens.
 - **Entity List Commerce** : Huawei (2019), Hikvision, Dahua, NSO, Candiru, ZTE, etc.
 
 **Cyber Safety Review Board (CSRB)** — créé 2022. Investigue les incidents cyber majeurs, publie des rapports publics. Rapports publiés : Log4j (2022), Lapsus$ (2023), Storm-0558/Microsoft (2024).

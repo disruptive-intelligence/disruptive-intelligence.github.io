@@ -47,7 +47,7 @@ Estimations cumulées : **plusieurs milliards USD** volés depuis 2017. Selon TR
 
 **Patterns de blanchiment** :
 
-- **Tornado Cash** historiquement (avant sanctions août 2022, après aussi).
+- **Tornado Cash** historiquement (avant les sanctions d’août 2022, pendant et après).
 - **Bridges cross-chain** intensifs.
 - **CoinJoin** Bitcoin.
 - **Conversion en privacy coins** (Monero) parfois.

@@ -15,7 +15,7 @@ L'intensification de la coopération internationale en matière de cybercriminal
 
 ## 23.2 Sanctions et régulations crypto
 
-Le cadre réglementaire des cryptomonnaies s'est considérablement durci. Le règlement MiCA (Markets in Crypto-Assets) de l'Union européenne, entré en application en 2024-2025, impose des obligations KYC/AML renforcées aux fournisseurs de services d'actifs virtuels (VASP). Les sanctions OFAC contre les services de mixing (Tornado Cash, Chipmixer, Sinbad, Blender.io) et contre des exchanges non coopératifs ont réduit les options de blanchiment — mais ont aussi accéléré l'innovation des acteurs (migration vers des protocoles décentralisés, bridges, privacy coins).
+Le cadre réglementaire des cryptomonnaies s'est considérablement durci. Le règlement MiCA (Markets in Crypto-Assets) de l'Union européenne, entré en application en 2024-2025, impose des obligations KYC/AML renforcées aux fournisseurs de services d'actifs virtuels (VASP). La période transitoire est close depuis le 1er juillet 2026 : sans agrément, un prestataire ne peut plus servir de clients dans l'UE. Les sanctions OFAC contre les services de mixing (Blender.io, Sinbad, et Tornado Cash jusqu'en mars 2025), la saisie de Chipmixer et les sanctions contre des exchanges non coopératifs ont réduit les options de blanchiment — mais ont aussi accéléré l'innovation des acteurs (migration vers des protocoles décentralisés, bridges, privacy coins).
 
 ## 23.3 Fermetures de forums et migrations
 

@@ -31,7 +31,7 @@ Niveau `T` · Vérifié le 30/07/2026 · Utilisé au §8.1, annexe F.
 *Point de vigilance* : pour une entreprise privée, les obligations opérationnelles résultent principalement du droit national de transposition. Le statut exact doit être vérifié dans chaque juridiction.
 
 **[S-02]** — République française — *Projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité* — dossier législatif public
-Niveau `T` · Vérifié le 30/07/2026 · **Non promulgué à cette date** · Utilisé au §8.1, §8.10, annexe F.
+Niveau `T` · Vérifié le 22/12/2026 · **Adopté définitivement le 15/12/2026, promulgation non constatée à cette date** · Utilisé au §8.1, §8.10, annexe F.
 *À revérifier en priorité* : c'est le déclencheur de revue anticipée n° 1 du document.
 
 **[S-03]** — ANSSI — *Référentiel d'exigences de cybersécurité (ReCyF)*

@@ -41,7 +41,7 @@ Cette décentralisation a des conséquences pour l’analyse : différents burea
 
 L’appareil cyber militaire chinois a connu une **réorganisation majeure en 2015-2016**. L’emblématique **Unit 61398** (Shanghai, département 3 du PLA — identifiée publiquement par Mandiant en 2013, inculpée par le DOJ en 2014) a été dissoute dans sa forme initiale. Les capacités cyber militaires ont été regroupées dans la **Strategic Support Force (SSF)** créée en décembre 2015, qui rassemble cyber, espace, guerre électronique et opérations d’information dans une structure unifiée.
 
-La SSF comprend un **Network Systems Department** (NSD) qui est la branche cyber principale du PLA. Des rapports récents suggèrent que la SSF a été elle-même réorganisée en 2024 dans une nouvelle structure (Information Support Force), mais les informations publiques sur ces évolutions restent partielles.
+La SSF comprend un **Network Systems Department** (NSD) qui est la branche cyber principale du PLA. Le 19 avril 2024, la SSF a été [dissoute](https://www.defensenews.com/global/asia-pacific/2024/04/23/china-dissolves-strategic-support-force-focused-on-cyber-and-space/) et remplacée par trois forces rattachées à la Commission militaire centrale : la **Cyberspace Force**, qui reprend le NSD, l’**Aerospace Force** et l’**Information Support Force** (réseaux et leur défense).
 
 Des unités spécifiques du PLA continuent d’être associées à des opérations cyber : unités successeurs de l’ancienne Unit 61398, **Unit 78020** (Chengdu Region Technical Reconnaissance Bureau) associée à plusieurs opérations de ciblage de l’Inde et de l’Asie du Sud-Est, **Unit 61486** et autres TRB (Technical Reconnaissance Bureaux).
 

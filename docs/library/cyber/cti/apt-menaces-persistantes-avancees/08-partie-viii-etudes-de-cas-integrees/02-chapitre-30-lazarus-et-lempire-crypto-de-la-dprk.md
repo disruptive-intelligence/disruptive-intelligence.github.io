@@ -112,7 +112,7 @@ Une fois les crypto-actifs volés, Lazarus doit les **convertir en devises utili
 
 **Étape 1 — Obfuscation on-chain** :
 
-- **Mixers / tumblers** : services qui mélangent les fonds de multiples utilisateurs pour casser la traçabilité. **Tornado Cash** (Ethereum) était le principal mixer utilisé par Lazarus. **Sanctionné par l’OFAC en août 2022** — première sanction d’un smart contract dans l’histoire. Post-sanction, Lazarus a migré vers d’autres mixers moins connus et vers des techniques de mixing natives on-chain.
+- **Mixers / tumblers** : services qui mélangent les fonds de multiples utilisateurs pour casser la traçabilité. **Tornado Cash** (Ethereum) était le principal mixer utilisé par Lazarus. **Sanctionné par l’OFAC en août 2022** — première sanction d’un smart contract dans l’histoire —, il a été retiré de la liste en mars 2025. Post-sanction, Lazarus a migré vers d’autres mixers moins connus et vers des techniques de mixing natives on-chain.
 - **Samourai Wallet** (Bitcoin) — fermé par les autorités en avril 2024.
 - **Wasabi Wallet** (Bitcoin).
 - **Privacy coins** : conversion vers Monero (XMR), difficile à tracer on-chain.
@@ -132,7 +132,7 @@ Une fois les crypto-actifs volés, Lazarus doit les **convertir en devises utili
 
 **Course défensive** :
 
-- **Sanctions OFAC ciblées** : Tornado Cash (2022), adresses crypto spécifiques, OTC desks, ressortissants.
+- **Sanctions OFAC ciblées** : Tornado Cash (2022, levée en 2025), adresses crypto spécifiques, OTC desks, ressortissants.
 - **Coopération exchanges majeurs** : Binance, Coinbase, Kraken gèlent les fonds identifiés, collaborent avec le FBI. Binance a gelé plus de 4 milliards de dollars liés à des activités illicites entre 2022 et 2024 (tous types, DPRK et autres).
 - **Intelligence blockchain** : Chainalysis, TRM Labs, Elliptic fournissent aux autorités des capacités de suivi on-chain.
 - **Saisies** : le DOJ a saisi pour plusieurs centaines de millions de dollars de crypto liés à des vols Lazarus entre 2022 et 2025.
@@ -171,7 +171,7 @@ En complément du cybervol, le **phénomène des opérateurs IT DPRK** (détaill
 
 La réponse internationale à Lazarus a évolué vers une stratégie intégrée.
 
-**Sanctions** : sanctions OFAC multiples (personnes, entités, adresses crypto), sanctions UE, sanctions coordonnées. Tornado Cash (2022) et ensembles d’adresses sanctionnées individuellement.
+**Sanctions** : sanctions OFAC multiples (personnes, entités, adresses crypto), sanctions UE, sanctions coordonnées. Tornado Cash (2022, levée en 2025) et ensembles d’adresses sanctionnées individuellement.
 
 **Indictments** : DOJ a inculpé plusieurs ressortissants nord-coréens pour des opérations spécifiques, facilitators chinois, et des structures-écrans.
 

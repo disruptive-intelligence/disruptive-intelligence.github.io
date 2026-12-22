@@ -47,7 +47,7 @@ Depuis la 4ème puis la 5ème directive AML, l’UE a imposé aux États membres
 
 **Pays tiers** (BVI, Cayman, Émirats, etc.) — registres existent mais accès quasi-systématiquement réservé aux autorités locales.
 
-**AMLA et nouveau paquet AML européen (2024-2026)** : prévoit une **interconnexion européenne** des registres UBO et un encadrement plus précis de l’accès. Mise en œuvre progressive.
+**AMLA et nouveau paquet AML européen (2024-2026)** : prévoit une **interconnexion européenne** des registres UBO et un encadrement plus précis de l’accès. Les règles d’accès des États membres devaient être transposées pour le [10 juillet 2026](https://eucrim.eu/news/new-anti-money-laundering-directive-amld-6/) : accès sur intérêt légitime, notamment pour les journalistes, les chercheurs et la société civile.
 
 ## L’utilité opérationnelle
 

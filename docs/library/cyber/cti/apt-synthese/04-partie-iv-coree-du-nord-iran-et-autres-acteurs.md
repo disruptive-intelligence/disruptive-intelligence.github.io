@@ -31,7 +31,7 @@ Les **opérateurs IT DPRK** sont un phénomène unique : des milliers de nord-co
 
 **3CX supply chain (2023)** : Lazarus a compromis la chaîne de build du logiciel de communication VoIP 3CX (600 000+ clients) — le supply chain d'un supply chain (la compromission initiale venait d'un logiciel de trading compromis). TTP similaires à SolarWinds mais avec un acteur différent.
 
-**Vols de cryptomonnaies massifs** : Ronin Network $620M (2022), Harmony Bridge $100M (2022), Atomic Wallet $100M (2023), Bybit ~$1,5 Mrd (2025 — le vol de crypto le plus important de l'histoire, attribué par le FBI). Le cumul est estimé entre $3 et $6 Mrd. Ces fonds financent le programme nucléaire et balistique nord-coréen — le cyber comme arme de prolifération. Les mécanismes de blanchiment (mixeurs — Tornado Cash sanctionné par l'OFAC, ponts cross-chain, mules) évoluent en permanence.
+**Vols de cryptomonnaies massifs** : Ronin Network $620M (2022), Harmony Bridge $100M (2022), Atomic Wallet $100M (2023), Bybit ~$1,5 Mrd (2025 — le vol de crypto le plus important de l'histoire, attribué par le FBI). Le cumul est estimé entre $3 et $6 Mrd. Ces fonds financent le programme nucléaire et balistique nord-coréen — le cyber comme arme de prolifération. Les mécanismes de blanchiment (mixeurs — Tornado Cash, sanctionné par l'OFAC de 2022 à 2025 —, ponts cross-chain, mules) évoluent en permanence.
 
 ---
 

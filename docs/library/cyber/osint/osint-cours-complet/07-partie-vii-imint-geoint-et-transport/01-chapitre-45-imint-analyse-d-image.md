@@ -88,7 +88,7 @@ Une image peut servir de sélecteur pour multiples pivots.
 
 **Yandex Images.** Reverse + identification souvent supérieure pour scènes.
 
-**LLMs multimodaux (Claude, GPT-4V, Gemini)**. En 2026, les LLMs peuvent décrire une image en détail, identifier des éléments. **Avec vérification** : leur identification est sujette à hallucinations.
+**LLMs multimodaux (Claude, GPT, Gemini)**. En 2026, les LLMs peuvent décrire une image en détail, identifier des éléments. **Avec vérification** : leur identification est sujette à hallucinations.
 
 ## 45.6 Composition technique d'une image
 

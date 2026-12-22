@@ -130,7 +130,7 @@ Méthode type : prendre des photos / vidéos publiées sur les réseaux sociaux 
 
 ## 48.9 LLMs multimodaux pour géolocalisation
 
-Les **LLMs multimodaux** (GPT-4V, Claude, Gemini) peuvent suggérer des géolocalisations à partir d'images en 2026.
+Les **LLMs multimodaux** (GPT, Claude, Gemini) peuvent suggérer des géolocalisations à partir d'images en 2026.
 
 **Capacités 2026.**
 

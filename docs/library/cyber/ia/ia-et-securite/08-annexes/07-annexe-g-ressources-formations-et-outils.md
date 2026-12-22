@@ -14,6 +14,7 @@ up:
 |Organisme|Publication                                                             |Lien / Référence                                                  |
 |---------|------------------------------------------------------------------------|------------------------------------------------------------------|
 |OWASP    |Top 10 for LLM Applications (v2025)                                     |owasp.org/www-project-top-10-for-large-language-model-applications|
+|OWASP    |Top 10 for Agentic Applications for 2026                                |genai.owasp.org                                                   |
 |MITRE    |ATLAS (Adversarial Threat Landscape for AI Systems)                     |atlas.mitre.org                                                   |
 |NIST     |AI Risk Management Framework (AI RMF)                                   |nist.gov/artificial-intelligence                                  |
 |NIST     |AI 100-2 — Adversarial Machine Learning                                 |nist.gov (NIST AI 100-2e2023)                                     |

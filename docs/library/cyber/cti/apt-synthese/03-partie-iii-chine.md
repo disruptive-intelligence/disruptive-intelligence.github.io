@@ -20,7 +20,7 @@ Le cyber est un instrument de la stratégie de puissance globale chinoise. Les p
 
 ### 8.2 Structure
 
-Le **MSS** (Ministère de la Sécurité d'État) est le service de renseignement civil — espionnage économique et technologique, avec des bureaux régionaux (le MSS Hainan est derrière APT40). Le **PLA** (Armée populaire de libération) a historiquement conduit le cyber-espionnage (Unit 61398 / APT1 exposé par Mandiant en 2013) mais a été réorganisé après 2015 (PLA Strategic Support Force — SSF). Les **contractors** et universités mandatés par le MSS ou le PLA conduisent des opérations pour le compte de l'État (le modèle chinois brouille la frontière public/privé).
+Le **MSS** (Ministère de la Sécurité d'État) est le service de renseignement civil — espionnage économique et technologique, avec des bureaux régionaux (le MSS Hainan est derrière APT40). Le **PLA** (Armée populaire de libération) a historiquement conduit le cyber-espionnage (Unit 61398 / APT1 exposé par Mandiant en 2013) mais a été réorganisé après 2015 (PLA Strategic Support Force — SSF, dissoute en avril 2024 ; sa branche cyber est devenue la Cyberspace Force). Les **contractors** et universités mandatés par le MSS ou le PLA conduisent des opérations pour le compte de l'État (le modèle chinois brouille la frontière public/privé).
 
 La **réorganisation post-2015** est un tournant : après l'exposition publique d'APT1 (2013) et l'accord Obama-Xi de 2015 (engagement à ne plus mener d'espionnage économique — largement violé), la Chine a transféré la majorité des opérations du PLA vers le MSS, avec une montée en sophistication significative (meilleur OPSEC, tradecraft plus furtif, exploitation d'appliances edge plutôt que phishing basique).
 

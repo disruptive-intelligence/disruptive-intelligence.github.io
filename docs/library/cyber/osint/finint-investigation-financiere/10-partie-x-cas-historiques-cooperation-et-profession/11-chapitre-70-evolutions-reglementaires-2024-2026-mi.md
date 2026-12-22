@@ -26,8 +26,10 @@ L’**AML Package** européen a été publié au Journal officiel de l’UE le *
 - **19 juin 2024** : publication du paquet AML au JOUE.
 - **26 juin 2024** : entrée en vigueur juridique de l’AMLA.
 - **2025-2027** : montée en puissance institutionnelle de l’AMLA (recrutement, méthodes, sélection des entités).
-- **À partir de 2028** : début de la **supervision directe** par l’AMLA des entités financières les plus risquées et complexes de l’UE (au nombre d’environ 40 selon les estimations en cours).
-- **Parallèlement, jusqu’en 2027** : application progressive de l’AMLR et transposition d’AMLD6 dans les législations nationales.
+- **2027** : [sélection des entités](https://www.amla.europa.eu/amla-takes-next-step-toward-2027-selection-entities-direct-supervision_en) à superviser directement.
+- **À partir de 2028** : début de la **supervision directe** par l’AMLA des entités financières les plus risquées et complexes de l’UE (40 au maximum pour la première sélection).
+- **10 juillet 2026** : date limite de transposition des règles d’AMLD6 sur les registres des bénéficiaires effectifs.
+- **10 juillet 2027** : application de l’AMLR et transposition du reste d’AMLD6.
 
 **Conséquences opérationnelles pour l’analyste** :
 
@@ -39,12 +41,12 @@ L’**AML Package** européen a été publié au Journal officiel de l’UE le *
 
 ## 2. Verification of Payee (VOP) et règlement Instant Payments
 
-Le **règlement européen sur les paiements instantanés** introduit l’obligation, pour les PSP de proposer un **service de vérification du nom du bénéficiaire** (Verification of Payee — VOP) avant l’exécution d’un virement.
+Le **règlement européen sur les paiements instantanés** oblige les PSP à proposer un **service de vérification du nom du bénéficiaire** (Verification of Payee — VOP) avant l’exécution d’un virement en euros, instantané ou classique.
 
 **Calendrier** :
 
-- **PSP de la zone euro** : obligation opérationnelle à compter d’**octobre 2025**.
-- **PSP hors zone euro** dans l’UE : obligation à compter de **juillet 2027**.
+- **PSP de la zone euro** : obligatoire [depuis le 9 octobre 2025](https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.fr.html).
+- **PSP hors zone euro** dans l’UE : obligation à compter du **9 juillet 2027**.
 
 **Conséquences pour la fraude au virement (BEC, fraude au changement d’IBAN)** :
 
@@ -74,7 +76,8 @@ Le règlement européen **MiCA (Markets in Crypto-Assets)** structure le marché
 **Calendrier** :
 
 - **30 décembre 2024** : application aux nouveaux acteurs (désormais appelés **CASP** — Crypto-Asset Service Providers).
-- **Jusqu’au 1er juillet 2026** : **période transitoire** pour les acteurs déjà enregistrés ou agréés PSAN sous le régime français PACTE (2019). Ils peuvent continuer leur activité dans l’attente de leur basculement sous MiCA.
+- **Jusqu’au 1er juillet 2026** : **période transitoire** pour les acteurs déjà enregistrés ou agréés PSAN sous le régime français PACTE (2019).
+- **Depuis le 1er juillet 2026** : période [terminée](https://www.amf-france.org/en/news-publications/news/end-mica-transitional-period-esma-sets-out-its-expectations-professionals-and-warns-retail-investors). Un prestataire sans agrément CASP ne peut plus servir de clients dans l’UE. Premier réflexe d’enquête : chercher la plateforme dans le registre de l’ESMA.
 
 **Conséquences** :
 
@@ -92,6 +95,7 @@ L’arrêt de la **CJUE du 22 novembre 2022** (affaires C-37/20 et C-601/20) a i
 - **France (RBE)**, **Allemagne (Transparenzregister)**, **Luxembourg (RBE)**, **Pays-Bas (UBO-register)**, **Chypre**, etc. : accès public restreint. Accès maintenu pour autorités, assujettis LCB-FT, presse d’investigation sous conditions, professionnels avec intérêt légitime.
 - **UK (PSC)** : non concerné par l’arrêt CJUE (hors UE depuis Brexit), reste **public et gratuit**.
 - Variabilité d’application selon les États membres et les catégories d’acteurs.
+- **AMLD6** harmonise l’accès sur intérêt légitime (journalistes, chercheurs, société civile) : transposition attendue pour le 10 juillet 2026, à vérifier pays par pays.
 
 **Conséquences** :
 
@@ -138,9 +142,9 @@ L’analyste FININT a, depuis 2022, un **volet sanctions** quasi-systématique �
 ## Points clés à retenir
 
 - Paquet AML UE 2024 + AMLA opérationnelle à partir de 2028 (supervision directe).
-- VOP obligatoire : oct. 2025 (zone euro), juill. 2027 (hors zone euro).
+- VOP obligatoire depuis oct. 2025 en zone euro ; juill. 2027 hors zone euro.
 - CTA US : exemption des sociétés domestiques depuis mars 2025.
-- MiCA en application 30/12/2024 ; transition PSAN→CASP jusqu’au 01/07/2026.
+- MiCA en application 30/12/2024 ; transition PSAN→CASP terminée le 01/07/2026, agrément CASP obligatoire.
 - UBO post-CJUE : paysage fragmenté, vérifier au cas par cas.
 - Sanctions post-2022 : volet systématique des dossiers internationaux.
 - Veille indispensable sur sources primaires.

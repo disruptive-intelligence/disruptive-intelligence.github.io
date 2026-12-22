@@ -15,7 +15,7 @@ Les forums sont l'ossature sociale du dark web. Contrairement aux marchés qui s
 
 Les forums varient par leur **spécialité** et leur **langue**.
 
-**Forums généralistes cybercriminels**. XSS Forum (ex-DamageLab, russophone, historique), Exploit.in (russophone), BreachForums (anglophone — succession de plusieurs instances après saisies, la plus récente opérée par ShinyHunters après l'arrestation de Pompompurin en 2023 puis de Baphomet en 2024). Ces forums couvrent un spectre large : vente de données, discussions sur le hacking, recherche de partenaires, ventes d'outils.
+**Forums généralistes cybercriminels**. XSS Forum (ex-DamageLab, russophone, historique), Exploit.in (russophone), BreachForums (anglophone — succession de plusieurs instances après saisies, la plus récente opérée par ShinyHunters après l'arrestation de Pompompurin en 2023 puis celle, annoncée par ShinyHunters, de Baphomet en 2024). Ces forums ont été durement touchés depuis : arrestation de l'administrateur présumé d'XSS et saisie de son domaine en juillet 2025 (le forum a reparu sur Tor), saisie de BreachForums en octobre 2025, [saisie de RAMP](https://therecord.media/notorious-russia-based-ramp-forum-seized) en janvier 2026. Ils couvrent un spectre large : vente de données, discussions sur le hacking, recherche de partenaires, ventes d'outils.
 
 **Forums spécialisés par thématique**. Carding (BriansClub, WWH Club), fraude bancaire, ransomware, drogue (forums adjacents aux marchés), armes (très rares, majoritairement scams), CSAM (priorité 1 des forces de l'ordre).
 

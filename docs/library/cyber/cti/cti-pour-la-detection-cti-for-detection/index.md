@@ -2,7 +2,7 @@
 title: CTI pour la détection (CTI for Detection)
 source: Cyber/01 CTI & renseignement/Menace cyber/CTI pour la détection (CTI for Detection).md
 format: cours
-revue: '2026-10-16'
+revue: '2026-12-22'
 ---
 
 Ce cours montre comment la CTI nourrit la détection : sources (OSINT, TECHINT, HUMINT), vulnérabilités, rapports et plateformes de partage, puis le Dark Web (technologies, surveillance, outils) et le lien entre malwares, IOC et groupes de menace.

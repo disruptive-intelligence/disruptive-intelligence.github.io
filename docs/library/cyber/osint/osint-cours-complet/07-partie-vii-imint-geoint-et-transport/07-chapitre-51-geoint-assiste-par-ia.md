@@ -52,7 +52,7 @@ Cette architecture permet une **traçabilité** partielle : on peut voir quelles
 
 ## 51.4 LLMs multimodaux : usage géolocalisation
 
-**GPT-4V** (OpenAI), **Claude** (Anthropic), **Gemini** (Google). Tous peuvent recevoir une image et produire description + suggestions de localisation.
+**GPT** (OpenAI), **Claude** (Anthropic), **Gemini** (Google). Tous peuvent recevoir une image et produire description + suggestions de localisation.
 
 **Méthode.** Prompt structuré demandant : description méthodique, hypothèses de localisation, raisonnement.
 
@@ -123,7 +123,7 @@ Tous à utiliser comme suggestions, à valider.
 | Capacité | Outils | Niveau de confiance |
 |---|---|---|
 | Géoloc rapide tentative | GeoSpy | Hypothèse, à vérifier |
-| Description fine image | GPT-4V / Claude / Gemini | À vérifier |
+| Description fine image | GPT / Claude / Gemini | À vérifier |
 | Identification monuments | Google Lens + LLM | Souvent fiable |
 | Géoloc rurale précise | Méthode manuelle Bellingcat | Standard |
 | Confirmation | Google Maps / Street View / OSM | Fiable |

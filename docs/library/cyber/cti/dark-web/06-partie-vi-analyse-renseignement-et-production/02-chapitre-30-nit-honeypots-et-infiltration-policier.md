@@ -62,7 +62,11 @@ Les grandes opérations policières combinent plusieurs techniques sur la durée
 
 **Kidflix (mars 2025)**. Opération contre plateforme CSAM. Démantèlement et arrestations internationales coordonnées.
 
-**BreachForums (multiple saisies)**. Plusieurs saisies successives (mars 2023 avec Pompompurin arrêté, juillet 2024 avec Baphomet arrêté, reprise par ShinyHunters puis nouvelles actions).
+**BreachForums (multiple saisies)**. Plusieurs saisies successives (mars 2023 avec Pompompurin arrêté, mai 2024 avec l'arrestation de Baphomet annoncée par ShinyHunters, qui relance le forum en quelques jours). En juin 2025, la police française [arrête quatre administrateurs présumés](https://www.infosecurity-magazine.com/news/french-authorities-arrest-four/) ; en octobre 2025, les États-Unis et la France [saisissent les domaines](https://www.bitdefender.com/en-us/blog/hotforsecurity/breachforums-seized-hackers-will-leak-salesforce-data).
+
+**XSS (juillet 2025)**. [Arrestation à Kiev de l'administrateur présumé](https://www.helpnetsecurity.com/2025/07/23/europol-cybercrime-operation-xss-is-admin-arrest/), dans une enquête menée par le parquet de Paris avec l'Ukraine et Europol ; domaine public saisi. Le forum a [reparu sur Tor](https://krebsonsecurity.com/2025/08/who-got-arrested-in-the-raid-on-the-xss-crime-forum/).
+
+**RAMP (janvier 2026)**. [Sites remplacés par une page de saisie du FBI](https://therecord.media/notorious-russia-based-ramp-forum-seized) ; l'administrateur confirme avoir perdu le contrôle et dit ne pas vouloir reconstruire.
 
 Ces opérations illustrent la **capacité croissante** des autorités à coordonner des actions à échelle mondiale. Pour un acteur du dark web, la marge d'opération se réduit.
 

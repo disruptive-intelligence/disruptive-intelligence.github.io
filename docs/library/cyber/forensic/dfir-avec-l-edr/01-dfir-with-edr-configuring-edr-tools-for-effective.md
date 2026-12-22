@@ -141,7 +141,7 @@ Exemple : une règle personnalisée qui détecte la suppression des journaux Win
 
 `wevtutil.exe` est un utilitaire Windows légitime permettant notamment de gérer les Event Logs.
 
-Son utilisation pour effacer des journaux peut être associée à MITRE ATT&CK T1070.001 — Clear Windows Event Logs.
+Son utilisation pour effacer des journaux peut être associée à MITRE ATT&CK T1685.005 — Clear Windows Event Logs (T1070.001 avant avril 2026).
 
 ### Point d'investigation
 

@@ -2,7 +2,7 @@
 title: Modèles d'analyse de la menace
 source: Cyber/01 CTI & renseignement/Méthodes d'analyse/Modèles d'analyse de la menace.md
 format: synthese
-revue: '2026-10-01'
+revue: '2026-12-22'
 ---
 
 ## Sommaire

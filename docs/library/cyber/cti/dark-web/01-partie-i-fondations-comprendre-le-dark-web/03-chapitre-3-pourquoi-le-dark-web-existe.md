@@ -47,7 +47,7 @@ Les régulations contemporaines tentent de naviguer cette tension par plusieurs 
 
 **Lutte ciblée contre les usages criminels spécifiques**. Approche occidentale dominante : ne pas interdire Tor, mais poursuivre les opérateurs de plateformes criminelles (Ulbricht, Cazes, Khoroshev/LockBitSupp), les utilisateurs de CSAM identifiables, les infrastructures de paiement du crime. Les investigations combinent OSINT, analyse blockchain, erreurs OPSEC, infiltration, coopération internationale.
 
-**Régulation des cryptomonnaies**. Parce que l'anonymat financier est le **maillon faible** de la cybercriminalité (à un moment, l'argent doit être converti en fiat utilisable), les régulateurs durcissent les exchanges (KYC renforcé, déclaration de transactions, sanctions ciblées type Tornado Cash en août 2022). Voir Ch.8 et Ch.31.
+**Régulation des cryptomonnaies**. Parce que l'anonymat financier est le **maillon faible** de la cybercriminalité (à un moment, l'argent doit être converti en fiat utilisable), les régulateurs durcissent les exchanges (KYC renforcé, déclaration de transactions, sanctions ciblées, dont celle de Tornado Cash d'août 2022 à mars 2025). Voir Ch.8 et Ch.31.
 
 **Coopération internationale**. Convention de Budapest sur la cybercriminalité (2001), élargie par un deuxième protocole additionnel en 2022 sur la coopération renforcée et la divulgation électronique de preuves. Europol, Interpol, J-CAT, FBI Legal Attaché en poste dans les ambassades. Un écosystème d'échanges de renseignement et de coordination d'opérations.
 
