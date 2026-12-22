@@ -89,8 +89,6 @@ Le modèle dit de « responsabilité partagée » est souvent cité et rarement 
 | **Logiciel (SaaS)** | L'application entière | Configuration, identités, droits, extensions, intégrations tierces, données |
 | **Fonctions (*serverless*)** | Exécution et système | Version de l'environnement d'exécution, dépendances applicatives, permissions attachées |
 
-🖼 **SCHÉMA — Empilement des couches et frontières de responsabilité.** *Pile verticale : matériel · micrologiciel · hyperviseur · système · runtime · bibliothèque · application, avec une ligne de démarcation mobile selon le modèle d'exécution.*
-
 ### Le tableau à mémoriser
 
 | Modèle d'exécution | Qui met à jour quoi |

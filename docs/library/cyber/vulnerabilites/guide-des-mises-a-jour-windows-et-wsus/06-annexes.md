@@ -314,24 +314,18 @@ Validation RSSI : ______________   Date : ___/___/______
 ---
 
 
-## Annexe F — Correspondance avec la version complète
+## Annexe F — Où chercher dans le guide
 
-| Guide d'intégration | Version complète |
+| Question | Chapitres |
 |---|---|
-| Ch.1 — Pourquoi on met à jour | Ch.1 |
-| Ch.2 — Identifier un Windows | Ch.2, Ch.3 |
-| Ch.3 — Cycle de vie | Ch.4 |
-| Ch.4 — Types de mises à jour | Ch.5 (+ Ch.25 pour firmware et Secure Boot) |
-| Ch.5 — Calendrier | Ch.6 |
-| Ch.6 — Qualifier, veille | Ch.7, Ch.8 |
-| Ch.7 — De la mise à jour au redémarrage | Ch.9, Ch.10, Ch.11 |
-| Ch.8 — Outils, journaux, dépannage | Ch.12, Ch.13 |
-| Ch.9 — Sources et fonctionnement de WSUS | Ch.14, Ch.15 |
-| Ch.10 — Cycle mensuel et entretien WSUS | Ch.16, Ch.17 |
-| Ch.11 — Sécuriser WSUS | Ch.18 |
-| Ch.12 — Cycle de patch management | Ch.19 à Ch.23 |
-| Ch.13 — Edge | Ch.24 |
-| Ch.14 — Après WSUS | Ch.26, Ch.27 (et Ch.25 pour M365 Apps et applications tierces) |
+| Pourquoi mettre à jour et comment identifier un poste encore pris en charge ? | 1 à 3 |
+| Quel type de mise à jour choisir et à quelle échéance ? | 4 à 6 |
+| Que se passe-t-il entre l’installation et le redémarrage ? | 7 |
+| Où consulter les journaux pour diagnostiquer un échec ? | 8 |
+| Comment fonctionne WSUS et comment assurer son entretien et sa sécurité ? | 9 à 11 |
+| Comment organiser le déploiement des correctifs ? | 12 |
+| Comment gérer les mises à jour d’Edge ? | 13 |
+| Quelles options envisager après WSUS ? | 14 |
 
 ---
 

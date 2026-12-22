@@ -17,7 +17,7 @@ revue: '2026-12-22'
 
 ### Ce qu'est ce cours
 
-**OSINT Mastery 2026** est le cours-mère de la bibliothèque. Il est conçu pour être **autonome** : un lecteur qui le travaille intégralement dispose des bases nécessaires pour conduire une investigation OSINT professionnelle de bout en bout, qu'il soit analyste CTI, investigateur financier, journaliste, magistrat, officier de renseignement, responsable conformité, consultant en due diligence, chercheur en sciences sociales ou citoyen formé.
+**OSINT — cours complet** suit une enquête en sources ouvertes du cadrage initial à la rédaction du rapport. Les exemples s’adressent aux analystes CTI, aux enquêteurs financiers, aux journalistes, aux magistrats, aux professionnels de la conformité, aux chercheurs et aux lecteurs qui souhaitent vérifier une information.
 
 Le cours adopte une posture **professionnelle, méthodologique et défensive**. Il enseigne comment investiguer rigoureusement à partir de sources ouvertes ; il n'enseigne ni à commettre une infraction, ni à échapper à la traçabilité, ni à contourner des protections légitimes. Cette posture est constante : chaque fois qu'une typologie criminelle ou un usage adverse de l'OSINT est exposé, c'est sous l'angle de la compréhension, de la détection et de la défense.
 
@@ -34,7 +34,7 @@ Le cours s'adresse également à des **citoyens formés** qui souhaitent compren
 - Il enseigne la **doctrine** : qu'est-ce que l'OSINT, comment elle s'inscrit dans le cycle du renseignement, quelles sont ses disciplines connexes, quelle est sa place en 2026.
 - Il enseigne le **cadre légal et éthique** : RGPD, AI Act, DSA, CSDDD, sanctions, Failure to Prevent Fraud, jurisprudences, déontologie professionnelle.
 - Il enseigne la **méthodologie** : cadrage, plan de collecte, sélecteurs, pivots, journal, chaîne de custody, structuration, vérification, ACH, cotation, formulation.
-- Il enseigne la **technique** : moteurs, dorks, SOCMINT par plateforme, IMINT, GEOINT, infrastructure web, breaches, leaks, dark web (en vue maître).
+- Il enseigne la **technique** : moteurs, dorks, SOCMINT par plateforme, IMINT, GEOINT, infrastructure web, breaches, leaks, dark web (dans les grandes lignes).
 - Il enseigne la **vérification** dans un monde post-deepfakes : C2PA, SynthID, signaux visuels, méthodologie intégrée, admissibilité judiciaire.
 - Il enseigne l'**IA et l'automatisation** : LLMs comme assistants, prompting, hallucinations, agents autonomes, knowledge graphs locaux, pipelines Python.
 - Il enseigne la **production** : note courte, rapport complet, fiche entité, rapport judiciaire, TLP, diffusion, veille.
@@ -44,10 +44,10 @@ Le cours s'adresse également à des **citoyens formés** qui souhaitent compren
 ### Ce que ce cours ne fait pas
 
 - Il ne se substitue pas aux cours spécialisés de la bibliothèque pour les domaines suivants :
-    - L'enquête crypto on-chain approfondie (clustering, attribution, mixers, bridges, cashout) — renvoi systématique à **OSINT Crypto vFULL**.
-    - L'investigation financière approfondie (UBO complexes, schémas de blanchiment, AML/CFT, comptabilité forensique) — renvoi systématique à **FININT Investigation Financière vFULL**.
-    - L'enquête dark web approfondie (Tor en profondeur, marketplaces, leak sites, IA criminelle, écosystèmes) — renvoi systématique à **Dark Web vFULL**.
-    - La Cyber Threat Intelligence approfondie (acteurs, TTP, intrusion analysis, attribution étatique) — renvoi vers le cours CTI dédié.
+    - L'enquête crypto on-chain approfondie (clustering, attribution, mixers, bridges, cashout) — voir **[OSINT & cryptoactifs](../osint-cryptoactifs/index.md)**.
+    - L'investigation financière approfondie (UBO complexes, schémas de blanchiment, AML/CFT, comptabilité forensique) — voir **[FININT — investigation financière](../finint-investigation-financiere/index.md)**.
+    - L'enquête dark web approfondie (Tor en profondeur, marketplaces, leak sites, IA criminelle, écosystèmes) — voir **[Dark Web](../../cti/dark-web/index.md)**.
+    - La Cyber Threat Intelligence approfondie (acteurs, TTP, intrusion analysis, attribution étatique) — voir les cours de la rubrique CTI et renseignement.
 - Il ne fournit pas de tutoriel exhaustif pour chaque outil cité : les outils changent tous les six mois, la méthodologie reste. Les outils sont présentés comme exemples opérationnels à date 2026.
 - Il n'est pas un précis de droit ni un manuel de procédure pénale : il pose le cadre, il ne tient pas lieu de conseil juridique.
 - Il ne forme pas à l'utilisation offensive de l'OSINT, à l'usurpation d'identité agressive, au harcèlement, au doxxing, ou à toute pratique non conforme au droit et à l'éthique professionnelle.
@@ -62,16 +62,16 @@ L'IA est un **accélérateur, pas un substitut**. Elle excelle là où l'humain 
 
 ### Articulation avec la bibliothèque
 
-Le tableau suivant cartographie les renvois entre OSINT Mastery et les cours spécialisés.
+Le tableau suivant cartographie les renvois entre ce cours et les cours spécialisés.
 
-| Domaine | Couverture dans OSINT Mastery | Cours spécialisé pour approfondir |
+| Domaine | Couverture dans ce cours | Cours spécialisé pour approfondir |
 |---|---|---|
-| Crypto / blockchain | Vue maître (Ch.72) | OSINT Crypto vFULL |
-| Investigation financière | Vue maître (Ch.70-71, 77) | FININT Investigation Financière vFULL |
-| Dark web / DARKINT | Vue opérationnelle (Ch.44) | Dark Web vFULL |
-| Cyber Threat Intelligence | Chapitre dédié (Ch.74-75) | Cours CTI dédié |
-| Intelligence économique / due diligence | Chapitres dédiés (Ch.36-38, 77) | Cours IE / Due Diligence |
-| Forensic numérique | Méthodologie + chaîne de custody (Ch.15-16) | Cours Forensic dédié |
+| Crypto / blockchain | Vue d’ensemble (Ch.72) | [OSINT & cryptoactifs](../osint-cryptoactifs/index.md) |
+| Investigation financière | Vue d’ensemble (Ch.70-71, 77) | [FININT — investigation financière](../finint-investigation-financiere/index.md) |
+| Dark web / DARKINT | Vue opérationnelle (Ch.44) | [Dark Web](../../cti/dark-web/index.md) |
+| Cyber Threat Intelligence | Chapitres dédiés (Ch.74-75) | [CTI — les fondamentaux](../../cti/cti-les-fondamentaux/index.md) |
+| Intelligence économique / due diligence | Chapitres dédiés (Ch.36-38, 77) | [Intelligence économique](../../cti/intelligence-economique/index.md) |
+| Forensic numérique | Méthodologie + chaîne de conservation (Ch.15-16) | [Investigation numérique (forensic)](../../forensic/investigation-numerique-forensic/index.md) |
 
 L'annexe O fournit la cartographie complète.
 
@@ -150,7 +150,7 @@ Pour un analyste FININT, KYC/KYB, due diligence M&A.
 - Partie XI intégrale.
 - Partie XII : Ch.87, 88, 89, 90, 91, 97, 101.
 - Annexes A, C, D, E, H, J, L, O.
-- **Renvoi systématique vers FININT vFULL et OSINT Crypto vFULL.**
+- **Pour approfondir, voir [FININT — investigation financière](../finint-investigation-financiere/index.md) et [OSINT & cryptoactifs](../osint-cryptoactifs/index.md).**
 
 **Parcours 5 — GEOINT / vérification visuelle (30-40 heures)**
 
@@ -196,7 +196,7 @@ Le cours utilise les conventions suivantes.
 - > **Encadrés méthodologiques** pour les principes clés à mémoriser.
 - Tableaux pour les comparaisons d'outils, de sources, de cadres.
 - Code monospaced pour les dorks, requêtes, commandes : `site:example.com filetype:pdf`.
-- Renvois explicites : *(voir Ch.X)* pour les renvois internes, *(renvoi → cours Y vFULL)* pour les renvois externes.
+- Les renvois numérotés désignent les chapitres de ce cours. Les liens par titre ouvrent les autres notes de la bibliothèque.
 
 ### Mise à jour du cours
 
@@ -347,7 +347,7 @@ Le cabinet envisage un dépôt de plainte au **Parquet National Financier** et u
 Au fil des 103 chapitres, l'investigateur va passer du nom de Delaunay à un schéma articulé :
 
 - Un réseau de **quatre sociétés écrans** (Malte, Chypre, BVI, Luxembourg) reliées par adresse de domiciliation, nominees et flux croisés.
-- Des **flux bancaires opaques** convertis partiellement en Bitcoin via un compte particulier sur Binance, avec cashout via P2P et stablecoins USDT-TRC20 *(le détail blockchain est renvoyé au cours OSINT Crypto vFULL)*.
+- Des **flux bancaires opaques** convertis partiellement en Bitcoin via un compte particulier sur Binance, avec cashout via P2P et stablecoins USDT-TRC20 *(le détail blockchain est renvoyé au cours [OSINT & cryptoactifs](../osint-cryptoactifs/index.md))*.
 - Un **patrimoine immobilier** en SCI familiale incohérent avec les revenus déclarés (un mas en Provence à 1,8 M€, une villa à Marrakech, deux appartements parisiens dans une SCI nominee).
 - Une **campagne de désinformation** orchestrée via un blog `verites-technovert.com`, huit faux comptes coordonnés sur X (et neuf sur Telegram), un faux média `info-finance-eu.com` publiant articles diffamatoires, une **courte vidéo deepfake** d'Antoine Berthier tenant des propos compromettants fictifs, et trois fausses photographies de soirées professionnelles destinées à fabriquer un narratif d'inconduite.
 - Une **trace dans des stealer logs** : les identifiants Gmail personnels de Delaunay apparaissent dans un dump récent vendu sur un canal Telegram, fournissant un point de pivot inattendu.
@@ -512,3 +512,4 @@ Le fil rouge se déploie en 21 épisodes répartis le long du cours. Chaque épi
     - [G.3 — Exemple d'entrée de journal MIRAGE](13-annexes/10-g-3-exemple-d-entree-de-journal-mirage.md)
     - [H.1 — Template fiche personne physique](13-annexes/11-h-1-template-fiche-personne-physique.md)
     - [H.2 — Template fiche société](13-annexes/12-h-2-template-fiche-societe.md)
+    - [O.2 — Repères bibliographiques](13-annexes/13-o-2-reperes-bibliographiques.md)

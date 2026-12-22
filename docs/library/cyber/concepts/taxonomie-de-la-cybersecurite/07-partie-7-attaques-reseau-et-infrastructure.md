@@ -7,7 +7,7 @@ up:
   - index.md
 ---
 
-### Vue d'ensemble taxonomique
+## Vue d'ensemble taxonomique
 
 Les attaques réseau se rangent en grandes intentions :
 
@@ -24,7 +24,7 @@ Les attaques réseau se rangent en grandes intentions :
 ---
 
 
-### Chapitre 127 — Reconnaissance et scan
+## Chapitre 127 — Reconnaissance et scan
 
 1. **Définition.** Phase de collecte d'informations sur une cible : identifier hôtes, ports, services, versions, technologies.
 2. **Famille.** Reconnaissance (ATT&CK *Reconnaissance/Discovery*).
@@ -38,7 +38,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** La reconnaissance précède tout : réduire ce qui est visible et exposé limite les options de l'attaquant dès le départ.
 
 
-### Chapitre 128 — Énumération
+## Chapitre 128 — Énumération
 
 1. **Définition.** Approfondissement de la reconnaissance : extraire des détails précis (comptes, partages, utilisateurs, configurations) d'un service identifié.
 2. **Famille.** Reconnaissance/Discovery.
@@ -52,7 +52,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** L'énumération transforme une liste vague en cibles précises : uniformiser les réponses et limiter les requêtes la freine.
 
 
-### Chapitre 129 — Sniffing
+## Chapitre 129 — Sniffing
 
 1. **Définition.** Capture passive du trafic réseau pour en lire le contenu.
 2. **Famille.** Interception (ATT&CK *Collection — Network Sniffing*) ; lié à l'absence de chiffrement (chapitre 68).
@@ -66,7 +66,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le sniffing ne lit que ce qui n'est pas chiffré : chiffrer en transit neutralise l'essentiel de la menace.
 
 
-### Chapitre 130 — Spoofing (vue d'ensemble)
+## Chapitre 130 — Spoofing (vue d'ensemble)
 
 1. **Définition.** Usurpation d'identité d'un élément du réseau (adresse, hôte, service) pour tromper d'autres systèmes.
 2. **Famille.** Usurpation. Englobe ARP (131), DNS (132), DHCP (134) spoofing, et le spoofing d'adresses en général.
@@ -80,7 +80,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le spoofing exploite la confiance non vérifiée des protocoles : authentifier et activer les protections de commutateur sont les parades clés.
 
 
-### Chapitre 131 — ARP spoofing
+## Chapitre 131 — ARP spoofing
 
 1. **Définition.** Usurpation au niveau de la résolution adresse IP↔MAC (protocole ARP) sur un réseau local.
 2. **Famille.** Spoofing (chapitre 130), couche 2.
@@ -94,7 +94,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** L'ARP spoofing rend le MITM local trivial ; l'inspection ARP dynamique et la segmentation sont les défenses de référence.
 
 
-### Chapitre 132 — DNS spoofing
+## Chapitre 132 — DNS spoofing
 
 1. **Définition.** Falsification des réponses DNS pour rediriger une victime vers une adresse contrôlée par l'attaquant.
 2. **Famille.** Spoofing (chapitre 130).
@@ -108,7 +108,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le DNS spoofing détourne la « carte » du réseau ; DNSSEC et DNS chiffré renforcent l'intégrité des résolutions.
 
 
-### Chapitre 133 — DNS tunneling
+## Chapitre 133 — DNS tunneling
 
 1. **Définition.** Détournement du protocole DNS comme *canal caché* pour exfiltrer des données ou commander un implant (C2).
 2. **Famille.** Exfiltration / commande et contrôle (ATT&CK *Exfiltration/C2*).
@@ -122,7 +122,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le DNS peut servir de tunnel furtif : inspecter et journaliser le DNS sortant est essentiel.
 
 
-### Chapitre 134 — DHCP spoofing
+## Chapitre 134 — DHCP spoofing
 
 1. **Définition.** Usurpation d'un serveur DHCP pour distribuer aux clients une configuration réseau malveillante.
 2. **Famille.** Spoofing (chapitre 130), couche 2/3.
@@ -136,7 +136,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le DHCP snooping empêche les serveurs DHCP pirates et coupe ce vecteur de MITM.
 
 
-### Chapitre 135 — Man-in-the-Middle (MITM)
+## Chapitre 135 — Man-in-the-Middle (MITM)
 
 1. **Définition.** Position d'attaque où l'adversaire s'intercale entre deux parties pour lire et/ou altérer leurs échanges.
 2. **Famille.** Interception/usurpation (ATT&CK *Collection — Adversary-in-the-Middle*).
@@ -150,7 +150,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le MITM est l'aboutissement de l'interception : le chiffrement *authentifié* (et le respect des alertes de certificat) le rend inefficace.
 
 
-### Chapitre 136 — Replay attack
+## Chapitre 136 — Replay attack
 
 1. **Définition.** Réémission de données légitimes capturées (jetons, requêtes authentifiées) pour reproduire une action sans connaître les secrets.
 2. **Famille.** Rejeu (CWE-294).
@@ -164,7 +164,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Sans élément de fraîcheur (nonce/horodatage), un message valide peut être rejoué : lier chaque message à un usage unique.
 
 
-### Chapitre 137 — Downgrade attack
+## Chapitre 137 — Downgrade attack
 
 1. **Définition.** Forcer deux parties à utiliser une version/un algorithme *plus faible* d'un protocole, exploitable ensuite.
 2. **Famille.** Dégradation / cryptographie faible (chapitre 68).
@@ -178,7 +178,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** On ne peut pas être rétrogradé vers ce qui est désactivé : supprimer les versions et algorithmes faibles ferme la porte au downgrade.
 
 
-### Chapitre 138 — Exploitation de service exposé
+## Chapitre 138 — Exploitation de service exposé
 
 1. **Définition.** Exploitation d'une vulnérabilité dans un service réseau accessible (souvent depuis Internet) pour obtenir un accès.
 2. **Famille.** Exploitation (ATT&CK *Initial Access / Exploitation of Remote Services*).
@@ -192,7 +192,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Un service exposé non patché est la porte d'entrée n°1 des intrusions : patcher en priorité ce qui est exposé.
 
 
-### Chapitre 139 — SMB abuse
+## Chapitre 139 — SMB abuse
 
 1. **Définition.** Abus du protocole de partage de fichiers Windows (SMB) pour accès, propagation ou exécution.
 2. **Famille.** Exploitation / lateral movement (environnement Windows).
@@ -206,7 +206,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** SMB est un vecteur classique de propagation interne : le durcir (signature, pas de v1) et le segmenter est crucial. Détaillé côté identité en Partie 8.
 
 
-### Chapitre 140 — RDP abuse
+## Chapitre 140 — RDP abuse
 
 1. **Définition.** Abus du Bureau à distance (RDP) pour accès interactif non autorisé.
 2. **Famille.** Exploitation / accès distant.
@@ -220,7 +220,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** RDP ne doit jamais être exposé nu sur Internet : passer par bastion/VPN + MFA et surveiller les accès.
 
 
-### Chapitre 141 — VPN exploitation
+## Chapitre 141 — VPN exploitation
 
 1. **Définition.** Compromission des passerelles/accès VPN (chapitre 55) pour pénétrer le réseau interne.
 2. **Famille.** Exploitation / accès initial.
@@ -234,7 +234,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le VPN est une cible de choix : patch immédiat + MFA + moindre privilège, et envisager le ZTNA.
 
 
-### Chapitre 142 — Pivoting
+## Chapitre 142 — Pivoting
 
 1. **Définition.** Utiliser une machine compromise comme *relais* pour atteindre des segments réseau autrement inaccessibles.
 2. **Famille.** Mouvement latéral / post-exploitation (ATT&CK *Lateral Movement*).
@@ -248,7 +248,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le pivoting transforme un hôte compromis en pont entre zones : une segmentation rigoureuse et la surveillance est-ouest le contrent.
 
 
-### Chapitre 143 — Tunneling
+## Chapitre 143 — Tunneling
 
 1. **Définition.** Encapsuler un trafic dans un autre protocole autorisé pour contourner filtrage et détection.
 2. **Famille.** Évasion / exfiltration / C2 (ATT&CK *Command and Control — Protocol Tunneling*).
@@ -262,7 +262,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le tunneling cache l'interdit dans l'autorisé : seules l'inspection et l'analyse comportementale des flux sortants le révèlent.
 
 
-### Chapitre 144 — Lateral movement
+## Chapitre 144 — Lateral movement
 
 1. **Définition.** Déplacement d'un attaquant d'un système à un autre *au sein* du réseau, après l'accès initial, pour progresser vers ses objectifs.
 2. **Famille.** ATT&CK *Lateral Movement* — pivot central de toute intrusion sérieuse.
@@ -276,7 +276,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le mouvement latéral est le cœur des intrusions réelles : segmentation, tiering, identifiants locaux uniques (LAPS) et moindre privilège le rendent coûteux. Approfondi en Partie 8.
 
 
-### Chapitre 145 — DoS (Denial of Service)
+## Chapitre 145 — DoS (Denial of Service)
 
 1. **Définition.** Attaque visant à rendre un service indisponible, en l'épuisant ou en exploitant une faiblesse.
 2. **Famille.** Disponibilité (CIA — chapitre 5 ; ATT&CK *Impact*). CWE-400.
@@ -290,7 +290,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le DoS attaque la disponibilité ; au-delà du volume, surveiller le coût unitaire des requêtes et plafonner.
 
 
-### Chapitre 146 — DDoS (Distributed Denial of Service)
+## Chapitre 146 — DDoS (Distributed Denial of Service)
 
 1. **Définition.** DoS mené depuis de *nombreuses sources* distribuées (souvent un botnet), démultipliant la puissance.
 2. **Famille.** Disponibilité (ATT&CK *Impact — Network Denial of Service*).
@@ -304,7 +304,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Le DDoS exige une défense *en amont* (opérateur/CDN/scrubbing) : on ne le bloque pas seul à la porte de ses serveurs.
 
 
-### Chapitre 147 — Reflection attack
+## Chapitre 147 — Reflection attack
 
 1. **Définition.** DDoS où l'attaquant envoie des requêtes à des serveurs tiers en *usurpant l'adresse de la victime*, qui reçoit alors toutes les réponses.
 2. **Famille.** DDoS (chapitre 146), technique de réflexion.
@@ -318,7 +318,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** La réflexion détourne des serveurs tiers contre la victime ; l'anti-spoofing réseau et le durcissement des réflecteurs la limitent.
 
 
-### Chapitre 148 — Amplification attack
+## Chapitre 148 — Amplification attack
 
 1. **Définition.** Variante de réflexion où la *réponse* est bien plus grande que la requête, multipliant le volume envoyé à la victime.
 2. **Famille.** DDoS (chapitre 146), couplée à la réflexion.
@@ -332,7 +332,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** L'amplification rend le DDoS « pas cher » pour l'attaquant : durcir les services amplificateurs et filtrer le spoofing en amont.
 
 
-### Chapitre 149 — Botnet
+## Chapitre 149 — Botnet
 
 1. **Définition.** Réseau de machines compromises (bots) contrôlées à distance par un attaquant pour des actions coordonnées.
 2. **Famille.** Infrastructure offensive / C2 (ATT&CK *Command and Control*, *Impact*).
@@ -346,7 +346,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Un botnet transforme des machines négligées en armée offensive : l'hygiène (patch, EDR, IoT durci) tarit la source, la détection de C2 repère l'enrôlement.
 
 
-### Chapitre 150 — VLAN hopping
+## Chapitre 150 — VLAN hopping
 
 1. **Définition.** Attaque permettant à un hôte de communiquer avec un VLAN auquel il ne devrait pas avoir accès, brisant la segmentation de couche 2.
 2. **Famille.** Couche 2 / contournement de segmentation.
@@ -360,7 +360,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** La segmentation VLAN n'est sûre que si les commutateurs sont durcis : désactiver la négociation de trunk et fixer les modes de port.
 
 
-### Chapitre 151 — Wi-Fi Evil Twin
+## Chapitre 151 — Wi-Fi Evil Twin
 
 1. **Définition.** Faux point d'accès Wi-Fi imitant un réseau légitime pour capter les connexions des victimes.
 2. **Famille.** Sans fil / usurpation / MITM.
@@ -374,7 +374,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** L'evil twin exploite la confiance dans un nom de réseau : l'authentification mutuelle (WPA-Enterprise) et le VPN le neutralisent.
 
 
-### Chapitre 152 — Rogue access point
+## Chapitre 152 — Rogue access point
 
 1. **Définition.** Point d'accès non autorisé branché sur le réseau (souvent par un employé bien intentionné ou un attaquant), créant une entrée incontrôlée.
 2. **Famille.** Sans fil / extension non maîtrisée de surface.
@@ -388,7 +388,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** Un rogue AP perce un trou sans fil dans le périmètre : NAC et détection WIPS sont les parades.
 
 
-### Chapitre 153 — Deauthentication
+## Chapitre 153 — Deauthentication
 
 1. **Définition.** Attaque sans fil forçant la déconnexion d'appareils d'un réseau Wi-Fi.
 2. **Famille.** Sans fil / disponibilité / préparation MITM.
@@ -402,7 +402,7 @@ Les attaques réseau se rangent en grandes intentions :
 10. 🎯 **À retenir.** La deauth abuse de trames non protégées : activer la protection des trames de gestion (802.11w/WPA3) la contre.
 
 
-### Chapitre 154 — BGP hijacking et route leak
+## Chapitre 154 — BGP hijacking et route leak
 
 1. **Définition.** Manipulation du routage Internet : détourner (hijack) ou divulguer par erreur (leak) des routes pour rediriger ou intercepter du trafic à grande échelle.
 2. **Famille.** Routage / infrastructure Internet / intégrité-disponibilité.
@@ -417,17 +417,9 @@ Les attaques réseau se rangent en grandes intentions :
 
 ---
 
-> **Fin du Volume 4/8.**
->
 > Vous savez désormais analyser les attaques réseau par intention (reconnaissance, interception, usurpation, rejeu/dégradation, exploitation/déplacement, disponibilité, abus d'infrastructure) et leurs défenses (chiffrement authentifié, protections de commutateur, segmentation, anti-DDoS amont, durcissement sans fil et routage).
->
-> **Suite — Volume 5 : Partie 8, Identité, Active Directory et privilèges** (l'identité comme périmètre ; Kerberos/NTLM/LDAP ; tiering ; Kerberoasting, AS-REP roasting, password spraying, pass-the-hash/ticket, overpass-the-hash, golden/silver ticket, DCSync/DCShadow, abus de délégation/RBCD, GPO/ACL abuse, shadow credentials, AD CS abuse, credential dumping, lateral movement Windows, PAM/bastion).
-
 
 ---
-
-
-## Taxonomie de la cybersécurité — Volume 5/8
 
 > Partie 8 : Identité, Active Directory et privilèges
 >

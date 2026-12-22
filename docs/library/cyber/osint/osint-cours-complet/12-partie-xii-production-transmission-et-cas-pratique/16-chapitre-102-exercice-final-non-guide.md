@@ -61,7 +61,7 @@ L'exercice est **non guidé**. Cependant, quelques jalons sont fournis pour cadr
 
 - L'enquête doit articuler les chapitres précédents (cadrage Ch.12, sources Ch.13, méthodologie Ch.18, identité Ch.26, SOCMINT Ch.31-35, sociétés Ch.36-38, infrastructure Ch.39-41, breaches Ch.42-43, deepfakes / désinfo Ch.53-59 et 76, FININT Ch.70-71, raisonnement Ch.79-86, production Ch.87-92).
 - Le candidat doit utiliser le vocabulaire Admiralty + WEP systématiquement.
-- Le candidat doit identifier explicitement les points d'escalade vers cours FININT vFULL et OSINT Crypto vFULL (si applicable).
+- Le candidat doit identifier explicitement les points d'escalade vers les cours [FININT — investigation financière](../../finint-investigation-financiere/index.md) et [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md) (si applicable).
 
 ## 102.5 Critères d'évaluation
 

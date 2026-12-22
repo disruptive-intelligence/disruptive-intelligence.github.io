@@ -26,8 +26,6 @@ les mesures compensatoires
 ⚠️ **PIÈGE — le motif générique**
 « C'est un système critique, on ne peut pas y toucher » n'est pas un motif : c'est un refus non qualifié. Exiger le type exact d'impossibilité change la conversation, parce que chaque type a un interlocuteur et un horizon différents. Beaucoup d'impossibilités déclarées techniques se révèlent temporelles ou métier une fois qualifiées.
 
-🖼 **SCHÉMA — Hiérarchie des compensations.** *Pyramide inversée à six rangs, du plus protecteur au moins protecteur, avec le coût récurrent en regard.*
-
 ## 20.2 La hiérarchie des mesures compensatoires
 
 Toutes les compensations ne se valent pas. Voici l'ordre d'efficacité décroissante, à parcourir de haut en bas.

@@ -79,6 +79,6 @@ C’est pourquoi la sécurité des appareils (Ch 14-15) et la détection de comp
 
 ## 25.8 Renvoi croisé
 
-Le détail des primitives cryptographiques (AES, ECDH, double ratchet, etc.) est dans le cours dédié à la cryptographie de la bibliothèque. Ce chapitre s’arrête au niveau des propriétés, suffisant pour choisir des outils.
+Ce chapitre s’en tient aux propriétés utiles pour choisir des outils de communication. Pour approfondir le rôle des certificats et des autorités de confiance, voir le cours [Certificats numériques et PKI en entreprise](../../../cryptographie/certificats-numeriques-et-pki-en-entreprise/index.md).
 
 -----

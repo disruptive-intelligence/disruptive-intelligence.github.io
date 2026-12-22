@@ -2,7 +2,7 @@
 title: Python pour l'OSINT et le scraping
 source: Cyber/02 OSINT/Méthode & enquête/Python pour l'OSINT et le scraping.md
 format: cours
-revue: '2026-05-20'
+revue: '2026-12-22'
 ---
 
 *De la collecte web à l’automatisation d’enquête*
@@ -126,7 +126,7 @@ Tout le cours s’articule autour de cette boucle. À la fin, tu auras une **fic
 
 ## La grande différence avec le scripting Python pur
 
-Dans ton cours Python initial, tu manipulais **ton ordinateur** : variables, fichiers, dossiers, scripts. Ici, tu manipules **le web**, c’est-à-dire des serveurs **distants** que tu **ne contrôles pas**. Cela change tout.
+Les bases de Python couvrent les variables, les fichiers, les dossiers et les scripts. Sur **le web**, le programme échange aussi avec des serveurs **distants** que tu **ne contrôles pas**.
 
 |Scripting local               |Collecte web                                             |
 |------------------------------|---------------------------------------------------------|

@@ -98,7 +98,7 @@ L'exposition cyber d'une organisation est un **signal** de maturité sécurité.
 
 ## 75.7 Renvoi CTI
 
-Pour la profondeur (threat hunting, intrusion analysis, attribution avancée, reverse engineering), renvoi vers **cours CTI dédié**.
+Pour approfondir (threat hunting, intrusion analysis, attribution avancée, reverse engineering), voir les cours de la rubrique CTI et renseignement.
 
 ## 75.8 Synthèse — ASM en pratique
 

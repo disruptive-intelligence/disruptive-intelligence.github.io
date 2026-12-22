@@ -53,3 +53,4 @@ up:
 - [G.3 — Exemple d'entrée de journal MIRAGE](10-g-3-exemple-d-entree-de-journal-mirage.md)
 - [H.1 — Template fiche personne physique](11-h-1-template-fiche-personne-physique.md)
 - [H.2 — Template fiche société](12-h-2-template-fiche-societe.md)
+- [O.2 — Repères bibliographiques](13-o-2-reperes-bibliographiques.md)

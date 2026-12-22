@@ -383,7 +383,7 @@ A = Complètement fiable (historique parfait) | B = Habituellement fiable | C = 
 
 > **Note de clôture**
 >
-> Ce cours a été conçu pour former à la discipline analytique de la CTI — le processus rigoureux qui transforme de l'information brute en renseignement exploitable pour la décision.
+> L’analyste CTI transforme les informations recueillies en un jugement exploitable pour la décision.
 >
 > L'opération MERIDIAN qui traverse les 33 premiers chapitres illustre ce processus de bout en bout : Élise ne se contente pas de « trouver des IoC » — elle formule des questions de renseignement, construit un plan de collecte, mobilise des sources multiples, applique l'ACH pour tester 4 hypothèses concurrentes, évalue ses sources avec le système Admiralty, gère ses propres biais, attribue avec prudence (confiance modérée, pas haute — parce que les données ne permettent pas mieux), et produit des livrables calibrés pour chaque audience (COMEX, SOC, ISAC).
 >

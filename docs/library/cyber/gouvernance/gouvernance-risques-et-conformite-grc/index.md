@@ -2,12 +2,12 @@
 title: Gouvernance, risques et conformité (GRC)
 source: Cyber/08 Gouvernance & résilience/Gouvernance & conformité/Gouvernance, risques et conformité (GRC).md
 format: cours
-revue: '2026-10-01'
+revue: '2026-12-22'
 ---
 
 *Le cadre qui donne sens à la technique*
 
-**Cours complet — 31 chapitres • 7 parties • 7 annexes**
+**Cours complet — 33 chapitres • 7 parties • 7 annexes**
 
 *Gouvernance • Analyse de risques • Conformité • Résilience • Maturité*
 
@@ -15,7 +15,7 @@ revue: '2026-10-01'
 
 ## Fil rouge : Opération COMPLIANCE
 
-> **Contexte narratif — ce fil rouge traverse les 28 premiers chapitres et se conclut au Ch.29.**
+> **Contexte narratif — ce fil rouge traverse les 30 premiers chapitres et se conclut au Ch.31.**
 >
 > **Marine Vasseur**, nommée RSSI de **Néoforma** — ETI française de 1 200 collaborateurs, éditeur de logiciels SaaS pour le secteur médical (gestion de dossiers patients, télémédecine, facturation), 45 M€ de CA, hébergement cloud hybride (Azure + datacenter propre à Nantes), 200 clients (hôpitaux, cliniques, cabinets), données de santé de 3 millions de patients — arrive dans une organisation qui n'a jamais eu de RSSI.
 >

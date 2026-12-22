@@ -61,9 +61,9 @@ Une enquête réelle (comme MIRAGE) articule plusieurs domaines : personne physi
 
 À chaque phase, signaux d'escalade :
 
-- Volet crypto profond → OSINT Crypto vFULL.
-- Volet financier profond → FININT vFULL.
-- Volet dark web → Dark Web vFULL.
+- Volet crypto profond → [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md).
+- Volet financier profond → [FININT — investigation financière](../../finint-investigation-financiere/index.md).
+- Volet dark web → [Dark Web](../../../cti/dark-web/index.md).
 - Volet CTI → cours CTI dédié.
 
 L'analyste OSINT master coordonne ces escalades, prépare le terrain pour les spécialistes.
@@ -85,10 +85,10 @@ L'analyste OSINT master coordonne ces escalades, prépare le terrain pour les sp
 | Domaine | Outils maître OSINT | Cours spécialisé |
 |---|---|---|
 | Personne | Sherlock, Hunter, PimEyes | (master) |
-| Sociétés | Pappers, OpenCorporates, ICIJ | FININT vFULL |
-| Finance | Cadastre, indicateurs visibles | FININT vFULL |
-| Crypto | Etherscan, Walletexplorer | OSINT Crypto vFULL |
-| Dark web | Vue ICIJ leaks | Dark Web vFULL |
+| Sociétés | Pappers, OpenCorporates, ICIJ | [FININT — investigation financière](../../finint-investigation-financiere/index.md) |
+| Finance | Cadastre, indicateurs visibles | [FININT — investigation financière](../../finint-investigation-financiere/index.md) |
+| Crypto | Etherscan, Walletexplorer | [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md) |
+| Dark web | Vue ICIJ leaks | [Dark Web](../../../cti/dark-web/index.md) |
 | Désinformation | Méthodes CIB | (master + EU DisinfoLab) |
 
 -----

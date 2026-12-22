@@ -133,8 +133,6 @@ Avant tout plan, situez l'organisation. Six questions suffisent, et les réponse
 19. Exigences de maintenabilité dans les cahiers des charges (§6.2).
 20. Audit interne périodique par sondages.
 
-🖼 **SCHÉMA — La chaîne complète du MCS.** *Poster récapitulatif pleine page reprenant les six segments avec leurs chapitres. Destiné à l'impression séparée.*
-
 #### 40.9 La chaîne complète, en une page
 
 Le schéma directeur du §1.1, déplié avec ses chapitres. C'est la page à garder sous la main.

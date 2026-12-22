@@ -15,7 +15,7 @@ Le **dark web** désigne l'ensemble des services accessibles uniquement via des 
 
 Le **DARKINT** (Dark Web Intelligence) est la discipline OSINT spécialisée dans la collecte et analyse de ces espaces.
 
-Ce chapitre fournit une **vue opérationnelle**. Pour la profondeur (architecture Tor, marketplaces, leak sites, méthodologies LEA, IA criminelle dans le dark web), **renvoi systématique vers Dark Web vFULL**.
+Ce chapitre fournit une **vue opérationnelle**. Pour approfondir (architecture Tor, marketplaces, leak sites, méthodologies LEA, IA criminelle dans le dark web), **voir [Dark Web](../../../cti/dark-web/index.md)**.
 
 ## 44.2 Tor : architecture brève
 
@@ -94,9 +94,9 @@ Si consultation directe nécessaire :
 
 **Recherche.** Académique, droits humains.
 
-## 44.8 Renvoi systématique Dark Web vFULL
+## 44.8 Approfondir l’étude du Dark Web
 
-Le présent cours s'arrête ici sur le dark web. **Tout approfondissement** (architecture détaillée, marketplaces vivantes, forums, opérations LEA, IA criminelle dans le dark web, OPSEC avancée, attribution) est traité dans **Dark Web vFULL**.
+Le présent cours s'arrête ici sur le dark web. **Tout approfondissement** (architecture détaillée, marketplaces vivantes, forums, opérations LEA, IA criminelle dans le dark web, OPSEC avancée, attribution) est traité dans **[Dark Web](../../../cti/dark-web/index.md)**.
 
 Ce renvoi est explicite parce que :
 
@@ -104,7 +104,7 @@ Ce renvoi est explicite parce que :
 - L'écosystème évolue très vite (marketplaces qui ouvrent / ferment mensuellement).
 - Les protocoles d'investigation diffèrent du dark web vers le surface web.
 
-> **MIRAGE — Épisode 15 : Piste dark web, renvoi Dark Web vFULL**
+> **MIRAGE — Épisode 15 · Piste sur le dark web**
 >
 > L'analyste s'interroge sur d'éventuelles traces de Delaunay ou TechnoVert sur le dark web.
 >
@@ -116,6 +116,6 @@ Ce renvoi est explicite parce que :
 >
 > **Documentation.** Le rapport mentionnera cette vérification (« couverture dark web limitée à la consultation de leak sites publics ; aucune mention de TechnoVert identifiée ; couverture marketplaces réservée à des outils CTI non mobilisés ») pour transparence sur les limites.
 >
-> Pour les enquêtes nécessitant approfondissement dark web (criminalité organisée, ransomware victims, marketplaces narcotiques), **renvoi vers Dark Web vFULL**.
+> Pour les enquêtes nécessitant approfondissement dark web (criminalité organisée, ransomware victims, marketplaces narcotiques), **voir [Dark Web](../../../cti/dark-web/index.md)**.
 
 -----

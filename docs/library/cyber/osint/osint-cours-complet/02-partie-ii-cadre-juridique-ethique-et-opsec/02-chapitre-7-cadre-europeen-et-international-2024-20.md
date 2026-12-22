@@ -135,7 +135,7 @@ Le règlement **MiCA** (Markets in Crypto-Assets, applicable progressivement dep
 
 La **Travel Rule** (FATF Recommendation 16, transposée en UE) impose que les VASPs échangent des informations sur l'émetteur et le destinataire pour les transferts crypto au-dessus de certains seuils. Implications OSINT : exchanges régulés disposent de plus d'informations sur leurs utilisateurs, ce qui peut être mobilisé en réquisition judiciaire.
 
-*(Pour le détail, renvoi vers le cours OSINT Crypto vFULL.)*
+*(Pour le détail, voir le cours [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md).)*
 
 ## 7.11 Synthèse — boussole juridique 2026
 

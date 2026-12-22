@@ -7,7 +7,7 @@ up:
   - index.md
 ---
 
-### Vue d'ensemble taxonomique
+## Vue d'ensemble taxonomique
 
 Les attaques d'identité suivent une logique de progression :
 
@@ -23,7 +23,7 @@ Les attaques d'identité suivent une logique de progression :
 ---
 
 
-### Chapitre 155 — L'identité comme nouveau périmètre
+## Chapitre 155 — L'identité comme nouveau périmètre
 
 **Définition.** Constat structurant : dans un SI moderne (cloud, SaaS, télétravail), ce n'est plus le réseau qui délimite la confiance, mais l'*identité*. Voler une identité, c'est obtenir ses accès où qu'ils soient.
 
@@ -36,7 +36,7 @@ Les attaques d'identité suivent une logique de progression :
 🎯 **À retenir** — Protéger l'identité est devenu *la* priorité défensive : c'est elle, plus que le réseau, qui détient les clés.
 
 
-### Chapitre 156 — Annuaire, domaine, forêt, OU, GPO
+## Chapitre 156 — Annuaire, domaine, forêt, OU, GPO
 
 **Définition.** Les briques structurelles d'Active Directory.
 
@@ -53,7 +53,7 @@ Les attaques d'identité suivent une logique de progression :
 🎯 **À retenir** — Comprendre la structure AD (forêt > domaine > OU, + GPO) est indispensable : c'est la carte du terrain que l'attaquant cherche à cartographier.
 
 
-### Chapitre 157 — Kerberos
+## Chapitre 157 — Kerberos
 
 **Définition.** Protocole d'authentification d'AD fondé sur des *tickets* délivrés par un centre de distribution de clés (KDC, porté par le contrôleur de domaine).
 
@@ -66,7 +66,7 @@ Les attaques d'identité suivent une logique de progression :
 🎯 **À retenir** — Kerberos évite de transmettre les mots de passe mais introduit des tickets et des secrets (krbtgt) dont l'abus est au cœur des attaques AD.
 
 
-### Chapitre 158 — NTLM
+## Chapitre 158 — NTLM
 
 **Définition.** Protocole d'authentification Windows plus ancien, par défi-réponse, encore présent pour compatibilité.
 
@@ -79,7 +79,7 @@ Les attaques d'identité suivent une logique de progression :
 🎯 **À retenir** — NTLM, par sa mécanique de hash réutilisable, est un facilitateur majeur d'attaques d'identité : le restreindre et activer la signature/EPA est important.
 
 
-### Chapitre 159 — LDAP
+## Chapitre 159 — LDAP
 
 **Définition.** Protocole d'interrogation et de modification de l'annuaire (lecture/écriture des objets AD).
 
@@ -90,7 +90,7 @@ Les attaques d'identité suivent une logique de progression :
 🎯 **À retenir** — LDAP est la « vue » de l'annuaire : un attaquant l'utilise pour cartographier les chemins vers les privilèges ; sa surveillance révèle la reconnaissance interne.
 
 
-### Chapitre 160 — Comptes utilisateurs, machines et services
+## Chapitre 160 — Comptes utilisateurs, machines et services
 
 **Définition.** Les trois grands types de comptes dans AD.
 
@@ -105,7 +105,7 @@ Les attaques d'identité suivent une logique de progression :
 🎯 **À retenir** — Les comptes de service, puissants et négligés, sont un maillon faible classique : mots de passe forts, gMSA, moindre privilège et rotation.
 
 
-### Chapitre 161 — Groupes privilégiés
+## Chapitre 161 — Groupes privilégiés
 
 **Définition.** Groupes conférant des droits étendus (administrateurs du domaine, de l'entreprise, opérateurs divers).
 
@@ -118,7 +118,7 @@ Les attaques d'identité suivent une logique de progression :
 🎯 **À retenir** — Minimiser et surveiller l'appartenance aux groupes privilégiés est l'un des contrôles AD les plus rentables.
 
 
-### Chapitre 162 — Tier 0, Tier 1, Tier 2
+## Chapitre 162 — Tier 0, Tier 1, Tier 2
 
 **Définition.** Modèle de cloisonnement des privilèges d'administration (rappel du chapitre 19, appliqué à AD).
 
@@ -133,7 +133,7 @@ Les attaques d'identité suivent une logique de progression :
 🎯 **À retenir** — Le tiering empêche qu'un poste banal compromis ne mène au contrôle du domaine. C'est l'ossature défensive d'AD.
 
 
-### Chapitre 163 — Kerberoasting
+## Chapitre 163 — Kerberoasting
 
 1. **Définition.** Technique visant à obtenir, puis à casser hors ligne, le secret de *comptes de service* via leurs tickets Kerberos.
 2. **Famille.** Credential Access (ATT&CK T1558.003).
@@ -147,7 +147,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Le kerberoasting transforme un compte de service à mot de passe faible en porte d'entrée silencieuse : gMSA et mots de passe forts le neutralisent.
 
 
-### Chapitre 164 — AS-REP roasting
+## Chapitre 164 — AS-REP roasting
 
 1. **Définition.** Technique exploitant les comptes dont la *pré-authentification Kerberos est désactivée* pour récupérer un élément cassable hors ligne.
 2. **Famille.** Credential Access (ATT&CK T1558.004).
@@ -161,7 +161,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Désactiver la pré-authentification crée une faiblesse cassable hors ligne : auditer et réactiver la pré-auth partout.
 
 
-### Chapitre 165 — Password spraying
+## Chapitre 165 — Password spraying
 
 1. **Définition.** Tester *quelques* mots de passe courants contre *de nombreux* comptes, pour éviter les verrouillages.
 2. **Famille.** Credential Access (ATT&CK T1110.003).
@@ -175,7 +175,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Le spraying contourne les verrouillages classiques ; le MFA et la détection des schémas distribués sont les vraies parades.
 
 
-### Chapitre 166 — Brute force
+## Chapitre 166 — Brute force
 
 1. **Définition.** Essayer systématiquement de nombreuses combinaisons pour deviner un secret (mot de passe, clé, PIN).
 2. **Famille.** Credential Access (ATT&CK T1110).
@@ -189,7 +189,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Le brute force réussit contre les secrets faibles et les services non limités : robustesse + limitation + MFA + hachage lent.
 
 
-### Chapitre 167 — Credential stuffing
+## Chapitre 167 — Credential stuffing
 
 1. **Définition.** Réutiliser des identifiants volés ailleurs (fuites) pour se connecter, en pariant sur la *réutilisation de mots de passe*.
 2. **Famille.** Credential Access (ATT&CK T1110.004).
@@ -203,7 +203,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Le stuffing exploite la réutilisation : MFA et détection des identifiants déjà fuités sont déterminants.
 
 
-### Chapitre 168 — Pass-the-hash
+## Chapitre 168 — Pass-the-hash
 
 1. **Définition.** S'authentifier en réutilisant le *condensat (hash)* du mot de passe, sans connaître le mot de passe en clair.
 2. **Famille.** Lateral Movement / Credential Access (ATT&CK T1550.002).
@@ -217,7 +217,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Pass-the-hash réutilise une preuve sans casser le secret : tiering, LAPS et protection mémoire des secrets sont les parades clés.
 
 
-### Chapitre 169 — Pass-the-ticket
+## Chapitre 169 — Pass-the-ticket
 
 1. **Définition.** Réutiliser un *ticket Kerberos* volé pour accéder à des ressources sans connaître le mot de passe.
 2. **Famille.** Lateral Movement / Credential Access (ATT&CK T1550.003).
@@ -231,7 +231,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Pass-the-ticket réutilise des tickets volés : protéger la mémoire et appliquer le tiering limite le vol et la portée.
 
 
-### Chapitre 170 — Overpass-the-hash
+## Chapitre 170 — Overpass-the-hash
 
 1. **Définition.** Utiliser un hash NTLM pour obtenir un *ticket Kerberos* légitime, combinant les deux mondes (aussi appelé « pass-the-key »).
 2. **Famille.** Credential Access / Lateral Movement (ATT&CK T1550).
@@ -245,7 +245,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Overpass-the-hash transforme un hash en ticket Kerberos : la protection des secrets en mémoire et le tiering restent les parades.
 
 
-### Chapitre 171 — Golden ticket
+## Chapitre 171 — Golden ticket
 
 1. **Définition.** Forge d'un *TGT arbitraire* à partir du secret du compte *krbtgt*, donnant un accès quasi total et persistant au domaine.
 2. **Famille.** Persistence / Privilege Escalation (ATT&CK T1558.001).
@@ -259,7 +259,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Le golden ticket signifie un domaine entièrement compromis et persistant : la protection de krbtgt et sa rotation post-incident sont vitales.
 
 
-### Chapitre 172 — Silver ticket
+## Chapitre 172 — Silver ticket
 
 1. **Définition.** Forge d'un *ticket de service (TGS)* pour un service précis, à partir du secret de ce service, sans passer par le KDC.
 2. **Famille.** Persistence / Lateral Movement (ATT&CK T1558.002).
@@ -273,7 +273,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Le silver ticket forge des accès furtifs à un service : protéger et faire tourner les secrets de service (gMSA) est la parade.
 
 
-### Chapitre 173 — DCSync
+## Chapitre 173 — DCSync
 
 1. **Définition.** Abus consistant à se faire passer pour un contrôleur de domaine afin de *demander la réplication* des secrets de l'annuaire (dont les condensats des comptes).
 2. **Famille.** Credential Access (ATT&CK T1003.006).
@@ -287,7 +287,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** DCSync extrait les secrets du domaine en imitant un contrôleur : verrouiller et surveiller les droits de réplication est essentiel.
 
 
-### Chapitre 174 — DCShadow
+## Chapitre 174 — DCShadow
 
 1. **Définition.** Abus enregistrant un *faux contrôleur de domaine* pour injecter des modifications dans l'annuaire de façon furtive.
 2. **Famille.** Persistence / Defense Evasion (ATT&CK T1207).
@@ -301,7 +301,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** DCShadow injecte des changements en imitant un contrôleur : seule une surveillance avancée de la réplication le détecte.
 
 
-### Chapitre 175 — Delegation abuse (délégation Kerberos)
+## Chapitre 175 — Delegation abuse (délégation Kerberos)
 
 1. **Définition.** Abus des mécanismes de *délégation Kerberos*, qui permettent à un service d'agir au nom d'un utilisateur.
 2. **Famille.** Privilege Escalation / Lateral Movement.
@@ -315,7 +315,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** La délégation non contrainte est une bombe à retardement : l'éliminer et protéger les comptes sensibles de la délégation est prioritaire.
 
 
-### Chapitre 176 — RBCD (Resource-Based Constrained Delegation abuse)
+## Chapitre 176 — RBCD (Resource-Based Constrained Delegation abuse)
 
 1. **Définition.** Abus de la *délégation contrainte basée sur les ressources*, où la configuration de délégation est portée par l'objet ressource.
 2. **Famille.** Privilege Escalation / Lateral Movement.
@@ -329,7 +329,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** RBCD transforme un droit d'écriture mal placé en élévation : la maîtrise des ACL et la surveillance des attributs de délégation sont clés.
 
 
-### Chapitre 177 — GPO abuse
+## Chapitre 177 — GPO abuse
 
 1. **Définition.** Abus des *stratégies de groupe* (GPO) pour déployer des configurations/actions malveillantes à grande échelle.
 2. **Famille.** Privilege Escalation / Lateral Movement / Persistence.
@@ -343,7 +343,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Une GPO est un levier de déploiement de masse : qui peut la modifier peut compromettre largement. Restreindre et surveiller ces droits.
 
 
-### Chapitre 178 — ACL abuse
+## Chapitre 178 — ACL abuse
 
 1. **Définition.** Exploitation de *droits d'accès mal configurés* sur les objets de l'annuaire pour élever ses privilèges via des chaînes de permissions.
 2. **Famille.** Privilege Escalation (cœur des « chemins d'attaque » AD).
@@ -357,7 +357,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** AD est un graphe de droits : l'abus d'ACL relie un compte banal à l'admin du domaine. Cartographier et nettoyer ces chemins est une défense majeure.
 
 
-### Chapitre 179 — Shadow credentials
+## Chapitre 179 — Shadow credentials
 
 1. **Définition.** Technique ajoutant des *informations d'authentification alternatives* (par clé/certificat) à un compte pour s'authentifier comme lui.
 2. **Famille.** Credential Access / Persistence.
@@ -371,7 +371,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Les shadow credentials ajoutent une clé d'accès cachée à un compte : surveiller les écritures sur les attributs d'authentification est la parade.
 
 
-### Chapitre 180 — AD CS abuse
+## Chapitre 180 — AD CS abuse
 
 1. **Définition.** Abus des *services de certificats d'Active Directory* (PKI interne) pour obtenir des certificats permettant l'usurpation ou l'élévation.
 2. **Famille.** Privilege Escalation / Persistence / Credential Access.
@@ -385,7 +385,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** L'AD CS mal configuré offre des chemins d'élévation et de persistance puissants : durcir les modèles et protéger la CA comme un joyau (Tier 0).
 
 
-### Chapitre 181 — Credential dumping
+## Chapitre 181 — Credential dumping
 
 1. **Définition.** Extraction d'identifiants (hash, tickets, mots de passe en mémoire, secrets stockés) depuis un système compromis.
 2. **Famille.** Credential Access (ATT&CK T1003) — alimente la plupart des techniques précédentes.
@@ -399,7 +399,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Le credential dumping alimente presque toutes les attaques AD : protéger la mémoire, appliquer le tiering et l'EDR coupe le carburant.
 
 
-### Chapitre 182 — Lateral movement en environnement Windows
+## Chapitre 182 — Lateral movement en environnement Windows
 
 1. **Définition.** Application concrète du mouvement latéral (chapitre 144) dans un parc Windows/AD, combinant les techniques précédentes.
 2. **Famille.** Lateral Movement (ATT&CK).
@@ -413,7 +413,7 @@ Les attaques d'identité suivent une logique de progression :
 10. 🎯 **À retenir.** Le lateral movement Windows est la « colonne vertébrale » des intrusions AD : tiering + LAPS + segmentation + détection le rendent lent et bruyant.
 
 
-### Chapitre 183 — PAM, bastion et modèle tiering (synthèse défensive AD)
+## Chapitre 183 — PAM, bastion et modèle tiering (synthèse défensive AD)
 
 **Définition.** Récapitulatif des défenses structurantes de l'identité : gestion des accès privilégiés (PAM), bastion d'administration, et tiering.
 
@@ -433,17 +433,9 @@ Les attaques d'identité suivent une logique de progression :
 
 ---
 
-> **Fin du Volume 5/8.**
->
 > Vous disposez d'une taxonomie des attaques d'identité (obtenir → réutiliser → forger → abuser des relations → atteindre le cœur → se déplacer) et de leur antidote commun (tiering, PAM/bastion, LAPS, protection mémoire, audit des ACL/délégations/GPO, surveillance).
->
-> **Suite — Volume 6 : Partie 9, Malware, phishing et attaques client-side** (classification des malwares : virus, ver, trojan, ransomware, wiper, spyware, infostealer, RAT, backdoor, loader/dropper/downloader, rootkit/bootkit, fileless, macro, LOLBins ; et l'ingénierie sociale : phishing, spear phishing, whaling, smishing, vishing, quishing, BEC, malspam, drive-by, malvertising, SEO poisoning, watering hole, MFA fatigue, consent phishing).
-
 
 ---
-
-
-## Taxonomie de la cybersécurité — Volume 6/8
 
 > Partie 9 : Malware, phishing et attaques client-side
 >

@@ -44,6 +44,10 @@ Un réseau de faux comptes sur X et Telegram diffuse de fausses informations sur
 
 ## Chapitre 30 — Exercice : investigation OSINT complète (non guidé)
 
-Un exercice non guidé : scénario réaliste (individu suspect + sociétés + dimension internationale + Telegram + crypto). Sélecteurs initiaux fournis. L'étudiant doit : cadrer les questions, définir le plan de collecte, mener l'investigation en 8 heures, et produire un rapport complet (sommaire exécutif, constatations cotées A-F/1-6, graphe relationnel, timeline, ACH, annexes hashées, recommandations de réquisitions). Grille d'auto-évaluation fournie (cadrage, OPSEC, diversité des sources, qualité des pivots, cotation de fiabilité, identification des faux positifs, qualité du rapport, documentation des limites).
+**Exercice proposé · 8 heures.** Reprendre le dossier fictif MIRAGE et les éléments de départ présentés dans le mandat en début de cours. Le scénario associe une personne, des sociétés, une dimension internationale, Telegram et des cryptoactifs. Cadrer les questions, définir le plan de collecte, mener l’investigation et rédiger un rapport complet.
+
+**Livrable attendu.** Sommaire exécutif, constatations cotées A–F/1–6, graphe relationnel, chronologie, analyse des hypothèses concurrentes (ACH), annexes hashées et recommandations de réquisitions.
+
+**Auto-évaluation.** Vérifier le cadrage, l’OPSEC, la diversité des sources, la qualité des pivots, la cotation de fiabilité, l’identification des faux positifs, la clarté du rapport et la documentation des limites.
 
 ---

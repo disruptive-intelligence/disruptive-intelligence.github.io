@@ -27,7 +27,7 @@ up:
 
 > **Note de clôture**
 >
-> Ce cours a été conçu pour fournir à l'analyste CTI les cadres conceptuels, les méthodes, les outils et les réflexes nécessaires pour cartographier et comprendre les écosystèmes cybercriminels et para-étatiques dans leur complexité. L'objectif n'était pas d'enseigner des recettes, mais de construire une posture analytique : rigoureuse dans la méthode, humble dans les conclusions, et opérationnelle dans les recommandations.
+> Une cartographie utile distingue les liens établis, les rapprochements incertains et les implications pour la décision. Sa valeur dépend autant de la rigueur de la méthode que de la prudence des conclusions.
 >
 > La cybercriminalité est un phénomène dynamique. Les acteurs, les outils, les plateformes et les modèles économiques décrits ici évolueront. Ce qui ne changera pas, c'est la nécessité de penser en écosystème, de qualifier les liens avant de les affirmer, de distinguer ce que l'on sait de ce que l'on suppose, et de produire du renseignement analytique qui informe des décisions concrètes.
 >

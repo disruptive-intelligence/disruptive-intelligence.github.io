@@ -64,8 +64,6 @@ Une sixième entrée intervient à l'arbitrage, sans entrer dans l'évaluation d
 ⚠️ **PIÈGE — la formule pondérée**
 La tentation est forte de construire un score unique en pondérant les cinq entrées. C'est une mauvaise idée pour trois raisons : les pondérations sont arbitraires et indéfendables en audit ; un score composite masque le raisonnement au lieu de l'expliciter ; et une entrée manquante — cas fréquent depuis la fragmentation de l'écosystème (§4.9) — rend le score incalculable au lieu de simplement dégrader la décision. **Préférez un arbre de décision** : il produit une action, il se lit, il se discute, et il fonctionne même avec une information incomplète.
 
-🖼 **SCHÉMA — Arbre de décision de triage.** *Arbre à six nœuds de décision et cinq feuilles colorées par urgence. C'est le visuel le plus utilisé du cours : à soigner particulièrement.*
-
 ## 16.3 L'arbre de décision opérationnel
 
 Voici un arbre utilisable tel quel, à calibrer sur vos classes de service (§7.2).

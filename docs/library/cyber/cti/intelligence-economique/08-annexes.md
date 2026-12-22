@@ -323,7 +323,7 @@ Documents échangés : [ce qui a été donné, ce qui a été reçu]
 
 > **Note de clôture**
 >
-> Ce cours a été conçu pour former à l'intelligence économique comme discipline de décision — pas comme discipline académique, pas comme collection d'outils, et surtout pas comme activité de veille passive.
+> Pour être utile à la décision, la veille économique doit déboucher sur une analyse et des choix explicites.
 >
 > L'opération SENTINELLE illustre cette orientation : Camille ne se contente pas de « surveiller l'environnement » — elle détecte des signaux faibles, les corrèle par l'analyse structurée, formule des hypothèses, les teste contre les données, et produit un renseignement qui change une décision du CEO. L'IE sans la décision est de la documentation. L'IE avec la décision est une arme stratégique.
 >

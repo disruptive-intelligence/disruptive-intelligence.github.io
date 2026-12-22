@@ -144,8 +144,6 @@ Une conformité sérieuse **croise** les trois et traite les écarts.
 - **Windows Server 2016** : approuver la SSU **et** la cumulative (Ch.4) ; fin de support le **12 janvier 2027**.
 - **Hotpatch** sur Server 2025 : possible via Azure Arc (abonnement payant), hors WSUS (Ch.14).
 
-Approfondissement : version complète, Ch.19 à 23.
-
 > 🧵 **Fil rouge — Mardi 10 novembre 2026 (et après)**
 >
 > 19 h 40 : synchronisation terminée. Inès lit les gravités : une faille exploitée touche un composant présent sur tous les postes, mais seulement en élévation de privilèges locale. Grille : **P1**. Elle propose pilote système dès le jeudi 12 (le 11 est férié), production à J+8 au lieu de J+15. Pour les 40 postes 23H2 de Lille sous dérogation, c'est la **dernière** cumulative : leur dérogation expire le 10 décembre. Le 2 décembre (J+22), le rapport montre 97,8 % des postes au bon UBR, 31 machines silencieuses (dont 22 portables jamais rallumés depuis les congés) et 0 serveur en retard. Le rapport part chez Claire avec la liste nominative.

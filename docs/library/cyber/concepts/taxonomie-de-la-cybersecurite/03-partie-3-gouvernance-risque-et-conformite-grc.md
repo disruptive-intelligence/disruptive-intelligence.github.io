@@ -10,7 +10,7 @@ up:
 > La GRC répond à : *qui décide, sur quelles bases, et comment prouve-t-on qu'on maîtrise ?* C'est la fonction *Govern* placée au centre du NIST CSF 2.0. Sans gouvernance, la technique est aveugle.
 
 
-### Chapitre 29 — PSSI, politiques, standards et procédures
+## Chapitre 29 — PSSI, politiques, standards et procédures
 
 **Définition.** La documentation de sécurité s'organise en *niveaux* allant du général au précis.
 
@@ -27,7 +27,7 @@ up:
 🎯 **À retenir** — La PSSI fixe le cap ; les standards et procédures le rendent applicable et vérifiable.
 
 
-### Chapitre 30 — Analyse de risque
+## Chapitre 30 — Analyse de risque
 
 **Définition.** Démarche structurée pour *identifier, estimer et hiérarchiser* les risques, afin de décider lesquels traiter en priorité.
 
@@ -45,7 +45,7 @@ up:
 🎯 **À retenir** — On ne traite jamais tous les risques ; on les *priorise* en fonction de vraisemblance × impact, puis on choisit consciemment réduire/transférer/éviter/accepter.
 
 
-### Chapitre 31 — Homologation et acceptation du risque
+## Chapitre 31 — Homologation et acceptation du risque
 
 **Définition.**
 
@@ -61,7 +61,7 @@ up:
 🎯 **À retenir** — Accepter un risque est une décision légitime — à condition qu'elle soit explicite, tracée et portée par une autorité.
 
 
-### Chapitre 32 — Gestion des vulnérabilités
+## Chapitre 32 — Gestion des vulnérabilités
 
 **Définition.** Processus *continu* d'identification, d'évaluation, de priorisation et de correction des vulnérabilités du parc.
 
@@ -74,7 +74,7 @@ up:
 🎯 **À retenir** — Patcher tout est impossible ; patcher *intelligemment* (gravité × exploitabilité × exposition) est la compétence clé.
 
 
-### Chapitre 33 — Gestion des actifs
+## Chapitre 33 — Gestion des actifs
 
 **Définition.** Inventorier et maintenir à jour la connaissance de *tout* ce qu'on possède : matériels, logiciels, services cloud, données, comptes.
 
@@ -87,7 +87,7 @@ up:
 🎯 **À retenir** — L'inventaire d'actifs n'est pas un sujet « ennuyeux » : c'est la fondation de toute la sécurité. L'inconnu est l'ennemi.
 
 
-### Chapitre 34 — Classification de l'information
+## Chapitre 34 — Classification de l'information
 
 **Définition.** Attribuer à chaque donnée un *niveau de sensibilité* (par ex. public / interne / confidentiel / secret) qui détermine les protections requises.
 
@@ -98,7 +98,7 @@ up:
 🎯 **À retenir** — Sans classification, on protège tout pareil — donc on sur-protège l'inutile et on sous-protège l'essentiel.
 
 
-### Chapitre 35 — Gestion des exceptions
+## Chapitre 35 — Gestion des exceptions
 
 **Définition.** Processus formel pour *autoriser temporairement* un écart à une règle de sécurité, quand l'application stricte est impossible, avec validation, justification, mesures compensatoires et date d'expiration.
 
@@ -111,7 +111,7 @@ up:
 🎯 **À retenir** — Une exception acceptable est une exception *connue, justifiée, compensée et datée*.
 
 
-### Chapitre 36 — Audit et contrôle
+## Chapitre 36 — Audit et contrôle
 
 **Définition.**
 
@@ -125,7 +125,7 @@ up:
 🎯 **À retenir** — Sans audit, on ne sait pas si la sécurité documentée existe vraiment. L'audit transforme la croyance en preuve.
 
 
-### Chapitre 37 — Sensibilisation
+## Chapitre 37 — Sensibilisation
 
 **Définition.** Programme visant à élever le niveau de vigilance et de compétence des utilisateurs face aux menaces (phishing, mots de passe, ingénierie sociale, manipulation de données).
 
@@ -138,7 +138,7 @@ up:
 🎯 **À retenir** — Un utilisateur formé est un capteur de sécurité supplémentaire. La sensibilisation est un investissement à très fort rendement.
 
 
-### Chapitre 38 — Sécurité des tiers et supply chain
+## Chapitre 38 — Sécurité des tiers et supply chain
 
 **Définition.** Gérer les risques introduits par les *fournisseurs, prestataires et dépendances* externes — qui ont souvent un accès ou une influence sur votre SI.
 
@@ -151,7 +151,7 @@ up:
 🎯 **À retenir** — Vous héritez du risque de vos fournisseurs. La confiance contractuelle ne remplace pas la vérification.
 
 
-### Chapitre 39 — Gestion de crise cyber
+## Chapitre 39 — Gestion de crise cyber
 
 **Définition.** Dispositif *organisationnel* (et pas seulement technique) pour piloter une crise majeure : décision, coordination, communication, continuité, sous forte pression et incertitude.
 
@@ -165,25 +165,8 @@ up:
 
 ---
 
-> **Fin du Volume 1/8.**
->
-> **Suite prévue :**
-> - Volume 2 — Parties 4 & 5 : Taxonomie des surfaces d'attaque & des vulnérabilités
-> - Volume 3 — Partie 6 : Attaques web et applicatives
-> - Volume 4 — Partie 7 : Attaques réseau et infrastructure
-> - Volume 5 — Partie 8 : Identité, Active Directory et privilèges
-> - Volume 6 — Partie 9 : Malware, phishing et attaques client-side
-> - Volume 7 — Partie 10 : Cloud, API, conteneurs et supply chain
-> - Volume 8 — Parties 11 à 13 + Annexes : Détection/SOC/IR, défenses, synthèse, glossaire
-
-
----
-
-
-## Taxonomie de la cybersécurité — Volume 2/8
-
 > Parties 4 & 5 : Taxonomie des surfaces d'attaque · Taxonomie des vulnérabilités
 >
-> Rappel du fil rouge : **actif → menace → vulnérabilité → risque → attaque → impact → détection → réponse → remédiation**. La Partie 4 répond à *« par où peut-on m'attaquer ? »* (les surfaces). La Partie 5 répond à *« quelle faiblesse est exploitée ? »* (les vulnérabilités). Les attaques elles-mêmes viendront dans les volumes suivants.
+> Rappel du fil rouge : **actif → menace → vulnérabilité → risque → attaque → impact → détection → réponse → remédiation**. La Partie 4 répond à *« par où peut-on m'attaquer ? »* (les surfaces). La Partie 5 répond à *« quelle faiblesse est exploitée ? »* (les vulnérabilités). Les attaques elles-mêmes viendront dans les parties suivantes.
 
 ---

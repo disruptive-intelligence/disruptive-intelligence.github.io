@@ -387,10 +387,10 @@ Prochaine mise à jour : [heure prévue]
 
 > **Note de clôture**
 >
-> Ce cours a été conçu pour former au métier d'analyste SOC tel qu'il se pratique réellement — pas dans sa version idéalisée des slides de certification, mais dans sa réalité quotidienne : le flux d'alertes, les faux positifs, les doutes, les pivots qui mènent à des impasses, et le moment où une alerte banale se révèle être le premier signal d'une intrusion critique.
+> Le quotidien d’un analyste SOC mêle alertes, faux positifs et pistes sans issue. Une alerte banale peut aussi être le premier signe d’une intrusion critique.
 >
-> L'opération FALCONWATCH qui traverse les 34 premiers chapitres illustre cette réalité : Karim ne reçoit pas une alerte proprement packagée qui dit « vous êtes compromis par BlackBasta » — il reçoit une alerte sur un certutil + rundll32 qui pourrait être n'importe quoi, et il doit, couche après couche, requête après requête, pivot après pivot, reconstituer l'histoire de 48 heures d'intrusion pour comprendre que son client est à quelques heures d'un ransomware.
+> L'opération FALCONWATCH qui traverse les 36 premiers chapitres illustre cette réalité : Karim ne reçoit pas une alerte proprement packagée qui dit « vous êtes compromis par BlackBasta » — il reçoit une alerte sur un certutil + rundll32 qui pourrait être n'importe quoi, et il doit, couche après couche, requête après requête, pivot après pivot, reconstituer l'histoire de 48 heures d'intrusion pour comprendre que son client est à quelques heures d'un ransomware.
 >
-> Le Ch.38 (la journée de shift) est peut-être le chapitre le plus important du cours : il montre que le métier, c'est 80 % de FP traités avec rigueur et 20 % d'investigations qui comptent — et que la qualité du travail sur les 80 % de FP (documentation, tuning, recommandations) est ce qui permet de traiter les 20 % d'investigations critiques avec l'efficacité nécessaire.
+> Le Ch.40 (la journée de shift) est peut-être le chapitre le plus important du cours : il montre que le métier, c'est 80 % de FP traités avec rigueur et 20 % d'investigations qui comptent — et que la qualité du travail sur les 80 % de FP (documentation, tuning, recommandations) est ce qui permet de traiter les 20 % d'investigations critiques avec l'efficacité nécessaire.
 >
 > *Détecter • Investiguer • Répondre • Construire — avec rigueur et endurance.*

@@ -97,7 +97,7 @@ Les délais sont **indicatifs** : chaque organisation les fixe dans sa politique
 - **Un agrégateur RSS** (ou un canal Teams/Slack alimenté par flux) avec les sources ci-dessus, plutôt que des visites au hasard.
 - **Une routine** : mardi soir lecture rapide (gravités, *Exploited*) ; mercredi matin qualification ; lecture quotidienne des retours communautaires pendant la semaine pilote.
 - **Une fiche de veille mensuelle** (modèle en Annexe C) : CVE exploitées, KB par produit, *known issues*, décision, date. C'est aussi une **preuve** en audit.
-- **Automatiser** ce qui peut l'être : l'API du Security Update Guide (format CVRF/CSAF) permet de récupérer chaque mois la liste des CVE et KB par produit (approfondissement : version complète, Ch.7).
+- **Automatiser** ce qui peut l'être : l'API du Security Update Guide (format CVRF/CSAF) permet de récupérer chaque mois la liste des CVE et KB par produit.
 
 > ⚠️ **Fiabilité** — Une régression signalée sur Reddit le mercredi matin peut être un cas isolé (pilote tiers, configuration exotique). Avant de suspendre un déploiement, chercher **la confirmation** : plusieurs témoignages indépendants, entrée dans les *known issues* Microsoft, reproduction sur votre groupe pilote.
 

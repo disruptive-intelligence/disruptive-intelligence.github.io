@@ -2,12 +2,12 @@
 title: Guide des mises à jour Windows et WSUS
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Guide des mises à jour Windows et WSUS.md
 format: cours
-revue: '2026-11-04'
+revue: '2026-12-22'
 ---
 
 *Comprendre • Identifier • Qualifier • Déployer • Entretenir • Sécuriser*
 
-**Version condensée — 14 chapitres • 5 parties • 6 annexes**
+**Guide pratique — 14 chapitres • 5 parties • 6 annexes**
 **État des connaissances : novembre 2026**
 
 ---
@@ -18,7 +18,7 @@ Aucune connaissance préalable n'est supposée : chaque chapitre commence par un
 
 Il est conçu pour être lu **une fois en entier** (comptez une à deux journées), puis gardé sous la main : les annexes (glossaire, cheat sheet, calendrier type, erreurs fréquentes) servent au quotidien.
 
-C'est la version condensée d'un cours plus complet. Quand un sujet est seulement esquissé ici, un renvoi l'indique : *« Approfondissement : version complète, Ch.X »* (la correspondance est en annexe F).
+L’annexe F permet de retrouver le chapitre utile à partir d’une question. Pour un rappel des termes et des journaux, consulter aussi [Mises à jour Windows et WSUS](../mises-a-jour-windows-et-wsus.md).
 
 ### Les encadrés
 

@@ -149,7 +149,7 @@ La conséquence la plus grave des cyberopérations DPRK est le **financement dir
 - **Déclarations US Treasury** : les sanctions explicitent le lien entre Lazarus et le financement de la prolifération.
 - **Timing** : l’accélération du programme nucléaire/balistique nord-coréen (tests de missiles intercontinentaux 2017, tests nucléaires, missiles hypersoniques annoncés) coïncide avec l’intensification du cybervol crypto.
 
-**Implication stratégique** : les cyberopérations nord-coréennes ne sont pas un « problème cyber » — elles sont un **problème de sécurité internationale** lié directement à la non-prolifération nucléaire. Chaque dollar volé par Lazarus contribue potentiellement au développement d’armes nucléaires et de vecteurs balistiques.
+**Implication stratégique.** Le lien entre les vols attribués à Lazarus et le financement potentiel des programmes nucléaires et balistiques nord-coréens est abordé au § 12.9.
 
 **Conséquence pour la réponse** : les mesures anti-Lazarus ne sont pas seulement de la cybersécurité — elles sont partie intégrante de la politique de non-prolifération. Cette perspective justifie l’intensité de la réponse internationale (sanctions OFAC multiples, coordination Treasury/FBI/exchanges, pression sur les juridictions facilitators).
 

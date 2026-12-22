@@ -10,7 +10,7 @@ up:
 > Une **vulnérabilité** est une faiblesse exploitable. Cette partie classe les vulnérabilités par *nature de la faiblesse* (et non par surface). C'est le vocabulaire structuré que **CWE** formalise. Comprendre ces familles permet de prédire les attaques et de choisir les contrôles. Référence utile : **OWASP ASVS** pour vérifier la sécurité applicative.
 
 
-### Chapitre 62 — Défaut d'authentification
+## Chapitre 62 — Défaut d'authentification
 
 **Définition.** Faiblesse dans la *vérification de l'identité* : il est possible de se faire passer pour un autre, ou de contourner la preuve d'identité.
 
@@ -29,7 +29,7 @@ up:
 🎯 **À retenir** — Tout ce qui permet de *prouver faussement qui l'on est* relève du défaut d'authentification. MFA est la parade reine.
 
 
-### Chapitre 63 — Défaut d'autorisation
+## Chapitre 63 — Défaut d'autorisation
 
 **Définition.** Faiblesse dans la *vérification des droits* : un utilisateur authentifié accède à des ressources ou fonctions qui ne lui sont pas destinées.
 
@@ -46,7 +46,7 @@ up:
 🎯 **À retenir** — L'autorisation cassée est la vulnérabilité web n°1. Toujours vérifier *les droits*, à chaque accès, côté serveur — l'authentification ne suffit pas.
 
 
-### Chapitre 64 — Injection
+## Chapitre 64 — Injection
 
 **Définition.** Faiblesse où une *entrée non fiable* est interprétée comme *du code ou une commande* par un interpréteur incapable de distinguer données et instructions.
 
@@ -65,7 +65,7 @@ up:
 🎯 **À retenir** — Toute injection a la même racine : un interpréteur confond données et instructions. La parade universelle est de *séparer* les deux (paramétrage + encodage).
 
 
-### Chapitre 65 — Mauvaise validation d'entrée
+## Chapitre 65 — Mauvaise validation d'entrée
 
 **Définition.** L'application accepte des entrées sans vérifier qu'elles sont conformes à ce qui est attendu (type, format, longueur, plage, jeu de caractères).
 
@@ -82,7 +82,7 @@ up:
 🎯 **À retenir** — La validation par allowlist côté serveur est une défense en profondeur qui coupe la racine de nombreuses attaques.
 
 
-### Chapitre 66 — Mauvaise gestion de session
+## Chapitre 66 — Mauvaise gestion de session
 
 **Définition.** Faiblesse dans la création, la protection ou l'invalidation des sessions, permettant de voler ou détourner la session d'un utilisateur.
 
@@ -99,7 +99,7 @@ up:
 🎯 **À retenir** — Une session mal gérée annule une authentification forte : protéger le jeton est aussi important que vérifier l'identité.
 
 
-### Chapitre 67 — Mauvaise configuration
+## Chapitre 67 — Mauvaise configuration
 
 **Définition.** Le système est *fonctionnel mais mal réglé* du point de vue sécurité : options par défaut dangereuses, services inutiles, permissions trop larges, comptes par défaut.
 
@@ -116,7 +116,7 @@ up:
 🎯 **À retenir** — La majorité des incidents cloud viennent d'une *configuration*, pas d'une *vulnérabilité logicielle*. Le durcissement par défaut est la parade.
 
 
-### Chapitre 68 — Chiffrement faible ou absent
+## Chapitre 68 — Chiffrement faible ou absent
 
 **Définition.** Données sensibles non chiffrées, ou protégées par une cryptographie obsolète/mal implémentée.
 
@@ -133,7 +133,7 @@ up:
 🎯 **À retenir** — Le chiffrement protège la donnée même en cas de vol — à condition d'algorithmes modernes et d'une *gestion de clés* sérieuse.
 
 
-### Chapitre 69 — Fuite d'information
+## Chapitre 69 — Fuite d'information
 
 **Définition.** Le système révèle, involontairement, des informations utiles à un attaquant (détails techniques, données internes, secrets).
 
@@ -150,7 +150,7 @@ up:
 🎯 **À retenir** — Chaque détail révélé est un cadeau à l'attaquant : la discrétion (erreurs génériques, pas de debug en prod) est une défense.
 
 
-### Chapitre 70 — Vulnérabilités mémoire
+## Chapitre 70 — Vulnérabilités mémoire
 
 **Définition.** Faiblesses dans la gestion de la mémoire des programmes (souvent en langages bas niveau comme C/C++) permettant de corrompre l'exécution.
 
@@ -167,7 +167,7 @@ up:
 🎯 **À retenir** — Les bugs mémoire restent une source majeure de RCE ; la tendance de fond est l'adoption de langages à *sûreté mémoire*.
 
 
-### Chapitre 71 — Dépendances vulnérables
+## Chapitre 71 — Dépendances vulnérables
 
 **Définition.** L'application intègre des composants tiers (bibliothèques, frameworks) qui contiennent des vulnérabilités connues.
 
@@ -184,7 +184,7 @@ up:
 🎯 **À retenir** — Vous héritez des failles de tout ce que vous importez : connaître (SBOM) et surveiller (SCA) ses dépendances est indispensable.
 
 
-### Chapitre 72 — Logique métier
+## Chapitre 72 — Logique métier
 
 **Définition.** Faiblesse non pas technique mais *fonctionnelle* : l'application fonctionne « comme codée » mais sa logique permet un abus que le concepteur n'avait pas prévu.
 
@@ -203,7 +203,7 @@ up:
 🎯 **À retenir** — La logique métier cassée n'est pas un bug technique mais un *abus de fonctionnement* : seuls la réflexion métier et le test humain la révèlent.
 
 
-### Chapitre 73 — Race condition
+## Chapitre 73 — Race condition
 
 **Définition.** Faiblesse où le résultat dépend de l'*ordre/temporalité* d'opérations concurrentes, exploitable en agissant dans une fenêtre temporelle critique.
 
@@ -222,7 +222,7 @@ up:
 🎯 **À retenir** — Une vérification suivie d'une action non atomique ouvre une fenêtre exploitable : l'atomicité est la parade.
 
 
-### Chapitre 74 — Désérialisation
+## Chapitre 74 — Désérialisation
 
 **Définition.** Faiblesse où des données sérialisées *non fiables* sont reconstruites en objets par l'application, permettant d'altérer l'exécution.
 
@@ -239,7 +239,7 @@ up:
 🎯 **À retenir** — Désérialiser une entrée non fiable revient souvent à exécuter du code étranger : ne jamais désérialiser sans contrôle d'intégrité et de type.
 
 
-### Chapitre 75 — Erreurs de parsing
+## Chapitre 75 — Erreurs de parsing
 
 **Définition.** Faiblesses dans l'*analyse* de formats de données (XML, JSON, fichiers, URL, protocoles) : ambiguïtés, incohérences entre analyseurs, comportements inattendus.
 
@@ -256,7 +256,7 @@ up:
 🎯 **À retenir** — Quand deux analyseurs interprètent différemment la même donnée, l'écart devient exploitable. Normaliser et durcir les parsers ferme cette porte.
 
 
-### Chapitre 76 — Permissions excessives
+## Chapitre 76 — Permissions excessives
 
 **Définition.** Comptes, fichiers, services ou rôles disposant de *plus de droits que nécessaire*, augmentant l'impact de toute compromission.
 
@@ -273,7 +273,7 @@ up:
 🎯 **À retenir** — Les permissions excessives ne *créent* pas l'intrusion mais en *décuplent* l'impact. La revue d'accès est une hygiène continue.
 
 
-### Chapitre 77 — Exposition de secrets
+## Chapitre 77 — Exposition de secrets
 
 **Définition.** Des secrets (mots de passe, clés API, jetons, certificats, chaînes de connexion) se retrouvent accessibles là où ils ne devraient pas.
 
@@ -290,7 +290,7 @@ up:
 🎯 **À retenir** — Un secret exposé est une clé laissée sur la porte : scanner, externaliser dans un coffre, et faire tourner les secrets sont impératifs.
 
 
-### Chapitre 78 — Logging insuffisant
+## Chapitre 78 — Logging insuffisant
 
 **Définition.** Absence, insuffisance ou mauvaise protection des journaux, empêchant de détecter, comprendre et prouver une attaque.
 
@@ -307,7 +307,7 @@ up:
 🎯 **À retenir** — Ne pas journaliser, c'est être aveugle : une attaque non vue est une attaque non traitée, qui dure.
 
 
-### Chapitre 79 — Absence de limitation de débit
+## Chapitre 79 — Absence de limitation de débit
 
 **Définition.** Le système ne limite pas le *nombre de requêtes/actions* dans le temps, permettant l'abus par répétition massive.
 
@@ -324,7 +324,7 @@ up:
 🎯 **À retenir** — Sans limitation de débit, beaucoup d'attaques « lentes » deviennent triviales par la force brute. Plafonner est une défense simple et puissante.
 
 
-### Chapitre 80 — Rupture de frontière de confiance
+## Chapitre 80 — Rupture de frontière de confiance
 
 **Définition.** Faiblesse où une *frontière de confiance* (entre zones de niveaux de fiabilité différents) est franchie sans contrôle adéquat : on traite une donnée/un appelant non fiable comme fiable.
 
@@ -343,7 +343,7 @@ up:
 🎯 **À retenir** — Chaque fois qu'une donnée franchit une frontière de confiance, elle doit être revalidée. La confiance implicite est la racine de bien des failles.
 
 
-### Chapitre 81 — Supply chain logicielle
+## Chapitre 81 — Supply chain logicielle
 
 **Définition.** Vulnérabilités introduites *par* ou *dans* la chaîne de production logicielle : dépendances, outils de build, distribution, mises à jour.
 
@@ -361,17 +361,9 @@ up:
 
 ---
 
-> **Fin du Volume 2/8.**
->
 > **Acquis :** vous savez désormais cartographier *où* l'on peut être attaqué (Partie 4 — surfaces) et nommer *quelle faiblesse* est exploitée (Partie 5 — vulnérabilités, vocabulaire CWE).
->
-> **Suite — Volume 3 : Partie 6, Attaques web et applicatives** (le plus dense : Broken Access Control, IDOR/BOLA, toute la famille XSS, toute la famille SQLi, command/LDAP/XPath injection, SSTI, XXE, SSRF, file inclusion, désérialisation, CSRF, clickjacking, CORS, request smuggling, cache poisoning, prototype pollution, GraphQL abuse…). Chaque grande attaque y suivra le format en 10 points : définition · famille · principe · sous-types · exemple conceptuel · impacts · détection · prévention · erreurs fréquentes · à retenir.
-
 
 ---
-
-
-## Taxonomie de la cybersécurité — Volume 3/8
 
 > Partie 6 : Attaques web et applicatives
 >

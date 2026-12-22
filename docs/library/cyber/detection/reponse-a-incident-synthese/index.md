@@ -3,7 +3,7 @@ title: Réponse à incident — synthèse
 source: Cyber/06 Détection & réponse/Réponse à incident/Réponse à incident — synthèse.md
 format: synthese
 provenance: HTB Academy
-revue: '2026-10-01'
+revue: '2026-12-22'
 ---
 
 ## Sommaire

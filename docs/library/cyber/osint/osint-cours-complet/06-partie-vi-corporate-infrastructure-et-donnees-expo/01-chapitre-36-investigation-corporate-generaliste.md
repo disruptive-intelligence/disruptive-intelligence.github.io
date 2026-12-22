@@ -15,7 +15,7 @@ L'**investigation corporate** OSINT consiste à comprendre une personne morale :
 
 Les cas d'usage sont multiples : due diligence pré-transaction, KYC/KYB, investigation de fraude, vérification de partenaire commercial, application des sanctions, conformité CSDDD, journalisme financier, recherche d'actifs (asset recovery).
 
-Le présent chapitre couvre la **vue maître**. La profondeur (UBO complexes, schémas de blanchiment, asset recovery, AML/CFT) est traitée dans **FININT Investigation Financière vFULL**.
+Ce chapitre présente les bases. Pour approfondir les UBO complexes, les schémas de blanchiment, l’asset recovery et l’AML/CFT, voir **[FININT — investigation financière](../../finint-investigation-financiere/index.md)**.
 
 ## 36.2 Anatomie d'une société
 
@@ -167,13 +167,15 @@ Une **adresse de domiciliation** partagée est un sélecteur très puissant.
 - **OpenCorporates** : recherche par adresse.
 - Registres locaux pour la juridiction.
 
-## 36.10 Investigation corporate en vue maître : le périmètre du cours
+## 36.10 Investigation corporate dans les grandes lignes
 
-Le présent cours couvre la **vue maître**. Pour les cas complexes :
+le périmètre du cours
 
-- Schémas de blanchiment multi-juridictions → FININT vFULL.
-- UBO multi-couches (fiducies, fondations, nominees imbriqués) → FININT vFULL.
-- Asset recovery international → FININT vFULL.
+Pour les cas complexes, consulter les sections spécialisées suivantes.
+
+- Schémas de blanchiment multi-juridictions → [FININT — investigation financière](../../finint-investigation-financiere/index.md).
+- UBO multi-couches (fiducies, fondations, nominees imbriqués) → [FININT — investigation financière](../../finint-investigation-financiere/index.md).
+- Asset recovery international → [FININT — investigation financière](../../finint-investigation-financiere/index.md).
 - Forensic comptable → cours dédié.
 
 Le master OSINT donne les bases. La spécialisation FININT prend le relais.

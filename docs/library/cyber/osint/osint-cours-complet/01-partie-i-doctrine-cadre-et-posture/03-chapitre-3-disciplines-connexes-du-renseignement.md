@@ -67,7 +67,7 @@ Renseignement issu des **réseaux sociaux**.
 - FININT institutionnel : déclarations de soupçon, accès aux flux bancaires, levée du secret bancaire. Réservé aux Cellules de Renseignement Financier (TRACFIN en France, FinCEN aux USA).
 - FININT en sources ouvertes : registres d'entreprises, comptes publiés, listes de sanctions, Pandora Papers, presse financière. Accessible à l'OSINT.
 
-**Articulation.** L'OSINT financier est couvert en vue maître dans le présent cours (Ch.70-71, 77). Pour la profondeur métier (UBO complexes, schémas de blanchiment, comptabilité forensique, AML/CFT), **renvoi vers FININT vFULL**.
+**Articulation.** L'OSINT financier est couvert dans ses grandes lignes (Ch.70-71, 77). Pour approfondir (UBO complexes, schémas de blanchiment, comptabilité forensique, AML/CFT), **voir [FININT — investigation financière](../../finint-investigation-financiere/index.md)**.
 
 ## 3.8 DARKINT — Dark Web Intelligence
 
@@ -75,13 +75,13 @@ Renseignement issu du **dark web** — forums clandestins, marketplaces, leak si
 
 **Cadre.** La consultation est légale (à condition de ne pas accéder à des contenus pénalement répréhensibles : CSAM, terrorisme). L'interaction est réservée à un cadre professionnel strict ou aux LEA. Aucun analyste OSINT privé ne devrait acheter sur une marketplace dark web.
 
-**Articulation.** Vue opérationnelle dans le présent cours (Ch.44). Pour la profondeur (écosystèmes, IA criminelle, opérations LEA), **renvoi vers Dark Web vFULL**.
+**Articulation.** Vue opérationnelle dans le présent cours (Ch.44). Pour approfondir (écosystèmes, IA criminelle, opérations LEA), **voir [Dark Web](../../../cti/dark-web/index.md)**.
 
 ## 3.9 CYBINT — Cyber Intelligence (et CTI)
 
 Renseignement sur les **menaces et acteurs cyber**.
 
-**Articulation.** CTI (Cyber Threat Intelligence) est un sous-domaine professionnalisé. L'OSINT est l'une de ses sources majeures (forums, leak sites, infrastructure adverse). Couvert dans le présent cours en Ch.74-75. Pour la profondeur, **renvoi vers cours CTI dédié**.
+**Articulation.** CTI (Cyber Threat Intelligence) est un sous-domaine professionnalisé. L'OSINT est l'une de ses sources majeures (forums, leak sites, infrastructure adverse). Couvert dans le présent cours en Ch.74-75. Pour approfondir, voir les cours de la rubrique CTI et renseignement.
 
 ## 3.10 MASINT, TECHINT, OSINT corporate
 
@@ -93,16 +93,16 @@ Renseignement sur les **menaces et acteurs cyber**.
 
 ## 3.11 Récapitulatif et frontières
 
-| Discipline | Source | Cadre légal privé | Couverture OSINT Mastery |
+| Discipline | Source | Cadre légal privé | Chapitres du cours |
 |---|---|---|---|
 | **HUMINT** | Sources humaines | Limité (transparence) | Hors périmètre |
 | **SIGINT** | Communications interceptées | Interdit | Hors périmètre |
 | **IMINT** | Imagerie | Sources ouvertes seules | Partie VII |
 | **GEOINT** | Géospatial | Sources ouvertes | Partie VII |
 | **SOCMINT** | Réseaux sociaux | Conditionné | Partie V |
-| **FININT** | Financier | Sources ouvertes seules | Ch.70-71, 77 + FININT vFULL |
-| **DARKINT** | Dark web | Consultation OK, interaction limitée | Ch.44 + Dark Web vFULL |
-| **CYBINT / CTI** | Cyber | Sources ouvertes + feeds | Ch.74-75 + CTI vFULL |
+| **FININT** | Financier | Sources ouvertes seules | Ch.70-71, 77 + [FININT — investigation financière](../../finint-investigation-financiere/index.md) |
+| **DARKINT** | Dark web | Consultation OK, interaction limitée | Ch.44 + [Dark Web](../../../cti/dark-web/index.md) |
+| **CYBINT / CTI** | Cyber | Sources ouvertes + feeds | Ch.74-75 + [CTI — les fondamentaux](../../../cti/cti-les-fondamentaux/index.md) |
 | **MASINT** | Signatures techniques | Inaccessible privé | Hors périmètre |
 
 L'OSINT englobe ou recoupe l'IMINT en sources ouvertes, le GEOINT, le SOCMINT, la part ouverte du FININT, le DARKINT en consultation, le CYBINT en sources publiques. Une investigation OSINT typique combine plusieurs de ces sous-disciplines. Le cours les enseigne de manière intégrée.

@@ -238,7 +238,7 @@ up:
 
 > **Note de clôture**
 >
-> Ce cours a été conçu comme l'encyclopédie des acteurs de la menace étatique — les profils, les campagnes, la géopolitique, et le tradecraft qui donnent sens aux alertes du SOC, aux artefacts du forensicien, et aux analyses du CTI.
+> Les profils de groupes et les campagnes documentées donnent du contexte aux alertes du SOC, aux artefacts relevés en investigation et aux analyses CTI.
 >
 > L'opération BLACKOUT illustre la leçon centrale : face à une intrusion sophistiquée, comprendre les acteurs est indispensable pour répondre. Un SOC sans connaissance des APT détecte un beaconing et isole un poste. Un SOC informé par le cours APT comprend que ce beaconing est compatible avec un pré-positionnement étatique dans une infrastructure critique européenne, calibre l'urgence de la réponse en conséquence, et déclenche les bons processus (signalement ANSSI, partage ISAC, monitoring OT renforcé).
 >

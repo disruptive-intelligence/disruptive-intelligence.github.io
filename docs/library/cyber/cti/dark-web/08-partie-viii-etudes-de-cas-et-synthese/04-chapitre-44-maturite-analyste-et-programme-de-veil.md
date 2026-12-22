@@ -189,7 +189,7 @@ Un analyste qui maîtrise les fondations (Partie I), les infrastructures (Partie
 
 Le métier exige rigueur, curiosité, patience, éthique. Il évolue rapidement. Il expose à des contenus difficiles. Mais il contribue concrètement à la sécurité collective — détection précoce de menaces, alerte sectorielle, soutien aux victimes, coopération avec autorités. Dans un paysage cyber où l'attaquant a souvent l'avantage, chaque détection précoce, chaque investigation rigoureuse, chaque renseignement actionnable réduit l'écart.
 
-Bonne route à l'analyste qui s'engage dans cette pratique.
+La partie IX applique ces principes à la navigation et à la collecte défensive dans un cadre autorisé.
 
 ---
 

@@ -2,7 +2,7 @@
 title: Red teaming analytique
 source: Cyber/01 CTI & renseignement/Méthodes d'analyse/Red teaming analytique.md
 format: cours
-revue: '2026-04-16'
+revue: '2026-12-22'
 ---
 
 *Penser comme l'adversaire pour décider sous incertitude*
@@ -21,7 +21,7 @@ Ce cours est construit autour d'une **logique en trois temps**, qui doit rester 
 2. **Transformer cette pensée en exercices** (Partie IV) — wargame et tabletop comme deux modalités complémentaires d'un même champ : l'exercice adversarial structuré.
 3. **Utiliser cette pensée et ces exercices pour tester l'organisation** (Partie V) — stress-test des plans et des stratégies existantes.
 
-Les trois dernières parties (VI-VII) installent cette capacité dans la durée (programme, anti-patterns, culture) et la consolident par des cas complets.
+Les deux dernières parties (VI-VII) installent cette capacité dans la durée (programme, anti-patterns, culture) et la consolident par des cas complets.
 
 **Ce cours n'est pas** un cours sur les cyber exercises au sens NIS 2/DORA, ni un cours de gestion de crise, ni un cours de CTI, ni un cours de GRC. Il emprunte à ces disciplines et s'articule avec elles (voir mapping en Annexe F), mais son centre de gravité est unique : **la pensée adversaire appliquée à la décision**.
 

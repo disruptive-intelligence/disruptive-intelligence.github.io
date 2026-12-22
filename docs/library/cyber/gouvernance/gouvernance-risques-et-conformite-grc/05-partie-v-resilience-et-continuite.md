@@ -14,7 +14,7 @@ up:
 
 ## Chapitre 22 — Gestion des incidents de sécurité vue GRC
 
-*Ce chapitre couvre le processus, les obligations, et la coordination de la gestion d'incident. La bascule vers la gestion de crise (quand l'incident dépasse la capacité de gestion normale) est traitée au Ch.22 — la distinction est structurante.*
+*Ce chapitre couvre le processus, les obligations, et la coordination de la gestion d'incident. La bascule vers la gestion de crise (quand l'incident dépasse la capacité de gestion normale) est traitée au Ch.24 — la distinction est structurante.*
 
 ### 22.1 Événement vs incident
 
@@ -22,7 +22,7 @@ Un **événement de sécurité** est un observable qui peut ou non indiquer une 
 
 ### 22.2 Le processus
 
-Le processus suit le modèle NIST SP 800-61 : **détection** (SOC, utilisateurs, tiers — cf. cours SOC), **qualification** (VP/FP, sévérité, périmètre — le RSSI qualifie P1/P2, le SOC qualifie P3/P4), **confinement** (isoler les machines, bloquer les comptes, bloquer les IoC — cf. cours SOC Ch.23), **éradication** (supprimer la menace, patcher la vulnérabilité, réinitialiser les credentials), **récupération** (restaurer les services, vérifier l'intégrité), et **retex** (post-mortem sans blame — timeline, ce qui a fonctionné, ce qui a échoué, actions correctives → alimente le registre des risques).
+Le processus suit le modèle NIST SP 800-61 : **détection** (SOC, utilisateurs, tiers — cf. cours SOC), **qualification** (VP/FP, sévérité, périmètre — le RSSI qualifie P1/P2, le SOC qualifie P3/P4), **confinement** (isoler les machines, bloquer les comptes, bloquer les IoC — cf. cours SOC Ch.25), **éradication** (supprimer la menace, patcher la vulnérabilité, réinitialiser les credentials), **récupération** (restaurer les services, vérifier l'intégrité), et **retex** (post-mortem sans blame — timeline, ce qui a fonctionné, ce qui a échoué, actions correctives → alimente le registre des risques).
 
 ### 22.3 Obligations de notification
 
@@ -62,7 +62,7 @@ La **cellule de crise** est pré-constituée (pas improvisée le jour J) : DG (d
 
 ### 24.2 La communication de crise
 
-4 audiences : les **collaborateurs** (ce qui se passe, quoi faire/ne pas faire, point de contact — « ne redémarrez pas vos postes, n'envoyez pas d'emails, utilisez vos téléphones personnels »), les **clients/partenaires** (impact sur les services, mesures prises, calendrier de reprise — « nos services sont temporairement indisponibles, nous travaillons à la résolution »), les **régulateurs** (notification formelle CNIL/ANSSI selon les délais réglementaires — Ch.20), et les **médias** (communiqué factuel, pas de spéculation, pas de détails techniques — « nous avons détecté un incident de sécurité, nos équipes sont mobilisées »). Principes : transparence dosée, ne pas mentir, ne pas spéculer, communiquer ce qu'on sait et ce qu'on fait. Les templates sont préparés à l'avance et adaptés le jour J.
+4 audiences : les **collaborateurs** (ce qui se passe, quoi faire/ne pas faire, point de contact — « ne redémarrez pas vos postes, n'envoyez pas d'emails, utilisez vos téléphones personnels »), les **clients/partenaires** (impact sur les services, mesures prises, calendrier de reprise — « nos services sont temporairement indisponibles, nous travaillons à la résolution »), les **régulateurs** (notification formelle CNIL/ANSSI selon les délais réglementaires — Ch.22), et les **médias** (communiqué factuel, pas de spéculation, pas de détails techniques — « nous avons détecté un incident de sécurité, nos équipes sont mobilisées »). Principes : transparence dosée, ne pas mentir, ne pas spéculer, communiquer ce qu'on sait et ce qu'on fait. Les templates sont préparés à l'avance et adaptés le jour J.
 
 ### 24.3 L'exercice de crise
 

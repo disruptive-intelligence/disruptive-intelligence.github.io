@@ -122,8 +122,6 @@ C'est la distinction qui empêche de rendre le retard invisible.
 ⚠️ **PIÈGE — la suspension comme échappatoire**
 Sans liste limitative, la suspension devient le moyen de faire disparaître les retards des indicateurs. **Deux garde-fous** : le temps passé en suspension est mesuré et affiché séparément, et une suspension de plus de N jours déclenche une escalade automatique.
 
-🖼 **SCHÉMA — Cycle de vie d'un constat.** *Machine à états, sept états principaux, transitions fléchées, états terminaux distingués des états ouverts (dérogation, dépriorisé).*
-
 ## 17.6 Le modèle d'états
 
 Un cycle de vie en sept états, avec des transitions contrôlées. C'est le **livrable de référence** du chapitre, détaillé en Annexe J.

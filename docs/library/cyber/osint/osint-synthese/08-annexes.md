@@ -146,7 +146,7 @@ VM dédiée (Tails/Whonix ou VM Linux + VPN), Tor Browser, Maltego CE, Hunchly, 
 
 > **Note de clôture**
 >
-> Ce cours a été conçu comme un cours OSINT autonome et complet — la ressource de référence pour mener une investigation en sources ouvertes de bout en bout.
+> Une enquête en sources ouvertes relie la question initiale, les pièces recueillies et les conclusions du rapport.
 >
 > L'opération MIRAGE illustre la réalité d'une investigation OSINT professionnelle : les pivots s'enchaînent (un email → un username → des comptes → des sociétés → des transactions crypto → une campagne de désinformation), chaque fait est coté (A-F/1-6 — pas un exercice académique mais ce qui distingue le renseignement du bruit), et les limites sont explicites (une corrélation n'est pas une preuve, un outil de détection n'est pas un verdict, l'absence de preuve de manipulation n'est pas une preuve d'authenticité).
 >

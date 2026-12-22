@@ -7,7 +7,7 @@ up:
   - ../index.md
 ---
 
-> **Ce que cette partie apprend.** Vue maître sur les domaines spécialisés qui ont leur cours dédié dans la bibliothèque : FININT (financier), Crypto, CTI (Cyber Threat Intelligence), Influence et désinformation, et Renseignement économique / Due diligence. Pour chaque domaine, panorama des outils, méthodes et renvois explicites vers le cours spécialisé.
+> **Ce que cette partie apprend.** Vue d’ensemble des domaines spécialisés : FININT (financier), Crypto, CTI (Cyber Threat Intelligence), Influence et désinformation, et Renseignement économique / Due diligence. Pour chaque domaine, panorama des outils, méthodes et renvois explicites vers le cours spécialisé.
 >
 > **Ce qu'elle ne couvre pas.** La profondeur opérationnelle de chaque domaine, traitée dans les cours dédiés.
 >

@@ -81,8 +81,6 @@ Ce cycle prend **des mois**. Entre la publication et l'application, la compensat
 | Correctif existant, non validé | Fréquent | Compensation jusqu'à validation, relance du constructeur par écrit |
 | Aucun correctif — produit hors support | Fréquent sur les équipements anciens | Compensation permanente et plan de remplacement (ch. 32) |
 
-🖼 **SCHÉMA — Chaîne de mise à jour hors ligne.** *Flux linéaire à huit étapes, de la source officielle à la preuve d'installation, avec les points de double contrôle signalés.*
-
 ## 29.5 La chaîne complète de mise à jour hors ligne
 
 C'est le livrable technique central du chapitre. Un environnement industriel n'est pas connecté à Internet ; les correctifs doivent donc y entrer par un chemin maîtrisé.

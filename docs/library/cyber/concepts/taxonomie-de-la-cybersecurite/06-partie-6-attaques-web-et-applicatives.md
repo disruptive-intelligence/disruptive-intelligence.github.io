@@ -7,7 +7,7 @@ up:
   - index.md
 ---
 
-### Vue d'ensemble taxonomique de la Partie 6
+## Vue d'ensemble taxonomique de la Partie 6
 
 Les attaques web se rangent en quelques grandes familles, qu'il faut garder en tête :
 
@@ -24,7 +24,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 ---
 
 
-### Chapitre 82 — Broken Access Control
+## Chapitre 82 — Broken Access Control
 
 1. **Définition.** Faille permettant à un utilisateur d'agir au-delà de ses permissions : accéder, modifier ou supprimer des ressources/fonctions qui ne lui sont pas destinées.
 2. **Famille.** Contrôle d'accès cassé (OWASP Top 10 n°1 ; CWE-285/862). Famille parente d'IDOR/BOLA et de l'élévation de privilèges.
@@ -38,7 +38,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** N°1 du Top 10. L'authentification dit *qui* ; le contrôle d'accès doit dire *a-t-il le droit, pour cet objet précis* — à chaque requête, côté serveur.
 
 
-### Chapitre 83 — IDOR / BOLA
+## Chapitre 83 — IDOR / BOLA
 
 1. **Définition.** *Insecure Direct Object Reference* (web) / *Broken Object Level Authorization* (API) : accéder à un objet en manipulant sa référence (identifiant), sans contrôle de propriété.
 2. **Famille.** Sous-type majeur du Broken Access Control (chapitre 82).
@@ -52,7 +52,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** L'IDOR/BOLA est la faille d'autorisation la plus répandue (surtout en API) : *toujours* vérifier que l'utilisateur a le droit sur *cet objet*, jamais se fier à la seule référence.
 
 
-### Chapitre 84 — Élévation de privilèges verticale et horizontale
+## Chapitre 84 — Élévation de privilèges verticale et horizontale
 
 1. **Définition.** Obtenir des droits supérieurs (verticale) ou accéder aux ressources d'un pair de même niveau (horizontale).
 2. **Famille.** Broken Access Control (chapitre 82).
@@ -66,7 +66,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Verticale = monter en droits ; horizontale = aller chez le voisin. Les deux se préviennent par un contrôle d'accès strict, par fonction et par objet.
 
 
-### Chapitre 85 — XSS — vue d'ensemble
+## Chapitre 85 — XSS — vue d'ensemble
 
 1. **Définition.** *Cross-Site Scripting* : injection de scripts exécutés dans le navigateur d'autres utilisateurs, dans le contexte du site de confiance.
 2. **Famille.** Injection (chapitre 64), côté client. CWE-79.
@@ -80,7 +80,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** XSS = le serveur laisse une donnée devenir du code dans le navigateur. La parade reine est l'encodage contextuel des sorties, renforcé par CSP et HttpOnly.
 
 
-### Chapitre 86 — Reflected XSS
+## Chapitre 86 — Reflected XSS
 
 1. **Définition.** XSS où le contenu injecté est *renvoyé immédiatement* dans la réponse à une requête (non stocké).
 2. **Famille.** XSS (chapitre 85) / injection côté client.
@@ -94,7 +94,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Reflected = injection renvoyée à la volée, déclenchée par un lien piégé. Encoder la sortie réfléchie ferme la faille.
 
 
-### Chapitre 87 — Stored XSS
+## Chapitre 87 — Stored XSS
 
 1. **Définition.** XSS où le contenu injecté est *stocké* par l'application (base, fichier) puis *réaffiché* à d'autres utilisateurs.
 2. **Famille.** XSS (chapitre 85).
@@ -108,7 +108,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Stored XSS = injection persistante qui frappe tous les lecteurs. C'est la variante la plus dangereuse ; encodage de sortie + assainissement + CSP.
 
 
-### Chapitre 88 — DOM-based XSS
+## Chapitre 88 — DOM-based XSS
 
 1. **Définition.** XSS qui se produit *entièrement côté client*, lorsque du JavaScript de la page manipule des données contrôlables sans précaution.
 2. **Famille.** XSS (chapitre 85), variante côté navigateur (le serveur peut ne jamais voir la charge).
@@ -122,7 +122,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** DOM-XSS vit dans le navigateur : la défense est *côté client* (sinks sûrs, Trusted Types), pas seulement côté serveur.
 
 
-### Chapitre 89 — Blind XSS
+## Chapitre 89 — Blind XSS
 
 1. **Définition.** XSS stocké dont l'exécution survient dans un contexte *non visible* de l'attaquant (par ex. une interface d'administration interne).
 2. **Famille.** Variante de Stored XSS (chapitre 87).
@@ -136,7 +136,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Le blind XSS frappe là où on ne regarde pas : les back-offices internes doivent être protégés comme le front public.
 
 
-### Chapitre 90 — Mutation XSS (mXSS)
+## Chapitre 90 — Mutation XSS (mXSS)
 
 1. **Définition.** XSS où un contenu *réputé assaini* est ré-interprété (« muté ») par le navigateur lors de la normalisation du HTML, redevenant actif.
 2. **Famille.** XSS (chapitre 85), catégorie avancée liée au parsing (chapitre 75).
@@ -150,7 +150,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Le mXSS exploite le désaccord entre assainisseur et navigateur. Utiliser un assainisseur reconnu et à jour, et ne pas re-manipuler le HTML assaini.
 
 
-### Chapitre 91 — XSS via fichiers, SVG, markdown ou éditeurs riches
+## Chapitre 91 — XSS via fichiers, SVG, markdown ou éditeurs riches
 
 1. **Définition.** XSS introduit par des *formats riches* : fichiers SVG/HTML uploadés, markdown converti en HTML, éditeurs WYSIWYG.
 2. **Famille.** XSS (chapitre 85), à la frontière de l'upload (chapitre 112).
@@ -164,7 +164,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Les formats riches (SVG, markdown, éditeurs) sont des vecteurs XSS : assainir le rendu et isoler le service des fichiers uploadés.
 
 
-### Chapitre 92 — Injection SQL — vue d'ensemble
+## Chapitre 92 — Injection SQL — vue d'ensemble
 
 1. **Définition.** Injection où une entrée non fiable modifie une *requête SQL*, permettant de lire/écrire la base ou de contourner la logique.
 2. **Famille.** Injection (chapitre 64). CWE-89.
@@ -178,7 +178,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** SQLi = données traitées comme du SQL. Les requêtes paramétrées éliminent la racine du problème ; le moindre privilège limite l'impact résiduel.
 
 
-### Chapitre 93 — Union-based SQL injection
+## Chapitre 93 — Union-based SQL injection
 
 1. **Définition.** SQLi exploitant l'opérateur d'union pour *ajouter* des résultats issus d'autres tables à la réponse légitime.
 2. **Famille.** SQLi (chapitre 92), variante « in-band » (résultats directement visibles).
@@ -192,7 +192,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** L'union-based est la SQLi la plus directe quand les résultats sont affichés. Paramétrer la requête supprime le vecteur.
 
 
-### Chapitre 94 — Error-based SQL injection
+## Chapitre 94 — Error-based SQL injection
 
 1. **Définition.** SQLi où les *messages d'erreur* de la base révèlent des données ou la structure.
 2. **Famille.** SQLi in-band (chapitre 92).
@@ -206,7 +206,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Les erreurs verbeuses transforment une SQLi en extraction facile. Génériciser les erreurs et paramétrer.
 
 
-### Chapitre 95 — Boolean-based blind SQL injection
+## Chapitre 95 — Boolean-based blind SQL injection
 
 1. **Définition.** SQLi « à l'aveugle » où l'attaquant déduit l'information à partir de réponses *différentes selon une condition vraie/fausse*, sans voir les données.
 2. **Famille.** SQLi inférentielle/blind (chapitre 92).
@@ -220,7 +220,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** L'absence d'affichage ne protège pas : le comportement de l'app suffit à fuiter. Paramétrer et limiter le débit.
 
 
-### Chapitre 96 — Time-based blind SQL injection
+## Chapitre 96 — Time-based blind SQL injection
 
 1. **Définition.** SQLi à l'aveugle où l'information se déduit du *temps de réponse* (réponse retardée si la condition est vraie).
 2. **Famille.** SQLi inférentielle/blind (chapitre 92).
@@ -234,7 +234,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Même le *temps de réponse* fuit de l'information. Paramétrer, limiter le débit et surveiller les délais anormaux.
 
 
-### Chapitre 97 — Out-of-band SQL injection
+## Chapitre 97 — Out-of-band SQL injection
 
 1. **Définition.** SQLi où les données sont exfiltrées par un *canal différent* (souvent une requête réseau sortante, ex. DNS/HTTP) plutôt que dans la réponse.
 2. **Famille.** SQLi (chapitre 92), variante hors-bande.
@@ -248,7 +248,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Couper le trafic sortant des serveurs de base neutralise l'exfiltration hors-bande. Paramétrer reste la base.
 
 
-### Chapitre 98 — Second-order SQL injection
+## Chapitre 98 — Second-order SQL injection
 
 1. **Définition.** SQLi où la donnée malveillante est *stockée* d'abord, puis exécutée *plus tard* lorsqu'elle est réutilisée dans une requête.
 2. **Famille.** SQLi (chapitre 92), différée.
@@ -262,7 +262,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Une donnée stockée n'est pas une donnée sûre : paramétrer partout, même en réutilisant des valeurs internes.
 
 
-### Chapitre 99 — NoSQL injection
+## Chapitre 99 — NoSQL injection
 
 1. **Définition.** Injection ciblant les bases *NoSQL* (documents, clés-valeurs), manipulant la structure des requêtes/opérateurs.
 2. **Famille.** Injection (chapitre 64), variante NoSQL. CWE-943.
@@ -276,7 +276,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** NoSQL n'immunise pas contre l'injection : valider type et schéma, et n'accepter que des structures attendues.
 
 
-### Chapitre 100 — Command injection
+## Chapitre 100 — Command injection
 
 1. **Définition.** Injection où une entrée non fiable est insérée dans une *commande système* exécutée par le serveur.
 2. **Famille.** Injection (chapitre 64). CWE-78.
@@ -290,7 +290,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** La command injection donne souvent un RCE direct : éviter le shell et n'utiliser que des API paramétrées avec moindre privilège.
 
 
-### Chapitre 101 — LDAP injection
+## Chapitre 101 — LDAP injection
 
 1. **Définition.** Injection ciblant les requêtes *LDAP* (annuaires), altérant les filtres de recherche/authentification.
 2. **Famille.** Injection (chapitre 64). CWE-90.
@@ -304,7 +304,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** L'annuaire LDAP est, lui aussi, un interpréteur : échapper via API dédiée et valider en allowlist.
 
 
-### Chapitre 102 — XPath injection
+## Chapitre 102 — XPath injection
 
 1. **Définition.** Injection ciblant les requêtes *XPath* sur des documents XML.
 2. **Famille.** Injection (chapitre 64). CWE-643.
@@ -318,7 +318,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** XPath est un interpréteur de plus : paramétrer et valider, comme pour toute injection.
 
 
-### Chapitre 103 — SSTI (Server-Side Template Injection)
+## Chapitre 103 — SSTI (Server-Side Template Injection)
 
 1. **Définition.** Injection dans un *moteur de templates* côté serveur, où l'entrée est évaluée comme expression de template.
 2. **Famille.** Injection (chapitre 64). CWE-1336.
@@ -332,7 +332,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Le SSTI mène souvent au RCE : les données doivent *alimenter* un template, jamais *le constituer*.
 
 
-### Chapitre 104 — XXE (XML External Entity)
+## Chapitre 104 — XXE (XML External Entity)
 
 1. **Définition.** Attaque exploitant le traitement des *entités externes* XML par un analyseur mal configuré.
 2. **Famille.** Erreurs de parsing (chapitre 75) / injection. CWE-611.
@@ -346,7 +346,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** XXE = parser XML trop permissif. Désactiver entités externes et DOCTYPE règle l'essentiel.
 
 
-### Chapitre 105 — SSRF (Server-Side Request Forgery)
+## Chapitre 105 — SSRF (Server-Side Request Forgery)
 
 1. **Définition.** Attaque où le serveur est *manipulé pour émettre des requêtes* vers des destinations choisies par l'attaquant.
 2. **Famille.** Falsification de requêtes côté serveur (OWASP Top 10). CWE-918.
@@ -360,7 +360,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** SSRF = le serveur devient le proxy de l'attaquant vers l'interne. Allowlist des destinations + blocage des métadonnées + filtrage sortant.
 
 
-### Chapitre 106 — Blind SSRF
+## Chapitre 106 — Blind SSRF
 
 1. **Définition.** SSRF où l'attaquant *ne voit pas* la réponse, mais confirme/agit via des canaux indirects.
 2. **Famille.** SSRF (chapitre 105).
@@ -374,7 +374,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Le blind SSRF est exploitable sans retour : les mêmes défenses (allowlist + filtrage sortant) s'appliquent.
 
 
-### Chapitre 107 — SSRF vers métadonnées cloud
+## Chapitre 107 — SSRF vers métadonnées cloud
 
 1. **Définition.** SSRF visant le *service de métadonnées* des environnements cloud, qui peut exposer des identifiants temporaires.
 2. **Famille.** SSRF (chapitre 105), cas cloud à fort impact.
@@ -388,7 +388,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Le SSRF vers métadonnées transforme une faille web en vol d'identifiants cloud : durcir le service de métadonnées et appliquer le moindre privilège aux rôles.
 
 
-### Chapitre 108 — File inclusion (vue d'ensemble)
+## Chapitre 108 — File inclusion (vue d'ensemble)
 
 1. **Définition.** Attaques amenant l'application à *inclure/charger un fichier* contrôlé par l'attaquant.
 2. **Famille.** Accès aux fichiers / injection de chemin. CWE-98, CWE-22.
@@ -402,7 +402,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Ne jamais dériver un chemin de fichier d'une entrée libre : mapper des identifiants vers des fichiers prédéfinis.
 
 
-### Chapitre 109 — LFI (Local File Inclusion)
+## Chapitre 109 — LFI (Local File Inclusion)
 
 1. **Définition.** Inclusion d'un *fichier local* du serveur choisi par l'attaquant.
 2. **Famille.** File inclusion (chapitre 108).
@@ -416,7 +416,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** LFI = inclure un fichier local non prévu. Allowlist mappée et base path verrouillée.
 
 
-### Chapitre 110 — RFI (Remote File Inclusion)
+## Chapitre 110 — RFI (Remote File Inclusion)
 
 1. **Définition.** Inclusion d'un fichier *distant* (hébergé par l'attaquant), souvent menant à l'exécution de code.
 2. **Famille.** File inclusion (chapitre 108).
@@ -430,7 +430,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** RFI mène souvent au RCE : désactiver toute inclusion distante.
 
 
-### Chapitre 111 — Path traversal / Directory traversal
+## Chapitre 111 — Path traversal / Directory traversal
 
 1. **Définition.** Accès à des fichiers/répertoires *hors du dossier prévu* en manipulant le chemin.
 2. **Famille.** Accès aux fichiers (CWE-22). Mécanisme sous-jacent du LFI et de nombreux abus de fichiers.
@@ -444,7 +444,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Toujours *normaliser puis vérifier l'appartenance* du chemin résolu au dossier autorisé.
 
 
-### Chapitre 112 — Unrestricted file upload
+## Chapitre 112 — Unrestricted file upload
 
 1. **Définition.** Upload de fichiers insuffisamment contrôlé, permettant de déposer un fichier dangereux (ex. webshell) ou abusif.
 2. **Famille.** Accès aux fichiers / exécution. CWE-434.
@@ -458,7 +458,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Un upload mal maîtrisé peut donner un RCE. Valider le contenu réel, stocker hors zone exécutable, servir depuis un domaine isolé.
 
 
-### Chapitre 113 — Zip Slip (archive extraction abuse)
+## Chapitre 113 — Zip Slip (archive extraction abuse)
 
 1. **Définition.** Attaque où l'*extraction d'une archive* écrit des fichiers hors du répertoire cible via des chemins malveillants dans l'archive.
 2. **Famille.** Path traversal (chapitre 111) appliqué aux archives. 
@@ -472,7 +472,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Toute extraction d'archive doit valider la destination de chaque entrée, comme un path traversal.
 
 
-### Chapitre 114 — Insecure deserialization
+## Chapitre 114 — Insecure deserialization
 
 1. **Définition.** Reconstruction d'objets à partir de données sérialisées non fiables, menant à l'altération du comportement ou à l'exécution de code.
 2. **Famille.** Désérialisation (chapitre 74) ; OWASP « Software and Data Integrity Failures ». CWE-502.
@@ -486,7 +486,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Désérialiser une entrée non fiable = exécuter potentiellement du code étranger. Éviter, ou signer/typer strictement.
 
 
-### Chapitre 115 — CSRF (Cross-Site Request Forgery)
+## Chapitre 115 — CSRF (Cross-Site Request Forgery)
 
 1. **Définition.** Attaque forçant le navigateur d'une victime *authentifiée* à émettre une requête non voulue vers une application de confiance.
 2. **Famille.** Falsification de requêtes côté client / abus de confiance de session. CWE-352.
@@ -500,7 +500,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** CSRF abuse de la session de la victime : jetons anti-CSRF + `SameSite` + vérification d'origine sont la parade.
 
 
-### Chapitre 116 — Clickjacking
+## Chapitre 116 — Clickjacking
 
 1. **Définition.** Tromper l'utilisateur pour qu'il clique sur un élément invisible/déguisé, déclenchant une action non voulue.
 2. **Famille.** Abus de l'interface / UI redressing. CWE-1021.
@@ -514,7 +514,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Empêcher le cadrage du site (`frame-ancestors`) neutralise le clickjacking.
 
 
-### Chapitre 117 — CORS misconfiguration
+## Chapitre 117 — CORS misconfiguration
 
 1. **Définition.** Mauvaise configuration du *partage de ressources entre origines* (CORS), exposant des données à des sites non autorisés.
 2. **Famille.** Abus de confiance entre origines. CWE-942.
@@ -528,7 +528,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** CORS doit reposer sur une allowlist d'origines ; jamais wildcard + identifiants.
 
 
-### Chapitre 118 — Open redirect
+## Chapitre 118 — Open redirect
 
 1. **Définition.** Une fonctionnalité de redirection accepte une *destination contrôlable*, renvoyant l'utilisateur vers un site arbitraire.
 2. **Famille.** Validation d'entrée / abus de confiance. CWE-601.
@@ -542,7 +542,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** N'autoriser que des destinations en allowlist (ou relatives). Un open redirect est un multiplicateur d'autres attaques.
 
 
-### Chapitre 119 — Host header injection
+## Chapitre 119 — Host header injection
 
 1. **Définition.** Abus de l'en-tête `Host` (ou apparentés) lorsque l'application lui fait confiance pour construire des URL ou prendre des décisions.
 2. **Famille.** Rupture de frontière de confiance (chapitre 80) côté HTTP. CWE-644.
@@ -556,7 +556,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** L'en-tête `Host` est contrôlable par le client : reposer dessus pour des décisions sensibles est une faille. Utiliser une valeur canonique fixe.
 
 
-### Chapitre 120 — HTTP request smuggling
+## Chapitre 120 — HTTP request smuggling
 
 1. **Définition.** Attaque exploitant des *désaccords d'interprétation* des limites de requêtes HTTP entre deux serveurs en chaîne (frontal et back-end).
 2. **Famille.** Erreurs de parsing (chapitre 75) au niveau protocole.
@@ -570,7 +570,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Le smuggling naît du désaccord entre serveurs sur « où finit une requête ». Normaliser et rejeter l'ambiguïté.
 
 
-### Chapitre 121 — Cache poisoning
+## Chapitre 121 — Cache poisoning
 
 1. **Définition.** Empoisonnement d'un *cache* (web/CDN) pour servir un contenu malveillant à de nombreux utilisateurs.
 2. **Famille.** Abus d'infrastructure web / parsing. CWE-444 apparenté.
@@ -584,7 +584,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Tout ce qui modifie la réponse doit faire partie de la clé de cache, sinon le cache devient un amplificateur d'attaque.
 
 
-### Chapitre 122 — Web cache deception
+## Chapitre 122 — Web cache deception
 
 1. **Définition.** Tromper le cache pour qu'il stocke une page *contenant des données privées*, ensuite accessible à l'attaquant.
 2. **Famille.** Abus d'infrastructure web (proche du cache poisoning, intention inverse).
@@ -598,7 +598,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Le contenu privé ne doit jamais être mis en cache : des règles de cache précises évitent que des données personnelles soient partagées.
 
 
-### Chapitre 123 — Prototype pollution
+## Chapitre 123 — Prototype pollution
 
 1. **Définition.** Attaque (écosystème JavaScript) altérant le *prototype partagé* des objets, modifiant le comportement global de l'application.
 2. **Famille.** Rupture d'intégrité d'objets / injection de propriétés. CWE-1321.
@@ -612,7 +612,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** La pollution de prototype contamine *tous* les objets : filtrer les clés dangereuses et n'utiliser que des fusions sûres.
 
 
-### Chapitre 124 — Rate limit bypass
+## Chapitre 124 — Rate limit bypass
 
 1. **Définition.** Contournement des mécanismes de *limitation de débit*, réactivant les attaques par répétition massive.
 2. **Famille.** Abus / contournement de contrôle (lié au chapitre 79).
@@ -626,7 +626,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** Une limitation contournable n'en est pas une : s'appuyer sur des critères non manipulables.
 
 
-### Chapitre 125 — Business logic abuse
+## Chapitre 125 — Business logic abuse
 
 1. **Définition.** Détournement du *fonctionnement légitime* de l'application pour obtenir un avantage non prévu, sans faille technique.
 2. **Famille.** Logique métier (chapitre 72) côté attaque.
@@ -640,7 +640,7 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 10. 🎯 **À retenir.** L'abus de logique métier n'est pas un bug, c'est un usage détourné : seuls la réflexion métier et les tests d'abus le révèlent.
 
 
-### Chapitre 126 — GraphQL abuse
+## Chapitre 126 — GraphQL abuse
 
 1. **Définition.** Attaques propres aux API *GraphQL*, exploitant leur flexibilité de requêtage.
 2. **Famille.** Abus d'API (Partie 10) appliqué à GraphQL.
@@ -655,17 +655,9 @@ Les attaques web se rangent en quelques grandes familles, qu'il faut garder en t
 
 ---
 
-> **Fin du Volume 3/8.**
->
 > Vous disposez désormais d'une taxonomie complète des attaques web (chapitres 82–126), reliées à leurs familles, impacts, signaux de détection et défenses. Toutes se ramènent aux sept familles de la vue d'ensemble — et, plus en amont, aux familles de vulnérabilités de la Partie 5.
->
-> **Suite — Volume 4 : Partie 7, Attaques réseau et infrastructure** (reconnaissance, sniffing, spoofing ARP/DNS/DHCP, MITM, replay, downgrade, exploitation de services, SMB/RDP/VPN, pivoting, mouvement latéral, DoS/DDoS, amplification/reflection, botnets, VLAN hopping, Wi-Fi evil twin, rogue AP, deauth, BGP hijacking).
-
 
 ---
-
-
-## Taxonomie de la cybersécurité — Volume 4/8
 
 > Partie 7 : Attaques réseau et infrastructure
 >

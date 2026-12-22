@@ -114,8 +114,6 @@ Quand ce n'est pas un enablement package, une mise à jour de fonctionnalités e
 - **Blocages de protection** (*safeguard holds*) : Microsoft empêche la mise à niveau des machines ayant une incompatibilité connue (pilote, application). Ils s'appliquent aux machines qui passent par **Windows Update / stratégies cloud** ; une machine gérée par **WSUS** n'en bénéficie pas : c'est à l'équipe de vérifier Windows release health avant de diffuser une mise à niveau.
 - Rappel : 23H2 → 24H2 = mise à niveau complète ; 24H2 → 25H2 → 26H2 = enablement package. 26H1 ne se met pas à niveau vers 26H2.
 
-Approfondissement : version complète, Ch.13.
-
 > 🧵 **Fil rouge — Février 2026**
 >
 > Quarante postes de l'agence de Nantes échouent chaque nuit sur la cumulative de février avec **0x800f0922**. Inès commence par l'événement 20, puis `CBS.log` : échec à l'étape de démarrage, lié à la partition système. Ces postes viennent d'un vieux master dont la partition de récupération fait 300 Mo. Elle ne supprime pas `SoftwareDistribution` : elle documente la cause, Karim fait valider au CAB un script d'agrandissement de la partition testé sur 3 postes, puis la cumulative passe. Le cas devient une fiche dans la base de connaissances de l'équipe.

@@ -15,7 +15,7 @@ La **Cyber Threat Intelligence** (CTI) est la discipline qui produit du renseign
 
 L'OSINT est l'une des sources majeures de la CTI, avec les feeds commerciaux, l'analyse interne, le partage communauté.
 
-Le présent chapitre fournit la **vue maître**. Pour la profondeur (attribution étatique, threat hunting, analyse intrusion, framework MITRE complet), renvoi vers **cours CTI dédié**.
+Ce chapitre présente les bases. Pour approfondir (attribution étatique, threat hunting, analyse intrusion, framework MITRE complet), voir les cours de la rubrique CTI et renseignement.
 
 ## 74.2 IOCs : Indicators of Compromise
 
@@ -202,6 +202,6 @@ Pour caractériser une campagne d'attaque observée :
 
 ## 74.16 Limites et renvoi
 
-L'OSINT pour CTI couvre la **collecte et corrélation** publique. La profondeur (analyse intrusion, reverse engineering, attribution étatique forensique, threat hunting on-prem) est dans le **cours CTI dédié** (à venir dans la bibliothèque).
+L’OSINT apporte à la CTI des informations publiques que l’analyste peut recouper. Pour la démarche d’analyse, voir [CTI — les fondamentaux](../../../cti/cti-les-fondamentaux/index.md). Les enquêtes sur les traces techniques sont abordées dans [Investigation numérique (forensic)](../../../forensic/investigation-numerique-forensic/index.md) et la recherche proactive dans [Threat hunting — introduction et méthodes](../../../detection/threat-hunting-introduction-et-methodes/index.md).
 
 -----

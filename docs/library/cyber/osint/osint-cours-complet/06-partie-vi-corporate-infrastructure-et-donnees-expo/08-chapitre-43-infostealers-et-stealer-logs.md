@@ -93,7 +93,7 @@ Un log typique contient :
 > **Capture sur Telegram (compte invest)** : recherche du dump dans canal `@cloudsec_dumps` (visité au MIRAGE 7). Trouvé : un dump du 15 septembre 2025 incluant `marc.delaunay76@gmail.com`. Capture en lecture seule : 47 credentials, dont compte Binance (URL + email + password en clair partiellement masqué dans la capture).
 >
 > **Implications majeures.**
-> 1. Delaunay utilise un compte Binance personnel. **Pivot crypto majeur** — à explorer dans MIRAGE 14 (renvoi OSINT Crypto vFULL).
+> 1. Delaunay utilise un compte Binance personnel. **Pivot crypto majeur** — à explorer dans MIRAGE 14 (voir [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md)).
 > 2. La compromission est récente (septembre 2025) → credentials probablement encore frais à la date du dump.
 > 3. Le compte ProtonMail perso révèle une infrastructure email plus complexe que l'email Gmail seul (Delaunay a un compte chiffré pour communications sensibles).
 > 4. La compromission étant due à un infostealer, ce n'est pas un signe de compétence de la part des attaquants ciblant Delaunay — c'est une infection opportuniste classique. Mais le **rapport offre des sélecteurs**.

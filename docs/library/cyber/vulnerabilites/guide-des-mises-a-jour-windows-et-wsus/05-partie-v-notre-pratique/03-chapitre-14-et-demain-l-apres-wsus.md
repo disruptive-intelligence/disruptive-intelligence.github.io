@@ -48,8 +48,6 @@ WSUS est déprécié mais pas retiré (Ch.9). Ce chapitre ne décrit pas une mig
 
 La réponse est souvent **hybride** : postes vers Intune/Autopatch, serveurs sensibles et réseaux isolés sur WSUS.
 
-Approfondissement : version complète, Ch.26 et 27.
-
 > 🧵 **Fil rouge — Novembre 2026**
 >
 > Le comité de direction d'ORIAN valide une trajectoire sur 18 mois : postes nomades en co-gestion vers Intune et Autopatch (avec hotpatch), postes fixes ensuite, serveurs du datacenter maintenus sur WSUS (HTTPS) et étudiés pour Azure Update Manager, réseau de l'imprimerie isolé sur un WSUS déconnecté. Karim et Inès gardent le cycle mensuel en J+n : seule la mécanique change, pas la méthode.

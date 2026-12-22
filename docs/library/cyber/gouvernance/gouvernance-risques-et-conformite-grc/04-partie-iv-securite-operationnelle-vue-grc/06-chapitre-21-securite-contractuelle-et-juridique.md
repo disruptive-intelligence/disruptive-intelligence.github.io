@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-*Ce chapitre traite de la dimension juridique et contractuelle de la sécurité — les clauses, les responsabilités, les NDA. La gouvernance des tiers (évaluation, scoring, surveillance) est au Ch.24 pour éviter la redondance.*
+*Ce chapitre traite de la dimension juridique et contractuelle de la sécurité — les clauses, les responsabilités, les NDA. La gouvernance des tiers (évaluation, scoring, surveillance) est au Ch.26 pour éviter la redondance.*
 
 Les **clauses de sécurité dans les contrats** : le PAS (Plan d'Assurance Sécurité — mesures techniques et organisationnelles exigées du prestataire), le SLA sécurité (notification d'incident dans les X heures, patching des vulnérabilités critiques dans les Y jours, disponibilité, taux de disponibilité), la notification d'incident (obligation contractuelle du prestataire de notifier immédiatement tout incident affectant les données ou les services du client), la réversibilité (conditions de récupération des données en fin de contrat — format, délai, coût, destruction), le droit d'audit (droit du client d'auditer le prestataire ou d'accéder aux rapports d'audit — SOC 2, ISO 27001), et l'article 28 RGPD (contrat de sous-traitance obligatoire — objet, durée, nature des données, obligations du sous-traitant).
 

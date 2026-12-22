@@ -7,7 +7,7 @@ up:
   - index.md
 ---
 
-### Chapitre 218 — Cloud security : principes
+## Chapitre 218 — Cloud security : principes
 
 **Définition.** Ensemble des pratiques sécurisant les ressources et données hébergées dans le cloud (IaaS/PaaS/SaaS).
 
@@ -20,7 +20,7 @@ up:
 🎯 **À retenir** — Comprendre la responsabilité partagée est le préalable : le fournisseur sécurise le socle, vous restez responsable de vos configurations, identités et données.
 
 
-### Chapitre 219 — IAM cloud
+## Chapitre 219 — IAM cloud
 
 1. **Définition.** Gestion des identités et des droits dans le cloud — qui (utilisateur, service, rôle) peut faire quoi sur quelles ressources.
 2. **Famille.** Identité / autorisation (cœur de la sécurité cloud).
@@ -34,7 +34,7 @@ up:
 10. 🎯 **À retenir.** L'IAM est le vrai périmètre du cloud : moindre privilège, analyse des permissions effectives et suppression des chemins d'élévation sont prioritaires.
 
 
-### Chapitre 220 — Bucket public
+## Chapitre 220 — Bucket public
 
 1. **Définition.** Espace de stockage objet (bucket) exposé publiquement par mauvaise configuration.
 2. **Famille.** Mauvaise configuration (chapitre 67) / exposition de données.
@@ -48,7 +48,7 @@ up:
 10. 🎯 **À retenir.** Le bucket public est une cause classique de fuite : bloquer l'accès public par défaut et surveiller la posture (CSPM).
 
 
-### Chapitre 221 — Secret exposé
+## Chapitre 221 — Secret exposé
 
 1. **Définition.** Secret (mot de passe, jeton, certificat) rendu accessible dans un contexte cloud (configuration, stockage, variables, dépôt).
 2. **Famille.** Exposition de secrets (chapitre 77) en contexte cloud.
@@ -62,7 +62,7 @@ up:
 10. 🎯 **À retenir.** Un secret exposé donne un accès immédiat : externaliser dans un coffre, scanner et faire tourner les secrets.
 
 
-### Chapitre 222 — Clé API exposée
+## Chapitre 222 — Clé API exposée
 
 1. **Définition.** Cas particulier (et fréquent) de secret exposé : une clé d'API laissée accessible.
 2. **Famille.** Exposition de secrets / accès aux services.
@@ -76,7 +76,7 @@ up:
 10. 🎯 **À retenir.** Une clé d'API exposée est exploitable immédiatement : portée minimale, rotation, restriction et scanning sont indispensables.
 
 
-### Chapitre 223 — Metadata service abuse
+## Chapitre 223 — Metadata service abuse
 
 1. **Définition.** Abus du *service de métadonnées* d'instance cloud pour récupérer des identifiants temporaires.
 2. **Famille.** Credential access cloud (souvent via SSRF — chapitre 107).
@@ -90,7 +90,7 @@ up:
 10. 🎯 **À retenir.** Le service de métadonnées peut livrer des identifiants : le durcir et appliquer le moindre privilège aux rôles d'instance.
 
 
-### Chapitre 224 — Privilege escalation cloud
+## Chapitre 224 — Privilege escalation cloud
 
 1. **Définition.** Élévation de privilèges au sein d'un environnement cloud, souvent via l'IAM.
 2. **Famille.** Privilege Escalation cloud.
@@ -104,7 +104,7 @@ up:
 10. 🎯 **À retenir.** L'élévation cloud passe surtout par l'IAM : traquer et supprimer les chemins d'auto-élévation est la défense clé.
 
 
-### Chapitre 225 — Lateral movement cloud
+## Chapitre 225 — Lateral movement cloud
 
 1. **Définition.** Déplacement entre ressources/comptes/services cloud après un accès initial.
 2. **Famille.** Lateral Movement cloud.
@@ -118,7 +118,7 @@ up:
 10. 🎯 **À retenir.** Le lateral movement cloud suit les identités et relations de confiance : les minimiser et surveiller leur usage le freine.
 
 
-### Chapitre 226 — API security : principes
+## Chapitre 226 — API security : principes
 
 **Définition.** Pratiques sécurisant les API (chapitre 45), socle des applications modernes et des microservices.
 
@@ -129,7 +129,7 @@ up:
 🎯 **À retenir** — La sécurité des API se joue surtout sur l'autorisation fine, la minimisation des données exposées et les limites de consommation.
 
 
-### Chapitre 227 — BOLA (Broken Object Level Authorization)
+## Chapitre 227 — BOLA (Broken Object Level Authorization)
 
 1. **Définition.** Faille d'autorisation *au niveau objet* : accéder aux objets d'autrui faute de vérification de propriété (équivalent API de l'IDOR — chapitre 83).
 2. **Famille.** API Security Top 10 (risque n°1). Contrôle d'accès cassé.
@@ -143,7 +143,7 @@ up:
 10. 🎯 **À retenir.** BOLA est le risque API n°1 : toujours vérifier que l'appelant a le droit sur *cet objet*.
 
 
-### Chapitre 228 — BFLA (Broken Function Level Authorization)
+## Chapitre 228 — BFLA (Broken Function Level Authorization)
 
 1. **Définition.** Faille d'autorisation *au niveau fonction* : accéder à des opérations (souvent privilégiées/administratives) sans en avoir le droit.
 2. **Famille.** API Security Top 10. Contrôle d'accès cassé (équivalent de l'élévation verticale).
@@ -157,7 +157,7 @@ up:
 10. 🎯 **À retenir.** BFLA = fonctions privilégiées accessibles sans droit : vérifier le rôle pour *chaque* fonction, côté serveur.
 
 
-### Chapitre 229 — Excessive data exposure
+## Chapitre 229 — Excessive data exposure
 
 1. **Définition.** Une API renvoie *plus de données que nécessaire*, laissant au client le soin de filtrer (ce qui expose les champs sensibles).
 2. **Famille.** API Security Top 10 (exposition de données).
@@ -171,7 +171,7 @@ up:
 10. 🎯 **À retenir.** Ne jamais déléguer le filtrage au client : l'API ne doit renvoyer que les données strictement nécessaires.
 
 
-### Chapitre 230 — Unrestricted resource consumption
+## Chapitre 230 — Unrestricted resource consumption
 
 1. **Définition.** Absence de limites sur la consommation de ressources via l'API, permettant l'épuisement ou la surfacturation.
 2. **Famille.** API Security Top 10 (lié au rate limiting — chapitre 79).
@@ -185,7 +185,7 @@ up:
 10. 🎯 **À retenir.** Sans limites, une API devient un levier de DoS et de surcoût : quotas, plafonds et contrôles de coût sont indispensables.
 
 
-### Chapitre 231 — Unsafe consumption of APIs
+## Chapitre 231 — Unsafe consumption of APIs
 
 1. **Définition.** Faire *trop confiance* aux données reçues d'API tierces/en amont, sans les valider.
 2. **Famille.** API Security Top 10 / rupture de frontière de confiance (chapitre 80).
@@ -199,7 +199,7 @@ up:
 10. 🎯 **À retenir.** Les données d'une API tierce franchissent une frontière de confiance : les valider comme toute entrée non fiable.
 
 
-### Chapitre 232 — Kubernetes RBAC abuse
+## Chapitre 232 — Kubernetes RBAC abuse
 
 1. **Définition.** Abus des droits (RBAC) au sein d'un cluster Kubernetes pour élever ses privilèges ou accéder à des ressources.
 2. **Famille.** Conteneurs/orchestration (chapitre 47) / autorisation.
@@ -213,7 +213,7 @@ up:
 10. 🎯 **À retenir.** Le RBAC Kubernetes est le contrôle d'accès du cluster : moindre privilège et audit des permissions effectives sont essentiels.
 
 
-### Chapitre 233 — Container escape
+## Chapitre 233 — Container escape
 
 1. **Définition.** Évasion d'un conteneur vers l'hôte (ou vers d'autres conteneurs), brisant l'isolation.
 2. **Famille.** Conteneurs (chapitre 47) / élévation.
@@ -227,7 +227,7 @@ up:
 10. 🎯 **À retenir.** Un conteneur n'est pas une frontière de sécurité parfaite : minimiser privilèges/capacités/montages évite l'évasion vers l'hôte.
 
 
-### Chapitre 234 — Image vulnérable
+## Chapitre 234 — Image vulnérable
 
 1. **Définition.** Image de conteneur contenant des composants vulnérables ou des configurations dangereuses.
 2. **Famille.** Conteneurs / dépendances vulnérables (chapitre 71).
@@ -241,7 +241,7 @@ up:
 10. 🎯 **À retenir.** Une image vulnérable se réplique à chaque conteneur : images minimales, scannées et à jour, sans secrets.
 
 
-### Chapitre 235 — Registre exposé
+## Chapitre 235 — Registre exposé
 
 1. **Définition.** Registre d'images de conteneurs accessible/modifiable indûment.
 2. **Famille.** Conteneurs / supply chain.
@@ -255,7 +255,7 @@ up:
 10. 🎯 **À retenir.** Un registre exposé empoisonne la chaîne : accès strict + signature/vérification des images sont indispensables.
 
 
-### Chapitre 236 — CI/CD compromise
+## Chapitre 236 — CI/CD compromise
 
 1. **Définition.** Compromission de la chaîne d'intégration/déploiement continus (chapitre 48).
 2. **Famille.** Supply chain logicielle (à fort effet de levier).
@@ -269,7 +269,7 @@ up:
 10. 🎯 **À retenir.** Compromettre la CI/CD = empoisonner la source : moindre privilège, isolation, secrets gérés et provenance/signature sont critiques.
 
 
-### Chapitre 237 — Pipeline poisoning
+## Chapitre 237 — Pipeline poisoning
 
 1. **Définition.** Injection de code/étapes malveillants *dans le processus de build* lui-même.
 2. **Famille.** Supply chain / CI/CD.
@@ -283,7 +283,7 @@ up:
 10. 🎯 **À retenir.** Le pipeline poisoning insère le mal dans le build : revue, isolation et provenance/signature des artefacts sont les parades.
 
 
-### Chapitre 238 — Dependency confusion
+## Chapitre 238 — Dependency confusion
 
 1. **Définition.** Attaque où un paquet *public* malveillant, portant le nom d'un paquet *interne*, est récupéré à la place de ce dernier par le gestionnaire de dépendances.
 2. **Famille.** Supply chain logicielle (chapitre 81).
@@ -297,7 +297,7 @@ up:
 10. 🎯 **À retenir.** La dependency confusion exploite la résolution de noms : prioriser/réserver les dépôts internes et verrouiller sources et versions.
 
 
-### Chapitre 239 — Typosquatting package
+## Chapitre 239 — Typosquatting package
 
 1. **Définition.** Publication de paquets malveillants aux noms proches de paquets populaires (fautes de frappe), pour piéger les développeurs.
 2. **Famille.** Supply chain logicielle.
@@ -311,7 +311,7 @@ up:
 10. 🎯 **À retenir.** Le typosquatting piège par la ressemblance des noms : vérifier les sources officielles et verrouiller les dépendances.
 
 
-### Chapitre 240 — Malicious package
+## Chapitre 240 — Malicious package
 
 1. **Définition.** Paquet/dépendance intentionnellement malveillant (au-delà du typosquatting/dependency confusion), incluant les paquets légitimes *détournés*.
 2. **Famille.** Supply chain logicielle.
@@ -325,7 +325,7 @@ up:
 10. 🎯 **À retenir.** Un paquet de confiance peut devenir malveillant : SBOM, SCA, verrouillage et revue des mises à jour réduisent le risque.
 
 
-### Chapitre 241 — Build system compromise
+## Chapitre 241 — Build system compromise
 
 1. **Définition.** Compromission directe du *système de build* (serveurs, outils, environnement) qui produit les artefacts.
 2. **Famille.** Supply chain logicielle (la plus profonde).
@@ -339,7 +339,7 @@ up:
 10. 🎯 **À retenir.** Un build compromis produit du mal à partir d'un code sain : builds reproductibles et provenance (SLSA) sont la garantie.
 
 
-### Chapitre 242 — Signature et intégrité logicielle
+## Chapitre 242 — Signature et intégrité logicielle
 
 **Définition.** Mécanismes garantissant qu'un artefact (paquet, image, binaire) provient bien de sa source légitime et n'a pas été altéré.
 
@@ -352,7 +352,7 @@ up:
 🎯 **À retenir** — Signer *et vérifier* les artefacts, et tracer leur provenance (SLSA), est la parade structurante contre la compromission de la supply chain.
 
 
-### Chapitre 243 — SBOM (Software Bill of Materials)
+## Chapitre 243 — SBOM (Software Bill of Materials)
 
 **Définition.** Inventaire détaillé des composants logiciels (dépendances, versions, origines) d'une application — sa « liste d'ingrédients ».
 
@@ -365,7 +365,7 @@ up:
 🎯 **À retenir** — Le SBOM transforme « sommes-nous touchés ? » d'une enquête longue en une requête immédiate : c'est un prérequis de la sécurité de la supply chain.
 
 
-### Chapitre 244 — Secrets management
+## Chapitre 244 — Secrets management
 
 **Définition.** Gestion centralisée et sécurisée des secrets (mots de passe, clés, jetons, certificats) tout au long de leur cycle de vie.
 
@@ -379,20 +379,12 @@ up:
 
 ---
 
-> **Fin du Volume 7/8.**
->
 > Vous savez sécuriser les surfaces modernes : cloud (responsabilité partagée, IAM, configuration, secrets, métadonnées, élévation/lateral movement), API (autorisation par objet/fonction, minimisation des données, limites, consommation sûre), conteneurs/Kubernetes (RBAC, évasion, images, registres), et supply chain (CI/CD, pipeline poisoning, dependency confusion, typosquatting, paquets/build compromis, signature/provenance, SBOM, gestion des secrets).
->
-> **Suite — Volume 8 (final) : Parties 11 à 13 + Annexes** — Détection/SOC/réponse à incident ; taxonomie des défenses ; synthèse transversale (classer une attaque inconnue, relier attaque↔vulnérabilité↔contrôle↔détection, prioriser, carte mentale, erreurs de raisonnement, glossaire) ; et les annexes (glossaire, tableaux de correspondance, fiches réflexes, métiers cyber, méthode d'apprentissage légal, bibliographie).
-
 
 ---
 
-
-## Taxonomie de la cybersécurité — Volume 8/8 (final)
-
-> Parties 11 à 13 + Annexes
+> Parties 11 à 14 et annexes A à J
 >
-> Ce volume ferme la boucle du fil rouge : après *comprendre, classer, relier, défendre*, on traite **répondre** (Partie 11), on consolide la **taxonomie des défenses** (Partie 12), puis on apprend à **raisonner** transversalement (Partie 13). Les annexes fournissent les outils de référence (glossaire, tableaux de correspondance, fiches réflexes, métiers, méthode d'apprentissage légal, bibliographie).
+> La partie 11 traite de la réponse à incident et la partie 12 rassemble les défenses. La partie 13 relie ces notions. La partie 14 les applique à six cas d’investigation. Les annexes regroupent le glossaire, les tableaux de correspondance et les fiches réflexes.
 
 ---

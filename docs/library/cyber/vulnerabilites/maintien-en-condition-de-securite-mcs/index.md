@@ -7,8 +7,8 @@ revue: '2026-12-22'
 
 *Connaître, décider, corriger, maintenir, prouver et financer la sécurité dans la durée*
 
-**Document intégral — 7 parties, 40 chapitres, 3 cas de synthèse, 12 annexes**
-*Version 1.1 · données vérifiées au 30 juillet 2026*
+**Document intégral — 7 parties, 40 chapitres, 3 cas de synthèse, 13 annexes**
+*Version 1.6 · données vérifiées au 30 juillet 2026*
 
 ---
 
@@ -37,7 +37,6 @@ Le document dépasse les cent mille mots : cette matrice le rend navigable. Elle
 
 | Bloc | Signification |
 |---|---|
-| 🖼 **SCHÉMA** | Emplacement d'un visuel à produire en mise en page. Le texte reste autonome sans lui |
 | 🏢 **VU EN RÉUNION** | Situation réelle typique, en quelques lignes. Illustre un mécanisme, ne remplace pas son explication |
 | 🔴 **FIL ROUGE** | Épisode du cas fil rouge HELIOMED, daté, avec une décision et un livrable |
 | 🧪 **EN PRATIQUE** | Commande, procédure, workflow ou extrait de configuration réutilisable |

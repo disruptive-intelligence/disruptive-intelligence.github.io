@@ -9,11 +9,11 @@ up:
   - index.md
 ---
 
-## 72.1 Vue maître crypto
+## 72.1 Vue d’ensemble des cryptoactifs
 
 L'**OSINT crypto** est devenu un pan structurant entre 2017 et 2026, avec l'explosion des actifs numériques, leur usage dans la fraude, le ransomware, le contournement de sanctions.
 
-Le présent chapitre fournit la **vue maître**. Pour la profondeur (clustering, attribution, mixers, bridges, cashout, IA on-chain, NFTs forensique, DeFi), **renvoi systématique vers OSINT Crypto vFULL**.
+Ce chapitre présente les bases. Pour approfondir (clustering, attribution, mixers, bridges, cashout, IA on-chain, NFTs forensique, DeFi), **voir [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md)**.
 
 ## 72.2 Lecture basique d'une transaction
 
@@ -58,7 +58,7 @@ Le présent chapitre fournit la **vue maître**. Pour la profondeur (clustering,
 - **DeBank** : portfolio multi-chain.
 - **Zerion**.
 
-## 72.4 Clustering : vue maître
+## 72.4 Clustering : vue d’ensemble
 
 Le **clustering** consiste à regrouper plusieurs adresses appartenant probablement au même propriétaire.
 
@@ -72,7 +72,7 @@ Le **clustering** consiste à regrouper plusieurs adresses appartenant probablem
 
 **Outils gratuits.** Limités.
 
-**Pour vue maître :** identifier qu'une adresse semble liée à un exchange / mixer / acteur connu (via base de connaissances publique).
+**Premier repérage.** identifier qu'une adresse semble liée à un exchange / mixer / acteur connu (via base de connaissances publique).
 
 ## 72.5 Attribution prudente
 
@@ -124,7 +124,7 @@ Une adresse n'est jamais directement liée à une personne physique en source ou
 
 **OSINT.** Smart contracts publics, transactions tracables, mais complexité technique.
 
-**→ Cours OSINT Crypto vFULL.**
+**→ Cours [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md).**
 
 ## 72.10 Pivots crypto ↔ OSINT classique
 
@@ -137,7 +137,7 @@ Une adresse n'est jamais directement liée à une personne physique en source ou
 
 ## 72.11 Renvoi systématique
 
-Toute investigation crypto au-delà du triage doit être conduite avec la profondeur du **cours OSINT Crypto vFULL**.
+Toute investigation crypto au-delà du triage nécessite les méthodes détaillées dans **[OSINT & cryptoactifs](../../osint-cryptoactifs/index.md)**.
 
 ## 72.12 Typologie criminelle crypto observable en OSINT
 
@@ -182,14 +182,14 @@ Toute investigation crypto au-delà du triage doit être conduite avec la profon
 
 ## 72.14 Méthodologie triage OSINT crypto
 
-**Triage en 6 étapes (vue maître, profondeur en cours crypto).**
+**Triage en 6 étapes (voir aussi le cours sur les cryptoactifs).**
 
 1. **Pivots vers crypto.** Identifier dans l'enquête classique (Sherlock, breaches, presse) toute mention crypto (adresses, exchanges, projets).
 2. **Validation des adresses.** Format correct (Bitcoin commence par 1, 3, bc1 ; Ethereum 0x...). Lookup sur explorateur (Etherscan, Blockstream).
 3. **Labellisation.** Recherche labels publics (Walletexplorer.com pour BTC, Etherscan « public tags »).
 4. **Volumes et flux.** Quelle activité, vers quels acteurs labellisés ? Exchanges connus ? Mixers connus ?
 5. **Sanctions.** Cross-check OFAC SDN crypto addresses list, Chainalysis Sanctions Screening.
-6. **Décision escalade.** Si volume / pattern suspects → cours OSINT Crypto vFULL ou cabinet spécialisé (Chainalysis, TRM Labs, Elliptic).
+6. **Décision escalade.** Si volume / pattern suspects → cours [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md) ou cabinet spécialisé (Chainalysis, TRM Labs, Elliptic).
 
 ## 72.15 Cas typique de cashout
 
@@ -234,7 +234,7 @@ Le lien entre adresse crypto et personne physique se construit via :
 > - Vérification sanctions : email non lié à entité OFAC.
 > - L'email est dans stealer logs avec compte Binance, mais sans adresse publique exposée.
 >
-> **Limite du triage.** L'analyse on-chain réelle (clustering, identification d'adresses Binance retrait, attribution probable) demande l'expertise du cours OSINT Crypto vFULL.
+> **Limite du triage.** L'analyse on-chain réelle (clustering, identification d'adresses Binance retrait, attribution probable) fait appel aux méthodes présentées dans [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md).
 >
 > **Recommandation rapport MIRAGE.** Mentionner :
 > - Existence d'un compte Binance personnel de Delaunay (cotation B2 via stealer logs).

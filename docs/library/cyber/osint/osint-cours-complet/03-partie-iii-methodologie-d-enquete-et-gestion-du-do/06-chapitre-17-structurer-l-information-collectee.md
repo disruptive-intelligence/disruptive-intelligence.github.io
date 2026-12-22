@@ -99,7 +99,7 @@ Source C : possible (à approfondir)
 
 **Fiche image / contenu.** URL, source, hash, métadonnées, analyses (recherche inversée, ELA, détection IA), liens vers autres entités.
 
-**Fiche wallet.** Adresse, blockchain, premier txn, dernière activité, clusters identifiés *(détail dans OSINT Crypto vFULL)*.
+**Fiche wallet.** Adresse, blockchain, premier txn, dernière activité, clusters identifiés *(détail dans [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md))*.
 
 **Fiche source.** Domaine ou plateforme, type (presse, registre, blog, réseau social), cotation Admiralty, fiabilité historique.
 

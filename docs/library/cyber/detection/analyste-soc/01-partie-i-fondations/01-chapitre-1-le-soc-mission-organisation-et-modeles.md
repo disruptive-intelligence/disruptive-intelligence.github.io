@@ -13,7 +13,7 @@ up:
 
 Le Security Operations Center est la structure qui assure la surveillance, la détection, l'investigation et la réponse aux incidents de sécurité en continu. Sa mission se résume en trois verbes : **détecter** (transformer les logs et les alertes en signaux exploitables), **investiguer** (comprendre ce qui s'est passé, avec quelle certitude), et **répondre** (contenir la menace, éradiquer, et restaurer).
 
-Le SOC ne fait pas tout et c'est important de le poser d'emblée. Il ne définit pas la politique de sécurité (c'est le RSSI), ne réalise pas de tests d'intrusion (c'est le pentest/red team), ne gère pas les vulnérabilités au quotidien (c'est le vulnerability management, même si les frontières bougent — Ch.32), et ne mène pas les investigations forensiques approfondies (c'est le CERT/forensicien, traité dans le cours Forensic de la bibliothèque). Le SOC est le système nerveux central de la sécurité opérationnelle — il capte les signaux, les interprète, et déclenche les réponses de premier niveau.
+Le SOC ne fait pas tout et c'est important de le poser d'emblée. Il ne définit pas la politique de sécurité (c'est le RSSI), ne réalise pas de tests d'intrusion (c'est le pentest/red team), ne gère pas les vulnérabilités au quotidien (c'est le vulnerability management, même si les frontières bougent — Ch.34), et ne mène pas les investigations forensiques approfondies (c'est le CERT/forensicien, traité dans le cours Forensic de la bibliothèque). Le SOC est le système nerveux central de la sécurité opérationnelle — il capte les signaux, les interprète, et déclenche les réponses de premier niveau.
 
 ## 1.2 Le modèle L1/L2/L3 — et ses évolutions
 

@@ -158,7 +158,7 @@ Les **cinq volets convergent** :
 
 **Moyen terme (3 mois).**
 
-- Investigation crypto forensique professionnelle (clustering, attribution wallet, cashout patterns) — renvoi cours OSINT Crypto vFULL.
+- Investigation crypto forensique professionnelle (clustering, attribution wallet, cashout patterns) — voir [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md).
 - Approfondissement réseau d'amplification (réquisitions Telegram, X).
 
 **Suivi.**

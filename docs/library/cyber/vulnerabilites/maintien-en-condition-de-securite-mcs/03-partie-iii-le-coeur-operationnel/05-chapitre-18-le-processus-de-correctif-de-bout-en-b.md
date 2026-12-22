@@ -60,8 +60,6 @@ Le §6.12 a posé le problème de la représentativité. Voici la mise en œuvre
 
 ✅ **BONNE PRATIQUE (P1)** — Formalisez ce délai dans la politique, avec sa dérogation : *délai d'observation de 5 jours, sauf vulnérabilité activement exploitée où il est ramené à zéro*. Cela transforme un comportement implicite en règle explicite, et cela évite la discussion à chaque campagne.
 
-🖼 **SCHÉMA — Anneaux de déploiement et critères de passage.** *Cinq anneaux concentriques ou en cascade, avec la durée d'observation et le critère de passage entre chacun.*
-
 ## 18.4 Le déploiement par anneaux
 
 **Le principe.** Découper le parc en populations successives, avec un critère de passage entre chacune.

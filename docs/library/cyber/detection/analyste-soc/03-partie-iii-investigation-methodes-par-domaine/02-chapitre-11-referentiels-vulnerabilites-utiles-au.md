@@ -180,19 +180,9 @@ Quand une alerte ou un bulletin mentionne une CVE, l’analyste doit pouvoir ré
 
 ## 11.7 Bien lire l’ensemble : ce que chaque référentiel apporte
 
-### Tableau de synthèse
-
-|Référentiel|Question à laquelle il répond|Utilité SOC|
-|---|---|---|
-|**CVE**|De quelle vulnérabilité parle-t-on ?|Corrélation, recherche, suivi|
-|**CWE**|Quel type de faiblesse est en cause ?|Compréhension technique, généralisation|
-|**CVSS**|À quel point c’est sévère techniquement ?|Priorisation initiale|
-|**EPSS**|Quelle probabilité d’exploitation ?|Priorisation menace, hunting|
-|**KEV**|Est-ce exploité dans le réel ?|Urgence opérationnelle|
-
 ### Message clé
 
-Cette sous-partie doit vraiment ancrer le réflexe :
+Le tableau en début de chapitre récapitule les cinq référentiels. Pour qualifier une alerte, retenir le réflexe suivant.
 
 - **CVE = identifiant**
 - **CWE = cause/faiblesse**

@@ -313,7 +313,7 @@ up:
 
 > **Note finale**
 >
-> Ce cours a été conçu comme un document autonome, exploitable par un praticien, fondé exclusivement sur les productions 2025-2026 des principales autorités mondiales en matière de cybermenace. Il reflète l'état de l'art au moment de sa rédaction et doit être traité comme un corpus vivant — les menaces évoluent, les réglementations se transposent, les acteurs s'adaptent. La mise à jour régulière des analyses, des recommandations et des données factuelles est une responsabilité permanente du praticien.
+> Ce panorama s’appuie principalement sur les rapports des autorités et organismes de cybersécurité présentés au chapitre 1. Les périodes d’observation varient selon les sources. Il reflète l'état de l'art au moment de sa rédaction et doit être traité comme un corpus vivant — les menaces évoluent, les réglementations se transposent, les acteurs s'adaptent. La mise à jour régulière des analyses, des recommandations et des données factuelles est une responsabilité permanente du praticien.
 
 ---
 

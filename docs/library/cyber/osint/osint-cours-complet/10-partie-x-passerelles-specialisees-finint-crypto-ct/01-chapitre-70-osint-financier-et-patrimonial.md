@@ -9,11 +9,11 @@ up:
   - index.md
 ---
 
-## 70.1 Vue maître
+## 70.1 Vue d’ensemble
 
 L'**OSINT financier** consiste à investiguer le patrimoine, les flux et la santé financière d'une personne ou entité à partir de sources ouvertes. C'est un pan majeur de l'OSINT moderne, mobilisé pour due diligence, investigation de fraude, asset recovery, journalisme économique.
 
-Le présent chapitre fournit la **vue maître**. Pour la profondeur (UBO complexes, schémas de blanchiment, AML/CFT, asset recovery international, expertise comptable forensique), **renvoi systématique vers FININT Investigation Financière vFULL**.
+Ce chapitre présente les bases. Pour approfondir (UBO complexes, schémas de blanchiment, AML/CFT, asset recovery international, expertise comptable forensique), **voir [FININT — investigation financière](../../finint-investigation-financiere/index.md)**.
 
 ## 70.2 Patrimoine visible : sources publiques
 
@@ -67,7 +67,7 @@ Le présent chapitre fournit la **vue maître**. Pour la profondeur (UBO complex
 
 Les **leaks ICIJ** (Panama, Paradise, Pandora, Cyprus Confidential) sont la source publique de référence pour FININT international. Voir Ch.37.
 
-## 70.6 Outils OSINT financier vue maître
+## 70.6 Aperçu des outils d’OSINT financier
 
 **Gratuit.**
 
@@ -90,7 +90,7 @@ Les **leaks ICIJ** (Panama, Paradise, Pandora, Cyprus Confidential) sont la sour
 - Refinitiv (LSEG).
 - Dow Jones Risk.
 
-## 70.7 Renvoi FININT vFULL
+## 70.7 Approfondir l’investigation financière
 
 Pour la profondeur opérationnelle :
 
@@ -101,7 +101,7 @@ Pour la profondeur opérationnelle :
 - Comptabilité forensique.
 - Analyse de transactions visibles (mention dans leaks, comptes consolidés).
 
-**→ Cours FININT Investigation Financière vFULL.**
+**→ Cours [FININT — investigation financière](../../finint-investigation-financiere/index.md).**
 
 ## 70.8 Workflow triage OSINT financier
 
@@ -114,7 +114,7 @@ Pour un triage rapide (ce qui est dans le périmètre du master OSINT) :
 5. **Sanctions et PEP** (OpenSanctions).
 6. **Indicateurs d'incohérence** (revenus vs patrimoine).
 7. **Synthèse triage**.
-8. **Décision escalade** : si éléments suffisants pour approfondissement, **basculer vers FININT vFULL** ou partenaire spécialisé.
+8. **Décision escalade** : si éléments suffisants pour approfondissement, consulter **[FININT — investigation financière](../../finint-investigation-financiere/index.md)** ou faire appel à un partenaire spécialisé.
 
 ## 70.9 Signaux d'alerte financiers typiques
 
@@ -238,7 +238,7 @@ L'analyste OSINT identifie les **faisceaux d'indices** justifiant ces démarches
 > - Indicateurs ICIJ Cyprus Confidential : confirmation flux TechnoVert → Delta → Verde (B2).
 > - Aucune sanction / PEP active sur les entités identifiées.
 >
-> **Synthèse triage.** Faisceau d'indices cohérents avec hypothèse H1 (détournement vers structures offshore). **Recommandation : escalade vers FININT vFULL** pour profondeur (schéma de blanchiment précis, asset recovery potentiel, analyse comptable forensique des comptes consolidés TechnoVert pour identification écritures suspectes).
+> **Synthèse triage.** Faisceau d'indices cohérents avec hypothèse H1 (détournement vers structures offshore). **Recommandation : escalade vers [FININT — investigation financière](../../finint-investigation-financiere/index.md)** pour approfondir (schéma de blanchiment précis, asset recovery potentiel, analyse comptable forensique des comptes consolidés TechnoVert pour identification écritures suspectes).
 >
 > Cette enquête MIRAGE produit un rapport OSINT avec ce niveau de triage. Le PNF saisi pourra mandater expertise comptable judiciaire pour profondeur.
 

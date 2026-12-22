@@ -113,7 +113,3 @@ up:
 -----
 
 *Fin du cours.*
-
-*Version 1.0 — Manuel collectif, mis à jour 2025-2026. Pour signaler une erreur, suggérer un complément, contribuer : voir page de contact.*
-
-*Le cours est diffusé sous licence Creative Commons BY-NC-SA 4.0. Reproduction libre à condition de citer la source, sans usage commercial, et de partager dans les mêmes conditions.*

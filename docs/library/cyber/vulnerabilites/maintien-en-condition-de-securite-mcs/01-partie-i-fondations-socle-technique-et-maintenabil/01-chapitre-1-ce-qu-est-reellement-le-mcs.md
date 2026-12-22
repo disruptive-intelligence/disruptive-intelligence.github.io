@@ -80,8 +80,6 @@ Un seul schéma suffit à décrire le métier. Chaque partie de ce cours travail
 
 ⚠️ **La boucle échoue toujours au même endroit** : au segment ①. Une organisation qui observe, décide, corrige et vérifie parfaitement sur un périmètre qu'elle ne connaît qu'à 70 % obtient d'excellents indicateurs sur 70 % de son parc — et ignore les 30 % restants, qui sont statistiquement les moins maintenus (§10.1).
 
-🖼 **SCHÉMA — La boucle du MCS en six segments.** *Diagramme circulaire, six nœuds, flèche de retour « amélioration continue ». Chaque nœud porte son numéro de partie.*
-
 ### Où se situe le MCS parmi les métiers voisins
 
 Le MCS est régulièrement confondu avec trois fonctions voisines. Le tableau suivant sert de référence pour tout le cours.
@@ -311,7 +309,7 @@ L'inventaire, la propriété d'actif, la négociation des fenêtres, la preuve e
 
 ## 1.9 Comment lire ce cours
 
-Le cours compte 40 chapitres, 3 cas de synthèse et 12 annexes. Il n'est pas conçu pour être lu intégralement d'un trait.
+Le cours compte 40 chapitres, 3 cas de synthèse et 13 annexes. Il n'est pas conçu pour être lu intégralement d'un trait.
 
 - **Partie I (ch. 1-6)** : à lire dans l'ordre. Elle installe le vocabulaire et le socle technique.
 - **Parties II à VI** : consultables par thème. Chaque chapitre est autonome et renvoie explicitement aux autres.

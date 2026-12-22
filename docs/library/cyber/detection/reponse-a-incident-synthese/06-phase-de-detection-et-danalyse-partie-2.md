@@ -420,7 +420,7 @@ Incident Data
 
 ### Limites de l’IA
 
-À garder en tête dans tes notes :
+**À retenir**
 
 ```
 AI

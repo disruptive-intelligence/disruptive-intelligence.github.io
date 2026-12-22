@@ -54,8 +54,6 @@ Par ordre de gravité constatée, voici ce qui se trouve réellement lors d'un p
 
 **La première tâche d'un programme de MCS**, avant même de corriger quoi que ce soit, consiste à établir cette liste. Elle est courte, elle se constitue en quelques jours, et elle produit presque toujours des fermetures immédiates — c'est-à-dire une réduction de risque sans correctif, sans fenêtre et sans négociation.
 
-🖼 **SCHÉMA — Chemin d'attaque type en six étapes.** *Graphe orienté du poste bureautique jusqu'à la console de sauvegarde, chaque arête annotée par ce qui la rend praticable (mot de passe local partagé, session privilégiée, joignabilité réseau).*
-
 ## 11.4 Chemins d'attaque : de la liste au graphe
 
 Une vulnérabilité isolée est rarement l'histoire complète. Une compromission réelle est un **enchaînement** : entrée par un actif exposé, récupération d'identifiants, déplacement vers un actif de plus grande valeur, élévation de privilèges, atteinte de l'objectif.

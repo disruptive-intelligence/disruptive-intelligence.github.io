@@ -205,6 +205,6 @@ Post-mortem blameless sur BLACKOUT, dans l’esprit de l’apprentissage continu
 
 **La leçon transversale** : la défense APT-ready est un **investissement continu** qui doit être fait **avant** l’incident. Pendant la crise, il est trop tard pour construire les capacités — on ne peut que mobiliser ce qui existe. L’opérateur BLACKOUT avait assez de capacités pour détecter, scoper, et éradiquer avec succès. Mais la perfection relative de la réponse n’efface pas la question : combien d’autres opérateurs européens ont des pré-positionnements similaires non détectés, faute de capacités ?
 
-La réponse à cette question est le sujet des années à venir. Ce cours a tenté d’y contribuer.
+Les annexes rassemblent les repères utiles pour revenir sur les acteurs, les campagnes et les hypothèses d’attribution.
 
 -----

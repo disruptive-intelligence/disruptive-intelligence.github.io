@@ -16,7 +16,7 @@ up:
 
 évaluation, scoring et surveillance
 
-*Ce chapitre couvre la gouvernance des tiers — processus d'évaluation, scoring, surveillance continue. Les clauses contractuelles et la dimension juridique sont au Ch.19 pour éviter la redondance.*
+*Ce chapitre couvre la gouvernance des tiers — processus d'évaluation, scoring, surveillance continue. Les clauses contractuelles et la dimension juridique sont au Ch.21 pour éviter la redondance.*
 
 Le risque tiers : les prestataires ont accès aux systèmes et aux données, les compromissions via tiers sont parmi les plus dévastatrices (SolarWinds, Cloud Hopper, incidents via infogérants), et NIS 2 impose explicitement la gestion de la supply chain.
 

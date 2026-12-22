@@ -32,7 +32,7 @@ Quatorze sélecteurs sont opérationnels en OSINT moderne. Les six premiers sont
 
 7. **Domaine et sous-domaine.** WHOIS, DNS, certificats, hébergement.
 8. **Adresse IP.** Géolocalisation, ASN, services exposés, historique.
-9. **Wallet crypto (adresse blockchain).** Explorateurs, clustering, attributions partielles *(renvoi → OSINT Crypto vFULL)*.
+9. **Wallet crypto (adresse blockchain).** Explorateurs, clustering, attributions partielles *(voir [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md))*.
 10. **Document (PDF, image avec métadonnées).** EXIF, propriétés Office, traces de création.
 11. **Organisation (raison sociale, numéro d'enregistrement).** Registres corporate.
 12. **Événement (date, lieu, type).** Sources presse, archives, médias sociaux.

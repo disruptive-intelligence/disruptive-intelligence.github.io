@@ -312,11 +312,8 @@ up:
 
 ---
 
-> Suite et fin dans la **Partie 13 (synthèse transversale)** et les **Annexes**, fournies dans le document complémentaire de ce volume.
-
-
-> Partie 13 : Synthèse transversale · Annexes A à I
+> Parties 13 et 14 · Synthèse transversale et cas d’investigation · Annexes A à J
 >
-> Après avoir *compris, classé, relié, défendu et répondu*, cette dernière partie apprend à **raisonner** : transformer la taxonomie en méthode de pensée. Les annexes sont des outils de référence à garder sous la main.
+> Après avoir *compris, classé, relié, défendu et répondu*, la partie 13 apprend à **raisonner** : transformer la taxonomie en méthode de pensée. Les annexes sont des outils de référence à garder sous la main.
 
 ---

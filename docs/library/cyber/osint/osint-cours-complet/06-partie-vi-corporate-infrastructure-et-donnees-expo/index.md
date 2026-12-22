@@ -9,9 +9,9 @@ up:
 
 > **Ce que cette partie apprend.** Conduire une investigation corporate (sociétés, dirigeants, UBO, structures), exploiter les registres internationaux, traiter les sanctions et adverse media, investiguer l'infrastructure numérique d'une entité (domaines, DNS, certificats, sous-domaines, IP), exploiter les breaches et stealer logs, comprendre le Dark Web en vue opérationnelle.
 >
-> **Ce qu'elle ne couvre pas.** La profondeur FININT (UBO complexes, schémas de blanchiment), la profondeur Crypto, la profondeur Dark Web, la profondeur CTI — toutes traitées dans les cours spécialisés correspondants.
+> **Ce qu'elle ne couvre pas.** Les cours spécialisés approfondissent les investigations financières (UBO complexes, schémas de blanchiment), les cryptoactifs, le dark web et la CTI.
 >
-> **Ce que vous saurez faire après cette partie.** Investiguer une société, identifier les UBO en vue maître, screening sanctions/PEP, cartographier l'infrastructure web d'une cible, exploiter HIBP/DeHashed/IntelX, comprendre le marché stealer logs, situer le dark web dans une enquête OSINT.
+> **Ce que vous saurez faire après cette partie.** Investiguer une société, identifier les UBO dans les grandes lignes, screening sanctions/PEP, cartographier l'infrastructure web d'une cible, exploiter HIBP/DeHashed/IntelX, comprendre le marché stealer logs, situer le dark web dans une enquête OSINT.
 
 -----
 

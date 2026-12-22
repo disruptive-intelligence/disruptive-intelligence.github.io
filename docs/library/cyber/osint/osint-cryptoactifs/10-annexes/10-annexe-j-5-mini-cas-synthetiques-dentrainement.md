@@ -94,7 +94,3 @@ Cinq cas réduits à pratiquer la méthode. Pas de solutions « officielles » �
 > L’écosystème évolue rapidement. La méthodologie de fond (rigueur, calibration, coopération, éthique) reste stable. Les outils, typologies, et patterns spécifiques évoluent.
 > 
 > Bonne investigation.
-
------
-
-**Document complet — OSINT Crypto, Athéna Group, 2026.**

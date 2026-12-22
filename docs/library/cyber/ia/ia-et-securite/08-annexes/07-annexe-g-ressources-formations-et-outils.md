@@ -62,6 +62,6 @@ up:
 
 -----
 
-*Ce cours a été conçu pour être un document de référence opérationnel pour le professionnel de la cybersécurité confronté aux enjeux de l’IA en entreprise. Il reflète l’état de l’art à mi-2026 dans un domaine en évolution rapide — les outils, réglementations et techniques mentionnés doivent être réévalués régulièrement.*
+*Les exemples reflètent les usages de l’IA en entreprise à la mi-2026. Vérifiez les évolutions des outils, des textes réglementaires et des techniques avant de réutiliser les recommandations.*
 
 *Les sources principales incluent les publications ANSSI (recommandations IA générative 2024, synthèse CTI 2026, étude IA pour le SOC 2026, guide ANSSI-BSI assistants de code 2024), les recommandations CNIL (fiches pratiques IA et RGPD 2025), le NIST AI 100-2 (Adversarial Machine Learning, édition 2025), l’OWASP Top 10 for LLM, MITRE ATLAS, et l’ENISA (AI Cybersecurity Challenges).*

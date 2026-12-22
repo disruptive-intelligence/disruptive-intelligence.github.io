@@ -84,7 +84,7 @@ Trois niveaux : **lab minimal** (analyste débutant, missions ponctuelles), **la
 - **Google Earth Pro** (gratuit, riche).
 - **FotoForensics**, **Forensically** (analyses).
 
-**Crypto / blockchain.** *(renvoi → OSINT Crypto vFULL)*
+**Crypto / blockchain.** *(voir [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md))*
 
 **Code & automatisation.**
 

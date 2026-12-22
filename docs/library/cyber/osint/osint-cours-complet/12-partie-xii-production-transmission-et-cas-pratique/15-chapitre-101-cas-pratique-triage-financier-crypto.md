@@ -19,7 +19,7 @@ Un cabinet d'avocats mandate l'analyste pour triage initial sur une affaire impl
 
 **Périmètre.** Triage initial en sources ouvertes pour orienter la suite.
 
-**Bornes.** Pas d'analyse on-chain profonde (renvoi cours OSINT Crypto vFULL si nécessaire).
+**Bornes.** Pas d'analyse on-chain profonde (voir [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md) si nécessaire).
 
 ## 101.3 Étape 2 — Sociétés impliquées
 
@@ -59,7 +59,7 @@ Un cabinet d'avocats mandate l'analyste pour triage initial sur une affaire impl
 - Cross-référence avec adresses sanctionnées.
 - Analyse des bridges utilisés (cross-chain).
 
-**Renvoi.** Cours OSINT Crypto vFULL pour l'expertise approfondie. Recommandation au cabinet d'avocats : faire intervenir cabinet spécialisé crypto forensique.
+**Renvoi.** Cours [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md) pour l'expertise approfondie. Recommandation au cabinet d'avocats : faire intervenir cabinet spécialisé crypto forensique.
 
 ## 101.7 Étape 6 — Production
 
@@ -114,6 +114,6 @@ Le cas typique mobilise OSINT classique ET crypto :
 - Pivots crypto → email/identité via leaks ou KYC d'exchange (judiciaire).
 - Pattern d'ensemble (offshore + crypto + désinformation) en cohérence.
 
-Pour MIRAGE : le compte Binance personnel de Delaunay identifié via stealer log (OSINT classique) ouvre le pivot crypto. La profondeur (clustering on-chain, attribution wallets) renvoie cours OSINT Crypto vFULL.
+Pour MIRAGE : le compte Binance personnel de Delaunay identifié via stealer log (OSINT classique) ouvre le pivot crypto. Le clustering on-chain et l’attribution des wallets sont détaillés dans le cours [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md).
 
 -----

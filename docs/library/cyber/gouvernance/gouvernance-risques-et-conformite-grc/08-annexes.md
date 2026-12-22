@@ -197,10 +197,10 @@ RETEX : [ce qui a fonctionné / échoué / à améliorer]
 | Gouvernance, risques, conformité | **Ce cours (GRC)** | — |
 | Threat intelligence (menaces, acteurs) | **Cours CTI** | GRC (Ch.8 EBIOS RM atelier 2 — sources de risque alimentées par la CTI) |
 | Acteurs APT (profils, campagnes) | **Cours APT** | GRC (Ch.8 — les sources de risque sont les acteurs du cours APT) |
-| Détection SOC (SIEM, investigation) | **Cours SOC** | GRC (Ch.9 — indicateurs SOC dans le dashboard COMEX, Ch.28 convergence) |
-| Incident Response (technique) | **Cours IR** | GRC (Ch.20 gestion incidents vue GRC, Ch.22 gestion de crise) |
-| Forensic numérique | **Cours Forensic** | GRC (Ch.20 — préservation des preuves) |
-| Intelligence économique | **Cours IE** | GRC (Ch.19 sécurité contractuelle, Ch.24 tiers) |
+| Détection SOC (SIEM, investigation) | **Cours SOC** | GRC (Ch.9 — indicateurs SOC dans le dashboard COMEX, Ch.30 convergence) |
+| Incident Response (technique) | **Cours IR** | GRC (Ch.24 gestion incidents vue GRC, Ch.24 gestion de crise) |
+| Forensic numérique | **Cours Forensic** | GRC (Ch.22 — préservation des preuves) |
+| Intelligence économique | **Cours IE** | GRC (Ch.21 sécurité contractuelle, Ch.26 tiers) |
 | Écosystèmes cybercriminels | **Cours Écosystèmes** | GRC (Ch.8 — scénarios ransomware dans l'EBIOS RM) |
 | OSINT | **Cours OSINT** | GRC (Ch.17 — sensibilisation, social engineering) |
 | Windows / AD | **Cours Windows / AD** | GRC (Ch.16 IAM, Ch.18 patching) |
@@ -241,7 +241,7 @@ RETEX : [ce qui a fonctionné / échoué / à améliorer]
 
 > **Note de clôture**
 >
-> Ce cours a été conçu pour former au pilotage de la sécurité par la gouvernance, le risque, et la conformité — le cadre qui donne sens à la technique et qui permet au RSSI de parler le langage de la direction.
+> La gouvernance, l’analyse des risques et la conformité permettent au RSSI de relier les choix techniques aux décisions de la direction.
 >
 > L'opération COMPLIANCE illustre cette ambition : Marine ne déploie pas des outils — elle construit un programme. Elle ne coche pas des cases — elle réduit des risques. Elle ne rédige pas des documents — elle produit des décisions. La PSSI n'est pas un fichier Word — c'est un engagement signé par le DG. L'analyse de risques n'est pas un exercice académique — c'est l'outil qui débloque le budget. L'homologation n'est pas un tampon — c'est la décision formelle d'accepter de vivre avec les risques résiduels.
 >

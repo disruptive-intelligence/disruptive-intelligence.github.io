@@ -54,8 +54,6 @@ C'est le mécanisme le plus important du chapitre. Il explique à lui seul une g
 
 Une correction devient effective **lorsque le code corrigé est réellement chargé et exécuté**. Dans certains cas, l'installation suffit — un binaire lancé à chaque exécution est corrigé immédiatement. Dans beaucoup d'autres, il faut redémarrer le processus, le service, voire le système. Un programme de MCS qui s'arrête à l'étape 9 sans vérifier l'étape 10 laisse donc, dans un nombre de cas non négligeable, du code vulnérable en cours d'exécution.
 
-🖼 **SCHÉMA — Le trajet d'un correctif, de l'amont au chargement effectif.** *Chaîne linéaire à dix étapes, avec l'étape 10 (redémarrage) mise en évidence et la bifurcation « backport » à l'étape 4.*
-
 ### Le *backport* : la notion qui fausse tous les scanners
 
 À l'étape 4, l'éditeur d'un système à support long a deux options. Soit il livre la nouvelle version amont — ce qui risque de casser les applications de ses utilisateurs. Soit il **extrait uniquement le correctif de sécurité et l'applique à la version ancienne** qu'il distribue déjà. Cette seconde option s'appelle le *backport*, et c'est le fonctionnement normal de toutes les distributions à support long.

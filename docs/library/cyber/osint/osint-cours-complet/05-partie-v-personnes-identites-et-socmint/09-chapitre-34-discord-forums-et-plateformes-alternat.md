@@ -88,7 +88,7 @@ Au-delà de 4chan, plusieurs forums hostent des activités borderline ou crimine
 **Approche OSINT.**
 
 - Forums **de surface** : consultation possible, OPSEC stricte.
-- Forums **dark web** : voir Ch.44 (panorama) et Dark Web vFULL pour profondeur.
+- Forums **dark web** : voir Ch.44 (panorama) et [Dark Web](../../../cti/dark-web/index.md) pour approfondir.
 
 ## 34.7 VKontakte (VK)
 

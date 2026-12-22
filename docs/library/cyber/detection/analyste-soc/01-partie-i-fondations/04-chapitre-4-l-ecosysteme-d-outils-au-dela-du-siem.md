@@ -23,7 +23,7 @@ L'EDR (Endpoint Detection and Response) est l'outil le plus important pour l'ana
 
 Le **NDR** (Network Detection and Response — Darktrace, Vectra, Corelight/Zeek) offre une visibilité réseau qui complète l'EDR : détection de beaconing, analyse de trafic chiffré par métadonnées (JA3/JA4, taille des paquets, intervalles), et mouvement latéral réseau.
 
-Le **SOAR** (Security Orchestration, Automation and Response — Cortex XSOAR, Splunk SOAR, TheHive + Cortex, Tines, Shuffle) automatise les actions répétitives : enrichissement d'alerte, création de ticket, blocage d'IoC, isolation d'endpoint. Le SOAR est le multiplicateur d'efficacité du SOC — traité en profondeur au Ch.31.
+Le **SOAR** (Security Orchestration, Automation and Response — Cortex XSOAR, Splunk SOAR, TheHive + Cortex, Tines, Shuffle) automatise les actions répétitives : enrichissement d'alerte, création de ticket, blocage d'IoC, isolation d'endpoint. Le SOAR est le multiplicateur d'efficacité du SOC — traité en profondeur au Ch.33.
 
 L'**UEBA** (User and Entity Behavior Analytics) établit des baselines d'activité normale et détecte les anomalies (connexion à une heure inhabituelle, accès à un volume de données anormal, changement de comportement). Forces : détection d'anomalies sans règle prédéfinie. Limites : beaucoup de FP si la baseline est mal calibrée, courbe d'apprentissage longue, tendance à l'excès d'alertes.
 

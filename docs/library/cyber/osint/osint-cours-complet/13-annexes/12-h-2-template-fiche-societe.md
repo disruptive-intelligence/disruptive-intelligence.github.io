@@ -82,7 +82,7 @@ up:
 
 
 
-#### H.3 — Template fiche compte (réseau social)
+### H.3 — Template fiche compte (réseau social)
 
 ```markdown
 # FICHE COMPTE — [@username sur Plateforme]
@@ -138,7 +138,7 @@ up:
 
 
 
-#### H.4 — Template fiche domaine / infrastructure
+### H.4 — Template fiche domaine / infrastructure
 
 ```markdown
 # FICHE DOMAINE — [domain.tld]
@@ -203,7 +203,7 @@ up:
 
 
 
-#### H.5 — Template fiche contenu (image / vidéo / document)
+### H.5 — Template fiche contenu (image / vidéo / document)
 
 ```markdown
 # FICHE CONTENU — [titre / description]
@@ -262,7 +262,7 @@ up:
 
 
 
-#### H.6 — Template fiche événement
+### H.6 — Template fiche événement
 
 ```markdown
 # FICHE ÉVÉNEMENT — [description courte]
@@ -297,7 +297,7 @@ up:
 
 
 
-#### H.7 — Template fiche lieu
+### H.7 — Template fiche lieu
 
 ```markdown
 # FICHE LIEU — [adresse / coordonnées]
@@ -335,7 +335,7 @@ up:
 
 
 
-#### H.8 — Discipline de templates
+### H.8 — Discipline de templates
 
 **Constance.** Une fois adopté, le template est utilisé pour TOUTES les fiches de ce type. Cohérence permet exploitation systématique.
 
@@ -350,12 +350,12 @@ up:
 -----
 
 
-### ANNEXE I — Matrice piste / indice / fait / preuve
+## ANNEXE I — Matrice piste / indice / fait / preuve
 
 Cette annexe formalise la **gradation** des éléments collectés dans une enquête OSINT, depuis l'orientation la plus vague jusqu'à la preuve à valeur judiciaire potentielle. Elle complète Ch.4 (épistémologie) et Ch.84 (Admiralty).
 
 
-#### I.1 — Quatre niveaux
+### I.1 — Quatre niveaux
 
 **Piste.** Élément vague d'orientation, indication non encore confirmée par sources fiables. Ne soutient pas une conclusion. Sert à orienter la recherche.
 
@@ -374,7 +374,7 @@ Cette annexe formalise la **gradation** des éléments collectés dans une enqu�
 *Exemple.* « Document archivé sous référence MIRAGE/P-014, signé électroniquement PAdES-LT, horodatage eIDAS qualifié, hash SHA-256 publié, intégrité vérifiée 2 fois entre collecte et présentation. »
 
 
-#### I.2 — Tableau de gradation
+### I.2 — Tableau de gradation
 
 | Niveau | Source typique | Cotation min Admiralty | Cotation min WEP | Usage |
 |---|---|---|---|---|
@@ -384,7 +384,7 @@ Cette annexe formalise la **gradation** des éléments collectés dans une enqu�
 | Preuve | Fait + chain custody | A1 + standards judiciaires | Quasi-certain | Usage judiciaire |
 
 
-#### I.3 — Implications méthodologiques
+### I.3 — Implications méthodologiques
 
 **Discipline.** Chaque élément du dossier est **classé** à l'un de ces quatre niveaux. Le rapport mentionne le niveau.
 
@@ -400,7 +400,7 @@ Cette annexe formalise la **gradation** des éléments collectés dans une enqu�
 - Pour preuve : « Élément documenté en pièce annexée [ref], chain of custody validée. »
 
 
-#### I.4 — Évolution d'un élément
+### I.4 — Évolution d'un élément
 
 Un élément peut **évoluer** dans la gradation au fil de l'enquête :
 
@@ -415,21 +415,21 @@ Un élément peut **évoluer** dans la gradation au fil de l'enquête :
 **Jour 20 (preuve, après workflow judiciaire).** « Pièce MIRAGE/E-002, capture Hunchly archive HTML intégrale, hash SHA-256 [X], horodatage eIDAS qualifié [Y], signature PAdES-LT. »
 
 
-#### I.5 — Cas particulier — stealer logs et leaks
+### I.5 — Cas particulier — stealer logs et leaks
 
 **Stealer logs / leaks ICIJ** : statut **indice** par défaut, car la chain of custody amont est compromise (origine criminelle / journalistique). Ne peut typiquement pas accéder à statut « preuve judiciaire » sans validation par expertise indépendante ou réquisition.
 
 **Implication.** Citation pour orientation, pas pour conclusion. Expertise complémentaire requise pour usage judiciaire.
 
 
-#### I.6 — Cas particulier — contenus IA
+### I.6 — Cas particulier — contenus IA
 
 **Contenus IA-generated** (deepfake, fausses photos, voice cloning) : leur authenticité a été niée — c'est un **fait technique** (B2 typiquement, multi-outils convergents).
 
 Mais leur attribution au commanditaire est typiquement **indice** (cohérence motivationnelle, temporelle, sans lien démonstrable en source ouverte).
 
 
-#### I.7 — Synthèse
+### I.7 — Synthèse
 
 Cette matrice donne le **vocabulaire et la discipline** pour parler de la qualité épistémologique des éléments. Elle est l'un des piliers de la cotation rigoureuse.
 
@@ -438,12 +438,12 @@ Cette matrice donne le **vocabulaire et la discipline** pour parler de la qualit
 -----
 
 
-### ANNEXE J — Cotation Admiralty et niveaux de confiance WEP (synthèse rapide)
+## ANNEXE J — Cotation Admiralty et niveaux de confiance WEP (synthèse rapide)
 
 Annexe de référence rapide pour la cotation. Détails en Ch.84 et Ch.85.
 
 
-#### J.1 — Cotation Admiralty (synthèse)
+### J.1 — Cotation Admiralty (synthèse)
 
 **Fiabilité de la source (lettre).**
 
@@ -476,7 +476,7 @@ Annexe de référence rapide pour la cotation. Détails en Ch.84 et Ch.85.
 - **F6** : « Information non évaluable », souvent associée à rumeur ou source inconnue.
 
 
-#### J.2 — Niveaux de confiance WEP (synthèse)
+### J.2 — Niveaux de confiance WEP (synthèse)
 
 **Échelle.**
 
@@ -504,7 +504,7 @@ Annexe de référence rapide pour la cotation. Détails en Ch.84 et Ch.85.
 Les faits sont en A1/B2 ; la conclusion est « probable » (probabilité estimée 55-80 %).
 
 
-#### J.3 — Pièges fréquents
+### J.3 — Pièges fréquents
 
 **Confondre cotation fait et cotation conclusion.** Un fait A1 ne donne pas une conclusion « quasi-certaine » automatiquement. Il faut **plusieurs faits convergents et indépendants** pour atteindre quasi-certitude.
 
@@ -515,7 +515,7 @@ Les faits sont en A1/B2 ; la conclusion est « probable » (probabilité estimé
 **Sous-cotation.** Par excès de prudence, sous-coter. Le vocabulaire calibré WEP doit refléter la réalité de l'évidence, ni plus ni moins.
 
 
-#### J.4 — Cotation et publication
+### J.4 — Cotation et publication
 
 **Dans le rapport.**
 
@@ -527,7 +527,7 @@ Les faits sont en A1/B2 ; la conclusion est « probable » (probabilité estimé
 | « Il est probable que... (probable, niveau de confiance) » | Conclusion explicite |
 
 
-#### J.5 — Tableau de référence rapide
+### J.5 — Tableau de référence rapide
 
 | Situation | Cotation typique |
 |---|---|
@@ -544,19 +544,19 @@ Les faits sont en A1/B2 ; la conclusion est « probable » (probabilité estimé
 | LLM cloud sans vérification | F6 (jamais cotable) |
 
 
-#### J.6 — Discipline finale
+### J.6 — Discipline finale
 
 > **Règle d'or.** Chaque fait coté Admiralty. Chaque conclusion WEP. Pas d'exception. Pas de surenchère. Pas de timidité.
 
 -----
 
 
-### ANNEXE K — Workflow OSINT en 10 étapes
+## ANNEXE K — Workflow OSINT en 10 étapes
 
 Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référence rapide pour aide-mémoire.
 
 
-#### K.1 — Étape 1 : Cadrage
+### K.1 — Étape 1 : Cadrage
 
 **Action.** Définir mandat, périmètre, IR, bornes, OPSEC, livrables, durée.
 
@@ -565,7 +565,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 **Référence cours.** Ch.12.
 
 
-#### K.2 — Étape 2 : Cartographie des sources
+### K.2 — Étape 2 : Cartographie des sources
 
 **Action.** Identifier les sources prioritaires par IR. Vérifier accès, droits, coûts.
 
@@ -574,7 +574,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 **Référence cours.** Ch.13.
 
 
-#### K.3 — Étape 3 : Préparation OPSEC
+### K.3 — Étape 3 : Préparation OPSEC
 
 **Action.** Configurer environnement d'investigation (VPN, navigateurs, comptes, captures, chiffrement). Vérifier maturité avatars.
 
@@ -583,7 +583,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 **Référence cours.** Ch.10, Ch.11.
 
 
-#### K.4 — Étape 4 : Collecte structurée
+### K.4 — Étape 4 : Collecte structurée
 
 **Action.** Investigation systématique IR par IR. Captures, journal d'investigation rigoureux. Hashes systématiques.
 
@@ -592,7 +592,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 **Référence cours.** Ch.14, Ch.15.
 
 
-#### K.5 — Étape 5 : Vérification et cotation
+### K.5 — Étape 5 : Vérification et cotation
 
 **Action.** Pour chaque élément, vérification source primaire (Retrieve-Store-Cite si LLM), cotation Admiralty.
 
@@ -601,7 +601,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 **Référence cours.** Ch.57, Ch.84.
 
 
-#### K.6 — Étape 6 : Structuration
+### K.6 — Étape 6 : Structuration
 
 **Action.** Construction de fiches entités, timeline, graphe d'enquête. Entity resolution.
 
@@ -610,7 +610,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 **Référence cours.** Ch.66, Ch.82, Ch.83.
 
 
-#### K.7 — Étape 7 : Analyse structurée
+### K.7 — Étape 7 : Analyse structurée
 
 **Action.** ACH sur IR principales. Devil's advocate. Anti-biais. Identification convergences et incohérences.
 
@@ -619,7 +619,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 **Référence cours.** Ch.79, Ch.80, Ch.81.
 
 
-#### K.8 — Étape 8 : Cotation finale et formulation
+### K.8 — Étape 8 : Cotation finale et formulation
 
 **Action.** Pour chaque conclusion, niveau de confiance WEP. Formulation calibrée.
 
@@ -628,7 +628,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 **Référence cours.** Ch.85, Ch.86.
 
 
-#### K.9 — Étape 9 : Production du livrable
+### K.9 — Étape 9 : Production du livrable
 
 **Action.** Rédaction rapport selon format (note courte, rapport complet, judiciaire). BLUF, structure, annexes. Hashage, signature électronique, horodatage.
 
@@ -637,7 +637,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 **Référence cours.** Ch.87, Ch.88, Ch.90.
 
 
-#### K.10 — Étape 10 : Diffusion et clôture
+### K.10 — Étape 10 : Diffusion et clôture
 
 **Action.** Diffusion sécurisée (TLP, chiffrement, watermark). Confirmation réception. Archivage chiffré. Veille post-rapport si applicable. Debriefing méthodologique. Purge programmée.
 
@@ -646,7 +646,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 **Référence cours.** Ch.91, Ch.92.
 
 
-#### K.11 — Boucles et itérations
+### K.11 — Boucles et itérations
 
 Ce workflow est **idéalisé**. En pratique :
 
@@ -655,7 +655,7 @@ Ce workflow est **idéalisé**. En pratique :
 - La gestion des changements de cadrage doit être documentée explicitement.
 
 
-#### K.12 — Adaptation au contexte
+### K.12 — Adaptation au contexte
 
 **Note courte d'1 heure.** Étapes 1, 4, 5, 8, 9 réduites au minimum. Pas de graphe ni d'ACH formel.
 
@@ -666,7 +666,7 @@ Ce workflow est **idéalisé**. En pratique :
 **Enquête longue (3-6 mois).** Toutes étapes développées plusieurs cycles. Capitalisation continue.
 
 
-#### K.13 — Synthèse — discipline du workflow
+### K.13 — Synthèse — discipline du workflow
 
 Le workflow ne **remplace pas** le jugement de l'analyste. Il structure le travail pour ne rien oublier et garantir la qualité. Discipline = pas zapper d'étape, pas chercher de raccourci sous pression.
 
@@ -675,12 +675,12 @@ Le workflow ne **remplace pas** le jugement de l'analyste. Il structure le trava
 -----
 
 
-### ANNEXE L — Modèles de livrables (gabarits)
+## ANNEXE L — Modèles de livrables (gabarits)
 
 Gabarits formatés pour les principaux livrables OSINT. À adapter selon contexte. Compléments aux Ch.87-90.
 
 
-#### L.1 — Gabarit note courte (1 page)
+### L.1 — Gabarit note courte (1 page)
 
 ```
 [LOGO ou EN-TÊTE CABINET]
@@ -733,7 +733,7 @@ Horodatage : [YYYY-MM-DD HH:MM, eIDAS qualifié]
 
 
 
-#### L.2 — Gabarit executive summary (2 pages)
+### L.2 — Gabarit executive summary (2 pages)
 
 ```
 EXECUTIVE SUMMARY — [TITRE DU DOSSIER]
@@ -786,7 +786,7 @@ approfondissement.
 
 
 
-#### L.3 — Gabarit fiche briefing oral (slide format)
+### L.3 — Gabarit fiche briefing oral (slide format)
 
 ```
 SLIDE 1 — Titre
@@ -825,7 +825,7 @@ SLIDE 11 — Questions / discussion
 **Durée standard.** 15-20 min présentation + 10 min questions.
 
 
-#### L.4 — Gabarit note d'alerte CTI
+### L.4 — Gabarit note d'alerte CTI
 
 ```
 NOTE D'ALERTE CTI
@@ -897,7 +897,7 @@ Distribution : [TLP:GREEN — partage communauté MISP autorisé]
 
 
 
-#### L.5 — Gabarit rapport pour magistrat
+### L.5 — Gabarit rapport pour magistrat
 
 Format renforcé Ch.90. Spécificités :
 
@@ -910,7 +910,7 @@ Format renforcé Ch.90. Spécificités :
 - Signature PAdES-LT, horodatage eIDAS qualifié.
 
 
-#### L.6 — Gabarit note d'update veille
+### L.6 — Gabarit note d'update veille
 
 ```
 UPDATE VEILLE — [Cible]
@@ -943,7 +943,7 @@ Points de vigilance : [...]
 
 
 
-#### L.7 — Discipline éditoriale
+### L.7 — Discipline éditoriale
 
 **Cohérence visuelle.** Même mise en page entre rapports d'un cabinet. Charte graphique.
 
@@ -958,19 +958,19 @@ Points de vigilance : [...]
 **Glossaire.** Pour rapports techniques avec public non-expert.
 
 
-#### L.8 — Synthèse
+### L.8 — Synthèse
 
 Ces gabarits sont **modulaires**. Adapter selon contexte. La cohérence éditoriale est la signature du cabinet.
 
 -----
 
 
-### ANNEXE M — Templates graphes et timelines
+## ANNEXE M — Templates graphes et timelines
 
 Modèles de représentation visuelle pour graphes d'enquête et timelines. Cohérent avec Ch.83.
 
 
-#### M.1 — Graphe d'enquête : conventions
+### M.1 — Graphe d'enquête : conventions
 
 **Types de nœuds (avec couleurs / formes recommandées).**
 
@@ -1007,7 +1007,7 @@ Modèles de représentation visuelle pour graphes d'enquête et timelines. Cohé
 - Trait pointillé : lien suggéré (D-E).
 
 
-#### M.2 — Graphe d'enquête MIRAGE : illustration
+### M.2 — Graphe d'enquête MIRAGE : illustration
 
 Structure :
 
@@ -1031,7 +1031,7 @@ Arêtes principales :
 - Berthier ← (cible) ← cluster désinformation.
 
 
-#### M.3 — Outils de production graphes
+### M.3 — Outils de production graphes
 
 **Maltego (commercial / Casefile gratuit).** Le standard professionnel. Pivots intégrés, exports propres.
 
@@ -1048,7 +1048,7 @@ Arêtes principales :
 **Visualisations web : D3.js, Cytoscape.js, vis.js.** Pour intégration interactive.
 
 
-#### M.4 — Bonnes pratiques graphe
+### M.4 — Bonnes pratiques graphe
 
 **Lisibilité avant tout.** Un graphe de 500 nœuds bruts est illisible. Plusieurs vues :
 
@@ -1069,7 +1069,7 @@ Arêtes principales :
 **Pour le rapport.** Export propre, légende explicite, références aux fiches.
 
 
-#### M.5 — Timeline : conventions
+### M.5 — Timeline : conventions
 
 **Axes.**
 
@@ -1091,7 +1091,7 @@ Arêtes principales :
 **Annotations.** Texte court, lisible.
 
 
-#### M.6 — Timeline MIRAGE simplifiée
+### M.6 — Timeline MIRAGE simplifiée
 
 ```
 2019-06  TechnoVert : embauche Delaunay DAF
@@ -1130,7 +1130,7 @@ Arêtes principales :
 
 
 
-#### M.7 — Outils timeline
+### M.7 — Outils timeline
 
 **Timeline Explorer (Eric Zimmerman, gratuit).** Standard forensique.
 
@@ -1143,7 +1143,7 @@ Arêtes principales :
 **Plotly Python / R.** Pour intégration scripted.
 
 
-#### M.8 — Synthèse — visualisations
+### M.8 — Synthèse — visualisations
 
 **Graphe + Timeline = vue 360°.** Le graphe répond « qui avec qui ». La timeline répond « quand et dans quel ordre ». Le croisement révèle les patterns dynamiques.
 
@@ -1152,12 +1152,12 @@ Arêtes principales :
 -----
 
 
-### ANNEXE N — Catalogue IA / agentic OSINT 2026
+## ANNEXE N — Catalogue IA / agentic OSINT 2026
 
 Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT en 2026, compléments aux Ch.60-69.
 
 
-#### N.1 — LLMs commerciaux cloud
+### N.1 — LLMs commerciaux cloud
 
 **Claude (Anthropic).** Gammes Opus, Sonnet et Haiku, du plus puissant au plus rapide. Forces : raisonnement structuré, capacités d'instruction precise, multimodal (texte + image), sécurité. Usages OSINT : analyse de corpus, extraction d'entités, raisonnement ACH-style, vérification de cohérence. Tarification : freemium / abonnement / API. Niveau OPSEC : standard cloud (sensible à enquêtes confidentielles).
 
@@ -1168,7 +1168,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 **Mistral.** Européen. Open source partial. Mistral Large compétitif. Standard pour souveraineté EU.
 
 
-#### N.2 — LLMs locaux open source
+### N.2 — LLMs locaux open source
 
 **Llama 3.3 / Llama 4 (Meta).** Référence open source 2026. Performances ~Claude 2023.
 
@@ -1190,7 +1190,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 - **Llama.cpp** : low-level efficient.
 
 
-#### N.3 — LLMs multimodaux (vision)
+### N.3 — LLMs multimodaux (vision)
 
 **GPT (OpenAI).** Standard mature multimodal.
 
@@ -1203,7 +1203,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 **Qwen-VL (open source).** Alternative multilingue.
 
 
-#### N.4 — Agents et frameworks
+### N.4 — Agents et frameworks
 
 **LangChain.** Framework standard pour agents (Python, JS).
 
@@ -1218,7 +1218,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 **LlamaIndex.** RAG et knowledge graphs avec LLMs.
 
 
-#### N.5 — Outils spécifiques OSINT IA
+### N.5 — Outils spécifiques OSINT IA
 
 **Géolocalisation.**
 
@@ -1257,7 +1257,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 - **DeepL** : traduction.
 
 
-#### N.6 — Outils ASM agentic
+### N.6 — Outils ASM agentic
 
 **Bitsight, RiskIQ, SecurityScorecard.** Standards enterprise.
 
@@ -1266,7 +1266,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 **Palo Alto Cortex Xpanse.** Enterprise ASM.
 
 
-#### N.7 — Outils CTI agentic
+### N.7 — Outils CTI agentic
 
 **Recorded Future.** Référence standard CTI institutionnelle. AI-augmented.
 
@@ -1279,7 +1279,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 **Searchlight Cyber, DarkOwl, Flare.** Deep web monitoring.
 
 
-#### N.8 — Outils SOCMINT agentic
+### N.8 — Outils SOCMINT agentic
 
 **Brandwatch, Talkwalker, Meltwater.** Enterprise SOCMINT.
 
@@ -1292,7 +1292,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 **ShadowDragon.** OSINT enterprise.
 
 
-#### N.9 — Outils due diligence agentic
+### N.9 — Outils due diligence agentic
 
 **Sayari.** OSINT moderne avec IA, fort sur opacité.
 
@@ -1303,7 +1303,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 **OpenSanctions.** Gratuit, alimente l'écosystème.
 
 
-#### N.10 — Knowledge graphs et IA
+### N.10 — Knowledge graphs et IA
 
 **Apache Jena, Neo4j Community.** Pour déploiement local.
 
@@ -1312,7 +1312,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 **Microsoft GraphRAG.** Standard 2024-2026.
 
 
-#### N.11 — Évaluation et benchmarking
+### N.11 — Évaluation et benchmarking
 
 **Pour comparer LLMs.**
 
@@ -1323,7 +1323,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 **Pour évaluation spécifique OSINT.** Pas de benchmark standardisé en 2026. Évaluation au cas par cas.
 
 
-#### N.12 — Stratégie de choix d'outils
+### N.12 — Stratégie de choix d'outils
 
 **Pour budget limité (analyste indépendant).**
 
@@ -1347,7 +1347,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 - Capacités CTI / OSINT / ASM intégrées.
 
 
-#### N.13 — Évolution rapide
+### N.13 — Évolution rapide
 
 L'écosystème évolue **mensuellement**. Veille trimestrielle minimum :
 
@@ -1364,7 +1364,7 @@ L'écosystème évolue **mensuellement**. Veille trimestrielle minimum :
 - Twitter/X de chercheurs et praticiens.
 
 
-#### N.14 — Synthèse — discipline IA
+### N.14 — Synthèse — discipline IA
 
 L'analyste 2026 :
 
@@ -1379,184 +1379,17 @@ L'analyste 2026 :
 -----
 
 
-### ANNEXE O — Mapping de la bibliothèque OSINT 2026
+## ANNEXE O — Parcours et références de la bibliothèque OSINT
 
-Cette annexe finale présente la **vue d'ensemble de la bibliothèque OSINT 2026** dont le présent cours fait partie, en clarifiant les liens entre cours et les usages recommandés.
 
+### O.1 — Choisir un cours
 
-#### O.1 — Architecture de la bibliothèque
+La rubrique OSINT réunit six notes, dont ce cours. Le choix dépend de la question à traiter.
 
-La bibliothèque se compose de **5 cours principaux** :
+- Pour réviser les étapes d’une investigation, consulter [OSINT — synthèse](../../osint-synthese/index.md).
+- Pour étudier les registres, les bénéficiaires effectifs et les flux financiers, lire [FININT — investigation financière](../../finint-investigation-financiere/index.md).
+- Pour suivre les transactions sur une blockchain et examiner les limites de l’attribution, lire [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md).
+- Pour automatiser une collecte et traiter ses résultats, voir [Python pour l'OSINT et le scraping](../../python-pour-l-osint-et-le-scraping/index.md).
+- Pour situer les interactions humaines et leurs limites, voir [HUMINT & social engineering](../../humint-social-engineering/index.md).
 
-1. **OSINT Mastery vFULL 2026** (présent cours). Cours maître. 103 chapitres, 15 annexes. Couvre l'ensemble de la discipline OSINT en vue maître.
-
-2. **OSINT Crypto vFULL.** Cours spécialisé sur l'investigation crypto-actifs et blockchain. Profondeur sur clustering, attribution, mixers, bridges, cashout, NFTs forensique, DeFi, sanctions crypto, IA on-chain.
-
-3. **Dark Web vFULL.** Cours spécialisé sur le Dark Web et DARKINT. Profondeur sur architecture Tor / I2P / Freenet, marketplaces, forums clandestins, leak sites ransomware, méthodologies LEA, IA criminelle.
-
-4. **FININT Investigation Financière vFULL.** Cours spécialisé sur le renseignement financier. Profondeur sur UBO complexes, schémas de blanchiment, AML/CFT, asset recovery, comptabilité forensique, KYC/KYB approfondi, CSDDD.
-
-5. **OSINT Synthèse.** Cours bref de synthèse. Vue très condensée pour révision rapide.
-
-
-#### O.2 — Documents complémentaires
-
-**OSINT Bible 2026 (.txt).** Compilation extensive de notes, références, ressources. Non structurée comme cours mais riche en pointeurs.
-
-**Documents académiques et professionnels.**
-
-- IntelTechniques OSINT (11/2025) — Michael Bazzell.
-- 25 articles D. Mider.
-- OSINT mini-guide 2026.
-- Art of Open Source Intelligence (D. Bazzell).
-- OSINT report final.
-- OSINT practical guide 1.
-- Présentation OSINT novembre 2026.
-- Articles RGPD et OSINT.
-- Allan Deneuville — OSINT Publictionnaire.
-- Cart Thibault TB 2025.
-- LJI Recherche — révolution numérique OSINT et guerre du renseignement (Romain D, Juliet P, 05/2025).
-- GIJN Citizens Investigation Guide.
-
-Ces documents enrichissent les références théoriques et historiques.
-
-
-#### O.3 — Parcours recommandés
-
-**Pour débutant en OSINT.**
-
-- Démarrer par **OSINT Synthèse** (vue très rapide).
-- Approfondir avec **OSINT Mastery vFULL 2026** (cours maître).
-- Spécialiser ensuite selon besoins (Crypto / Dark Web / FININT).
-
-**Pour praticien intermédiaire.**
-
-- Direct sur **OSINT Mastery vFULL 2026** Parties I-V (rappels et calibration 2026).
-- Approfondissement Parties VII-XII selon zones de progression.
-- Spécialisation par cours dédié.
-
-**Pour praticien senior.**
-
-- **OSINT Mastery vFULL 2026** sélectivement : Partie VIII (deepfakes 2026), Partie IX (IA et agents), Partie X (passerelles), Partie XI (cotation 2026).
-- Cours spécialisés selon spécialité.
-- Documents complémentaires académiques pour réflexion.
-
-
-#### O.4 — Lien entre cours et présent master
-
-| Sujet | Master | Cours spécialisé |
-|---|---|---|
-| Investigation personne | Couverture complète Ch.26-35 | — |
-| Investigation corporate | Vue maître Ch.36-41 | FININT pour profondeur |
-| Infrastructure web | Couverture complète Ch.39-41 | — |
-| FININT financier | Vue maître Ch.70-71 | **FININT vFULL** |
-| Crypto | Vue maître Ch.72 | **OSINT Crypto vFULL** |
-| Dark Web | Vue maître Ch.44 | **Dark Web vFULL** |
-| CTI | Vue maître Ch.74-75 | (cours CTI dédié, à venir) |
-| Désinformation | Couverture complète Ch.35, 76 | — |
-| Deepfakes / Provenance | Couverture complète Ch.53-59 | — |
-| IA et agents | Couverture complète Ch.60-69 | — |
-| GEOINT | Couverture complète Ch.45-52 | — |
-| Production / Rapports | Couverture complète Ch.87-92 | — |
-
-
-#### O.5 — Capitalisation et mise à jour
-
-**Politique de mise à jour.** L'écosystème OSINT évolue rapidement. Les cours sont **datés** (vFULL 2026 signifie cohérence au moment de la production, mai 2026).
-
-**Révisions prévues.**
-
-- Mises à jour trimestrielles sur outils en tableaux récap.
-- Mises à jour majeures annuelles sur méthodologie.
-
-**Veille des évolutions.**
-
-- Suivi des publications Bellingcat, OCCRP, EU DisinfoLab, VIGINUM, Stanford SIO.
-- Conférences (OSMOSIS, OSINT Day, NICAR).
-- Communautés (Discord OSINT, Reddit /r/OSINT, Twitter/X OSINT).
-
-
-#### O.6 — Articulation pédagogique
-
-**Logique du master.** Couvrir l'ensemble de la discipline OSINT avec assez de profondeur pour autonomie complète sur les enquêtes standards, et signaler explicitement les seuils d'escalade vers cours spécialisés ou expertise externe.
-
-**Logique des cours spécialisés.** Approfondir un domaine particulier au-delà de ce que le master peut traiter (sous peine d'exploser en volume).
-
-**Logique de l'écosystème.** L'analyste OSINT 2026 maîtrise le **master**, se spécialise via **1-2 cours spécialisés** selon son métier, et **coopère** avec experts pour le reste.
-
-
-#### O.7 — Évolution prévisionnelle
-
-**Cours à venir (potentiels).**
-
-- OSINT CTI vFULL : approfondissement cyber threat intelligence.
-- OSINT Géopolitique vFULL : approfondissement renseignement géopolitique et conflits.
-- OSINT Compliance vFULL : approfondissement KYC/KYB/CSDDD.
-- OSINT Forensique vFULL : approfondissement preuve numérique et expertise.
-
-**Évolutions du master 2026.** Les versions ultérieures intégreront :
-
-- Évolutions IA (modèles plus puissants, nouveaux types de contenus synthétiques).
-- Évolutions réglementaires (compléments AI Act, nouvelles directives UE).
-- Évolutions plateformes (restrictions / ouvertures).
-- Nouveaux outils émergents.
-
-
-#### O.8 — Recommandations d'usage
-
-**Comme manuel de référence.** À consulter au quotidien selon besoin (annexes en particulier).
-
-**Comme support de formation.** Apprenants suivent le parcours en 6-12 semaines.
-
-**Comme socle pédagogique d'équipe.** Cabinet adopte le master comme référence commune, déclinée par fiches méthodologiques internes.
-
-**Comme outil de revue.** Pour audit interne d'une enquête (« a-t-on suivi le workflow ? »).
-
-
-#### O.9 — Communauté et contribution
-
-L'OSINT mature 2026 est une discipline **collaborative**.
-
-**Communautés à suivre.**
-
-- Bellingcat (training, articles).
-- OCCRP (méthodologies, leaks).
-- EU DisinfoLab (CIB).
-- VIGINUM (FR, ingérences).
-- Stanford Internet Observatory (académique).
-- Recorded Future (CTI commercial).
-- Trace Labs (missing persons OSINT).
-- ProPublica (journalisme data).
-- ICIJ (leaks investigations).
-
-**Contribution.**
-
-- Publication d'articles (médias, conférences).
-- Partage de méthodologies (avec déontologie).
-- Mentorat de débutants.
-- Contribution à projets open source (outils, datasets).
-
-
-#### O.10 — Mot final de la bibliothèque
-
-> **Principe.** La bibliothèque OSINT 2026 est conçue comme un **écosystème cohérent** : master pour vue d'ensemble, cours spécialisés pour profondeur, documents complémentaires pour réflexion. L'analyste navigue cet écosystème selon ses besoins. Aucun cours n'est complet seul ; tous ensemble forment une discipline mature.
->
-> L'OSINT 2026 est plus exigeante que jamais (cadre légal renforcé, contenus synthétiques omniprésents, restrictions plateformes, sophistication adverse). Mais elle est aussi plus puissante (outils IA, knowledge graphs, agents, infrastructure de partage).
->
-> Cet équilibre demande **discipline méthodologique stricte**, **éthique rigoureuse**, **veille continue**, **collaboration** entre praticiens. Le master en pose les fondations. Le métier en révèle la profondeur. La vie professionnelle en révèle la dimension humaine — au service de la justice, de la transparence, de la sécurité, sans jamais oublier la dignité des personnes.
-
------
-
-
-## FIN DU COURS
-
-> **OSINT Mastery vFULL 2026** — version exhaustive
->
-> 103 chapitres répartis en 12 parties.
-> 15 annexes complémentaires.
-> Fil rouge MIRAGE en 21 épisodes intégrés.
-> 11 cas pratiques + 1 exercice final.
->
-> Conçu en mai 2026 comme cours maître de la bibliothèque OSINT. À utiliser de façon autonome ou en articulation avec les cours spécialisés (OSINT Crypto vFULL, Dark Web vFULL, FININT Investigation Financière vFULL) et la synthèse rapide (OSINT Synthèse).
->
-> Discipline. Calibration. Éthique. Veille. Collaboration. — Les cinq piliers de l'analyste OSINT 2026.
+La rubrique CTI et renseignement complète ce parcours avec [Dark Web](../../../cti/dark-web/index.md) et [CTI — les fondamentaux](../../../cti/cti-les-fondamentaux/index.md).

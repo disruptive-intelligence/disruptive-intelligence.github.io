@@ -81,7 +81,7 @@ Glossaire des termes essentiels mobilisés dans le cours. Sélection volontairem
 
 **CTI** — Cyber Threat Intelligence. Discipline de renseignement sur menaces cyber : acteurs (APT), infrastructures, TTPs, IOCs. Ch.74.
 
-**DARKINT** — Dark Web Intelligence. Sous-discipline OSINT consacrée aux espaces accessibles via réseaux anonymisés (Tor, I2P, Freenet). Cours dédié Dark Web vFULL. Ch.44.
+**DARKINT** — Dark Web Intelligence. Sous-discipline OSINT consacrée aux espaces accessibles via réseaux anonymisés (Tor, I2P, Freenet). Voir le chapitre 44 du cours OSINT et la note « Dark Web ».
 
 **Dark fleet** — Flotte maritime opérant en contournement des sanctions. Typiquement pétroliers russes ou iraniens post-2022. AIS éteint, pavillons opaques. Ch.52.
 
@@ -127,7 +127,7 @@ Glossaire des termes essentiels mobilisés dans le cours. Sélection volontairem
 
 **Fact-checking** — Discipline journalistique de vérification d'affirmations publiques. Convergence avec OSINT en 2026. Acteurs : AFP Factuel, FactCheck.org, Snopes, Les Décodeurs, IFCN. Ch.58.
 
-**FININT** — Financial Intelligence. Discipline de renseignement financier : patrimoine, flux, blanchiment, UBO complexes. Cours dédié dans la bibliothèque (FININT vFULL). Ch.70.
+**FININT** — Financial Intelligence. Discipline de renseignement financier : patrimoine, flux, blanchiment, UBO complexes. Voir le chapitre 70 du cours OSINT et la note « FININT — investigation financière ».
 
 **Flightradar24** — Plateforme publique de suivi aérien via ADS-B. Filtre certains aéronefs militaires et privés. Alternative non filtrée : ADS-B Exchange. Ch.52.
 

@@ -564,7 +564,7 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 | Labellisation | Walletexplorer.com, OXT |
 | Sanctions | OFAC SDN, Chainalysis Sanctions |
 | Multi-chain | DeBank, Zerion |
-| Approfondissement | Renvoi OSINT Crypto vFULL |
+| Approfondissement | Renvoi [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md) |
 
 
 ### D.13 — Sélecteur : navire (nom ou IMO)

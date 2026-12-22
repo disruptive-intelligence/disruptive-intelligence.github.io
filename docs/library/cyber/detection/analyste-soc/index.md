@@ -2,12 +2,12 @@
 title: Analyste SOC
 source: Cyber/06 Détection & réponse/Détection & SOC/Analyste SOC.md
 format: cours
-revue: '2026-10-06'
+revue: '2026-12-22'
 ---
 
 *Détecter • Investiguer • Répondre • Construire*
 
-**Cours complet — 38 chapitres • 8 parties • 7 annexes**
+**Cours complet — 40 chapitres • 8 parties • 7 annexes**
 
 *Logging • SIEM • Detection Engineering • Investigation • Threat Hunting • Réponse opérationnelle*
 
@@ -15,7 +15,7 @@ revue: '2026-10-06'
 
 ## Fil rouge : Opération FALCONWATCH
 
-> **Contexte narratif — ce fil rouge traverse les 34 premiers chapitres et se conclut au Ch.35.**
+> **Contexte narratif — ce fil rouge traverse les 36 premiers chapitres et se conclut au Ch.37.**
 >
 > **Karim Belkacem**, analyste SOC L2 chez **CyberShield** — MSSP français, SOC 24/7, 40 analystes, 120 clients ETI et grands groupes — travaille le shift du matin (6h-14h) quand une alerte critique remonte sur le tenant d'un client majeur : **Norexia**, groupe industriel français spécialisé en chimie fine, 3 200 collaborateurs, 4 sites en France et Belgique, classé OIV sur 2 sites de production.
 >

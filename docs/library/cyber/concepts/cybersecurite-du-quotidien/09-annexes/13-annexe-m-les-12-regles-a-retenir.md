@@ -51,7 +51,7 @@ Numéro d'opposition SIM, numéro d'opposition bancaire, email de récupération
 
 > **Note de clôture**
 >
-> Ce cours a été conçu pour enseigner la cybersécurité du quotidien comme une discipline de vigilance pratique — pas une collection d'astuces, pas un catalogue de menaces, pas un cours technique déguisé en sensibilisation.
+> Un bon réflexe de sécurité doit rester applicable dans la vie quotidienne, y compris dans l’urgence.
 >
 > Lina illustre une transformation que chacun peut réaliser : en quelques heures d'apprentissage et quelques dizaines de minutes de mise en place, on passe de « je fais attention » (vague, insuffisant, et souvent faux) à « j'ai des habitudes, des outils, et un plan » (concret, mesurable, et efficace contre la grande majorité des risques).
 >

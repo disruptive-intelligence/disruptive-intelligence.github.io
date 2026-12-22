@@ -216,14 +216,14 @@ up:
 
 > **Note de clôture**
 >
-> Ce cours a été conçu pour former à la discipline du red teaming analytique — pas à un format d'exercice, pas à une méthodologie d'audit, pas à un cadre de compliance. Il forme à une **posture intellectuelle** : celle qui consiste à penser comme l'adversaire pour mieux défendre.
+> Penser comme l’adversaire aide à repérer les hypothèses fragiles d’un plan de défense.
 >
 > L'architecture du cours suit un triptyque strict :
 > - **Penser comme l'adversaire** (Parties I-III) — la discipline intellectuelle.
 > - **Transformer cette pensée en exercices** (Partie IV) — wargame et tabletop comme deux modalités complémentaires.
 > - **Utiliser cette pensée et ces exercices pour tester l'organisation** (Partie V) — le stress-test des plans et stratégies existantes.
 >
-> Les trois dernières parties installent cette capacité dans la durée (Partie VI) et la consolident par des cas complets (Partie VII).
+> Les deux dernières parties installent cette capacité dans la durée (Partie VI) et la consolident par des cas complets (Partie VII).
 >
 > L'opération MIRRORGATE illustre la trajectoire : d'une organisation convaincue d'être préparée à une organisation réellement préparée. Le chemin est inconfortable — le red teaming analytique force à regarder ce qu'on préfère ignorer. Mais l'inconfort d'un exercice est infiniment préférable à l'inconfort d'un incident réel.
 >
@@ -238,4 +238,4 @@ up:
 ---
 
 *Fin du cours — Red Teaming Analytique et Simulation Adversaire*
-*Version 2025-2026 — v2 (restructuration)*
+*Version 2025-2026 — v2*

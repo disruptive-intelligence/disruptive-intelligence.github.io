@@ -154,14 +154,14 @@ Le présent corrigé n'est **pas une solution unique**. Plusieurs cadrages valid
 - Identification précise de chaque acteur derrière les comptes amplificateurs limitée sans réquisitions plateformes.
 - Identification précise du commanditaire derrière la campagne d'amplification limitée.
 - Transactions Vidar (si elles existent) non visibles publiquement sans accès aux comptes-titres.
-- Cross-recherche crypto limitée (renvoi cours OSINT Crypto vFULL si signaux).
+- Cross-recherche crypto limitée (voir [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md) si signaux).
 
 ## 103.9 Escalades à recommander
 
 **Vers expertise dédiée.**
 
 - Audit comptable forensique VenturaTech 2020-2025 (sur conventions réglementées et flux Lumière).
-- Expertise crypto forensique si signaux apparaissent (renvoi OSINT Crypto vFULL).
+- Expertise crypto forensique si signaux apparaissent (voir [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md)).
 - Expertise numérique sur contenus IA et campagne d'amplification.
 
 **Vers procédure.**

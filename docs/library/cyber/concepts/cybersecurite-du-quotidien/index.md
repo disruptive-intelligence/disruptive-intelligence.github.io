@@ -2,7 +2,7 @@
 title: Cybersécurité du quotidien
 source: Cyber/11 Concepts/Au quotidien/Cybersécurité du quotidien.md
 format: cours
-revue: '2026-04-27'
+revue: '2026-12-22'
 ---
 
 *Se protéger • Détecter • Éviter • Réagir*
