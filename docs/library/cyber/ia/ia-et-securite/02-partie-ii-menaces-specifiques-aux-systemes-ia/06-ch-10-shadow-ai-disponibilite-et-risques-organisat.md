@@ -15,7 +15,7 @@ Le shadow AI désigne l’utilisation non autorisée d’outils IA par les colla
 
 Le problème n’est pas l’IA en soi mais l’absence de contrôle : les données envoyées à ces services quittent le SI de l’entreprise, sont potentiellement stockées par le fournisseur, potentiellement utilisées pour l’entraînement, et transférées hors UE sans les garanties contractuelles (DPA article 28 du RGPD, clauses de transfert).
 
-Le shadow AI est massif. Les études de 2024-2025 montrent que 60 à 80 % des collaborateurs en entreprise utilisent des outils IA grand public pour des tâches professionnelles, dont une proportion significative avec des données sensibles (contrats, données clients, code source, données financières). Le blocage pur (proxy bloquant les domaines des fournisseurs IA) est une réponse tentante mais contre-productive : les collaborateurs contournent (VPN personnels, appareils personnels, applications mobiles) et le blocage prive l’entreprise des gains de productivité réels de l’IA.
+Le shadow AI est massif. Dans une enquête américaine de 2025, 59 % des salariés disent utiliser des outils IA non approuvés par leur entreprise, et 75 % d’entre eux y partagent des données sensibles (contrats, données clients, code source, données financières).[^shadow-ai] Une autre enquête arrive à 49 %.[^shadow-ai-bf] Le blocage pur (proxy bloquant les domaines des fournisseurs IA) est une réponse tentante mais contre-productive : les collaborateurs contournent (VPN personnels, appareils personnels, applications mobiles) et le blocage prive l’entreprise des gains de productivité réels de l’IA.
 
 ## 10.2 Stratégie de gestion en cinq niveaux
 
@@ -45,5 +45,8 @@ Au-delà du shadow AI, les systèmes IA introduisent des risques de disponibilit
 > Avant même le déploiement des trois cas d’usage IA officiels, Karim fait réaliser un audit shadow AI chez NovaSanté. Résultat : 85 % des gestionnaires de sinistres utilisent ChatGPT (version gratuite) pour résumer des dossiers de sinistre — y compris des dossiers contenant des données de santé. Trois managers utilisent Claude pour rédiger des notes de synthèse à partir de rapports médicaux. Le service juridique utilise Perplexity pour la recherche jurisprudentielle sur des cas impliquant des assurés nommément cités.
 > 
 > Karim présente les résultats au COMEX avec une analyse de risque : violation RGPD (transfert de données de santé vers les US sans DPA), violation potentielle de l’obligation HDS, et risque de notification à la CNIL si une fuite était avérée. Le COMEX valide immédiatement l’accélération du déploiement de l’assistant RAG interne comme alternative et la rédaction d’une politique d’usage IA.
+
+[^shadow-ai]: Enquête Cybernews, reprise par [TechRadar](https://www.techradar.com/pro/many-workers-are-using-unapproved-ai-tools-at-work-and-sharing-a-lot-of-private-data-they-really-shouldnt), 2025.
+[^shadow-ai-bf]: Enquête BlackFog, reprise par [SecurityWeek](https://www.securityweek.com/the-shadow-ai-surge-study-finds-50-of-workers-use-unapproved-ai-tools/).
 
 -----

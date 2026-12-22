@@ -15,7 +15,7 @@ L’intelligence artificielle désigne un ensemble de techniques permettant à d
 
 Pour le professionnel de la cybersécurité, la première chose à comprendre est que le mot « intelligence » est trompeur. Un modèle d’IA ne comprend rien au sens humain du terme. Il manipule des distributions statistiques sur des données. Un LLM (Large Language Model) prédit le token suivant le plus probable dans une séquence, compte tenu de milliards de paramètres ajustés lors de l’entraînement. Il n’a pas de modèle interne du monde, pas de conscience, pas d’intention. Cela a des conséquences directes en sécurité : un modèle ne « sait » pas qu’il divulgue un secret — il produit la suite statistiquement la plus probable, qui peut très bien inclure un mot de passe vu à l’entraînement.
 
-Le règlement européen sur l’intelligence artificielle (AI Act, entré en vigueur le 1er août 2024) définit un système d’IA comme un système basé sur une machine, conçu pour fonctionner avec des niveaux d’autonomie variables et qui peut, pour des objectifs explicites ou implicites, générer des sorties telles que des prédictions, des recommandations ou des décisions qui influencent des environnements physiques ou virtuels. Cette définition large englobe aussi bien le ML classique que l’IA générative.
+Le règlement européen sur l’intelligence artificielle (AI Act, entré en vigueur le 1er août 2024) définit un système d’IA comme un système basé sur une machine, conçu pour fonctionner avec des niveaux d’autonomie variables et qui peut, pour des objectifs explicites ou implicites, générer des sorties telles que des prédictions, des recommandations ou des décisions qui influencent des environnements physiques ou virtuels. Cette définition large englobe aussi bien le ML classique que l’IA générative.[^ai-act]
 
 ## 1.2 Apprentissage automatique (Machine Learning)
 
@@ -35,7 +35,7 @@ Les **réseaux de neurones convolutifs (CNN)** excellent dans le traitement d’
 
 Les **réseaux récurrents (RNN/LSTM)** traitent des séquences temporelles et ont été utilisés pour la détection d’anomalies dans les logs et le trafic réseau avant d’être largement supplantés par les Transformers.
 
-Les **Transformers** constituent l’architecture dominante depuis 2017. Leur mécanisme d’attention permet de traiter des séquences en parallèle et de capturer des dépendances à longue distance. Tous les LLMs modernes (GPT, Claude, Gemini, Mistral, Llama) sont des variantes de l’architecture Transformer. Le mécanisme d’attention est aussi ce qui rend les LLMs vulnérables à certaines attaques : comme le modèle pondère l’importance de chaque token dans le contexte, un attaquant peut placer des instructions malveillantes à des positions stratégiques pour maximiser leur influence sur la sortie.
+Les **Transformers** constituent l’architecture dominante depuis 2017.[^transformers] Leur mécanisme d’attention permet de traiter des séquences en parallèle et de capturer des dépendances à longue distance. Tous les LLMs modernes (GPT, Claude, Gemini, Mistral, Llama) sont des variantes de l’architecture Transformer. Le mécanisme d’attention est aussi ce qui rend les LLMs vulnérables à certaines attaques : comme le modèle pondère l’importance de chaque token dans le contexte, un attaquant peut placer des instructions malveillantes à des positions stratégiques pour maximiser leur influence sur la sortie.
 
 ## 1.4 Les grands modèles de langage (LLM)
 
@@ -65,5 +65,8 @@ Les profils de risque sont sensiblement différents. Le ML classique est vulnér
 
 > **🔵 Fil rouge — Épisode 1**
 > Karim reçoit la commande du COMEX de NovaSanté : « On veut de l’IA partout, les concurrents ont un chatbot pour leurs gestionnaires, un système anti-fraude, et un help desk automatisé — on veut la même chose en 12 mois. » Karim note immédiatement que les trois cas d’usage couvrent les deux mondes : le module anti-fraude repose sur du ML classique (gradient boosting pour le scoring de sinistres + enrichissement LLM pour l’analyse textuelle des déclarations), tandis que l’assistant RAG et l’agent help desk sont de l’IA générative pure. Deux profils de risque radicalement différents. Sa première action : refuser de traiter « l’IA » comme un bloc monolithique et exiger un threat model par cas d’usage.
+
+[^ai-act]: [Règlement (UE) 2024/1689](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689) sur l’intelligence artificielle, EUR-Lex.
+[^transformers]: A. Vaswani et al., [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762), 2017.
 
 -----

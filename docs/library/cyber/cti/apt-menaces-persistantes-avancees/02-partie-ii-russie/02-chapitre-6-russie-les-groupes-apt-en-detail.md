@@ -13,13 +13,13 @@ Ce chapitre approfondit le profil des six groupes APT russes les plus importants
 
 ## 6.1 APT29 / Cozy Bear / Midnight Blizzard (SVR)
 
-**Mission** : espionnage stratégique de haut niveau — gouvernements occidentaux, diplomatie, grandes entreprises technologiques, think tanks, ONG actives sur la Russie, recherche médicale (ciblage documenté sur les développeurs de vaccins COVID en 2020).
+**Mission** : espionnage stratégique de haut niveau — gouvernements occidentaux, diplomatie, grandes entreprises technologiques, think tanks, ONG actives sur la Russie, recherche médicale (ciblage documenté sur les développeurs de vaccins COVID en 2020).[^vaccins]
 
 **TTP signature** :
 
 - **Accès initial par compromission supply chain** (SolarWinds 2020 — cas d’école), par **phishing OAuth ciblé** (demandes d’autorisation d’applications malveillantes imitant Microsoft Teams ou des applications Azure légitimes), par **password spray** sur Azure AD (tenants avec faibles politiques), et occasionnellement par **spear-phishing classique** avec macros.
 - **Abus Azure AD / Entra ID / M365** : vol de tokens SAML (GoldenSAML), manipulation d’applications OAuth, pivotement entre tenants via des relations de partage, abus de permissions Graph API pour lire les emails.
-- **Malware custom sophistiqué** : SUNBURST (backdoor injectée dans les builds Orion de SolarWinds), TEARDROP (loader), GoldMax / SUNSHUTTLE (backdoor Go cross-platform), GoldFinder (HTTP tracer pour reconnaissance d’infrastructure), SIBOT (VBScript), FoggyWeb (backdoor ADFS post-exploitation), MagicWeb (malware ADFS plus récent 2022).
+- **Malware custom sophistiqué** : SUNBURST (backdoor injectée dans les builds Orion de SolarWinds), TEARDROP (loader), GoldMax / SUNSHUTTLE (backdoor Go cross-platform), GoldFinder (HTTP tracer pour reconnaissance d’infrastructure), SIBOT (VBScript), FoggyWeb (backdoor ADFS post-exploitation), MagicWeb (malware ADFS plus récent 2022).[^magicweb]
 - **C2 via services légitimes** : Azure, AWS, Dropbox, Twitter (pour des canaux secondaires), abus de canaux Slack/Teams dans certaines campagnes récentes.
 - **Minimal footprint** : peu de fichiers déposés, exécution en mémoire privilégiée, nettoyage systématique des traces.
 
@@ -27,7 +27,7 @@ Ce chapitre approfondit le profil des six groupes APT russes les plus importants
 
 **Campagnes majeures** :
 
-- **SolarWinds / SUNBURST** (2020-2021) : ~18 000 organisations infectées via la mise à jour trojanisée d’Orion, ~100 cibles de haute valeur activement exploitées (Trésor US, Département du Commerce, Département de la Sécurité Intérieure, Microsoft, FireEye/Mandiant, et autres). Détaillé au Ch.29.
+- **SolarWinds / SUNBURST** (2020-2021) : ~18 000 organisations infectées via la mise à jour trojanisée d’Orion, ~100 cibles de haute valeur activement exploitées (Trésor US, Département du Commerce, Département de la Sécurité Intérieure, Microsoft, FireEye/Mandiant, et autres).[^sunburst][^sunburst-bilan] Détaillé au Ch.29.
 - **Ciblage des développeurs de vaccins COVID** (2020) : attribué par NCSC, NSA, CSE/Canada — APT29 cible les entreprises pharmaceutiques britanniques, américaines et canadiennes développant les vaccins COVID-19 pour exfiltrer la recherche.
 - **Microsoft corporate breach** (novembre 2023 - janvier 2024) : APT29 compromet un tenant Azure AD test de Microsoft via password spray, pivote vers une application OAuth permissive, et accède aux emails de dirigeants Microsoft (y compris de la direction exécutive). Microsoft a publiquement reconnu la compromission. Des entités tierces (Hewlett Packard Enterprise notamment) ont subséquemment confirmé des compromissions liées.
 - **Campagnes diplomatiques continues 2022-2025** : spear-phishing OAuth contre les ministères des affaires étrangères européens, les ambassades, les missions diplomatiques. Volume élevé, taux de compromission non-public.
@@ -51,14 +51,14 @@ Ce chapitre approfondit le profil des six groupes APT russes les plus importants
 
 **Campagnes majeures** :
 
-- **DNC hack** (2016) : compromission du Comité National Démocrate américain. Les données (emails, documents internes) sont publiées via DCLeaks et WikiLeaks dans une opération hack-and-leak coordonnée pour impacter l’élection présidentielle. Attribution par FBI, DHS, Office of the Director of National Intelligence (janvier 2017). Indictment DOJ en 2018 qui inculpe nommément 12 officiers du GRU Unit 26165.
+- **DNC hack** (2016) : compromission du Comité National Démocrate américain. Les données (emails, documents internes) sont publiées via DCLeaks et WikiLeaks dans une opération hack-and-leak coordonnée pour impacter l’élection présidentielle. Attribution par FBI, DHS, Office of the Director of National Intelligence (janvier 2017). Indictment DOJ en 2018 qui inculpe nommément 12 officiers du GRU, des unités 26165 et 74455.[^gru-2018]
 - **WADA breach** (2016) : vol et publication de données médicales d’athlètes olympiques, en représailles à l’exclusion d’athlètes russes pour dopage systémique.
-- **Bundestag breach** (2015) : compromission du réseau informatique du parlement allemand, accès maintenu plusieurs semaines, exfiltration massive de documents. La réponse allemande a inclus une reconstruction complète du réseau.
+- **Bundestag breach** (2015) : compromission du réseau informatique du parlement allemand, accès maintenu plusieurs semaines, exfiltration massive de documents. La réponse allemande a inclus[^bundestag] une reconstruction complète du réseau.
 - **TV5Monde** (2015) : bien que revendiquée par un groupe présenté comme « CyberCaliphate » affilié à l’État islamique, l’attribution technique a pointé vers APT28 (false flag — tradecraft similaire, infrastructure compromise).
 - **Exploitation massive CVE-2023-23397** (2022-2023) : APT28 a exploité cette vulnérabilité Outlook contre des dizaines d’organisations européennes (gouvernements, défense, énergie, transport) pendant près d’un an avant découverte publique.
 - **Campagnes 2023-2025** : ciblage continu des organisations ukrainiennes, alliés de l’OTAN, ministères européens. Utilisation accrue de services de stockage cloud (MEGA, pCloud) pour l’exfiltration.
 
-**Évolution récente** : APT28 a maintenu un haut niveau d’activité post-2022. Utilisation croissante d’**infostealers** comme vecteur d’accès initial (achat de logs sur les marchés dark web pour obtenir des credentials initiaux, plutôt que phishing). Campagne **MooBot** (botnet de routeurs Ubiquiti compromis, utilisé comme infrastructure de proxy) démantelée par le FBI en février 2024 — modèle similaire à Volt Typhoon mais côté russe.
+**Évolution récente** : APT28 a maintenu un haut niveau d’activité post-2022.[^apt28-advisory] Utilisation croissante d’**infostealers** comme vecteur d’accès initial (achat de logs sur les marchés dark web pour obtenir des credentials initiaux, plutôt que phishing). Campagne **MooBot** (botnet de routeurs Ubiquiti compromis, utilisé comme infrastructure de proxy) démantelée par le FBI en janvier 2024[^moobot-2] — modèle similaire à Volt Typhoon mais côté russe.
 
 ## 6.3 Sandworm / Seashell Blizzard (GRU Unit 74455)
 
@@ -73,23 +73,23 @@ Ce chapitre approfondit le profil des six groupes APT russes les plus importants
 - **Mouvement latéral classique** : Mimikatz, PsExec, RDP.
 - **False flags sophistiqués** : **Olympic Destroyer** (2018, Jeux Olympiques de Pyeongchang) incluait des fragments de code Lazarus plantés délibérément pour brouiller l’attribution. L’analyse minutieuse par Kaspersky a identifié les faux marqueurs et confirmé l’attribution Sandworm.
 
-**Particularité historique** : Sandworm est le **seul groupe APT dans le monde à avoir causé publiquement documenté des pannes d’électricité** via cyberattaque. Ukraine 2015 (BlackEnergy/KillDisk, 230 000 foyers, 6 heures) et 2016 (Industroyer, Kiev, 1 heure). Ces événements sont les seuls cas avérés d’impact physique étendu d’une cyberattaque sur un système de distribution d’énergie.
+**Particularité historique** : Sandworm est le **seul groupe APT dans le monde à avoir causé publiquement documenté des pannes d’électricité** via cyberattaque. Ukraine 2015 (BlackEnergy/KillDisk, environ 225 000 clients, jusqu’à 6 heures[^ukraine-2015]) et 2016 (Industroyer, Kiev, 1 heure). Ces événements sont les seuls cas avérés d’impact physique étendu d’une cyberattaque sur un système de distribution d’énergie.
 
 **OPSEC** : variable. Sandworm assume un niveau de bruit élevé pour ses opérations destructives (l’impact est l’objectif, la furtivité post-impact n’est plus nécessaire). Mais les phases de reconnaissance et de déploiement sont menées avec un OPSEC sérieux. Les attributions publiques ont été facilitées par des artefacts (strings, infrastructure) qui suggèrent une discipline OPSEC moindre que celle du SVR.
 
 **Campagnes majeures** :
 
 - **Ukraine 2015-2016** : BlackEnergy et Industroyer (Ch.21).
-- **NotPetya** (juin 2017) : déployé initialement via M.E.Doc en Ukraine, propagation mondiale en heures via EternalBlue et credentials Windows. Dommages mondiaux estimés à 10+ milliards de dollars (Maersk, Merck, FedEx/TNT Express, Saint-Gobain, etc.). Attribution au GRU par la CIA (révélée par la presse en janvier 2018), puis attribution publique par le Royaume-Uni et la Maison-Blanche (février 2018). Reconnaissance formelle comme « la cyberattaque la plus destructrice de l’histoire » par les États-Unis.
+- **NotPetya** (juin 2017) : déployé initialement via M.E.Doc en Ukraine, propagation mondiale en heures via EternalBlue et credentials Windows. Dommages mondiaux estimés à 10+ milliards de dollars (Maersk, Merck, FedEx/TNT Express, Saint-Gobain, etc.).[^notpetya-wired-2] Attribution au GRU par la CIA (révélée par la presse en janvier 2018), puis attribution publique par le Royaume-Uni et la Maison-Blanche (février 2018). Reconnaissance formelle comme « la cyberattaque la plus destructrice de l’histoire » par les États-Unis.[^notpetya-attr]
 - **Olympic Destroyer** (2018) : ciblage des Jeux Olympiques d’hiver de Pyeongchang, en représailles à l’exclusion de la délégation russe pour dopage. Plusieurs composants techniques des JO compromis (site web, système Wi-Fi du stade olympique, systèmes de télévision). False flags multiples (code Lazarus, infrastructure iranienne).
 - **Campagne Ukraine 2022-présent** : série continue de wipers, tentatives sur les infrastructures critiques (Industroyer2 déjouée), ciblage des télécoms et des médias, opérations OT sur les réseaux électriques ukrainiens coordonnées avec des frappes militaires.
-- **Viasat KA-SAT (février 2022)** : attaque via **AcidRain** contre les terminaux satellite du fournisseur Viasat, timing synchronisé avec l’invasion. Impact principal : communications militaires ukrainiennes. Impact collatéral notable : 5 800 éoliennes allemandes utilisant le même service de connectivité satellite, inopérables pendant plusieurs semaines. Attribution publique par UE, UK, US (mai 2022).
+- **Viasat KA-SAT (février 2022)** : attaque via **AcidRain** contre les terminaux satellite du fournisseur Viasat, timing synchronisé avec l’invasion. Impact principal : communications militaires ukrainiennes. Impact collatéral notable : 5 800 éoliennes allemandes reliées par le même service satellite, privées de contrôle à distance (elles ont continué à tourner en mode automatique).[^viasat-eolien] Attribution publique par UE, UK, US (mai 2022).
 
 **Évolution récente (2024-2026)** : Sandworm reste actif en Ukraine et étend son ciblage aux alliés. Des rapports Mandiant et Microsoft de 2024 suggèrent une professionnalisation croissante et un élargissement géographique (ciblage documenté de l’Europe de l’Ouest, y compris la France et l’Allemagne).
 
 ## 6.4 GRU Unit 29155
 
-**Identification publique** : advisory conjoint NSA/FBI/CISA + partenaires internationaux (UK, Pologne, Estonie, Lettonie, Lituanie, Tchéquie, Allemagne, Ukraine, Canada, Australie) en septembre 2024.
+**Identification publique** : advisory conjoint NSA/FBI/CISA + partenaires internationaux (UK, Pologne, Estonie, Lettonie, Lituanie, Tchéquie, Allemagne, Ukraine, Canada, Australie) en septembre 2024.[^unit-29155]
 
 **Mission** : opérations déstabilisatrices cyber-physiques au soutien d’objectifs stratégiques plus larges. Unit 29155 était historiquement connue pour des opérations clandestines non-cyber (sabotages physiques, empoisonnements — Salisbury 2018 contre les Skripal, impliquée), mais l’advisory 2024 a confirmé son extension au cyber.
 
@@ -111,7 +111,7 @@ Ce chapitre approfondit le profil des six groupes APT russes les plus importants
 
 ## 6.5 Turla / Snake / Secret Blizzard (FSB Centre 16)
 
-**Mission** : espionnage long terme contre cibles gouvernementales et diplomatiques de haute valeur. Ciblage : ministères des affaires étrangères dans le monde, ambassades, organisations internationales, parfois entreprises de défense et think tanks stratégiques.
+**Mission** : espionnage long terme contre cibles gouvernementales et diplomatiques de haute valeur. Ciblage : ministères des affaires étrangères dans le monde, ambassades, organisations internationales, parfois entreprises de défense et think tanks stratégiques.[^turla-attck]
 
 **TTP signature** :
 
@@ -171,7 +171,7 @@ Ce chapitre approfondit le profil des six groupes APT russes les plus importants
 
 **Campagnes majeures** :
 
-- **Opérations énergie US 2017-2018** : advisory conjoint US-CERT/FBI en mars 2018 détaille une campagne russe de pré-positionnement dans le secteur énergie US, avec des accès confirmés dans plusieurs organisations. Pas de destructive action.
+- **Opérations énergie US 2017-2018** : advisory conjoint US-CERT/FBI en mars 2018 détaille une campagne russe de pré-positionnement dans le secteur énergie US, avec des accès confirmés dans plusieurs organisations.[^energie-us] Pas de destructive action.
 - **Cibles énergie européenne** : ciblage documenté de sociétés énergie britanniques, allemandes, italiennes (2016-2020).
 - **Secteur énergétique polonais (29 décembre 2025)** : attaque destructive contre plus de 30 parcs éoliens et photovoltaïques, une grande centrale de cogénération et une entreprise industrielle. Côté parcs, des équipements de contrôle ont été endommagés, sans arrêt de la production ; à la centrale, l’EDR a bloqué le wiper. [CERT Polska](https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/) relie l’infrastructure au cluster Static Tundra / Berserk Bear / Dragonfly et y voit sa première action destructive décrite publiquement. [ESET](https://www.eset.com/us/about/newsroom/research/eset-research-russian-sandwormapt-attacks-energy-company-poland-with-dynowiper/) attribue de son côté le wiper DynoWiper à Sandworm : l’attribution reste discutée.
 
@@ -192,5 +192,21 @@ Post-février 2022, plusieurs évolutions structurantes :
 **Visibilité accrue côté défense** : la coopération entre les services occidentaux et l’Ukraine (notamment via Microsoft Threat Intelligence, Mandiant, ESET) a produit un volume de documentation sans précédent sur les APT russes. Ce qui permet aux défenseurs occidentaux d’anticiper les tactiques.
 
 L’équilibre offensif/défensif en cyber russe 2025-2026 est caractérisé par un écosystème russe plus actif que jamais, mais face à des défenseurs occidentaux mieux préparés et mieux informés qu’auparavant.
+
+[^vaccins]: NCSC, [APT29 vise la recherche sur les vaccins](https://www.ncsc.gov.uk/news/advisory-apt29-targets-covid-19-vaccine-development), juillet 2020.
+[^magicweb]: Microsoft, [MagicWeb](https://www.microsoft.com/en-us/security/blog/2022/08/24/magicweb-nobeliums-post-compromise-trick-to-authenticate-as-anyone/), 24 août 2022.
+[^sunburst]: Mandiant, [analyse de SUNBURST](https://cloud.google.com/blog/topics/threat-intelligence/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor), 13 décembre 2020.
+[^sunburst-bilan]: Maison-Blanche, [point de presse d'Anne Neuberger](https://bidenwhitehouse.archives.gov/briefing-room/press-briefings/2021/02/17/press-briefing-by-press-secretary-jen-psaki-and-deputy-national-security-advisor-for-cyber-and-emerging-technology-anne-neuberger-february-17-2021/), 17 février 2021 : environ 18 000 entités ont téléchargé la mise à jour.
+[^gru-2018]: Département de la Justice, [douze officiers du GRU inculpés](https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election), 13 juillet 2018.
+[^bundestag]: Conseil de l'UE, [règlement d'exécution (UE) 2020/1536](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32020R1536) : attaque d'avril et mai 2015.
+[^apt28-advisory]: CISA et partenaires, [campagne de l'unité 26165](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-141a), mai 2025 ; CERT-FR, [ciblage par APT28](https://cert.cyber.gouv.fr/cti/CERTFR-2025-CTI-007/), 2025.
+[^moobot-2]: Département de la Justice, [démantèlement du botnet du GRU](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian), février 2024 (opération menée en janvier).
+[^ukraine-2015]: CISA, [attaque contre le réseau électrique ukrainien](https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01) : environ 225 000 clients touchés.
+[^notpetya-wired-2]: Wired, [*The Untold Story of NotPetya*](https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/), 2018.
+[^notpetya-attr]: [Royaume-Uni](https://www.gov.uk/government/news/foreign-office-minister-condemns-russia-for-notpetya-attacks) et [Maison-Blanche](https://trumpwhitehouse.archives.gov/briefings-statements/statement-press-secretary-25/), déclarations du 15 février 2018.
+[^viasat-eolien]: pv magazine, [effet sur les éoliennes allemandes](https://www.pv-magazine.com/2022/03/01/satellite-cyber-attack-paralyzes-11gw-of-german-wind-turbines), 1er mars 2022.
+[^unit-29155]: CISA et partenaires, [l'unité 29155 du GRU](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-249a), septembre 2024.
+[^turla-attck]: MITRE ATT&CK, [Turla (G0010)](https://attack.mitre.org/groups/G0010/).
+[^energie-us]: CISA et FBI, [activité russe contre le secteur de l'énergie](https://www.cisa.gov/news-events/alerts/2018/03/15/russian-government-cyber-activity-targeting-energy-and-other-critical-infrastructure-sectors), 15 mars 2018.
 
 -----

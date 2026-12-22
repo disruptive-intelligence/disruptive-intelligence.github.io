@@ -23,7 +23,7 @@ Des outils complémentaires accélèrent l'analyse. **Chainsaw** (WithSecure, op
 
 ## 14.2 Event IDs critiques pour le forensic — interprétation détaillée
 
-Plutôt qu'une simple liste, chaque Event ID est expliqué avec son contexte, son contenu, son interprétation forensic, et ses faux positifs.
+Plutôt qu'une simple liste, chaque Event ID est expliqué avec son contexte, son contenu, son interprétation forensic, et ses faux positifs.[^evt-ms]
 
 | Event ID | Journal | En une ligne |
 |---|---|---|
@@ -216,5 +216,7 @@ Reconstituer le mouvement latéral exige de corréler les Event Logs de plusieur
 > J-14 : 4662 avec les GUID de réplication (`1131f6ad-...`) depuis WKS-RD-047 — **DCSync confirmé**. Tous les hashes NTLM sont compromis.
 >
 > J-1, 03h42 : **1102 — Security Log cleared** sur DC01. L'attaquant a effacé le Security Log. Mais les événements antérieurs au clearing sont préservés dans le SIEM Splunk de NovaPharma — l'anti-forensics a échoué grâce à la centralisation des logs.
+
+[^evt-ms]: Microsoft, [événements à surveiller dans Active Directory (annexe L)](https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/appendix-l--events-to-monitor).
 
 ---

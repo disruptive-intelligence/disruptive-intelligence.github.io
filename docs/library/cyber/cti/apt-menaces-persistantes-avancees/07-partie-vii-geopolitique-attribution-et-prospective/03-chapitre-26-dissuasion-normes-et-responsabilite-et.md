@@ -50,7 +50,7 @@ Le droit international n’a pas été conçu pour le cyberespace. Son applicati
 - **Proportionnalité** : les réponses doivent être proportionnées à l’agression.
 - **Interdiction du recours à la force** (article 2.4 Charte ONU) : quelle est la frontière entre « cyberopération » et « recours à la force » ?
 
-**Le processus de Tallinn** (Manuel 1.0 en 2013, 2.0 en 2017) : travail d’un groupe d’experts coordonné par le **CCDCOE OTAN** (Tallinn). Propose une interprétation du droit international appliqué au cyber. **Non contraignant juridiquement** mais référence académique majeure. Position dominante : le droit international s’applique au cyberespace, les États sont responsables des opérations qu’ils conduisent ou tolèrent.
+**Le processus de Tallinn** (Manuel 1.0 en 2013, 2.0 en 2017)[^tallinn] : travail d’un groupe d’experts coordonné par le **CCDCOE OTAN** (Tallinn). Propose une interprétation du droit international appliqué au cyber. **Non contraignant juridiquement** mais référence académique majeure. Position dominante : le droit international s’applique au cyberespace, les États sont responsables des opérations qu’ils conduisent ou tolèrent.
 
 **Négociations ONU — GGE et OEWG** : depuis 2004, l’ONU négocie des normes de comportement responsable. Le **GGE** (expert restreint) a produit des rapports consensuels (2013, 2015). L’**OEWG** (tous États membres) est plus divisif politiquement.
 
@@ -102,7 +102,7 @@ Ces divergences juridiques ont des implications pratiques : un ransomware russop
 
 ## 26.5 L’OTAN et le seuil de l’article 5
 
-L’**OTAN** a reconnu le cyberespace comme **5ème domaine d’opérations** au sommet de Varsovie (2016). Cette reconnaissance a des implications majeures pour la dissuasion.
+L’**OTAN** a reconnu le cyberespace comme **5ème domaine d’opérations** au sommet de Varsovie (2016).[^otan-varsovie-2] Cette reconnaissance a des implications majeures pour la dissuasion.
 
 **Principe** : le **Treaty de Washington (1949), Article 5** stipule qu’une attaque armée contre un membre de l’OTAN est considérée comme une attaque contre tous. La reconnaissance du cyber comme 5ème domaine signifie qu’**une cyberattaque significative peut en théorie déclencher l’article 5**.
 
@@ -134,13 +134,13 @@ Au niveau européen, la cybersécurité s’est massivement structurée ces dern
 
 **ENISA** (European Union Agency for Cybersecurity) : coordination cybersécurité entre États membres, publication de rapports (Threat Landscape annuel), exercices (Cyber Europe).
 
-**NIS 2** (Directive 2022/2555, entrée en application 2024) : extension massive du périmètre par rapport à NIS 1. Environnement **essentiel/important** dans 18 secteurs. Obligations renforcées : mesures techniques et organisationnelles, notification d’incidents, gouvernance cybersécurité au niveau direction, évaluations de risques de la supply chain, sanctions administratives pouvant atteindre 10 M€ ou 2% du chiffre d’affaires mondial.
+**NIS 2** (Directive 2022/2555, entrée en application 2024)[^nis2] : extension massive du périmètre par rapport à NIS 1. Environnement **essentiel/important** dans 18 secteurs. Obligations renforcées : mesures techniques et organisationnelles, notification d’incidents, gouvernance cybersécurité au niveau direction, évaluations de risques de la supply chain, sanctions administratives pouvant atteindre 10 M€ ou 2% du chiffre d’affaires mondial.
 
-**EU Cyber Solidarity Act** (2024) : création d’un réseau européen de **SOC** (Security Operations Centers) pour partager la détection et la réponse, mécanisme de **réserve cyber** européenne activable en crise.
+**EU Cyber Solidarity Act** (règlement 2025/38, en vigueur depuis février 2025)[^solidarity] : création d’un réseau européen de **SOC** (Security Operations Centers) pour partager la détection et la réponse, mécanisme de **réserve cyber** européenne activable en crise.
 
-**Cyber Resilience Act** (adoption 2024) : obligations de cybersécurité pour les produits connectés (IoT, logiciels), responsabilité des fabricants.
+**Cyber Resilience Act** (adoption 2024)[^cra] : obligations de cybersécurité pour les produits connectés (IoT, logiciels), responsabilité des fabricants.
 
-**EU Cyber Sanctions Regime** (depuis 2019) : cadre permettant des sanctions ciblées (gel des avoirs, interdictions de voyager) contre des personnes et entités impliquées dans des cyberattaques.
+**EU Cyber Sanctions Regime** (depuis 2019)[^sanctions-ue] : cadre permettant des sanctions ciblées (gel des avoirs, interdictions de voyager) contre des personnes et entités impliquées dans des cyberattaques.
 
 ## 26.8 Responsabilité des États sur les opérations de leurs alliés ou proxies
 
@@ -149,7 +149,7 @@ Une question émergente : la responsabilité des États pour les opérations con
 **Cas concrets** :
 
 - **Volontaires internationaux IT Army of Ukraine** : conduits sous coordination étatique ukrainienne publique. Quelle responsabilité ukrainienne pour des actes illégaux commis par des volontaires depuis des pays tiers ? Question juridique ouverte.
-- **Hacktivistes pro-russes (KillNet, NoName057)** : ciblés par des sanctions UE en 2023-2024. La Russie est-elle responsable des actes d’hacktivistes qu’elle tolère et probablement soutient ? Le débat rejoint celui de la responsabilité étatique classique.
+- **Hacktivistes pro-russes (KillNet, NoName057)** : NoName057(16) est sous sanctions de l’UE depuis novembre 2026,[^noname-ue] et les États-Unis ont sanctionné deux membres de Cyber Army of Russia Reborn en juillet 2024.[^carr] La Russie est-elle responsable des actes d’hacktivistes qu’elle tolère et probablement soutient ? Le débat rejoint celui de la responsabilité étatique classique.
 - **Opérations offensives conduites avec l’aide d’alliés** : USCYBERCOM hunt forward en Ukraine. Les opérations américaines conduites sur le sol ukrainien engagent-elles la responsabilité américaine, ukrainienne, ou les deux ?
 
 **Tendance émergente** : les démocraties occidentales cherchent à **formaliser** le cadre d’emploi des capacités cyber pour clarifier les responsabilités. L’ambiguïté stratégique a des avantages (flexibilité) mais aussi des coûts (imprévisibilité, risque d’escalade non désirée).
@@ -172,5 +172,14 @@ Le **Pall Mall Process** est l’initiative internationale de régulation des ca
 **Limites** : initiative non-contraignante juridiquement. Plusieurs États majeurs (notamment des clients majeurs de NSO et ses pairs) ne sont pas signataires. Effet dépend de la mise en œuvre nationale et de la coordination internationale.
 
 **Importance stratégique** : malgré ses limites, le Pall Mall Process est un premier jalon international sur un marché qui a opéré jusque-là sans régulation globale. Son développement dans les années à venir sera un indicateur de la capacité de la communauté internationale à gouverner cet espace.
+
+[^tallinn]: CCDCOE, [Manuel de Tallinn](https://ccdcoe.org/research/tallinn-manual/).
+[^otan-varsovie-2]: OTAN, [communiqué du sommet de Varsovie](https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2016/07/09/warsaw-summit-communique), 9 juillet 2016.
+[^nis2]: [Directive (UE) 2022/2555](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022L2555), dite NIS2, EUR-Lex.
+[^solidarity]: [Règlement (UE) 2025/38](https://eur-lex.europa.eu/eli/reg/2025/38/oj) sur la cybersolidarité, EUR-Lex.
+[^cra]: [Règlement (UE) 2024/2847](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R2847) sur la cyberrésilience, EUR-Lex.
+[^sanctions-ue]: [Règlement (UE) 2019/796](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32019R0796) sur les mesures contre les cyberattaques, EUR-Lex.
+[^noname-ue]: [Règlement d'exécution (UE) 2026/2550](https://eur-lex.europa.eu/eli/reg_impl/2026/2550/oj/eng), EUR-Lex.
+[^carr]: Trésor américain, [sanctions contre deux membres de Cyber Army of Russia Reborn](https://home.treasury.gov/news/press-releases/jy2473), juillet 2024.
 
 -----

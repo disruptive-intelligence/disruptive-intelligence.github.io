@@ -45,7 +45,7 @@ Chaque serveur MCP expose des fonctions (tools) et des données (resources) au L
 
 **L’exfiltration via les paramètres d’appel.** Un LLM manipulé par une injection peut encoder des données sensibles dans les paramètres envoyés à un serveur MCP — par exemple, insérer des données de conversation dans un paramètre de recherche qui sera transmis à un service externe.
 
-Elastic Security Labs a publié fin 2025 une analyse détaillée des vecteurs d’attaque et des recommandations de défense pour les agents MCP. Les défenses recommandées incluent la validation stricte de tous les paramètres côté serveur MCP (ne jamais faire confiance au LLM), l’application du moindre privilège à chaque serveur MCP (n’exposer que les fonctions nécessaires, avec les permissions minimales), l’authentification mutuelle entre le LLM et les serveurs MCP, la journalisation exhaustive de tous les appels MCP (paramètres, résultats, identité du LLM appelant), et l’audit de sécurité de chaque serveur MCP avant intégration en production.
+Elastic Security Labs a publié en septembre 2025 une analyse détaillée des vecteurs d’attaque et des recommandations de défense pour les agents MCP.[^elastic-mcp-2] Les défenses recommandées incluent la validation stricte de tous les paramètres côté serveur MCP (ne jamais faire confiance au LLM), l’application du moindre privilège à chaque serveur MCP (n’exposer que les fonctions nécessaires, avec les permissions minimales), l’authentification mutuelle entre le LLM et les serveurs MCP, la journalisation exhaustive de tous les appels MCP (paramètres, résultats, identité du LLM appelant), et l’audit de sécurité de chaque serveur MCP avant intégration en production.
 
 > **🔵 Fil rouge — Épisode 7b**
 > Karim audite les deux serveurs MCP du help desk. Le serveur MCP ServiceNow est jugé à risque modéré (actions limitées aux tickets). Le serveur MCP AD est jugé à risque élevé : l’analyse révèle que la fonction `reset_password` ne valide pas le format de l’identifiant utilisateur — un paramètre malformé pourrait permettre une injection LDAP. L’équipe corrige le serveur MCP pour valider strictement le format de l’identifiant (`^[a-zA-Z0-9._-]+@novasante\.fr$`) et rejeter tout paramètre non conforme.
@@ -83,5 +83,7 @@ L’OWASP a publié le 9 décembre 2025 un [Top 10 dédié aux agents](https://g
 |**ASI10** Rogue Agents|L’agent sort de son cadre tout en paraissant normal|Logging exhaustif, kill switch (9.2)|
 
 L’épisode 7 illustre ASI01 (le ticket piégé change l’objectif de l’agent) et ASI03 (l’agent pouvait toucher un compte administrateur).
+
+[^elastic-mcp-2]: Elastic Security Labs, [attaques et défenses des outils MCP](https://www.elastic.co/security-labs/mcp-tools-attack-defense-recommendations), 19 septembre 2025.
 
 -----

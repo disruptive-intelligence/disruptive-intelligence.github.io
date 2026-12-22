@@ -17,7 +17,7 @@ up:
 |OWASP    |Top 10 for Agentic Applications for 2026                                |genai.owasp.org                                                   |
 |MITRE    |ATLAS (Adversarial Threat Landscape for AI Systems)                     |atlas.mitre.org                                                   |
 |NIST     |AI Risk Management Framework (AI RMF)                                   |nist.gov/artificial-intelligence                                  |
-|NIST     |AI 100-2 — Adversarial Machine Learning                                 |nist.gov (NIST AI 100-2e2023)                                     |
+|NIST     |AI 100-2 — Adversarial Machine Learning                                 |nist.gov (NIST AI 100-2 E2025)                                    |
 |ANSSI    |Recommandations de sécurité pour un système d’IA générative (avril 2024)|cyber.gouv.fr                                                     |
 |ANSSI-BSI|Recommandations sur les assistants de programmation IA (octobre 2024)   |cyber.gouv.fr                                                     |
 |ANSSI    |Développer la confiance dans l’IA par les risques cyber (février 2025)  |cyber.gouv.fr                                                     |
@@ -64,4 +64,4 @@ up:
 
 *Ce cours a été conçu pour être un document de référence opérationnel pour le professionnel de la cybersécurité confronté aux enjeux de l’IA en entreprise. Il reflète l’état de l’art à mi-2026 dans un domaine en évolution rapide — les outils, réglementations et techniques mentionnés doivent être réévalués régulièrement.*
 
-*Les sources principales incluent les publications ANSSI (recommandations IA générative 2024, synthèse CTI 2026, étude IA pour le SOC 2026, guide ANSSI-BSI assistants de code 2024), les recommandations CNIL (fiches pratiques IA et RGPD 2025), le NIST AI 100-2 (Adversarial Machine Learning 2023), l’OWASP Top 10 for LLM, MITRE ATLAS, et l’ENISA (AI Cybersecurity Challenges).*
+*Les sources principales incluent les publications ANSSI (recommandations IA générative 2024, synthèse CTI 2026, étude IA pour le SOC 2026, guide ANSSI-BSI assistants de code 2024), les recommandations CNIL (fiches pratiques IA et RGPD 2025), le NIST AI 100-2 (Adversarial Machine Learning, édition 2025), l’OWASP Top 10 for LLM, MITRE ATLAS, et l’ENISA (AI Cybersecurity Challenges).*

@@ -47,7 +47,7 @@ Plusieurs catégories d’évidences construisent l’attribution. Leur **conver
 
 Plusieurs pièges classiques doivent être systématiquement écartés.
 
-**False flags** : un attaquant plante délibérément des indices qui pointent vers un autre acteur. **Olympic Destroyer (2018)** est le cas d’école : Sandworm a inclus des fragments de code Lazarus documenté (DPRK), des infrastructures évoquant les APT chinoises, et des artefacts linguistiques trompeurs. L’analyse minutieuse par Kaspersky a identifié les faux marqueurs et consolidé l’attribution Sandworm. Leçon : un faisceau d’évidences apparemment convergent peut être fabriqué.
+**False flags** : un attaquant plante délibérément des indices qui pointent vers un autre acteur. **Olympic Destroyer (2018)** est le cas d’école : Sandworm a inclus des fragments de code Lazarus documenté (DPRK), des infrastructures évoquant les APT chinoises, et des artefacts linguistiques trompeurs. L’analyse minutieuse par Kaspersky a identifié les faux marqueurs et consolidé l’attribution Sandworm.[^olympic] Leçon : un faisceau d’évidences apparemment convergent peut être fabriqué.
 
 **Piggybacking sur une autre APT** : **Turla** a utilisé l’infrastructure d’APT34 (OilRig, Iran) pour ses propres opérations. Une victime qui voit une intrusion en provenance d’infrastructure connue comme iranienne peut être trompée sur l’origine réelle.
 
@@ -175,5 +175,7 @@ Les vendors CTI privés produisent massivement des attributions — avec forces 
 > - Si 2+ opérateurs européens confirment des TTP identiques via ISAC → probabilité d’attribution accrue par victimologie élargie.
 > 
 > Le CERT transmet le dossier à l’ANSSI pour coordination nationale et aux partenaires européens.
+
+[^olympic]: Kaspersky, [*OlympicDestroyer is here to trick the industry*](https://securelist.com/olympicdestroyer-is-here-to-trick-the-industry/84295/), mars 2018.
 
 -----

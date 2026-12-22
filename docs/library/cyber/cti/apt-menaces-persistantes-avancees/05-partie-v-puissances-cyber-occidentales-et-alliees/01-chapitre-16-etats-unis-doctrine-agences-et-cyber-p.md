@@ -115,11 +115,11 @@ Le nombre total d’opérations dépasse 50 déploiements publiquement reconnus 
 
 **Opération Medusa / Snake (mai 2023)** : neutralisation de l’implant Snake (Turla) sur les machines infectées via un outil développé par le FBI, exploitant des fonctionnalités du malware lui-même. Détaillé au Ch.6.
 
-**Démantèlement LockBit (février 2024)** : Operation Cronos, NCA britannique en lead avec FBI et Europol. Saisie de l’infrastructure, publication de contenus moqueurs sur le site .onion de LockBit (ironie retournée — les forces de l’ordre ont utilisé l’interface du groupe pour afficher des messages à leur encontre), arrestations, offre gratuite de déchiffreur.
+**Démantèlement LockBit (février 2024)** : Operation Cronos, NCA britannique en lead avec FBI et Europol.[^lockbit] Saisie de l’infrastructure, publication de contenus moqueurs sur le site .onion de LockBit (ironie retournée — les forces de l’ordre ont utilisé l’interface du groupe pour afficher des messages à leur encontre), arrestations, offre gratuite de déchiffreur.
 
 **Démantèlement KV Botnet Volt Typhoon (janvier 2024)** : neutralisation du botnet de routeurs Cisco RV/NetGear compromis utilisé par Volt Typhoon comme infrastructure C2.
 
-**Démantèlement Raptor Train Flax Typhoon (septembre 2024)** : neutralisation du botnet de 260 000+ dispositifs IoT compromis opéré par Flax Typhoon.
+**Démantèlement Raptor Train Flax Typhoon (septembre 2024)** : neutralisation du botnet de 260 000+ dispositifs IoT compromis opéré par Flax Typhoon.[^flax-2]
 
 ## 16.10 Le droit et les sanctions comme instruments
 
@@ -131,7 +131,7 @@ Les États-Unis ont **instrumentalisé le droit** comme réponse aux cybermenace
 
 **Entity List du Commerce** : liste d’entités interdites d’accès aux technologies américaines. Usage étendu contre Huawei (2019), ZTE, plusieurs fournisseurs de surveillance chinois (Hikvision, Dahua), NSO, Candiru, Intellexa.
 
-**Executive Orders** : **EO 14028** (mai 2021, Biden — « Improving the Nation’s Cybersecurity ») a restructuré la réponse fédérale au cyber suite à SolarWinds. **EO sur les spywares commerciaux** (mars 2023) restreint l’acquisition de spywares commerciaux par le gouvernement fédéral américain.
+**Executive Orders** : **EO 14028** (mai 2021, Biden — « Improving the Nation’s Cybersecurity ») a restructuré la réponse fédérale au cyber suite à SolarWinds.[^eo-14028] **EO sur les spywares commerciaux** (mars 2023) restreint l’acquisition de spywares commerciaux par le gouvernement fédéral américain.[^eo-14093]
 
 ## 16.11 Particularités doctrinales vs les autres blocs
 
@@ -145,5 +145,10 @@ Synthèse comparative des spécificités américaines :
 - **Contrôle démocratique et judiciaire** : les opérations cyber américaines sont encadrées par des autorités légales (Title 10 pour le militaire, Title 50 pour le renseignement), des supervisions congressionnelles (Senate Intelligence Committee, House Intelligence Committee), et des contrôles judiciaires (FISA Court pour certaines collectes). Ces mécanismes ne sont pas parfaits mais distinguent le modèle américain de celui d’autres grandes puissances cyber.
 
 Pour l’analyste : face à une activité attribuée aux États-Unis, les considérations différent de celles sur les autres acteurs — question de l’autorité légale invoquée, cadre de commandement (Title 10 vs Title 50), probabilité d’attribution publique à terme, possibilité de réponse diplomatique publique.
+
+[^lockbit]: National Crime Agency, [opération contre LockBit](https://www.nationalcrimeagency.gov.uk/news/nca-leads-international-investigation-targeting-worlds-most-harmful-ransomware-group), 20 février 2024.
+[^flax-2]: FBI et partenaires, [botnet lié à Integrity Technology Group](https://www.ic3.gov/CSA/2024/240918.pdf), 18 septembre 2024 : plus de 260 000 appareils en juin 2024.
+[^eo-14028]: [Executive Order 14028](https://www.federalregister.gov/documents/2021/05/17/2021-10460/improving-the-nations-cybersecurity), *Improving the Nation's Cybersecurity*, 12 mai 2021.
+[^eo-14093]: [Executive Order 14093](https://www.federalregister.gov/documents/2023/03/30/2023-06730/prohibition-on-use-by-the-united-states-government-of-commercial-spyware-that-poses-risks-to) sur les spywares commerciaux, 27 mars 2023.
 
 -----

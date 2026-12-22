@@ -19,7 +19,7 @@ Le paradigme **unique au monde** du financement d’un État par le cybervol de 
 
 **Attribution publique** : FBI, DOJ, Treasury/OFAC ont consolidé l’attribution à la DPRK via de multiples indictments, sanctions, advisories depuis 2018. Les reconstructions techniques par Mandiant, CrowdStrike, Chainalysis, TRM Labs, Elliptic, et d’autres ont alimenté cette attribution avec haute confiance.
 
-**Impact macroéconomique** : les estimations convergent sur un cumul de **3 à 6+ milliards de dollars** volés en crypto-actifs entre 2017 et 2025, avec une accélération récente. Pour un PIB DPRK estimé à ~30 milliards de dollars annuels, le cybervol représente plusieurs pourcents du PIB — ordre de grandeur macroéconomique.
+**Impact macroéconomique** : Chainalysis estime le cumul à **au moins 6,75 milliards de dollars** volés en crypto-actifs à fin 2025, avec une accélération récente.[^chainalysis-3] Pour un PIB DPRK estimé à ~30 milliards de dollars annuels, le cybervol représente plusieurs pourcents du PIB — ordre de grandeur macroéconomique.
 
 ## 30.2 Chronologie des vols majeurs
 
@@ -47,7 +47,7 @@ Rappel et synthèse consolidée (détaillée au Ch.12) :
 
 **2025 — pic historique** :
 
-- **Bybit** (février 2025) : **~1,5 milliard de dollars** — **le plus gros vol crypto de l’histoire**. Attribution FBI à Lazarus confirmée dans les semaines suivantes.
+- **Bybit** (février 2025) : **~1,5 milliard de dollars** — **le plus gros vol crypto de l’histoire**. Attribution à Lazarus par le FBI le 26 février 2025.[^bybit-2]
 
 ## 30.3 Le vecteur social engineering : Opération Dream Job
 
@@ -133,7 +133,7 @@ Une fois les crypto-actifs volés, Lazarus doit les **convertir en devises utili
 **Course défensive** :
 
 - **Sanctions OFAC ciblées** : Tornado Cash (2022, levée en 2025), adresses crypto spécifiques, OTC desks, ressortissants.
-- **Coopération exchanges majeurs** : Binance, Coinbase, Kraken gèlent les fonds identifiés, collaborent avec le FBI. Binance a gelé plus de 4 milliards de dollars liés à des activités illicites entre 2022 et 2024 (tous types, DPRK et autres).
+- **Coopération exchanges majeurs** : Binance, Coinbase, Kraken gèlent les fonds identifiés, collaborent avec le FBI. Binance a accepté en novembre 2023 de payer plus de 4,3 milliards de dollars aux autorités américaines pour ses manquements, notamment en matière de lutte contre le blanchiment.[^binance-2]
 - **Intelligence blockchain** : Chainalysis, TRM Labs, Elliptic fournissent aux autorités des capacités de suivi on-chain.
 - **Saisies** : le DOJ a saisi pour plusieurs centaines de millions de dollars de crypto liés à des vols Lazarus entre 2022 et 2025.
 
@@ -157,7 +157,7 @@ La conséquence la plus grave des cyberopérations DPRK est le **financement dir
 
 En complément du cybervol, le **phénomène des opérateurs IT DPRK** (détaillé Ch.11.8) représente un autre volet du modèle économique cyber nord-coréen.
 
-**Rappel synthétique** : milliers de ressortissants nord-coréens travaillent à l’étranger sous fausses identités comme développeurs freelance/salariés, générant ~300 M$ par an pour le régime.
+**Rappel synthétique** : milliers de ressortissants nord-coréens travaillent à l’étranger sous fausses identités comme développeurs freelance/salariés, générant 250 à 600 M$ par an pour le régime, selon le panel d’experts de l’ONU.[^it-revenus-2]
 
 **Risques additionnels au-delà du financement** :
 
@@ -196,5 +196,10 @@ SolarWinds établit un paradigme technique ; Lazarus établit un paradigme strat
 **Le secteur privé crypto est en première ligne** : les exchanges, les plateformes DeFi, les développeurs blockchain sont des cibles directes. Les leçons Lazarus (social engineering LinkedIn, supply chain) sont des impératifs de sécurité pour tout l’écosystème crypto.
 
 **Le monitoring blockchain est indispensable** : Chainalysis, TRM Labs, Elliptic ne sont pas des luxes mais des nécessités pour tout acteur significatif du crypto. Le suivi en temps réel des adresses sanctionnées, des flux suspects, et des patterns de blanchiment est désormais une fonction de sécurité standard.
+
+[^chainalysis-3]: Chainalysis, bilans [2024](https://www.chainalysis.com/blog/crypto-hacking-stolen-funds-2025/) et [2025](https://www.chainalysis.com/blog/crypto-hacking-stolen-funds-2026/) des vols de crypto-actifs.
+[^bybit-2]: FBI, [attribution du vol de Bybit à la Corée du Nord](https://www.ic3.gov/PSA/2025/PSA250226), 26 février 2025.
+[^binance-2]: Trésor américain, [règlement avec Binance](https://home.treasury.gov/news/press-releases/jy1925), 21 novembre 2023 : 3,4 milliards de dollars pour FinCEN, 968 millions pour l'OFAC.
+[^it-revenus-2]: Radio Free Asia, [les travailleurs nord-coréens selon le panel de l'ONU](https://www.rfa.org/english/news/korea/workers-03212024162926.html), 21 mars 2024.
 
 -----

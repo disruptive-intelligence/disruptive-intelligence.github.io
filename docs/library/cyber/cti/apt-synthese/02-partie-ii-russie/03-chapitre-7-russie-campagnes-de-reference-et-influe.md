@@ -15,7 +15,7 @@ La campagne de supply chain la plus sophistiquée documentée. L'APT29/SVR a com
 
 ## 7.2 NotPetya (2017)
 
-Le wiper le plus destructeur de l'histoire. Distribué via une mise à jour piégée du logiciel comptable ukrainien M.E.Doc (supply chain). Se propageait via EternalBlue + Mimikatz. Ressemblait à un ransomware (demande de rançon affichée) mais était un wiper (la clé n'existait pas — false flag). Impact mondial non anticipé : Maersk (reconstruction complète du SI en 10 jours, 45 000 postes), Merck ($870M de pertes), FedEx/TNT ($400M), Saint-Gobain ($220M). Total : $10+ Mrd de dégâts mondiaux. Attribution à Sandworm/GRU par les Five Eyes en 2018. Contexte DIMEFIL : Military (appui au conflit Ukraine), Economic (déstabilisation économique).
+Le wiper le plus destructeur de l'histoire. Distribué via une mise à jour piégée du logiciel comptable ukrainien M.E.Doc (supply chain). Se propageait via EternalBlue + Mimikatz. Ressemblait à un ransomware (demande de rançon affichée) mais était un wiper (la clé n'existait pas — false flag). Impact mondial non anticipé : Maersk (reconstruction complète du SI en 10 jours, 45 000 postes), Merck ($870M de pertes), FedEx/TNT ($400M), Saint-Gobain ($384M). Total : $10+ Mrd de dégâts mondiaux. Attribution à Sandworm/GRU par les Five Eyes en 2018. Contexte DIMEFIL : Military (appui au conflit Ukraine), Economic (déstabilisation économique).
 
 ## 7.3 Industroyer (2016) — sabotage du réseau électrique
 

@@ -13,9 +13,9 @@ up:
 
 Plusieurs modèles structurent l’analyse d’une intrusion APT de bout en bout. Ils ne se contredisent pas ; ils offrent des vues complémentaires.
 
-La **Cyber Kill Chain** (Lockheed Martin, 2011) propose sept phases linéaires : Reconnaissance, Weaponization, Delivery, Exploitation, Installation, Command & Control, Actions on Objectives. Simple, pédagogique, elle reste la référence conceptuelle d’entrée de gamme. Sa limite : elle suggère une progression linéaire, alors qu’une APT réelle fait des allers-retours (nouvelle reconnaissance interne après chaque étape, re-compromission si éjectée).
+La **Cyber Kill Chain** (Lockheed Martin, 2011)[^kill-chain] propose sept phases linéaires : Reconnaissance, Weaponization, Delivery, Exploitation, Installation, Command & Control, Actions on Objectives. Simple, pédagogique, elle reste la référence conceptuelle d’entrée de gamme. Sa limite : elle suggère une progression linéaire, alors qu’une APT réelle fait des allers-retours (nouvelle reconnaissance interne après chaque étape, re-compromission si éjectée).
 
-La **Unified Kill Chain** (Paul Pols, 2017) enrichit le modèle avec 18 phases couvrant aussi le mouvement latéral, la reconnaissance interne, les pivots vers de nouveaux réseaux, et la persistence multi-couches. Plus complète pour les intrusions sophistiquées, elle est moins pédagogique pour l’introduction mais plus fidèle à la réalité des APT.
+La **Unified Kill Chain** (Paul Pols, 2017)[^ukc] enrichit le modèle avec 18 phases couvrant aussi le mouvement latéral, la reconnaissance interne, les pivots vers de nouveaux réseaux, et la persistence multi-couches. Plus complète pour les intrusions sophistiquées, elle est moins pédagogique pour l’introduction mais plus fidèle à la réalité des APT.
 
 **MITRE ATT&CK** (2013, enrichi continuellement) est le framework dominant aujourd’hui. Il organise les TTP en **15 tactiques** (Initial Access, Execution, Persistence, Privilege Escalation, Stealth, Defense Impairment, Credential Access, Discovery, Lateral Movement, Collection, Command and Control, Exfiltration, Impact, Reconnaissance et Resource Development). Jusqu’en avril 2026, Stealth et Defense Impairment formaient une seule tactique, *Defense Evasion* : la [version 19](https://attack.mitre.org/resources/updates/updates-april-2026/) l’a scindée. Chaque tactique contient de nombreuses **techniques** (200+ au total) et **sous-techniques** (400+). Pour chaque technique, ATT&CK documente les groupes qui l’utilisent, les malwares connus, les mitigations, et les détections. C’est à la fois un langage commun et une base de données. Dans la suite du cours, toutes les TTP sont référencées par leur identifiant ATT&CK (Txxxx).
 
@@ -114,5 +114,8 @@ Comparé à un incident de cybercrime opportuniste, une intrusion APT se caract�
 **Adaptation** : quand l’APT est détectée ou éjectée d’une partie du réseau, elle revient via ses accès redondants, change de TTP, modifie son infrastructure. L’éradication complète nécessite une réponse coordonnée — d’où la règle « scope before contain » (Ch.28).
 
 **Objectif stratégique** : l’APT ne monétise pas. Elle collecte du renseignement, prépare un levier, ou dégrade une capacité adverse. Cela implique que l’analyse ne peut pas s’arrêter à la technique — comprendre l’objectif stratégique est indispensable pour calibrer la réponse (Ch.32 BLACKOUT).
+
+[^kill-chain]: Lockheed Martin, [*Cyber Kill Chain*](https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html).
+[^ukc]: P. Pols, [*The Unified Kill Chain*](https://www.unifiedkillchain.com/).
 
 -----

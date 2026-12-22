@@ -11,7 +11,7 @@ up:
 
 ## 3.1 Le modèle en 5 phases
 
-Toute investigation forensic suit un processus structuré en cinq phases séquentielles. Ce n'est pas un formalisme bureaucratique — c'est un cadre qui évite les erreurs fatales et qui structure la documentation.
+Toute investigation forensic suit un processus structuré en cinq phases séquentielles.[^nist-800-86] Ce n'est pas un formalisme bureaucratique — c'est un cadre qui évite les erreurs fatales et qui structure la documentation.
 
 **Phase 1 — Identification :** définir le périmètre de l'investigation, les systèmes concernés, les données volatiles (à acquérir en priorité), et les questions investigatives auxquelles l'investigation doit répondre. Output : liste des cibles, ordre d'acquisition, questions investigatives formulées. Piège principal : périmètre trop large (on se noie dans les données) ou trop étroit (on rate l'essentiel).
 
@@ -70,5 +70,7 @@ Ces erreurs invalident une preuve ou égarent une investigation : (1) éteindre 
 > Fenêtre temporelle : J-90 à J (on prend large pour ne pas rater le début de l'intrusion — les logs du SIEM couvrent 12 mois, les logs proxy 6 mois).
 >
 > Décision : triage immédiat (dump RAM de WKS-RD-047 + collecte KAPE sur les 3 machines + export des logs AD) ce soir. Image disque complète de WKS-RD-047 et du serveur R&D samedi matin avec l'experte judiciaire. Perspective : probable judiciarisation si vol de données R&D confirmé.
+
+[^nist-800-86]: NIST, [SP 800-86](https://csrc.nist.gov/pubs/sp/800/86/final), *Guide to Integrating Forensic Techniques into Incident Response*, août 2006. Le NIST découpe le processus en quatre phases : collecte, examen, analyse, rapport.
 
 ---

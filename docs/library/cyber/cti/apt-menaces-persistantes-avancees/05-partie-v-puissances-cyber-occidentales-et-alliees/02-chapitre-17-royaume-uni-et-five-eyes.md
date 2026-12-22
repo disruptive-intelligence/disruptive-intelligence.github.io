@@ -37,7 +37,7 @@ up:
 
 ## 17.3 National Cyber Force : opérations offensives
 
-**National Cyber Force** (NCF), créée publiquement en 2020, est l’organisation britannique dédiée aux opérations cyber offensives. Elle rassemble des personnels du GCHQ, du Ministry of Defence (notamment 77th Brigade pour les opérations d’information), et du Secret Intelligence Service (MI6/SIS).
+**National Cyber Force** (NCF), créée publiquement en 2020,[^ncf] est l’organisation britannique dédiée aux opérations cyber offensives. Elle rassemble des personnels du GCHQ, du Ministry of Defence (notamment 77th Brigade pour les opérations d’information), et du Secret Intelligence Service (MI6/SIS).
 
 **Mission** : conduire des opérations cyber offensives pour soutenir les intérêts britanniques, avec un focus sur la **disruption ciblée** plutôt que sur la destruction massive. Le NCF se positionne doctrinalement sur la « disruption by design » — désorganiser les adversaires sans détruire, contester sans escalader.
 
@@ -95,5 +95,7 @@ L’alliance **Five Eyes** (US, UK, Canada, Australie, Nouvelle-Zélande) est le
 La doctrine britannique peut être résumée par le concept de **« disruption by design »** : contester les adversaires cyber en dégradant leurs capacités, sans nécessairement chercher des effets destructeurs majeurs. Le NCF articule des opérations proportionnées — désorganiser une campagne de phishing, rendre inopérants des outils spécifiques, exposer publiquement des opérateurs.
 
 Cette doctrine est cohérente avec la tradition britannique d’intelligence operations — actions clandestines préférées à l’action militaire ouverte, usage stratégique du law enforcement et de la diplomatie, coordination étroite avec les partenaires.
+
+[^ncf]: Gouvernement britannique, [National Cyber Force](https://www.gov.uk/government/organisations/national-cyber-force).
 
 -----

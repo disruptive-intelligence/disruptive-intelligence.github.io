@@ -21,7 +21,7 @@ Ce chapitre documente les campagnes nord-coréennes les plus emblématiques, en 
 
 **Message politique** : la diffusion de *The Interview* est annulée dans plusieurs cinémas sous la pression des menaces. Sony envisage initialement d’annuler la sortie complète avant de revenir en arrière.
 
-**Attribution** : FBI, NSA, DHS attribuent publiquement à la DPRK en décembre 2014. Un des premiers cas d’attribution publique rapide d’une cyberattaque étatique.
+**Attribution** : FBI, NSA, DHS attribuent publiquement à la DPRK en décembre 2014. Un des premiers cas d’attribution publique rapide d’une cyberattaque étatique.[^park]
 
 **Leçons** : la DPRK est prête à conduire des opérations cyber coûteuses pour des motifs politiques/de réputation, pas seulement financiers. Le cyber comme arme de dissuasion culturelle est une spécificité.
 
@@ -33,11 +33,11 @@ Ce chapitre documente les campagnes nord-coréennes les plus emblématiques, en 
 
 **Ce qui a été volé** : 81 millions de dollars ont transité vers les Philippines et y ont été blanchis (casinos).
 
-**Ce qui a été bloqué** : les 870 millions restants ont été arrêtés. L’élément déclencheur de la détection : une **faute de frappe** dans l’un des ordres de virement (« Jupiter Street » écrit « Jupiter Steet », puis « fandation » au lieu de « foundation »). La banque Deutsche Bank, qui traitait les virements comme banque correspondante, a examiné manuellement l’ordre et détecté l’anomalie. Les autres ordres ont ensuite été annulés.
+**Ce qui a été bloqué** : 30 des 35 ordres, soit environ 850 millions de dollars, n’ont pas été exécutés par la Réserve fédérale de New York. Sur les cinq exécutés, celui de 20 millions vers le Sri Lanka a été annulé grâce à une **faute de frappe** (« fandation » au lieu de « foundation ») : Deutsche Bank, banque correspondante, a demandé des explications à la banque centrale du Bangladesh.[^bangladesh-2] Le nombre inhabituel d’ordres et de bénéficiaires privés a aussi alerté New York.
 
 **Impact** : premier braquage bancaire majeur par un acteur étatique via le cyber. A mis en évidence les vulnérabilités des systèmes SWIFT et a déclenché un durcissement des contrôles SWIFT (SWIFT Customer Security Programme).
 
-**Leçons** : les systèmes financiers interbancaires sont des cibles APT majeures. La détection peut dépendre de signaux humains (lecture manuelle) en plus des contrôles automatiques. Une seule faute de frappe a sauvé 870 millions de dollars.
+**Leçons** : les systèmes financiers interbancaires sont des cibles APT majeures. La détection peut dépendre de signaux humains (lecture manuelle) en plus des contrôles automatiques. Une faute de frappe a sauvé 20 millions de dollars ; le reste a été arrêté par le blocage des ordres à New York.
 
 ## 12.3 WannaCry (mai 2017)
 
@@ -56,7 +56,7 @@ Ce chapitre documente les campagnes nord-coréennes les plus emblématiques, en 
 
 **Paradoxe** : WannaCry a généré peu de revenus directs (~140 000 dollars en Bitcoin avant saisie). Le mécanisme de paiement/déchiffrement était mal conçu — les victimes qui payaient ne recevaient souvent pas la clé. Soit c’était une opération de test qui a échappé au contrôle, soit un wiper déguisé. L’interprétation privilégiée : opération Lazarus qui s’est partiellement mal déroulée mais a révélé la capacité à causer des dommages mondiaux massifs.
 
-**Attribution** : décembre 2017 — attribution publique par les US, UK, Australie, Canada, Nouvelle-Zélande, Japon à la DPRK/Lazarus.
+**Attribution** : décembre 2017 — attribution publique par les US, UK, Australie, Canada, Nouvelle-Zélande, Japon à la DPRK/Lazarus.[^wannacry-attr][^park]
 
 **Leçons** : la DPRK assume des dommages collatéraux mondiaux massifs. Les vulnérabilités leakées par les services d’État (EternalBlue) produisent des effets de second ordre catastrophiques une fois dans les mains d’acteurs prêts à les utiliser sans discrimination.
 
@@ -74,7 +74,7 @@ Ce chapitre documente les campagnes nord-coréennes les plus emblématiques, en 
 1. Le projet contient du malware qui s’exécute lors de la compilation ou de l’ouverture.
 1. Foothold établi sur la machine professionnelle du développeur (souvent avec accès à des réseaux internes et des secrets développement de son employeur).
 
-**Campagnes documentées** : opérations contre des employés d’aerospatial (dont une qui a touché plusieurs entreprises européennes documentées par ESET en 2023), contre des développeurs crypto (ciblage qui a permis plusieurs des grands vols crypto), contre des chercheurs en sécurité.
+**Campagnes documentées** : opérations contre des employés d’aerospatial (dont une qui a touché plusieurs entreprises européennes documentées par ESET en 2023)[^dreamjob], contre des développeurs crypto (ciblage qui a permis plusieurs des grands vols crypto), contre des chercheurs en sécurité.
 
 **Pourquoi ça marche** : l’approche est personnalisée, l’offre est attractive, le « test technique » est contextuel au rôle prétendu. Les développeurs, habitués à exécuter du code inconnu dans le cadre de leur travail, baissent leur garde.
 
@@ -84,7 +84,7 @@ Ce chapitre documente les campagnes nord-coréennes les plus emblématiques, en 
 
 **Acteur** : Lazarus (sous-groupe Labyrinth Chollima, chevauchement avec APT41 noté par certains analystes dans une phase intermédiaire). **Paradigme** : supply chain imbriquée — la compromission initiale de 3CX passait par une autre supply chain compromise.
 
-**Synthèse** : **3CX** est un logiciel de communication VoIP utilisé par plus de 600 000 organisations dans le monde. En mars 2023, il est découvert que l’application desktop 3CX distribuée via les canaux officiels a été **trojanisée** — les binaires signés contiennent une backdoor.
+**Synthèse** : **3CX** est un logiciel de communication VoIP utilisé par plus de 600 000 organisations dans le monde. En mars 2023, il est découvert que l’application desktop 3CX distribuée via les canaux officiels a été **trojanisée** — les binaires signés contiennent une backdoor.[^tcx]
 
 **Mécanisme de la compromission initiale** : l’enquête post-incident a révélé que 3CX lui-même a été compromis via **X_Trader**, un logiciel de trading financier de Trading Technologies, lui-même compromis précédemment par Lazarus. Un employé de 3CX avait installé X_Trader sur sa machine professionnelle ; l’infection de cette machine a donné à Lazarus un accès au réseau 3CX, puis au pipeline de build de leur produit desktop.
 
@@ -98,7 +98,7 @@ Ce chapitre documente les campagnes nord-coréennes les plus emblématiques, en 
 
 **Acteur** : Lazarus/Labyrinth Chollima. **Paradigme** : compromission d’un fournisseur de gestion d’identité pour atteindre ses clients crypto.
 
-**Synthèse** : **JumpCloud** est un fournisseur de gestion d’identité SaaS (directory service, SSO, MDM). Lazarus compromet JumpCloud en juin 2023 et abuse des accès pour cibler spécifiquement des **clients JumpCloud dans l’écosystème crypto** — exchanges et sociétés de services crypto. Environ 5 clients de JumpCloud (sur des milliers) ont été touchés — ciblage extrêmement sélectif.
+**Synthèse** : **JumpCloud** est un fournisseur de gestion d’identité SaaS (directory service, SSO, MDM). Lazarus compromet JumpCloud en juin 2023[^jumpcloud] et abuse des accès pour cibler spécifiquement des **clients JumpCloud dans l’écosystème crypto** — exchanges et sociétés de services crypto. Environ 5 clients de JumpCloud (sur des milliers) ont été touchés — ciblage extrêmement sélectif.
 
 **Significance** : illustration des pivots supply chain ciblés dans l’écosystème crypto. Lazarus a identifié que JumpCloud servait des clients crypto intéressants, et a exploité cette position.
 
@@ -123,9 +123,9 @@ La liste des grands vols crypto attribués à Lazarus/BlueNoroff constitue une c
 - **DMM Bitcoin** (mai 2024) : 305 M$.
 - **WazirX** (juillet 2024) : 235 M$.
 - **Radiant Capital** (octobre 2024) : 50 M$.
-- **Bybit** (février 2025) : **~1,5 milliard de dollars** — **le plus gros vol crypto de l’histoire** à date de publication. Attribution FBI à Lazarus confirmée dans les semaines suivantes. Le cas Bybit est traité en détail au Ch.30.
+- **Bybit** (février 2025) : **~1,5 milliard de dollars** — **le plus gros vol crypto de l’histoire** à date de publication. Attribution à Lazarus par le FBI le 26 février 2025.[^bybit] Le cas Bybit est traité en détail au Ch.30.
 
-**Cumul** : entre 3 et 6 milliards de dollars sur la période 2017-2025, avec une accélération nette post-2022.
+**Cumul** : au moins 6,75 milliards de dollars à fin 2025, dont 2,02 milliards pour la seule année 2025.[^chainalysis-2]
 
 ## 12.8 Le pipeline de blanchiment
 
@@ -151,7 +151,7 @@ Une fois les crypto-actifs volés, la DPRK doit les **convertir en devises utili
 **Contre-mesures** :
 
 - **Sanctions OFAC ciblées** : sanction de Tornado Cash (2022, levée en mars 2025), sanction d’adresses crypto spécifiques, sanction d’OTC desks impliqués, sanction de ressortissants (incluant des facilitators chinois et russes).
-- **Coopération exchanges** : les exchanges majeurs (Binance, Coinbase, Kraken) ont renforcé leur KYC, gelent les fonds sur signalement, collaborent avec le FBI. Binance a gelé plus de 4 milliards de dollars liés à des activités illicites entre 2022 et 2024.
+- **Coopération exchanges** : les exchanges majeurs (Binance, Coinbase, Kraken) ont renforcé leur KYC, gelent les fonds sur signalement, collaborent avec le FBI. Binance a accepté en novembre 2023 de payer plus de 4,3 milliards de dollars aux autorités américaines pour ses manquements, notamment en matière de lutte contre le blanchiment.[^binance]
 - **Intelligence blockchain** : Chainalysis, TRM Labs, Elliptic fournissent aux autorités des capacités de suivi on-chain. Les attaquants DPRK adaptent leurs techniques en continu.
 
 La **guerre du blanchiment** est un jeu du chat et de la souris permanent. La DPRK est devenue très sophistiquée, les défenseurs aussi — mais l’asymétrie (les attaquants n’ont qu’à trouver une route de blanchiment qui fonctionne, les défenseurs doivent fermer toutes les routes) joue contre les défenseurs.
@@ -165,5 +165,15 @@ La conséquence la plus grave des cyberopérations DPRK est leur **financement d
 **Conséquence pour la réponse internationale** : le cadre de sanctions et de contre-mesures s’est durci significativement depuis 2022. Les indictments DOJ contre des opérateurs DPRK et des facilitators, les sanctions OFAC sur des adresses et des entités, les opérations de saisies d’actifs (le DOJ a saisi pour plusieurs centaines de millions de dollars de crypto liés à des vols Lazarus entre 2022 et 2025) construisent une pression croissante.
 
 **Leçon analytique** : quand on regarde une opération DPRK, on regarde un maillon dans une chaîne de financement d’armes nucléaires. Cette perspective change la nature de la menace et la proportionnalité des réponses.
+
+[^park]: Département de la Justice, [inculpation de Park Jin Hyok](https://www.justice.gov/archives/opa/pr/north-korean-regime-backed-programmer-charged-conspiracy-conduct-multiple-cyber-attacks-and), septembre 2018 (Sony, Bangladesh Bank, WannaCry).
+[^bangladesh-2]: CNBC, [la faute de frappe](https://www.cnbc.com/2016/03/10/how-a-hackers-typo-helped-stop-a-billion-dollar-bank-heist.html), 10 mars 2016 ; Fortune, [les 35 ordres de virement](https://fortune.com/2016/05/03/bangladesh-ny-fed-bank-heist/), 3 mai 2016 ; The Star, [le parcours de l'argent](https://www.thestar.com.my/tech/tech-news/2016/07/23/how-millions-from-the-bangladesh-bank-heist-disappeared), juillet 2016.
+[^wannacry-attr]: Maison-Blanche, [attribution de WannaCry à la Corée du Nord](https://trumpwhitehouse.archives.gov/briefings-statements/press-briefing-on-the-attribution-of-the-wannacry-malware-attack-to-north-korea-121917/), 19 décembre 2017.
+[^dreamjob]: ESET, [Lazarus vise une entreprise aérospatiale espagnole](https://www.eset.com/blog/en/research/lazarus-luring-employees-trojanized-coding-challenges-case-spanish-aerospace-company/), 2023.
+[^tcx]: Mandiant, [compromission de 3CX](https://cloud.google.com/blog/topics/threat-intelligence/3cx-software-supply-chain-compromise), avril 2023.
+[^jumpcloud]: Mandiant, [compromission de JumpCloud](https://cloud.google.com/blog/topics/threat-intelligence/north-korea-supply-chain), juillet 2023.
+[^bybit]: FBI, [attribution du vol de Bybit à la Corée du Nord](https://www.ic3.gov/PSA/2025/PSA250226), 26 février 2025.
+[^chainalysis-2]: Chainalysis, bilans [2024](https://www.chainalysis.com/blog/crypto-hacking-stolen-funds-2025/) et [2025](https://www.chainalysis.com/blog/crypto-hacking-stolen-funds-2026/) des vols de crypto-actifs.
+[^binance]: Trésor américain, [règlement avec Binance](https://home.treasury.gov/news/press-releases/jy1925), 21 novembre 2023 : 3,4 milliards de dollars pour FinCEN, 968 millions pour l'OFAC.
 
 -----

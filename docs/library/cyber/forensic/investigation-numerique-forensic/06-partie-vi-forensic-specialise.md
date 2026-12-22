@@ -29,13 +29,15 @@ La messagerie instantanée (Teams, Slack, Signal, WhatsApp) devient une source f
 
 ## Chapitre 23 — Mobile forensics
 
-Le smartphone est un terminal d'une richesse informationnelle exceptionnelle : appels, SMS, emails, localisation GPS continue, photos géolocalisées, applications de messagerie, historique de navigation, credentials stockés. Mais les protections modernes (chiffrement intégral, Secure Enclave/TEE, verrouillage biométrique) rendent l'acquisition complexe.
+Le smartphone est un terminal d'une richesse informationnelle exceptionnelle : appels, SMS, emails, localisation GPS continue, photos géolocalisées, applications de messagerie, historique de navigation, credentials stockés. Mais les protections modernes (chiffrement intégral, Secure Enclave/TEE, verrouillage biométrique) rendent l'acquisition complexe.[^nist-800-101]
 
 **iOS forensics :** trois niveaux d'acquisition (logique via backup iTunes/libimobiledevice, filesystem via exploitation de vulnérabilités comme checkm8, physique — de plus en plus rare sur les modèles récents). La distinction AFU (After First Unlock — clés en mémoire, extraction possible) vs BFU (Before First Unlock — clés protégées, accès très limité) est fondamentale. Les données iCloud (backups, photos, messages) sont accessibles via les credentials ou par réquisition Apple.
 
 **Android forensics :** plus de flexibilité d'accès. ADB (si activé), JTAG, chip-off (invasif), mode EDL (Qualcomm). Les bases SQLite contiennent l'essentiel des données applicatives.
 
 **Outils :** Cellebrite UFED (référence forces de l'ordre), Magnet AXIOM, ALEAPP/iLEAPP (open source pour le parsing des artefacts). **Artefacts clés :** SMS/appels, bases de données messagerie (WhatsApp `msgstore.db`, Signal `signal.db`, Telegram `cache4.db`), photos EXIF (géolocalisation), historique de localisation, WiFi SSIDs connectés.
+
+[^nist-800-101]: NIST, [SP 800-101 Rev. 1](https://csrc.nist.gov/pubs/sp/800/101/r1/final), *Guidelines on Mobile Device Forensics*, mai 2014.
 
 ---
 
@@ -48,7 +50,7 @@ L'anti-forensics regroupe les techniques de l'attaquant pour empêcher, ralentir
 
 **Dissimulation :** chiffrement (volumes VeraCrypt), stéganographie, ADS NTFS, rootkits. Contremesure : les ADS sont détectables avec `dir /r` ou les outils forensic, les rootkits sont détectables par l'analyse mémoire (Volatility malfind, modscan).
 
-**Falsification :** timestomping (modification des timestamps $SI — détectable par comparaison avec $FN), falsification de logs (modification ou suppression sélective — détectable par les lacunes dans les séquences d'Event ID et par les logs centralisés dans le SIEM), planted evidence (fausses preuves — détectable par les incohérences dans la timeline).
+**Falsification :** timestomping (modification des timestamps $SI — détectable par comparaison avec $FN)[^timestomp-2], falsification de logs (modification ou suppression sélective — détectable par les lacunes dans les séquences d'Event ID et par les logs centralisés dans le SIEM), planted evidence (fausses preuves — détectable par les incohérences dans la timeline).
 
 **Évasion :** fileless malware (invisible au disk forensics — détectable uniquement par memory forensics), LOLBins (utilisation de binaires légitimes — certutil, PowerShell, bitsadmin — détectable par les Event Logs PowerShell et Sysmon), script-based attacks (détectables uniquement si le script block logging est activé).
 
@@ -59,6 +61,8 @@ L'anti-forensics regroupe les techniques de l'attaquant pour empêcher, ralentir
 > **🔬 MUSIC BOX — Épisode 20**
 >
 > L'attaquant a tenté de couvrir ses traces. **Timestomping détecté :** sur WKS-RD-047 (volume NTFS), 47 fichiers de recherche copiés localement affichent des dates de création $SI en 2022, mais les timestamps $FN correspondent à la période de l'intrusion en 2026 (détecté via MFTECmd). **Log clearing :** Event ID 1102 détecté sur DC01 à J-1, 03h42 — le Security Log a été effacé. Mais les événements antérieurs étaient centralisés dans le SIEM Splunk — l'anti-forensics a échoué. **Suppression de fichiers :** ces 47 copies ont ensuite été supprimées de WKS-RD-047 — mais le $UsnJrnl conserve les noms et les dates des suppressions.
+
+[^timestomp-2]: MITRE ATT&CK, [T1070.006 *Timestomp*](https://attack.mitre.org/techniques/T1070/006/).
 
 ---
 

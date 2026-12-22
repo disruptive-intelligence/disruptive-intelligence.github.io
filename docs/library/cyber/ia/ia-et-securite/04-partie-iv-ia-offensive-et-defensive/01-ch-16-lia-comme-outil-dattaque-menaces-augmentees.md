@@ -13,7 +13,7 @@ up:
 
 L’IA générative a transformé le phishing. Les emails de phishing générés par LLM sont grammaticalement parfaits, contextuellement adaptés à la cible (l’attaquant injecte des informations de reconnaissance dans le prompt), et produits à un volume industriel. La barrière historique du phishing — les fautes d’orthographe et les formulations maladroites — a disparu.
 
-Le spear-phishing assisté par IA va plus loin : l’attaquant collecte des informations sur la cible via l’OSINT (profils LinkedIn, publications, organigramme), les injecte dans un LLM avec un prompt de génération d’email contextuel, et produit un message personnalisé indistinguable d’un email légitime. L’ANSSI observe cette tendance et note dans sa synthèse CTI 2026 que des modes opératoires attribués à des groupes chinois, iraniens et nord-coréens utilisent l’IA générative pour la conception de contenus d’ingénierie sociale et la création de faux profils sur les réseaux sociaux.
+Le spear-phishing assisté par IA va plus loin : l’attaquant collecte des informations sur la cible via l’OSINT (profils LinkedIn, publications, organigramme), les injecte dans un LLM avec un prompt de génération d’email contextuel, et produit un message personnalisé indistinguable d’un email légitime. L’ANSSI observe cette tendance et note dans sa synthèse CTI 2026 que des modes opératoires attribués à des groupes chinois, iraniens et nord-coréens utilisent l’IA générative pour la conception de contenus d’ingénierie sociale et la création de faux profils sur les réseaux sociaux.[^certfr-ia]
 
 La conséquence pour la défense est que les filtres historiques basés sur les marqueurs linguistiques deviennent insuffisants. La détection doit évoluer vers l’analyse comportementale (patterns d’envoi, analyse des en-têtes, réputation du domaine), l’authentification renforcée des communications (DMARC strict, SPF, DKIM), et la sensibilisation adaptée (le message n’est plus « méfiez-vous des fautes d’orthographe » mais « vérifiez l’expéditeur et le contexte même si le message est parfaitement rédigé »).
 
@@ -35,7 +35,7 @@ Au-delà de la génération directe, l’IA facilite la réécriture et l’obfu
 
 L’IA augmente la reconnaissance (la phase initiale d’une attaque) en permettant la collecte et la corrélation d’informations à grande échelle avec une efficacité humaine réduite. Un attaquant peut utiliser un LLM pour analyser l’organigramme d’une entreprise à partir de LinkedIn, identifier les technologies utilisées à partir des offres d’emploi, corréler les informations provenant de multiples sources, et générer des rapports de reconnaissance structurés.
 
-L’OSINT synthétique — la création de faux profils, de faux sites, de faux contenus pour manipuler la perception — est facilitée par l’IA générative. Des sites web à l’apparence légitime mais entièrement générés par IA ont été observés par l’ANSSI, servant à héberger des charges malveillantes ou à effectuer de la caractérisation de cibles.
+L’OSINT synthétique — la création de faux profils, de faux sites, de faux contenus pour manipuler la perception — est facilitée par l’IA générative. Des sites web à l’apparence légitime mais entièrement générés par IA ont été observés par l’ANSSI, servant à héberger des charges malveillantes ou à effectuer de la caractérisation de cibles.[^certfr-ia]
 
 ## 16.5 Fraude documentaire augmentée par IA
 
@@ -43,6 +43,8 @@ L’IA générative facilite la production de faux documents (attestations, rele
 
 ## 16.6 Implications pour la défense
 
-L’accélération des capacités offensives par l’IA impose une évolution des défenses. Les filtres basés sur des marqueurs statiques (fautes, patterns connus) sont insuffisants. La détection doit intégrer l’analyse comportementale, l’authentification forte des communications, la vérification multi-canal des transactions critiques, et la sensibilisation continue des collaborateurs aux nouvelles formes de menaces. L’ANSSI note cependant que, malgré l’augmentation qualitative, l’IA n’a pas encore permis de réaliser de manière autonome l’intégralité des étapes d’une attaque informatique — l’humain reste dans la boucle d’attaque.
+L’accélération des capacités offensives par l’IA impose une évolution des défenses. Les filtres basés sur des marqueurs statiques (fautes, patterns connus) sont insuffisants. La détection doit intégrer l’analyse comportementale, l’authentification forte des communications, la vérification multi-canal des transactions critiques, et la sensibilisation continue des collaborateurs aux nouvelles formes de menaces. L’ANSSI note cependant que, malgré l’augmentation qualitative, l’IA n’a pas encore permis de réaliser de manière autonome l’intégralité des étapes d’une attaque informatique — l’humain reste dans la boucle d’attaque.[^certfr-ia]
+
+[^certfr-ia]: CERT-FR, [CERTFR-2026-CTI-001](https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-001/), *L’intelligence artificielle générative face aux attaques informatiques*, 4 février 2026.
 
 -----

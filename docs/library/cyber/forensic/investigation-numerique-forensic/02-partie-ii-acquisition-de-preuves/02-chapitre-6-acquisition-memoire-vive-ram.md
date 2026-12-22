@@ -13,7 +13,7 @@ up:
 
 La mémoire vive contient des données qui n'existent nulle part ailleurs et qui disparaissent irrémédiablement à l'extinction de la machine. Les processus en cours d'exécution (y compris les malwares fileless qui ne sont jamais écrits sur le disque), les connexions réseau actives (vers le C2, vers les machines latéralisées), les credentials en clair (les hashes NTLM dans le processus LSASS, les clés de session Kerberos, les mots de passe en clair si l'attaquant a utilisé mimikatz), les clés de chiffrement en mémoire (BitLocker, FileVault, VeraCrypt — récupérables depuis le dump), et les commandes récemment exécutées (historique de la console, arguments des processus).
 
-La règle est simple : si la machine est allumée, on dumpe la RAM en premier. Avant de l'isoler du réseau, avant de la saisir, avant de la déplacer, et surtout avant de l'éteindre. La perte de la RAM est irréversible — c'est l'erreur forensic la plus courante et la plus grave.
+La règle est simple : si la machine est allumée, on dumpe la RAM en premier.[^rfc-3227] Avant de l'isoler du réseau, avant de la saisir, avant de la déplacer, et surtout avant de l'éteindre. La perte de la RAM est irréversible — c'est l'erreur forensic la plus courante et la plus grave.
 
 ## 6.2 Outils d'acquisition mémoire
 
@@ -59,5 +59,7 @@ L'ordre des opérations quand l'analyste arrive sur une machine allumée et pote
 > Le dump prend 14 minutes (32 Go de RAM). Le hash SHA-256 est calculé immédiatement : `a7f3e2d8...`. Claire note dans le journal : « 19h15 — début dump RAM WKS-RD-047 avec DumpIt v2.1 depuis USB. 19h29 — fin du dump. SHA-256 : a7f3e2d8... Taille : 34 359 738 368 octets. La machine n'a pas été éteinte ni isolée du réseau avant le dump pour préserver les connexions actives. L'outil DumpIt a modifié l'état mémoire (attendu). »
 >
 > Ce dump sera la pièce maîtresse de l'investigation : c'est grâce à lui que l'équipe identifiera le processus svchost injecté, les connexions vers le C2 en Asie du Sud-Est, et les credentials en clair de 8 comptes dans la mémoire de LSASS.
+
+[^rfc-3227]: IETF, [RFC 3227](https://www.rfc-editor.org/rfc/rfc3227), *Guidelines for Evidence Collection and Archiving*, février 2002 : collecter du plus volatil au moins volatil.
 
 ---

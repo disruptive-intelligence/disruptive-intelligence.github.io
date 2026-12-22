@@ -53,7 +53,7 @@ Ces doctrines ne sont pas hermétiques — elles évoluent, elles s’influencen
 
 ## 4.3 Le cyberespace comme 5ème domaine
 
-Depuis le sommet OTAN de Varsovie (2016), le cyberespace est reconnu comme le **5ème domaine d’opérations**, après la terre, la mer, l’air et l’espace. Cette reconnaissance formalise ce qui était déjà une réalité opérationnelle depuis 2007-2010 : le cyber est un espace de confrontation militaire.
+Depuis le sommet OTAN de Varsovie (2016), le cyberespace est reconnu comme le **5ème domaine d’opérations**, après la terre, la mer, l’air et l’espace.[^otan-varsovie] Cette reconnaissance formalise ce qui était déjà une réalité opérationnelle depuis 2007-2010 : le cyber est un espace de confrontation militaire.
 
 Les particularités du cyberespace comme domaine :
 
@@ -102,5 +102,7 @@ Pour l’analyste APT, ces signaux doivent être lus prudemment. Les biais de co
 > **Diagnostic intermédiaire** : le profil cible + l’absence d’intention monétaire + la patience opérationnelle + le positionnement OT orientent vers **une APT étatique en phase de pré-positionnement**. Les candidats principaux sont **Sandworm (Russie)** et **Volt Typhoon ou cluster chinois similaire**. L’Iran est moins probable pour des raisons géographiques et doctrinaires. Les autres acteurs étatiques sont possibles mais improbables a priori.
 > 
 > Le CERT verrouille ce cadrage dans son journal d’investigation et passe au profilage détaillé des TTP, pour les confronter aux profils connus des candidats (Parties II à V du cours).
+
+[^otan-varsovie]: OTAN, [communiqué du sommet de Varsovie](https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2016/07/09/warsaw-summit-communique), 9 juillet 2016.
 
 -----

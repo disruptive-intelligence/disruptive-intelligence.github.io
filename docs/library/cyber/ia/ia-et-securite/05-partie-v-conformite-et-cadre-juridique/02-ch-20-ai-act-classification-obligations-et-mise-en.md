@@ -11,7 +11,7 @@ up:
 
 ## 20.1 Les quatre niveaux de risque
 
-L’AI Act (Règlement UE 2024/1689) classe les systèmes d’IA en quatre niveaux de risque.
+L’AI Act (Règlement UE 2024/1689) classe les systèmes d’IA en quatre niveaux de risque.[^ai-act-2]
 
 **Risque inacceptable** → interdit. La liste inclut la notation sociale (social scoring), la manipulation subliminale, l’exploitation de vulnérabilités de groupes spécifiques, la reconnaissance faciale en temps réel dans l’espace public par les forces de l’ordre (sauf exceptions), et l’inférence d’émotions sur le lieu de travail ou dans l’éducation (sauf raisons médicales ou de sécurité). Depuis le 2 décembre 2026 s’y ajoutent les IA qui génèrent des images intimes d’une personne identifiable sans son consentement, et celles qui génèrent des contenus pédocriminels.
 
@@ -44,5 +44,7 @@ Les systèmes haut risque doivent respecter des exigences strictes : système de
 ## 20.4 Obligations GPAI
 
 Les fournisseurs de modèles GPAI (General Purpose AI — les modèles de fondation comme GPT, Claude, Gemini, Mistral) ont des obligations spécifiques de documentation technique, de respect du droit d’auteur, de publication d’un résumé du contenu d’entraînement, et de coopération avec les autorités. Les modèles GPAI à risque systémique (dépassant un seuil de compute d’entraînement) ont des obligations renforcées d’évaluation et de reporting.
+
+[^ai-act-2]: [Règlement (UE) 2024/1689](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689) sur l’intelligence artificielle, EUR-Lex.
 
 -----

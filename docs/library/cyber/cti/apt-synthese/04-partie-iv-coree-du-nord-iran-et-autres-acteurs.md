@@ -18,7 +18,7 @@ La DPRK est un cas unique : c'est le seul État qui utilise le cyber principalem
 
 **Lazarus Group / Diamond Sleet** : le plus polyvalent — vol de cryptomonnaies (Ronin Network $620M, Bybit ~$1,5 Mrd), supply chain (3CX 2023), social engineering sophistiqué sur LinkedIn (Opération Dream Job — fausses offres d'emploi ciblant les développeurs), et malware multi-plateforme (Windows, macOS, Linux). **APT38 / BlueNoroff / Sapphire Sleet** : spécialisation finance — braquages SWIFT (Bangladesh Bank 2016 — $81M), ciblage des exchanges de cryptomonnaies, et des protocoles DeFi. **Kimsuky / Emerald Sleet** : espionnage diplomatique et nucléaire — credential harvesting ciblant des chercheurs, diplomates, think tanks spécialisés sur la péninsule coréenne. **APT43 / Velvet Chollima** : ciblage académique et think tanks.
 
-Les **opérateurs IT DPRK** sont un phénomène unique : des milliers de nord-coréens travaillent sous de fausses identités comme développeurs freelance dans des entreprises occidentales, générant des revenus (estimés à $300M+/an par le gouvernement US) qui financent le régime. Ils utilisent des identités volées, des VPN, et des intermédiaires pour masquer leur nationalité.
+Les **opérateurs IT DPRK** sont un phénomène unique : des milliers de nord-coréens travaillent sous de fausses identités comme développeurs freelance dans des entreprises occidentales, générant des revenus (estimés entre 250 et 600 M$ par an par le panel d'experts de l'ONU) qui financent le régime. Ils utilisent des identités volées, des VPN, et des intermédiaires pour masquer leur nationalité.
 
 ---
 
@@ -27,11 +27,11 @@ Les **opérateurs IT DPRK** sont un phénomène unique : des milliers de nord-co
 
 **WannaCry (2017)** : ransomware worm exploitant EternalBlue, propagation mondiale (200 000+ systèmes dans 150 pays), NHS britannique paralysé. Attribution à Lazarus par la NSA, le GCHQ, et le FBI. Le ransomware a généré peu de revenus ($140 000 en Bitcoin) mais causé des milliards de dégâts. Leçon : la DPRK est prête à causer des dommages collatéraux massifs.
 
-**Bangladesh Bank (2016)** : APT38 a compromis le terminal SWIFT de la banque centrale du Bangladesh et transféré $81M vers des comptes aux Philippines. $951M supplémentaires ont été bloqués grâce à une faute de frappe dans un ordre de virement (« fandation » au lieu de « foundation »). Premier braquage bancaire majeur par un acteur étatique via le cyber.
+**Bangladesh Bank (2016)** : APT38 a compromis le terminal SWIFT de la banque centrale du Bangladesh et transféré $81M vers des comptes aux Philippines. Sur $951M demandés, environ $850M ont été bloqués à New York, et un virement de $20M vers le Sri Lanka a été annulé grâce à une faute de frappe (« fandation » au lieu de « foundation »). Premier braquage bancaire majeur par un acteur étatique via le cyber.
 
 **3CX supply chain (2023)** : Lazarus a compromis la chaîne de build du logiciel de communication VoIP 3CX (600 000+ clients) — le supply chain d'un supply chain (la compromission initiale venait d'un logiciel de trading compromis). TTP similaires à SolarWinds mais avec un acteur différent.
 
-**Vols de cryptomonnaies massifs** : Ronin Network $620M (2022), Harmony Bridge $100M (2022), Atomic Wallet $100M (2023), Bybit ~$1,5 Mrd (2025 — le vol de crypto le plus important de l'histoire, attribué par le FBI). Le cumul est estimé entre $3 et $6 Mrd. Ces fonds financent le programme nucléaire et balistique nord-coréen — le cyber comme arme de prolifération. Les mécanismes de blanchiment (mixeurs — Tornado Cash, sanctionné par l'OFAC de 2022 à 2025 —, ponts cross-chain, mules) évoluent en permanence.
+**Vols de cryptomonnaies massifs** : Ronin Network $620M (2022), Harmony Bridge $100M (2022), Atomic Wallet $100M (2023), Bybit ~$1,5 Mrd (2025 — le vol de crypto le plus important de l'histoire, attribué par le FBI). Le cumul est estimé à au moins $6,75 Mrd à fin 2025 (Chainalysis). Ces fonds financent le programme nucléaire et balistique nord-coréen — le cyber comme arme de prolifération. Les mécanismes de blanchiment (mixeurs — Tornado Cash, sanctionné par l'OFAC de 2022 à 2025 —, ponts cross-chain, mules) évoluent en permanence.
 
 ---
 
@@ -49,7 +49,7 @@ Le cyber iranien est croissant mais moins sophistiqué que la Russie et la Chine
 
 ## Chapitre 14 — Iran : campagnes de référence
 
-**Stuxnet (2010)** est traité ici sous l'angle du catalyseur : l'attaque US/Israël contre les centrifugeuses nucléaires iraniennes a détruit ~1 000 centrifugeuses et retardé le programme de 2-3 ans, mais elle a aussi catalysé le développement des capacités cyber iraniennes. L'Iran a répondu en investissant massivement dans son programme cyber offensif — Shamoon, développé 2 ans après Stuxnet, est la réponse iranienne. Stuxnet est aussi traité au Ch.18 (Israël) et au Ch.21 (OT/ICS).
+**Stuxnet (2010)** est traité ici sous l'angle du catalyseur : l'attaque US/Israël contre les centrifugeuses nucléaires iraniennes a mis hors service ~1 000 centrifugeuses fin 2009 ou début 2010 (l'ampleur du retard infligé au programme reste débattue), mais elle a aussi catalysé le développement des capacités cyber iraniennes. L'Iran a répondu en investissant massivement dans son programme cyber offensif — Shamoon, développé 2 ans après Stuxnet, est la réponse iranienne. Stuxnet est aussi traité au Ch.18 (Israël) et au Ch.21 (OT/ICS).
 
 **Shamoon v1/v2/v3 (2012-2018)** : wipers déployés contre Saudi Aramco (30 000 postes détruits en 2012 — l'un des incidents les plus destructeurs de l'histoire) et le secteur pétrolier. Attribution à APT33/Iran. Message : « si vous nous attaquez (Stuxnet), nous pouvons frapper votre industrie ».
 

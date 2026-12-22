@@ -27,11 +27,11 @@ Ces artefacts répondent à la question centrale : quels programmes ont été ex
 
 > **Limite :** Le Prefetch est désactivé par défaut sur Windows Server (le service SysMain n'est pas démarré). Sur les serveurs, l'Amcache et le ShimCache prennent le relais, mais ils prouvent la présence d'un fichier, pas son exécution : corroborer avec les Event Logs (4688, Sysmon), le BAM ou le SRUM.
 
-**Amcache** (`C:\Windows\appcompat\Programs\Amcache.hve`) : ruche de registre qui recense des programmes installés ou présents sur la machine, avec leur hash SHA1 et leur chemin complet. Une entrée prouve la présence du fichier ; elle ne suffit pas à prouver son exécution. L'Amcache est particulièrement précieux pour deux raisons : le hash SHA1 permet d'identifier le binaire (vérification sur VirusTotal ; le hash ne porte que sur les 30 premiers Mo du fichier), et il fonctionne sur Windows Server (contrairement au Prefetch). Outil : **AmcacheParser** — `AmcacheParser.exe -f Amcache.hve --csv output/`.
+**Amcache** (`C:\Windows\appcompat\Programs\Amcache.hve`) : ruche de registre qui recense des programmes installés ou présents sur la machine, avec leur hash SHA1 et leur chemin complet. Une entrée prouve la présence du fichier ; elle ne suffit pas à prouver son exécution.[^amcache-anssi] L'Amcache est particulièrement précieux pour deux raisons : le hash SHA1 permet d'identifier le binaire (vérification sur VirusTotal ; le hash ne porte que sur les 30 premiers Mo du fichier)[^amcache-hash], et il fonctionne sur Windows Server (contrairement au Prefetch). Outil : **AmcacheParser** — `AmcacheParser.exe -f Amcache.hve --csv output/`.
 
-**ShimCache / AppCompatCache** (stocké dans la ruche SYSTEM, clé `CurrentControlSet\Control\Session Manager\AppCompatCache`) : enregistre le chemin des programmes et la date de dernière modification du fichier (pas une date d'exécution, et pas de hash). Un programme simplement parcouru dans l'explorateur peut y figurer : sous Windows 10/11, le ShimCache prouve la présence, pas l'exécution. Il est persisté au shutdown et reflète donc l'état au dernier redémarrage. Outil : **AppCompatCacheParser** — `AppCompatCacheParser.exe -f SYSTEM --csv output/`.
+**ShimCache / AppCompatCache** (stocké dans la ruche SYSTEM, clé `CurrentControlSet\Control\Session Manager\AppCompatCache`) : enregistre le chemin des programmes et la date de dernière modification du fichier (pas une date d'exécution, et pas de hash). Un programme simplement parcouru dans l'explorateur peut y figurer : sous Windows 10/11, le ShimCache prouve la présence, pas l'exécution.[^shimcache] Il est persisté au shutdown et reflète donc l'état au dernier redémarrage. Outil : **AppCompatCacheParser** — `AppCompatCacheParser.exe -f SYSTEM --csv output/`.
 
-**BAM/DAM** (Background Activity Moderator / Desktop Activity Monitor, stockés dans la ruche SYSTEM, clés `ControlSet001\Services\bam\State\UserSettings\<SID>`) : enregistrent les programmes exécutés avec des timestamps UTC précis. Disponible sur Windows 10 1709+ et Server 2016+. Parsed par RegRipper ou RECmd.
+**BAM/DAM** (Background Activity Moderator / Desktop Activity Monitor, stockés dans la ruche SYSTEM, clés `ControlSet001\Services\bam\State\UserSettings\<SID>`) : enregistrent les programmes exécutés avec des timestamps UTC précis. Disponible sur Windows 10 à partir de la version 1709.[^bam] Parsed par RegRipper ou RECmd.
 
 **SRUM** (System Resource Usage Monitor, base ESE `C:\Windows\System32\SRU\SRUDB.dat`) : enregistre la consommation de ressources (réseau, CPU, énergie) par processus et par utilisateur, sur 30 à 60 jours. Pour le forensic, la colonne de consommation réseau par processus est l'information la plus précieuse : elle révèle quel processus a transféré quel volume de données — excellent pour quantifier l'exfiltration même si le processus n'est plus actif. Outil : **SrumECmd** — `SrumECmd.exe -f SRUDB.dat -r SOFTWARE --csv output/`.
 
@@ -54,5 +54,10 @@ La vérification croisée avec **Autoruns** (Sysinternals) ou Velociraptor (quer
 > **AmcacheParser :** confirme les hashes SHA1 de `psexec.exe`, `rclone.exe`, et `mimikatz.exe`. Soumission sur VirusTotal : `mimikatz.exe` est identifié positivement. `rclone.exe` est le binaire officiel (non malveillant en soi — c'est un outil de synchronisation cloud légitime détourné).
 >
 > **SrumECmd :** `rclone.exe` a transféré 183 Go de données réseau en 12 jours. C'est la quantification de l'exfiltration, confirmant les 180 Go estimés via les logs proxy.
+
+[^amcache-anssi]: ANSSI, [Analyse de l'AmCache](https://cyber.gouv.fr/nous-connaitre/publications/publications-scientifiques/analyse-de-lamcache/), Blanche Lagny, 2019.
+[^amcache-hash]: Kaspersky, [analyse de l'AmCache](https://securelist.com/amcache-forensic-artifact/117622/) : le SHA-1 porte sur les 31 457 280 premiers octets.
+[^shimcache]: Mandiant, [*Caching Out: The Value of Shimcache for Investigators*](https://cloud.google.com/blog/topics/threat-intelligence/caching-out-the-val).
+[^bam]: Velociraptor, [artefact Windows.Forensics.Bam](https://docs.velociraptor.app/artifact_references/pages/windows.forensics.bam).
 
 ---

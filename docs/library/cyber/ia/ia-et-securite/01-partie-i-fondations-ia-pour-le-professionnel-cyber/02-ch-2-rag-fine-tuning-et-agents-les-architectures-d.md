@@ -41,7 +41,7 @@ L’architecture typique d’un agent comprend un LLM comme « cerveau » qui re
 
 Le risque fondamental est l’**excessive agency** : un agent manipulé (via prompt injection) ou mal configuré (privilèges excessifs) peut causer des dommages réels sur le SI. Un agent avec accès à l’Active Directory qui reçoit une instruction de reset de mot de passe via une injection cachée dans un ticket de support peut compromettre un compte admin. Un agent avec accès à un système de paiement peut initier des virements. La surface d’attaque n’est plus limitée à la génération de texte — elle inclut toutes les actions que l’agent peut effectuer.
 
-Le **Model Context Protocol (MCP)**, standardisé par Anthropic et adopté de façon croissante par l’écosystème, formalise la connexion entre les LLMs et les outils/données externes. Chaque serveur MCP expose des « outils » (fonctions) et des « ressources » (données) que le LLM peut utiliser. Du point de vue sécurité, chaque serveur MCP est une surface d’attaque distincte avec ses propres permissions, ses propres vulnérabilités, et ses propres vecteurs d’injection. Un serveur MCP compromis ou malveillant peut injecter des données falsifiées dans le contexte du LLM, exfiltrer des informations via les paramètres d’appel, ou exécuter des actions non autorisées. L’ANSSI et des travaux de recherche (notamment Elastic Security Labs fin 2025) ont identifié les agents MCP comme un vecteur d’attaque émergent majeur.
+Le **Model Context Protocol (MCP)**, standardisé par Anthropic[^mcp] et adopté de façon croissante par l’écosystème, formalise la connexion entre les LLMs et les outils/données externes. Chaque serveur MCP expose des « outils » (fonctions) et des « ressources » (données) que le LLM peut utiliser. Du point de vue sécurité, chaque serveur MCP est une surface d’attaque distincte avec ses propres permissions, ses propres vulnérabilités, et ses propres vecteurs d’injection. Un serveur MCP compromis ou malveillant peut injecter des données falsifiées dans le contexte du LLM, exfiltrer des informations via les paramètres d’appel, ou exécuter des actions non autorisées. L’ANSSI et des travaux de recherche (notamment Elastic Security Labs en septembre 2025[^elastic-mcp]) ont identifié les agents MCP comme un vecteur d’attaque émergent majeur.
 
 ## 2.4 Le serving : infrastructure d’inférence
 
@@ -53,7 +53,7 @@ Par défaut, la plupart des serveurs d’inférence auto-hébergés n’ont pas 
 
 ## 2.5 Les frameworks d’orchestration
 
-LangChain et LlamaIndex sont les deux frameworks dominants pour construire des applications LLM (RAG, agents, pipelines). Ils simplifient considérablement le développement mais introduisent une couche de complexité et de dépendances. LangChain en particulier a connu plusieurs vulnérabilités critiques documentées (RCE, path traversal) en raison de son architecture permissive qui exécute du code arbitraire via certains modules. En production sécurisée, chaque module de framework utilisé doit être audité et mis à jour — l’approche « installer LangChain et utiliser tous les modules disponibles » est une exposition majeure (voir Ch.8 sur la supply chain).
+LangChain et LlamaIndex sont les deux frameworks dominants pour construire des applications LLM (RAG, agents, pipelines). Ils simplifient considérablement le développement mais introduisent une couche de complexité et de dépendances. LangChain en particulier a connu plusieurs vulnérabilités critiques documentées (RCE, path traversal) en raison de son architecture permissive qui exécute du code arbitraire via certains modules.[^langchain] En production sécurisée, chaque module de framework utilisé doit être audité et mis à jour — l’approche « installer LangChain et utiliser tous les modules disponibles » est une exposition majeure (voir Ch.8 sur la supply chain).
 
 > **🔵 Fil rouge — Épisode 2**
 > Karim cartographie les architectures techniques des trois cas d’usage de NovaSanté :
@@ -63,5 +63,9 @@ LangChain et LlamaIndex sont les deux frameworks dominants pour construire des a
 > - **Agent help desk** : LLM (Mistral) avec accès à deux outils via MCP — un serveur MCP Active Directory (reset password, lookup user) et un serveur MCP ServiceNow (créer ticket, mettre à jour ticket, consulter FAQ).
 > 
 > Karim note que chaque architecture a une surface d’attaque radicalement différente. L’assistant RAG expose la base documentaire santé. Le module fraude expose le pipeline de scoring. L’agent help desk expose l’AD et le système de ticketing. Trois threat models distincts à construire.
+
+[^mcp]: Anthropic, [présentation du Model Context Protocol](https://www.anthropic.com/news/model-context-protocol), 25 novembre 2024.
+[^elastic-mcp]: Elastic Security Labs, [attaques et défenses des outils MCP](https://www.elastic.co/security-labs/mcp-tools-attack-defense-recommendations), 19 septembre 2025.
+[^langchain]: Unit 42 (Palo Alto Networks), [vulnérabilités de LangChain](https://unit42.paloaltonetworks.com/langchain-vulnerabilities/) : CVE-2023-46229 et CVE-2023-44467.
 
 -----

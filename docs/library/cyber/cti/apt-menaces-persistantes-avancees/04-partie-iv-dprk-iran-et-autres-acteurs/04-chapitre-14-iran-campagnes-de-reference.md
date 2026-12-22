@@ -25,7 +25,7 @@ Ce chapitre présente les campagnes iraniennes emblématiques, organisées chron
 
 **Impact** : environ **1 000 centrifugeuses détruites**, programme iranien retardé de 2-3 ans selon les estimations. Stuxnet a démontré que le cyber pouvait causer des dommages physiques significatifs à un programme militaro-industriel majeur.
 
-**Propagation non intentionnelle** : Stuxnet s’est propagé au-delà des systèmes ciblés (machines Windows génériques, réseaux industriels non ciblés) via USB, ce qui a conduit à sa découverte en 2010 par des chercheurs en sécurité biélorusses puis internationaux.
+**Propagation non intentionnelle** : Stuxnet s’est propagé au-delà des systèmes ciblés (machines Windows génériques, réseaux industriels non ciblés) via USB, ce qui a conduit à sa découverte en 2010 par des chercheurs en sécurité biélorusses puis internationaux.[^stuxnet-wired]
 
 **Catalyseur iranien** : Stuxnet a eu un **effet boomerang** majeur. L’Iran, conscient de la capacité cyber offensive déployée contre lui, a investi massivement dans son propre programme cyber offensif. Shamoon, développé environ 2 ans après Stuxnet, est la réponse iranienne — un wiper déployé contre Saudi Aramco (allié américain régional) en 2012. L’Iran est depuis devenu un acteur cyber significatif, étape structurée par Stuxnet.
 
@@ -35,7 +35,7 @@ Ce chapitre présente les campagnes iraniennes emblématiques, organisées chron
 
 **Acteur** : attribué à l’Iran, avec liens APT33 pour certaines itérations. **Paradigme** : wiper destructif à grande échelle comme représailles stratégiques.
 
-**Shamoon v1 (août 2012)** : déployé contre **Saudi Aramco**, compagnie pétrolière nationale saoudienne. Le wiper a effacé les disques durs de **30 000 postes de travail** (soit environ 75% du parc de la compagnie). Les systèmes de production pétrolière n’ont pas été touchés, mais les opérations administratives ont été paralysées pendant des semaines. Parallèlement, un wiper similaire a frappé RasGas (Qatar) avec un impact plus limité.
+**Shamoon v1 (août 2012)** : déployé contre **Saudi Aramco**, compagnie pétrolière nationale saoudienne. Le wiper a effacé les disques durs de **30 000 postes de travail**.[^shamoon] Les systèmes de production pétrolière n’ont pas été touchés, mais les opérations administratives ont été paralysées pendant des semaines. Parallèlement, un wiper similaire a frappé RasGas (Qatar) avec un impact plus limité.
 
 **Message politique** : Shamoon v1 a été interprété comme une **représailles iranienne** pour Stuxnet, dirigée contre un allié majeur des États-Unis dans la région. Le message : « si vous nous attaquez, nous pouvons frapper votre industrie pétrolière ».
 
@@ -47,7 +47,7 @@ Ce chapitre présente les campagnes iraniennes emblématiques, organisées chron
 
 ## 14.3 Campagne contre l’Albanie (juillet 2022)
 
-**Acteur** : Iran (MOIS, attribution publique par les États-Unis en septembre 2022 via sanctions OFAC et par l’Albanie). **Paradigme** : wiper + ransomware déployés pour représailles politiques.
+**Acteur** : Iran (MOIS, attribution publique par les États-Unis en septembre 2022 via sanctions OFAC et par l’Albanie).[^albanie] **Paradigme** : wiper + ransomware déployés pour représailles politiques.
 
 **Contexte** : l’Albanie hébergeait un important camp de l’organisation d’opposition iranienne **MEK** (Mujahideen-e-Khalq — Organisation des Moudjahidin du peuple), à la suite d’un accord avec les États-Unis dans les années 2010 pour leur accueil depuis l’Irak. L’Iran considère le MEK comme un groupe terroriste et a exigé son expulsion.
 
@@ -70,7 +70,7 @@ Le conflit Israël-Hamas déclenché en octobre 2023 a amplifié les cyberopéra
 - **Opérations contre les sous-traitants de défense israéliens et américains** : espionnage classique.
 - **Opérations d’influence** : amplification de narratifs pro-palestiniens sur les réseaux sociaux, deepfakes ponctuels, manipulation de contenus.
 
-**Ciblage US post-octobre 2023** : les opérations iraniennes contre des cibles américaines ont également augmenté, notamment contre des infrastructures eau (« Cyber Av3ngers » a revendiqué plusieurs attaques contre des systèmes d’eau municipaux US via exploitation de PLC Unitronics exposés — démonstration plus symbolique qu’impactante mais message clair).
+**Ciblage US post-octobre 2023** : les opérations iraniennes contre des cibles américaines ont également augmenté, notamment contre des infrastructures eau (« Cyber Av3ngers » a revendiqué plusieurs attaques contre des systèmes d’eau municipaux US via exploitation de PLC Unitronics exposés — démonstration plus symbolique qu’impactante mais message clair).[^unitronics]
 
 ## 14.5 Surveillance des dissidents et diaspora
 
@@ -94,5 +94,10 @@ La synthèse des campagnes iraniennes révèle un profil distinct dans l’écos
 **Montée en sophistication** : Scarred Manticore (2023) suggère que le MOIS investit dans des capacités plus sophistiquées. La trajectoire est à la hausse, même si l’Iran reste un cran en-dessous des acteurs de pointe.
 
 **Pour l’analyste** : face à une intrusion attribuée à l’Iran, les questions discriminantes sont : MOIS ou IRGC ? Opération de renseignement classique ou opération destructive/représailles ? Lien avec un événement politique/régional récent ? Utilisation d’une fausse bannière hacktiviste ?
+
+[^stuxnet-wired]: Wired, [extrait de *Countdown to Zero Day*](https://www.wired.com/2014/11/countdown-to-zero-day-stuxnet/), K. Zetter, 2014.
+[^shamoon]: Dark Reading, [30 000 machines touchées chez Saudi Aramco](https://www.darkreading.com/cyberattacks-data-breaches/30-000-machines-infected-in-targeted-attack-on-saudi-aramco), août 2012.
+[^albanie]: Trésor américain, [sanctions contre le MOIS](https://home.treasury.gov/news/press-releases/jy0941), 9 septembre 2022 ; CISA et FBI, [l'attaque contre l'Albanie](https://www.cisa.gov/news-events/cybersecurity-advisories/aa22-264a) : accès initial quatorze mois avant la destruction.
+[^unitronics]: CISA et partenaires, [automates Unitronics exploités par l'IRGC](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-335a), décembre 2023.
 
 -----

@@ -13,7 +13,7 @@ up:
 
 macOS possède des artefacts forensic riches et spécifiques qui n'existent pas sur Windows ni Linux.
 
-Le **Unified Logging** (introduit en macOS 10.12) est le système de journalisation le plus riche des OS modernes — il capture des milliards d'événements par jour (processus, réseau, système, applications). L'outil `log show` permet d'interroger les logs avec des filtres : `log show --predicate 'processImagePath contains "ssh"' --start "2026-01-01" --end "2026-03-08"`. L'outil `log collect` exporte les logs pour analyse offline.
+Le **Unified Logging** (introduit en macOS 10.12)[^macos-logs] est le système de journalisation le plus riche des OS modernes — il capture en continu un très grand nombre d'événements (processus, réseau, système, applications). L'outil `log show` permet d'interroger les logs avec des filtres : `log show --predicate 'processImagePath contains "ssh"' --start "2026-01-01" --end "2026-03-08"`. L'outil `log collect` exporte les logs pour analyse offline.
 
 Les **FSEvents** (File System Events, stockés dans `.fseventsd/` à la racine de chaque volume) enregistrent toutes les modifications du système de fichiers avec un identifiant d'événement séquentiel. Ils persistent même après suppression des fichiers — c'est l'équivalent fonctionnel du $UsnJrnl de Windows.
 
@@ -26,5 +26,7 @@ Les **Spotlight metadata** (index `.Spotlight-V100/`) contiennent les métadonn�
 **LaunchAgents / LaunchDaemons** (`~/Library/LaunchAgents/`, `/Library/LaunchAgents/`, `/Library/LaunchDaemons/`) sont les mécanismes de persistance macOS — des fichiers plist qui définissent des programmes à exécuter automatiquement.
 
 Outils macOS forensics : **mac_apt** (macOS Artifact Parsing Tool — open source, parse les artefacts spécifiques macOS), **APOLLO** (Apple Pattern of Life Lazy Output — parse KnowledgeC.db et d'autres bases de données d'activité), et **Unified Log Parser**.
+
+[^macos-logs]: Mandiant, [les journaux unifiés de macOS](https://cloud.google.com/blog/topics/threat-intelligence/reviewing-macos-unified-logs).
 
 ---

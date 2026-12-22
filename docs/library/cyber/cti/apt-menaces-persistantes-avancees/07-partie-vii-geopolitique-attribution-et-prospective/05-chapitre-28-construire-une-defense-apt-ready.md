@@ -21,7 +21,7 @@ La justification de l’« assume breach » : face à des acteurs comme Volt Typ
 
 **Defense in depth** : multiples couches de défense indépendantes, de manière à ce qu’une défaillance à une couche soit compensée par les suivantes. Couches typiques : sécurité périmétrique, endpoint, identity, cloud/SaaS, réseau interne, applicatif, données, détection/réponse. Un attaquant qui franchit une couche doit en franchir d’autres avant d’atteindre les données critiques.
 
-**Zero Trust** : ne pas faire confiance par défaut aux utilisateurs, appareils, ou applications, même à l’intérieur du périmètre. Chaque accès est authentifié, autorisé, et validé. Le concept a été formalisé par Forrester (John Kindervag, 2010) et adopté largement — **NIST SP 800-207** (Zero Trust Architecture, 2020) en donne un cadre de référence.
+**Zero Trust** : ne pas faire confiance par défaut aux utilisateurs, appareils, ou applications, même à l’intérieur du périmètre. Chaque accès est authentifié, autorisé, et validé. Le concept a été formalisé par Forrester (John Kindervag, 2010) et adopté largement — **NIST SP 800-207** (Zero Trust Architecture, 2020)[^zero-trust] en donne un cadre de référence.
 
 Application Zero Trust : MFA résistant au phishing pour tous les accès, conditional access basé sur le contexte, micro-segmentation réseau, verification continue plutôt que session persistante, principle of least privilege strict.
 
@@ -237,5 +237,7 @@ La défense APT-ready n’existe pas sans équipes **formées et motivées**. Qu
 **Culture d’apprentissage des incidents** : après chaque incident (réel ou simulé), **post-mortem blameless** — analyse des faits, identification des causes systémiques, actions correctives documentées. Les équipes qui cachent les erreurs apprennent moins que celles qui les exposent et corrigent.
 
 **Relation avec la direction** : le CISO doit pouvoir parler métier, budget, et risque, pas seulement technique. La défense APT-ready exige des investissements que la direction doit comprendre et soutenir — d’où l’importance de traduire les menaces APT en langage d’impact business compréhensible par le non-technique.
+
+[^zero-trust]: NIST, [SP 800-207](https://csrc.nist.gov/pubs/sp/800/207/final), *Zero Trust Architecture*, août 2020.
 
 -----

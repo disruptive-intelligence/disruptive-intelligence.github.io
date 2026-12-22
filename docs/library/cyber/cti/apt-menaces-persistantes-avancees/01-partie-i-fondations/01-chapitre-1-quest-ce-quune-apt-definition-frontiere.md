@@ -15,7 +15,7 @@ Le terme **APT** (Advanced Persistent Threat) désigne un adversaire généralem
 
 **Advanced** ne signifie pas forcément « zero-day » ou « malware jamais vu ». Beaucoup d’APT réussissent avec des credentials volés, des vulnérabilités connues non patchées, ou du Living off the Land quasi exclusif (Volt Typhoon est l’exemple canonique). Ce qui est « advanced », c’est la combinaison de quatre éléments : **capacité d’adaptation** (l’attaquant change de TTP quand il est détecté), **tradecraft mature** (OPSEC, évasion, persistence multi-couches), **ressources conséquentes** (temps, budget, opérateurs formés, infrastructure renouvelable), et **renseignement préalable** sur la cible (reconnaissance, HUMINT, collection passive en amont).
 
-**Persistent** signifie que l’objectif n’est pas un coup unique. L’adversaire investit dans la persistence — backdoors multiples, accès redondants, mécanismes de réinfection si éjecté. Le **dwell time** (temps écoulé entre la compromission initiale et la détection) se mesure typiquement en semaines à mois. Pour les opérations de pré-positionnement sophistiquées (Volt Typhoon dans les infrastructures US, Sandworm dans les réseaux énergétiques européens), il se mesure en **années**. La moyenne observée par Mandiant dans son rapport M-Trends est passée de 205 jours en 2014 à 10 jours en 2023 — mais cette baisse cache une bimodalité : les compromissions de ransomware sont détectées vite (impact visible), les compromissions APT silencieuses restent longtemps sous le radar.
+**Persistent** signifie que l’objectif n’est pas un coup unique. L’adversaire investit dans la persistence — backdoors multiples, accès redondants, mécanismes de réinfection si éjecté. Le **dwell time** (temps écoulé entre la compromission initiale et la détection) se mesure typiquement en semaines à mois. Pour les opérations de pré-positionnement sophistiquées (Volt Typhoon dans les infrastructures US, Sandworm dans les réseaux énergétiques européens), il se mesure en **années**. La médiane observée par Mandiant dans son rapport M-Trends est passée de 205 jours en 2014 à 10 jours en 2023, avant de remonter à 11 jours en 2024 puis 14 en 2025.[^mtrends] Cette baisse cache une bimodalité : les compromissions de ransomware sont détectées vite (impact visible), les compromissions APT silencieuses restent longtemps sous le radar.
 
 **Threat** rappelle qu’on parle d’une menace intentionnelle, dirigée par des humains. Des opérateurs prennent des décisions en temps réel, adaptent leur approche aux contre-mesures de la victime, et ont des objectifs stratégiques définis par un commanditaire — un service de renseignement, un état-major militaire, ou un appareil gouvernemental. Cette dimension humaine distingue l’APT d’un malware automatisé ou d’un ransomware opportuniste.
 
@@ -48,7 +48,7 @@ Le **cyberespionnage** est l’objectif le plus courant en volume. Il vise la co
 
 Le **pré-positionnement** est l’objectif stratégique le plus inquiétant. Il consiste à maintenir un accès dormant dans des infrastructures critiques — énergie, eau, télécoms, transport — pour une activation future en cas de conflit. L’opération ne vise pas l’exfiltration ni le sabotage immédiat ; elle vise à disposer d’un levier. **Volt Typhoon** (Chine, traité au Ch.22 et Ch.31) en est le cas d’école moderne. Sandworm (GRU) a pratiqué le pré-positionnement sur les infrastructures européennes dans le contexte du conflit ukrainien.
 
-Le **sabotage** vise à endommager ou détruire des systèmes. **NotPetya** (Sandworm, 2017) a causé plus de 10 milliards de dollars de dégâts mondiaux ; **Industroyer** (Sandworm, 2016) a provoqué un blackout à Kiev via la manipulation des protocoles industriels ; **Shamoon** (Iran, 2012) a détruit 30 000 postes de Saudi Aramco. Le sabotage cyber produit des effets physiques (blackouts) ou quasi physiques (destruction de capacité opérationnelle d’une organisation pendant des semaines).
+Le **sabotage** vise à endommager ou détruire des systèmes. **NotPetya** (Sandworm, 2017) a causé plus de 10 milliards de dollars de dégâts mondiaux[^notpetya-wired] ; **Industroyer** (Sandworm, 2016) a provoqué un blackout à Kiev via la manipulation des protocoles industriels ; **Shamoon** (Iran, 2012) a détruit 30 000 postes de Saudi Aramco. Le sabotage cyber produit des effets physiques (blackouts) ou quasi physiques (destruction de capacité opérationnelle d’une organisation pendant des semaines).
 
 L’**influence** et la **désinformation** manipulent l’opinion et déstabilisent politiquement. L’**ingérence électorale** de 2016 aux US (APT28 — DNC hack, puis publication coordonnée via WikiLeaks et DCLeaks) est le cas fondateur. Les campagnes russes contre les élections européennes, la campagne chinoise sur les réseaux sociaux occidentaux, les opérations iraniennes contre les diasporas sont la suite contemporaine. Le hack-and-leak (vol de données + publication orchestrée) est devenu un instrument standard de la guerre cognitive.
 
@@ -80,7 +80,7 @@ L’un des premiers obstacles de l’apprenant est le **naming chaos** : un mêm
 
 **CrowdStrike** utilise des **animaux par pays** : Bear (Russie — Fancy Bear = APT28, Cozy Bear = APT29), Panda (Chine — Wicked Panda = APT41, Stone Panda = APT10), Chollima (DPRK — Stardust Chollima = APT38, Velvet Chollima = APT43), Kitten (Iran — Charming Kitten = APT35, Fox Kitten), Jackal (hacktivisme), Buffalo (Vietnam — OceanBuffalo = APT32), Crane (Corée du Sud), Spider (cybercrime — Scattered Spider, Wizard Spider).
 
-**Microsoft** a refondu sa convention en 2023 autour de **thèmes météo par origine** : Blizzard (Russie — Midnight Blizzard = APT29, Forest Blizzard = APT28, Seashell Blizzard = Sandworm, Aqua Blizzard = Gamaredon, Secret Blizzard = Turla), Typhoon (Chine — Volt Typhoon, Salt Typhoon, Flax Typhoon, Brass Typhoon = APT41), Sleet (DPRK — Diamond Sleet = Lazarus, Sapphire Sleet = APT38, Emerald Sleet = Kimsuky), Sandstorm (Iran — Peach Sandstorm = APT33, Mint Sandstorm = APT35, Hazel Sandstorm = APT34, Mango Sandstorm = MuddyWater), Storm (cybercrime), Tempest (acteurs privés), Flood (DDoS).
+**Microsoft** a refondu sa convention en 2023[^noms-ms] autour de **thèmes météo par origine** : Blizzard (Russie — Midnight Blizzard = APT29, Forest Blizzard = APT28, Seashell Blizzard = Sandworm, Aqua Blizzard = Gamaredon, Secret Blizzard = Turla), Typhoon (Chine — Volt Typhoon, Salt Typhoon, Flax Typhoon, Brass Typhoon = APT41), Sleet (DPRK — Diamond Sleet = Lazarus, Sapphire Sleet = APT38, Emerald Sleet = Kimsuky), Sandstorm (Iran — Peach Sandstorm = APT33, Mint Sandstorm = APT35, Hazel Sandstorm = APT34, Mango Sandstorm = MuddyWater), Storm (cybercrime), Tempest (acteurs privés), Flood (DDoS).
 
 **Kaspersky** utilise des noms variables et créatifs (Turla, Equation Group, BlueNoroff, ProjectSauron) sans convention systématique.
 
@@ -94,7 +94,7 @@ L’**Annexe C** consolide les correspondances. Pour l’opérationnel : quand v
 
 Plusieurs centaines de groupes APT sont suivis publiquement par l’écosystème CTI mondial. L’ordre de grandeur :
 
-- **MITRE ATT&CK Groups** répertorie environ 160 groupes documentés publiquement (février 2026).
+- **MITRE ATT&CK Groups** répertorie 182 groupes documentés publiquement (décembre 2026).[^attack-groupes]
 - **Malpedia** (Fraunhofer FKIE) référence plusieurs centaines de familles de malware attribuées à des acteurs étatiques.
 - **CrowdStrike** déclare suivre plus de 230 acteurs (adversaires nommés, 2024 Global Threat Report).
 - **Mandiant** suit plus de 300 intrusion sets dans son périmètre interne (dont beaucoup restent en UNC, non promus en APTxx publics).
@@ -121,5 +121,10 @@ Deux implications pour l’analyste. La première : même un expert ne peut pas 
 > **Premier diagnostic du CERT** : « Ce n’est pas un cybercriminel, pas un hacktiviste, pas un incident opportuniste. Le ciblage d’un poste OT, la persistence discrète, l’absence d’action visible, la patience — tous les signaux évoquent une APT en phase de reconnaissance ou de pré-positionnement. La question est : lequel, et pour quoi faire ? »
 > 
 > Le dossier BLACKOUT commence. Il faudra traverser les six parties suivantes pour le comprendre.
+
+[^mtrends]: Mandiant, [M-Trends 2024](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2024) et [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026).
+[^notpetya-wired]: Wired, [*The Untold Story of NotPetya*](https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/), 2018.
+[^noms-ms]: Microsoft, [convention de nommage des acteurs](https://learn.microsoft.com/en-us/defender-xdr/microsoft-threat-actor-naming).
+[^attack-groupes]: MITRE ATT&CK, [liste des groupes](https://attack.mitre.org/groups/).
 
 -----

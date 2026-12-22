@@ -19,7 +19,7 @@ Ce chapitre présente les campagnes chinoises les plus emblématiques, et analys
 
 **Scope victimes** : estimations entre des dizaines et des centaines de clients finaux touchés à travers le monde, dans des secteurs variés (aérospatial, ingénierie, énergie, télécoms, pharma, médias).
 
-**Découverte et publication** : l’opération a été découverte et documentée publiquement en 2017-2018 par **PwC** et **BAE Systems** dans un rapport conjoint. L’indictment DOJ de décembre 2018 a consolidé l’attribution à APT10 / MSS Tianjin et nommé deux ressortissants chinois.
+**Découverte et publication** : l’opération a été découverte et documentée publiquement en 2017-2018 par **PwC** et **BAE Systems** dans un rapport conjoint. L’indictment DOJ de décembre 2018 a consolidé l’attribution à APT10 / MSS Tianjin et nommé deux ressortissants chinois.[^apt10-doj-2]
 
 **Leçons** :
 
@@ -29,9 +29,9 @@ Ce chapitre présente les campagnes chinoises les plus emblématiques, et analys
 
 ## 10.2 Hafnium / ProxyLogon (2021)
 
-**Acteur** : Hafnium (MSS, probablement Hubei). **Paradigme** : exploitation massive d’une vulnérabilité 0-day Exchange pour compromettre des dizaines de milliers d’organisations en quelques jours.
+**Acteur** : Hafnium (MSS, bureau de Shanghai selon le DOJ[^hafnium-doj]). **Paradigme** : exploitation massive d’une vulnérabilité 0-day Exchange pour compromettre des dizaines de milliers d’organisations en quelques jours.
 
-**Synthèse** : début mars 2021, Microsoft publie des correctifs d’urgence pour quatre vulnérabilités Exchange (CVE-2021-26855, CVE-2021-26857, CVE-2021-26858, CVE-2021-27065 — collectivement nommées **ProxyLogon**). L’exploitation avait commencé début janvier 2021 par un acteur étatique (Hafnium) de manière ciblée. À partir de fin février / début mars 2021, l’exploitation s’est massifiée — des dizaines de groupes ont commencé à exploiter la vulnérabilité, souvent pour déposer des web shells pour un accès futur.
+**Synthèse** : début mars 2021, Microsoft publie des correctifs d’urgence pour quatre vulnérabilités Exchange (CVE-2021-26855, CVE-2021-26857, CVE-2021-26858, CVE-2021-27065 — collectivement nommées **ProxyLogon**).[^hafnium-ms] L’exploitation avait commencé début janvier 2021 par un acteur étatique (Hafnium) de manière ciblée. À partir de fin février / début mars 2021, l’exploitation s’est massifiée — des dizaines de groupes ont commencé à exploiter la vulnérabilité, souvent pour déposer des web shells pour un accès futur.
 
 **Impact** : estimations entre **30 000 et 250 000 organisations compromises mondialement** en l’espace de quelques semaines. Impact massif sur les organisations européennes notamment, beaucoup utilisant Exchange on-premises. Le MOIE français (Ministère de l’Intérieur) et de nombreuses administrations européennes ont été affectés.
 
@@ -47,9 +47,9 @@ Ce chapitre présente les campagnes chinoises les plus emblématiques, et analys
 
 **Acteur** : Storm-0558 (nomenclature Microsoft, acteur chinois sous investigation). **Paradigme** : compromission d’une clé de signature cloud permettant l’accès aux emails gouvernementaux.
 
-**Synthèse** : en juillet 2023, Microsoft révèle publiquement que Storm-0558 a compromis une **clé privée de signature MSA** (Microsoft Account) en 2021 et l’a utilisée pour forger des tokens d’authentification permettant d’accéder aux emails Outlook.com et à certaines ressources Exchange Online. Le groupe a utilisé ces tokens pour accéder aux emails d’**environ 25 organisations gouvernementales**, dont le Département d’État américain et des gouvernements européens.
+**Synthèse** : en juillet 2023, Microsoft révèle publiquement que Storm-0558 a compromis une **clé privée de signature MSA** (Microsoft Account) et l’a utilisée pour forger des tokens d’authentification permettant d’accéder aux emails Outlook.com et à certaines ressources Exchange Online. Le groupe a utilisé ces tokens pour accéder aux emails d’**environ 25 organisations gouvernementales**, dont le Département d’État américain et des gouvernements européens. Microsoft n’a pas établi comment la clé a été volée : l’hypothèse d’un crash dump de 2021 n’a pas été confirmée.[^storm-0558]
 
-L’enquête ultérieure, notamment par la **Cyber Safety Review Board** (CSRB — institution fédérale américaine), a produit un **rapport public** en 2024 qui est une lecture fondatrice pour comprendre les défaillances dans la sécurité du cloud Microsoft. Le rapport identifie une série de défaillances : gestion inadéquate des clés cryptographiques, visibilité insuffisante des anomalies, culture de sécurité critiquée.
+L’enquête ultérieure, notamment par la **Cyber Safety Review Board** (CSRB — institution fédérale américaine), a produit un **rapport public** en 2024 qui est une lecture fondatrice pour comprendre les défaillances dans la sécurité du cloud Microsoft. Le rapport identifie une série de défaillances : gestion inadéquate des clés cryptographiques, visibilité insuffisante des anomalies, culture de sécurité critiquée.[^csrb-0558]
 
 **Impact** :
 
@@ -63,7 +63,7 @@ L’enquête ultérieure, notamment par la **Cyber Safety Review Board** (CSRB �
 
 **Acteur** : Salt Typhoon (PRC). **Paradigme** : espionnage stratégique via compromission des télécoms.
 
-**Synthèse** : révélé publiquement entre octobre et décembre 2024, Salt Typhoon a compromis de multiples opérateurs télécoms américains majeurs (Verizon, AT&T, Lumen confirmés ; d’autres suspectés ou en investigation). La compromission aurait duré **au moins un an, peut-être davantage**, avant détection.
+**Synthèse** : révélé publiquement entre octobre et décembre 2024, Salt Typhoon a compromis de multiples opérateurs télécoms américains majeurs (Verizon, AT&T, Lumen confirmés ; d’autres suspectés ou en investigation).[^salt-2] La compromission aurait duré **au moins un an, peut-être davantage**, avant détection.
 
 **Accès obtenu** :
 
@@ -130,5 +130,12 @@ La conséquence analytique majeure de ces évolutions : l’**attribution préci
 **Sophistication croissante** : moins d’erreurs opérationnelles, moins d’artefacts d’attribution, usage intensif des abus de services légitimes et du LotL qui produisent moins de signatures.
 
 **Implications pour l’analyste** : face à une intrusion attribuée « à la Chine », préciser **quel groupe** spécifiquement est souvent difficile ou impossible sans accès à du renseignement non-public. La discipline consiste à : (1) tester plusieurs hypothèses (MSS Hainan vs MSS Tianjin vs PLA vs contractor) via ACH, (2) coter la confiance prudemment (« probablement acteur chinois, groupe non déterminé avec confiance »), (3) ne pas laisser le prestige d’une attribution précise forcer une conclusion sous-étayée.
+
+[^apt10-doj-2]: Département de la Justice, [deux membres d'APT10 inculpés](https://www.justice.gov/archives/opa/pr/two-chinese-hackers-associated-ministry-state-security-charged-global-computer-intrusion), 20 décembre 2018.
+[^hafnium-doj]: Département de la Justice, [arrestation de Xu Zewei](https://www.justice.gov/opa/pr/justice-department-announces-arrest-prolific-chinese-state-sponsored-contract-hacker), juillet 2025.
+[^hafnium-ms]: Microsoft, [Hafnium vise Exchange](https://www.microsoft.com/en-us/security/blog/2021/03/02/hafnium-targeting-exchange-servers/), 2 mars 2021.
+[^storm-0558]: Microsoft, [enquête sur l'obtention de la clé](https://www.microsoft.com/en-us/msrc/blog/2023/09/results-of-major-technical-investigations-for-storm-0558-key-acquisition), septembre 2023, puis mise à jour : aucun crash dump contenant la clé n'a été retrouvé.
+[^csrb-0558]: Département de la Sécurité intérieure, [rapport du CSRB](https://www.dhs.gov/archive/news/2024/04/02/cyber-safety-review-board-releases-report-microsoft-online-exchange-incident-summer), 2 avril 2024 : l'intrusion était évitable.
+[^salt-2]: CISA et FBI, [déclaration commune](https://www.cisa.gov/news-events/news/joint-statement-fbi-and-cisa-peoples-republic-china-prc-targeting-commercial-telecommunications), novembre 2024 ; CISA et partenaires, [avis d'août 2025](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a).
 
 -----

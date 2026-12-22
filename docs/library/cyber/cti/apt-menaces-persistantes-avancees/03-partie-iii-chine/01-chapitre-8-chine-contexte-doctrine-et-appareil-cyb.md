@@ -55,7 +55,7 @@ Ce modèle offre plusieurs avantages pour l’État chinois : déni plausible (l
 
 ## 8.5 Le leak i-Soon de février 2024
 
-**i-Soon (Anxun Information Technology)** est une société basée à Shanghai, spécialisée en outils de surveillance et en opérations cyber pour le compte de multiples clients gouvernementaux chinois (MSS, PLA, polices provinciales). **En février 2024, un leak massif de données internes d’i-Soon** a révélé le fonctionnement de cet écosystème de contractors.
+**i-Soon (Anxun Information Technology)** est une société basée à Shanghai, spécialisée en outils de surveillance et en opérations cyber pour le compte de multiples clients gouvernementaux chinois (MSS, PLA, polices provinciales). **En février 2024, un leak massif de données internes d’i-Soon** a révélé le fonctionnement de cet écosystème de contractors.[^isoon]
 
 Plus de 500 fichiers ont été publiés sur GitHub par un contributeur anonyme (probablement un mécontent interne). Le leak comprend : échanges internes (WeChat, emails), documentation technique d’outils offensifs, listings de victimes, listings de clients gouvernementaux, négociations commerciales, plaintes d’employés.
 
@@ -118,5 +118,7 @@ Les priorités de ciblage chinoises révèlent les priorités stratégiques.
 > **Diagnostic CERT** : profil **également compatible avec un acteur chinois** — peut-être pas Volt Typhoon spécifiquement, mais un cluster chinois lié. **H2 Chine** reste plausible, avec une confiance à ce stade entre faible et modérée.
 > 
 > L’incertitude demeure. Le CERT continue l’investigation — notamment pour identifier des artefacts techniques additionnels qui pourraient trancher entre profil russe et profil chinois.
+
+[^isoon]: SentinelLabs, [la fuite i-Soon](https://www.sentinelone.com/labs/unmasking-i-soon-the-leak-that-revealed-chinas-cyber-operations/), février 2024.
 
 -----

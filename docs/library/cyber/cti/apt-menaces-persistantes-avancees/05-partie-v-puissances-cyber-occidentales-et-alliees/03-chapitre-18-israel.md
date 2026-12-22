@@ -79,7 +79,7 @@ Appliquée au cyber, cette doctrine se traduit par :
 
 La trajectoire de beaucoup de vétérans Unité 8200 vers la surveillance commerciale mérite un traitement dédié car elle structure une part majeure du marché mondial des PSO.
 
-**NSO Group** : fondé en 2010 par Niv Carmi, Shalev Hulio et Omri Lavie — vétérans de l’Unité 8200. Pegasus est devenu le spyware commercial le plus sophistiqué au monde. Ventes contrôlées par le **ministère israélien de la Défense** (les exportations de cyber-armes sont considérées comme des exportations d’armement en Israël, nécessitant des licences officielles) — ce qui signifie que le gouvernement israélien approuve la liste des clients étatiques de NSO. Cette structure a des implications géopolitiques : Israël utilise les autorisations NSO comme levier diplomatique (suspension/rétablissement selon les relations).
+**NSO Group** : fondé en 2010 par Niv Carmi, Shalev Hulio et Omri Lavie. Pegasus est devenu le spyware commercial le plus sophistiqué au monde. Ventes contrôlées par le **ministère israélien de la Défense** (les exportations de cyber-armes sont considérées comme des exportations d’armement en Israël, nécessitant des licences officielles) — ce qui signifie que le gouvernement israélien approuve la liste des clients étatiques de NSO. Cette structure a des implications géopolitiques : Israël utilise les autorisations NSO comme levier diplomatique (suspension/rétablissement selon les relations).
 
 **Intellexa** : consortium européen avec forte présence israélienne, fondé par Tal Dilian (vétéran du renseignement militaire israélien). Concurrent direct de NSO.
 
@@ -105,7 +105,7 @@ La trajectoire de beaucoup de vétérans Unité 8200 vers la surveillance commer
 
 **Réponses** :
 
-- **Entity List US** (novembre 2021) : NSO ajouté, restrictions d’accès aux technologies américaines.
+- **Entity List US** (novembre 2021)[^entity-list-2] : NSO ajouté, restrictions d’accès aux technologies américaines.
 - **Apple et Meta ont porté plainte** contre NSO.
 - **Enquêtes parlementaires** : enquête européenne PEGA (2022-2023) a produit des recommandations pour limiter l’usage des spywares en UE.
 - **Difficultés financières de NSO** : sanctions, contentieux, changements de direction.
@@ -127,5 +127,7 @@ Le conflit déclenché par l’attaque du Hamas le 7 octobre 2023 a amplifié la
 - **Campagnes d’influence coordonnées** : amplification de narratifs sur les réseaux sociaux, deepfakes ponctuels.
 
 **Cyberespace comme théâtre** : le conflit a illustré comment le cyber est intégré dans un conflit cinétique moderne — pas comme remplaçant du conventionnel, mais comme complément indispensable.
+
+[^entity-list-2]: Département du Commerce, [ajout de NSO et Candiru à l'Entity List](https://www.commerce.gov/news/press-releases/2021/11/commerce-adds-nso-group-and-other-foreign-companies-entity-list), 3 novembre 2021.
 
 -----

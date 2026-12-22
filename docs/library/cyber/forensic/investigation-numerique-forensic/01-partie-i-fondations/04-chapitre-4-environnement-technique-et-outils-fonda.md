@@ -39,7 +39,7 @@ Ces outils sont distribués gratuitement via le site d'Eric Zimmerman (ericzimme
 
 ## 4.5 Hashing et vérification d'intégrité
 
-Le hashing est le mécanisme fondamental de vérification d'intégrité en forensic. Un hash est une empreinte numérique de taille fixe calculée à partir de l'intégralité des données : si un seul bit change, le hash change complètement. **MD5** (128 bits) est rapide mais théoriquement vulnérable aux collisions (deux fichiers différents produisant le même hash — démontré en 2004). **SHA-256** (256 bits) est plus robuste et considéré comme sûr. La pratique recommandée est le **double hashing** (MD5 + SHA-256) : les deux doivent correspondre. La probabilité que deux fichiers différents produisent le même MD5 ET le même SHA-256 est négligeable.
+Le hashing est le mécanisme fondamental de vérification d'intégrité en forensic. Un hash est une empreinte numérique de taille fixe calculée à partir de l'intégralité des données : si un seul bit change, le hash change complètement. **MD5** (128 bits) est rapide mais vulnérable aux collisions : on sait depuis 2004 fabriquer deux fichiers différents qui ont le même hash.[^md5-2004] **SHA-256** (256 bits) est plus robuste et considéré comme sûr. La pratique recommandée est le **double hashing** (MD5 + SHA-256) : les deux doivent correspondre. La probabilité que deux fichiers différents produisent le même MD5 ET le même SHA-256 est négligeable.
 
 Les outils standards sont `md5sum` et `sha256sum` (Linux), `Get-FileHash` (PowerShell), et `hashdeep` (multi-hash, récursif — utile pour hasher des répertoires entiers). Chaque acquisition doit être accompagnée de ses hash, notés dans le journal d'investigation et le formulaire de chaîne de custody.
 
@@ -51,7 +51,7 @@ Les formats d'images : le format **raw** (dd) est une copie exacte, secteur par 
 
 ## 4.7 Outils de triage rapide
 
-Les outils de triage collectent rapidement les artefacts les plus pertinents sans image complète du disque. **KAPE** (Kroll Artifact Parser and Extractor) utilise des targets (définitions de quels fichiers/artefacts collecter) et des modules (parsers pour analyser les artefacts collectés). La commande `kape.exe --tsource C: --tdest E:\Output --target KapeTriage` collecte en quelques minutes les Event Logs, le registre, le Prefetch, l'Amcache, le ShimCache, la $MFT, le SRUM, les historiques navigateur, et d'autres artefacts clés. **Velociraptor** (open source, développé initialement par Google) est un agent déployable sur tout un parc : il permet de lancer des collectes et des hunts à distance sur des centaines de machines simultanément via des requêtes VQL (Velociraptor Query Language). **DFIR-ORC** (développé par l'ANSSI) est un outil de collecte français optimisé pour les grands déploiements dans les OIV.
+Les outils de triage collectent rapidement les artefacts les plus pertinents sans image complète du disque. **KAPE** (Kroll Artifact Parser and Extractor) utilise des targets (définitions de quels fichiers/artefacts collecter) et des modules (parsers pour analyser les artefacts collectés). La commande `kape.exe --tsource C: --tdest E:\Output --target KapeTriage` collecte en quelques minutes les Event Logs, le registre, le Prefetch, l'Amcache, le ShimCache, la $MFT, le SRUM, les historiques navigateur, et d'autres artefacts clés. **Velociraptor** (open source, inspiré de GRR de Google et d'OSQuery, aujourd'hui porté par Rapid7)[^velociraptor] est un agent déployable sur tout un parc : il permet de lancer des collectes et des hunts à distance sur des centaines de machines simultanément via des requêtes VQL (Velociraptor Query Language). **DFIR-ORC** (développé par l'ANSSI)[^dfir-orc] est un outil de collecte français optimisé pour les grands déploiements dans les OIV.
 
 ## 4.8 Environnement d'analyse
 
@@ -72,5 +72,9 @@ L'analyse se fait toujours sur une machine dédiée, jamais sur la machine sourc
 > **Serveur R&D Linux (SRV-RD-01) :** la machine est en production et ne peut pas être éteinte (les expériences en cours seraient perdues). Décision : acquisition logique à chaud — copie des logs (`/var/log/`), de l'historique bash, du crontab, des authorized_keys SSH, et des fichiers récemment modifiés. Image disque reportée à un arrêt de maintenance planifié (dans 5 jours).
 >
 > Choix du format : E01 pour l'image disque (compression, métadonnées intégrées, compatibilité Autopsy). Raw pour le dump mémoire (compatibilité Volatility 3).
+
+[^md5-2004]: X. Wang et al., [*Collisions for Hash Functions MD4, MD5, HAVAL-128 and RIPEMD*](https://eprint.iacr.org/2004/199), 2004.
+[^velociraptor]: Velociraptor, [histoire du projet](https://docs.velociraptor.app/docs/overview/history/).
+[^dfir-orc]: ANSSI, [dépôt DFIR-ORC](https://github.com/DFIR-ORC/dfir-orc).
 
 ---

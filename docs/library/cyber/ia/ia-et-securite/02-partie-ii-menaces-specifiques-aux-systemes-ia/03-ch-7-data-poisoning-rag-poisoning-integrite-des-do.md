@@ -17,7 +17,7 @@ Il existe deux formes principales. Le **poisoning de disponibilité** dégrade l
 
 Le **backdoor poisoning** est une variante sophistiquée du poisoning ciblé : l’attaquant insère un « déclencheur » (trigger) dans les données d’entraînement. Le modèle se comporte normalement sauf quand le déclencheur est présent dans l’entrée, auquel cas il produit le résultat voulu par l’attaquant. Un classifieur de spam backdooré pourrait, par exemple, laisser passer tout email contenant un mot-clé spécifique dans un champ caché.
 
-Des chercheurs ont démontré qu’un attaquant disposant de ressources modestes peut empoisonner des datasets web à grande échelle en achetant des domaines expirés référencés dans les datasets d’entraînement, avec aussi peu que 0,001 % des données du dataset suffisant pour induire des défaillances ciblées. Une étude conjointe du UK AI Security Institute et du Alan Turing Institute a montré qu’environ 250 documents malveillants suffisent pour empoisonner efficacement un modèle d’IA générative, indépendamment de la taille du dataset global.
+Des chercheurs ont démontré qu’un attaquant disposant de ressources modestes peut empoisonner des datasets web à grande échelle en achetant des domaines expirés référencés dans les datasets d’entraînement : environ 60 dollars suffisaient pour contrôler 0,01 % de LAION-400M.[^carlini] Dans le domaine médical, remplacer 0,001 % des tokens d’entraînement par de la désinformation suffit à rendre un modèle plus enclin à propager des erreurs.[^poison-medical] Une étude conjointe du UK AI Security Institute, du Alan Turing Institute et d’Anthropic a montré qu’environ 250 documents malveillants suffisent pour empoisonner efficacement un modèle d’IA générative, indépendamment de la taille du dataset global.[^poison-250]
 
 ## 7.2 RAG poisoning
 
@@ -45,5 +45,9 @@ Les attaques spécifiques au ML classique (supervisé, non supervisé) sont trop
 
 > **🔵 Fil rouge — Épisode 6**
 > Le module de détection de fraude de NovaSanté utilise un modèle XGBoost entraîné sur 3 ans d’historique de sinistres. Karim identifie deux risques spécifiques : d’une part, le concept drift — les patterns de fraude évoluent et le modèle doit être réévalué tous les trimestres ; d’autre part, le risque d’adversarial evasion — un fraudeur qui comprend les features du modèle (montant, délai de déclaration, fréquence des sinistres) peut ajuster sa fraude pour rester sous le seuil. Karim exige un monitoring de la distribution des scores et un jeu de test adversarial trimestriel.
+
+[^carlini]: N. Carlini et al., [*Poisoning Web-Scale Training Datasets is Practical*](https://arxiv.org/abs/2302.10149), 2023.
+[^poison-medical]: *Nature Medicine*, [empoisonnement de LLM médicaux](https://www.nature.com/articles/s41591-024-03445-1), 2025.
+[^poison-250]: UK AI Security Institute, [empoisonnement de données à grande échelle](https://www.aisi.gov.uk/blog/examining-backdoor-data-poisoning-at-scale), 9 octobre 2025, et [présentation d’Anthropic](https://www.anthropic.com/research/small-samples-poison).
 
 -----

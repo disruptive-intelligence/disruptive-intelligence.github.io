@@ -29,13 +29,13 @@ L'AD est une source critique souvent sous-exploitée en forensic. Le fichier **n
 
 Les **logs de réplication AD** sont essentiels pour détecter le DCSync (Event ID 4662 avec les GUID de réplication). Les **métadonnées AD** (date de création et de modification des objets, via `repadmin /showmeta` ou ADRecon) révèlent les modifications récentes — comptes créés, groupes modifiés, GPO ajoutées.
 
-**ADTimeline** (outil de l'ANSSI) produit une timeline des modifications AD à partir des métadonnées de réplication — c'est l'outil de référence pour comprendre chronologiquement ce que l'attaquant a fait dans l'AD.
+**ADTimeline** (outil de l'ANSSI)[^adtimeline] produit une timeline des modifications AD à partir des métadonnées de réplication — c'est l'outil de référence pour comprendre chronologiquement ce que l'attaquant a fait dans l'AD.
 
 ## 8.4 Acquisition des données cloud
 
-**Microsoft 365 :** l'Unified Audit Log (UAL) est exportable via PowerShell (`Search-UnifiedAuditLog`) ou via le portail Purview Compliance. La rétention dépend de la licence (180 jours en E3, jusqu'à 365 jours en E5). Le Sign-in Log est exportable via le portail Entra ID ou via l'API Microsoft Graph. L'eDiscovery permet de placer un **legal hold** sur des boîtes mail (préservation contre suppression) et d'exporter des données ciblées.
+**Microsoft 365 :** l'Unified Audit Log (UAL) est exportable via PowerShell (`Search-UnifiedAuditLog`) ou via le portail Purview Compliance. La rétention dépend de la licence (180 jours en E3, jusqu'à 365 jours en E5).[^m365-audit] Le Sign-in Log est exportable via le portail Entra ID ou via l'API Microsoft Graph. L'eDiscovery permet de placer un **legal hold** sur des boîtes mail (préservation contre suppression) et d'exporter des données ciblées.
 
-**AWS :** CloudTrail enregistre par défaut les appels API de gestion (exportables en JSON — `aws cloudtrail lookup-events`, 90 jours). Les accès aux données, comme `GetObject` sur S3, sont des *data events* : ils ne sont journalisés que si un trail ou un event data store a été configuré pour les capturer, et n'apparaissent jamais dans `lookup-events`. Les VPC Flow Logs capturent les métadonnées réseau. Les S3 Access Logs tracent les accès aux buckets. Les EBS Snapshots permettent de capturer l'état d'un volume sans arrêter l'instance.
+**AWS :** CloudTrail enregistre par défaut les appels API de gestion (exportables en JSON — `aws cloudtrail lookup-events`, 90 jours).[^cloudtrail] Les accès aux données, comme `GetObject` sur S3, sont des *data events* : ils ne sont journalisés que si un trail ou un event data store a été configuré pour les capturer, et n'apparaissent jamais dans `lookup-events`. Les VPC Flow Logs capturent les métadonnées réseau. Les S3 Access Logs tracent les accès aux buckets. Les EBS Snapshots permettent de capturer l'état d'un volume sans arrêter l'instance.
 
 Les **limitations de rétention** sont un piège fréquent : si le dwell time dépasse la rétention des logs cloud, les premières actions de l'attaquant sont perdues. La vérification de la rétention effective (pas théorique) doit être faite dès le début de l'investigation.
 
@@ -50,5 +50,9 @@ Les **limitations de rétention** sont un piège fréquent : si le dwell time d�
 > **Cloud :** NovaPharma utilise AWS pour le stockage des données R&D (S3) et Microsoft 365 (E3) pour la messagerie. Export du UAL M365 via PowerShell (180 jours disponibles — suffisant pour couvrir la fenêtre J-60 à J). Export de CloudTrail AWS (90 jours d'événements de gestion par défaut, mais NovaPharma avait configuré un trail vers S3 avec rétention longue, data events S3 inclus — les 12 derniers mois sont disponibles, accès aux objets compris).
 >
 > Premier résultat CloudTrail : 347 appels `GetObject` sur le bucket `projets-molecule-np427` en 5 jours (J-5 à J-1), depuis un rôle IAM légitime (`svc-backup-role`) mais utilisé depuis l'IP externe `103.xx.xx.xx` — le C2. Les access keys ont été exfiltrées du serveur R&D Linux par l'attaquant.
+
+[^adtimeline]: ANSSI, [dépôt ADTimeline](https://github.com/ANSSI-FR/ADTimeline).
+[^m365-audit]: Microsoft, [solutions d'audit de Purview](https://learn.microsoft.com/en-us/purview/audit-solutions-overview) : 180 jours pour Audit Standard, un an pour Audit Premium.
+[^cloudtrail]: AWS, [historique des événements CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/view-cloudtrail-events.html).
 
 ---

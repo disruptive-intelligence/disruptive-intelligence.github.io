@@ -35,9 +35,9 @@ Les **PSO** (Private Sector Offensive) sont des entreprises privées qui dévelo
 
 NSO vend Pegasus exclusivement à des gouvernements (officiellement), avec un discours « lutte antiterroriste et criminalité grave ». La réalité documentée est beaucoup plus large : usage contre des **journalistes** (Jamal Khashoggi et ses proches avant l’assassinat, Cecilio Pineda au Mexique, des dizaines d’autres documentés par le **Pegasus Project** en 2021 — consortium de 17 médias internationaux coordonné par Forbidden Stories), **dissidents** (membres des familles de dissidents saoudiens, marocains, azerbaïdjanais), **chefs d’État et personnalités politiques** (Emmanuel Macron cité parmi les cibles potentielles, plusieurs dirigeants européens), **avocats des droits humains**, **militants**.
 
-Implications : NSO a été ajouté à l’**Entity List** du Commerce US en novembre 2021. Apple et Meta ont porté plainte contre NSO. L’usage de Pegasus par le gouvernement polonais contre l’opposition (confirmé par Citizen Lab) a fait scandale. L’entreprise a subi des difficultés financières importantes et plusieurs changements de direction, mais reste opérationnelle.
+Implications : NSO a été ajouté à l’**Entity List** du Commerce US en novembre 2021.[^entity-list] Apple et Meta ont porté plainte contre NSO. L’usage de Pegasus par le gouvernement polonais contre l’opposition (confirmé par Citizen Lab) a fait scandale. L’entreprise a subi des difficultés financières importantes et plusieurs changements de direction, mais reste opérationnelle.
 
-**Intellexa** (consortium européen basé à Chypre/Grèce/Irlande/Macédoine du Nord) — **Predator**. Spyware concurrent de Pegasus, capacités similaires. Documenté par Citizen Lab comme ayant des victimes dans plusieurs pays, notamment des politiciens et journalistes (scandale retentissant en Grèce en 2022-2023, avec ciblage d’un député opposant et de journalistes — affaire **Predatorgate**). Sanctionné par les États-Unis en juillet 2023 et mars 2024.
+**Intellexa** (consortium européen basé à Chypre/Grèce/Irlande/Macédoine du Nord) — **Predator**. Spyware concurrent de Pegasus, capacités similaires. Documenté par Citizen Lab comme ayant des victimes dans plusieurs pays, notamment des politiciens et journalistes (scandale retentissant en Grèce en 2022-2023, avec ciblage d’un député opposant et de journalistes — affaire **Predatorgate**). Sanctionné par les États-Unis en juillet 2023 et mars 2024.[^intellexa]
 
 **Candiru** (Israël, fondée 2014) — spyware ciblant les desktops (Windows principalement) via des 0-day navigateur. Documenté par Citizen Lab et Microsoft (qui a identifié la vulnérabilité CVE-2021-33771 exploitée par Candiru). Sanctionné par les États-Unis en novembre 2021 (Entity List).
 
@@ -81,5 +81,8 @@ Les **zones grises crime-État** sont l’un des phénomènes les plus important
 - Documenter les incertitudes — dans les zones grises, l’attribution définitive (étatique ou criminel) est souvent impossible sans accès au renseignement non-public.
 
 Le Ch.25 approfondit l’écosystème cyber offensif mondial et ses évolutions.
+
+[^entity-list]: Département du Commerce, [ajout de NSO et Candiru à l'Entity List](https://www.commerce.gov/news/press-releases/2021/11/commerce-adds-nso-group-and-other-foreign-companies-entity-list), 3 novembre 2021.
+[^intellexa]: Trésor américain, [sanctions contre le consortium Intellexa](https://home.treasury.gov/news/press-releases/jy2155), 5 mars 2024.
 
 -----

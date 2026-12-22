@@ -23,7 +23,7 @@ SolarWinds est le **cas d’école** de la compromission supply chain à très g
 
 ## 29.2 Timeline détaillée
 
-**Septembre-octobre 2019** : activité suspecte détectable rétrospectivement dans l’environnement de développement SolarWinds. Modifications de « test » dans le code Orion — vraisemblablement la phase de reconnaissance et de préparation de l’attaquant.
+**Septembre-octobre 2019** : activité suspecte détectable rétrospectivement dans l’environnement de développement SolarWinds. Modifications de « test » dans le code Orion — vraisemblablement la phase de reconnaissance et de préparation de l’attaquant.[^sw-chrono]
 
 **Février 2020** : la backdoor **SUNBURST** est injectée pour la première fois dans un build opérationnel d’Orion. Le mécanisme d’injection ciblait spécifiquement le **processus de build** de SolarWinds — pas une compromission de développeur individuel, mais la compromission de l’infrastructure qui compile le code source en binaires signés.
 
@@ -31,7 +31,7 @@ SolarWinds est le **cas d’école** de la compromission supply chain à très g
 
 **Mars-juin 2020** : SUNBURST se propage lentement dans les environnements des victimes. Une fois exécuté, il **attend 12 à 14 jours** avant de s’activer — technique d’évasion pour échapper aux sandboxes automatisées qui analyseraient le fichier pendant quelques minutes seulement. Puis il contacte son serveur C2 (`avsvmcloud.com`, domaine au nom évocateur de services cloud/antivirus légitimes).
 
-**Juillet-décembre 2020** : APT29 examine les signaux reçus des ~18 000 environnements infectés et sélectionne **environ 100 cibles de haute valeur** pour l’exploitation approfondie. Le ciblage sélectif est une signature de l’opération — APT29 n’a pas intérêt à être partout, seulement dans les cibles stratégiques. Sur les cibles sélectionnées, les opérateurs déploient des **outils de seconde étape** :
+**Juillet-décembre 2020** : APT29 examine les signaux reçus des ~18 000 environnements infectés et sélectionne **environ 100 cibles de haute valeur** pour l’exploitation approfondie.[^sunburst-bilan-2] Le ciblage sélectif est une signature de l’opération — APT29 n’a pas intérêt à être partout, seulement dans les cibles stratégiques. Sur les cibles sélectionnées, les opérateurs déploient des **outils de seconde étape** :
 
 - **TEARDROP** : loader en mémoire.
 - **RAINDROP** : variant de loader identifié ultérieurement.
@@ -49,7 +49,7 @@ Les cibles finales incluent : **Département du Trésor**, **Département du Com
 
 **15-20 décembre 2020** : Microsoft et d’autres entités confirment des compromissions. **CISA** publie une Emergency Directive ordonnant aux agences fédérales US de déconnecter Orion ou de le mettre à jour vers une version saine.
 
-**Janvier 2021** : **attribution officielle** par le gouvernement américain — ODNI, NSA, FBI, CISA attribuent à APT29 / SVR russe. L’attribution est renforcée ultérieurement avec le ralliement de Five Eyes + UE en avril 2021.
+**Janvier 2021** : première attribution par le gouvernement américain. ODNI, NSA, FBI et CISA parlent d’un acteur « probablement d’origine russe ». **15 avril 2021** : **attribution officielle** au SVR (APT29), avec le soutien d’alliés.[^svr-2021]
 
 ## 29.3 TTP détaillées — mapping ATT&CK
 
@@ -99,8 +99,8 @@ La découverte de SolarWinds est elle-même une histoire remarquable. FireEye en
 
 **Attribution officielle** :
 
-- **Janvier 2021** : ODNI, NSA, FBI, CISA attribuent à un acteur russe, probablement le SVR. Confiance : élevée.
-- **Avril 2021** : attribution renforcée, mention explicite du SVR. **Sanctions** — l’administration Biden annonce des sanctions contre la Russie (incluant expulsions de diplomates, sanctions financières ciblées).
+- **Janvier 2021** : ODNI, NSA, FBI, CISA attribuent à un acteur « probablement d’origine russe », sans nommer de service.
+- **Avril 2021** : attribution renforcée, mention explicite du SVR. **Sanctions** — l’administration Biden annonce des sanctions contre la Russie (incluant expulsions de diplomates, sanctions financières ciblées).[^svr-2021]
 - **UE et Five Eyes** se coordonnent sur l’attribution.
 
 **Pas d’indictment DOJ** pour SolarWinds (contrairement à certaines autres opérations russes) — probablement parce que les opérateurs individuels sont protégés par le contexte et que l’attribution au niveau étatique était jugée suffisante.
@@ -117,7 +117,7 @@ La découverte de SolarWinds est elle-même une histoire remarquable. FireEye en
 
 **Réponse structurelle** :
 
-**Executive Order 14028 (mai 2021)** — « Improving the Nation’s Cybersecurity » : réponse américaine majeure à SolarWinds. Exigences :
+**Executive Order 14028 (mai 2021)**[^eo-14028-2] — « Improving the Nation’s Cybersecurity » : réponse américaine majeure à SolarWinds. Exigences :
 
 - **SBOM** (Software Bill of Materials) obligatoire pour les fournisseurs du gouvernement fédéral.
 - **Zero Trust** architecture dans les agences fédérales.
@@ -125,7 +125,7 @@ La découverte de SolarWinds est elle-même une histoire remarquable. FireEye en
 - **Critical software definition** et contrôles associés.
 - **Endpoint Detection and Response** généralisé sur les endpoints fédéraux.
 
-**Cyber Safety Review Board (CSRB)** : création en 2022 sur le modèle du NTSB (investigation d’accidents aériens). Le CSRB investigue les incidents cyber majeurs et publie des rapports. Son premier rapport (juillet 2022) portait sur Log4j ; d’autres ont suivi (Lapsus$, Storm-0558).
+**Cyber Safety Review Board (CSRB)** : création en 2022 sur le modèle du NTSB (investigation d’accidents aériens). Le CSRB investigue les incidents cyber majeurs et publie des rapports. Son premier rapport (juillet 2022) portait sur Log4j ; d’autres ont suivi (Lapsus$, Storm-0558).[^csrb]
 
 **Changements dans l’industrie** : durcissement des build pipelines (isolation, reproducibility, signatures multi-factorielles), Zero Trust sur les mises à jour, monitoring du plan de contrôle identity cloud.
 
@@ -146,5 +146,11 @@ SolarWinds a produit un **corpus de leçons** qui structurent la pratique cyber 
 **La transparence bénéficie à l’écosystème** : la décision FireEye de publier rapidement a permis à tous les défenseurs de réagir. Ce modèle de divulgation coordonnée est devenu une référence.
 
 **L’attribution publique coordonnée impose un coût** : les sanctions et expulsions diplomatiques n’ont pas empêché APT29 de continuer, mais elles ont imposé un coût réel à la Russie. L’effet n’est pas nul.
+
+[^sw-chrono]: SolarWinds, [chronologie de SUNBURST](https://www.solarwinds.com/blog/new-findings-from-our-investigation-of-sunburst) : premiers tests en septembre 2019, code malveillant dans les versions compilées dès le 20 février 2020.
+[^sunburst-bilan-2]: Maison-Blanche, [point de presse d'Anne Neuberger](https://bidenwhitehouse.archives.gov/briefing-room/press-briefings/2021/02/17/press-briefing-by-press-secretary-jen-psaki-and-deputy-national-security-advisor-for-cyber-and-emerging-technology-anne-neuberger-february-17-2021/), 17 février 2021 : environ 18 000 entités ont téléchargé la mise à jour.
+[^svr-2021]: Maison-Blanche, [mesures contre la Russie](https://bidenwhitehouse.archives.gov/briefing-room/statements-releases/2021/04/15/fact-sheet-imposing-costs-for-harmful-foreign-activities-by-the-russian-government/), 15 avril 2021.
+[^eo-14028-2]: [Executive Order 14028](https://www.federalregister.gov/documents/2021/05/17/2021-10460/improving-the-nations-cybersecurity), *Improving the Nation's Cybersecurity*, 12 mai 2021.
+[^csrb]: CISA, [Cyber Safety Review Board](https://www.cisa.gov/resources-tools/groups/cyber-safety-review-board-csrb).
 
 -----

@@ -24,7 +24,7 @@ Chronologie non exhaustive des événements majeurs. Sélection privilégiant le
 |2014     |Annexion Crimée — cyberattaques Ukraine  |Russie                     |Multiples              |Début d’un cycle long contre l’Ukraine                                            |
 |2014     |OPM breach                               |Chine                      |Espionnage massif      |21.5M dossiers d’employés fédéraux US exfiltrés                                   |
 |2015     |Bundestag compromis                      |Russie (APT28)             |Espionnage             |Parlement allemand compromis plusieurs semaines                                   |
-|2015     |Ukraine blackout décembre                |Russie (Sandworm)          |Sabotage OT            |Premier blackout cyber confirmé — 230 000 foyers                                  |
+|2015     |Ukraine blackout décembre                |Russie (Sandworm)          |Sabotage OT            |Premier blackout cyber confirmé — 225 000 clients                                 |
 |2016     |Ukraine blackout décembre (Industroyer)  |Russie (Sandworm)          |Sabotage OT            |Premier malware OT dédié aux protocoles industriels                               |
 |2016     |Bangladesh Bank                          |DPRK (APT38)               |Cyber-braquage         |81 M$ transférés via SWIFT                                                        |
 |2016     |DNC hack                                 |Russie (APT28)             |Ingérence électorale   |Hack-and-leak via DCLeaks/WikiLeaks                                               |

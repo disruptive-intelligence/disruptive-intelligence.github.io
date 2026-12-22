@@ -35,7 +35,7 @@ Le paradigme unique du financement étatique par le cybervol — le seul cas dan
 
 **Acteur :** Lazarus Group / Diamond Sleet et sous-groupes (APT38/BlueNoroff). **Attribution publique :** FBI, DOJ, Treasury/OFAC (multiples entre 2018 et 2025). Confiance : élevée.
 
-**Chronologie des vols majeurs :** Bangladesh Bank 2016 ($81M, SWIFT), échanges de crypto 2017-2021 (centaines de millions cumulés), Ronin Network 2022 ($620M, bridge Ethereum), Harmony Bridge 2022 ($100M), Atomic Wallet 2023 ($100M), et Bybit 2025 (~$1,5 Mrd — le vol de crypto le plus important de l'histoire, attribué par le FBI). Le cumul est estimé entre $3 et $6 Mrd.
+**Chronologie des vols majeurs :** Bangladesh Bank 2016 ($81M, SWIFT), échanges de crypto 2017-2021 (centaines de millions cumulés), Ronin Network 2022 ($620M, bridge Ethereum), Harmony Bridge 2022 ($100M), Atomic Wallet 2023 ($100M), et Bybit 2025 (~$1,5 Mrd — le vol de crypto le plus important de l'histoire, attribué par le FBI). Le cumul est estimé à au moins $6,75 Mrd à fin 2025 (Chainalysis).
 
 **Le pipeline complet :** accès initial (social engineering LinkedIn — fausses offres d'emploi ciblant les développeurs et les employés d'exchanges ; supply chain — 3CX ; exploitation de vulnérabilités DeFi) → compromission des clés privées ou des systèmes de signature → transfert des fonds → blanchiment (mixeurs — Tornado Cash, sanctionné par l'OFAC de 2022 à 2025 —, ponts cross-chain, conversion via des exchanges à KYC faible, mules, et OTC desks en Chine).
 

@@ -21,7 +21,7 @@ La **MFT** (Master File Table) est le cœur de NTFS : chaque fichier et dossier 
 
 **$STANDARD_INFORMATION ($SI)** contient les timestamps MACB (Modified, Accessed, Changed, Born/Created) du fichier. Ces timestamps sont modifiés par le système d'exploitation lors des opérations normales, mais AUSSI par les outils de timestomping (l'attaquant modifie délibérément les dates pour brouiller la timeline). C'est pourquoi $SI seul ne suffit pas pour dater fiablement un fichier.
 
-**$FILE_NAME ($FN)** contient un second jeu de timestamps MACB, mis à jour uniquement lors du renommage ou du déplacement du fichier — ils sont beaucoup plus difficiles à falsifier (les outils de timestomping standard ne les modifient pas). La comparaison $SI vs $FN est l'outil fondamental de détection du timestomping : si $SI indique « créé en 2022 » mais $FN indique « créé le 3 mars 2026 », il y a eu manipulation.
+**$FILE_NAME ($FN)** contient un second jeu de timestamps MACB, mis à jour uniquement lors du renommage ou du déplacement du fichier — ils sont beaucoup plus difficiles à falsifier (les outils de timestomping standard ne les modifient pas). La comparaison $SI vs $FN est l'outil fondamental de détection du timestomping[^timestomp] : si $SI indique « créé en 2022 » mais $FN indique « créé le 3 mars 2026 », il y a eu manipulation.
 
 **$DATA** contient le contenu du fichier lui-même. Pour les petits fichiers (< environ 700 octets), le contenu est stocké directement dans l'entrée MFT (resident data). Pour les fichiers plus grands, $DATA pointe vers les clusters du disque qui contiennent les données.
 
@@ -54,5 +54,7 @@ Les **fuseaux horaires** sont un piège récurrent. Les timestamps NTFS sont sto
 ## 9.6 Slack space et unallocated space
 
 Le **slack space** est l'espace résiduel entre la fin d'un fichier et la fin du cluster alloué (les systèmes de fichiers allouent par clusters de 4 Ko typiquement — un fichier de 2 Ko occupe un cluster entier, les 2 Ko restants contiennent des fragments du fichier précédemment stocké à cet emplacement). L'**unallocated space** est l'ensemble des clusters non affectés à un fichier actif — c'est là que se trouvent les données des fichiers supprimés. L'analyse de ces espaces par carving peut révéler des données que l'attaquant croyait avoir détruites.
+
+[^timestomp]: MITRE ATT&CK, [T1070.006 *Timestomp*](https://attack.mitre.org/techniques/T1070/006/).
 
 ---

@@ -13,7 +13,7 @@ Ce chapitre approfondit le profil des neuf groupes APT chinois les plus importan
 
 ## 9.1 APT41 / Winnti / Barium / Brass Typhoon
 
-**Attribution** : services d’État chinois, probablement MSS. Indicté par le DOJ US en août 2020 — 5 ressortissants chinois nommés, associés au MSS.
+**Attribution** : services d’État chinois, probablement MSS. Indictments du DOJ rendus publics en septembre 2020 : 5 ressortissants chinois nommés, dont l’un se vantait de liens avec le MSS, et 2 complices malaisiens.[^apt41-doj]
 
 **Particularité historique** : **le double casquette espionnage étatique + cybercrime personnel**. APT41 mène des opérations d’espionnage validées par l’État chinois **et simultanément** des opérations cybercriminelles personnelles (ciblage de l’industrie du jeu vidéo pour voler de la monnaie virtuelle, ransomware opportuniste, fraude). Cette double activité est unique dans l’écosystème APT mondial et reflète probablement une tolérance étatique.
 
@@ -35,7 +35,7 @@ Ce chapitre approfondit le profil des neuf groupes APT chinois les plus importan
 
 ## 9.2 APT40 / Leviathan / TA423 (MSS Hainan)
 
-**Attribution** : MSS Hainan State Security Department, publiquement établie par l’indictment DOJ de juillet 2021 (4 ressortissants chinois nommés, société écran Hainan Xiandun Technology Development).
+**Attribution** : MSS Hainan State Security Department, publiquement établie par l’indictment DOJ de juillet 2021 (4 ressortissants chinois nommés, société écran Hainan Xiandun Technology Development).[^apt40-doj]
 
 **Mission** : ciblage maritime, naval, et Five Eyes. Priorités : domaine maritime (ports, chantiers navals, industrie maritime), universités spécialisées en technologies navales, recherche sous-marine, équipementiers militaires alliés.
 
@@ -51,7 +51,7 @@ Ce chapitre approfondit le profil des neuf groupes APT chinois les plus importan
 
 ## 9.3 APT10 / Stone Panda / Red Apollo (MSS Tianjin)
 
-**Attribution** : MSS Tianjin Bureau, établie publiquement par l’indictment DOJ de décembre 2018 (2 ressortissants chinois nommés).
+**Attribution** : MSS Tianjin Bureau, établie publiquement par l’indictment DOJ de décembre 2018 (2 ressortissants chinois nommés).[^apt10-doj]
 
 **Mission** : espionnage industriel massif, avec ciblage particulier des **MSP** (Managed Service Providers) pour atteindre leurs clients finaux.
 
@@ -71,7 +71,7 @@ Ce chapitre approfondit le profil des neuf groupes APT chinois les plus importan
 
 ## 9.4 APT31 / Judgment Panda / Zirconium
 
-**Attribution** : MSS, établie par indictments DOJ (mars 2024) et actions UK (mars 2024). 7 ressortissants chinois nommés, association explicite au MSS Hubei State Security Department.
+**Attribution** : MSS, établie par indictments DOJ (mars 2024) et actions UK (mars 2024). 7 ressortissants chinois nommés, association explicite au MSS Hubei State Security Department.[^apt31]
 
 **Mission** : espionnage politique ciblé. Cibles particulières : parlementaires, opposants politiques, journalistes critiques, entreprises de défense et aérospatiales.
 
@@ -91,7 +91,7 @@ Ce chapitre approfondit le profil des neuf groupes APT chinois les plus importan
 
 ## 9.5 Volt Typhoon
 
-**Attribution** : PRC state-sponsored, probablement PLA ou affilié. Advisory conjoint NSA/CISA/FBI + Five Eyes (mai 2023, réitéré 2024). Aucun indictment public à date, contrairement à d’autres groupes.
+**Attribution** : PRC state-sponsored, probablement PLA ou affilié. Advisory conjoint NSA/CISA/FBI + Five Eyes (mai 2023, réitéré 2024).[^volt] Aucun indictment public à date, contrairement à d’autres groupes.
 
 **Mission** : **pré-positionnement stratégique dans les infrastructures critiques américaines et du Pacifique**. Pas d’espionnage massif, pas d’exfiltration, pas d’action destructive. Uniquement : établir et maintenir un accès dormant.
 
@@ -113,7 +113,7 @@ Ce chapitre approfondit le profil des neuf groupes APT chinois les plus importan
 
 ## 9.6 Salt Typhoon
 
-**Attribution** : PRC state-sponsored, advisory CISA et partenaires (fin 2024). Attribution fine (MSS ou PLA) non publiquement précisée à date.
+**Attribution** : PRC state-sponsored, advisory CISA et partenaires (fin 2024).[^salt] Attribution fine (MSS ou PLA) non publiquement précisée à date.
 
 **Mission** : **espionnage via compromission des opérateurs télécoms**. Cibles principales : grands opérateurs télécoms américains (Verizon, AT&T, Lumen, et d’autres). Objectif : accès aux systèmes d’interception légale et aux communications de personnalités et cibles de haute valeur.
 
@@ -125,11 +125,11 @@ Ce chapitre approfondit le profil des neuf groupes APT chinois les plus importan
 
 ## 9.7 Flax Typhoon et Raptor Train
 
-**Attribution** : PRC state-sponsored, liens avec la société **Integrity Technology Group** (basée à Pékin) — entreprise sanctionnée par l’OFAC en janvier 2025.
+**Attribution** : PRC state-sponsored, liens avec la société **Integrity Technology Group** (basée à Pékin) — entreprise sanctionnée par l’OFAC en janvier 2025.[^integrity]
 
 **Mission** : construction et opération d’un **botnet massif de dispositifs IoT compromis** (routeurs, caméras, NAS) pour servir d’infrastructure d’attaque à d’autres acteurs chinois. Modèle de « cyber-logistique » offensive.
 
-**Opération Raptor Train** : le FBI, coordonné avec des partenaires internationaux, a démantelé en septembre 2024 le botnet **Raptor Train** opéré par Flax Typhoon. Le botnet comprenait **plus de 260 000 dispositifs compromis** dans le monde — dont une majorité aux États-Unis et en Europe. Les dispositifs compromis étaient utilisés comme nœuds relais pour d’autres opérations APT chinoises, masquant l’origine réelle des attaques.
+**Opération Raptor Train** : le FBI, coordonné avec des partenaires internationaux, a démantelé en septembre 2024 le botnet **Raptor Train** opéré par Flax Typhoon. Le botnet comprenait **plus de 260 000 dispositifs compromis** dans le monde[^flax] — dont une majorité aux États-Unis et en Europe. Les dispositifs compromis étaient utilisés comme nœuds relais pour d’autres opérations APT chinoises, masquant l’origine réelle des attaques.
 
 **Leçon** : l’écosystème cyber chinois a industrialisé la production d’infrastructure offensive via des contractors spécialisés. Ce modèle rappelle certaines pratiques de cybercriminalité organisée (Infrastructure-as-a-Service) mais appliqué aux opérations étatiques.
 
@@ -167,5 +167,14 @@ Ce chapitre approfondit le profil des neuf groupes APT chinois les plus importan
 - **DLL sideloading**.
 
 **Activité récente** : moins documentée que les autres groupes mais persistante. Ciblage observé contre des organisations européennes de défense et d’ingénierie.
+
+[^apt41-doj]: Département de la Justice, [inculpations liées à APT41](https://www.justice.gov/archives/opa/pr/seven-international-cyber-defendants-including-apt41-actors-charged-connection-computer), 16 septembre 2020.
+[^apt40-doj]: Département de la Justice, [quatre ressortissants chinois inculpés](https://www.justice.gov/archives/opa/pr/four-chinese-nationals-working-ministry-state-security-charged-global-computer-intrusion), 19 juillet 2021.
+[^apt10-doj]: Département de la Justice, [deux membres d'APT10 inculpés](https://www.justice.gov/archives/opa/pr/two-chinese-hackers-associated-ministry-state-security-charged-global-computer-intrusion), 20 décembre 2018.
+[^apt31]: Département de la Justice, [sept membres d'APT31 inculpés](https://www.justice.gov/archives/opa/pr/seven-hackers-associated-chinese-government-charged-computer-intrusions-targeting-perceived), et [attribution britannique](https://www.gov.uk/government/news/uk-holds-china-state-affiliated-organisations-and-individuals-responsible-for-malicious-cyber-activity), 25 mars 2024.
+[^volt]: CISA et partenaires, [Volt Typhoon, mai 2023](https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-144a) et [février 2024](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a). Dans certains réseaux, l'accès durait depuis au moins cinq ans.
+[^salt]: CISA et FBI, [déclaration commune](https://www.cisa.gov/news-events/news/joint-statement-fbi-and-cisa-peoples-republic-china-prc-targeting-commercial-telecommunications), novembre 2024 ; CISA et partenaires, [avis d'août 2025](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a).
+[^integrity]: Trésor américain, [sanctions contre Integrity Technology Group](https://home.treasury.gov/news/press-releases/jy2769), 3 janvier 2025.
+[^flax]: FBI et partenaires, [botnet lié à Integrity Technology Group](https://www.ic3.gov/CSA/2024/240918.pdf), 18 septembre 2024 : plus de 260 000 appareils en juin 2024.
 
 -----

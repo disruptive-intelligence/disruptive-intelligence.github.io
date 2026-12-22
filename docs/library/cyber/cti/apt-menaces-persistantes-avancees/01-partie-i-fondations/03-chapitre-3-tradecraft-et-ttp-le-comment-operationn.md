@@ -11,7 +11,7 @@ up:
 
 ## 3.1 La Pyramide de la Douleur
 
-La **Pyramide de la Douleur** (David Bianco, 2013) hiérarchise les indicateurs défensifs par leur coût pour l’attaquant quand ils sont brûlés.
+La **Pyramide de la Douleur** (David Bianco, 2013)[^pyramide] hiérarchise les indicateurs défensifs par leur coût pour l’attaquant quand ils sont brûlés.
 
 |Niveau                  |Type d’indicateur   |Coût pour l’attaquant                                 |Durée de vie    |
 |------------------------|--------------------|------------------------------------------------------|----------------|
@@ -114,7 +114,7 @@ Le C2 moderne a évolué pour rendre la détection réseau beaucoup plus diffici
 
 **DNS Tunneling** (T1071.004) : encoder les données dans les requêtes DNS (particulièrement les requêtes TXT et CNAME). Lent (limité par la taille des enregistrements et le throughput DNS), mais très difficile à bloquer car le DNS doit rester fonctionnel pour le réseau. Souvent utilisé comme canal secondaire en cas de blocage du canal primaire.
 
-**Routeurs SOHO compromis comme relais** : **Volt Typhoon** a construit un botnet de routeurs résidentiels compromis (Cisco RV, Fortinet, NetGear, ASUS). Le trafic C2 des implants transite via ces routeurs — apparaissant depuis des IP résidentielles aux États-Unis ou en Asie, fondant le trafic malveillant dans le trafic domestique. Détection très difficile. Démantèlement partiel par le FBI en janvier 2024, mais le modèle se reproduit. **APT28** a utilisé la même approche avec son botnet **MooBot** démantelé en février 2024.
+**Routeurs SOHO compromis comme relais** : **Volt Typhoon** a construit un botnet de routeurs résidentiels compromis (Cisco RV, Fortinet, NetGear, ASUS). Le trafic C2 des implants transite via ces routeurs — apparaissant depuis des IP résidentielles aux États-Unis ou en Asie, fondant le trafic malveillant dans le trafic domestique. Détection très difficile. Démantèlement partiel par le FBI en janvier 2024,[^kv-botnet] mais le modèle se reproduit. **APT28** a utilisé la même approche avec son botnet **MooBot**, démantelé en janvier 2024.[^moobot]
 
 **Beaconing** : le pattern temporel est caractéristique. Interval de 30 minutes à 24 heures pour les opérations patientes ; quelques secondes pour l’interactif. **Jitter** (variation aléatoire) ajouté pour éviter la détection par analyse de périodicité. La détection statistique du beaconing (RITA, machine learning sur les timeseries de connexions) est une parade efficace — d’où les attaquants expérimentent des patterns moins réguliers (beacon irrégulier, synchronisation avec les horaires de travail pour se fondre).
 
@@ -149,5 +149,9 @@ ATT&CK est à la fois un langage commun et une base de connaissance exploitable 
 **Les matrices spécialisées** : ATT&CK ICS (pour l’OT, voir Ch.20-21), ATT&CK Mobile (pour iOS/Android), ATT&CK Cloud (intégré à Enterprise mais avec des techniques spécifiques par plateforme). À chaque environnement sa grammaire.
 
 La maturité CTI d’une organisation se mesure notamment à sa capacité à parler ATT&CK : non seulement connaître les techniques, mais les utiliser pour prioriser défenses, détections, exercices, et communications avec les partenaires.
+
+[^pyramide]: D. Bianco, [*The Pyramid of Pain*](https://detect-respond.blogspot.com/2013/03/the-pyramid-of-pain.html), 1er mars 2013.
+[^kv-botnet]: Département de la Justice, [démantèlement du botnet KV](https://www.justice.gov/archives/opa/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical), janvier 2024.
+[^moobot]: Département de la Justice, [démantèlement du botnet du GRU](https://www.justice.gov/archives/opa/pr/justice-department-conducts-court-authorized-disruption-botnet-controlled-russian), février 2024 (opération menée en janvier).
 
 -----

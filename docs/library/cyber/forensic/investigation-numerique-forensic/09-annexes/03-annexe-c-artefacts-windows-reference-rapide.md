@@ -16,7 +16,7 @@ up:
 | Prefetch | `C:\Windows\Prefetch\` | PECmd | Programmes exécutés (8 dernières dates, nb exécutions) | Désactivé sur Windows Server |
 | Amcache | `C:\Windows\appcompat\Programs\Amcache.hve` | AmcacheParser | Programmes présents ou installés, avec hash SHA1 | Ne prouve pas l'exécution |
 | ShimCache | Registre SYSTEM (AppCompatCache) | AppCompatCacheParser | Chemins de programmes avec date de modification du fichier | Ne prouve pas l'exécution, persisté au shutdown uniquement |
-| BAM/DAM | Registre SYSTEM (bam\State) | RegRipper, RECmd | Programmes exécutés avec timestamp UTC précis | Win10 1709+ / Server 2016+ |
+| BAM/DAM | Registre SYSTEM (bam\State) | RegRipper, RECmd | Programmes exécutés avec timestamp UTC précis | Windows 10 1709+ |
 | SRUM | `C:\Windows\System32\SRU\SRUDB.dat` | SrumECmd | Consommation réseau/CPU par processus (30-60 jours) | Base ESE, rotation |
 | Registre Run | NTUSER.DAT / SOFTWARE | RegRipper, RECmd | Persistence (programmes au démarrage) | L'attaquant peut nettoyer |
 | UserAssist | NTUSER.DAT | RegRipper | Programmes exécutés via GUI (compteur + timestamp) | Encodé ROT13, GUI uniquement |

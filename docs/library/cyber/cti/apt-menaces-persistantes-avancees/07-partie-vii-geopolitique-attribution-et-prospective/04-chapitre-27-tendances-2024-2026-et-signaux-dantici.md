@@ -15,11 +15,11 @@ La tendance n°1 du paysage cyber contemporain : l’**exploitation des applianc
 
 **Vagues notables 2023-2026** :
 
-- **Ivanti Connect Secure** : CVE-2023-46805, CVE-2024-21887, CVE-2024-21888 exploitées par plusieurs acteurs (Volt Typhoon, APT40, APT31, clusters non identifiés). Vague massive début 2024.
+- **Ivanti Connect Secure** : CVE-2023-46805, CVE-2024-21887, CVE-2024-21888 exploitées par plusieurs acteurs (Volt Typhoon, APT40, APT31, clusters non identifiés). Vague massive début 2024.[^ivanti]
 - **Fortinet FortiOS** : multiples CVE 2022-2024 exploitées par APT40 et autres.
 - **Citrix ADC/NetScaler** : CVE-2023-4966 (« Citrix Bleed »), CVE-2023-3519 exploitées par APT29, APT40, acteurs ransomware.
-- **Barracuda Email Security Gateway** : CVE-2023-2868 exploitée par UNC4841 (Chine) pendant 8 mois avant découverte.
-- **Palo Alto GlobalProtect** : CVE-2024-3400 exploitée mi-2024.
+- **Barracuda Email Security Gateway** : CVE-2023-2868 exploitée par UNC4841 (Chine) pendant 8 mois avant découverte.[^barracuda]
+- **Palo Alto GlobalProtect** : CVE-2024-3400 exploitée dès le 26 mars 2024, avant sa divulgation le 12 avril.[^panos]
 - **Cisco IOS XE** : CVE-2023-20198 exploitation massive fin 2023.
 
 **Pourquoi cette concentration** :
@@ -176,5 +176,9 @@ Les analystes cyber doivent suivre plusieurs signaux géopolitiques qui affecten
 **Crises médicales ou sanitaires** : pandémies ou crises sanitaires majeures produisent des vagues de cyberattaques opportunistes + étatiques (ciblage santé COVID par APT russes et chinois en 2020).
 
 Pour l’analyste, maintenir une **veille géopolitique** parallèle à la veille technique est essentiel. Les deux s’alimentent réciproquement.
+
+[^ivanti]: CISA et partenaires, [exploitation d'Ivanti Connect Secure](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-060b), 29 février 2024.
+[^barracuda]: Mandiant, [exploitation de Barracuda ESG](https://cloud.google.com/blog/topics/threat-intelligence/barracuda-esg-exploited-globally), juin 2023 : exploitation dès le 10 octobre 2022.
+[^panos]: Volexity, [exploitation de CVE-2024-3400](https://www.volexity.com/blog/2024/04/12/zero-day-exploitation-of-unauthenticated-remote-code-execution-vulnerability-in-globalprotect-cve-2024-3400/), 12 avril 2024.
 
 -----

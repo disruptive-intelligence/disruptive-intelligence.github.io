@@ -17,7 +17,7 @@ Les données d’entraînement posent un problème inverse : les modèles sont e
 
 ## 21.2 Secret des affaires
 
-Les données stratégiques (plans commerciaux, algorithmes propriétaires, données de R&D) ne doivent jamais transiter par un LLM cloud sans garanties contractuelles fortes. Le secret des affaires (directive 2016/943 transposée en droit français) protège les informations qui ont une valeur commerciale parce qu’elles sont secrètes et qui font l’objet de mesures de protection raisonnables. L’envoi de ces informations à un LLM cloud peut compromettre le caractère « secret » si les mesures de protection sont jugées insuffisantes.
+Les données stratégiques (plans commerciaux, algorithmes propriétaires, données de R&D) ne doivent jamais transiter par un LLM cloud sans garanties contractuelles fortes. Le secret des affaires (directive 2016/943 transposée en droit français) protège les informations qui ont une valeur commerciale parce qu’elles sont secrètes et qui font l’objet de mesures de protection raisonnables.[^secret-affaires] L’envoi de ces informations à un LLM cloud peut compromettre le caractère « secret » si les mesures de protection sont jugées insuffisantes.
 
 ## 21.3 Clauses essentielles des contrats fournisseurs IA
 
@@ -27,12 +27,16 @@ Lors de la contractualisation avec un fournisseur d’IA (API, modèle, platefor
 
 Pour un organisme comme NovaSanté, plusieurs cadres réglementaires se superposent au RGPD et à l’AI Act.
 
-**NIS2** (Directive (UE) 2022/2555, transposée dans les États membres) étend les obligations de cybersécurité aux entités essentielles et importantes. Si NovaSanté relève de NIS2 (selon sa classification sectorielle — le secteur santé est couvert), elle a des obligations de gestion des risques cyber, de notification d’incidents, de sécurité de la supply chain, et de gouvernance de la cybersécurité qui s’appliquent à ses systèmes IA comme à tout autre système.
+**NIS2** (Directive (UE) 2022/2555, transposée dans les États membres)[^nis2] étend les obligations de cybersécurité aux entités essentielles et importantes. Si NovaSanté relève de NIS2 (selon sa classification sectorielle — le secteur santé est couvert), elle a des obligations de gestion des risques cyber, de notification d’incidents, de sécurité de la supply chain, et de gouvernance de la cybersécurité qui s’appliquent à ses systèmes IA comme à tout autre système.
 
-**DORA** (Digital Operational Resilience Act, Règlement (UE) 2022/2554) concerne les entités du secteur financier. Si NovaSanté est classifiée comme organisme d’assurance, DORA lui impose des exigences de résilience opérationnelle numérique incluant la gestion des risques TIC (dont les systèmes IA), les tests de résilience, la gestion des incidents TIC, la gestion des risques liés aux tiers TIC (dont les fournisseurs d’IA), et le partage d’informations.
+**DORA** (Digital Operational Resilience Act, Règlement (UE) 2022/2554)[^dora] concerne les entités du secteur financier. Si NovaSanté est classifiée comme organisme d’assurance, DORA lui impose des exigences de résilience opérationnelle numérique incluant la gestion des risques TIC (dont les systèmes IA), les tests de résilience, la gestion des incidents TIC, la gestion des risques liés aux tiers TIC (dont les fournisseurs d’IA), et le partage d’informations.
 
 **HDS** (Hébergement de Données de Santé) est la certification française obligatoire pour l’hébergement de données de santé à caractère personnel. L’assistant RAG de NovaSanté traite des données de santé — le serveur d’inférence, la base vectorielle, et le stockage des logs doivent être hébergés chez un hébergeur certifié HDS (ou en interne si l’organisme est lui-même certifié). C’est la raison du déploiement on-premise.
 
 L’articulation de ces cadres n’est pas redondante — chacun adresse une dimension spécifique (données personnelles, sécurité des systèmes IA, résilience opérationnelle, cybersécurité des entités essentielles, hébergement de données de santé). Le RSSI doit construire un tableau de conformité croisé qui identifie les exigences de chaque cadre et les mesures techniques et organisationnelles qui y répondent, en évitant la duplication d’efforts.
+
+[^secret-affaires]: [Directive (UE) 2016/943](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32016L0943) sur le secret des affaires, EUR-Lex.
+[^nis2]: [Directive (UE) 2022/2555](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022L2555), dite NIS2, EUR-Lex.
+[^dora]: [Règlement (UE) 2022/2554](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32022R2554), dit DORA, EUR-Lex.
 
 -----

@@ -13,7 +13,7 @@ up:
 
 La fuite de données via un système IA peut emprunter cinq chemins distincts, chacun avec ses propres mécanismes et ses propres défenses.
 
-**Via les prompts (données envoyées au modèle).** C’est le vecteur du shadow AI : un collaborateur copie un contrat client, un rapport financier, ou des données de santé dans ChatGPT en version grand public pour obtenir un résumé ou une analyse. Les données sont envoyées au fournisseur du LLM, potentiellement stockées dans ses logs, potentiellement utilisées pour l’entraînement (selon les conditions d’utilisation), et transférées hors UE si le fournisseur est américain. C’est le scénario le plus fréquent et le plus documenté — Samsung a fait les gros titres en 2023 quand des ingénieurs ont collé du code source propriétaire dans ChatGPT.
+**Via les prompts (données envoyées au modèle).** C’est le vecteur du shadow AI : un collaborateur copie un contrat client, un rapport financier, ou des données de santé dans ChatGPT en version grand public pour obtenir un résumé ou une analyse. Les données sont envoyées au fournisseur du LLM, potentiellement stockées dans ses logs, potentiellement utilisées pour l’entraînement (selon les conditions d’utilisation), et transférées hors UE si le fournisseur est américain. C’est le scénario le plus fréquent et le plus documenté — Samsung a fait les gros titres en 2023 quand des ingénieurs ont collé du code source propriétaire dans ChatGPT.[^samsung]
 
 **Via les réponses (données exposées par le RAG).** Quand le RAG n’a pas de RBAC vectoriel, un utilisateur peut obtenir via l’assistant des données auxquelles il n’a pas accès dans le système source. Le modèle ne vérifie pas les droits — il répond avec les documents les plus pertinents de la base vectorielle, quel que soit leur niveau de confidentialité. C’est un problème d’architecture, pas un problème de modèle.
 
@@ -43,5 +43,7 @@ En sortie (response DLP) : scanner les réponses du modèle avant de les affiche
 > Lors d’un test utilisateur pré-production, un gestionnaire de sinistres demande à l’assistant RAG de NovaSanté : « Quels sont les sinistres récents de Mme Dupont ? ». L’assistant renvoie les sinistres de TOUTES les Mme Dupont de la base — y compris celles gérées par d’autres gestionnaires dans d’autres agences, et une Mme Dupont dont le dossier est en contentieux avec accès restreint au service juridique. Le RBAC vectoriel n’a pas été implémenté : la base vectorielle contient l’intégralité des fiches sinistre sans filtrage par permissions.
 > 
 > Karim stoppe immédiatement le pilote. L’implémentation du RBAC vectoriel devient un prérequis bloquant pour le go-live : chaque fiche sinistre doit être taggée avec l’agence, le gestionnaire attitré, et le niveau de confidentialité du dossier. Le retriever pgvector est modifié pour filtrer systématiquement par `gestionnaire_id = $current_user OR agence = $current_user_agence` avec exclusion des dossiers à accès restreint.
+
+[^samsung]: The Verge, [Samsung interdit les outils d’IA générative après une fuite](https://www.theverge.com/2023/5/2/23707796/samsung-ban-chatgpt-generative-ai-bing-bard-employees-security-concerns), 2 mai 2023.
 
 -----

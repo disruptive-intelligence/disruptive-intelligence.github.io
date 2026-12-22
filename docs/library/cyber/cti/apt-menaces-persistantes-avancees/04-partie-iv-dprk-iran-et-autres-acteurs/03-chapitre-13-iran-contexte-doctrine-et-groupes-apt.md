@@ -49,9 +49,9 @@ La distinction MOIS/IRGC est importante pour l’analyse : une opération IRGC p
 
 **Campagnes** :
 
-- Ciblage de l’industrie aérospatiale US (Boeing, sous-traitants) — documenté par FireEye en 2017.
+- Ciblage de l’industrie aérospatiale US (Boeing, sous-traitants) — documenté par FireEye en 2017.[^apt33]
 - Ciblage énergie Golfe (Saudi Aramco, autres) — continu.
-- Campagnes 2023-2024 documentées par Microsoft (Peach Sandstorm).
+- Campagnes 2023-2024 documentées par Microsoft (Peach Sandstorm).[^peach]
 
 **Lien suspecté avec Shamoon** (Ch.14) : certains analystes ont établi des liens entre APT33 et les opérations Shamoon — ce qui placerait APT33 au croisement de l’espionnage et du destructif. Attribution pas pleinement consolidée.
 
@@ -112,7 +112,7 @@ La distinction MOIS/IRGC est importante pour l’analyse : une opération IRGC p
 
 ## 13.8 Scarred Manticore (MOIS, Check Point 2023)
 
-**Attribution** : MOIS, identifié publiquement par Check Point en 2023.
+**Attribution** : MOIS, identifié publiquement par Check Point en 2023.[^scarred]
 
 **Mission** : espionnage gouvernemental de haut niveau au Moyen-Orient.
 
@@ -129,5 +129,9 @@ La distinction MOIS/IRGC est importante pour l’analyse : une opération IRGC p
 **Cibles** : Israël principalement, avec quelques extensions régionales.
 
 **Implication** : Agrius illustre une caractéristique de l’écosystème iranien — l’acceptation des opérations destructives et l’utilisation de fausses bannières pour maintenir un déni plausible, tout en signalant aux audiences cibles (en Iran, dans l’« axe de la résistance ») la capacité de frapper.
+
+[^apt33]: Mandiant, [APT33](https://cloud.google.com/blog/topics/threat-intelligence/apt33-insights-into-iranian-cyber-espionage), septembre 2017.
+[^peach]: Microsoft, [Peach Sandstorm](https://www.microsoft.com/en-us/security/blog/2023/09/14/peach-sandstorm-password-spray-campaigns-enable-intelligence-collection-at-high-value-targets/), 14 septembre 2023.
+[^scarred]: Check Point Research, [Scarred Manticore](https://research.checkpoint.com/2023/from-albania-to-the-middle-east-the-scarred-manticore-is-listening/), 2023.
 
 -----

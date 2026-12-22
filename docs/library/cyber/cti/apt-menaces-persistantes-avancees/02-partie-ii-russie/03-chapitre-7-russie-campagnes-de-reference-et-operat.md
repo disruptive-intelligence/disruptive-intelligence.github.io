@@ -17,7 +17,7 @@ Ce chapitre présente les campagnes russes les plus emblématiques, en compléme
 
 **Synthèse** : compromission du processus de build du logiciel SolarWinds Orion (logiciel de supervision réseau déployé dans des dizaines de milliers d’organisations). Une backdoor (SUNBURST) est injectée dans les builds officiels signés entre février et juin 2020. La mise à jour trojanisée est distribuée à ~18 000 organisations clientes. APT29 sélectionne ~100 cibles de haute valeur (Trésor US, Commerce, DHS, Pentagone partiellement, Microsoft, FireEye, autres) et déploie des outils de seconde étape (TEARDROP, RAINDROP, GoldMax). Mouvement latéral via GoldenSAML pour accéder aux emails et documents Azure AD/O365.
 
-**Découverte** : décembre 2020 par FireEye/Mandiant, qui enquêtait initialement sur le vol de ses propres outils Red Team.
+**Découverte** : décembre 2020 par FireEye/Mandiant, qui enquêtait initialement sur le vol de ses propres outils Red Team.[^sunburst-2]
 
 **Impact** : accès multi-mois à des communications gouvernementales stratégiques américaines, impact massif sur la confiance dans la supply chain logicielle, déclenchement de l’Executive Order 14028 (mai 2021) qui a structuré la réponse américaine sur la sécurité logicielle. Détaillé Ch.29.
 
@@ -27,7 +27,7 @@ Ce chapitre présente les campagnes russes les plus emblématiques, en compléme
 
 **Synthèse** : déploiement initial via une mise à jour compromise du logiciel comptable ukrainien **M.E.Doc** (largement utilisé en Ukraine pour les déclarations fiscales — une forme de supply chain massive). Une fois exécuté, NotPetya se propage latéralement via **EternalBlue** (exploit SMB de la NSA leaké par Shadow Brokers) et via des credentials collectés sur les systèmes initiaux. Il chiffre les fichiers de manière **irréversible** — le mécanisme de rançon est factice, la clé de déchiffrement n’existe pas réellement. C’est un wiper déguisé, pas un ransomware.
 
-**Propagation mondiale** : de l’Ukraine, NotPetya se propage aux multinationales ayant des bureaux en Ukraine, puis à leur réseau global. Victimes notables : **Maersk** (~300 M$ de dommages, opérations maritimes mondiales paralysées), **Merck** (~870 M$), **FedEx/TNT Express** (~400 M$), **Saint-Gobain** (~380 M$), **Mondelez** (~150 M$), et des dizaines d’autres. Dommages mondiaux estimés à **10+ milliards de dollars**.
+**Propagation mondiale** : de l’Ukraine, NotPetya se propage aux multinationales ayant des bureaux en Ukraine, puis à leur réseau global. Victimes notables : **Maersk** (~300 M$ de dommages, opérations maritimes mondiales paralysées), **Merck** (~870 M$), **FedEx/TNT Express** (~400 M$), **Saint-Gobain** (~384 M$), **Mondelez** (~188 M$), et des dizaines d’autres. Dommages mondiaux estimés à **10+ milliards de dollars**.[^notpetya-wired-3]
 
 **Attribution** : CIA (évaluation interne révélée par la presse en janvier 2018), Royaume-Uni et Maison-Blanche (février 2018), US Treasury (sanctions 2018), Five Eyes. Reconnu formellement comme « la cyberattaque la plus destructrice de l’histoire » par les autorités américaines.
 
@@ -37,9 +37,9 @@ Ce chapitre présente les campagnes russes les plus emblématiques, en compléme
 
 **Acteur** : Sandworm (GRU Unit 74455). **Paradigme** : cyber OT causant un impact physique direct.
 
-**Ukraine décembre 2015 — BlackEnergy / KillDisk** : trois distributeurs d’électricité ukrainiens compromis. Les opérateurs Sandworm prennent le contrôle à distance des systèmes SCADA et ouvrent manuellement des disjoncteurs, coupant l’alimentation de ~230 000 foyers pendant ~6 heures. KillDisk efface ensuite les systèmes de supervision pour compliquer la récupération. Premier blackout confirmé causé par une cyberattaque.
+**Ukraine décembre 2015 — BlackEnergy / KillDisk** : trois distributeurs d’électricité ukrainiens compromis. Les opérateurs Sandworm prennent le contrôle à distance des systèmes SCADA et ouvrent manuellement des disjoncteurs, coupant l’alimentation d’environ 225 000 clients pendant jusqu’à 6 heures.[^ukraine-2015-2] KillDisk efface ensuite les systèmes de supervision pour compliquer la récupération. Premier blackout confirmé causé par une cyberattaque.
 
-**Ukraine décembre 2016 — Industroyer / CrashOverride** : cyberattaque plus sophistiquée, automatisée via le malware Industroyer. Industroyer manipule directement les protocoles industriels (IEC 60870-5-104, IEC 61850, OPC DA) pour commander les équipements sans intervention humaine. Ouverture de disjoncteurs à un poste de transformation à Kiev, blackout d’~1 heure. Premier malware conçu spécifiquement pour attaquer les systèmes de contrôle électriques via les protocoles natifs.
+**Ukraine décembre 2016 — Industroyer / CrashOverride** : cyberattaque plus sophistiquée, automatisée via le malware Industroyer. Industroyer manipule directement les protocoles industriels (IEC 60870-5-104, IEC 61850, OPC DA) pour commander les équipements sans intervention humaine. Ouverture de disjoncteurs à un poste de transformation à Kiev, blackout d’~1 heure. Premier malware conçu spécifiquement pour attaquer les systèmes de contrôle électriques via les protocoles natifs.[^industroyer]
 
 **Analyse complète** au Ch.21 (OT/ICS).
 
@@ -51,7 +51,7 @@ Ce chapitre présente les campagnes russes les plus emblématiques, en compléme
 
 **Volet influence** : l’Internet Research Agency (IRA, troll farm à Saint-Pétersbourg liée à Prigojine) conduit une campagne massive d’influence sur les réseaux sociaux (Facebook, Instagram, Twitter, YouTube) — création de milliers de faux comptes amplifiant des messages polarisants sur des sujets sociétaux (race, armes, immigration), organisation d’événements physiques via des fausses identités.
 
-**Attribution** : ODNI report (janvier 2017) établit l’attribution à la Russie avec « haute confiance ». Indictment DOJ 2018 inculpe nommément 12 officiers du GRU Unit 26165 et 13 personnes/3 entités de l’IRA. Les sanctions et expulsions diplomatiques qui suivent marquent une rupture.
+**Attribution** : ODNI report (janvier 2017) établit l’attribution à la Russie avec « haute confiance ». Deux indictments DOJ distincts suivent en 2018 : 13 personnes et 3 entités liées à l’IRA en février, puis 12 officiers du GRU (unités 26165 et 74455) en juillet.[^gru-2018-2] Les sanctions et expulsions diplomatiques qui suivent marquent une rupture.
 
 **Leçons** : le cyber et l’influence sont intégrés, pas séparés. Les attributions publiques rapides (2 mois après l’élection) deviennent un standard.
 
@@ -59,7 +59,7 @@ Ce chapitre présente les campagnes russes les plus emblématiques, en compléme
 
 **Acteur** : APT28. **Paradigme** : espionnage gouvernemental stratégique.
 
-**Bundestag (mai 2015)** : APT28 compromet le réseau IT du parlement allemand. Accès maintenu plusieurs semaines, exfiltration massive de documents parlementaires (dont certains classifiés). La découverte conduit à une reconstruction complète du réseau (des mois de travail, des dizaines de millions d’euros). La chancelière Merkel est elle-même directement visée (son adresse email personnelle parlementaire a été compromise).
+**Bundestag (mai 2015)** : APT28 compromet le réseau IT du parlement allemand.[^bundestag-2] Accès maintenu plusieurs semaines, exfiltration massive de documents parlementaires (dont certains classifiés). La découverte conduit à une reconstruction complète du réseau (des mois de travail, des dizaines de millions d’euros). La chancelière Merkel est elle-même directement visée (son adresse email personnelle parlementaire a été compromise).
 
 **Campagnes continues OTAN** : APT28 et APT29 maintiennent un ciblage permanent des ministères de la défense, des institutions de l’OTAN (Alliance, agences), des fournisseurs de défense majeurs, et des think tanks stratégiques. Ces campagnes sont rarement publicisées en détail (les victimes ne communiquent pas), mais des fragments apparaissent dans les rapports de Mandiant, Microsoft, ANSSI. La règle : tout ce qui touche à la stratégie OTAN est une cible prioritaire des services russes.
 
@@ -71,7 +71,7 @@ La campagne cyber russe contre l’Ukraine depuis février 2022 est la plus inte
 
 **Attaques OT** : tentative **Industroyer2** en avril 2022 contre un opérateur électrique ukrainien — **déjouée** par le CERT-UA et ESET grâce à une détection et une réponse en quelques heures. Échec notable pour Sandworm. Des tentatives ultérieures ont été déjouées, d’autres partiellement réussies (blackouts ponctuels rapidement restaurés).
 
-**AcidRain / Viasat (24 février 2022)** : le jour de l’invasion, Sandworm déploie AcidRain contre les terminaux satellite du fournisseur Viasat KA-SAT. Impact premier : perturbation des communications militaires ukrainiennes (dépendantes de Viasat pour certaines liaisons). Impact collatéral : **5 800 éoliennes allemandes** utilisant Viasat KA-SAT pour la télésupervision rendues inopérables — exemple frappant d’effet collatéral transfrontalier d’une cyberattaque étatique. Attribution publique par UE, UK, US en mai 2022.
+**AcidRain / Viasat (24 février 2022)** : le jour de l’invasion, Sandworm déploie AcidRain contre les terminaux satellite du fournisseur Viasat KA-SAT. Impact premier : perturbation des communications militaires ukrainiennes (dépendantes de Viasat pour certaines liaisons). Impact collatéral : **5 800 éoliennes allemandes** utilisant Viasat KA-SAT, privées de télésupervision[^viasat-eolien-2] — exemple frappant d’effet collatéral transfrontalier d’une cyberattaque étatique.[^viasat] Attribution publique par UE, UK, US en mai 2022.
 
 **Ciblage multi-secteurs** : gouvernement ukrainien, médias, télécoms, énergie, transport, secteur financier, organisations humanitaires, infrastructure cloud. Gamaredon en continu sur le volume, Sandworm pour les opérations majeures, APT28 pour l’espionnage militaire, Unit 29155 pour les opérations déstabilisatrices.
 
@@ -83,7 +83,7 @@ La campagne cyber russe contre l’Ukraine depuis février 2022 est la plus inte
 
 **Synthèse** : en novembre 2023, APT29 conduit un password spray contre un tenant Azure AD test non-production de Microsoft. Un compte avec des permissions héritées sur un environnement de test est compromis. L’attaquant pivote via une application OAuth legacy aux permissions Graph API excessives, qui permet l’accès aux emails de dirigeants Microsoft. Persistence établie via création d’applications OAuth supplémentaires.
 
-**Détection** : Microsoft détecte l’intrusion en janvier 2024 (dwell time : ~2 mois). Divulgation publique le 19 janvier 2024.
+**Détection** : Microsoft détecte l’intrusion en janvier 2024 (dwell time : ~2 mois). Divulgation publique le 19 janvier 2024.[^midnight-2]
 
 **Cibles additionnelles** : Hewlett Packard Enterprise révèle une compromission liée en janvier 2024. D’autres organisations (non nommées publiquement) ont été affectées via des patterns similaires.
 
@@ -95,11 +95,11 @@ Les opérations d’influence russes méritent un traitement dédié car elles s
 
 **Internet Research Agency (IRA)** : troll farm basée à Saint-Pétersbourg, liée à Evgueni Prigojine (fondateur du groupe Wagner, tué dans un accident d’avion en août 2023 après la mutinerie contre Poutine). L’IRA a conduit depuis les années 2010 des opérations massives d’influence sur les réseaux sociaux occidentaux (US, Europe). Post-Prigojine, l’organisation a connu une période d’incertitude puis a apparemment été reprise sous contrôle étatique direct.
 
-**Doppelganger** : opération d’influence identifiée publiquement à partir de 2022. Création de faux sites web imitant l’apparence de médias occidentaux légitimes (Le Parisien, Der Spiegel, The Guardian), publication d’articles orientés, diffusion via réseaux sociaux. Démantèlements partiels par Meta, Google, et les autorités françaises. Attribution : proxies russes, avec liens suspectés aux services.
+**Doppelganger** : opération d’influence identifiée publiquement à partir de 2022. Création de faux sites web imitant l’apparence de médias occidentaux légitimes (Le Parisien, Der Spiegel, The Guardian), publication d’articles orientés, diffusion via réseaux sociaux. Démantèlements partiels par Meta, Google, et les autorités françaises.[^doppelganger] Attribution : proxies russes, avec liens suspectés aux services.
 
 **RRN (Reliable Recent News) / Recent Reliable News** : opération similaire à Doppelganger, ciblage européen et français.
 
-**Storm-1516** (nomenclature Microsoft, 2024) : opération de désinformation liée à la Russie, ciblant des événements politiques européens.
+**Storm-1516** (nomenclature Microsoft, 2024)[^storm-1516] : opération de désinformation liée à la Russie, ciblant des événements politiques européens.
 
 **Techniques** : création de volumes massifs de faux comptes (avec usage croissant d’IA générative pour les profils et le contenu), exploitation de faux sites médias, amplification via influenceurs complaisants, exploitation d’événements réels pour injecter des narratifs orientés.
 
@@ -118,5 +118,17 @@ La synthèse de l’expérience russe en cyberopérations révèle un modèle in
 **Exposition relativement élevée** : comparé à la Chine (furtive), la Russie assume une visibilité d’opérations supérieure — les attributions publiques sont fréquentes, les indictments nombreux, les sanctions accumulées. L’appareil russe semble juger que l’impact opérationnel dépasse le coût diplomatique.
 
 Pour l’analyste face à une intrusion compatible avec un acteur russe : la clé est de déterminer **quel service** est probablement en jeu, car cela conditionne les attentes (espionnage furtif long terme si SVR, destructif à venir si GRU, opération déstabilisatrice si Unit 29155). Cette discrimination est souvent plus importante, opérationnellement, que l’attribution à « la Russie » en général.
+
+[^sunburst-2]: Mandiant, [analyse de SUNBURST](https://cloud.google.com/blog/topics/threat-intelligence/evasive-attacker-leverages-solarwinds-supply-chain-compromises-with-sunburst-backdoor), 13 décembre 2020.
+[^notpetya-wired-3]: Wired, [*The Untold Story of NotPetya*](https://www.wired.com/story/notpetya-cyberattack-ukraine-russia-code-crashed-the-world/), 2018.
+[^ukraine-2015-2]: CISA, [attaque contre le réseau électrique ukrainien](https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01) : environ 225 000 clients touchés.
+[^industroyer]: ESET, [analyse d'Industroyer](https://www.eset.com/blog/en/research/industroyer-biggest-threat-industrial-control-systems-since-stuxnet/), juin 2017.
+[^gru-2018-2]: Département de la Justice, [douze officiers du GRU inculpés](https://www.justice.gov/archives/opa/pr/grand-jury-indicts-12-russian-intelligence-officers-hacking-offenses-related-2016-election), 13 juillet 2018.
+[^bundestag-2]: Conseil de l'UE, [règlement d'exécution (UE) 2020/1536](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32020R1536) : attaque d'avril et mai 2015.
+[^viasat-eolien-2]: pv magazine, [effet sur les éoliennes allemandes](https://www.pv-magazine.com/2022/03/01/satellite-cyber-attack-paralyzes-11gw-of-german-wind-turbines), 1er mars 2022.
+[^viasat]: Viasat, [bilan de l'attaque contre KA-SAT](https://www.viasat.com/perspectives/corporate/2022/ka-sat-network-cyber-attack-overview/), 2022 ; Royaume-Uni, [attribution à la Russie](https://www.gov.uk/government/news/russia-behind-cyber-attack-with-europe-wide-impact-an-hour-before-ukraine-invasion), 10 mai 2022.
+[^midnight-2]: Microsoft, [attaque de Midnight Blizzard contre Microsoft](https://www.microsoft.com/en-us/msrc/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard), 19 janvier 2024.
+[^doppelganger]: EU DisinfoLab, [dossier Doppelganger](https://www.disinfo.eu/doppelganger/).
+[^storm-1516]: VIGINUM, [analyse du mode opératoire Storm-1516](https://www.sgdsn.gouv.fr/publications/analyse-du-mode-operatoire-informationnel-russe-storm-1516), 2025.
 
 -----

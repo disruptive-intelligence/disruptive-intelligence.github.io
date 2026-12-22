@@ -11,7 +11,7 @@ up:
 
 ## 20.1 Pourquoi un chapitre dédié à l'AD
 
-Dans 95 % des compromissions Windows, l'objectif stratégique de l'attaquant est le contrôle de l'Active Directory. L'AD gère l'authentification de tous les utilisateurs, les autorisations sur toutes les ressources, le déploiement de logiciel via GPO, et les secrets (hashes NTLM, clés Kerberos). Le forensic AD est donc une composante centrale de presque toute investigation Windows — et pourtant, il est rarement traité comme une discipline à part entière.
+Dans la plupart des compromissions Windows, l'objectif stratégique de l'attaquant est le contrôle de l'Active Directory. L'AD gère l'authentification de tous les utilisateurs, les autorisations sur toutes les ressources, le déploiement de logiciel via GPO, et les secrets (hashes NTLM, clés Kerberos). Le forensic AD est donc une composante centrale de presque toute investigation Windows — et pourtant, il est rarement traité comme une discipline à part entière.
 
 Ce chapitre couvre l'investigation AD sous l'angle forensic : quels artefacts analyser, quelles attaques détecter, et comment reconstituer la chronologie de la compromission AD. Il complète le Ch.14 (Event Logs) en se focalisant sur les artefacts spécifiques à l'AD, et le Ch.20 du cours IR (investigation identité) en allant plus en profondeur sur la technique.
 
@@ -19,7 +19,7 @@ Ce chapitre couvre l'investigation AD sous l'angle forensic : quels artefacts an
 
 Les Event Logs des DC sont la source primaire. Les patterns à rechercher : authentifications depuis des IP inhabituelles (le compte `svc-backup` se connecte habituellement depuis le serveur de sauvegarde — une connexion depuis un poste de travail est suspecte), authentifications à des heures inhabituelles (un admin qui se connecte à 3h du matin un dimanche), volume anormal d'échecs d'authentification depuis une même source (password spraying), et authentifications avec des comptes de service utilisés manuellement (les comptes de service ne devraient jamais être utilisés interactivement).
 
-L'**ADTimeline** (outil de l'ANSSI) produit une timeline des modifications AD à partir des métadonnées de réplication — c'est l'outil de référence pour comprendre chronologiquement ce que l'attaquant a fait dans l'AD. Il parse les métadonnées de réplication (attributs `whenChanged`, `whenCreated`, `msDS-ReplAttributeMetaData`) pour reconstruire la séquence des modifications sans dépendre des Event Logs (qui peuvent avoir été effacés).
+L'**ADTimeline** (outil de l'ANSSI)[^adtimeline-2] produit une timeline des modifications AD à partir des métadonnées de réplication — c'est l'outil de référence pour comprendre chronologiquement ce que l'attaquant a fait dans l'AD. Il parse les métadonnées de réplication (attributs `whenChanged`, `whenCreated`, `msDS-ReplAttributeMetaData`) pour reconstruire la séquence des modifications sans dépendre des Event Logs (qui peuvent avoir été effacés).
 
 ## 20.3 Investigation Kerberos
 
@@ -46,5 +46,7 @@ L'analyse du fichier **ntds.dit** (la base de données AD, stockée sur les DC d
 > **ADTimeline :** 3 modifications critiques identifiées. (1) J-30 : création du compte `svc-monitor-temp` (ajouté au groupe Domain Admins). (2) J-14 : modification de l'attribut `msDS-AllowedToDelegateTo` sur le compte `svc-backup` — délégation Kerberos contrainte ajoutée, permettant l'impersonation d'administrateurs. (3) J-7 : création d'une GPO « Application Update Policy » dans une OU peu surveillée — contenu : script PowerShell de staging de données.
 >
 > **ntds.dit (secretsdump.py) :** extraction des hashes de tous les comptes. Comparaison avec la base Have I Been Pwned et un dictionnaire de mots de passe : 23 comptes ont des mots de passe faibles (< 12 caractères, mots du dictionnaire). Le compte `svc-backup` avait le mot de passe `NovaPharma2024!` — cracable en 2 heures avec un GPU moderne.
+
+[^adtimeline-2]: ANSSI, [dépôt ADTimeline](https://github.com/ANSSI-FR/ADTimeline).
 
 ---

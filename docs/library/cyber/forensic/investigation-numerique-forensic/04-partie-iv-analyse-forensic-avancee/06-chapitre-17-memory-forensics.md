@@ -29,7 +29,7 @@ Extraction des strings du pagefile : `strings -el pagefile.sys > pagefile_string
 
 ## 17.3 YARA rules sur les dumps mémoire
 
-Les règles YARA permettent de scanner le dump mémoire pour détecter des patterns caractéristiques de familles de malware connues. Le plugin `windows.yarascan` de Volatility exécute des règles YARA sur l'espace mémoire de chaque processus. Les sources de règles YARA : le repository `awesome-yara` sur GitHub, les règles publiées par les éditeurs CTI (Mandiant, CrowdStrike, ESET), et les règles custom créées à partir des IoC spécifiques à l'investigation.
+Les règles YARA permettent de scanner le dump mémoire pour détecter des patterns caractéristiques de familles de malware connues.[^yara] Le plugin `windows.yarascan` de Volatility exécute des règles YARA sur l'espace mémoire de chaque processus. Les sources de règles YARA : le repository `awesome-yara` sur GitHub, les règles publiées par les éditeurs CTI (Mandiant, CrowdStrike, ESET), et les règles custom créées à partir des IoC spécifiques à l'investigation.
 
 ## 17.4 Fil rouge — MUSIC BOX : la mémoire raconte tout
 
@@ -42,5 +42,7 @@ Les règles YARA permettent de scanner le dump mémoire pour détecter des patte
 > **Workflow injection :** `malfind` détecte une section RWX dans l'espace mémoire de PID 7284 contenant du code exécutable — confirmation de l'injection. `netscan` montre que PID 7284 maintient une connexion ESTABLISHED vers `103.xx.xx.xx:443` — le C2. `windows.pslist --dump` extrait le binaire du processus pour analyse malware (Ch.18).
 >
 > **Workflow credentials :** `hashdump` extrait les hashes NTLM de 12 comptes locaux. La recherche de strings dans le processus `lsass.exe` révèle des credentials en clair pour 8 comptes AD (l'attaquant a utilisé mimikatz — les credentials wdigest sont en mémoire). Le compte `svc-backup` (Domain Admin) est parmi eux — confirmation que le credential dumping a réussi.
+
+[^yara]: YARA, [documentation officielle](https://yara.readthedocs.io/en/latest/).
 
 ---
