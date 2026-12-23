@@ -2,10 +2,10 @@
 title: APT — synthèse
 source: Cyber/01 CTI & renseignement/Menace cyber/APT — synthèse.md
 format: synthese
-revue: '2026-12-22'
+revue: '2026-12-23'
 ---
 
-*Advanced Persistent Threats — Acteurs étatiques, campagnes et géopolitique cyber*
+*Advanced Persistent Threats — Acteurs étatiques, campagnes et géopolitique cyber. À jour au 23 décembre 2026. Les sources sont dans le cours complet.*
 
 **Synthèse — 32 chapitres • 8 parties • 7 annexes**
 
@@ -19,9 +19,9 @@ revue: '2026-12-22'
 >
 > Un **opérateur de distribution d'énergie européen** (4 pays, 6 200 collaborateurs, classé OIV en France, entité essentielle NIS 2) subit une compromission sophistiquée détectée par son CERT mandaté.
 >
-> **L'intrusion :** l'attaquant a exploité une vulnérabilité sur un VPN Ivanti (CVE-2024-21887) pour pénétrer le réseau IT, établi la persistence via DLL sideloading dans le répertoire d'une application de supervision, se déplacé latéralement via PsExec et Kerberoasting, puis pivoté vers le réseau de supervision SCADA via un poste d'ingénierie à double connexion. Il a été détecté et éjecté avant d'atteindre les automates — mais le positionnement était clairement orienté vers les systèmes de contrôle industriel.
+> **L'intrusion :** l'attaquant a exploité deux vulnérabilités enchaînées sur un VPN Ivanti (CVE-2023-46805 et CVE-2024-21887) pour pénétrer le réseau IT, établi la persistence via DLL sideloading dans le répertoire d'une application de supervision, se déplacé latéralement via PsExec et Kerberoasting, puis pivoté vers le réseau de supervision SCADA via un poste d'ingénierie à double connexion. Il a été détecté et éjecté avant d'atteindre les automates — mais le positionnement était clairement orienté vers les systèmes de contrôle industriel.
 >
-> **Le mystère :** aucune donnée exfiltrée, aucun ransomware, aucun sabotage. L'attaquant se pré-positionnait — mais pourquoi, et pour qui ? Les TTP observées sont compatibles avec plusieurs acteurs étatiques : Sandworm/GRU (patterns de beaconing similaires, ciblage énergie cohérent, contexte géopolitique russo-ukrainien), Volt Typhoon (exploitation d'appliance edge, LotL, pré-positionnement infra critique sans action), ou un cluster inconnu.
+> **Le mystère :** aucune exfiltration visible au premier examen, aucun ransomware, aucun sabotage. L'attaquant se pré-positionnait — mais pourquoi, et pour qui ? Les TTP observées sont compatibles avec plusieurs acteurs étatiques : le GRU avec Sandworm, le FSB avec Static Tundra (deux services russes qui visent l'énergie), Volt Typhoon (exploitation d'appliance edge, LotL, pré-positionnement infra critique sans action), ou un cluster inconnu.
 >
 > L'investigation va traverser les 8 parties du cours : identification des TTP (Partie I), comparaison avec les profils par pays (Parties II-V), analyse du ciblage OT (Partie VI), processus d'attribution et calibration de la réponse (Partie VII), et synthèse complète (Partie VIII, Ch.32).
 

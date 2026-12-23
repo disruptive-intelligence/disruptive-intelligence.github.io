@@ -29,7 +29,7 @@ En pratique, les équipes SOC/IR/CTI utilisent un modèle plus granulaire que la
 
 ## 2.2 Dwell time
 
-Le dwell time médian global était de 10 jours en 2023 selon Mandiant M-Trends (vs 16 jours en 2022). Mais cette moyenne masque une dispersion massive : les incidents détectés par un tiers (notification externe) ont un dwell time beaucoup plus long que ceux détectés en interne. Et pour les APT étatiques ciblant des organisations peu matures, le dwell time peut dépasser 200 jours.
+Médiane mondiale selon Mandiant M-Trends : 10 jours en 2023, 11 en 2024, **14 en 2025**. Pour les intrusions d'**espionnage**, elle monte à **122 jours**. Pour la porte dérobée chinoise BRICKSTORM, la moyenne est de 393 jours. À l'inverse, un groupe criminel aidé par des agents d'IA peut aller de l'accès à l'effet en quelques heures. Une seule médiane ne décrit donc pas la menace : il faut regarder par type d'acteur.
 
 Les gaps de détection typiques par phase : pas de logs DNS (C2 invisible), pas d'EDR sur les serveurs (mouvement latéral invisible), pas de monitoring cloud/identity (token theft invisible), pas de DLP (exfiltration invisible).
 
@@ -37,6 +37,6 @@ Les gaps de détection typiques par phase : pas de logs DNS (C2 invisible), pas 
 
 > **⚡ BLACKOUT — Épisode 2**
 >
-> Le CERT reconstitue la timeline : exploitation Ivanti à J0, web shell déposé à J+1, DLL sideloading pour la persistence à J+3, Kerberoasting ciblant les comptes de service à J+5, mouvement latéral via PsExec à J+8, pivot vers le poste d'ingénierie OT à J+15, tentative de reconnaissance du réseau SCADA à J+20-30, et inactivité de J+30 à la détection J+42. L'attaquant s'est pré-positionné et a cessé toute activité visible — comme s'il attendait un signal.
+> Le CERT reconstitue la timeline : exploitation Ivanti à J0, DLL sideloading pour la persistence à J+3, Kerberoasting ciblant les comptes de service à J+5, mouvement latéral via PsExec à J+8, pivot vers le poste d'ingénierie OT à J+15, lecture de la documentation et copie de quelques dizaines de Mo de schémas entre J+15 et J+30, puis inactivité de J+30 à la détection J+42. L'attaquant s'est pré-positionné et a cessé toute activité visible — comme s'il attendait un signal.
 
 ---

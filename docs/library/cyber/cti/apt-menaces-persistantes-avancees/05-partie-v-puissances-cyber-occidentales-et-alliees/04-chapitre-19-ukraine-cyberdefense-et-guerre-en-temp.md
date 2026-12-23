@@ -15,14 +15,14 @@ L’Ukraine est le **laboratoire mondial** de la cyberdéfense en temps de guerr
 
 **Avant 2014** : l’Ukraine n’avait pas d’appareil cyber particulièrement mature. Les services de sécurité (SBU) avaient des capacités limitées. L’écosystème privé était modeste, avec une forte dépendance aux prestataires russes (historique post-soviétique).
 
-**2014 (annexion Crimée + Donbass)** : les premières cyberattaques russes majeures en marge des opérations militaires — ciblage de la Commission électorale centrale ukrainienne en mai 2014 (tentative de manipulation des résultats de l’élection présidentielle, déjouée), BlackEnergy déployé contre le secteur énergie (avant 2015).
+**2014 (annexion Crimée + Donbass)** : les premières cyberattaques russes majeures en marge des opérations militaires — ciblage de la Commission électorale centrale ukrainienne en mai 2014 (faux résultats préparés pour l’affichage, retirés à temps ; revendication « CyberBerkut », façade reliée au GRU), BlackEnergy déployé contre le secteur énergie (avant 2015).
 
 **2015-2021 — construction d’une posture cyber** :
 
 - **Décembre 2015** : premier blackout cyber (BlackEnergy/KillDisk) contre trois distributeurs d’électricité. Prise de conscience nationale. Début de la coopération internationale intensive.
 - **Décembre 2016** : Industroyer contre Kiev. Deuxième blackout.
 - **2017** : NotPetya (supply chain M.E.Doc) — l’Ukraine absorbe le premier choc d’une cyberattaque qui deviendra mondiale.
-- **2015-2022** : création et renforcement du **CERT-UA**, du **SSSCIP** (State Special Communications Service), renforcement des capacités cyber de la SBU. Coopération avec USCYBERCOM (hunt forward depuis 2018), NATO, UE.
+- **2015-2022** : renforcement du **CERT-UA** (créé en 2007), du **SSSCIP** (State Special Communications Service), renforcement des capacités cyber de la SBU. Coopération avec USCYBERCOM (hunt forward depuis 2018), NATO, UE.
 
 **2022+ (invasion à grande échelle)** : l’Ukraine est devenue l’environnement de confrontation cyber le plus intense au monde. Les enseignements tirés de cette période sont étudiés partout.
 
@@ -34,15 +34,17 @@ L’Ukraine est le **laboratoire mondial** de la cyberdéfense en temps de guerr
 
 **SBU** (Sluzhba Bezpeky Ukrayiny — Service de sécurité d’Ukraine) est le principal service de renseignement et de sécurité. Dispose d’une branche cyber qui conduit des opérations de contre-intelligence, d’investigation cyber, et — selon certains rapports — des opérations cyber offensives ciblées.
 
-**Ministry of Digital Transformation** : ministère dédié créé en 2019, dirigé par **Mykhailo Fedorov**. A joué un rôle central dans la coordination cyber depuis 2022 — publication de l’appel à la mobilisation de l’IT Army, coordination avec les grands fournisseurs cloud pour la migration d’urgence, communication publique internationale sur la guerre cyber.
+**Ministry of Digital Transformation** : ministère créé en 2019 et dirigé par **Mykhailo Fedorov**, devenu ministre de la Défense en janvier 2026. A joué un rôle central dans la coordination cyber depuis 2022 — publication de l’appel à la mobilisation de l’IT Army, coordination avec les grands fournisseurs cloud pour la migration d’urgence, communication publique internationale sur la guerre cyber.
 
 **HUR** (Holovne Upravlinnia Rozvidky — Direction principale du renseignement, sous Ministry of Defense) conduit les opérations de renseignement militaire, y compris la dimension cyber. Certaines opérations ukrainiennes offensives publiquement revendiquées sont attribuées au HUR.
+
+**Forces cyber** : un projet de loi créant une branche cyber des armées a passé la première lecture en octobre 2025. Il prévoit notamment une réserve de spécialistes civils. Le texte était encore en discussion début 2026.
 
 ## 19.3 Coopération sans précédent avec le secteur privé et les alliés
 
 La **coopération public-privé-international** mise en place autour de l’Ukraine est sans précédent dans l’histoire du cyber. Caractéristiques.
 
-**Microsoft** : **Microsoft Threat Intelligence Center** (MSTIC) est en ligne avec l’Ukraine depuis 2022. Publications de dizaines de rapports publics documentant les attaques russes en temps réel, détection et neutralisation en quasi temps réel des malwares russes déployés (Microsoft a poussé des mises à jour de Defender qui ont neutralisé des wipers russes en heures). Microsoft a également migré des volumes considérables de données gouvernementales ukrainiennes vers Azure pour les protéger de frappes physiques (centres de données russes). Les rapports publics de Microsoft sur l’Ukraine sont devenus une référence de la documentation CTI.
+**Microsoft** : **Microsoft Threat Intelligence Center** (MSTIC) est en ligne avec l’Ukraine depuis 2022. Publications de dizaines de rapports publics documentant les attaques russes en temps réel, détection et neutralisation en quasi temps réel des malwares russes déployés (Microsoft a poussé des mises à jour de Defender qui ont neutralisé des wipers russes en heures). Microsoft a également migré des volumes considérables de données gouvernementales ukrainiennes vers Azure pour les protéger de frappes physiques sur les centres de données. Les rapports publics de Microsoft sur l’Ukraine sont devenus une référence de la documentation CTI.
 
 **Google / Threat Analysis Group (TAG) et Mandiant** : **Project Shield** (protection DDoS gratuite pour les médias et les gouvernements à risque) a été massivement déployé en Ukraine. Mandiant (acquis par Google en 2022) a fourni un soutien IR continu.
 
@@ -50,11 +52,11 @@ La **coopération public-privé-international** mise en place autour de l’Ukra
 
 **Amazon Web Services** : migration d’urgence de données gouvernementales ukrainiennes vers AWS dans les premiers jours de l’invasion. Les datacenters ukrainiens étant des cibles potentielles de frappes physiques, la migration cloud a été une mesure de résilience essentielle.
 
-**Starlink (SpaceX)** : connectivité satellitaire critique. Starlink a été déployé massivement en Ukraine dès février 2022, fournissant une connectivité résiliente aux forces armées, aux services publics, et aux civils dans les zones sans infrastructure télécom. Le rôle de Starlink est à double tranchant : dépendance stratégique envers un opérateur privé (SpaceX/Elon Musk) dont les décisions individuelles (limitation de l’usage au-dessus de la Crimée, par exemple) ont pu affecter les opérations militaires.
+**Starlink (SpaceX)** : connectivité satellitaire critique. Starlink a été déployé massivement en Ukraine dès février 2022, fournissant une connectivité résiliente aux forces armées, aux services publics, et aux civils dans les zones sans infrastructure télécom. Le rôle de Starlink est à double tranchant : dépendance stratégique envers un opérateur privé (SpaceX/Elon Musk) dont les décisions individuelles (refus d’étendre la couverture à la Crimée en 2022, coupures en zone de front) ont pu affecter les opérations militaires.
 
 **Cloudflare** : protection DDoS, services de sécurité web.
 
-**USCYBERCOM hunt forward** : équipes américaines déployées dans les réseaux ukrainiens depuis 2018, intensifiées massivement depuis 2022. Détection de menaces, partage en temps réel, remontée des TTP russes observées aux défenseurs occidentaux.
+**USCYBERCOM hunt forward** : équipes sur place avant l’invasion, puis appui à distance (Ch.16). Détection de menaces, partage en temps réel, remontée des TTP russes observées aux défenseurs occidentaux.
 
 **Autres alliés européens** : CERT-EU, ANSSI (France), BSI (Allemagne), NCSC (UK), CERT-LT (Lituanie) — contributions techniques et analytiques. L’Estonie a joué un rôle particulier comme « voix cyber » européenne vis-à-vis de l’Ukraine (mémoire de l’attaque de 2007 contre l’Estonie).
 
@@ -64,6 +66,8 @@ Ce modèle de coopération public-privé-international a produit :
 - Une **vitesse de détection et de neutralisation** que l’Ukraine seule n’aurait pas pu atteindre.
 - Un **laboratoire** pour les techniques défensives modernes, utilisable par tous les alliés.
 
+**La limite du modèle** : cette aide dépend de décisions étrangères, publiques ou privées. En mars 2025, Washington a suspendu quelques jours le partage de renseignement. Un plan de continuité doit prévoir la perte d’un fournisseur allié, pas seulement une attaque.
+
 ## 19.4 Les opérations offensives ukrainiennes
 
 Les opérations cyber offensives ukrainiennes sont documentées publiquement de manière fragmentaire. Plusieurs catégories :
@@ -72,9 +76,13 @@ Les opérations cyber offensives ukrainiennes sont documentées publiquement de 
 
 **Opérations revendiquées publiquement** :
 
-- **Compromission de banques russes** : plusieurs fuites de données de grandes banques russes revendiquées par des acteurs proches des services ukrainiens.
-- **Hack de Rosaviatsiya** (régulateur aéronautique russe) : fuite de documents en 2022.
+- **Banques** : fuites et interruptions revendiquées par le HUR, dont une vague contre les distributeurs et applications à l’été 2024.
+- **Services fiscaux russes** (décembre 2023) : le HUR affirme avoir détruit des configurations sur plus de 2 000 serveurs. Non vérifié de façon indépendante.
+- **Hack de Rosaviatsiya** (régulateur aéronautique russe) : fuite de documents revendiquée fin 2023 par le HUR.
 - **Opérations contre les médias d’État russes** : défacements ponctuels, interruptions de diffusion.
+- **Aeroflot** (28 juillet 2025) : des dizaines de vols annulés après une intrusion revendiquée par Silent Crow et les Cyberpartisans biélorusses, deux groupes qui se disent indépendants.
+
+Toutes ces annonces servent aussi la communication de guerre. Séparer ce qui est **revendiqué**, ce qui est **observé** (vols annulés, service coupé) et ce qui est **confirmé** par la victime.
 
 **Opérations en coordination avec l’IT Army** : certaines opérations de l’IT Army of Ukraine (voir 19.5) ont été publiquement reconnues par des responsables ukrainiens, suggérant une coordination informelle entre services et volontaires.
 
@@ -105,7 +113,7 @@ Plusieurs enseignements techniques majeurs de la guerre cyber en Ukraine.
 
 **Résilience par la décentralisation** : les infrastructures ukrainiennes critiques ont été décentralisées (géographiquement et architecturalement). Un datacenter bombardé, un point de connectivité détruit n’interrompent pas l’ensemble — la redondance est la norme. Cette leçon est directement applicable à la préparation européenne.
 
-**Migration cloud d’urgence** : la migration vers les clouds publics (AWS, Azure) des données gouvernementales critiques a été une mesure de résilience majeure. Préserve les données face aux frappes physiques, permet l’accès depuis n’importe où.
+**Migration cloud d’urgence** : la migration vers les clouds publics (AWS, Azure) des données gouvernementales critiques a été une mesure de résilience majeure. Elle préserve les données des frappes et permet l’accès depuis n’importe où. Condition préalable : une loi votée quelques jours avant l’invasion autorisait enfin l’hébergement hors du pays.
 
 **Backup hors ligne et récupération rapide** : les multiples wipers russes ont imposé une discipline de backup rigoureuse. Les organisations ukrainiennes qui ont survécu aux wipers sont celles qui avaient des backups hors ligne régulièrement testés. Cette leçon est universelle.
 
@@ -113,19 +121,28 @@ Plusieurs enseignements techniques majeurs de la guerre cyber en Ukraine.
 
 **Connectivité résiliente** : Starlink et les technologies satellitaires sont désormais des éléments stratégiques de la planification de résilience cyber.
 
+**Les attaques qui ont vraiment fait mal**
+
+- **Kyivstar** (12 décembre 2023) : premier opérateur mobile du pays paralysé plusieurs jours, environ 24 millions d’abonnés, sirènes d’alerte touchées. Sandworm était présent depuis au moins mai 2023 et a détruit des milliers de serveurs virtuels.
+- **Registres d’État** (19 décembre 2024) : actes civils, propriété, justice, indisponibles pendant des semaines.
+- **Ukrzaliznytsia** (23 mars 2025) : vente de billets en ligne et fret perturbés ; les trains ont continué grâce aux procédures papier.
+- **Chauffage de Lviv** (janvier 2024) : 600 immeubles sans chauffage pendant près de deux jours, par un simple envoi de commandes Modbus (Ch.21).
+
+**Leçon commune** : l’attaquant vise la couche de **virtualisation et d’administration**, pas les postes un par un. Et ce qui a sauvé le service, c’est souvent un mode dégradé préparé : papier, radio, double carte SIM.
+
 ## 19.7 Efficacité relative des cyberattaques dans un conflit cinétique
 
 L’observation empirique la plus intéressante de la guerre cyber en Ukraine : le **cyber seul ne gagne pas une guerre**. Malgré l’intensité massive des cyberopérations russes, aucune n’a produit d’effet décisif sur le cours de la guerre conventionnelle.
 
 **Pourquoi** :
 
-- **Les blackouts cyber sont temporaires** : les blackouts de 2022 (réussis partiellement) ont été réparés en **heures à jours**, grâce à l’expérience accumulée depuis 2015 et aux équipes bien rodées. L’impact humain/militaire a été bien inférieur à celui d’une frappe physique équivalente.
+- **Les blackouts cyber sont temporaires** : les coupures ont duré quelques heures, grâce à l’expérience accumulée depuis 2015 et aux équipes bien rodées. L’impact humain/militaire a été bien inférieur à celui d’une frappe physique équivalente.
 - **Les frappes physiques sont plus efficaces pour les effets voulus** : lorsque la Russie a voulu détruire l’infrastructure énergétique ukrainienne de façon durable, elle a utilisé des missiles de croisière (hiver 2022-2023), pas des cyberattaques. Les missiles détruisent physiquement, les cyberattaques produisent des pannes de durée limitée.
 - **La résilience peut être construite** : face à la menace cyber anticipée, l’Ukraine a construit une résilience qui a massivement limité l’impact effectif.
 
 **Leçons pour les défenseurs européens** :
 
-- **Anticiper** : le cyber sera un composant des conflits futurs, pas le composant central.
+- **Anticiper** : le cyber accompagnera les conflits futurs sans les décider à lui seul.
 - **Construire la résilience** : backups, décentralisation, cloud, exercices.
 - **Investir dans la coopération internationale** : le modèle Ukraine-alliés doit être reproductible.
 - **Ne pas sur-investir dans la défense cyber au détriment de la défense conventionnelle** : le cyber complète, il ne remplace pas.
@@ -153,7 +170,7 @@ L’expérience ukrainienne informe directement la préparation cyber européenn
 
 **Pour l’UE** :
 
-- **EU Cyber Solidarity Act** (2024) crée un réseau de SOC européens et un mécanisme de réponse d’urgence — inspiré en partie de l’expérience ukrainienne.
+- Le **règlement sur la cybersolidarité** (UE 2025/38, en vigueur depuis le 4 février 2025) crée un réseau de centres de détection transfrontaliers et une **réserve** de prestataires mobilisables en cas d’incident majeur, ouverte à certains pays associés.
 - La coordination continue avec l’Ukraine reste une priorité stratégique.
 
 Pour l’analyste cyber travaillant sur la menace russe contre l’Europe, la référence méthodologique est : « comment les mêmes TTP observées en Ukraine s’appliqueraient-elles à mon organisation si le conflit escaladait ? ». Cette approche traduit les enseignements ukrainiens en préparation concrète.

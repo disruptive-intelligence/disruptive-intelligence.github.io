@@ -15,13 +15,13 @@ up:
 
 **Mission** : collecte SIGINT mondiale, analyse cyber, soutien aux opérations militaires britanniques, protection de la sécurité nationale.
 
-**Structure** : GCHQ dispose d’une branche cyber offensive intégrée au **National Cyber Force** (voir 17.3) et d’une branche défensive dans le **NCSC** (voir 17.2). La Joint Forces Intelligence Group et d’autres structures complètent le dispositif.
+**Structure** : GCHQ dispose d’une branche cyber offensive intégrée au **National Cyber Force** (voir 17.3) et d’une branche défensive dans le **NCSC** (voir 17.2). 
 
 **Publications** : GCHQ publie occasionnellement des analyses techniques, en coordination avec le NCSC. Les attributions GCHQ-NCSC sont parmi les premières dans les attributions coordonnées Five Eyes (NotPetya, SolarWinds, Volt Typhoon).
 
 ## 17.2 NCSC : le modèle de protection nationale
 
-**National Cyber Security Centre** (NCSC), créé en 2016 comme branche publique du GCHQ, est l’organisme britannique de protection cyber nationale. Le modèle NCSC est largement considéré comme **une référence internationale** et a inspiré plusieurs agences européennes (ANSSI en partie, BSI en Allemagne).
+**National Cyber Security Centre** (NCSC), créé en 2016 comme partie publique du GCHQ, est l’organisme britannique de protection cyber nationale. Le modèle NCSC est largement considéré comme **une référence internationale** et a inspiré les agences canadienne et australienne. Il diffère du modèle français : l’ANSSI, créée dès 2009, est rattachée au Premier ministre et **séparée** des services de renseignement.
 
 **Caractéristiques du modèle NCSC** :
 
@@ -33,13 +33,13 @@ up:
 
 **Attributions** : le NCSC (avec GCHQ) attribue publiquement des opérations étatiques. Les attributions NotPetya (2018), Volt Typhoon (2023-2024), APT31 (2024), Salt Typhoon (2024) ont été coordonnées avec les partenaires Five Eyes et relayées par le NCSC.
 
-**NCSC Annual Review** : rapport annuel public qui documente les tendances de la menace sur le Royaume-Uni, les opérations de défense, et les points de mobilisation.
+**NCSC Annual Review** : rapport annuel public qui documente les tendances de la menace sur le Royaume-Uni, les opérations de défense, et les priorités. Incidents d’importance nationale : 89, puis 204 (édition 2025), puis 80 (édition 2026). Le NCSC déconseille d’y lire une baisse de la menace.[^ncsc-2026]
 
 ## 17.3 National Cyber Force : opérations offensives
 
-**National Cyber Force** (NCF), créée publiquement en 2020,[^ncf] est l’organisation britannique dédiée aux opérations cyber offensives. Elle rassemble des personnels du GCHQ, du Ministry of Defence (notamment 77th Brigade pour les opérations d’information), et du Secret Intelligence Service (MI6/SIS).
+**National Cyber Force** (NCF), créée publiquement en 2020,[^ncf] est l’organisation britannique dédiée aux opérations cyber offensives. Elle rassemble des personnels du GCHQ, du ministère de la Défense, du SIS (MI6) et du laboratoire de défense Dstl. Depuis 2025, un commandement cyber et électromagnétique coordonne en plus l’effort propre aux armées.
 
-**Mission** : conduire des opérations cyber offensives pour soutenir les intérêts britanniques, avec un focus sur la **disruption ciblée** plutôt que sur la destruction massive. Le NCF se positionne doctrinalement sur la « disruption by design » — désorganiser les adversaires sans détruire, contester sans escalader.
+**Mission** : conduire des opérations cyber offensives pour soutenir les intérêts britanniques, avec des effets **ciblés** plutôt que destructeurs. Sa doctrine publique (avril 2023) s’appelle l’**effet cognitif** : agir sur l’information et les systèmes dont dépend l’adversaire, pour affaiblir sa **confiance** dans ses données, ses outils ou ses complices.[^ncf-doctrine]
 
 **Cas d’usage publics** :
 
@@ -76,7 +76,9 @@ L’alliance **Five Eyes** (US, UK, Canada, Australie, Nouvelle-Zélande) est le
 
 **Attributions coordonnées** : les grandes attributions cyber récentes ont presque toutes été Five Eyes avec relais dans chaque pays. NotPetya (2018), SolarWinds (2021), Hafnium/ProxyLogon (2021), Volt Typhoon (2023-2024), APT31 (2024), APT40 (2024), Salt Typhoon (2024-2025) ont toutes été attribuées dans des communiqués coordonnés des cinq pays (plus souvent étendus à des alliés européens et asiatiques : France, Allemagne, Japon, Corée du Sud, Pays-Bas, etc.).
 
-**Étendues d’alliés** : au-delà des Five Eyes stricto sensu, les attributions et les partages s’étendent régulièrement à des « alliés +1 » ou « +X » — **AUKUS** (US, UK, Australie, avec dimension nucléaire), **Quad** (US, Japon, Inde, Australie), **UKUSA élargi** (incluant parfois France, Allemagne, Pays-Bas, Japon, Corée du Sud). La géographie du partage cyber s’étend continuellement.
+**Étendues d’alliés** : au-delà des Five Eyes stricto sensu, les attributions et les partages s’étendent régulièrement à des « alliés +1 » ou « +X » — **AUKUS** (US, UK, Australie : sous-marins à propulsion nucléaire et technologies avancées), **Quad** (US, Japon, Inde, Australie), **SIGINT Seniors Europe**, dit « 14 Eyes » (dont la France, l’Allemagne et les Pays-Bas), connu par les documents Snowden. Ces cercles partagent bien moins que les Five Eyes. La géographie du partage cyber s’étend continuellement.
+
+**La confiance n’est pas acquise** : en novembre 2025, la presse a rapporté que Londres avait suspendu une partie du renseignement transmis à Washington sur les bateaux visés dans les Caraïbes. L’intégration technique ne supprime pas les désaccords politiques ou juridiques.
 
 ## 17.6 Opérations documentées
 
@@ -86,16 +88,18 @@ L’alliance **Five Eyes** (US, UK, Canada, Australie, Nouvelle-Zélande) est le
 
 **Attribution Volt Typhoon (2023)** : le NCSC a co-signé l’advisory Five Eyes de mai 2023 qui a publiquement attribué Volt Typhoon à la Chine. Le ciblage des infrastructures critiques britanniques par des acteurs chinois est un thème récurrent des déclarations publiques NCSC.
 
-**Attribution APT31 (mars 2024)** : le UK a attribué APT31 à des ciblages de parlementaires britanniques et de la Commission électorale. Sanctions coordonnées avec les États-Unis.
+**Attribution APT31 (mars 2024)** : Londres a attribué à APT31 la reconnaissance visant des parlementaires, et à une « entité affiliée à l’État chinois », non nommée, l’intrusion dans la Commission électorale. Sanctions coordonnées avec les États-Unis.
 
 **Operation Cronos (LockBit, février 2024)** : la NCA (National Crime Agency) a été en lead de l’opération internationale. Premier cas d’opération de démantèlement ransomware majeur avec le Royaume-Uni en tête.
 
-## 17.7 Modèle de disruption by design
+## 17.7 La doctrine de l’effet cognitif
 
-La doctrine britannique peut être résumée par le concept de **« disruption by design »** : contester les adversaires cyber en dégradant leurs capacités, sans nécessairement chercher des effets destructeurs majeurs. Le NCF articule des opérations proportionnées — désorganiser une campagne de phishing, rendre inopérants des outils spécifiques, exposer publiquement des opérateurs.
+Le modèle britannique ne cherche pas la destruction spectaculaire. Une opération réussie peut faire **douter** : des messages qui n’arrivent pas, un outil qui échoue au mauvais moment, un complice dont on se méfie. L’opération Cronos contre LockBit, menée par la police, en est l’illustration publique : le site du groupe retourné contre lui a détruit sa réputation auprès de ses affiliés.
 
 Cette doctrine est cohérente avec la tradition britannique d’intelligence operations — actions clandestines préférées à l’action militaire ouverte, usage stratégique du law enforcement et de la diplomatie, coordination étroite avec les partenaires.
 
 [^ncf]: Gouvernement britannique, [National Cyber Force](https://www.gov.uk/government/organisations/national-cyber-force).
+[^ncsc-2026]: NCSC, [Annual Review 2026, gestion des incidents](https://www.ncsc.gov.uk/collection/annual-review-2026/understanding-threat/incident-management), novembre 2026.
+[^ncf-doctrine]: National Cyber Force, [*Responsible Cyber Power in Practice*](https://www.gov.uk/government/publications/responsible-cyber-power-in-practice/responsible-cyber-power-in-practice-html), 4 avril 2023.
 
 -----

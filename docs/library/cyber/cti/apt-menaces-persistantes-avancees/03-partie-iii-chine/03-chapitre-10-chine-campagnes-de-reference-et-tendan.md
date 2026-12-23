@@ -19,7 +19,7 @@ Ce chapitre présente les campagnes chinoises les plus emblématiques, et analys
 
 **Scope victimes** : estimations entre des dizaines et des centaines de clients finaux touchés à travers le monde, dans des secteurs variés (aérospatial, ingénierie, énergie, télécoms, pharma, médias).
 
-**Découverte et publication** : l’opération a été découverte et documentée publiquement en 2017-2018 par **PwC** et **BAE Systems** dans un rapport conjoint. L’indictment DOJ de décembre 2018 a consolidé l’attribution à APT10 / MSS Tianjin et nommé deux ressortissants chinois.[^apt10-doj-2]
+**Découverte et publication** : l’opération a été documentée publiquement en avril 2017 par **PwC** et **BAE Systems** dans un rapport conjoint. L’indictment DOJ de décembre 2018 a consolidé l’attribution à APT10 / MSS Tianjin et nommé deux ressortissants chinois.[^apt10-doj-2]
 
 **Leçons** :
 
@@ -33,9 +33,11 @@ Ce chapitre présente les campagnes chinoises les plus emblématiques, et analys
 
 **Synthèse** : début mars 2021, Microsoft publie des correctifs d’urgence pour quatre vulnérabilités Exchange (CVE-2021-26855, CVE-2021-26857, CVE-2021-26858, CVE-2021-27065 — collectivement nommées **ProxyLogon**).[^hafnium-ms] L’exploitation avait commencé début janvier 2021 par un acteur étatique (Hafnium) de manière ciblée. À partir de fin février / début mars 2021, l’exploitation s’est massifiée — des dizaines de groupes ont commencé à exploiter la vulnérabilité, souvent pour déposer des web shells pour un accès futur.
 
-**Impact** : estimations entre **30 000 et 250 000 organisations compromises mondialement** en l’espace de quelques semaines. Impact massif sur les organisations européennes notamment, beaucoup utilisant Exchange on-premises. Le MOIE français (Ministère de l’Intérieur) et de nombreuses administrations européennes ont été affectés.
+**Impact** : estimations entre **30 000 et 250 000 organisations compromises mondialement** en l’espace de quelques semaines. Impact massif sur les organisations européennes notamment, beaucoup utilisant Exchange on-premises. L’Autorité bancaire européenne et le parlement norvégien figurent parmi les victimes connues.
 
-**Attribution publique** : en juillet 2021, les États-Unis, le Royaume-Uni, l’Union européenne, l’OTAN et plusieurs autres pays ont conjointement attribué ProxyLogon au MSS chinois — une attribution publique coordonnée sans précédent dans sa portée.
+**Attribution publique** : en juillet 2021, les États-Unis, le Royaume-Uni, l’Union européenne, l’OTAN et plusieurs autres pays ont réagi le même jour, mais **pas dans les mêmes termes** : Washington et Londres désignent le MSS ou des acteurs qu’il soutient ; l’UE parle d’activités menées « depuis le territoire de la Chine » ; l’OTAN prend acte des déclarations de ses membres. Lire la formulation exacte est indispensable (Ch.24).
+
+**Suites judiciaires** : Xu Zewei, employé de Shanghai Powerock, a été arrêté à Milan en juillet 2025 et extradé vers les États-Unis en avril 2026. Il plaide non coupable. Selon l’accusation, plus de 60 000 organisations américaines ont été visées et 12 700 compromises.[^xu] Son coaccusé Zhang Yu est en fuite ; une prime de 10 millions de dollars est offerte.
 
 **Leçons** :
 
@@ -45,38 +47,50 @@ Ce chapitre présente les campagnes chinoises les plus emblématiques, et analys
 
 ## 10.3 Microsoft 2023 / Storm-0558
 
-**Acteur** : Storm-0558 (nomenclature Microsoft, acteur chinois sous investigation). **Paradigme** : compromission d’une clé de signature cloud permettant l’accès aux emails gouvernementaux.
+**Acteur** : Storm-0558, renommé depuis Antique Typhoon. **Paradigme** : compromission d’une clé de signature cloud permettant l’accès aux emails gouvernementaux.
 
-**Synthèse** : en juillet 2023, Microsoft révèle publiquement que Storm-0558 a compromis une **clé privée de signature MSA** (Microsoft Account) et l’a utilisée pour forger des tokens d’authentification permettant d’accéder aux emails Outlook.com et à certaines ressources Exchange Online. Le groupe a utilisé ces tokens pour accéder aux emails d’**environ 25 organisations gouvernementales**, dont le Département d’État américain et des gouvernements européens. Microsoft n’a pas établi comment la clé a été volée : l’hypothèse d’un crash dump de 2021 n’a pas été confirmée.[^storm-0558]
+**Synthèse** : en juillet 2023, Microsoft révèle publiquement que Storm-0558 a compromis une **clé privée de signature MSA** (Microsoft Account) et l’a utilisée pour forger des tokens d’authentification permettant d’accéder aux emails Outlook.com et à certaines ressources Exchange Online. Le groupe a utilisé ces tokens pour accéder aux emails de **22 organisations** et de plus de 500 personnes, dont la secrétaire au Commerce et l’ambassadeur américain en Chine. Microsoft n’a pas établi comment la clé a été volée : l’hypothèse d’un crash dump de 2021 n’a pas été confirmée.[^storm-0558]
 
 L’enquête ultérieure, notamment par la **Cyber Safety Review Board** (CSRB — institution fédérale américaine), a produit un **rapport public** en 2024 qui est une lecture fondatrice pour comprendre les défaillances dans la sécurité du cloud Microsoft. Le rapport identifie une série de défaillances : gestion inadéquate des clés cryptographiques, visibilité insuffisante des anomalies, culture de sécurité critiquée.[^csrb-0558]
 
 **Impact** :
 
-- Accès à des communications gouvernementales sensibles américaines et européennes pendant plusieurs mois.
+- Accès à des communications gouvernementales sensibles américaines et européennes pendant au moins six semaines.
 - Érosion de la confiance dans la sécurité cloud de Microsoft — directe conséquence commerciale et politique.
 - Déclenchement d’investigations réglementaires et de durcissements imposés.
 
-**Distinction avec le breach Microsoft 2023-2024 par APT29** : ce sont **deux incidents distincts**. Storm-0558 (MSS chinois) en juillet 2023 via compromission de clé de signature ; APT29 (SVR russe) en novembre 2023 - janvier 2024 via password spray et OAuth abuse.
+**Le détail qui compte** : l’intrusion a été vue par le **Département d’État**, grâce à une règle maison sur l’événement `MailItemsAccessed`, réservé alors aux licences les plus chères. Microsoft a ensuite élargi l’accès gratuit à ces journaux. Vérifier qu’ils sont activés et conservés dans son propre tenant.
+
+**Distinction avec le breach Microsoft 2023-2024 par APT29** : ce sont **deux incidents distincts**. Storm-0558 (Chine), mai-juillet 2023, par une clé de signature volée ; APT29 (SVR russe) en novembre 2023 - janvier 2024 via password spray et OAuth abuse.
 
 ## 10.4 Salt Typhoon 2024 — le breach télécoms US
 
 **Acteur** : Salt Typhoon (PRC). **Paradigme** : espionnage stratégique via compromission des télécoms.
 
-**Synthèse** : révélé publiquement entre octobre et décembre 2024, Salt Typhoon a compromis de multiples opérateurs télécoms américains majeurs (Verizon, AT&T, Lumen confirmés ; d’autres suspectés ou en investigation).[^salt-2] La compromission aurait duré **au moins un an, peut-être davantage**, avant détection.
+**Synthèse** : révélé publiquement entre octobre et décembre 2024, Salt Typhoon a compromis de multiples opérateurs télécoms américains majeurs (Verizon, AT&T, Lumen confirmés ; d’autres suspectés ou en investigation).[^salt-2] L’activité remonte au moins à 2021 selon l’avis d’août 2025.
 
 **Accès obtenu** :
 
 - **Systèmes d’interception légale (CALEA — Communications Assistance for Law Enforcement Act)** : les systèmes utilisés par les opérateurs pour répondre aux demandes d’interception des autorités américaines. Accès à ces systèmes signifie **voir qui les autorités surveillaient** — contre-espionnage d’une valeur stratégique exceptionnelle.
-- **Communications** : appels, SMS, métadonnées de millions d’utilisateurs, avec ciblage particulier de personnalités politiques et décideurs (campagnes présidentielles Trump et Harris citées).
+- **Communications** : métadonnées en masse ; contenu des appels et SMS pour un nombre limité de personnalités ciblées.
 
 **Réponse** :
 
 - Auditions au Congrès.
-- Directives CISA obligeant le durcissement de l’infrastructure télécom.
+- Guides de durcissement de la CISA et de ses partenaires, **non contraignants**. La FCC a adopté une règle en janvier 2025, puis l’a annulée en novembre 2025.
 - Recommandation publique d’utiliser le chiffrement de bout en bout (Signal, WhatsApp) pour les communications sensibles — officiels US ont pour la première fois publiquement recommandé des messageries chiffrées plutôt que SMS/appels classiques.
+- **Fin de l’enquête indépendante** : le CSRB, qui examinait l’affaire, a été vidé de ses membres en janvier 2025 et n’en a toujours pas en décembre 2026.
+- **Extension** : Canada, Pays-Bas, Norvège (confirmation en février 2026) et d’autres pays ont reconnu des intrusions.
 
-**Leçons** : les infrastructures télécoms sont des cibles APT de premier ordre. Les systèmes d’interception légale sont des cibles extrêmement sensibles — un État adversaire qui les compromet retourne littéralement la capacité de surveillance contre son propriétaire.
+**Vérifier son propre parc** (d’après l’avis d’août 2025) :
+
+- Comparer la configuration active des routeurs à une référence conservée hors ligne : listes d’accès, tunnels, comptes, serveurs TACACS+.
+- Chercher SSH ou HTTPS sur des ports inhabituels, et tout service d’écoute sur TCP/57722 (Cisco IOS XR).
+- Journaliser les commandes par AAA vers un serveur distant : le journal local du routeur peut être coupé ou effacé.
+- Alerter sur la création d’une capture de paquets, d’une session SPAN ou d’un conteneur Guest Shell.
+- Désactiver Smart Install et l’interface web ; isoler l’administration dans un réseau dédié.
+
+**Leçons** : les infrastructures télécoms sont des cibles APT de premier ordre. Les systèmes d’interception légale sont des cibles extrêmement sensibles — un État adversaire qui les compromet retourne la capacité de surveillance contre son propriétaire. C’est l’argument le plus concret contre les portes dérobées légales dans le chiffrement.
 
 ## 10.5 Mustang Panda contre l’Europe 2023-2025
 
@@ -93,29 +107,37 @@ L’enquête ultérieure, notamment par la **Cyber Safety Review Board** (CSRB �
 
 ## 10.6 Campagnes contre les infrastructures critiques européennes
 
-Plusieurs rapports 2023-2025 documentent des campagnes chinoises contre des infrastructures critiques en Europe :
+Les cas attribués publiquement sont plus rares qu’aux États-Unis. Ce qui est **établi** :
 
-**Secteur énergie** : ciblage d’opérateurs de distribution d’électricité, d’opérateurs pétroliers et gaziers. Advisory ANSSI et BSI ont mentionné publiquement des tentatives d’intrusion sans détailler les cibles.
+- **France** : APT31 (2021), Houken (2024), équipements réutilisés comme relais par Salt Typhoon, RedDelta contre la diplomatie (2025).
+- **Pays-Bas** : plus de 20 000 pare-feu FortiGate infectés dans le monde par COATHANGER (2022-2023), dont un réseau du ministère de la Défense.
+- **Tchéquie** : ministère des Affaires étrangères (APT31, attribution de mai 2025).
+- **Norvège** : confirmation d’intrusions liées à Salt Typhoon (février 2026).
+- **Institutions européennes** : CERT-EU attribue à la Chine la plus grande part de l’activité suivie en 2025 (37 %, devant la Russie, 32 %). La Commission a subi en octobre 2026 une attaque menée avec l’outil d’IA ARTEX ; la presse évoque un groupe chinois, sans attribution officielle.
 
-**Télécommunications européennes** : ciblage de plusieurs opérateurs télécoms européens dans une extension probable du modèle Salt Typhoon.
+**Énergie** : aucune attaque destructrice chinoise contre l’énergie européenne n’est documentée. L’inquiétude porte sur l’accès et la **dépendance** : onduleurs solaires administrés à distance, équipements de réseau, composants de communication.
 
-**Secteur maritime** : APT40 continue d’être très actif contre les ports européens (Rotterdam, Hambourg, Anvers notamment) et les entreprises maritimes européennes.
+**Télécommunications** : la logique de Salt Typhoon vaut pour l’Europe. Un routeur européen mal configuré peut servir de relais vers une cible située ailleurs.
 
-**Infrastructures de recherche** : universités techniques européennes, centres R&D.
+**Maritime** : la dépendance à des équipements portuaires chinois et la valeur du renseignement logistique en font une cible plausible. Peu de cas publics permettent de citer des ports précis.
 
-La tendance : l’Europe est un théâtre APT chinois croissant, moins documenté publiquement que les États-Unis (les pays européens communiquent moins sur les incidents étatiques) mais actif.
+**Recherche** : universités techniques et centres de R&D, avec un mélange de cyber, de partenariats et de recrutement.
+
+La tendance : l’Europe est un théâtre APT chinois croissant, moins documenté publiquement que les États-Unis , car les pays européens communiquent moins.
 
 ## 10.7 Évolution du tradecraft chinois
 
 Le tradecraft chinois a évolué significativement sur la période 2015-2026. Synthèse des évolutions.
 
-**Phase 1 (années 2000 - 2014) : force brute et volumétrie**. L’approche Unit 61398 et APT10 historique : scan massif, exploitation opportuniste, phishing de masse. Beaucoup de cibles, sophistication technique modeste, OPSEC moyen. Le rapport Mandiant APT1 de 2013 a catalysé une prise de conscience et probablement une réorganisation.
+**Phase 1 (années 2000 - 2014) : force brute et volumétrie**. L’approche Unit 61398 et APT10 historique : scan massif, exploitation opportuniste, phishing de masse. Beaucoup de cibles, sophistication technique modeste, OPSEC moyen. Le rapport Mandiant sur APT1, en 2013, a marqué un tournant.
 
 **Phase 2 (2015 - 2020) : consolidation et professionnalisation**. Réorganisations post-Unit 61398 et post-accord Xi-Obama (2015, qui a temporairement fait baisser l’espionnage économique chinois aux US). Émergence de groupes plus compartimentés, professionnalisation des TTP, adoption de techniques modernes (DLL sideloading, abus de services légitimes).
 
-**Phase 3 (2020 - présent) : furtivité et pré-positionnement**. L’émergence de Volt Typhoon (2021+) marque une rupture : groupes chinois capables d’opérations ultra-furtives, LotL exclusif, maintenant des accès pendant des années sans signaux détectables. Le ciblage s’oriente vers les appliances edge (cibles sans EDR, privilégiées), les télécoms (pour l’espionnage stratégique), et les infrastructures critiques (pour le pré-positionnement).
+**Phase 3 (2020 - présent) : furtivité et pré-positionnement**. L’émergence de Volt Typhoon (2021+) marque une rupture : groupes chinois capables d’opérations ultra-furtives, LotL dominant, maintenant des accès pendant des années sans signaux détectables. Le ciblage s’oriente vers les appliances edge (cibles sans EDR, privilégiées), les télécoms (pour l’espionnage stratégique), et les infrastructures critiques (pour le pré-positionnement).
 
-**Phase 4 émergente (2024+) : industrialisation via contractors**. Le leak i-Soon a révélé l’étendue de l’écosystème contractor civil. Le modèle se professionnalise : des entreprises développent des outils à destination de multiples clients étatiques, produisent des infrastructures réutilisables (Raptor Train), fournissent des services « clé en main ».
+**Phase 4 (2024+) : industrialisation par les prestataires et par l’IA**. Le leak i-Soon a révélé l’étendue de l’écosystème contractor civil. Le modèle se professionnalise : des entreprises développent des outils à destination de multiples clients étatiques, produisent des infrastructures réutilisables (Raptor Train), fournissent des services « clé en main ».
+
+L’IA accélère cette phase. En novembre 2025, Anthropic a décrit **GTG-1002**, un acteur qu’elle juge étatique et chinois, faisant exécuter par un agent 80 à 90 % des tâches d’intrusion contre une trentaine de cibles. À l’automne 2026, ARTEX est utilisé par VAPOR PANDA, Salt Typhoon et Crystal Typhoon selon CrowdStrike et Microsoft. Voir Ch.27.
 
 La trajectoire : montée en sophistication continue, fragmentation croissante entre services officiels et contractors multiples, extension géographique (moins concentré US, plus global), et augmentation du volume d’opérations sous-radar qui ne sont identifiées que après plusieurs années de maintien d’accès.
 
@@ -129,7 +151,7 @@ La conséquence analytique majeure de ces évolutions : l’**attribution préci
 
 **Sophistication croissante** : moins d’erreurs opérationnelles, moins d’artefacts d’attribution, usage intensif des abus de services légitimes et du LotL qui produisent moins de signatures.
 
-**Implications pour l’analyste** : face à une intrusion attribuée « à la Chine », préciser **quel groupe** spécifiquement est souvent difficile ou impossible sans accès à du renseignement non-public. La discipline consiste à : (1) tester plusieurs hypothèses (MSS Hainan vs MSS Tianjin vs PLA vs contractor) via ACH, (2) coter la confiance prudemment (« probablement acteur chinois, groupe non déterminé avec confiance »), (3) ne pas laisser le prestige d’une attribution précise forcer une conclusion sous-étayée.
+**Implications pour l’analyste** : les réseaux de relais partagés (Ch.3) effacent aussi l’infrastructure comme critère. Face à une intrusion attribuée « à la Chine », préciser **quel groupe** spécifiquement est souvent difficile ou impossible sans accès à du renseignement non-public. La discipline consiste à : (1) tester plusieurs hypothèses (MSS Hainan vs MSS Tianjin vs PLA vs contractor) via ACH, (2) coter la confiance prudemment (« probablement acteur chinois, groupe non déterminé avec confiance »), (3) ne pas laisser le prestige d’une attribution précise forcer une conclusion sous-étayée.
 
 [^apt10-doj-2]: Département de la Justice, [deux membres d'APT10 inculpés](https://www.justice.gov/archives/opa/pr/two-chinese-hackers-associated-ministry-state-security-charged-global-computer-intrusion), 20 décembre 2018.
 [^hafnium-doj]: Département de la Justice, [arrestation de Xu Zewei](https://www.justice.gov/opa/pr/justice-department-announces-arrest-prolific-chinese-state-sponsored-contract-hacker), juillet 2025.
@@ -137,5 +159,6 @@ La conséquence analytique majeure de ces évolutions : l’**attribution préci
 [^storm-0558]: Microsoft, [enquête sur l'obtention de la clé](https://www.microsoft.com/en-us/msrc/blog/2023/09/results-of-major-technical-investigations-for-storm-0558-key-acquisition), septembre 2023, puis mise à jour : aucun crash dump contenant la clé n'a été retrouvé.
 [^csrb-0558]: Département de la Sécurité intérieure, [rapport du CSRB](https://www.dhs.gov/archive/news/2024/04/02/cyber-safety-review-board-releases-report-microsoft-online-exchange-incident-summer), 2 avril 2024 : l'intrusion était évitable.
 [^salt-2]: CISA et FBI, [déclaration commune](https://www.cisa.gov/news-events/news/joint-statement-fbi-and-cisa-peoples-republic-china-prc-targeting-commercial-telecommunications), novembre 2024 ; CISA et partenaires, [avis d'août 2025](https://www.cisa.gov/news-events/cybersecurity-advisories/aa25-239a).
+[^xu]: Département de la Justice, [un pirate sous contrat avec l'État chinois extradé d'Italie](https://www.justice.gov/opa/pr/prolific-chinese-state-sponsored-contract-hacker-extradited-italy), avril 2026.
 
 -----

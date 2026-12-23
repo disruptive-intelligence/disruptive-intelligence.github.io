@@ -24,7 +24,7 @@ up:
 |**Bootkit**           |Malware persistant au niveau du bootloader/UEFI                                          |
 |**BYOVD**             |Bring Your Own Vulnerable Driver — exploitation d’un driver signé vulnérable             |
 |**C2**                |Command and Control — infrastructure de commande d’un implant                            |
-|**C4**                |Centre de Coordination des Crises Cyber (France)                                         |
+|**C4**                |Centre de Coordination des Crises Cyber (ANSSI, COMCYBER, DGA, DGSE, DGSI)               |
 |**Campaign**          |Série d’intrusions liées par objectif/période/infrastructure                             |
 |**CALEA**             |Communications Assistance for Law Enforcement Act — interception légale US               |
 |**CCDCOE**            |Cooperative Cyber Defence Centre of Excellence OTAN, Tallinn                             |
@@ -32,8 +32,9 @@ up:
 |**CISA**              |Cybersecurity and Infrastructure Security Agency (US)                                    |
 |**Cluster**           |Regroupement d’activités non attribué à un acteur connu                                  |
 |**COMCYBER**          |Commandement de la cyberdéfense français                                                 |
+|**Contagious Interview**|Campagne nord-coréenne de faux entretiens d’embauche visant les développeurs            |
 |**CSE**               |Communications Security Establishment (Canada)                                           |
-|**CSRB**              |Cyber Safety Review Board (US)                                                           |
+|**CSRB**              |Cyber Safety Review Board (US), sans membres depuis janvier 2025                         |
 |**CTI**               |Cyber Threat Intelligence                                                                |
 |**DCS**               |Distributed Control System — système de contrôle distribué industriel                    |
 |**DCSync**            |Simulation d’un DC pour récupérer les hashs AD                                           |
@@ -41,8 +42,10 @@ up:
 |**DIMEFIL**           |Diplomatic, Information, Military, Economic, Financial, Intelligence, Law Enforcement    |
 |**DLL sideloading**   |Chargement d’une DLL malveillante via un exécutable légitime                             |
 |**DMZ**               |Zone démilitarisée entre réseaux                                                         |
-|**Domain fronting**   |Masquage du C2 réel via un CDN légitime                                                  |
+|**Device code phishing**|Hameçonnage qui fait autoriser l’appareil de l’attaquant sur une vraie page de connexion|
+|**Domain fronting**   |Domaine annoncé en clair différent du domaine réellement demandé dans la requête chiffrée|
 |**Dwell time**        |Temps entre compromission initiale et détection                                          |
+|**EAO / AOF**         |Environnement agentique offensif : agents d’IA qui enchaînent les étapes d’une intrusion  |
 |**EDR**               |Endpoint Detection and Response                                                          |
 |**Edge device**       |Appliance réseau exposée (VPN, firewall, passerelle)                                     |
 |**EE / EI**           |Entité Essentielle / Entité Importante (NIS 2)                                           |
@@ -69,6 +72,7 @@ up:
 |**IEC 61850**         |Standard pour sous-stations électriques                                                  |
 |**IEC 61511**         |Norme pour les SIS                                                                       |
 |**Implant**           |Code malveillant persistant                                                              |
+|**Imputation**        |Rattachement technique d’une activité à un mode opératoire, sans désigner un État (ANSSI) |
 |**INCD**              |Israel National Cyber Directorate                                                        |
 |**Indictment**        |Mise en accusation formelle (DOJ US)                                                     |
 |**Intrusion set**     |Ensemble d’activités regroupées par TTP/infrastructure                                   |
@@ -91,6 +95,7 @@ up:
 |**MFA**               |Multi-Factor Authentication                                                              |
 |**Mimikatz**          |Outil emblématique d’extraction de credentials Windows                                   |
 |**MISP**              |Malware Information Sharing Platform                                                     |
+|**MOA**               |Mode opératoire d’attaque : équivalent français d’*intrusion set* (ANSSI)                 |
 |**MOIS / VAJA**       |Ministry of Intelligence and Security iranien                                            |
 |**Mossad**            |Service de renseignement extérieur israélien                                             |
 |**MSP**               |Managed Service Provider                                                                 |
@@ -99,10 +104,11 @@ up:
 |**NCSC**              |National Cyber Security Centre (UK + équivalents)                                        |
 |**NIS 2**             |Directive UE 2022/2555 sur la cybersécurité                                              |
 |**NSA**               |National Security Agency (US)                                                            |
-|**OEWG**              |Open-Ended Working Group (ONU)                                                           |
+|**OEWG**              |Open-Ended Working Group (ONU), terminé en juillet 2025 et remplacé par un mécanisme permanent|
 |**OFAC**              |Office of Foreign Assets Control (sanctions US)                                          |
 |**OIV**               |Opérateur d’Importance Vitale (France)                                                   |
 |**OPC DA/UA**         |OLE for Process Control (Data Access / Unified Architecture)                             |
+|**ORB**               |Operational Relay Box : réseau d’appareils compromis ou loués servant de relais           |
 |**OSINT**             |Open Source Intelligence                                                                 |
 |**OT**                |Operational Technology — systèmes industriels                                            |
 |**Overpass-the-Hash** |Hash NTLM utilisé pour obtenir un ticket Kerberos                                        |
@@ -118,7 +124,7 @@ up:
 |**PLA**               |People’s Liberation Army — armée chinoise                                                |
 |**PLC**               |Programmable Logic Controller — automate programmable                                    |
 |**Pré-positionnement**|Accès dormant dans infra critique pour usage futur                                       |
-|**PSO**               |Private Sector Offensive — fournisseur commercial offensif                               |
+|**PSOA**              |Private Sector Offensive Actor : fournisseur commercial de capacités offensives           |
 |**Purdue (modèle)**   |Architecture en niveaux pour systèmes industriels                                        |
 |**Purple team**       |Exercice collaboratif red/blue team                                                      |
 |**Pyramid of Pain**   |Hiérarchie des indicateurs par coût pour l’attaquant                                     |
@@ -151,12 +157,13 @@ up:
 |**Tabletop**          |Exercice de simulation sur table                                                         |
 |**TAO**               |Tailored Access Operations (NSA historique)                                              |
 |**TAXII**             |Trusted Automated Exchange of Intelligence Information                                   |
-|**TLP**               |Traffic Light Protocol (RED/AMBER/GREEN/CLEAR)                                           |
+|**TLP**               |Traffic Light Protocol 2.0 (RED, AMBER+STRICT, AMBER, GREEN, CLEAR)                       |
 |**Tradecraft**        |Savoir-faire opérationnel global de l’attaquant                                          |
 |**TTP**               |Tactics, Techniques, and Procedures                                                      |
 |**UBO**               |Ultimate Beneficial Owner                                                                |
 |**USCYBERCOM**        |United States Cyber Command                                                              |
 |**Watering hole**     |Compromission d’un site fréquenté par les cibles                                         |
+|**VIGINUM**           |Service français de détection des ingérences numériques étrangères (SGDSN)                |
 |**WEP**               |Words of Estimative Probability                                                          |
 |**Wiper**             |Malware destructeur qui efface les données                                               |
 |**WMI**               |Windows Management Instrumentation                                                       |

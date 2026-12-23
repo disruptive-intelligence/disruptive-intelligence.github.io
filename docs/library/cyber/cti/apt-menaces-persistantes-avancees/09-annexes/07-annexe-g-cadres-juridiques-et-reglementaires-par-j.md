@@ -15,7 +15,7 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 
 **ANSSI** — Agence nationale de la sécurité des systèmes d’information. Créée en 2009, rattachée au SGDSN (Secrétariat général de la défense et de la sécurité nationale). Mission : défense et sécurité des SI de l’État et des OIV, qualification de produits et prestataires, pilotage CERT-FR, coopération internationale. **N’a pas de mandat offensif** — pure posture défensive et d’accompagnement.
 
-**COMCYBER** — Commandement de la cyberdéfense, créé en 2017 au sein du ministère des Armées. Mission : défense des systèmes militaires, **conduite des opérations cyber offensives (LIO)** pour le compte de l’État. Le COMCYBER intègre les capacités des trois armées et de la DGSE sur le volet cyber militaire.
+**COMCYBER** — Commandement de la cyberdéfense, créé en 2017 au sein du ministère des Armées. Mission : défense des systèmes militaires, **conduite de la lutte offensive (LIO) et d’influence (L2I)** en appui des opérations. Il s’appuie sur des unités des trois armées et de la DGA. La DGSE est un service distinct.
 
 **DGSE** — Direction générale de la sécurité extérieure. Service de renseignement extérieur rattaché au ministère des Armées. Dispose de capacités cyber intégrées à ses opérations, notamment pour le renseignement technique à l’étranger.
 
@@ -25,17 +25,21 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 
 **Coordinateur national pour le renseignement et la lutte contre le terrorisme (CNRLT)** : coordonne la communauté française du renseignement à l’Élysée.
 
-**C4** — Centre de Coordination des Crises Cyber. Créé en 2021. Réunit ANSSI, COMCYBER, DGSE, DGSI, Police/Gendarmerie pour la coordination opérationnelle lors des crises cyber majeures.
+**C4** — Centre de Coordination des Crises Cyber. Réunit l’ANSSI, le COMCYBER, la DGA, la DGSE et la DGSI. Il prépare les analyses et les options de réponse, et publie depuis 2026 des notes sous son nom (Turla, équipements frigorifiques, agents d’IA offensifs).
 
-**Doctrine cyber française** (publiée 2019) :
+**VIGINUM** — Service de vigilance et de protection contre les ingérences numériques étrangères, créé en 2021, rattaché au SGDSN.
 
-- **LID** (Lutte Informatique Défensive) : ANSSI.
-- **LIO** (Lutte Informatique Offensive) : COMCYBER + DGSE.
-- **L2I** (Lutte Informatique d’Influence) : contre-ingérence informationnelle.
+**Unités d’enquête** — l’**OFAC** (office anti-cybercriminalité de la police), l’**UNC** (unité nationale cyber de la gendarmerie), la **BL2C** (préfecture de police) et la section **J3** du parquet de Paris. Ne pas confondre l’OFAC français avec l’**OFAC** américain, qui gère les sanctions.
 
-**OIV** — Opérateurs d’Importance Vitale. Cadre juridique : Code de la défense, articles **L.1332-1 et suivants**. Créé par la loi de programmation militaire (LPM) de 2013.
+**Doctrine cyber militaire française** (2019 et 2021) :
 
-- **12 secteurs d’activité d’importance vitale (SAIV)** : alimentation, communications électroniques/audiovisuel, eau, énergie, espace, finances, industrie, santé, transport, auxiliaires de l’État, services judiciaires, activités économiques et sociales de l’État.
+- **LID** (Lutte Informatique Défensive) : COMCYBER, pour les réseaux du ministère des Armées. L’ANSSI protège l’État et les opérateurs civils.
+- **LIO** (Lutte Informatique Offensive) : COMCYBER.
+- **L2I** (Lutte Informatique d’Influence) : COMCYBER, sur les théâtres extérieurs.
+
+**OIV** — Opérateurs d’Importance Vitale. Cadre juridique : Code de la défense, articles **L.1332-1 et suivants**. Le dispositif date de 2006 ; la loi de programmation militaire de 2013 y ajoute les obligations de cybersécurité.
+
+- **12 secteurs d’activité d’importance vitale (SAIV)** : activités civiles de l’État, activités judiciaires, activités militaires de l’État, alimentation, communications électroniques, audiovisuel et information, énergie, espace et recherche, finances, gestion de l’eau, industrie, santé, transports.
 - **~300 OIV** désignés en France (liste classifiée).
 - Obligations : notification des incidents à l’ANSSI, règles de sécurité spécifiques selon secteur, audits ANSSI, homologation des systèmes d’information d’importance vitale (SIIV).
 
@@ -45,19 +49,24 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 - **PDIS** — Prestataire de Détection d’Incidents de Sécurité. Qualifie les SOC/CSIRT externes.
 - **PRIS** — Prestataire de Réponse aux Incidents de Sécurité. Qualifie les prestataires d’investigation et de réponse.
 - **PACS** — Prestataire d’Accompagnement et de Conseil en Sécurité.
+- **PAMS** — Prestataire d’Administration et de Maintenance Sécurisées.
 - **SecNumCloud** — Qualification des services cloud de confiance. Exige un ancrage européen (propriété, législation applicable) et des niveaux de sécurité stricts. Durcie en version 3.2 en 2022.
 
 **Textes additionnels** :
 
 - **Code pénal** : infractions d’atteinte aux STAD (systèmes de traitement automatisé de données) — articles **323-1 à 323-8**.
 - **Loi informatique et libertés** + **RGPD** : notification CNIL des violations de données personnelles sous 72h.
-- **LPM 2024-2030** : renforcement des pouvoirs cyber offensifs français, capacités nouvelles.
+- **LPM 2024-2030** : nouveaux pouvoirs de l’ANSSI (blocage de noms de domaine, capteurs, information des utilisateurs par les éditeurs) et budget cyber en hausse.
+- **Loi du 25 juillet 2024** sur les ingérences étrangères.
+- **Loi Résilience** : votée le 15 décembre 2026, transpose NIS 2 et la directive REC.
+- **Assurance** : plainte à déposer **sous 72 heures** pour être indemnisé.
 
 **Contacts opérationnels** :
 
-- **CERT-FR** : cert.ssi.gouv.fr — publication d’advisories, alerte et accompagnement.
-- **Plateforme de signalement** : signalements.ssi.gouv.fr pour les OIV et administrations.
-- **Cybermalveillance.gouv.fr** : plateforme grand public et PME.
+- **CERT-FR** : cert.cyber.gouv.fr : avis, alertes, rapports sur la menace, accompagnement.
+- **ANSSI** : cyber.gouv.fr : déclaration d’incident pour les entités régulées.
+- **Cybermalveillance.gouv.fr** : particuliers, PME et collectivités ; **17Cyber** pour parler à un policier ou un gendarme.
+- **CSIRT régionaux** : premier contact des structures de taille moyenne.
 
 ## G.2 Union européenne
 
@@ -65,7 +74,7 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 
 **CERT-EU** — CSIRT des institutions, organes et agences de l’UE. Couvre Commission, Parlement, Conseil, agences.
 
-**Directive NIS 2** — Directive (UE) 2022/2555, entrée en application octobre 2024. Successeur de NIS 1 (2016).
+**Directive NIS 2** — Directive (UE) 2022/2555, à transposer avant le 17 octobre 2024. Successeur de NIS 1 (2016).
 
 - **Périmètre** : 18 secteurs (énergie, transport, banque, santé, eau, infrastructures numériques, administration publique, espace, services postaux, gestion des déchets, produits chimiques, alimentation, fabrication, fournisseurs numériques, recherche, etc.).
 - **Deux niveaux** : **Entités Essentielles (EE)** et **Entités Importantes (EI)** avec obligations différenciées.
@@ -77,7 +86,7 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 - **Sanctions** : jusqu’à **10 M€ ou 2% du CA mondial** pour les EE, 7 M€ ou 1,4% pour les EI.
 - **Transposition** : États membres, avec variations nationales (en France, loi Résilience définitivement adoptée le 15 décembre 2026, promulgation et décrets à venir, avec l’ANSSI comme autorité compétente).
 
-**EU Cyber Solidarity Act** — adopté 2024 :
+**EU Cyber Solidarity Act** — règlement (UE) 2025/38, en vigueur depuis le 4 février 2025 :
 
 - **Réseau européen de SOC** (European Cybersecurity Shield) : coordination de SOC nationaux pour détection et partage.
 - **Mécanisme de réponse d’urgence** (Cyber Emergency Mechanism) : activation en crise majeure, assistance aux États membres.
@@ -85,7 +94,7 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 
 **Cyber Resilience Act** — adopté 2024. Obligations de cybersécurité pour les produits connectés (IoT, logiciels) mis sur le marché européen. Responsabilité des fabricants, gestion des vulnérabilités sur cycle de vie, notification de vulnérabilités exploitées ([obligatoire depuis le 11 septembre 2026](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting)). Application générale le 11 décembre 2027.
 
-**EU Cyber Sanctions Regime** — règlement (UE) 2019/796. Cadre permettant des sanctions ciblées (gel des avoirs, interdictions de voyager) contre des personnes et entités impliquées dans des cyberattaques. Utilisé contre opérateurs GRU, MSS, acteurs biélorusses, etc.
+**EU Cyber Sanctions Regime** — règlement (UE) 2019/796. Cadre permettant des sanctions ciblées (gel des avoirs, interdictions de voyager) contre des personnes et entités impliquées dans des cyberattaques. Utilisé contre des personnes et entités russes, chinoises, nord-coréennes et iraniennes.
 
 **Digital Operational Resilience Act (DORA)** — règlement 2022/2554, applicable janvier 2025. Cadre spécifique au secteur financier : gestion des risques ICT, tests de résilience, gestion des prestataires ICT critiques.
 
@@ -97,22 +106,22 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 
 **Agences cyber fédérales principales** :
 
-- **CISA** — Cybersecurity and Infrastructure Security Agency, DHS. Coordination civile, advisories, KEV, protection des infrastructures critiques.
+- **CISA** — Cybersecurity and Infrastructure Security Agency, DHS. Coordination civile, advisories, KEV, protection des infrastructures critiques. Effectifs réduits d’environ un tiers depuis 2025.
 - **NSA** — National Security Agency. SIGINT mondiale, capacités cyber offensives, advisories conjoints.
 - **USCYBERCOM** — US Cyber Command, DoD. Combatant command cyber, opérations militaires.
 - **FBI** — Federal Bureau of Investigation. Law enforcement cyber, investigations, démantèlements, indictments.
 - **DOJ** — Department of Justice. Poursuites pénales, indictments formels.
 - **OFAC** — Office of Foreign Assets Control, Treasury. Sanctions économiques.
-- **NSC Cyber Directorate** — Maison Blanche, coordination stratégique.
+- **Office of the National Cyber Director (ONCD)** — Maison-Blanche, stratégie cyber.
 - **ODNI** — Office of the Director of National Intelligence. Coordination renseignement fédéral.
 
 **Directives et Executive Orders** :
 
-- **Presidential Policy Directive 21 (PPD-21)** — 2013 — définit les 16 **Critical Infrastructure Sectors**.
+- **Presidential Policy Directive 21 (PPD-21)** — 2013 — définit les 16 **Critical Infrastructure Sectors** ; remplacée en avril 2024 par le **NSM-22**.
 - **Executive Order 13800** (2017, Trump) : Strengthening Cybersecurity of Federal Networks.
-- **Executive Order 14028** (mai 2021, Biden) : Improving the Nation’s Cybersecurity. Réponse à SolarWinds. **SBOM** obligatoire, Zero Trust fédéral, EDR généralisé, partage renforcé.
+- **Executive Order 14028** (mai 2021, Biden) : Improving the Nation’s Cybersecurity. Réponse à SolarWinds. Zero Trust fédéral, EDR généralisé, partage renforcé. Son exigence d’attestation logicielle a été levée en janvier 2026.
 - **EO sur les spywares commerciaux** (mars 2023) : restreint l’acquisition de spywares commerciaux par le gouvernement fédéral.
-- **National Cybersecurity Strategy** (mars 2023) : doctrine consolidée de l’administration Biden.
+- **National Cybersecurity Strategy** (mars 2023) : doctrine de l’administration Biden, remplacée par la **stratégie de mars 2026**, plus offensive.
 
 **Binding Operational Directives (BOD) CISA** — contraintes pour les agences fédérales. Exemples :
 
@@ -123,17 +132,17 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 **Lois cyber principales** :
 
 - **Computer Fraud and Abuse Act (CFAA)** — loi pénale cyber historique (1986), base des poursuites cyber.
-- **Cybersecurity Information Sharing Act (CISA Act)** — 2015, partage public-privé.
-- **Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA)** — 2022, obligations de notification pour les infrastructures critiques (règles finales CISA en cours).
+- **Cybersecurity Information Sharing Act (CISA Act)** — 2015, partage public-privé. Expirée puis prolongée plusieurs fois depuis septembre 2025 ; dernière prolongation signalée jusqu’au 19 mars 2027.[^cisa2015]
+- **Cyber Incident Reporting for Critical Infrastructure Act (CIRCIA)** — 2022, obligations de notification pour les infrastructures critiques (règle finale transmise pour examen en octobre 2026, non publiée mi-décembre).
 - **Executive Order sur les télécoms étrangers** : restrictions Huawei, ZTE.
 
 **Indictments et sanctions — acteurs ciblés** :
 
 - **Indictments DOJ notables** : Unit 61398/PLA (2014), APT10/MSS Tianjin (2018), APT28/GRU (2018), APT41 (2020), APT40/MSS Hainan (2021), APT31/MSS Hubei (2024), multiples opérateurs DPRK et iraniens.
-- **Sanctions OFAC notables** : Tornado Cash (2022, levée en 2025), Integrity Technology Group (2025), multiples adresses crypto Lazarus, entités NSO Group + Intellexa + Candiru (via Entity List Commerce), multiples ressortissants russes/chinois/iraniens/nord-coréens.
+- **Sanctions OFAC notables** : Tornado Cash (2022, levée en 2025), Integrity Technology Group (2025), multiples adresses crypto Lazarus, **Intellexa** et ses dirigeants (2024), multiples ressortissants russes/chinois/iraniens/nord-coréens.
 - **Entity List Commerce** : Huawei (2019), Hikvision, Dahua, NSO, Candiru, ZTE, etc.
 
-**Cyber Safety Review Board (CSRB)** — créé 2022. Investigue les incidents cyber majeurs, publie des rapports publics. Rapports publiés : Log4j (2022), Lapsus$ (2023), Storm-0558/Microsoft (2024).
+**Cyber Safety Review Board (CSRB)** — créé 2022. Investigue les incidents cyber majeurs, publie des rapports publics. Rapports publiés : Log4j (2022), Lapsus$ (2023), Storm-0558/Microsoft (2024). **Sans membres depuis janvier 2025.**
 
 ## G.4 Royaume-Uni
 
@@ -141,7 +150,7 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 
 **GCHQ** — Government Communications Headquarters. Agence SIGINT historique, Cheltenham. Partenaire central NSA dans Five Eyes.
 
-**NCF** — National Cyber Force. Créée publiquement en 2020. Branche cyber offensive britannique, regroupe personnels GCHQ + MoD + MI6/SIS. Doctrine de « disruption by design ».
+**NCF** — National Cyber Force. Annoncée en 2020. Branche offensive britannique, regroupe GCHQ, ministère de la Défense, MI6 et DSTL. Doctrine publiée en 2023 : principe de l’**effet cognitif**.
 
 **MI5 / Security Service** : contre-espionnage intérieur, incluant dimension cyber.
 
@@ -153,10 +162,10 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 
 - **Computer Misuse Act** (1990) : base pénale cyber UK.
 - **Investigatory Powers Act** (2016) : cadre des capacités d’interception.
-- **National Cyber Strategy 2022-2030**.
-- **Network and Information Systems Regulations (NIS Regulations 2018)** : transposition NIS 1, en cours d’actualisation pour refléter NIS 2 (le UK étant post-Brexit, la transposition NIS 2 n’est pas automatique).
+- **National Cyber Strategy** (2022).
+- **NIS Regulations 2018**, que doit réformer le **Cyber Security and Resilience Bill** : texte voté par les deux chambres mi-décembre 2026, en attente de sanction royale à la dernière vérification.[^csrb-uk]
 
-**Computer Crime Act** et **Data Protection Act** + **UK GDPR** encadrent également le domaine.
+Le **Data Protection Act 2018** et le **UK GDPR** encadrent les données personnelles.
 
 ## G.5 Allemagne
 
@@ -170,13 +179,13 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 
 **Zentrale Stelle für Informationstechnik im Sicherheitsbereich (ZITiS)** : support technique aux services de sécurité allemands.
 
-**KRITIS** : cadre des infrastructures critiques allemandes. Secteurs définis et obligations de notification.
+**KRITIS** : cadre des infrastructures critiques allemandes. Secteurs définis et obligations de notification. La loi allemande transposant NIS 2 est en vigueur depuis décembre 2025.
 
 ## G.6 OTAN
 
 **Reconnaissance du cyber comme 5ème domaine d’opérations** — sommet de Varsovie, 2016.
 
-**NATO Cyber Operations Centre (CyOC)** — créé 2018, intègre le cyber dans la planification militaire OTAN.
+**NATO Cyber Operations Centre (CyOC)** — créé 2018, intègre le cyber dans la planification militaire. Un **centre intégré de cyberdéfense** a été décidé au sommet de Washington (2024).
 
 **CCDCOE** — Cooperative Cyber Defence Centre of Excellence, Tallinn (Estonie). Créé en 2008. Think tank OTAN sur le cyber. Pilote :
 
@@ -184,22 +193,22 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 - L’exercice **Locked Shields** annuel — plus grand exercice de red/blue team au monde.
 - Publications académiques et techniques.
 
-**Article 5 et cyber** : reconnu applicable au cyber depuis 2014. Seuil de déclenchement délibérément non défini (ambiguïté stratégique). Jamais déclenché pour un incident cyber à date.
+**Article 5 et cyber** : reconnu applicable au cyber depuis 2014 ; effet cumulatif reconnu en 2021. Seuil de déclenchement délibérément non défini (ambiguïté stratégique). Jamais déclenché pour un incident cyber à date.
 
 **NATO Communications and Information Agency (NCIA)** : bras technique cyber OTAN.
 
 ## G.7 ONU
 
-**GGE** — Group of Governmental Experts on Developments in the Field of Information and Telecommunications in the Context of International Security. Groupe restreint d’experts gouvernementaux. Rapports consensuels 2013 et 2015 affirmant que le droit international s’applique au cyber.
+**GGE** — Group of Governmental Experts on Developments in the Field of Information and Telecommunications in the Context of International Security. Groupe restreint d’experts gouvernementaux. Rapports consensuels 2013, 2015 et 2021 affirmant que le droit international s’applique au cyber.
 
-**OEWG** — Open-Ended Working Group. Créé 2018, plus inclusif (tous États membres). Rapports 2021 et 2024, plus divisifs politiquement.
+**OEWG** — Open-Ended Working Group. Créé en 2018, ouvert à tous les États. Rapport final adopté en juillet 2025. Il est remplacé par un **Mécanisme mondial permanent**, réuni pour la première fois en 2026.
 
 **Groupes de positions structurants** :
 
 - **Bloc occidental** : normes existantes s’appliquent, focus sur comportements responsables, multistakeholderisme.
 - **Bloc Russie-Chine** : nouveau traité nécessaire, concept de « sécurité de l’information » incluant contrôle du contenu, multilatéralisme strict (États seuls).
 
-**UN Convention on Cybercrime** — négociée sous leadership russe, adoptée en 2024. Controversée — critiques des démocraties et de la société civile sur les risques pour les droits humains, la définition large des infractions, les capacités de coopération qui pourraient servir à la répression transfrontalière.
+**UN Convention on Cybercrime** — proposée par la Russie, adoptée en décembre 2024, signée par 65 États à Hanoï en octobre 2025. Entrée en vigueur après 40 ratifications. Controversée : critiques d’entreprises et de la société civile sur les risques pour les droits humains, la définition large des infractions, les capacités de coopération qui pourraient servir à la répression transfrontalière.
 
 ## G.8 Pall Mall Process
 
@@ -207,7 +216,7 @@ Lancé à Londres en février 2024, conjointement par le **Royaume-Uni et la Fra
 
 **Préoccupation centrale** : l’usage abusif de ces outils contre des journalistes, dissidents, opposants politiques, défenseurs des droits humains.
 
-**Signataires initiaux** (déclaration de Londres, février 2024) : plus de **40 États**. Puis d’autres rounds avec nouveaux signataires.
+**Signataires initiaux** (déclaration de Londres, février 2024) : environ vingt-cinq États et organisations régionales.
 
 **Entreprises cosignataires** : Apple, Google, Meta, Microsoft, BAE Systems et plusieurs autres. ONG également partie prenante (Citizen Lab, Access Now, etc.).
 
@@ -216,7 +225,7 @@ Lancé à Londres en février 2024, conjointement par le **Royaume-Uni et la Fra
 - Usage des capacités cyber commerciales dans le respect du droit international et des droits humains.
 - Responsabilité des États sur les usages de capacités qu’ils acquièrent.
 - Transparence relative sur les acquisitions étatiques.
-- Sanctions contre les entreprises documentées pour usages abusifs.
+- Contrôle, supervision et recours.
 
 **Limites** :
 
@@ -224,7 +233,7 @@ Lancé à Londres en février 2024, conjointement par le **Royaume-Uni et la Fra
 - Plusieurs États majeurs (clients importants de NSO et pairs) non signataires — Israël notamment, ainsi que plusieurs pays du Golfe, d’Asie centrale, d’Afrique.
 - Effet dépend de la mise en œuvre nationale.
 
-**Suivis** : rounds réguliers, élaboration de cadres plus opérationnels, extension des signataires.
+**Suivis** : code de bonnes pratiques pour les États (Paris, avril 2025), lignes directrices pour l’industrie (Paris, novembre 2026).
 
 ## G.9 Synthèse pour l’analyste
 
@@ -234,7 +243,7 @@ Face à un incident APT, l’analyste mobilise les cadres pertinents selon plusi
 
 - Notification ANSSI obligatoire.
 - Coordination CERT-FR.
-- Éventuelle remontée C4 si gravité élevée.
+- L’ANSSI saisit le C4 si la gravité le justifie.
 - Respect des règles de sécurité OIV applicables au secteur.
 
 **Si l’incident touche une entité NIS 2** :
@@ -251,7 +260,7 @@ Face à un incident APT, l’analyste mobilise les cadres pertinents selon plusi
 
 **Si attribution à acteur sanctionné** :
 
-- Vérification des obligations OFAC (pour les entités ayant des liens US) — interdiction de paiement de rançon à entité sanctionnée.
+- Vérification des obligations OFAC (pour les entités ayant des liens US) : payer une rançon à une entité sanctionnée est interdit, même sans le savoir. L’UE a des règles équivalentes.
 - Vérification des sanctions UE équivalentes.
 
 **Si l’incident touche plusieurs juridictions** :
@@ -267,5 +276,8 @@ Face à un incident APT, l’analyste mobilise les cadres pertinents selon plusi
 - Participation ISAC sectoriel.
 - Qualification des prestataires (PASSI, PDIS, PRIS) pour les missions critiques.
 - Conformité NIS 2 / LPM / ISO 27001 / référentiels sectoriels.
+
+[^cisa2015]: Hall Render, [perspectives 2027](https://hallrender.com/2026/12/22/looking-ahead-to-2027-what-health-care-leaders-need-to-know-about-privacy-cybersecurity-and-ai), 22 décembre 2026.
+[^csrb-uk]: Parlement britannique, [retour du texte à la Chambre des lords](https://www.parliament.uk/business/news/2026/december-2026/cyber-security-and-resilience-network-and-information-systems-bill-returns-to-the-lords/), décembre 2026.
 
 -----

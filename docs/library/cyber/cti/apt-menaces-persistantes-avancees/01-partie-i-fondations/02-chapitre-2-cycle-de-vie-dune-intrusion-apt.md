@@ -33,17 +33,43 @@ Le **Resource Development** (TA0042) est la phase où l’attaquant prépare son
 
 ## 2.3 Accès initial : les vecteurs dominants 2024-2026
 
-L’**Initial Access** (TA0001) est la phase où l’attaquant obtient son premier foothold. Cinq vecteurs dominent aujourd’hui.
+L’**Initial Access** (TA0001) est la phase où l’attaquant obtient son premier foothold. Dans les enquêtes de Mandiant, l’exploitation de vulnérabilités est le premier vecteur identifié, avec 32 % des cas en 2025, devant l’hameçonnage vocal et le phishing par e-mail.[^mtrends26] Pour une APT, les vecteurs suivants comptent le plus.
 
-**Phishing** (T1566) reste le vecteur statistiquement le plus fréquent. Le spear-phishing APT est très différent du phishing de masse : message personnalisé (fonction, projet en cours, relations), pretexte crédible (invitation à une conférence, message d’un faux collègue, notification d’un service légitime), leurre adapté (document Word avec macro, PDF avec exploit, lien vers un faux portail OAuth). APT29 a excellé dans le **phishing OAuth** — messages imitant des invitations Microsoft Teams ou des demandes d’autorisation d’application, qui, si acceptés, donnent à l’attaquant un accès persistant au compte sans avoir à voler de mot de passe.
+**Phishing** (T1566). Le spear-phishing APT est très différent du phishing de masse : message personnalisé, prétexte crédible, relation parfois entretenue des semaines avant le premier lien. Les leurres ont changé, car Microsoft bloque les macros des fichiers venus d’Internet depuis 2022 :
 
-**Exploitation d’appliances edge** (T1190) est devenue le vecteur n°1 des APT les plus sophistiquées depuis 2022-2023. Les VPN, firewalls, passerelles web et autres équipements exposés sur Internet sont des cibles privilégiées : ils ne supportent souvent pas d’EDR, leurs vulnérabilités sont exploitables massivement dès publication, et ils donnent un accès privilégié au réseau interne. Les vagues **Ivanti Connect Secure** (CVE-2023-46805, CVE-2024-21887, CVE-2024-21888 en 2024), **Fortinet FortiOS** (multiples CVE 2022-2024), **Citrix ADC / NetScaler** (CVE-2023-4966 — Citrix Bleed), **Barracuda Email Security Gateway** (CVE-2023-2868 exploité par UNC4841/Chine pendant 8 mois), **Palo Alto GlobalProtect** (CVE-2024-3400) ont toutes été exploitées en vagues massives par des acteurs étatiques dans les heures ou jours suivant la publication.
+- **Code d’appareil OAuth** : la victime saisit sur la vraie page Microsoft un code fourni par l’attaquant. Elle s’authentifie elle-même, MFA comprise, et l’attaquant reçoit les jetons. Usage russe documenté depuis 2024-2025.
+- **Mot de passe d’application** : APT29 a convaincu des universitaires de créer puis de transmettre un mot de passe d’application Google, qui échappe à la MFA (2025).
+- **Fichier RDP signé** : en octobre 2024, APT29 a envoyé des fichiers `.rdp` qui ouvrent une session vers son serveur et lui exposent les disques et le presse-papiers.
+- **ClickFix** (T1204.004) : une fausse page d’erreur fait copier-coller une commande par la victime. Technique criminelle reprise par des groupes russes, iraniens et nord-coréens.
+- **Messageries** : codes QR piégés pour lier l’appareil de l’attaquant à un compte Signal ou WhatsApp ; appels Teams ; faux recruteurs LinkedIn.
+- **Consentement OAuth** : une application piégée obtient un accès durable à la boîte aux lettres sans voler de mot de passe.
 
-**Supply chain compromise** (T1195) est la catégorie la plus sophistiquée. Elle a plusieurs variantes : compromission d’un éditeur logiciel pour injecter une backdoor dans son produit (SolarWinds / SUNBURST par APT29 — Ch.29 ; 3CX par Lazarus en 2023), compromission d’un MSP pour atteindre ses clients (Opération Cloud Hopper — APT10 sur des MSP internationaux), compromission de dépôts de code (attaques sur des dépendances npm, PyPI), compromission du pipeline de build (modification de binaires signés).
+**Exploitation d’appliances edge** (T1190) : VPN, pare-feu et passerelles sont exposés sur Internet, n’acceptent en général pas d’EDR, gardent peu de journaux et ouvrent directement sur le réseau interne. Les principales vagues :
+
+- **Ivanti Connect Secure** : CVE-2023-46805 (contournement d’authentification) enchaînée avec CVE-2024-21887 (exécution de commandes), exploitées dès décembre 2023 par UNC5221 (Chine), avant correctif. Puis CVE-2025-0282 et CVE-2025-22457 en 2025.
+- **Palo Alto GlobalProtect** : CVE-2024-3400, exploitée avant correctif.
+- **Barracuda ESG** : CVE-2023-2868, exploitée environ huit mois par UNC4841 (Chine). Le constructeur a demandé de **remplacer** les appareils.
+- **Cisco ASA** : campagne ArcaneDoor (2024), puis CVE-2025-20333 et CVE-2025-20362 (2025), avec persistance dans la ROM de démarrage.
+- **Citrix NetScaler** : CVE-2023-4966 (« Citrix Bleed »), vol de sessions déjà authentifiées : la mise à jour ne suffit pas, il faut aussi couper les sessions.
+
+Deux temps à distinguer : l’acteur étatique exploite souvent la faille **avant** le correctif ; après publication, tout le monde s’y met. Fin 2026, ce second délai se compte en heures (Ch.27).
+
+**Supply chain compromise** (T1195) a plusieurs variantes, à ne pas confondre :
+
+- **Éditeur logiciel** : porte dérobée dans une mise à jour signée (SolarWinds par APT29, Ch.29 ; 3CX par un acteur nord-coréen en 2023).
+- **Dépôt de code** : paquet npm ou PyPI piégé. En mars 2026, un acteur nord-coréen a pris le compte d’un mainteneur d’**axios** ; les versions piégées sont restées en ligne environ trois heures, pour un paquet téléchargé près de 100 millions de fois par semaine.
+- **Prestataire** : passer par un infogérant pour atteindre ses clients (Cloud Hopper, APT10). C’est la **relation de confiance** (T1199) d’ATT&CK, pas une compromission de logiciel.
+- **Service en ligne** : modifier le code d’une interface web utilisée par la cible (Safe{Wallet} contre Bybit, Ch.30).
 
 **Credential abuse** (T1078) exploite des credentials volés ou réutilisés. Les sources : breaches publiques (un employé utilise le même mot de passe sur un site compromis et sur son compte professionnel), **infostealers** (Lumma, RedLine, Vidar — qui volent les credentials stockés dans les navigateurs), password spray (essais automatisés de mots de passe faibles sur des comptes M365/Azure AD), **AitM** (Adversary-in-the-Middle phishing, avec outils comme Evilginx, qui capture aussi les cookies de session — permettant de contourner la MFA).
 
-**Exploitation de vulnérabilités publiques** (T1190 aussi) sur des services web exposés (Exchange, OWA, SharePoint, logiciels métier exposés) reste un vecteur massif. Les vagues Exchange **ProxyLogon** (CVE-2021-26855, exploitée massivement par Hafnium / Chine en 2021) et **ProxyShell** (2021) ont compromis des dizaines de milliers d’organisations mondialement.
+**Services web internes exposés** (T1190 aussi) : messagerie et portails collaboratifs.
+
+- **ProxyLogon** (CVE-2021-26855) : Exchange, exploité par Hafnium avant le correctif de mars 2021.
+- **ToolShell** (CVE-2025-53770 et suivantes) : SharePoint sur site, juillet 2025, exploité par Linen Typhoon, Violet Typhoon et Storm-2603. Les attaquants volaient les **clés de machine** ASP.NET : sans rotation de ces clés, l’accès survivait au correctif.
+- **Webmails** : APT28 et d’autres groupes russes exploitent des failles XSS dans Roundcube, Zimbra ou MDaemon : ouvrir le message suffit à livrer la boîte.
+
+**Accès par le voisin** : en 2022, APT28 a compromis des organisations proches physiquement de sa cible pour atteindre son Wi-Fi depuis un poste voisin (« Nearest Neighbor »). Le Wi-Fi d’entreprise sans MFA est aussi un accès distant.
 
 Le choix du vecteur dépend du niveau de sophistication de l’acteur, de sa patience, et du profil de la cible. Une APT sophistiquée contre une cible de haute valeur privilégiera supply chain ou exploit 0-day. Une APT opportuniste contre des cibles multiples privilégiera l’exploitation massive d’edge devices non patchés.
 
@@ -53,11 +79,11 @@ Une fois le foothold obtenu, l’attaquant doit **exécuter** son code sur la ma
 
 L’**Execution** (TA0002) se fait via des méthodes qui varient en discrétion. Les plus sophistiquées privilégient la **Living off the Land** : exécuter du code via des outils légitimes du système plutôt qu’en déposant un binaire dédié. PowerShell (T1059.001), wmic (T1047), rundll32 (T1218.011), regsvr32 (T1218.010), mshta (T1218.005), cmd.exe avec des techniques d’obfuscation, Python/Perl interpréteurs sont les LOLBins (Living Off the Land Binaries) de référence. L’exécution sans dépôt sur disque (fileless) via PowerShell en mémoire ou via WMI event consumers est le standard APT moderne.
 
-La **Persistence** (TA0003) doit survivre aux redémarrages et aux tentatives d’éradication. Les mécanismes courants incluent les **tâches planifiées** (T1053, Windows Task Scheduler ou Linux cron), les **services Windows** (T1543.003), les **clés de registre Run/RunOnce** (T1547.001), le **DLL sideloading** (T1574.002 — placer une DLL malveillante dans le répertoire d’une application légitime qui la charge au démarrage ; très utilisée par les APT chinoises), le **COM hijacking** (T1546.015), le **WMI event subscription** (T1546.003 — déclenchement à chaque événement système), et les **bootkits** (T1542 — persistence au niveau UEFI/BIOS, techniquement complexe mais ultra-résiliente).
+La **Persistence** (TA0003) doit survivre aux redémarrages et aux tentatives d’éradication. Les mécanismes courants incluent les **tâches planifiées** (T1053, Windows Task Scheduler ou Linux cron), les **services Windows** (T1543.003), les **clés de registre Run/RunOnce** (T1547.001), le **DLL sideloading** (T1574.001 — placer une DLL malveillante dans le répertoire d’une application légitime qui la charge au démarrage ; très utilisée par les APT chinoises), le **COM hijacking** (T1546.015), le **WMI event subscription** (T1546.003 — déclenchement à chaque événement système), et les **bootkits** (T1542 — persistence au niveau UEFI/BIOS, techniquement complexe mais ultra-résiliente).
 
-Les APT les plus sophistiquées déploient de la **persistence multi-couches** : plusieurs mécanismes indépendants, sur des systèmes différents, pour garantir qu’un nettoyage partiel laisse un point de réinfection. APT29 est documenté pour avoir maintenu quatre mécanismes de persistence simultanés sur certaines compromissions importantes.
+Les APT les plus sophistiquées déploient de la **persistence multi-couches** : plusieurs mécanismes indépendants, sur des systèmes différents, pour garantir qu’un nettoyage partiel laisse un point de réinfection. Pour APT29, les accès de secours sont souvent dans le cloud (application OAuth, compte de service) alors que l’équipe de réponse nettoie les postes.
 
-La **Privilege Escalation** (TA0004) vise à passer d’un compte limité à un compte administrateur local, puis à un compte de domaine, puis à des credentials de service ou à des comptes hautement privilégiés. Les techniques classiques : exploitation de vulnérabilités locales (Windows local privilege escalation — CVE récentes kernel, print spooler), abus de mauvaises configurations (AlwaysInstallElevated, services mal configurés avec permissions faibles), vol de tokens (T1134), DLL search order hijacking (T1574.001). Les privilèges obtenus conditionnent la suite : sans privilèges admin, l’attaquant est limité ; avec des privilèges de domaine, il peut aller quasiment partout.
+La **Privilege Escalation** (TA0004) vise à passer d’un compte limité à un compte administrateur local, puis à un compte de domaine, puis à des credentials de service ou à des comptes hautement privilégiés. Les techniques classiques : exploitation de vulnérabilités locales (Windows local privilege escalation — CVE récentes kernel, print spooler), abus de mauvaises configurations (AlwaysInstallElevated, services mal configurés avec permissions faibles), vol de tokens (T1134), détournement de l’ordre de recherche des DLL (T1574.001 aussi). Les privilèges obtenus conditionnent la suite : sans privilèges admin, l’attaquant est limité ; avec des privilèges de domaine, il peut aller quasiment partout.
 
 ## 2.5 Defense evasion et credential access
 
@@ -67,7 +93,7 @@ La **Defense Evasion** est le théâtre principal de l’évolution du tradecraf
 
 La **Credential Access** (TA0006) est une phase critique car elle conditionne le mouvement latéral. Les outils de référence sont bien connus mais évoluent constamment pour échapper aux EDR.
 
-**Mimikatz** reste l’outil emblématique — extraction de credentials depuis la mémoire LSASS. **DCSync** (T1003.006) : simule un contrôleur de domaine pour récupérer les hashs de tous les comptes AD — devient possible dès qu’on dispose d’un compte avec les bons droits (Domain Admin, ou droits de réplication accordés). **Kerberoasting** (T1558.003) : demander des tickets Kerberos pour des comptes de service avec SPN, puis cracker les hashs hors ligne. **AS-REP Roasting** (T1558.004) : cibler les comptes qui ne nécessitent pas de pré-authentification Kerberos. **Credential dumping** de LSASS (T1003.001) directement via procdump, comsvcs.dll, ou des techniques récentes anti-EDR (NanoDump, SafetyKatz). **Cloud credential access** : vol de tokens SAML (GoldenSAML — forgeage de tokens SAML via la compromission d’ADFS, technique pivot de SolarWinds), abus d’Azure AD (vol de Primary Refresh Tokens, pass-the-cookie, abus d’applications OAuth sur-permissives).
+**Mimikatz** reste l’outil emblématique — extraction de credentials depuis la mémoire LSASS. **DCSync** (T1003.006) : simule un contrôleur de domaine pour récupérer les hashs de tous les comptes AD — devient possible dès qu’on dispose d’un compte avec les bons droits (Domain Admin, ou droits de réplication accordés). **Kerberoasting** (T1558.003) : demander des tickets Kerberos pour des comptes de service avec SPN, puis cracker les hashs hors ligne. **AS-REP Roasting** (T1558.004) : cibler les comptes qui ne nécessitent pas de pré-authentification Kerberos. **Credential dumping** de LSASS (T1003.001) directement via procdump, comsvcs.dll, ou des techniques récentes anti-EDR (NanoDump, SafetyKatz). **Cloud credential access** : forgeage de jetons SAML (Golden SAML, T1606.002 — la clé de signature d’ADFS est volée, technique pivot de SolarWinds), abus d’Entra ID (ex-Azure AD) (vol de Primary Refresh Tokens, pass-the-cookie, abus d’applications OAuth sur-permissives).
 
 La sophistication de la phase credential access distingue les APT modernes. Les acteurs de pointe (APT29, Sandworm) combinent plusieurs techniques en chaîne, testent les détections, et adaptent leur approche si l’EDR alerte.
 
@@ -89,7 +115,7 @@ La **Collection** (TA0009) rassemble les données d’intérêt. Pour une APT d�
 
 Le **Command and Control** (TA0011) est le canal par lequel l’attaquant contrôle ses implants et reçoit les données. Les C2 modernes ont évolué massivement depuis les années 2010.
 
-**HTTPS mimicry** (T1071.001) : C2 transitant par HTTPS vers des domaines qui imitent des services légitimes (cdn-microsoft-updates.com, office365-patches.net). Catégorisation automatique des domaines côté défense, d’où l’innovation constante côté attaquant. **Domain fronting** (T1090.004) : faire transiter le C2 via un CDN légitime (Fastly, Akamai, Azure CDN) pour masquer la destination réelle — technique moins efficace aujourd’hui car les CDN ont restreint la pratique. **Abus de services cloud légitimes** (T1102) : utiliser Slack, Discord, Telegram, GitHub, Pastebin, Dropbox comme canaux C2. APT29 est documenté pour abuser de Microsoft OneDrive et Google Drive. **DNS tunneling** (T1071.004) : encoder les communications dans des requêtes DNS — lent mais très difficile à bloquer. **Routeurs SOHO compromis** : Volt Typhoon et APT28 (MooBot campaign) ont construit des botnets de routeurs résidentiels pour faire sortir le trafic C2 depuis des IP résidentielles légitimes — rendant la détection réseau extrêmement difficile.
+**HTTPS mimicry** (T1071.001) : C2 transitant par HTTPS vers des domaines qui imitent des services légitimes (cdn-microsoft-updates.com, office365-patches.net). Catégorisation automatique des domaines côté défense, d’où l’innovation constante côté attaquant. **Domain fronting** (T1090.004) : faire transiter le C2 via un CDN légitime (Fastly, Akamai, Azure CDN) pour masquer la destination réelle — technique moins efficace aujourd’hui car les CDN ont restreint la pratique. **Abus de services cloud légitimes** (T1102) : utiliser Slack, Discord, Telegram, GitHub, Pastebin, Dropbox comme canaux C2. APT29 a utilisé OneDrive, Google Drive, Dropbox, Trello ou Notion. **DNS tunneling** (T1071.004) : encoder les communications dans des requêtes DNS — lent mais très difficile à bloquer. **Routeurs SOHO compromis** : Volt Typhoon (botnet KV) et APT28 (MooBot, un botnet criminel détourné) ont utilisé des routeurs de particuliers et de petites entreprises pour faire sortir le trafic C2 depuis des IP résidentielles légitimes — rendant la détection réseau extrêmement difficile.
 
 Le **beaconing** est le pattern caractéristique du C2 APT : l’implant « appelle » à intervalles réguliers (chaque X minutes, avec un jitter pour éviter la détection par périodicité) pour recevoir des ordres. Les intervalles sont longs pour les opérations patientes (30 minutes à 24 heures), courts pour les actions en cours (quelques secondes à quelques minutes). La détection du beaconing repose sur l’analyse statistique des patterns temporels — un domaine consulté à intervalles réguliers est suspect, même si le domaine lui-même n’est pas sur liste noire.
 
@@ -101,7 +127,7 @@ Les APT sophistiquées maîtrisent l’art du **low and slow** : exfiltration é
 
 La phase **Impact** (TA0040) est l’objectif final. Pour une APT d’espionnage, l’impact est paradoxalement **invisible** : les données ont été collectées et exfiltrées, la cible continue ses activités normales sans le savoir. Pour une APT destructive, l’impact est brutal : wiper qui efface les disques (NotPetya, Shamoon), manipulation OT qui provoque un blackout (Industroyer), chiffrement ransomware déployé par un acteur étatique (Iran contre Albanie 2022 — wiper+ransomware combinés).
 
-Pour une APT de pré-positionnement (Volt Typhoon, Sandworm sur les infras critiques européennes), la phase Impact n’est **pas encore activée**. L’attaquant maintient l’accès et attend un déclencheur (conflit, ordre politique, escalade). Cette configuration — intrusion complète sans impact visible — est la plus difficile à détecter et la plus lourde de conséquences stratégiques. C’est l’enjeu central de la Partie VI.
+Pour une APT de pré-positionnement (Volt Typhoon, Berserk Bear), la phase Impact n’est **pas encore activée**. L’attaquant maintient l’accès et attend un déclencheur (conflit, ordre politique, escalade). « Sans impact » ne veut pas dire « sans vol » : Volt Typhoon a exfiltré des bases Active Directory et des schémas d’installations. Cette configuration est la plus difficile à détecter. C’est l’enjeu central de la Partie VI.
 
 ## 2.9 Spécificités APT dans ce cycle
 
@@ -109,7 +135,9 @@ Comparé à un incident de cybercrime opportuniste, une intrusion APT se caract�
 
 **Durée** : l’APT investit dans le temps. Une intrusion ransomware typique passe de l’accès initial à l’impact en quelques jours à quelques semaines. Une intrusion APT d’espionnage dure des mois à des années, avec des phases d’activité et de dormance.
 
-**OPSEC** : l’APT sophistiquée ne fait pas de bruit. Elle limite ses actions aux minimums nécessaires, évite les outils bruyants, efface ses traces, et adapte son comportement à ce qu’elle détecte de la défense.
+**OPSEC** : l’APT sophistiquée limite son bruit quand la mission l’exige. Elle limite ses actions aux minimums nécessaires, évite les outils bruyants, efface ses traces, et adapte son comportement à ce qu’elle détecte de la défense.
+
+Attention à l’image de l’APT invisible : APT28 pulvérise des mots de passe à grande échelle, Gamaredon inonde l’Ukraine de messages peu soignés, et les groupes chinois exploitent en masse une faille dès qu’elle devient publique. Un incident bruyant peut être étatique.
 
 **Adaptation** : quand l’APT est détectée ou éjectée d’une partie du réseau, elle revient via ses accès redondants, change de TTP, modifie son infrastructure. L’éradication complète nécessite une réponse coordonnée — d’où la règle « scope before contain » (Ch.28).
 
@@ -117,5 +145,6 @@ Comparé à un incident de cybercrime opportuniste, une intrusion APT se caract�
 
 [^kill-chain]: Lockheed Martin, [*Cyber Kill Chain*](https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html).
 [^ukc]: P. Pols, [*The Unified Kill Chain*](https://www.unifiedkillchain.com/).
+[^mtrends26]: Mandiant, [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026).
 
 -----

@@ -23,12 +23,14 @@ Industroyer/CrashOverride est le malware le plus avancé conçu pour cibler les 
 
 ## 7.4 Opérations d'influence russes
 
-L'**Internet Research Agency** (IRA), basée à Saint-Pétersbourg, est la ferme à trolls qui a manipulé les réseaux sociaux US/UE avec des faux comptes, de la polarisation, et de la désinformation — active depuis au moins 2013. Le modèle russe combine cyberespionnage (le GRU vole les données — emails DNC), publication via des intermédiaires (DCLeaks, Guccifer 2.0, WikiLeaks), et amplification par l'IRA (faux comptes qui relaient et commentent). C'est l'approche intégrée espionnage + influence + désinformation la plus documentée au monde. L'ingérence dans les élections US 2016 reste le cas d'école : APT28/GRU a volé et publié les emails du DNC, l'IRA a amplifié les narratifs polarisants, et l'effet combiné a eu un impact mesurable sur le débat public.
+L'**Internet Research Agency** (IRA), basée à Saint-Pétersbourg, est la ferme à trolls qui a manipulé les réseaux sociaux US/UE avec des faux comptes, de la polarisation, et de la désinformation — active depuis au moins 2013. Le modèle russe combine cyberespionnage (le GRU vole les données — emails DNC), publication via des intermédiaires (DCLeaks, Guccifer 2.0, WikiLeaks), et amplification par l'IRA (faux comptes qui relaient et commentent). C'est l'approche intégrée espionnage + influence + désinformation la plus documentée au monde. L'ingérence dans les élections US 2016 reste le cas d'école : APT28/GRU a volé et publié les emails du DNC, l'IRA a amplifié les narratifs polarisants, et la presse a relayé le tout. L'effet sur le vote, lui, n'a jamais été établi.
+
+Depuis 2022, d'autres dispositifs ont pris le relais : **Doppelgänger** (faux sites de médias), **Storm-1516** (fausses vidéos de lanceurs d'alerte), **Matriochka** (faux reportages envoyés aux journalistes). En France, **VIGINUM** les suit et publie ses analyses.
 
 ## 7.5 Fil rouge — BLACKOUT : comparaison avec les profils russes
 
 > **⚡ BLACKOUT — Épisode 3**
 >
-> Camille (l'analyste CTI en charge) compare les TTP de BLACKOUT avec les profils russes. Les patterns de beaconing (intervalles de 32 minutes avec jitter de 10 %) sont similaires à ceux documentés sur des campagnes attribuées à Sandworm. La victimologie (opérateur d'énergie européen) est cohérente avec le ciblage Sandworm. Le pivot vers l'OT est une signature Sandworm. Mais l'exploitation d'Ivanti et l'absence de malware custom sont atypiques pour Sandworm (qui utilise typiquement des outils custom — Industroyer, CaddyWiper). L'hypothèse Sandworm/GRU est posée comme H1 avec confiance modérée.
+> Camille (l'analyste CTI en charge) compare les TTP aux deux profils russes qui visent l'énergie. **Sandworm (GRU)** : le pivot OT et la cible collent, mais l'absence de code propre est atypique. **Static Tundra (FSB Centre 16)** : entrée par un équipement de bordure, patience, outils publics, énergie — tout est cohérent. L'hypothèse russe devient H1, avec **deux services** aux intentions différentes. L'erreur serait d'écrire « Sandworm » par réflexe dès qu'un incident touche l'énergie.
 
 ---

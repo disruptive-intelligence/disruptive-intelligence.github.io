@@ -11,9 +11,18 @@ up:
 > 
 > **Ce qu’elle ne couvre pas.** Les cadres juridiques détaillés (Annexe G), l’analyse comparée des doctrines comme grille d’analyse (Ch.25), les mercenaires cyber d’origine israélienne en tant qu’entreprises (Ch.15).
 > 
-> **Ce que vous saurez faire après cette partie.** Distinguer defend forward américain, disruption britannique et préemption israélienne, situer une opération offensive alliée dans son cadre doctrinal, et comprendre pourquoi l’Ukraine est le laboratoire de référence de la cyberdéfense moderne.
+> **Ce que vous saurez faire après cette partie.** Distinguer defend forward américain, « effet cognitif » britannique et préemption israélienne, situer une opération offensive alliée dans son cadre doctrinal, et comprendre pourquoi l’Ukraine est le laboratoire de référence de la cyberdéfense moderne.
 > 
 > **Une précaution méthodologique.** Cette partie n’est pas une symétrisation morale entre blocs. Les acteurs présentés ici ont des doctrines, des cadres juridiques, des contrôles démocratiques, et des pratiques de responsabilité publique qui diffèrent substantiellement de ceux de la Russie, de la Chine, de la DPRK ou de l’Iran. Les présenter au même titre (cartographie des acteurs étatiques cyber) est une exigence analytique ; le faire sans discernement doctrinal ni contextuel serait trompeur.
+
+**Le regard inverse.** Pékin, Moscou et Téhéran publient leurs propres attributions contre les services occidentaux. Exemples :
+
+- **Kaspersky** a décrit *Equation Group* (2015), puis *Operation Triangulation* (2023), une chaîne sans clic contre iPhone qui a touché ses propres employés. L’éditeur n’a nommé aucun État ; le FSB a accusé la NSA.
+- **Le CERT national chinois** a accusé la NSA d’avoir piraté l’université polytechnique du Nord-Ouest (2022), les Jeux asiatiques d’hiver de Harbin (avril 2025) et le Centre national du temps, qui donne l’heure légale (octobre 2025, 42 outils cités).[^ntsc]
+
+Ces textes se lisent comme les autres : quelles preuves techniques, vérifiables par qui, publiées à quel moment ? L’absence de rapport occidental sur un acteur occidental n’est pas une preuve d’inactivité. C’est un **biais de source** : les éditeurs publient peu contre leur propre État ou leurs clients.
+
+[^ntsc]: SecurityWeek, [Pékin accuse Washington d'avoir attaqué son centre du temps](https://www.securityweek.com/china-accuses-us-of-cyberattack-on-national-time-center/), octobre 2025.
 
 -----
 

@@ -9,48 +9,61 @@ up:
   - index.md
 ---
 
-*Tableau non exhaustif — focus sur les groupes les plus actifs et documentés. La colonne « Statut d’attribution » indique le niveau de publicité et de confiance.*
+*Tableau non exhaustif : les groupes les plus actifs et documentés. Les correspondances sont **approchées** : deux éditeurs découpent rarement un groupe de la même façon. Référence Microsoft vérifiée en décembre 2026. La colonne « Statut » résume le niveau de publicité et de confiance.*
 
-|Pays               |Mandiant |CrowdStrike       |Microsoft              |Autres alias                   |Service                    |Cibles principales                  |Statut                   |
-|-------------------|---------|------------------|-----------------------|-------------------------------|---------------------------|------------------------------------|-------------------------|
-|**Russie**         |APT29    |Cozy Bear         |Midnight Blizzard      |NOBELIUM                       |SVR                        |Gouvernements, diplomatie, tech     |Publique, haute          |
-|Russie             |APT28    |Fancy Bear        |Forest Blizzard        |Sofacy, STRONTIUM              |GRU Unit 26165             |Militaire, politique, influence     |Publique, haute          |
-|Russie             |Sandworm |Voodoo Bear       |Seashell Blizzard      |BlackEnergy group, IRIDIUM     |GRU Unit 74455             |Sabotage, OT, Ukraine               |Publique, haute          |
-|Russie             |—        |—                 |—                      |WhisperGate, UAC-0056          |GRU Unit 29155             |Déstabilisation Ukraine/Europe      |Publique 2024, haute     |
-|Russie             |Turla    |Venomous Bear     |Secret Blizzard        |Snake group, Uroburos          |FSB Centre 16              |Espionnage long terme, diplomatie   |Publique, haute          |
-|Russie             |Gamaredon|Primitive Bear    |Aqua Blizzard          |Shuckworm                      |FSB Centre 18              |Volumétrie massive Ukraine          |Publique, haute          |
-|Russie             |Dragonfly|Energetic Bear    |—                      |Berserk Bear                   |FSB (suspecté)             |Énergie                             |Publique, élevée         |
-|**Chine**          |APT41    |Wicked Panda      |Brass Typhoon          |Winnti, BARIUM                 |MSS                        |Tech, santé + cybercrime double     |Publique, haute          |
-|Chine              |APT40    |Leviathan         |—                      |TA423, TEMP.Periscope          |MSS Hainan                 |Maritime, Five Eyes                 |Publique 2021, haute     |
-|Chine              |APT10    |Stone Panda       |—                      |Red Apollo, MenuPass           |MSS Tianjin                |MSP, industriel (Cloud Hopper)      |Publique 2018, haute     |
-|Chine              |APT31    |Judgment Panda    |Zirconium              |RedBravo                       |MSS Hubei                  |Parlementaires, politique           |Publique 2024, haute     |
-|Chine              |—        |Vanguard Panda    |Volt Typhoon           |BRONZE SILHOUETTE              |PRC (PLA suspecté)         |Pré-positionnement infras critiques |Publique 2023, haute     |
-|Chine              |—        |—                 |Salt Typhoon           |GhostEmperor (partiel)         |PRC                        |Télécoms US                         |Publique 2024, haute     |
-|Chine              |—        |Ethereal Panda    |Flax Typhoon           |—                              |Integrity Technology Group |Botnets IoT                         |Publique 2024, sanctionné|
-|Chine              |—        |—                 |—                      |Mustang Panda, Bronze President|MSS (suspecté)             |Diaspora, ASEAN, Europe             |Publique, élevée         |
-|Chine              |—        |Emissary Panda    |—                      |APT27, Bronze Union            |PRC                        |Industrie, défense                  |Publique, élevée         |
-|Chine              |APT30    |—                 |—                      |Naikon                         |PLA                        |ASEAN                               |Publique                 |
-|Chine              |Hafnium  |Silk Typhoon      |Hafnium                |—                              |PRC                        |ProxyLogon Exchange 2021            |Publique                 |
-|Chine              |—        |—                 |Storm-0558             |—                              |PRC (suspecté)             |Microsoft breach 2023               |Publique                 |
-|**DPRK**           |—        |—                 |Diamond Sleet          |Lazarus Group, Hidden Cobra    |RGB                        |Tout usage                          |Publique, haute          |
-|DPRK               |APT38    |Stardust Chollima |Sapphire Sleet         |BlueNoroff                     |RGB                        |Finance, crypto                     |Publique, haute          |
-|DPRK               |—        |Velvet Chollima   |Emerald Sleet          |Kimsuky, Thallium              |RGB                        |Diplomatie, nucléaire               |Publique, haute          |
-|DPRK               |APT43    |—                 |Emerald Sleet (partiel)|—                              |RGB                        |Académique, think tanks             |Publique                 |
-|DPRK               |—        |Silent Chollima   |Onyx Sleet             |Andariel                       |RGB                        |Ransomware + espionnage             |Publique                 |
-|DPRK               |—        |Labyrinth Chollima|Diamond Sleet          |—                              |RGB                        |Supply chain (3CX, JumpCloud)       |Publique                 |
-|**Iran**           |APT33    |Refined Kitten    |Peach Sandstorm        |Elfin                          |IRGC                       |Aérospatial, énergie                |Publique, élevée         |
-|Iran               |APT34    |Helix Kitten      |Hazel Sandstorm        |OilRig                         |MOIS                       |Moyen-Orient                        |Publique, élevée         |
-|Iran               |APT35    |Charming Kitten   |Mint Sandstorm         |Phosphorus, Magic Hound        |IRGC                       |Dissidents, chercheurs, journalistes|Publique, haute          |
-|Iran               |APT42    |—                 |—                      |Calanque                       |IRGC-IO                    |Surveillance ciblée                 |Publique                 |
-|Iran               |—        |Static Kitten     |Mango Sandstorm        |MuddyWater                     |MOIS                       |Gouvernements, télécoms             |Publique                 |
-|Iran               |—        |—                 |—                      |Scarred Manticore              |MOIS                       |Gouvernements ME                    |Publique 2023            |
-|Iran               |—        |—                 |—                      |Agrius, Moses Staff, DEV-0270  |IRGC (suspecté)            |Destructif Israël                   |Publique                 |
-|**Vietnam**        |APT32    |OceanBuffalo      |—                      |OceanLotus, Cobalt Kitty       |MPS vietnamien             |ASEAN, dissidents                   |Publique, élevée         |
-|**Pakistan**       |—        |Mythic Leopard    |—                      |Transparent Tribe              |Services pakistanais       |Inde                                |Publique                 |
-|Pakistan           |—        |—                 |—                      |SideCopy                       |Services pakistanais       |Inde                                |Publique                 |
-|**Inde**           |—        |—                 |—                      |SideWinder                     |Services indiens (suspecté)|Pakistan, Chine, ASEAN              |Confiance croissante     |
-|Inde               |—        |—                 |—                      |Patchwork                      |Services indiens (suspecté)|Pakistan, Asie du Sud               |Confiance croissante     |
-|**Turquie**        |—        |—                 |—                      |Sea Turtle                     |Services turcs (suspecté)  |Moyen-Orient, Europe                |Publique                 |
-|**Amérique latine**|—        |—                 |—                      |Blind Eagle, APT-C-36          |Colombie (suspecté)        |Amérique latine                     |Publique                 |
+|Pays|Nom courant|CrowdStrike|Microsoft|Autres noms|Service|Cibles principales|Statut|
+|----|-----------|-----------|---------|-----------|-------|------------------|------|
+|**Russie**|APT29|Cozy Bear|Midnight Blizzard|NOBELIUM, The Dukes|SVR|Gouvernements, diplomatie, éditeurs|Publique, haute|
+|Russie|APT28|Fancy Bear|Forest Blizzard|Sofacy, Sednit|GRU 26165|Militaire, politique, logistique vers l’Ukraine|Publique, haute|
+|Russie|Sandworm (APT44)|Voodoo Bear|Seashell Blizzard|IRIDIUM, ELECTRUM (en partie)|GRU 74455|Sabotage, OT, Ukraine|Publique, haute|
+|Russie|Cadet Blizzard|Ember Bear|Cadet Blizzard|UAC-0056, UNC2589|GRU 29155|Ukraine, OTAN|Publique 2024, haute|
+|Russie|Turla|Venomous Bear|Secret Blizzard|Snake, Uroburos|FSB Centre 16|Diplomatie, défense|Publique, haute|
+|Russie|Static Tundra|Berserk Bear|Ghost Blizzard|Dragonfly, Energetic Bear|FSB Centre 16|Énergie, équipements réseau|Publique, haute|
+|Russie|Gamaredon|Primitive Bear|Aqua Blizzard|Shuckworm|FSB Centre 18|Ukraine, en volume|Publique, haute|
+|Russie|Star Blizzard|—|Star Blizzard|COLDRIVER, Callisto|FSB Centre 18|Élus, experts, ONG|Publique 2023, haute|
+|Russie|Laundry Bear|—|Void Blizzard|—|Étatique, service non nommé|OTAN, messageries cloud|Publique 2025 (Pays-Bas)|
+|**Chine**|APT41|Wicked Panda|Brass Typhoon|Winnti, BARIUM|Prestataires, lien MSS|Tech, santé, crime|Publique, haute|
+|Chine|APT40|Kryptonite Panda|Gingham Typhoon|Leviathan, TEMP.Periscope|MSS Hainan|Maritime, Pacifique|Publique 2021, haute|
+|Chine|APT10|Stone Panda|Purple Typhoon|menuPass, Red Apollo|MSS Tianjin|Infogérants, industrie|Publique 2018, haute|
+|Chine|APT31|Judgment Panda|Violet Typhoon|ZIRCONIUM|MSS Hubei|Élus, diplomatie|Publique 2024, haute|
+|Chine|APT27|Emissary Panda|Linen Typhoon|LuckyMouse, Bronze Union|Prestataires, lien MSS|Industrie, défense|Publique, haute|
+|Chine|Hafnium|Murky Panda|Silk Typhoon|—|MSS Shanghai (prestataires)|Exchange 2021, fournisseurs cloud|Publique 2025, haute|
+|Chine|Volt Typhoon|Vanguard Panda|Volt Typhoon|Bronze Silhouette, VOLTZITE|Étatique, service non nommé|Infrastructures critiques|Publique 2023, haute|
+|Chine|Salt Typhoon|Operator Panda|Salt Typhoon|GhostEmperor, UNC5807|Prestataires, liens MSS et PLA|Télécoms|Publique 2024, haute|
+|Chine|Flax Typhoon|Ethereal Panda|Flax Typhoon|RedJuliett|Integrity Technology Group|Taïwan, botnets|Publique 2024, sanctionné|
+|Chine|Mustang Panda|Mustang Panda|Twill Typhoon|RedDelta, Bronze President, Stately Taurus|Étatique|Asie du Sud-Est, diplomatie européenne|Publique, élevée|
+|Chine|APT5|Keyhole Panda|Mulberry Typhoon|UNC2630|Étatique|Équipements réseau, télécoms|Éditeurs et NSA|
+|Chine|UNC5221|Warp Panda (en partie)|—|—|Étatique supposé|Ivanti, VMware, BRICKSTORM|Éditeurs|
+|Chine|UNC3886|—|—|—|Étatique supposé|Hyperviseurs, télécoms (Singapour)|Éditeurs|
+|Chine|UNC5174|—|—|Houken (chevauchement)|Courtier d’accès supposé|Équipements de bordure|Éditeurs, CERT-FR|
+|Chine|Lotus Blossom|Lotus Panda|Raspberry Typhoon|Billbug|Étatique supposé|Asie du Sud-Est, Notepad++|Éditeurs|
+|Chine|Storm-0558|—|Antique Typhoon|—|Étatique|Messagerie Microsoft 2023|Publique|
+|**Corée du Nord**|Lazarus|Labyrinth Chollima|Diamond Sleet|Hidden Cobra|RGB|Défense, aéronautique|Publique, haute|
+|Corée du Nord|TraderTraitor|Labyrinth Chollima (en partie)|Jade Sleet|UNC4899|RGB|Crypto : Bybit, Binance|Publique, haute|
+|Corée du Nord|APT38|Stardust Chollima|Sapphire Sleet|BlueNoroff, UNC1069|RGB|Finance, crypto, axios|Publique, haute|
+|Corée du Nord|Contagious Interview|Famous Chollima|—|DeceptiveDevelopment|Lien RGB ou ministères|Développeurs|Éditeurs, FBI|
+|Corée du Nord|Kimsuky (APT43)|Velvet Chollima|Emerald Sleet|THALLIUM|RGB|Diplomatie, experts|Publique, haute|
+|Corée du Nord|Andariel (APT45)|Silent Chollima|Onyx Sleet|—|RGB|Défense, rançongiciel|Publique 2024, haute|
+|Corée du Nord|APT37|Ricochet Chollima|—|ScarCruft|MSS nord-coréen|Transfuges, Corée du Sud|Éditeurs, élevée|
+|Corée du Nord|Moonstone Sleet|Labyrinth Chollima (en partie)|Moonstone Sleet|—|Étatique|Faux studios de jeu, Qilin|Éditeurs|
+|**Iran**|APT33|Refined Kitten|Peach Sandstorm|Elfin|CGRI|Aérospatial, énergie|Éditeurs, élevée|
+|Iran|APT34|Helix Kitten|Hazel Sandstorm|OilRig|MOIS|Moyen-Orient|Publique, élevée|
+|Iran|APT35|Charming Kitten|Mint Sandstorm|PHOSPHORUS|CGRI|Chercheurs, journalistes|Publique, haute|
+|Iran|APT42|Charming Kitten (en partie)|Mint Sandstorm (en partie)|—|CGRI-IO|Dissidents, campagnes électorales|Publique 2024, haute|
+|Iran|MuddyWater|Static Kitten|Mango Sandstorm|Seedworm|MOIS|Gouvernements, télécoms|Publique 2022, haute|
+|Iran|Agrius|Spectral Kitten|Pink Sandstorm|BlackShadow|MOIS|Destructif, Israël|Éditeurs, élevée|
+|Iran|Void Manticore|Banished Kitten|Red Sandstorm|Handala, Homeland Justice|MOIS|Destructif, fuites|Publique 2026, haute|
+|Iran|CyberAv3ngers|—|—|Shahid Kaveh, Mr. Soul|CGRI-CEC|Automates, eau, froid commercial|Publique, haute|
+|Iran|Emennet Pasargad|Haywire Kitten|Cotton Sandstorm|Shahid Shoostari, NEPTUNIUM|CGRI-CEC|Influence, *Charlie Hebdo*, JO|Publique, haute|
+|Iran|Tortoiseshell|Imperial Kitten|Crimson Sandstorm|TA456|CGRI|Défense, maritime|Éditeurs, élevée|
+|Iran|Moses Staff|Vengeful Kitten|Marigold Sandstorm|—|Étatique supposé|Israël|Éditeurs|
+|**Vietnam**|APT32|Ocean Buffalo|Canvas Cyclone|OceanLotus|Étatique supposé|Asie du Sud-Est, dissidents|Éditeurs, élevée|
+|**Pakistan**|APT36|Mythic Leopard|Viridian Vortex|Transparent Tribe, SideCopy|Étatique supposé|Inde|Éditeurs|
+|**Inde**|SideWinder|Razor Tiger|—|Rattlesnake|Étatique supposé|Pakistan, Chine, maritime|Éditeurs|
+|Inde|Patchwork|Quilted Tiger|—|Dropping Elephant|Étatique supposé|Pakistan, Chine|Éditeurs|
+|**Turquie**|Sea Turtle|Cosmic Wolf|Marbled Dust|Teal Kurma|Étatique supposé|DNS, télécoms, opposants|Éditeurs|
+|**Corée du Sud**|DarkHotel|Shadow Crane|Zigzag Hail|APT-C-60|Non attribué officiellement|Asie de l’Est|Éditeurs|
+|**Émirats**|Stealth Falcon|—|Daffodil Gust|Project Raven|Étatique supposé|Dissidents|Éditeurs, enquêtes|
+|**Amérique latine**|Blind Eagle|—|—|APT-C-36|Origine inconnue|Colombie, Équateur|Éditeurs|
 
 -----

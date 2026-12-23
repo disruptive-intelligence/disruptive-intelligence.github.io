@@ -17,7 +17,7 @@ La défense APT-ready repose sur trois principes structurants.
 
 **Assume breach** : partir du principe que **l’adversaire est probablement déjà à l’intérieur**. Cette posture change tout — les efforts ne se limitent pas à empêcher l’entrée (prévention), mais s’étendent à la détection précoce, au containment rapide, à l’éradication efficace, et à la résilience.
 
-La justification de l’« assume breach » : face à des acteurs comme Volt Typhoon (LotL exclusif, zéro malware), APT29 (abus cloud/identity sophistiqué), Turla (piggybacking, rootkits kernel), la prévention seule ne suffit pas. Les défenseurs doivent supposer que tôt ou tard, un acteur suffisamment motivé et ressourcé **entrera**. L’objectif devient alors de **limiter l’impact** et d’**écourter le dwell time**.
+La justification de l’« assume breach » : face à Volt Typhoon (LotL), APT29 (identité cloud) ou Turla (interception, rootkits), la prévention seule ne suffit pas. Les défenseurs doivent supposer que tôt ou tard, un acteur suffisamment motivé et ressourcé **entrera**. L’objectif devient alors de **limiter l’impact** et d’**écourter le dwell time**.
 
 **Defense in depth** : multiples couches de défense indépendantes, de manière à ce qu’une défaillance à une couche soit compensée par les suivantes. Couches typiques : sécurité périmétrique, endpoint, identity, cloud/SaaS, réseau interne, applicatif, données, détection/réponse. Un attaquant qui franchit une couche doit en franchir d’autres avant d’atteindre les données critiques.
 
@@ -31,18 +31,19 @@ La défense APT-ready repose sur un ensemble de **contrôles minimum viables** �
 
 **Priorité 0 — Prérequis absolus** :
 
-- **MFA résistant au phishing** sur tous les comptes (FIDO2 / WebAuthn). Exclure TOTP SMS/appel (contournables par AitM).
+- **MFA résistant au phishing** sur tous les comptes (FIDO2 / WebAuthn). Le SMS, l’appel, le code TOTP et la notification simple sont **tous** contournables par AitM. Commencer par les administrateurs, le VPN et la messagerie.
 - **Privileged Access Management (PAM)** : rotation des credentials privilégiés, sessions auditées, just-in-time pour les accès critiques.
-- **EDR déployé partout** : endpoints et serveurs (incluant les serveurs de production). Les serveurs sans EDR sont les pivots préférés des attaquants.
-- **Patching des edge devices en moins de 48h** sur les CVE exploitées activement (référence CISA KEV).
+- **EDR déployé partout** : endpoints et serveurs (incluant les serveurs de production). Les machines sans EDR (hyperviseurs, équipements réseau, serveurs oubliés) sont les refuges préférés : prévoir une autre surveillance.
+- **Équipements exposés** : corriger ou isoler **le jour même** une faille activement exploitée. Le délai de 48 h, longtemps cité, ne tient plus face à NemesIIS.
 
 **Priorité 1 — Base solide** :
 
 - **Segmentation réseau** : IT/OT, zones sensibles isolées, segmentation micro-services si possible.
 - **Durcissement Active Directory** : tiering strict des comptes, limitation des privilèges, monitoring des changements critiques (groupes admin, GPO, trusts), protection KRBTGT.
 - **Monitoring cloud / identity** : visibilité sur Azure AD/Entra, applications OAuth, sign-ins anormaux, changements de configuration.
-- **Backup hors ligne testé** : backup offline (non joignable depuis le réseau), testé régulièrement par restore réel, couvrant systèmes et données critiques.
+- **Backup hors ligne testé** : backup offline (non joignable depuis le réseau), testé régulièrement par restore réel, couvrant systèmes et données critiques. Inclure l’Active Directory, l’hyperviseur, les configurations réseau et les projets d’automates.
 - **Plan IR formalisé et exercé** : playbooks documentés, équipe identifiée, retainer IR externe si besoin, exercices réguliers.
+- **Compte et console d’administration séparés**, avec double validation pour effacer ou déployer en masse.
 
 **Priorité 2 — Maturité** :
 
@@ -72,7 +73,7 @@ Sans visibilité, la détection est impossible. Les **sources de télémétrie**
 
 **Identity / Cloud** :
 
-- **Azure AD / Entra sign-in logs** : qui se connecte, depuis où, avec quel contexte.
+- **Journaux de connexion Entra ID** : interactifs, **non interactifs** et principaux de service. Les jetons volés apparaissent surtout dans les deux derniers.
 - **Audit logs** : changements de configuration, consents OAuth, rôles modifiés.
 - **Application logs** : pour les SaaS critiques (M365, Google Workspace, Salesforce, etc.).
 
@@ -89,15 +90,20 @@ Sans visibilité, la détection est impossible. Les **sources de télémétrie**
 
 **Centralisation** : tout remonte vers un **SIEM** centralisé (Splunk, QRadar, Sentinel, Elastic, Chronicle, Exabeam) qui permet corrélation cross-sources. Sans SIEM, chaque source est un silo et les corrélations (signe d’une APT) sont invisibles.
 
+**Durée de conservation** : la faiblesse la plus courante. Mandiant relève 393 jours de présence en moyenne avec BRICKSTORM. Avec 90 jours de journaux, l’entrée est déjà effacée. Viser **un an** pour l’authentification, le VPN, le DNS et les pare-feu.
+
 ## 28.4 Détection TTP-driven vs IoC-driven
 
 La détection moderne doit être **TTP-driven**, pas seulement IoC-driven.
 
 **Détection IoC-driven (limitée)** : liste de hashes, IP, domaines connus comme malveillants. Facile à implémenter, efficace contre les malwares connus, **inefficace contre les APT** qui adaptent leurs IoC.
 
-**Détection TTP-driven (recommandée)** : règles qui détectent les **comportements** plutôt que les signatures statiques. Exemples :
+**Détection TTP-driven (recommandée)** : règles qui détectent les **comportements** plutôt que les signatures statiques. Exemples, à ajuster au contexte :
 
-- « Un processus PowerShell exécuté par MS Word est suspect » (détecte les macros malveillantes).
+- « Word lance PowerShell » : macro piégée.
+- « L’explorateur lance PowerShell avec une commande longue juste après un collage » : ClickFix.
+- « `ntdsutil` ou `vssadmin` hors sauvegarde prévue sur un contrôleur de domaine ».
+- « Nouvelle méthode MFA, puis nouvelle règle de messagerie, sur le même compte en une heure ».
 - « Une connexion RDP sortante depuis un serveur vers une IP externe est suspecte ».
 - « Un compte admin qui se connecte à un système où il ne s’est jamais connecté avant est suspect ».
 - « Une connexion Azure AD depuis un pays où l’utilisateur ne travaille pas est suspecte ».
@@ -114,13 +120,22 @@ La détection moderne doit être **TTP-driven**, pas seulement IoC-driven.
 
 Face à une APT détectée, la règle critique est : **scope avant de contenir**.
 
-**Pourquoi** : une APT sophistiquée a des **accès redondants** (plusieurs mécanismes de persistence, comptes backdoor, plusieurs hosts compromis). Si on contient un seul accès (isoler une machine, désactiver un compte), l’attaquant **active immédiatement ses accès redondants** et disparaît — tout en étant alerté que la détection a eu lieu. Résultat : perte de visibilité, réinfection via TTP modifiées, dwell time rallongé.
+**Pourquoi** : une APT sophistiquée a des **accès redondants** (plusieurs mécanismes de persistence, comptes backdoor, plusieurs hosts compromis). Si on contient un seul accès (isoler une machine, désactiver un compte), l’attaquant peut **basculer sur ses accès de secours**, et il sait qu’il est repéré. Résultat : perte de visibilité, réinfection via TTP modifiées, dwell time rallongé.
+
+**Quand déroger à la règle : contenir d’abord**
+
+- chiffrement, effacement ou désactivation des sauvegardes en cours ;
+- accès à un procédé physique ou à un système de sécurité ;
+- exfiltration massive de données sensibles ;
+- **attaque par agents d’IA** : quelques jours d’observation ne sont plus réalistes quand la latéralisation prend quelques minutes.
+
+La question à poser : **que coûte une journée de plus de présence ?** Si la réponse est « un accident » ou « tout le SI », couper.
 
 **Méthode recommandée** :
 
 1. **Détecter** une présence APT (un signe).
-1. **Ne pas agir visiblement** — préserver l’invisibilité pour l’attaquant.
-1. **Scope** : identifier tous les systèmes, comptes, et mécanismes compromis. Threat hunting actif guidé par les premières observations. Cette phase peut durer des jours à des semaines.
+1. **Ne pas agir visiblement** et passer sur des moyens de communication **hors du réseau compromis**. L’attaquant lit peut-être la messagerie, les tickets et la visioconférence.
+1. **Scope** : identifier tous les systèmes, comptes, et mécanismes compromis. Threat hunting actif guidé par les premières observations. Fixer une durée maximale par écrit.
 1. **Planifier le containment coordonné** : qui fait quoi, quand, dans quel ordre.
 1. **Containment simultané** : désactivation de **tous** les accès en une fenêtre courte (idéalement quelques heures), **de manière coordonnée**. L’attaquant ne peut plus pivoter vers des accès redondants parce qu’ils sont tous coupés simultanément.
 1. **Éradication** : nettoyage des mécanismes de persistence, reset des credentials, reconstruction des systèmes compromis.
@@ -128,7 +143,7 @@ Face à une APT détectée, la règle critique est : **scope avant de contenir**
 
 **Outils** : EDR modernes permettent la réponse coordonnée (isolation réseau de multiple endpoints en une action, désactivation de comptes en masse). SOAR (Security Orchestration, Automation and Response) pour orchestrer les playbooks complexes.
 
-**Retainer IR** : avoir un prestataire IR contractualisé en amont permet une réponse rapide sans négocier les termes pendant la crise. Retainers Mandiant, CrowdStrike, Kroll, Unit 42, Sophos, et équivalents européens sont la norme pour les grandes organisations.
+**Retainer IR** : avoir un prestataire IR contractualisé en amont permet une réponse rapide sans négocier les termes pendant la crise. En France, choisir de préférence un prestataire qualifié **PRIS** par l’ANSSI.
 
 ## 28.6 Purple team orienté APT
 
@@ -179,7 +194,7 @@ Les exercices testent la **réponse organisationnelle**, pas seulement les capac
 - J+5 : découverte d’une application OAuth avec permissions admin et tokens SAML forgés via ADFS compromis.
 - Questions clés : Quand escaladez-vous à la direction ? Qui informez-vous (clients, autorités, ANSSI) ? Contenez-vous immédiatement (risque perdre visibilité) ou scopez-vous d’abord ?
 
-**Tabletop 2 — « Ransomware BlackBasta avec précurseur APT »**
+**Tabletop 2 — « Rançongiciel Qilin avec précurseur APT »**
 
 - J0 : déploiement ransomware massif, des centaines d’endpoints chiffrés, note de rançon sur plusieurs serveurs.
 - Investigation révèle que l’accès initial a été vendu par un Initial Access Broker qui l’avait obtenu 6 mois plus tôt via une compromission Citrix.
@@ -191,6 +206,13 @@ Les exercices testent la **réponse organisationnelle**, pas seulement les capac
 - Le SOC détecte des TTP compatibles avec Volt Typhoon/Sandworm dans l’environnement OT.
 - L’attaquant est présent depuis probablement 3+ mois, pas d’exfiltration visible, pas d’action destructive.
 - Questions clés : éradiquez-vous immédiatement (risque de perdre le renseignement sur l’adversaire) ou surveillez-vous (risque de laisser une menace active) ? Qui prend cette décision ? Comment se coordonne-t-on avec l’ANSSI ? Comment communique-t-on (ou pas) publiquement ?
+
+**Tabletop 4 — « Trois heures »**
+
+- 9 h : une faille critique est publiée sur votre passerelle exposée ; le correctif existe.
+- 10 h : balayages anormaux, par rafales. 11 h : un compte de service agit sur douze serveurs en deux minutes.
+- 12 h : le SOC doute encore d’un faux positif.
+- Questions clés : qui peut **couper Internet** sans réunion ? Quels services tombent alors ? Comment travailler pendant 48 h ?
 
 Ces tabletops révèlent régulièrement des gaps organisationnels : procédures d’escalade floues, absence de contacts établis avec les autorités, mauvais partage d’information interne, gaps de communication avec la direction.
 
@@ -208,7 +230,8 @@ Le **partage d’information** est un pilier de la défense collective contre le
 **Règles de partage — TLP (Traffic Light Protocol)** :
 
 - **TLP:RED** : strictement limité aux destinataires nommés.
-- **TLP:AMBER** : limité à l’organisation et partenaires directs.
+- **TLP:AMBER+STRICT** : limité à l’organisation destinataire.
+- **TLP:AMBER** : limité à l’organisation et à ses clients, selon le besoin d’en connaître.
 - **TLP:GREEN** : partage dans la communauté pertinente.
 - **TLP:CLEAR** : public sans restriction.
 
@@ -220,7 +243,7 @@ Le **partage d’information** est un pilier de la défense collective contre le
 
 **Bénéfice collectif** : un IoC partagé par un membre protège potentiellement tous les autres. L’inverse : ne pas partager par crainte d’exposer l’incident laisse les pairs vulnérables.
 
-**Obligations légales** : NIS 2 impose des notifications aux autorités sous 24h (early warning) et 72h (détaillée) pour les incidents significatifs. RGPD impose la notification CNIL sous 72h pour les violations de données personnelles.
+**Obligations légales** : NIS 2 impose des notifications aux autorités sous 24h (early warning) , 72h (détaillée) puis un rapport final sous un mois pour les incidents significatifs. RGPD impose la notification CNIL sous 72h pour les violations de données personnelles.
 
 ## 28.9 Former les équipes : CTI-driven defense
 
@@ -228,7 +251,7 @@ La défense APT-ready n’existe pas sans équipes **formées et motivées**. Qu
 
 **Recrutement et rétention** : les profils cyber sont rares et chers. La rétention dépend de facteurs non-salariaux (défis intéressants, formation continue, reconnaissance, culture d’équipe, flexibilité). Les RSSI qui traitent leurs équipes cyber comme un investissement stratégique retiennent mieux.
 
-**Formation continue** : certifications (SANS, Offensive Security, ISC2, ISACA), conférences (Black Hat, DEF CON, SSTIC, FIC, Botconf, RSA), labs d’entraînement (Hack The Box, TryHackMe, RangeForce), lectures (rapports Mandiant, CrowdStrike, Microsoft, Dragos, blogs spécialisés).
+**Formation continue** : certifications (SANS, Offensive Security, ISC2, ISACA), conférences (SSTIC, Botconf, CoRI&IN, Forum INCYBER, Black Hat, DEF CON), labs d’entraînement (Hack The Box, TryHackMe, RangeForce), lectures (rapports Mandiant, CrowdStrike, Microsoft, Dragos, blogs spécialisés).
 
 **CTI-driven mindset** : comprendre les acteurs avant de défendre contre les acteurs. Les équipes qui lisent régulièrement la CTI (rapports publics, threat intel d’abonnement, partages ISAC) savent ce contre quoi elles défendent. Les équipes qui ne lisent que leur SIEM ne savent pas.
 

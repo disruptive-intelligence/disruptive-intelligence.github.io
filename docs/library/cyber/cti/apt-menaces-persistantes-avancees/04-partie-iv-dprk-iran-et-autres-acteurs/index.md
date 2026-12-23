@@ -7,7 +7,7 @@ up:
   - ../index.md
 ---
 
-> **Ce que cette partie apprend.** Comprendre le modèle DPRK unique au monde (cyber comme instrument économique du régime), maîtriser les profils des groupes nord-coréens (Lazarus et sous-groupes, Kimsuky, APT43), situer l’Iran dans ses rivalités régionales (MOIS vs IRGC, social engineering extrême), identifier les autres acteurs régionaux et mercenaires cyber, et comprendre les zones grises crime-État.
+> **Ce que cette partie apprend.** Comprendre le modèle DPRK unique au monde (cyber comme instrument économique du régime), maîtriser les profils des groupes nord-coréens (Lazarus et sous-groupes, Kimsuky, Andariel, travailleurs IT), situer l’Iran dans ses rivalités régionales (MOIS vs IRGC, social engineering extrême), identifier les autres acteurs régionaux et mercenaires cyber, et comprendre les zones grises crime-État.
 > 
 > **Ce qu’elle ne couvre pas.** Le cas détaillé Lazarus/crypto (Ch.30), les outils techniques de détection spécifiques aux infostealers et au dark web (cours Écosystèmes cybercriminels et Dark Web), les aspects doctrinaux français et européens (Ch.26 et Annexe G).
 > 

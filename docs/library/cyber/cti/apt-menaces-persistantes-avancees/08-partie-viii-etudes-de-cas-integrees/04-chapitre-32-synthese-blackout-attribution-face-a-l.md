@@ -15,7 +15,7 @@ Synthèse complète du fil rouge du cours — de la détection à la réponse, e
 
 **L’opérateur** : distributeur d’énergie européen, 4 pays (France, Belgique, Allemagne, Pays-Bas), 6 200 collaborateurs, classé OIV en France, entité essentielle NIS 2. Infrastructure SCADA reliée à plusieurs dizaines de postes de transformation haute tension.
 
-**L’incident** : détection le J+42 par le SOC d’un comportement anormal sur un poste d’ingénierie OT — rundll32 exécutant une DLL non signée + beaconing HTTPS régulier. Triage CERT rapide : profil APT, pas cybercrime.
+**L’incident** : détection à J+42 par le SOC d’un comportement anormal sur un poste d’ingénierie OT — rundll32 exécutant une DLL non signée + beaconing HTTPS régulier. Triage CERT rapide : profil APT, pas cybercrime.
 
 **Les questions** :
 
@@ -29,7 +29,7 @@ Synthèse complète du fil rouge du cours — de la détection à la réponse, e
 
 L’investigation approfondie reconstitue la timeline complète.
 
-**J0 (~42 jours avant détection)** : accès initial via exploitation de **CVE-2024-21887** sur un VPN Ivanti Connect Secure non patché. Le VPN est utilisé par des prestataires externes pour la maintenance des systèmes de supervision — sa compromission donne accès à des zones sensibles sans franchir beaucoup de contrôles internes.
+**J0 (~42 jours avant détection)** : accès initial via exploitation de **CVE-2023-46805** (contournement d’authentification) puis **CVE-2024-21887** (injection de commande) sur un VPN Ivanti Connect Secure non corrigé. Le VPN est utilisé par des prestataires externes pour la maintenance des systèmes de supervision — sa compromission donne accès à des zones sensibles sans franchir beaucoup de contrôles internes.
 
 **J+3** : persistence établie. DLL sideloading sur une application de supervision légitime (`SupervisionCenter.exe` charge `plugin_common.dll` — la DLL malveillante remplace la DLL légitime dans un répertoire où l’application regarde avant le répertoire système). Deux mécanismes de persistence additionnels créés : tâche planifiée déguisée en mise à jour système, service Windows modifié.
 
@@ -39,7 +39,7 @@ L’investigation approfondie reconstitue la timeline complète.
 
 **J+15** : pivot vers l’OT. Identification du poste d’ingénierie OT double-connecté (interface IT + interface SCADA). Compromission du poste via credentials admin locaux obtenus dans la phase précédente. DLL sideloading sur ce poste pour la persistence.
 
-**J+15 à J+30** : reconnaissance OT. Consultation des documentations techniques, des schémas, des procédures. Identification des équipements contrôlés (automates Siemens S7-1500, protocole IEC 104 pour la télécommande des disjoncteurs dans les postes de transformation).
+**J+15 à J+30** : reconnaissance OT. Consultation des documentations techniques, des schémas, des procédures. Copie de quelques dizaines de mégaoctets : schémas et export de l’annuaire. Identification des équipements contrôlés (automates Siemens S7-1500, protocole IEC 104 pour la télécommande des disjoncteurs dans les postes de transformation).
 
 **J+30 à J+42** : dormance. L’attaquant ne fait presque rien pendant 12 jours. Simple maintenance de l’accès via beaconing régulier (27 min ± 3 min) vers un domaine hébergé derrière Cloudflare. Aucune action observable sur les automates.
 
@@ -61,7 +61,8 @@ Le CERT collecte méthodiquement les artefacts.
 **Mapping ATT&CK** :
 
 - T1190 — Exploit Public-Facing Application (CVE-2024-21887 Ivanti).
-- T1574.002 — DLL Side-Loading (persistence).
+- T1574.001 — DLL (persistance par *side-loading* ; ancienne T1574.002).
+- T1218.011 — Rundll32.
 - T1003.001 — OS Credential Dumping: LSASS Memory (Mimikatz en mémoire).
 - T1558.003 — Kerberoasting.
 - T1021.002 — Remote Services: SMB/Windows Admin Shares (PsExec).
@@ -69,6 +70,8 @@ Le CERT collecte méthodiquement les artefacts.
 - T1053.005 — Scheduled Task/Job: Scheduled Task (persistence additionnelle).
 - T1543.003 — Create or Modify System Process: Windows Service (persistence).
 - T1083 — File and Directory Discovery (reconnaissance OT).
+- T1005 et T1041 — Collecte locale, puis exfiltration par le canal de commande.
+- Côté industriel (*ATT&CK for ICS*) : à surveiller ensuite, T0843 — Program Download et T0845 — Program Upload, les deux gestes possibles depuis un poste d’ingénierie.
 
 Documentation structurée pour transmission aux autorités et à l’ISAC énergie européen.
 
@@ -76,19 +79,19 @@ Documentation structurée pour transmission aux autorités et à l’ISAC énerg
 
 Référence détaillée à l’Épisode 6 (Ch.24). Synthèse.
 
-**H1 Sandworm** : confiance modérée. TTP cohérentes, ciblage énergie, contexte géopolitique. Point faible : absence de malware custom Sandworm identifié.
+**H1 service russe** (GRU ou Centre 16 du FSB) : hypothèse en tête, confiance faible à modérée. Cible et contexte cohérents. Aucune trace technique ne permet de choisir l’unité.
 
-**H2 cluster chinois (Volt Typhoon ou similaire)** : confiance faible à modérée. TTP LotL s’alignent fortement, mais contexte géopolitique moins aligné, beaconing régulier atypique.
+**H2 cluster chinois** : possible, non écartée. Le LotL est compatible ; la balise régulière l’est moins.
 
 **H3 nouveau cluster étatique non attribué** : confiance faible. Ne peut être écartée.
 
-**H4 acteur non-étatique** : **éliminée** (4 incohérences fortes).
+**H4 acteur non-étatique** : très improbable. **H5 faux drapeau** : aucun indice.
 
-**Conclusion** : pré-positionnement OT par acteur étatique — très probable (>80%). Attribution la plus probable Sandworm/GRU confiance modérée, Chine confiance faible-modérée, cluster non identifié possibility. Documentation des indicateurs de révision.
+**Conclusion** : pré-positionnement OT par acteur étatique — très probable (>80%). Origine russe plus vraisemblable, confiance faible à modérée, unité non déterminée. Les indicateurs de révision sont écrits.
 
 ## 32.5 La réponse : scope avant contenir
 
-Le CERT applique la règle **scope avant contenir**.
+Le CERT applique la règle **scope avant contenir**, avec une exception. L’attaquant tient un poste capable de programmer des automates. **Dès J+42**, le lien entre ce poste et le réseau industriel est donc coupé, sous prétexte d’une maintenance, et la conduite manuelle est mise en alerte. Le reste est observé sans bruit, **six jours maximum**.
 
 **Scope approfondi** (J+42 à J+48) :
 
@@ -106,15 +109,19 @@ Le CERT applique la règle **scope avant contenir**.
 
 **Containment exécuté (J+49, nuit de vendredi à samedi)** :
 
-- 22h : réinitialisation de **tous** les comptes compromis (changement de mots de passe, révocation des tickets Kerberos via changement du KRBTGT deux fois).
-- 23h : isolation réseau des endpoints compromis.
-- 23h30 : neutralisation des mécanismes de persistence (suppression des DLL, des tâches planifiées, des services modifiés).
-- 01h : patching du VPN Ivanti (vecteur initial) — patches appliqués depuis plusieurs semaines mais vérification et re-validation.
+- 22h : **isolation d’abord**. Tous les postes compromis et le VPN Ivanti sont coupés au même moment. Changer un mot de passe avant de couper avertirait l’attaquant et lui livrerait le nouveau.
+- 22h30 : désactivation des comptes compromis, fermeture de toutes les sessions.
+- 23h : image disque et mémoire conservées, **puis** suppression des mécanismes de persistance.
+- 00h : **KRBTGT réinitialisé une première fois**. La seconde a lieu plus tard, après la durée de vie des tickets (dix heures par défaut) et la réplication, pour ne pas casser l’authentification.
+- 01h : VPN Ivanti : contrôle d’intégrité, **réinitialisation d’usine**, version corrigée, renouvellement des certificats, clés et comptes qu’il contenait. Un correctif seul ne chasse pas un attaquant déjà présent.
 - 02h-06h : reconstruction des systèmes compromis à partir d’images propres.
 - 06h : validation des systèmes reconstruits.
 - Ensuite : monitoring renforcé, règles de détection spécifiques déployées pour détecter une tentative de réentrée.
+- Dans la semaine : tous les comptes de service et d’administration renouvelés. Un compte administrateur de domaine ayant été pris, **tout le domaine est considéré comme compromis**.
 
 ## 32.6 Sécurisation OT post-incident
+
+**Vérifier les automates eux-mêmes** : comparer le programme en service, automate par automate, avec la copie hors ligne. L’absence d’action observée ne prouve pas l’absence de modification.
 
 Post-éradication, l’opérateur renforce sa posture OT.
 
@@ -126,17 +133,19 @@ Post-éradication, l’opérateur renforce sa posture OT.
 
 **Durcissement AD** : tiering strict, PAM pour les comptes admin, monitoring des changements critiques.
 
-**Patching edge** : processus accéléré (patch en < 48h sur les vulnérabilités CISA KEV).
+**Patching edge** : processus accéléré (jour même pour une faille exploitée sur un équipement exposé, sinon coupure).
 
 **Exercice tabletop programmé** : scénario « pré-positionnement OT à nouveau détecté » pour éprouver la coordination après le vécu de l’incident réel.
 
 ## 32.7 Signalement et coordination
 
-**Signalement ANSSI** : l’opérateur étant OIV, la notification à l’ANSSI est obligatoire dès la qualification de l’incident. Notification initiale sous 24h, détaillée sous 72h, rapport complet ultérieurement.
+**Signalement ANSSI** : l’opérateur étant OIV, il déclare l’incident sur ses systèmes d’importance vitale sans attendre d’en connaître l’auteur. Au titre de NIS 2 : alerte sous 24 h, notification sous 72 h, rapport final sous un mois. Dans **chacun des quatre pays**, l’autorité locale est à prévenir aussi. Si des données personnelles ont été copiées (l’annuaire en contient) : CNIL sous 72 h.
+
+**Plainte** : à déposer tôt, auprès du parquet de Paris (section cyber J3) ou d’un service spécialisé. Pour être indemnisée par son assurance, l’entreprise doit porter plainte **sous 72 heures** après avoir eu connaissance de l’atteinte.
 
 **Accompagnement ANSSI** : équipe technique mobilisée, revue des éléments techniques, partage d’IoC avec d’autres opérateurs français potentiellement concernés.
 
-**Partage ISAC énergie européen (EE-ISAC)** : diffusion TLP:AMBER des IoC et TTP. Dans les 2 semaines suivantes, **2 autres opérateurs européens confirment avoir observé des TTP identiques** — signe que BLACKOUT n’est pas isolé, mais partie d’une campagne plus large ciblant l’énergie européenne.
+**Partage ISAC énergie européen (EE-ISAC)** : diffusion TLP:AMBER des IoC et TTP. Dans les 2 semaines suivantes, **2 autres opérateurs européens confirment avoir observé des TTP identiques**. BLACKOUT s’inscrit donc dans une campagne plus large contre l’énergie européenne.
 
 **Coordination internationale** : les TTP et le contexte sont partagés avec CISA (via l’ANSSI), NCSC UK, BSI. Coordination croisée pour identifier d’autres victimes.
 
@@ -159,7 +168,7 @@ Post-éradication, l’opérateur met en place un **monitoring renforcé** pour 
 
 **Exercices réguliers** : tabletop trimestriel sur des scénarios APT dérivés de BLACKOUT.
 
-**Résultat à 6 mois** : **pas de détection d’une nouvelle intrusion** dans l’environnement. L’attaquant n’est pas revenu (ou n’a pas été détecté) via les vecteurs surveillés. L’éradication semble efficace.
+**Résultat à 6 mois** : **pas de détection d’une nouvelle intrusion** dans l’environnement. Cela ne prouve pas qu’il n’est pas revenu. Le test utile : une équipe interne rejoue ses techniques et vérifie qu’on les voit.
 
 ## 32.9 La leçon centrale
 
@@ -170,7 +179,7 @@ comprendre les acteurs pour calibrer la réponse
 Sans la connaissance des acteurs, l’analyste face à BLACKOUT :
 
 - Ne sait pas interpréter le **pré-positionnement OT** — s’agit-il d’un sabotage imminent (réaction immédiate brutale nécessaire) ? d’une capacité de dissuasion (réaction mesurée, surveillance longue possible) ? d’une reconnaissance (exfiltration à craindre) ? Les réponses diffèrent radicalement.
-- Ne sait pas **calibrer l’urgence** — un acteur qui prépare un sabotage (profil Sandworm en contexte ukrainien escaladant) nécessite une éradication immédiate. Un acteur en pré-positionnement stratégique (profil Volt Typhoon) peut justifier une phase de surveillance contrôlée.
+- Ne sait pas **calibrer l’urgence** — un acteur qui prépare un sabotage (profil Sandworm en contexte ukrainien escaladant) nécessite une éradication immédiate. Un pré-positionnement plus lointain (profil Volt Typhoon) peut justifier une surveillance courte. **En cas de doute, retenir l’hypothèse la plus dangereuse** pour la sécurité, et la plus probable pour le rapport.
 - Ne sait pas **qui alerter et comment** — le signalement ANSSI déclenche des processus différents selon que l’acteur est russe (contexte ukrainien, information-sensibilité diplomatique), chinois (enjeu Taïwan), ou inconnu (prudence supplémentaire).
 - Ne sait pas **anticiper les prochains mouvements** — un Sandworm éradiqué tentera probablement de revenir via des vecteurs différents (adaptation rapide des TTP). Un Volt Typhoon éradiqué pourrait se rétablir via des accès redondants non identifiés. Le monitoring post-incident se calibre sur ces profils.
 
@@ -191,13 +200,13 @@ Post-mortem blameless sur BLACKOUT, dans l’esprit de l’apprentissage continu
 **Ce qui aurait pu rater** :
 
 - **Si l’EDR avait été moins bien configuré**, le rundll32 avec DLL non signée serait passé inaperçu. Beaucoup d’organisations n’ont pas ce niveau de configuration.
-- **Si l’opérateur n’avait pas eu de visibilité sur les postes d’ingénierie OT** (beaucoup d’organisations OT n’en ont pas), l’attaquant serait resté indétecté probablement des années.
+- **Si l’opérateur n’avait pas eu de visibilité sur les postes d’ingénierie OT** (beaucoup d’organisations OT n’en ont pas), l’attaquant aurait pu rester bien plus longtemps.
 - **Si l’équipe CERT avait été moins mûre**, l’investigation aurait confondu cybercrime et APT, et la réponse aurait été inadaptée.
-- **Si le patching Ivanti avait été plus rapide** (CVE-2024-21887 était disponible plusieurs semaines avant la compromission J0), l’intrusion initiale n’aurait pas eu lieu.
+- **Si le patching Ivanti avait été plus rapide** (le **correctif** était disponible plusieurs semaines avant la compromission J0), l’intrusion initiale n’aurait pas eu lieu.
 
 **Ce qu’on aurait pu mieux faire** :
 
-- **Détection plus précoce** : 42 jours de dwell time est long. Des baselines comportementales plus matures, des règles de détection sur les TTP Sandworm/Volt Typhoon déjà publiées, auraient pu détecter plus tôt.
+- **Détection plus précoce** : 42 jours dépassent la médiane mondiale (14 jours en 2025), mais restent sous celle de l’espionnage (122 jours, toujours selon Mandiant).[^mtrends26-3] Des baselines comportementales plus matures, des règles de détection sur les TTP Sandworm/Volt Typhoon déjà publiées, auraient pu détecter plus tôt.
 - **Visibilité OT dès le début** : le passive monitoring OT déployé post-incident aurait pu détecter le pivot IT→OT beaucoup plus tôt s’il avait été en place. Investissement qui aurait été priorisé en amont.
 - **Durcissement des postes double-connectés** : les engineering workstations double-connectés sont le point de rupture structurel. Un durcissement spécifique (EDR dédié, monitoring renforcé, restrictions strictes, MFA systématique) aurait réduit la surface.
 - **Exercices APT plus fréquents** : l’organisation avait fait des tabletops généraux, pas spécifiquement sur des scénarios APT OT. L’expérience aurait été plus fluide avec une préparation spécifique.
@@ -206,5 +215,7 @@ Post-mortem blameless sur BLACKOUT, dans l’esprit de l’apprentissage continu
 **La leçon transversale** : la défense APT-ready est un **investissement continu** qui doit être fait **avant** l’incident. Pendant la crise, il est trop tard pour construire les capacités — on ne peut que mobiliser ce qui existe. L’opérateur BLACKOUT avait assez de capacités pour détecter, scoper, et éradiquer avec succès. Mais la perfection relative de la réponse n’efface pas la question : combien d’autres opérateurs européens ont des pré-positionnements similaires non détectés, faute de capacités ?
 
 Les annexes rassemblent les repères utiles pour revenir sur les acteurs, les campagnes et les hypothèses d’attribution.
+
+[^mtrends26-3]: Mandiant, [M-Trends 2026, édition pour dirigeants](https://services.google.com/fh/files/misc/m-trends-2026-executive-edition-en.pdf).
 
 -----

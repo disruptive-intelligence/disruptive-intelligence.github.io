@@ -13,13 +13,13 @@ up:
 
 Les **infrastructures critiques** (IC) sont les infrastructures dont la disruption aurait des conséquences majeures pour la sécurité, la santé publique, l’économie, ou la continuité des fonctions essentielles de l’État. La définition juridique précise dépend de la juridiction.
 
-**En France** — cadre **OIV** (Opérateurs d’Importance Vitale) : défini par le Code de la défense (articles L.1332-1 et suivants). Les OIV sont désignés par l’État dans **12 secteurs d’activité d’importance vitale** (SAIV) — alimentation, communications électroniques/audiovisuel, eau, énergie, espace, finances, industrie, santé, transport, auxiliaires de l’État, services judiciaires, activités économiques et sociales de l’État. Les OIV ont des obligations de sécurité, notifient les incidents, et peuvent faire l’objet de contrôles ANSSI. Environ 300 OIV en France.
+**En France** — cadre **OIV** (Opérateurs d’Importance Vitale) : défini par le Code de la défense (articles L.1332-1 et suivants). Les OIV sont désignés par l’État dans **12 secteurs d’activité d’importance vitale** (SAIV) : activités civiles de l’État, activités judiciaires, activités militaires de l’État, alimentation, communications électroniques, audiovisuel et information, énergie, espace et recherche, finances, gestion de l’eau, industrie, santé, transports. Les OIV ont des obligations de sécurité, notifient les incidents, et peuvent faire l’objet de contrôles ANSSI. Environ 300 OIV en France ; la liste est confidentielle.
 
 **En Europe — NIS 2** (Directive 2022/2555) : successeur de la directive NIS 1 (2016). À transposer pour le 17 octobre 2024 ; en France, la [loi Résilience](https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-relatif-a-la-resilience-des-infrastructures-critiques-et-au-renforcement-de-la-cybersecurite.html) a été définitivement adoptée le 15 décembre 2026, sa promulgation et ses décrets restent à venir. Élargit considérablement le périmètre : **entités essentielles** (EE) et **entités importantes** (EI) dans 18 secteurs (énergie, transport, banque, santé, fourniture d’eau, infrastructures numériques, administration publique, espace, services postaux, gestion des déchets, fabrication/distribution de produits chimiques, production/transformation/distribution de denrées alimentaires, fabrication, fournisseurs numériques, recherche). Plusieurs dizaines de milliers d’entités couvertes à l’échelle européenne. Obligations : mesures techniques et organisationnelles, notification d’incidents, gouvernance cybersécurité au niveau direction, évaluations de risques de la supply chain.
 
-**Aux États-Unis** — 16 **Critical Infrastructure Sectors** définis par la **Presidential Policy Directive 21** (PPD-21, 2013) : chemical, commercial facilities, communications, critical manufacturing, dams, defense industrial base, emergency services, energy, financial services, food and agriculture, government facilities, healthcare and public health, information technology, nuclear reactors/materials/waste, transportation systems, water and wastewater systems. CISA coordonne la protection.
+**Aux États-Unis** — 16 **Critical Infrastructure Sectors** définis par la PPD-21 (2013), remplacée en avril 2024 par le **National Security Memorandum 22**, qui garde les mêmes secteurs : chemical, commercial facilities, communications, critical manufacturing, dams, defense industrial base, emergency services, energy, financial services, food and agriculture, government facilities, healthcare and public health, information technology, nuclear reactors/materials/waste, transportation systems, water and wastewater systems. CISA coordonne la protection.
 
-**Autres juridictions** : l’**UK** a ses **Critical National Infrastructure** (13 secteurs), l’**Allemagne** ses **KRITIS**, le **Japon** et la **Corée du Sud** ont des cadres équivalents.
+**Autres juridictions** : l’**UK** a ses **Critical National Infrastructure** (14 secteurs depuis l’ajout des centres de données en septembre 2024), l’**Allemagne** ses **KRITIS**, le **Japon** et la **Corée du Sud** ont des cadres équivalents.
 
 Point commun : les infrastructures critiques sont **définies par secteur** et sont soumises à des obligations de cybersécurité **renforcées**.
 
@@ -46,7 +46,7 @@ Pour un opérateur d’infrastructure critique, la visibilité est le prérequis
 
 **Sur le segment OT (niveaux 1-3 Purdue)** :
 
-- **Passive monitoring OT** (Claroty, Dragos, Nozomi, Microsoft Defender for IoT) connecté via mirror ports ou network taps aux segments OT.
+- **Passive monitoring OT** (Claroty, Dragos, Nozomi, Microsoft Defender for IoT) connecté via mirror ports ou network taps aux segments OT. Des outils libres existent pour débuter : Zeek avec les analyseurs industriels ICSNPP, ou Malcolm.
 - Logs des engineering workstations (Sysmon + PowerShell logging quand l’OS le permet).
 - Logs des HMI et historian (quand ils existent et sont accessibles).
 - **Audit trails sur les PLC récents** (les PLC modernes permettent de logger les modifications de configuration).
@@ -113,9 +113,9 @@ Les opérateurs d’infrastructures critiques sont rarement isolés face aux men
 - **Partage de renseignement** : l’agence transmet des IoC, des TTP, des alertes sur des acteurs pertinents pour le secteur.
 - **Support à l’investigation** : en cas d’incident majeur, l’agence peut déployer des experts.
 - **Validation des dispositifs** : les qualifications (PASSI, PDIS, SecNumCloud en France) permettent aux opérateurs de faire confiance à des prestataires validés.
-- **Exercices nationaux** : les agences conduisent des exercices (Piranet en France, CyberStorm aux US) qui testent les OIV dans des scénarios réalistes.
+- **Exercices nationaux** : les agences conduisent des exercices (REMPAR et Piranet en France, Cyber Storm aux États-Unis) qui testent les OIV dans des scénarios réalistes.
 
-**Notification d’incidents** : NIS 2 impose des notifications sous 24h (early warning) et 72h (notification détaillée) pour les incidents significatifs. Ces notifications alimentent la vue d’ensemble nationale et permettent la coordination sur des campagnes qui touchent plusieurs acteurs.
+**Notification d’incidents** : NIS 2 impose des notifications sous 24h (early warning) , 72h (notification détaillée), puis un rapport final sous un mois pour les incidents significatifs. Ces notifications alimentent la vue d’ensemble nationale et permettent la coordination sur des campagnes qui touchent plusieurs acteurs.
 
 ## 23.6 ISAC sectoriels
 
@@ -127,16 +127,15 @@ Les **ISAC** (Information Sharing and Analysis Centers) sont des structures de p
 - **EE-ISAC** (European Energy ISAC) : énergie européenne.
 - **FS-ISAC** (Financial Services ISAC) : finance, global.
 - **H-ISAC** (Health ISAC) : santé.
-- **IT-ISAC** : IT et télécom.
-- **ICT-ISAC** : ICT européen.
+- **IT-ISAC** : technologies de l’information.
 - **Auto-ISAC** : automobile.
-- **Aviation ISAC**, **Maritime ISAC**, etc.
+- **Aviation ISAC**, **OT-ISAC**, **EM-ISAC** (secours, UE), etc.
 
-**En France** : **InterCERT France** (coordonne les CERT privés), **CLUSIF**, et plusieurs groupements sectoriels.
+**En France** : **InterCERT France** (réseau de CERT publics et privés), les **CSIRT régionaux**, et des CERT sectoriels : CERT Santé, M-CERT (maritime), CERT Aviation. Une petite structure touchée peut commencer par le **17Cyber**.
 
 **Utilité** : partage rapide d’IoC et de TTP entre acteurs du même secteur, benchmarking des pratiques, exercices sectoriels, dialogue avec les autorités. Un opérateur qui voit une TTP inhabituelle peut la partager avec ses pairs du secteur et découvrir que cinq autres ont vu la même — ce qui change l’interprétation (attaque sectorielle ciblée plutôt qu’incident isolé).
 
-**Règles de partage** : utilisation du **TLP** (Traffic Light Protocol) pour calibrer la diffusion (RED, AMBER, GREEN, CLEAR). Anonymisation des victimes quand nécessaire.
+**Règles de partage** : utilisation du **TLP** (Traffic Light Protocol) pour calibrer la diffusion (RED, AMBER+STRICT, AMBER, GREEN, CLEAR). Anonymisation des victimes quand nécessaire.
 
 ## 23.7 Exercices cyber-OT
 
@@ -151,7 +150,7 @@ Les exercices sont la méthode principale pour **tester la résilience réelle**
 **Exercices nationaux / européens** :
 
 - **Cyber Europe** (ENISA, tous les 2 ans) : exercice paneuropéen sur des scénarios cyber majeurs.
-- **Piranet** (France, ANSSI) : exercice national de crise cyber.
+- **Piranet** (France, piloté par le SGDSN avec l’ANSSI) : plan et exercice national. **REMPAR** : exercice de masse ouvert aux entreprises et collectivités.
 - **CyberStorm** (US, CISA) : équivalent américain.
 - **Locked Shields** (CCDCOE OTAN, Tallinn) : exercice technique de red/blue team au niveau OTAN.
 
@@ -183,8 +182,21 @@ Pour le **RSSI** (Responsable de la Sécurité des Systèmes d’Information) d�
 
 **Intégrer la menace dans la gestion des risques** : la probabilité d’un pré-positionnement par un acteur étatique doit être intégrée dans les évaluations de risque, pas seulement le risque ransomware ou le risque data breach.
 
-**Accepter l’incertitude** : face à des acteurs comme Volt Typhoon ou Sandworm, le RSSI doit accepter qu’il ne sera jamais totalement invulnérable. L’objectif réaliste : rendre la détection rapide et l’éradication efficace, pas viser l’invulnérabilité.
+**Accepter l’incertitude** : face à ces acteurs, l’invulnérabilité n’existe pas. L’objectif réaliste : détecter vite, éradiquer proprement et **continuer à fournir le service** sans informatique pendant quelques jours.
 
 **Collaborer activement** : échanger avec l’ISAC sectoriel, participer aux exercices nationaux, contribuer à la sensibilisation communautaire. La sécurité des infrastructures critiques est un **bien commun** — un incident qui touche un opérateur peut affecter tous les autres via le partage d’information.
+
+**Dix vérifications concrètes, sans gros budget**
+
+1. Chercher ses propres adresses et ses prestataires dans un moteur comme Shodan ou Censys.
+2. Lister les liaisons 4G/5G et les accès de télémaintenance ; couper ceux qui ne servent plus.
+3. Changer les mots de passe d’usine, y compris sur les relais, convertisseurs série et FTP.
+4. Vérifier que deux sites ne partagent pas le même compte d’administration.
+5. Imposer la MFA sur chaque VPN, sans compte local d’exception.
+6. Exporter les journaux des pare-feu et des contrôleurs de domaine hors du réseau.
+7. Garder hors ligne les projets d’automates, les configurations et les micrologiciels d’origine.
+8. Laisser les clés physiques sur RUN.
+9. Isoler les consoles de serveurs (iDRAC, iLO, KVM) et l’hyperviseur.
+10. Répéter une fois par an la conduite manuelle, avec les équipes de nuit et de week-end.
 
 -----

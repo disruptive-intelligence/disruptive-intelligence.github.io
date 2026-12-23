@@ -19,10 +19,10 @@ Le **SVR** (Service de renseignement extérieur) conduit l'espionnage stratégiq
 
 Le **GRU** (Direction du renseignement militaire) conduit les opérations militaires cyber, le sabotage, et l'influence. Plus agressif et plus bruyant que le SVR. Trois unités identifiées : **Unit 26165** (APT28 / Fancy Bear — espionnage militaire et politique + influence), **Unit 74455** (Sandworm — opérations destructrices, sabotage OT/ICS, supply chain), et **Unit 29155** (identifiée en 2024 — WhisperGate, opérations déstabilisatrices en Ukraine).
 
-Le **FSB** (Service fédéral de sécurité) conduit la sécurité intérieure, le contre-espionnage, et la surveillance des voisins proches. **Centre 16** : Turla / Snake — espionnage long terme ultra-sophistiqué contre des cibles gouvernementales. **Centre 18** : Gamaredon — ciblage massif de l'Ukraine avec un volume élevé et une sophistication moindre.
+Le **FSB** (Service fédéral de sécurité) conduit la sécurité intérieure, le contre-espionnage, et la surveillance des voisins proches. **Centre 16** : Turla / Snake (espionnage long terme) et Static Tundra / Berserk Bear (énergie, équipements réseau). **Centre 18** : Gamaredon (Ukraine, en volume) et Star Blizzard / COLDRIVER (élus, experts, ONG).
 
 ## 5.3 L'écosystème cybercriminel comme zone grise
 
-Les groupes ransomware russophones (LockBit, Conti, BlackBasta) opèrent sous une tolérance tacite de l'État tant qu'ils ne ciblent pas la CEI (Communauté des États Indépendants). La frontière entre tolérance et connivence est floue : certains opérateurs RaaS ont des liens documentés avec les services. Cette zone grise complique l'attribution (un ransomware qui touche un secteur stratégique est-il du cybercrime ou un acte étatique déguisé ?).
+Les groupes ransomware russophones (Qilin, Akira, Play et LockBit ; Conti et Black Basta hier) opèrent sous une tolérance tacite de l'État tant qu'ils ne ciblent pas la CEI (Communauté des États Indépendants). La frontière entre tolérance et connivence est floue : certains opérateurs RaaS ont des liens documentés avec les services. Cette zone grise complique l'attribution (un ransomware qui touche un secteur stratégique est-il du cybercrime ou un acte étatique déguisé ?).
 
 ---

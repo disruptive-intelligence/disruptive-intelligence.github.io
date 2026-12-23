@@ -23,8 +23,9 @@ Cette annexe consolide les ressources essentielles pour un analyste CTI/SOC trav
 - **ANSSI Panorama de la cybermenace** : publication annuelle ANSSI, perspective française.
 - **NCSC Annual Review** (UK) : publication annuelle NCSC.
 - **CISA Year in Review** : publication annuelle CISA.
-- **Kaspersky APT Reports** : rapports trimestriels et ad hoc.
-- **ESET Threat Report** : publication biannuelle, forte visibilité Europe centrale/orientale.
+- **Kaspersky** : rapports de recherche, utiles aussi pour voir des opérations peu décrites ailleurs. Éditeur russe, à lire avec ce contexte.
+- **ESET APT Activity Report** : deux fois par an, forte visibilité Europe centrale et orientale.
+- **CERT-EU Threat Landscape Report** : vision des institutions européennes.
 - **Europol IOCTA** — Internet Organised Crime Threat Assessment, publication annuelle. Focus cybercrime mais avec zones de chevauchement APT.
 - **Recorded Future Annual Report** : publication annuelle.
 - **Unit 42 (Palo Alto) Incident Response Report** : publication annuelle, données IR.
@@ -49,10 +50,10 @@ Cette annexe consolide les ressources essentielles pour un analyste CTI/SOC trav
 
 **SANS Institute** (gold standard) :
 
-- **FOR578 — Cyber Threat Intelligence** : formation de référence CTI. Enseignants majeurs du domaine (Rebekah Brown, Scott Roberts, Ryan Fetterman). Certification **GCTI**.
+- **FOR578 — Cyber Threat Intelligence** : formation de référence CTI. Payante et chère. Certification **GCTI**.
 - **FOR508 — Advanced Incident Response, Threat Hunting, and Digital Forensics**. Certification **GCFA**.
 - **FOR572 — Advanced Network Forensics: Threat Hunting, Analysis, and Incident Response**. Certification **GNFA**.
-- **ICS515 — ICS Active Defense and Incident Response** : formation phare OT. Enseignants Dragos (Robert M. Lee). Certification **GRID**.
+- **ICS515 — ICS Active Defense and Incident Response** : formation phare OT. Conçue par Robert M. Lee (Dragos). Certification **GRID**.
 - **ICS456 — Essentials for NERC Critical Infrastructure Protection** : focus réglementaire NERC CIP (US électricité).
 - **FOR528 — Ransomware and Cyber Extortion for Incident Responders**.
 - **FOR608 — Enterprise-Class Incident Response & Threat Hunting**.
@@ -75,7 +76,7 @@ Cette annexe consolide les ressources essentielles pour un analyste CTI/SOC trav
 
 - **CISSP** (Certified Information Systems Security Professional) — management sécurité.
 - **CCSP** (Certified Cloud Security Professional).
-- **CCFP** (Certified Cyber Forensics Professional).
+- **SSCP** (Systems Security Certified Practitioner), plus accessible. La CCFP est retirée.
 
 **ISACA** :
 
@@ -95,7 +96,8 @@ Cette annexe consolide les ressources essentielles pour un analyste CTI/SOC trav
 - **Télécom Paris / Télécom SudParis / INSA** : masters spécialisés.
 - **Centrale-Supélec** : formation continue et formations initiales.
 - **ESIEA, EPITA, EPITECH** : formations ingénieur avec spécialisations cyber.
-- **EC-Conseil** : formations ANSSI orientées.
+- **CFSSI** (ANSSI) : formations pour les agents publics ; **SecNumacadémie** : cours en ligne gratuit.
+- Label **SecNumedu** : liste ANSSI des formations supérieures reconnues.
 
 #### H.3 Bases de données et plateformes techniques
 
@@ -121,10 +123,10 @@ Cette annexe consolide les ressources essentielles pour un analyste CTI/SOC trav
 
 **Intelligence / reconnaissance** :
 
-- **Shodan** : shodan.io — recherche appliances exposées Internet.
+- **Shodan** : shodan.io — recherche d’équipements exposés. Utile d’abord pour **se chercher soi-même**.
 - **Censys** : censys.io — concurrent de Shodan.
 - **ZoomEye** : zoomeye.org — équivalent chinois.
-- **FOFA, Quake** : équivalents chinois.
+- **FOFA, Quake** : équivalents chinois. FOFA apparaît dans la reconnaissance iranienne contre la France en 2026.
 - **GreyNoise** : greynoise.io — caractérisation du bruit Internet vs activité ciblée.
 - **AlienVault OTX** : otx.alienvault.com — partage communautaire.
 - **URLhaus** : urlhaus.abuse.ch — URLs malveillantes.
@@ -142,7 +144,7 @@ Cette annexe consolide les ressources essentielles pour un analyste CTI/SOC trav
 
 - **CISA KEV** : cisa.gov/known-exploited-vulnerabilities-catalog.
 - **NVD** : nvd.nist.gov — National Vulnerability Database US.
-- **MITRE CVE** : cve.mitre.org.
+- **CVE** : cve.org ; base européenne **EUVD** : euvd.enisa.europa.eu.
 - **First EPSS** : first.org/epss — scoring prédictif d’exploitation.
 - **Patch Tuesday trackers** (divers) : consolidation des patches Microsoft.
 
@@ -178,7 +180,7 @@ Cette annexe consolide les ressources essentielles pour un analyste CTI/SOC trav
 
 **Blogs techniques profonds** :
 
-- **Harel Fortinet** / **Securelist** : analyses malware approfondies.
+- **The Citizen Lab**, **Amnesty Security Lab** : analyses techniques de logiciels espions.
 - **Didier Stevens** : didierstevens.com — outils et analyses malware.
 - **Objective-See** (Patrick Wardle) : objective-see.org — sécurité macOS.
 - **SpecterOps** : posts.specterops.io — red team/AD.
@@ -188,9 +190,9 @@ Cette annexe consolide les ressources essentielles pour un analyste CTI/SOC trav
 
 **Newsletters** :
 
-- **Risky.Biz** (Patrick Gray) : riskybiz.media — podcast et newsletter, référence industrie.
+- **Risky.Biz** (Patrick Gray) : risky.biz — podcast et newsletter, référence industrie.
 - **The CyberWire** : thecyberwire.com — newsletter quotidienne.
-- **This Week in Security** : Matt Tait (@pwnallthethings).
+- **This Week in Security** (Zack Whittaker) : this.weekinsecurity.com.
 - **TLDR Sec** (Clint Gibler) : tldrsec.com.
 - **Return on Security** (Mike Privette) : returnonsecurity.com.
 
@@ -199,7 +201,6 @@ Cette annexe consolide les ressources essentielles pour un analyste CTI/SOC trav
 - **Risky.Biz** — Patrick Gray.
 - **Darknet Diaries** (Jack Rhysider) : darknetdiaries.com — histoires cyber racontées.
 - **SANS Internet Stormcast**.
-- **Cyber Weekly**.
 - **Hacking Humans** (CyberWire).
 - **NoLimitSecu** (français).
 - **Le Comptoir Sécu** (français).
@@ -210,65 +211,67 @@ Cette annexe consolide les ressources essentielles pour un analyste CTI/SOC trav
 
 - **Black Hat USA** (Las Vegas, août) — conférence industrielle majeure, briefings techniques.
 - **DEF CON** (Las Vegas, août) — conférence hacker historique.
-- **RSA Conference** (San Francisco, avril-mai) — plus grande conférence cyber mondiale.
+- **RSAC** (San Francisco, printemps) — plus grande conférence cyber mondiale.
 - **Black Hat Europe** (Londres, décembre).
 - **Black Hat Asia** (Singapour).
 - **FIRST Annual Conference** : conférence du Forum of Incident Response and Security Teams.
 - **Virus Bulletin (VB)** : conférence AV/CTI.
 - **CyCon** : conférence CCDCOE OTAN, Tallinn. Focus cyber et droit international.
 - **REcon** (Montréal) : reverse engineering.
-- **ShmooCon** (Washington).
-- **Kaspersky SAS (Security Analyst Summit)** : conférence CTI annuelle.
+- **Kaspersky SAS (Security Analyst Summit)** : conférence CTI.
+- **CYBERWARCON** (Washington, novembre) : la plus centrée sur les acteurs étatiques.
+- **SLEUTHCON** (Arlington) : cybercriminalité.
 
 **Européennes / francophones** :
 
 - **SSTIC** (Rennes, juin) : Symposium sur la sécurité des technologies de l’information et des communications. Conférence francophone de référence.
-- **FIC** (Lille, puis Marseille, janvier) : Forum International de la Cybersécurité. Dimension institutionnelle forte.
-- **Botconf** (Strasbourg/autres, annuel) : focus botnets et malware.
-- **NoLimitSecu Days**.
-- **ECRIME** (Amsterdam).
+- **Forum INCYBER** (Lille, ex-FIC) : dimension institutionnelle forte.
+- **Botconf** (ville différente chaque année) : focus botnets et malware.
+- **CoRI&IN** (Lille) : réponse à incident et investigation numérique.
+- **leHACK** (Paris).
 - **Troopers** (Heidelberg, Allemagne).
 - **hack.lu** (Luxembourg).
-- **NDSS** (Network and Distributed System Security) : conférence académique USENIX.
+- **NDSS** (Network and Distributed System Security) : conférence académique de l’Internet Society.
 - **USENIX Security** : conférence académique.
 - **Hardwear.io** (La Haye) : hardware security.
 
 **Conférences OT spécialisées** :
 
-- **S4** (Miami, janvier) : conférence OT sécurité la plus prestigieuse.
+- **S4** (Floride, début d’année) : conférence de référence en sécurité industrielle.
 - **SANS ICS Summit** (Orlando).
-- **Dragos ICS Cybersecurity Conference**.
+- **DISC** (Dragos).
 
 **Conférences étatiques / agences** :
 
-- **CSS** (Cyber Security Summit) : événements ANSSI.
-- **NCSC One** (UK).
+- **REMPAR** (ANSSI et partenaires) : exercice de crise ouvert à de nombreuses organisations.
+- **CYBERUK** (NCSC, Royaume-Uni).
+- **ONE Conference** (Pays-Bas).
 - **RSA Conference Government Track** (US).
 
 #### H.6 OSINT sur APT — sources à cultiver
 
-**Comptes Twitter/X / Mastodon à suivre** (sélection) :
+**Comptes à suivre** (sélection ; beaucoup ont migré vers Mastodon ou Bluesky, et des comptes imitateurs existent : partir du site officiel) :
 
 Vendors et chercheurs réputés :
 
-- @TrailofBits, @juanandres_gs, @cyb3rops (Florian Roth), @malwrhunterteam, @vxunderground, @MalwareTechBlog, @bryankb, @wdormann, @gossithedog, @taosecurity (Richard Bejtlich), @jeffreycarr, @MalwareJake, @2sec4u.
+- Florian Roth (@cyb3rops), Juan Andrés Guerrero-Saade (@juanandres_gs), @malwrhunterteam, @vxunderground, Kevin Beaumont, Will Dormann, Richard Bejtlich.
 
 Agences et officiels :
 
-- @CISAgov, @NCSC, @ANSSI_FR, @BSI_Bund, @ENISA_EU, @FBI_CYBER, @ODNIgov, @CERT_UA, @WarOnTheRocks.
+- CISA, NCSC, ANSSI, BSI, ENISA, CERT-UA, CERT Polska, NÚKIB (Tchéquie).
 
 Journalistes :
 
-- @briankrebs, @lorenzofb, @binaryflash (Kim Zetter), @patrickwardle, @bing_chris, @josephmenn.
+- Brian Krebs, Kim Zetter, Lorenzo Franceschi-Bicchierai, Joseph Menn, Andy Greenberg, Dina Temple-Raston.
 
 Acteurs spécialisés :
 
-- @DragosInc, @mandiant, @CrowdStrike, @Kaspersky, @ESETresearch, @Unit42_Intel, @MsftSecIntel, @citizenlab, @Telecomix, @Recorded_Future.
+- Dragos, Mandiant, CrowdStrike, ESET Research, Unit 42, Microsoft Threat Intelligence, Citizen Lab, Sekoia, HarfangLab, Synacktiv.
 
 **Listes et agrégateurs** :
 
 - **Twitter/X lists** sur CTI, APT, threat intelligence par des curateurs reconnus.
-- **Mastodon instances** : infosec.exchange (plus focus technique), social.cyber.gay.
+- **Mastodon instances** : infosec.exchange.
 - **LinkedIn** : pour les publications plus institutionnelles et les annonces corporatives.
 
 **Plateformes de partage structuré** :
@@ -276,14 +279,15 @@ Acteurs spécialisés :
 - **CTI league** (formée en 2020) : volontaires COVID, a montré la puissance du partage.
 - **InfoSec Handlers Diary** (SANS ISC).
 - **Exploit-db.com** : exploits publiés.
-- **0day.today** : marketplace (usage à considérer avec prudence).
 
 **Rapports gouvernementaux publics** :
 
 - **US CISA advisories** : cisa.gov/news-events/cybersecurity-advisories.
+- **IC3** : ic3.gov/CSA et ic3.gov/PSA (avis du FBI).
+- **CERT Polska** : cert.pl/en ; son rapport sur l’énergie est un modèle de transparence.
 - **NSA Cybersecurity Advisories** : nsa.gov/Press-Room/Cybersecurity-Advisories-Guidance.
 - **UK NCSC advisories** : ncsc.gov.uk/section/advice-guidance/all-topics.
-- **CERT-FR** : cert.ssi.gouv.fr.
+- **CERT-FR** : cert.cyber.gouv.fr/cti.
 - **BSI** : bsi.bund.de.
 - **CCCS Canada** : cyber.gc.ca.
 - **ACSC Australia** : cyber.gov.au.
@@ -308,14 +312,18 @@ Acteurs spécialisés :
 - *Countdown to Zero Day* — Kim Zetter. Stuxnet.
 - *Cult of the Dead Cow* — Joseph Menn. Histoire du hacking et des enjeux politiques.
 - *Active Measures* — Thomas Rid. Histoire de la désinformation.
+- *Tracers in the Dark* — Andy Greenberg. Traçage des crypto-actifs.
+- *The Lazarus Heist* — Geoff White. Corée du Nord, de Sony au Bangladesh.
+- *The Hacker and the State* — Ben Buchanan. Le cyber comme outil de rivalité entre États.
 
 **CTI et analyse** :
 
 - *Intelligence-Driven Incident Response* — Scott Roberts & Rebekah Brown.
-- *The Cuckoo’s Egg* — Cliff Stoll. Premier cas d’APT documenté (1989), encore pertinent.
+- *The Cuckoo’s Egg* — Cliff Stoll. L’enquête de 1986-1987 sur des intrusions vendues au KGB, encore pertinente.
 - *Practical Threat Intelligence and Data-Driven Threat Hunting* — Valentina Palacín.
 - *Threat Intelligence and Me* — Robert M. Lee (accessible).
 - *The Threat Intelligence Handbook* — Recorded Future.
+- *Attribution of Advanced Persistent Threats* — Timo Steffens. **Le** livre sur l’attribution.
 
 **Analyse et méthodes** :
 
@@ -339,7 +347,7 @@ Acteurs spécialisés :
 
 - *La cyberdéfense : politique de l’espace numérique* — Stéphane Taillat, Amaël Cattaruzza, Didier Danet.
 - *Cyberattaque et cyberdéfense* — Daniel Ventre.
-- *La guerre cognitive* — François-Bernard Huyghe.
+- *L’art de la guerre idéologique* — François-Bernard Huyghe.
 
 -----
 

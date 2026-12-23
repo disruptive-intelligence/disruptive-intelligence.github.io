@@ -67,7 +67,7 @@ Les protocoles industriels transportent les commandes et les mesures entre les c
 
 **IEC 60870-5-104 (IEC 104)** : protocole de télécontrôle standardisé en Europe pour le secteur électrique (équivalent européen de DNP3). Transport sur TCP/IP. **Utilisé par Industroyer** pour commander directement les disjoncteurs et produire le blackout de Kiev 2016. Pas d’authentification native.
 
-**IEC 61850** : standard plus récent pour les sous-stations électriques, orienté objet et utilisant Ethernet. Inclut **GOOSE** (Generic Object Oriented Substation Event) pour les communications rapides entre équipements de protection, et **SMV** (Sampled Measured Values) pour la télémétrie. Utilisé également par Industroyer. Sécurité améliorée par rapport aux protocoles plus anciens mais déploiement sécurisé inégal.
+**IEC 61850** : standard plus récent pour les sous-stations électriques, orienté objet et utilisant Ethernet. Inclut **GOOSE** (Generic Object Oriented Substation Event) pour les communications rapides entre équipements de protection, et **SV** (*Sampled Values*) pour les mesures. Utilisé également par Industroyer. Sécurité améliorée par rapport aux protocoles plus anciens mais déploiement sécurisé inégal.
 
 **OPC DA** (OLE for Process Control Data Access) : protocole Windows (basé sur DCOM) pour l’intégration SCADA/DCS, historiquement très utilisé mais considéré comme obsolète. Sécurité faible, dépendance Windows. Utilisé par Industroyer également.
 
@@ -85,13 +85,13 @@ Les protocoles industriels transportent les commandes et les mesures entre les c
 
 Reprenons le point central : la plupart des protocoles OT n’exigent **aucune authentification** pour émettre des commandes. Cette caractéristique a des conséquences directes sur la nature des attaques OT.
 
-**Implication n°1 — Accès au réseau = capacité d’action** : si un attaquant pénètre le segment OT, il peut directement commander des équipements. Pas besoin de compromettre des credentials additionnels — la seule question est de connaître la carte du réseau et les adresses des équipements.
+**Implication n°1 — Accès au réseau = capacité d’action** : si un attaquant pénètre le segment OT, il peut directement commander des équipements. Encore faut-il **comprendre le procédé** : écrire au hasard provoque plus souvent une panne qu’un sabotage maîtrisé.
 
 **Implication n°2 — Pas de trace forte** : sans authentification, il n’y a pas de log fiable de « qui a envoyé telle commande ». Les investigations post-incident doivent s’appuyer sur des corrélations réseau (quelle IP source, quelle timing), pas sur des logs applicatifs.
 
 **Implication n°3 — Les mitigations sont réseau** : l’ensemble de la sécurité OT dépend massivement de la segmentation (qui peut parler à qui), de la surveillance (qui parle en temps réel), et du durcissement des points de passage (engineering workstations, jump hosts).
 
-**Implication n°4 — Les équipements eux-mêmes ne se défendent pas** : un PLC qui reçoit une commande Modbus « écrire valeur 100 dans registre 40001 » l’exécute, quelle que soit la source. Il n’y a pas d’équivalent d’un antivirus ou d’un EDR sur un PLC historique. Les PLC récents commencent à intégrer des fonctions de sécurité, mais le parc déployé reste largement vulnérable.
+**Implication n°4 — Les équipements eux-mêmes ne se défendent pas** : un PLC qui reçoit une commande Modbus « écrire valeur 100 dans registre 40001 » l’exécute, quelle que soit la source. Il n’y a pas d’équivalent d’un antivirus ou d’un EDR sur un PLC historique. Les PLC récents intègrent des protections (mot de passe, projets signés, contrôle d’accès), souvent laissées désactivées. Sur beaucoup d’automates, une **clé physique** RUN/REMOTE/PROGRAM interdit la reprogrammation à distance : la laisser sur RUN est gratuit et efficace.
 
 ## 20.5 Convergence IT/OT : causes, avantages, risques
 
@@ -111,11 +111,12 @@ La **convergence IT/OT** est la tendance structurelle des dernières décennies 
 
 **Exemples de chemins exploités** :
 
-- **Engineering workstation à double connexion** : ordinateur d’ingénieur connecté simultanément au réseau IT (pour emails, mises à jour) et au réseau OT (pour programmer les PLC). Compromis côté IT, il devient un pivot vers l’OT. C’est le chemin utilisé dans BLACKOUT et dans beaucoup de compromissions OT réelles.
+- **Engineering workstation à double connexion** : ordinateur d’ingénieur connecté simultanément au réseau IT (pour emails, mises à jour) et au réseau OT (pour programmer les PLC). Compromis côté IT, il devient un pivot vers l’OT. C’est le chemin utilisé dans BLACKOUT.
 - **Jump hosts / bastions** : serveurs de rebond entre IT et OT. S’ils sont durcis, ils peuvent être un point de contrôle ; mal configurés, ils sont un chemin direct.
 - **Prestataires distants via VPN** : éditeurs de logiciels, intégrateurs, mainteneurs — accès VPN qui contourne la segmentation normale.
 - **Supply chain logicielle** : les mises à jour d’applications historian ou HMI peuvent porter du malware (cas de M.E.Doc pour NotPetya — même si M.E.Doc n’était pas strictement OT, le pattern s’applique).
 - **Ports USB** : les ingénieurs utilisent des USB pour transférer des configurations, des logs, des mises à jour. Un USB infecté peut franchir la segmentation physique.
+- **Équipement exposé directement sur Internet** : routeur 4G/5G, automate, écran d’exploitation, contrôleur de froid. C’est le chemin des attaques de 2023-2026 les plus fréquentes, et il ne passe **pas** par l’IT. Il échappe donc à toute la surveillance bureautique.
 
 **Recommandation générale** : la convergence étant une réalité irréversible, la sécurité doit être **pensée autour des chemins d’exposition**, pas uniquement autour d’une séparation stricte qui n’existe que partiellement dans la pratique.
 
@@ -128,7 +129,7 @@ Une spécificité majeure de l’environnement OT : la **longévité extrême de
 - **Pas de patching** : les équipements anciens ne reçoivent plus de mises à jour de sécurité. Les vulnérabilités connues ne sont pas corrigées. Et même quand des patches existent, l’appliquer nécessite souvent un arrêt du processus industriel — opération coûteuse, risquée, et rarement réalisée.
 - **OS obsolètes** : les HMI et engineering workstations tournent souvent sur Windows XP, Windows 7, Windows Server 2003 ou 2008 — systèmes non-supportés qui restent en production parce que les applications industrielles ne sont pas certifiées sur les versions récentes.
 - **Pas d’EDR** : les PLC et équipements de terrain ne supportent pas d’agents EDR. Les engineering workstations sur Windows obsolète ne peuvent souvent pas accueillir d’EDR moderne non plus. La détection repose entièrement sur le réseau et les comportements observables en amont.
-- **Contraintes temps réel** : les équipements OT ont des contraintes temps réel qui ne tolèrent aucune latence additionnelle. Un EDR qui ralentit un HMI de 50 ms peut déstabiliser la supervision. Cette contrainte limite les options de défense.
+- **Contraintes temps réel** : les équipements OT ont des contraintes temps réel qui ne tolèrent aucune latence additionnelle. Un agent se teste donc avec l’éditeur du système avant déploiement. L’exclure par principe serait une erreur : en Pologne, fin 2025, c’est un EDR côté serveurs et postes qui a arrêté l’effaceur (21.8).
 
 **Approches modernes** :
 
@@ -138,7 +139,7 @@ Une spécificité majeure de l’environnement OT : la **longévité extrême de
 
 ## 20.7 Le modèle d’attaque OT classique
 
-L’attaque OT typique suit une séquence prévisible. La connaître permet d’anticiper où placer les détections.
+L’attaque OT **sophistiquée** suit une séquence assez stable. Les attaques opportunistes contre des équipements exposés sautent les étapes 1 à 4. La connaître permet d’anticiper où placer les détections.
 
 **Étape 1 — Accès initial via IT** : phishing, exploitation edge, supply chain — les vecteurs sont ceux des APT IT classiques. Les attaquants accèdent au réseau bureautique (niveau 4 Purdue).
 
@@ -146,7 +147,7 @@ L’attaque OT typique suit une séquence prévisible. La connaître permet d’
 
 **Étape 3 — Identification du chemin vers l’OT** : recherche des engineering workstations, des jump hosts, des serveurs historian ayant des pieds dans les deux mondes. BloodHound peut révéler ces chemins.
 
-**Étape 4 — Pivot vers l’OT** : compromission d’un engineering workstation ou d’un jump host, utilisation pour pénétrer le segment OT. **Cette étape est le point de rupture** — avant, l’attaquant est dans un environnement IT classique ; après, il est dans un environnement où les défenses classiques ne fonctionnent plus.
+**Étape 4 — Pivot vers l’OT** : compromission d’un engineering workstation ou d’un jump host, utilisation pour pénétrer le segment OT. **Cette étape est le point de rupture** — avant, l’attaquant est dans un environnement IT classique ; après, les outils habituels voient beaucoup moins.
 
 **Étape 5 — Reconnaissance OT** : identification des équipements présents (PLC, HMI, RTU, SIS), identification des protocoles utilisés, cartographie du processus industriel. **Cette phase est typiquement longue — semaines à mois** — car l’attaquant doit comprendre ce qu’il peut faire. Un PLC Siemens S7 dans une raffinerie contrôle un processus spécifique ; modifier ses paramètres a des effets spécifiques. L’attaquant doit apprendre le processus.
 
@@ -155,6 +156,18 @@ L’attaque OT typique suit une séquence prévisible. La connaître permet d’
 **Étape 7 — Déclenchement** : envoi des commandes malveillantes. Peut être : manipulation directe des automates (Industroyer), modification de la logique de contrôle (Stuxnet), désactivation des SIS (Triton), simple coupure par ouverture de disjoncteurs (Ukraine 2015).
 
 **Durée totale** : de l’accès initial au déclenchement, une opération OT sophistiquée prend **plusieurs mois à plusieurs années**. Cette longue phase de préparation est la raison pour laquelle la détection précoce dans la phase IT est critique — intervenir avant que l’attaquant n’atteigne l’OT est bien plus facile que de contenir une fois le pivot effectué.
+
+**Le vocabulaire commun** : *MITRE ATT&CK for ICS* complète la matrice d’entreprise avec des techniques propres (`T08xx`, et `T16xx` depuis la refonte de 2026). Les plus utiles à connaître :
+
+| Technique | Sens | Exemple |
+|---|---|---|
+| T0883 Internet Accessible Device | Équipement joignable depuis Internet | Unitronics, froid commercial |
+| T1694.001 Default Credentials | Mot de passe d’usine | Pologne 2025 |
+| T1692.001 Command Message | Commande valide, émetteur illégitime | Industroyer, FrostyGoop |
+| T0836 Modify Parameter | Consigne modifiée | Dégivrage des supermarchés |
+| T1693.001 System Firmware | Micrologiciel remplacé ou corrompu | Ukraine 2015, Pologne 2025 |
+| T0832 Manipulation of View | L’écran ment à l’opérateur | Stuxnet |
+| T0880 Loss of Safety | Sécurité de procédé neutralisée | Triton |
 
 ## 20.8 Visibilité OT : passive monitoring
 
@@ -165,7 +178,7 @@ La défense OT repose largement sur la **visibilité** des communications dans l
 **Vendors majeurs** :
 
 - **Claroty** : plateforme OT orientée asset discovery, threat detection, risk management.
-- **Dragos** : spécialisé sur les grandes infrastructures industrielles (énergie, eau, pétrole/gaz). Équipe de threat intelligence OT reconnue (Sergio Caltagirone, Joe Slowik historiquement).
+- **Dragos** : spécialisé sur les grandes infrastructures industrielles (énergie, eau, pétrole/gaz). Équipe de threat intelligence OT reconnue, avec un rapport annuel gratuit.
 - **Nozomi Networks** : plateforme polyvalente.
 - **Tenable OT Security** (ex Indegy) : couvert par l’acquisition Tenable.
 - **Cisco Cyber Vision** : solution Cisco intégrée.
@@ -178,7 +191,7 @@ Ces outils fournissent :
 - **Anomaly detection** : détection des communications atypiques (nouveau flux, commandes inhabituelles).
 - **Threat intelligence OT** : détection des TTP documentées (patterns d’Industroyer, de Triton, etc.).
 
-**Leçon opérationnelle** : une organisation qui n’a pas de visibilité OT **ne peut pas détecter** une compromission OT sophistiquée avant qu’elle ne produise un effet physique. Investir dans la visibilité OT est la première étape de la maturité.
+**Leçon opérationnelle** : sans visibilité OT, une compromission sophistiquée risque de n’apparaître qu’avec son effet physique. Mais un capteur coûteux ne remplace pas les trois premières mesures : retirer les équipements d’Internet, changer les mots de passe d’usine, tester la reprise manuelle.
 
 ## 20.9 La protection des SIS : l’enjeu ultime
 
@@ -190,15 +203,16 @@ Les **SIS** (Safety Instrumented Systems) méritent une attention particulière 
 
 **La menace ultime — désactiver les SIS** : si un attaquant **désactive les SIS AVANT de provoquer une condition dangereuse**, il neutralise l’ultime filet de sécurité. L’installation peut alors atteindre des conditions qui, sans SIS fonctionnel, causent des dommages physiques catastrophiques — explosion, fuite toxique, accident grave.
 
-**C’est ce qu’a tenté Triton/TRISIS** (Arabie Saoudite 2017, Ch.21) contre les Triconex Schneider d’une usine pétrochimique. L’attaque a échoué — mais par chance (un arrêt de sécurité non anticipé a révélé l’intrusion). Si elle avait réussi, le scénario envisageable incluait potentiellement une explosion majeure avec pertes humaines.
+**C’est ce qu’a tenté Triton/TRISIS** (Arabie Saoudite 2017, Ch.21) contre les Triconex Schneider d’une usine pétrochimique. L’attaque a échoué — mais par chance (un arrêt de sécurité non anticipé a révélé l’intrusion). Le but final des attaquants reste inconnu, mais une sécurité désactivée ouvrait la voie à un accident mortel.
 
 **Protection des SIS** :
 
-- **Isolation physique absolue** : idéalement, les SIS ne devraient avoir aucune connexion réseau à quoi que ce soit d’autre. Le strict minimum opérationnel (logs, maintenance) doit être géré via des postes dédiés air-gappés.
+- **Isolation** : idéalement aucune connexion réseau permanente ; maintenance depuis un poste dédié, jamais utilisé ailleurs.
+- **Clé physique** : la laisser hors de la position « programme ». Dans l’affaire Triton, elle y était restée, ce qui a rendu la reprogrammation à distance possible.
 - **Air gap** : séparation physique totale entre SIS et autres réseaux, y compris les autres segments OT. Si impossible, diodes unidirectionnelles (hardware qui permet le flux dans un seul sens).
 - **Credentials séparés** : les ingénieurs SIS ont des comptes distincts de ceux du contrôle opérationnel.
 - **Audits réguliers** : vérification de l’intégrité des programmes SIS.
 
-La protection des SIS n’est pas un « nice to have » — elle est l’enjeu le plus critique de la cybersécurité industrielle, celui où un échec produit des morts.
+La protection des SIS n’est pas un « nice to have » — elle est l’enjeu le plus critique de la cybersécurité industrielle, celui où un échec peut tuer.
 
 -----

@@ -23,6 +23,6 @@ Depuis le sommet OTAN de Varsovie (2016), le cyberespace est reconnu comme le 5�
 
 ## 4.4 Point fondamental : le cyber est un instrument universel
 
-Les cyberopérations ne sont pas l'apanage d'un bloc. Tous les États dotés les utilisent — avec des doctrines, des cadres juridiques, des niveaux de publicité et des finalités différentes. La Russie fait de la guerre hybride et du destructif. La Chine fait de l'espionnage massif et du pré-positionnement. La DPRK vole des cryptomonnaies. L'Iran cible la région et les dissidents. Les États-Unis pratiquent le defend forward et le law enforcement. Israël fait de la préemption. Le Royaume-Uni fait de la disruption coordonnée. Comprendre ces différences doctrinales est une compétence analytique fondamentale — c'est l'objet des Parties II à V.
+Les cyberopérations ne sont pas l'apanage d'un bloc. Tous les États dotés les utilisent — avec des doctrines, des cadres juridiques, des niveaux de publicité et des finalités différentes. La Russie fait de la guerre hybride et du destructif. La Chine fait de l'espionnage massif et du pré-positionnement. La DPRK vole des cryptomonnaies et place de faux salariés. L'Iran cible la région et les dissidents. Les États-Unis pratiquent le defend forward et le law enforcement. Israël fait de la préemption. Le Royaume-Uni cherche l'effet sur la décision adverse. Comprendre ces différences doctrinales est une compétence analytique fondamentale — c'est l'objet des Parties II à V.
 
 ---

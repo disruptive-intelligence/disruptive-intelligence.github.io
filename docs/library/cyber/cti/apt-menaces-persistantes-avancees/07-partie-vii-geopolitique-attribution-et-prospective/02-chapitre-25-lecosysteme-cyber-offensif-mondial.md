@@ -13,13 +13,13 @@ up:
 
 Plusieurs centaines de groupes APT sont suivis publiquement. Ordres de grandeur (2026) :
 
-- **MITRE ATT&CK Groups** : ~160 groupes documentés publiquement.
-- **Malpedia** (Fraunhofer FKIE) : plusieurs centaines de familles de malware attribuées.
-- **CrowdStrike** : 230+ acteurs nommés suivis.
+- **MITRE ATT&CK Groups** : 182 groupes dans la version 20.1 (2026).
+- **Malpedia** (Fraunhofer FKIE) : plusieurs milliers de familles de logiciels malveillants et leurs acteurs associés.
+- **CrowdStrike** : 281 acteurs nommés dans son rapport 2026.
 - **Mandiant** : 300+ intrusion sets dans son périmètre interne.
 - **Microsoft Threat Intelligence** : 150+ threat actors nommés publiquement.
 
-Ces chiffres croissent chaque année. La concentration d’activité reste sur un noyau restreint d’acteurs de premier plan — la **loi de Pareto** s’applique largement : 20% des groupes produisent 80% de l’activité documentée.
+Ces chiffres ne s’additionnent pas : chaque éditeur découpe autrement, et un même groupe porte souvent cinq noms. Ils mesurent aussi ce que chacun **voit**. Le bilan 2025 du CERT-EU suit 174 acteurs, dont 37 % liés à la Chine, 32 % à la Russie, 11 % à la Corée du Nord et 7 % à l’Iran.
 
 ## 25.2 La prolifération des capacités
 
@@ -27,27 +27,29 @@ La **prolifération des capacités cyber offensives** est la tendance structurel
 
 **Frameworks C2 accessibles** :
 
-- **Cobalt Strike** : outil commercial de pentest, largement « cracké ». Utilisé par la grande majorité des APT et groupes ransomware depuis 2018-2020.
+- **Cobalt Strike** : outil commercial de pentest, largement « cracké ». Très répandu de 2018 à 2023 ; en recul depuis l’opération Morpheus (juin 2024) et les actions de son éditeur contre les copies.
 - **Brute Ratel C4** : concurrent commercial, également cracké.
 - **Sliver** (BishopFox, open source) : framework C2 open source, massivement adopté.
 - **Havoc** (open source) : framework récent en progression.
 - **Mythic** (open source) : plateforme C2 modulaire.
 - **Metasploit** : pentest framework classique.
+- **AdaptixC2** (open source) : adopté par des groupes criminels depuis 2025.
+- **ARTEX, Cairn, PentAGI** : la génération suivante, où des agents d’IA enchaînent eux-mêmes les étapes (Ch.27).
 
 Ces outils fournissent des capacités sophistiquées à des acteurs qui n’auraient pas les ressources pour les développer. Les TTP autrefois signature d’APT étatique deviennent accessibles à des acteurs moindres.
 
 **Marché de la surveillance privée (PSO)** : NSO, Intellexa, Candiru, Paragon — traités au Ch.15 et Ch.18. Des **dizaines d’États** peuvent désormais **acheter** ces capacités auprès de fournisseurs commerciaux.
 
-**Vulnerability brokers** : marchés légaux (Zerodium, Crowdfense) et gris. Prix d’un 0-day iOS full chain : plusieurs millions de dollars. Permettent à des acteurs de niveau intermédiaire d’acquérir des capacités.
+**Vulnerability brokers** : marchés légaux (Crowdfense, et Zerodium, qui a vidé son site en janvier 2025 sans explication) et gris, dont des acheteurs russes comme Operation Zero. Prix d’un 0-day iOS full chain : plusieurs millions de dollars. Permettent à des acteurs de niveau intermédiaire d’acquérir des capacités.
 
 **Leaks d’outils étatiques** :
 
-- **Shadow Brokers** (2016-2017) : outils NSA (EternalBlue utilisé dans WannaCry/NotPetya, DoublePulsar).
+- **Shadow Brokers** (2016-2017) : outils NSA (EternalBlue, réutilisé dans WannaCry et NotPetya, DoublePulsar).
 - **Vault 7** (2017) : outils CIA via WikiLeaks.
 - **Leak i-Soon** (février 2024) : écosystème contractor chinois.
 - **ContiLeaks** (2022) : opérations internes d’un groupe ransomware majeur.
 
-Ces leaks arment des acteurs moindres avec des capacités étatiques.
+Seules les deux premières ont donné des **armes** à d’autres. i-Soon et Conti ont surtout donné des **preuves** aux enquêteurs.
 
 **Initial Access Brokers (IAB)** : vendent des accès obtenus sur des forums dark web. Un acteur qui ne sait pas compromettre peut acheter un accès pour quelques centaines ou milliers de dollars. Fragmentation de la chaîne d’attaque.
 
@@ -59,9 +61,9 @@ Le modèle des **contractors civils** mandatés pour des opérations cyber état
 
 **Chine — i-Soon et ses pairs** : le leak i-Soon (Ch.8) a documenté un écosystème vaste. D’autres contractors chinois existent. Entreprise privée qui vend des services cyber (outils, opérations, surveillance) à des clients étatiques multiples (MSS, PLA, polices provinciales).
 
-**Russie — écosystème flou entre services et prestataires** : moins formalisé qu’en Chine, mais plusieurs entités sont à la frontière (KillNet, NoName057(16) côté russe, avec niveaux de coordination variables avec les services).
+**Russie — écosystème flou entre services et prestataires** : des entreprises travaillent pour les services : **NTC Vulkan** (fuite de 2023, lien avec Sandworm), **SyTech** et **0Day Technologies** (fuites de 2019-2020), **AO AST** et **NPP Gamma** citées en 2026 pour le Centre 16. Les hacktivistes comme NoName057(16) relèvent d’un autre modèle (Ch.3).
 
-**Israël — secteur commercial structurellement lié à l’appareil de défense** : pipeline Unité 8200 → startups → surveillance commerciale (Ch.18). NSO, Intellexa, Candiru, Paragon régulés par le ministère israélien de la Défense.
+**Israël — secteur commercial structurellement lié à l’appareil de défense** : pipeline Unité 8200 → startups → surveillance commerciale (Ch.18). NSO, Candiru et Paragon relèvent du contrôle des exportations israélien ; Intellexa s’est installé en Grèce et ailleurs, hors de ce contrôle.
 
 **Occident — contractors de défense classiques étendus au cyber** : Raytheon, Lockheed Martin, BAE Systems, Thales, Airbus et d’autres ont des divisions cyber. Opèrent généralement dans des cadres juridiques plus formalisés (marchés publics, supervision parlementaire).
 
@@ -78,13 +80,15 @@ Synthèse doctrinale consolidée.
 |**Russie — SVR/APT29**        |Espionnage stratégique, furtivité|Supply chain, abus cloud, OAuth       |Très élevée        |Très faible       |
 |**Russie — GRU/Sandworm**     |Sabotage, destructif ouvert      |Wipers, OT custom                     |Élevée             |Élevée            |
 |**Russie — GRU/APT28**        |Espionnage militaire + influence |Spear-phishing, exploits              |Élevée             |Moyenne-élevée    |
-|**Russie — FSB/Turla**        |Espionnage long terme            |Rootkits, piggybacking                |Exceptionnelle     |Très faible       |
+|**Russie — FSB/Turla**        |Espionnage long terme            |Rootkits, piggybacking, interception FAI|Exceptionnelle   |Très faible       |
+|**Russie — FSB/Static Tundra**|Énergie, accès réseau, sabotage depuis 2025|Équipements réseau, mots de passe d’usine|Moyenne-élevée|Faible puis élevée|
 |**Chine — MSS**               |Espionnage massif, patience      |Supply chain, LotL, volume            |Élevée, croissante |Faible            |
-|**Chine — Volt Typhoon**      |Pré-positionnement               |LotL exclusif, SOHO botnet            |Très élevée        |Extrême-faible    |
+|**Chine — Volt Typhoon**      |Pré-positionnement               |LotL dominant, relais compromis            |Très élevée        |Extrême-faible    |
 |**DPRK — Lazarus/RGB**        |Financement régime               |Cybervol, social engineering          |Élevée, pragmatique|Moyenne           |
 |**Iran — MOIS**               |Espionnage régional              |Webshells, DNS tunneling              |Moyenne-élevée     |Moyenne           |
 |**Iran — IRGC (APT35)**       |Surveillance ciblée              |Social engineering extrême            |Élevée (SE)        |Faible            |
-|**Iran — Agrius**             |Destructif représailles          |Wipers, fausses bannières             |Moyenne            |Moyenne-élevée    |
+|**Iran — MOIS destructif (Agrius, Void Manticore)**|Représailles, intimidation|Wipers, façades hacktivistes|Moyenne|Élevée|
+|**Iran — CGRI-CEC (CyberAv3ngers)**|Sabotage d’équipements exposés|Automates, froid, mots de passe faibles|Faible à moyenne|Élevée|
 |**US — USCYBERCOM/NSA**       |Defend forward                   |Spectre large, capacités avancées     |Très élevée        |Variable          |
 |**UK — NCF/GCHQ**             |Disruption by design             |Ciblage précis, coordination Five Eyes|Très élevée        |Faible            |
 |**Israël — Unité 8200/Mossad**|Préemption                       |Ciblage précis, HUMINT intégré        |Très élevée        |Variable          |
@@ -93,9 +97,9 @@ Synthèse doctrinale consolidée.
 
 Les cyberopérations sont **intégrées dans la diplomatie** des États.
 
-**Le cyber comme signal** : une cyberopération peut signaler une position politique (Shamoon comme représailles iraniennes pour Stuxnet, Sandworm comme démonstration de capacité hybride russe, Volt Typhoon comme dissuasion chinoise liée à Taïwan). Comprendre le signal est aussi important que comprendre l’effet technique.
+**Le cyber comme signal** : une cyberopération peut signaler une position politique (Shamoon comme représailles iraniennes pour Stuxnet, Sandworm comme démonstration de capacité hybride russe, Volt Typhoon, interprété par Washington comme un avertissement lié à Taïwan). Comprendre le signal est aussi important que comprendre l’effet technique.
 
-**Le cyber comme monnaie d’échange** : les attributions, sanctions, indictments peuvent être levés ou maintenus selon l’évolution des relations. L’accord Xi-Obama 2015 sur l’espionnage économique chinois a produit un effet temporaire observable dans la baisse des opérations APT chinoises contre les entreprises US pendant quelques années.
+**Le cyber comme monnaie d’échange** : les attributions, sanctions, indictments peuvent être levés ou maintenus selon l’évolution des relations. L’accord Xi-Obama 2015 sur l’espionnage économique chinois a été suivi d’une baisse observée des intrusions. FireEye la voyait commencer dès 2014, donc l’accord n’explique pas tout ; l’activité est repartie ensuite.
 
 **Le cyber comme test de résolution** : les acteurs testent la volonté des défenseurs de répondre. Une escalade cyber qui ne provoque pas de réponse significative encourage de nouvelles escalades. Une réponse ferme peut décourager.
 
