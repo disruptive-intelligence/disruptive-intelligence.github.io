@@ -2,7 +2,7 @@
 title: Cartographie des écosystèmes cybercriminels
 source: Cyber/01 CTI & renseignement/Menace cyber/Cartographie des écosystèmes cybercriminels.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-24'
 ---
 
 *Comprendre • Relier • Analyser • Produire*
@@ -13,13 +13,13 @@ revue: '2026-12-22'
 
 ## Fil rouge : Opération NEXUS
 
-> **Contexte narratif — ce fil rouge traverse les 28 premiers chapitres du cours.**
+> **Contexte narratif — ce fil rouge traverse les 28 premiers chapitres du cours.** L'entreprise, les acteurs, les domaines, les wallets et les montants de NEXUS sont fictifs. Les affaires réelles citées dans le cours sont, elles, sourcées en fin de chapitre.
 >
-> **Mars 2026.** Samira Khaled, analyste CTI senior chez *Énergis*, un opérateur français d'infrastructures énergétiques classé OIV (Opérateur d'Importance Vitale), reçoit une alerte du SOC interne. Un sample de malware a été détecté sur un poste d'ingénierie connecté au réseau OT (Operational Technology) du site de production de Fos-sur-Mer. L'antivirus a bloqué l'exécution, mais le fichier a déjà communiqué brièvement avec un domaine C2 inconnu : `update-srv-infra[.]xyz`.
+> **Mars 2026.** Samira Khaled, analyste CTI senior chez *Énergis*, un opérateur français d'infrastructures énergétiques classé OIV (Opérateur d'Importance Vitale), reçoit une alerte du SOC interne. Un sample de malware a été détecté sur un poste d'ingénierie connecté au réseau OT (Operational Technology) du site de production de Fos-sur-Mer. L'EDR a bloqué l'exécution, mais le fichier a eu le temps de tenter de résoudre un domaine C2 inconnu : `update-srv-infra[.]xyz`.
 >
 > Le CERT interne confirme : le binaire est un variant de ransomware déployé par un builder connu, associé à une plateforme RaaS active. Mais la cible — un réseau OT dans le secteur énergie, en pleine tension géopolitique sur l'approvisionnement européen — ne correspond pas au profil opportuniste habituel des affiliés ransomware.
 >
-> Samira ouvre une investigation CTI. Son objectif : cartographier l'écosystème complet derrière ce sample — de l'opérateur RaaS à l'affilié, de l'IAB qui a vendu l'accès initial au service de mixing qui blanchit les fonds, de l'hébergeur bulletproof au relais médiatique qui amplifie la pression. Et surtout : déterminer si cette attaque est purement criminelle ou si elle sert aussi des intérêts para-étatiques.
+> Samira ouvre une investigation CTI. Son objectif : cartographier l'écosystème complet derrière ce sample — de l'opérateur RaaS à l'affilié, de l'IAB (Initial Access Broker, vendeur d'accès) au service de mixing qui blanchit les fonds, de l'hébergeur bulletproof au relais médiatique qui amplifie la pression. Et surtout : déterminer si cette attaque est purement criminelle ou si elle sert aussi des intérêts para-étatiques.
 >
 > Chaque chapitre enrichira cette investigation, ajoutera des pièces au graphe, et confrontera Samira à des décisions méthodologiques concrètes. Le rapport final, livré au Chapitre 28, sera une note d'analyse complète destinée à la direction générale d'Énergis, au CERT, à l'ANSSI, et potentiellement aux forces de l'ordre.
 
@@ -62,7 +62,9 @@ revue: '2026-12-22'
     - [Chapitre 27 — Lecture analytique d'une cartographie](06-partie-vi-construire-et-exploiter-une-cartographie/04-chapitre-27-lecture-analytique-d-une-cartographie.md)
     - [Chapitre 28 — Rédiger une note d'analyse](06-partie-vi-construire-et-exploiter-une-cartographie/05-chapitre-28-rediger-une-note-d-analyse.md)
 - [Partie VII — Études de cas](07-partie-vii-etudes-de-cas.md)
-- [Partie VIII — Limites, biais et contre-analyse](08-partie-viii-limites-biais-et-contre-analyse.md)
+- [Partie VIII — Limites, biais et contre-analyse](08-partie-viii-limites-biais-et-contre-analyse/index.md)
+    - [Chapitre 34 — Les grands pièges analytiques et la déception adverse](08-partie-viii-limites-biais-et-contre-analyse/01-chapitre-34-les-grands-pieges-analytiques-et-la-de.md)
+    - [Chapitre 35 — Ce qu'une cartographie ne dit pas](08-partie-viii-limites-biais-et-contre-analyse/02-chapitre-35-ce-qu-une-cartographie-ne-dit-pas.md)
 - [Annexes](09-annexes/index.md)
     - [Annexe A — Glossaire](09-annexes/01-annexe-a-glossaire.md)
     - [Annexe B — Modèle de cartographie vierge](09-annexes/02-annexe-b-modele-de-cartographie-vierge.md)

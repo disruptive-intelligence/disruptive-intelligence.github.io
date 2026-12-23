@@ -15,13 +15,34 @@ La première catégorie, la plus courante, est celle des écosystèmes motivés 
 
 La structure de ces écosystèmes est typiquement modulaire : les acteurs sont remplaçables, les relations sont transactionnelles, et la loyauté dépend de la rentabilité. Quand un affilié RaaS trouve une plateforme plus avantageuse (meilleur partage des revenus, meilleur outil, meilleur support), il migre. Quand un IAB est arrêté, un autre prend sa place sur le forum. Cette modularité est à la fois la force (résilience) et la faiblesse (fragilité de la confiance) de ces écosystèmes.
 
-Les exemples les plus documentés incluent les écosystèmes ransomware (LockBit, dont l'opérateur Dmitry Khoroshev a été identifié en 2024 lors de l'opération Cronos mais dont la marque a tenté un retour sous la forme LockBit 5.0 en 2025 ; Conti, fragmenté après les leaks internes de 2022 en plusieurs successeurs dont Royal/BlackSuit ; BlackCat/ALPHV, disrupted par le FBI en décembre 2023), les écosystèmes de carding (marchés de données de cartes bancaires volées, réseau de drop addresses et de mules), et les réseaux de fraude BEC (Business Email Compromise), qui reposent davantage sur l'ingénierie sociale que sur la technique pure mais qui impliquent néanmoins un écosystème de spécialistes (créateurs de comptes, spécialistes email, mules financières, blanchisseurs).
+Les exemples les plus documentés :
+
+- **LockBit.** Infrastructure saisie en février 2024 (opération Cronos), opérateur Dmitri Khorochev (*Khoroshev*) nommé publiquement en mai 2024. Son panel d'affiliés a été piraté et publié en mai 2025.[^lockbit-panel] Une version 5.0 a relancé les attaques en septembre 2025,[^lockbit5] mais le groupe est sorti des dix premiers au troisième trimestre 2026.[^cp-t3]
+- **Conti.** Désagrégé en 2022 après la fuite de ses messages internes. Ses membres se sont redéployés dans plusieurs groupes : Black Basta, Royal devenu BlackSuit, Karakurt.
+- **ALPHV/BlackCat.** Perturbé par le FBI en décembre 2023, puis disparu en mars 2024 en gardant la rançon de Change Healthcare sans payer l'affilié : un *exit scam*.
+- **Qilin, The Gentlemen, Akira.** Les marques dominantes de 2026, dans un marché de plus en plus éclaté (voir Ch.16).
+- **Carding.** Marchés de cartes bancaires volées, adresses de livraison relais (*drops*) et mules.
+- **Fraude au président et au faux fournisseur (BEC, Business Email Compromise).** Peu de technique, beaucoup d'ingénierie sociale, mais un vrai écosystème : créateurs de comptes, spécialistes de l'e-mail, mules, blanchisseurs.
 
 ## 2.2 Écosystèmes hybrides crime/finance
 
 La deuxième catégorie se situe à l'intersection de la cybercriminalité et de la criminalité financière traditionnelle. Ces écosystèmes combinent des compétences techniques (compromission de systèmes, manipulation de plateformes numériques) avec des mécanismes de blanchiment et de fraude financière qui impliquent le monde physique (sociétés écrans, immobilier, mules bancaires, comptes offshore).
 
-Les cryptoscams en sont l'illustration la plus visible en 2025-2026 : de faux projets DeFi, des arnaques à l'investissement (pig butchering), ou des rug pulls de tokens frauduleux mobilisent une chaîne qui va du développeur web (qui crée le site crédible) au community manager (qui recrute les victimes via Telegram et réseaux sociaux), au gestionnaire de wallets (qui centralise les fonds), au réseau de mules et sociétés écrans (qui convertit la crypto en fiat). L'écosystème est cybercriminel par ses vecteurs d'attaque mais financier par ses objectifs et ses mécanismes de monétisation.
+Les cryptoscams en sont l'illustration la plus visible : faux projets DeFi, arnaques à l'investissement avec mise en confiance (*romance baiting*, longtemps appelées *pig butchering*, un terme que les services de police abandonnent parce qu'il humilie les victimes), *rug pulls* de tokens frauduleux. La chaîne va :
+
+- du développeur web (qui crée le site crédible) ;
+- au community manager (qui recrute les victimes via Telegram et réseaux sociaux) ;
+- au gestionnaire de wallets (qui centralise les fonds) ;
+- au réseau de mules et sociétés écrans (qui convertit la crypto en fiat).
+
+L'écosystème est cybercriminel par ses vecteurs d'attaque mais financier par ses objectifs et ses mécanismes de monétisation.
+
+**Le cas d'école : les complexes d'arnaques d'Asie du Sud-Est.** C'est aujourd'hui l'écosystème hybride le plus lourd, et il ne ressemble pas au cliché du hacker russophone.
+
+- **Des lieux physiques** : des bâtiments fermés, surtout au Cambodge, en Birmanie et au Laos, où des personnes victimes de traite escroquent sous la contrainte.
+- **Un conglomérat pour façade** : en octobre 2025, la justice américaine a inculpé le président du Prince Group, actif dans l'immobilier et la finance, et visé la confiscation d'environ 127 271 bitcoins, soit 15 milliards de dollars.[^prince-doj] Arrêté au Cambodge, il a été remis à la Chine en janvier 2026.[^prince-chine]
+- **Une place de marché dédiée** : les plateformes dites « de garantie » (Huione, Xinbi, Tudou) mettent en relation, sur Telegram, escrocs, blanchisseurs, vendeurs de données et de matériel (voir Ch.20).
+- **Un hébergement à part** : Funnull achetait en gros des adresses IP chez de grands fournisseurs cloud pour les revendre à des centaines de milliers de sites d'arnaque.[^funnull]
 
 La frontière avec l'escroquerie financière classique est parfois ténue. Le critère distinctif est la centralité du vecteur numérique : si le cyber est le moyen principal de l'opération (pas un simple canal de communication), l'écosystème relève de cette catégorie.
 
@@ -29,9 +50,15 @@ La frontière avec l'escroquerie financière classique est parfois ténue. Le cr
 
 La troisième catégorie est celle des acteurs qui opèrent dans une zone grise entre criminalité et intérêts étatiques. Ces écosystèmes se caractérisent par une tolérance étatique explicite ou implicite, un alignement partiel des cibles avec les intérêts géopolitiques du pays d'origine, et une porosité entre activités criminelles (lucratives) et activités alignées sur les priorités de l'État (collecte de renseignement, sabotage, influence).
 
-Les exemples les mieux documentés sont les groupes russophones qui opèrent avec l'aval tacite des services de sécurité russes (FSB, GRU). Le mécanisme est bien connu : les autorités russes ne poursuivent pas les cybercriminels qui respectent une règle informelle — ne pas cibler la Russie ni les pays de la CEI. Cette tolérance crée un espace dans lequel les individus peuvent mener des opérations cybercriminelles lucratives tout en fournissant occasionnellement des services de renseignement à l'État. La vérification technique de cette règle est visible dans le code de nombreux ransomwares russophones, qui vérifient la langue du système d'exploitation et la disposition du clavier : si le système est configuré en russe, le ransomware ne chiffre pas et se désinstalle.
+Les exemples les mieux documentés sont des groupes russophones. Le mécanisme de base : une tolérance envers les cybercriminels qui respectent une règle informelle, ne pas cibler la Russie ni les pays de la CEI. Recorded Future décrit désormais une « impunité contrôlée » : l'État ne se contente plus de fermer les yeux, il gère. Les facilitateurs sans valeur pour lui (services de paiement, blanchisseurs) sont arrêtés, ceux qui rendent service aux services de renseignement restent protégés.[^darkcov3] :
 
-L'autre exemple majeur est celui de la Corée du Nord, où le Reconnaissance General Bureau (RGB) gère directement des unités cybercriminelles (les groupes classifiés sous l'appellation Lazarus Group par la communauté CTI) dont la mission est de générer des devises pour le régime. L'Office des Nations Unies a estimé que la Corée du Nord avait volé entre 600 millions et 1 milliard de dollars en cryptomonnaie en 2023 seule, une part significative de son financement.
+La vérification technique de cette règle est visible dans le code de nombreux ransomwares russophones, qui vérifient la langue du système d'exploitation et la disposition du clavier : si le système est configuré en russe, le ransomware ne chiffre pas et se désinstalle.
+
+L'autre exemple majeur est la Corée du Nord. Le Reconnaissance General Bureau (RGB) y dirige directement des unités (regroupées par la communauté CTI sous le nom de Lazarus) chargées de rapporter des devises au régime. Ici, l'État n'est pas un protecteur : il est l'opérateur.
+
+- **Les montants** : TRM Labs cumule 12,8 milliards de dollars de cryptomonnaies volées, dont 7,4 milliards sur la seule année 2026.[^trm-rpdc]
+- **Les deux coups majeurs** : Bybit en février 2025, attribué par le FBI,[^bybit-fbi] puis Binance en octobre 2026, environ 6,3 milliards, à partir d'un faux entretien d'embauche.[^binance-vol]
+- **Qui compte ?** Le panel d'experts des Nations unies qui publiait ces estimations a perdu son mandat en 2024, après un veto russe. Une équipe multilatérale de suivi (MSMT), créée par onze États, a pris le relais.[^msmt]
 
 La dimension para-étatique est approfondie au Ch.21.
 
@@ -39,23 +66,31 @@ La dimension para-étatique est approfondie au Ch.21.
 
 La quatrième catégorie concerne les écosystèmes de désinformation coordonnée qui mobilisent des infrastructures techniques et des logiques économiques comparables à celles de la cybercriminalité « classique ».
 
-Un écosystème de désinformation typique comprend des commanditaires (un État, un parti politique, une entreprise), des prestataires (des sociétés de « PR » de façade, des fermes de trolls, des développeurs de bots), des infrastructures techniques (fermes de comptes, réseaux de faux médias, serveurs d'automatisation), des marchés de services (achat de followers, achat de likes, achat de faux avis), et des flux financiers souvent opaques (paiements via crypto, sociétés écrans, intermédiaires multiples).
+Un écosystème de désinformation typique comprend :
+
+- des commanditaires (un État, un parti politique, une entreprise) ;
+- des prestataires (des sociétés de « PR » de façade, des fermes de trolls, des développeurs de bots) ;
+- des infrastructures techniques (fermes de comptes, réseaux de faux médias, serveurs d'automatisation) ;
+- des marchés de services (achat de followers, achat de likes, achat de faux avis) ;
+- des flux financiers souvent opaques (paiements via crypto, sociétés écrans, intermédiaires multiples).
 
 Le point de convergence avec les autres catégories est que ces écosystèmes utilisent les mêmes forums, les mêmes prestataires techniques (hébergeurs bulletproof, registrars complaisants), les mêmes mécanismes financiers (sociétés écrans, paiements crypto), et parfois les mêmes acteurs humains (un spécialiste qui fait du SEO black hat le matin et de l'amplification de désinformation l'après-midi). Le Ch.32 traite en détail un cas d'étude d'opération d'influence coordonnée.
 
 ## 2.5 Structures internes
 
-centralisé, modulaire, opportuniste, distribué
+centralisé, fédéré, modulaire, opportuniste, en réseau ouvert
 
 Au-delà de la motivation, les écosystèmes se distinguent par leur structure organisationnelle interne, et cette structure détermine leur résilience et leur vulnérabilité.
 
 Un écosystème **centralisé** est hiérarchique : un chef ou un noyau dirigeant prend les décisions, les subordonnés exécutent. C'est le modèle des groupes APT étatiques classiques (type APT28/Fancy Bear du GRU russe). L'avantage est la coordination ; la faiblesse est le point de défaillance unique — si le noyau est compromis, l'ensemble est paralysé.
 
-Un écosystème **fédéré** fonctionne comme une franchise : un opérateur central fournit la marque, l'outil et l'infrastructure, des affiliés autonomes mènent les opérations. Le modèle RaaS est l'archétype. L'avantage est la scalabilité ; la faiblesse est que la compromission de l'opérateur central (comme lors de l'opération Cronos contre LockBit en février 2024) affecte tous les affiliés, mais les affiliés peuvent migrer vers un autre opérateur.
+Un écosystème **fédéré** fonctionne comme une franchise : un opérateur central fournit la marque, l'outil et l'infrastructure, des affiliés autonomes mènent les opérations. Le modèle RaaS est l'archétype. L'avantage est la scalabilité ; la faiblesse est que la compromission de l'opérateur central (comme lors de l'opération Cronos contre LockBit en février 2024) affecte tous les affiliés, mais les affiliés peuvent migrer vers un autre opérateur. Variante récente, le « cartel » de marques blanches : DragonForce propose depuis mars 2025 à des affiliés d'exploiter leur propre marque sur son infrastructure. Le mot est un argument commercial, pas la preuve d'une entente entre groupes.[^dragonforce]
 
 Un écosystème **modulaire** se compose de prestataires indépendants qui se combinent au besoin. Il n'y a pas de chef ni de marque commune — les acteurs se trouvent sur les forums, échangent des services, et se séparent après l'opération. L'avantage est la résilience extrême (aucun point de défaillance unique) ; la faiblesse est la difficulté de coordination et le risque d'arnaque entre acteurs (voir Ch.19 sur la confiance).
 
 Un écosystème **opportuniste** est un rassemblement temporaire autour d'une opportunité spécifique (une vulnérabilité 0-day qui vient d'être publiée, un événement géopolitique qui crée des cibles). Les acteurs coopèrent le temps d'exploiter l'opportunité, puis se dispersent. Ce modèle est fréquent dans les premières heures suivant la publication d'une vulnérabilité critique.
+
+Un écosystème **en réseau ouvert** est une communauté dont émergent, puis se dissolvent, des équipes et des marques. L'archétype est « The Com », nébuleuse surtout anglophone de jeunes gens recrutés sur Discord, Telegram et les plateformes de jeu, d'où viennent Scattered Spider, Lapsus$ et une partie de ShinyHunters. Il n'y a ni opérateur, ni règlement, ni frontière d'appartenance : une marque peut changer de mains, et un même nom couvrir des équipes sans lien entre elles (voir Ch.8).
 
 > **Bonne pratique :** Lors de la cartographie d'un écosystème, l'une des premières questions analytiques à se poser est : « Quelle est la structure interne ? » La réponse conditionne l'évaluation de la résilience et oriente la stratégie de disruption (voir Ch.22).
 
@@ -65,8 +100,24 @@ Un écosystème **opportuniste** est un rassemblement temporaire autour d'une op
 >
 > L'analyse préliminaire du sample donne des premiers éléments de classification. Le malware est un variant de PhantomCrypt, une plateforme RaaS active depuis 18 mois. C'est donc un écosystème fédéré — un opérateur fournit l'outil, un affilié l'a déployé.
 >
-> Mais deux éléments troublent Samira. Premièrement, la cible : le réseau OT d'un opérateur d'importance vitale du secteur énergie. Les affiliés RaaS opportunistes préfèrent généralement des cibles plus faciles — cabinets d'avocats, PME industrielles, collectivités locales — car le rapport effort/risque est meilleur. Cibler un OIV attire l'attention des autorités et de l'ANSSI, ce que les cybercriminels purement financiers cherchent à éviter. Deuxièmement, le timing : l'attaque survient en pleine période de tension diplomatique sur les contrats gaziers européens, un contexte dans lequel la déstabilisation d'un opérateur énergétique français pourrait servir des intérêts géopolitiques.
+> Mais deux éléments troublent Samira.
+>
+> 1. La cible : le réseau OT d'un opérateur d'importance vitale du secteur énergie. Les affiliés RaaS opportunistes préfèrent généralement des cibles plus faciles — cabinets d'avocats, PME industrielles, collectivités locales — car le rapport effort/risque est meilleur. Cibler un OIV attire l'attention des autorités et de l'ANSSI, ce que les cybercriminels purement financiers cherchent à éviter.
+> 2. Le timing : l'attaque survient en pleine période de tension diplomatique sur les contrats gaziers européens, un contexte dans lequel la déstabilisation d'un opérateur énergétique français pourrait servir des intérêts géopolitiques.
 >
 > Samira note dans son journal d'analyse : « Hypothèse de travail initiale : écosystème RaaS (structure fédérée, motivation financière probable), mais la cible et le timing suggèrent une possible dimension para-étatique. Maintenir les deux hypothèses. Confiance : faible à ce stade. »
+
+[^lockbit-panel]: BleepingComputer, [LockBit piraté, ses négociations exposées](https://www.bleepingcomputer.com/news/security/lockbit-ransomware-gang-hacked-victim-negotiations-exposed/), mai 2025.
+[^lockbit5]: Check Point, [LockBit est de retour](https://blog.checkpoint.com/research/lockbit-returns-and-it-already-has-victims/), octobre 2025.
+[^cp-t3]: Check Point Research, [état des rançongiciels au troisième trimestre 2026](https://research.checkpoint.com/2026/the-state-of-ransomware-q3-2026/), 18 novembre 2026.
+[^prince-doj]: Département de la Justice, [inculpation du président du Prince Group](https://www.justice.gov/opa/pr/chairman-prince-group-indicted-operating-cambodian-forced-labor-scam-compounds-engaged), 14 octobre 2025.
+[^prince-chine]: The Block, [remise à la Chine après une arrestation au Cambodge](https://www.theblock.co/post/384674/alleged-crypto-scam-boss-linked-15-billion-bitcoin-deported-china-cambodia-arrest), 7 janvier 2026.
+[^funnull]: Trésor américain, [sanctions contre Funnull](https://home.treasury.gov/news/press-releases/sb0149), 29 mai 2025.
+[^darkcov3]: Recorded Future, [Dark Covenant 3.0](https://www.recordedfuture.com/research/dark-covenant-3-controlled-impunity-and-russias-cybercriminals), octobre 2025.
+[^trm-rpdc]: TRM Labs, [la Corée du Nord a volé 12,8 milliards de dollars en crypto](https://www.trmlabs.com/resources/blog/north-korea-has-stolen-usd-128-billion-in-crypto-usd-74-billion-of-it-in-2026), novembre 2026.
+[^bybit-fbi]: FBI, [attribution du vol de Bybit à la Corée du Nord](https://www.ic3.gov/PSA/2025/PSA250226), 26 février 2025.
+[^binance-vol]: BleepingComputer, [un faux entretien d'embauche à l'origine du vol de 6,3 milliards](https://www.bleepingcomputer.com/news/security/binance-says-fake-job-interview-led-to-63-billion-crypto-heist/), novembre 2026.
+[^msmt]: Gouvernement britannique, [déclaration sur le rapport du MSMT](https://www.gov.uk/government/news/joint-statement-of-the-multilateral-sanctions-monitoring-team-msmt-on-the-report-covering-dprk-cyber-and-it-worker-activities), octobre 2025.
+[^dragonforce]: Sophos, [DragonForce s'attaque à ses rivaux](https://www.sophos.com/en-us/blog/dragonforce-targets-rivals-in-a-play-for-dominance), 2025.
 
 ---

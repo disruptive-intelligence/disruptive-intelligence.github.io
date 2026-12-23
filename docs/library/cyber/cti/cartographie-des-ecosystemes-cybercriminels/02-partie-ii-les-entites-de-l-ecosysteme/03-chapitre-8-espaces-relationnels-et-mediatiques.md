@@ -21,7 +21,15 @@ Les forums underground ne sont pas de simples « marchés noirs en ligne ». Ce 
 
 **Fonction de gouvernance.** Les admins et modérateurs du forum fixent et appliquent les règles : interdiction de certaines activités (la plupart des forums russophones interdisent la vente de données de victimes russes), résolution des litiges commerciaux (l'admin ou un arbitre désigné tranche les conflits entre vendeur et acheteur), et sanctions (bannissement, exposition publique du scammer).
 
-Les forums les plus significatifs historiquement et actuellement pour l'écosystème cybercriminel incluent XSS et Exploit (forums russophones majeurs, accès sur vouching ou paiement), RAMP (forum russophone plus récent, notable pour avoir hébergé des discussions RaaS après le bannissement de LockBit d'XSS et Exploit, saisi en janvier 2026), BreachForums (forum anglophone centré sur les données, successeur de RaidForums après sa saisie en 2022, lui-même ayant connu des turbulences avec l'arrestation, annoncée par ShinyHunters, de son admin « Baphomet » en 2024 et des relances successives), et Cracked/Nulled (forums anglophone de niveau inférieur, plus accessibles mais moins réputés). Trois coups d'arrêt récents : l'[arrestation à Kiev de l'administrateur présumé d'XSS](https://www.helpnetsecurity.com/2025/07/23/europol-cybercrime-operation-xss-is-admin-arrest/) et la saisie de son domaine (juillet 2025, le forum a reparu sur Tor), la [saisie des domaines de BreachForums](https://www.bitdefender.com/en-us/blog/hotforsecurity/breachforums-seized-hackers-will-leak-salesforce-data) (octobre 2025) et celle de [RAMP](https://therecord.media/notorious-russia-based-ramp-forum-seized) (janvier 2026). Le paysage des forums évolue constamment — les saisies, les exit scams des administrateurs, et les migrations sont fréquentes.
+**Les forums qui comptent, et leur état fin 2026 :**
+
+- **XSS et Exploit** : les deux institutions russophones, accès par cooptation ou paiement. Tous deux interdisent officiellement le recrutement pour les rançongiciels depuis mai 2021, après l'attaque de Colonial Pipeline.
+- **RAMP** : né en 2021 de cette interdiction, comme lieu où le rançongiciel restait permis. Saisi par le FBI le 28 janvier 2026.
+- **T1erOne et Rehub** : les deux refuges de l'après-RAMP. Le premier est fermé (450 dollars ou une réputation vérifiable) et Qilin y recrute ; le second est ouvert, et accueille LockBit, The Gentlemen et DragonForce.[^ramp-apres-2]
+- **BreachForums** : forum anglophone de fuites, successeur de RaidForums (saisi en 2022). Son fondateur est arrêté en 2023, ses domaines saisis en 2024, puis en octobre 2025 ; plusieurs administrateurs présumés sont arrêtés en France en 2025. Le nom resservira ; DarkForums a récupéré une partie du public.[^iocta]
+- **Cracked et Nulled** : forums grand public (comptes volés, outils), plus de dix millions d'utilisateurs à eux deux, saisis en janvier 2025 (opération Talent).[^talent]
+
+**Les coups d'arrêt récents, en liens** : l'[arrestation à Kiev de l'administrateur présumé d'XSS](https://www.helpnetsecurity.com/2025/07/23/europol-cybercrime-operation-xss-is-admin-arrest/) et la saisie de son domaine (juillet 2025, le forum a reparu sur Tor), la [saisie des domaines de BreachForums](https://www.bitdefender.com/en-us/blog/hotforsecurity/breachforums-seized-hackers-will-leak-salesforce-data) (octobre 2025) et celle de [RAMP](https://therecord.media/notorious-russia-based-ramp-forum-seized) (janvier 2026). Le paysage évolue constamment : saisies, exit scams des administrateurs, migrations.
 
 ## 8.2 Canaux Telegram et Discord
 
@@ -31,15 +39,32 @@ Telegram est devenu le moyen de communication privilégié des écosystèmes cyb
 
 **Groupes privés** : accessibles sur invitation ou après vérification, ils servent d'espace opérationnel — coordination entre affiliés, partage d'outils, discussion technique, échange d'intelligence sur les cibles. L'accès à ces groupes est beaucoup plus difficile pour l'analyste sans franchir les limites légales (pas d'interaction active ni de fausse identité).
 
-L'identification des administrateurs de canaux Telegram est une technique OSINT essentielle. Les outils automatisés (comme TGStat pour les statistiques de canaux, ou l'API Telegram elle-même pour les metadata publiques) peuvent révéler des informations sur la création du canal, les patterns de publication, et parfois les liens entre différents canaux administrés par la même personne. La prudence s'impose toutefois : Telegram a durci ses politiques de coopération avec les forces de l'ordre en 2024-2025 suite à l'arrestation de son fondateur Pavel Durov en France en août 2024, mais les métadonnées publiques restent accessibles.
+L'étude des canaux Telegram est une technique OSINT essentielle. Les outils automatisés (comme TGStat pour les statistiques de canaux, ou l'API Telegram elle-même pour les metadata publiques) peuvent révéler des informations sur la création du canal, les patterns de publication, et parfois les liens entre différents canaux administrés par la même personne. Conserver l'**identifiant numérique** d'un compte ou d'un canal, et pas seulement son `@nom` : le nom se change en un clic et peut être repris par un tiers, l'identifiant reste.
 
-Discord est moins utilisé que Telegram pour la cybercriminalité « sérieuse » mais reste un espace actif pour les communautés de script kiddies, les marchés de carding de bas niveau, et les discussions techniques informelles.
+**Ce que Telegram livre à la justice.** Un message ordinaire n'est pas chiffré de bout en bout, seuls les « échanges secrets » le sont. Depuis septembre 2024, la politique de confidentialité prévoit de communiquer l'adresse IP et le numéro de téléphone d'un suspect sur demande judiciaire valide, pour toute activité criminelle, et non plus seulement le terrorisme.[^telegram-regles] L'effet a été immédiat : 900 demandes américaines satisfaites en 2024, touchant 2 253 utilisateurs, contre 14 sur la plus grande partie de l'année.[^telegram-chiffres] D'où deux conséquences : la plainte rend possible ce que l'OSINT ne permet pas, et une partie des acteurs se déplace vers d'autres messageries (SafeW pour les plateformes de garantie chinoises, Signal, Session, SimpleX, Tox).
+
+Discord est moins utilisé que Telegram pour la cybercriminalité « sérieuse » mais il ne faut pas le négliger : c'est, avec les plateformes de jeu, un lieu de recrutement de The Com (voir Ch.7), en plus des marchés de carding de bas niveau et des discussions techniques informelles.
 
 ## 8.3 Leak sites et sites de revendication
 
 Les leak sites sont les plateformes sur lesquelles les opérateurs de ransomware publient les données des victimes qui refusent de payer la rançon. Ces sites, généralement hébergés sur le réseau Tor, remplissent une double fonction de pression directe sur la victime actuelle et de démonstration de capacité pour les victimes futures.
 
-L'analyse des leak sites est une source d'intelligence précieuse. Elle révèle les cibles d'un opérateur (secteurs, pays, tailles d'entreprise), la fréquence des attaques (indicateur de l'activité et du nombre d'affiliés), le volume de données exfiltrées (indicateur de la sophistication de l'opération), les délais entre compromission et publication (indicateur du processus de négociation), et les patterns saisonniers ou géographiques.
+L'analyse des leak sites est une source d'intelligence précieuse. Elle révèle :
+
+- les cibles d'un opérateur (secteurs, pays, tailles d'entreprise) ;
+- la fréquence des attaques (indicateur de l'activité et du nombre d'affiliés) ;
+- le volume de données exfiltrées (indicateur de la sophistication de l'opération) ;
+- les délais entre compromission et publication (indicateur du processus de négociation) ;
+- les patterns saisonniers ou géographiques.
+
+**Un leak site est une source biaisée, écrite par l'attaquant.**
+
+- **Il ne montre pas tout.** Une victime qui paie vite n'y figure pas. À l'inverse, y figurer ne prouve pas qu'elle a refusé : dans le DBIR 2026, environ 9 % des victimes publiées, par groupe, avaient pourtant payé.[^dbir]
+- **Il ment.** Revendications recyclées d'un autre groupe, vieilles fuites, entreprise confondue avec un homonyme ou un sous-traitant.[^chainalysis-rancon]
+- **Il se compte mal.** Trente-huit victimes portuaires publiées d'un bloc par le même groupe suggèrent un prestataire commun compromis, pas trente-huit intrusions.[^n0n]
+- **Il se pirate.** En septembre 2026, ShinyHunters a défiguré le site de Clop, son rival.[^sh-clop]
+
+Compter les victimes mesure donc l'activité **revendiquée**. L'écrire ainsi dans le rapport.
 
 Les leak sites sont aussi des espaces de communication stratégique. Les opérateurs y publient des « communiqués de presse » sur leurs nouvelles versions, des réfutations quand les forces de l'ordre annoncent des disruptions, et parfois des messages menaçants envers les chercheurs en sécurité qui les analysent.
 
@@ -47,9 +72,15 @@ Les leak sites sont aussi des espaces de communication stratégique. Les opérat
 
 Certains écosystèmes — notamment les écosystèmes para-étatiques — utilisent des médias de façade pour amplifier leurs opérations. Un blog « journalistique » qui publie un « article d'investigation » sur une entreprise victime de ransomware, en réalité rédigé par les attaquants eux-mêmes ou leurs relais, sert à maximiser la pression médiatique et réputationnelle.
 
-Ces médias de façade sont identifiables par des indicateurs OSINT classiques : domaine récent, pas d'historique de publication avant l'événement, pas d'identité vérifiable des « journalistes », hébergement sur des infrastructures liées à l'écosystème criminel, et contenu aligné exclusivement avec les intérêts de l'attaquant.
+Ces médias de façade sont identifiables par des indicateurs OSINT classiques :
 
-La convergence entre cyber-attaque et opération d'influence est une tendance majeure de 2024-2026. Les groupes para-étatiques (et certains groupes purement criminels qui ont compris l'intérêt de la pression médiatique) orchestrent leurs attaques en combinant l'intrusion technique, l'exfiltration de données, la publication sur le leak site, et l'amplification via des canaux Telegram et des médias de façade — dans une séquence coordonnée qui maximise l'impact.
+- domaine récent ;
+- pas d'historique de publication avant l'événement ;
+- pas d'identité vérifiable des « journalistes » ;
+- hébergement sur des infrastructures liées à l'écosystème criminel ;
+- contenu aligné exclusivement avec les intérêts de l'attaquant.
+
+La convergence entre cyber-attaque et opération d'influence est une tendance de fond. Les groupes para-étatiques (et certains groupes purement criminels qui ont compris l'intérêt de la pression médiatique) orchestrent leurs attaques en combinant l'intrusion technique, l'exfiltration de données, la publication sur le leak site, et l'amplification via des canaux Telegram et des médias de façade — dans une séquence coordonnée qui maximise l'impact.
 
 ## 8.5 Fil rouge — NEXUS : la dimension informationnelle
 
@@ -62,5 +93,15 @@ La convergence entre cyber-attaque et opération d'influence est une tendance ma
 > Plus troublant : le blog `phantom-news[.]press` (identifié sur la même IP que le C2) publie un article en anglais, présenté comme du « journalisme d'investigation », titré « Major French Energy Provider Fails to Protect Critical Infrastructure ». L'article cite des « sources anonymes » et mentionne des détails techniques que seuls les attaquants peuvent connaître. L'article est partagé sur X/Twitter par des comptes qui semblent automatisés.
 >
 > Samira note : l'écosystème a une dimension informationnelle coordonnée. Le leak site, le canal Telegram, et le blog de façade fonctionnent en séquence pour maximiser la pression. C'est inhabituel pour un affilié RaaS purement opportuniste — les affiliés classiques se contentent du leak site et de la négociation directe. La coordination médiatique suggère soit un affilié sophistiqué, soit une dimension para-étatique.
+
+[^ramp-apres-2]: Rapid7, [l'après-RAMP](https://www.rapid7.com/blog/post/tr-post-ramp-allegations-fragmentation-ransomware-underground-rebuild/), 25 février 2026.
+[^iocta]: Europol, [IOCTA 2026](https://www.europol.europa.eu/cms/sites/default/files/documents/IOCTA-2026.pdf).
+[^talent]: Europol, [deux des plus grands forums cybercriminels fermés](https://www.europol.europa.eu/media-press/newsroom/news/law-enforcement-takes-down-two-largest-cybercrime-forums-in-world), janvier 2025.
+[^telegram-regles]: Telegram, [politique de confidentialité](https://telegram.org/privacy/en), § 8.3.
+[^telegram-chiffres]: TechCrunch, [forte hausse des données transmises par Telegram](https://techcrunch.com/2025/01/07/telegram-reports-spike-in-sharing-user-data-with-law-enforcement/), 7 janvier 2025.
+[^dbir]: Verizon, [DBIR 2026](https://www.verizon.com/business/resources/T343/reports/2026-dbir-data-breach-investigations-report.pdf).
+[^chainalysis-rancon]: Chainalysis, [rançongiciels, rapport 2026](https://www.chainalysis.com/blog/crypto-ransomware-2026/), février 2026, d'après Arete.
+[^n0n]: SOCRadar, [n0n et les ports](https://socradar.io/blog/n0n-group-global-ports-shipping-leak/), octobre 2026. Revendications non confirmées par les victimes.
+[^sh-clop]: Malwarebytes, [ShinyHunters pirate un groupe rival](https://www.malwarebytes.com/blog/news/2026/09/shinyhunters-hacks-rival-extortion-gang-and-takes-over-its-dark-web-site), septembre 2026.
 
 ---

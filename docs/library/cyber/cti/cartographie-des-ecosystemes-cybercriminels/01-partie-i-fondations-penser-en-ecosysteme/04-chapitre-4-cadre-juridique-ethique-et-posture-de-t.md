@@ -13,21 +13,40 @@ up:
 
 Le cadre juridique de l'investigation CTI en France (et plus largement en Europe) est souvent mal compris par les praticiens, ce qui conduit soit à une paralysie excessive (« on ne peut rien faire sans mandat ») soit à des prises de risque inconsidérées (« c'est de l'OSINT, donc c'est légal »).
 
-Les **activités légales sans restriction** pour un analyste CTI d'entreprise incluent la consultation de sources ouvertes indexées par les moteurs de recherche, la consultation de registres publics (WHOIS historique, registres d'entreprises, cadastre, brevets), l'analyse de données techniques partagées par la communauté CTI (rapports, IoC, samples soumis à des sandboxes publiques), l'analyse de la blockchain publique (Bitcoin, Ethereum — les transactions sont par design publiques et pseudonymisées), la consultation de bases de données de breaches accessibles via des services légaux (DeHashed, Have I Been Pwned, IntelX — la légalité de la consultation est établie, l'exploitation opérationnelle des données personnelles est encadrée par le RGPD), et l'observation passive du dark web (consulter un forum sans interaction).
+**En principe légal pour un analyste CTI d'entreprise** (« en principe », car tout dépend de la finalité, de l'accès et de ce qu'on en fait) :
 
-Les **activités encadrées nécessitant une attention particulière** incluent l'exploitation de données à caractère personnel issues de breaches (autorisée dans le cadre de la réponse à incident de l'entreprise, mais les données doivent être traitées conformément au RGPD : finalité légitime, proportionnalité, durée de conservation limitée, information du DPO), la collecte de données depuis des canaux Telegram ou Discord (la consultation est légale, mais la collecte automatisée massive peut poser des questions sous l'angle du RGPD et de la loi Informatique et Libertés), et la communication d'IoC ou de résultats d'investigation aux forces de l'ordre ou à l'ANSSI (non seulement légale mais encouragée — l'article L.2321-1 du Code de la défense donne à l'ANSSI un rôle de coordination).
+- consulter des sources ouvertes, sans contourner de contrôle d'accès ;
+- interroger des registres publics (RDAP, WHOIS historique, registres d'entreprises, brevets) ;
+- analyser des données techniques partagées par la communauté CTI (rapports, IoC, samples soumis à des sandboxes publiques) ;
+- lire une blockchain publique : les transactions y sont visibles de tous, sous pseudonyme ;
+- vérifier l'exposition de **ses propres** domaines et adresses dans une fuite, avec un service comme Have I Been Pwned, qui répond « présent » ou « absent » sans livrer les données ;
+- observer passivement un espace du dark web, sans interaction ni téléchargement de contenus illicites.
+
+**Zone à risque, à cadrer avec le juridique et le DPO :**
+
+- **Les moteurs de données volées** (DeHashed, IntelX, Snusbase et équivalents), qui affichent les données elles-mêmes, mots de passe compris. Aucun texte n'en déclare la consultation légale. Le Code pénal vise au contraire celui qui détient ou transmet une chose issue d'un délit, ou profite en connaissance de cause de son produit (recel, art. 321-1), et celui qui extrait, détient, reproduit ou transmet frauduleusement des données d'un système (art. 323-3). En février 2026, la Cour de cassation a jugé que le recel couvre une information immatérielle dont on tire profit.[^recel-info] Il faut donc une finalité de défense écrite, un périmètre limité à l'incident, aucune conservation de la base, aucun essai des mots de passe.
+- **La collecte de données depuis Telegram ou Discord** (la consultation est légale, mais la collecte automatisée massive peut poser des questions sous l'angle du RGPD et de la loi Informatique et Libertés).
+- **La communication d'IoC ou de résultats aux forces de l'ordre ou à l'ANSSI** (non seulement légale mais encouragée — l'article L.2321-1 du Code de la défense donne à l'ANSSI un rôle de coordination).
 
 Les **activités illégales** incluent toute interaction active avec des acteurs criminels (même sous une fausse identité, sans cadre judiciaire, cela constitue potentiellement une provocation ou une complicité), toute intrusion dans un système informatique tiers, même celui d'un attaquant (le « hack back » est illégal en France — article 323-1 du Code pénal), l'achat de services criminels (même « pour tester » — acheter un accès sur un forum pour vérifier sa validité est une infraction), et l'utilisation de logiciels d'interception de communications (hors cadre judiciaire ou autorisation légale spécifique).
 
-> **Alerte :** La frontière entre observation passive et interaction active est parfois floue. Créer un compte sur un forum pour lire des messages est généralement considéré comme de l'observation passive. Poster un message, même anodin, pour établir une couverture est une interaction active qui sort du cadre légal de l'analyste privé.
+> **Alerte :** La frontière entre observation passive et interaction active est parfois floue. Créer un compte sur un forum pour lire des messages est généralement considéré comme de l'observation passive. Poster un message, même anodin, pour établir une couverture est une interaction active, sans la protection qu'offre la loi aux enquêteurs. L'enquête sous pseudonyme (art. 230-46 du Code de procédure pénale) est réservée à des officiers et agents de police judiciaire affectés à un service spécialisé et spécialement habilités :[^pseudonyme] eux sont pénalement couverts, l'analyste privé ne l'est pas.
+
+**Une infraction faite pour les places de marché.** L'article 323-3-2 du Code pénal, créé en 2023 et durci en juin 2025, vise celui qui fournit une plateforme en ligne et y laisse sciemment s'échanger des produits ou services manifestement illicites, dans des conditions précises (accès réservé aux connexions anonymisées, ou manquement à certaines obligations légales). Peine : sept ans de prison et 500 000 euros d'amende, dix ans et un million en bande organisée.[^art-323-3-2] Il éclaire les poursuites contre les administrateurs de forums, que l'on retrouve au Ch.22.
 
 ## 4.2 Responsabilité analytique
 
 Une cartographie d'écosystème qui nomme des personnes ou des organisations crée un risque juridique et éthique que l'analyste doit anticiper.
 
-Nommer un acteur comme « membre d'un écosystème criminel » dans un rapport interne ou partagé avec des partenaires, sans un niveau de preuve suffisant, est potentiellement diffamatoire (article 29 de la loi du 29 juillet 1881). Même dans un contexte de réponse à incident, l'analyste doit distinguer rigoureusement entre ce qui est établi (le pseudo kr0n0s_ops est actif sur le forum X et revendique Y), ce qui est probable (les indices convergents suggèrent que kr0n0s_ops et le compte GitHub Z sont contrôlés par la même personne), et ce qui est hypothétique (il est possible que cette personne opère depuis la Russie sur la base du fuseau horaire d'activité).
+Nommer un acteur comme « membre d'un écosystème criminel » dans un rapport interne ou partagé avec des partenaires, sans un niveau de preuve suffisant, est potentiellement diffamatoire (article 29 de la loi du 29 juillet 1881). La diffusion restreinte ne supprime pas le risque : la diffamation non publique reste une contravention. Même dans un contexte de réponse à incident, l'analyste doit distinguer rigoureusement entre :
+
+- ce qui est établi (le pseudo kr0n0s_ops est actif sur le forum X et revendique Y) ;
+- ce qui est probable (les indices convergents suggèrent que kr0n0s_ops et le compte GitHub Z sont contrôlés par la même personne) ;
+- ce qui est hypothétique (il est possible que cette personne opère depuis la Russie sur la base du fuseau horaire d'activité).
 
 Le rapport d'analyse doit toujours expliciter ses niveaux de confiance (voir Ch.13) et ne jamais présenter une hypothèse comme un fait. Cette discipline n'est pas seulement une précaution juridique — c'est une exigence de qualité analytique. Un rapport qui mélange faits et hypothèses sans les distinguer est un mauvais rapport, indépendamment des conséquences juridiques.
+
+**L'analyste aussi est une cible.** Des membres présumés de ShinyHunters ont menacé de mort des chercheurs qui les suivaient, après avoir utilisé des métadonnées téléphoniques volées pour repérer lesquels parlaient au FBI. En décembre 2026, un tribunal néerlandais examinait un projet présumé d'assassinat visant l'un d'eux.[^sh-menaces] Conséquences pratiques : ne pas signer nominativement une cartographie diffusée hors de l'entreprise, ne pas enquêter depuis un compte ou un appareil personnel, et prévoir à qui signaler une menace.
 
 ## 4.3 Neutralité et rigueur
 
@@ -55,6 +74,11 @@ En pratique, cela signifie maintenir un journal de collecte (un document chronol
 >
 > **Limites :** Samira peut consulter les forums (sans interagir), analyser la blockchain publique, interroger les bases de données CTI et OSINT. Elle ne peut pas créer de faux profils, interagir avec les acteurs, ni tenter d'accéder aux systèmes des attaquants. Pour les données nécessitant des réquisitions (identité derrière un compte Telegram, titulaire d'un compte crypto sur un exchange KYC, logs de connexion de l'hébergeur), il faudra articuler avec les forces de l'ordre après le dépôt de plainte.
 >
-> **DPO :** Samira informe le DPO d'Énergis que l'investigation CTI impliquera le traitement de données personnelles (pseudos, emails, éventuellement identités réelles si identifiées). Le traitement est légitime au titre de l'intérêt vital de l'entreprise (article 6.1.f du RGPD), avec conservation limitée à la durée de l'investigation et de la procédure judiciaire.
+> **DPO :** Samira informe le DPO d'Énergis que l'investigation CTI impliquera le traitement de données personnelles (pseudos, emails, éventuellement identités réelles si identifiées). Le traitement repose sur l'intérêt **légitime** de l'entreprise (article 6.1.f du RGPD ; l'intérêt *vital*, article 6.1.d, concerne la vie des personnes). Il suppose une mise en balance écrite avec les droits des personnes concernées, et une conservation limitée à la durée de l'investigation et de la procédure judiciaire.
+
+[^recel-info]: Cour de cassation, chambre criminelle, 18 février 2026, n° 24-82.611, commenté par [Osten Avocats](https://www.osten-avocats.com/2026/10/22/recel-dinformation-peut-on-receler-une-information-detournee-au-prejudice-dune-entreprise/) : lecture prudente, le recel suppose un usage de l'information, pas sa seule réception.
+[^pseudonyme]: Gendarmerie nationale, [l'enquête sous pseudonyme](https://www.gendarmerie.interieur.gouv.fr/gendinfo/dossiers/lutte-contre-la-criminalite-organisee/l-enquete-sous-pseudonyme-un-levier-essentiel-dans-la-traque-contre-les-criminels).
+[^art-323-3-2]: International Bar Association, [l'article 323-3-2 du Code pénal et les plateformes](https://www.ibanet.org/French-criminal-code-enforceable-on-online-platforms), 26 mars 2026.
+[^sh-menaces]: Krebs on Security, [inculpation de membres présumés de ShinyHunters](https://krebsonsecurity.com/2026/12/alleged-shinyhunters-members-indicted-as-murder-for-hire-details-emerge/), décembre 2026. La personne poursuivie conteste les faits.
 
 ---

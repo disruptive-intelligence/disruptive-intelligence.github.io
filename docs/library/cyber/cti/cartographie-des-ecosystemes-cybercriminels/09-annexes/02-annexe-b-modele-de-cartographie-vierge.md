@@ -37,6 +37,9 @@ up:
 | Direction | Direct / Indirect | Avec ou sans intermédiaire |
 | Force | Fort / Modéré / Faible | Spécificité de l'indice |
 | Nature | Contextuel / Structurel | Ponctuel ou durable |
-| Confiance | A1 à F6 | Cotation source × information |
+| Cotation de l'information | A1 à F6 | Fiabilité de la source × crédibilité de l'information |
+| Confiance dans le lien | Faible / Modérée / Élevée | Solidité du raisonnement, une fois les explications innocentes examinées |
+| Période | Première et dernière observation | Un lien ancien n'est pas un lien actuel |
+| Source | Référence au journal de collecte | Sans elle, le lien est supprimé |
 
 ---
