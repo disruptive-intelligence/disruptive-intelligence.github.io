@@ -22,6 +22,10 @@ Pour le professionnel de la cybersécurité, le mot « intelligence » est tromp
 
 Le règlement européen sur l’intelligence artificielle (AI Act, entré en vigueur le 1er août 2024) définit un système d’IA comme un système basé sur une machine, conçu pour fonctionner avec des niveaux d’autonomie variables et qui peut, pour des objectifs explicites ou implicites, générer des sorties telles que des prédictions, des recommandations ou des décisions qui influencent des environnements physiques ou virtuels. Cette définition large englobe aussi bien le ML classique que l’IA générative.[^ai-act]
 
+![Cercles emboîtés : l’intelligence artificielle contient le machine learning, qui contient le deep learning](../../../../assets/ia-et-securite-ia-ml-deep-learning.webp)
+
+*Le deep learning est une branche du machine learning, lui-même une branche de l’IA. Image : Avimanyu786 et Tukijaaliwa, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AI-ML-DL.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 ## 1.2 Apprentissage automatique (Machine Learning)
 
 Le Machine Learning est la branche de l’IA où le système apprend à partir de données plutôt que d’être programmé par des règles explicites. On distingue trois paradigmes fondamentaux.
@@ -36,6 +40,10 @@ Le Machine Learning est la branche de l’IA où le système apprend à partir d
 
 Le Deep Learning est un sous-ensemble du ML qui utilise des réseaux de neurones à multiples couches (d’où le « deep »). Chaque couche transforme les données d’entrée en représentations de plus en plus abstraites. Les architectures clés pour la sécurité sont les suivantes.
 
+![Réseau de neurones à trois couches : entrée, couche cachée, sortie](../../../../assets/ia-et-securite-reseau-de-neurones.webp)
+
+*Un petit réseau : chaque flèche porte un poids, ajusté pendant l’entraînement. Un LLM en compte des milliards. Image : Glosser.ca, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Colored_neural_network.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
 Les **réseaux de neurones convolutifs (CNN)** excellent dans le traitement d’images et sont utilisés en cybersécurité pour l’analyse de malware (visualisation des binaires comme images, détection de patterns visuels dans le trafic réseau).
 
 Les **réseaux récurrents (RNN/LSTM)** traitent des séquences temporelles et ont été utilisés pour la détection d’anomalies dans les logs et le trafic réseau avant d’être largement supplantés par les Transformers.
@@ -45,6 +53,10 @@ Les **Transformers** constituent l’architecture dominante depuis 2017.[^transf
 ## 1.4 Les grands modèles de langage (LLM)
 
 Un LLM est un modèle de type Transformer pré-entraîné sur des quantités massives de texte (plus de 15 000 milliards de tokens pour Llama 3, par exemple[^llama3]). Il encode les patterns statistiques du langage dans ses paramètres (les « poids » du réseau). Plusieurs concepts sont essentiels pour le professionnel cybersécurité.
+
+![Quatre étapes : pré-entraînement, réglage supervisé, modèle de récompense, apprentissage par renforcement](../../../../assets/ia-et-securite-nist-etapes-entrainement-llm.webp)
+
+*De la prédiction de texte à l’assistant : pré-entraînement, réglage sur des exemples, modèle de récompense, puis renforcement. Chaque étape peut être visée par un empoisonnement (ch. 7). Figure : [NIST AI 100-2 E2025](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf), figure 3 (recadrée).*
 
 **Le token** est l’unité de base du traitement. Un token n’est pas un mot : c’est un fragment de texte (typiquement 3 à 4 caractères en anglais, parfois moins en français). « Cybersécurité » peut être décomposé en 3 ou 4 tokens. Les coûts d’utilisation, les limites de contexte et les métriques de performance se mesurent en tokens. Un prompt injection bien conçu exploite la tokenisation pour contourner les filtres (par exemple en encodant des instructions en base64 ou en utilisant des caractères Unicode spéciaux qui se tokenisent différemment).
 

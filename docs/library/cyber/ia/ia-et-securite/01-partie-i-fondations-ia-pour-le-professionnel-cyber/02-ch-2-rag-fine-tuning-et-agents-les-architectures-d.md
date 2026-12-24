@@ -15,6 +15,10 @@ Le RAG est l’architecture dominante pour déployer un LLM en entreprise avec d
 
 Le flux complet d’un système RAG se décompose comme suit. L’utilisateur pose une question. Cette question est convertie en vecteur numérique (embedding) par un modèle d’embedding. Ce vecteur est comparé aux vecteurs des documents de la base documentaire, pré-calculés et stockés dans une base vectorielle. Les documents les plus similaires (les « chunks » les plus proches dans l’espace vectoriel) sont récupérés. Ces documents sont injectés dans le prompt, avec la question de l’utilisateur et les instructions système. Le LLM génère une réponse basée sur ces documents contextuels.
 
+![Schéma d’un RAG : documents et question convertis en vecteurs, passages retrouvés ajoutés au prompt, réponse générée](../../../../assets/ia-et-securite-rag-fonctionnement.webp)
+
+*Le chemin d’une question dans un RAG. Les passages retrouvés entrent dans le prompt : c’est là qu’un document piégé agit. Image : Turtlecrown, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:RAG_diagram.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 **Ce que le RAG apporte** : le modèle répond sur des données qu’il n’a jamais vues, elles restent à jour sans réentraînement, et chaque réponse peut citer ses sources.
 
 **Ce qu’il ajoute comme surface d’attaque** :
@@ -44,6 +48,10 @@ Les variantes efficientes comme LoRA (Low-Rank Adaptation) et QLoRA réduisent l
 Un agent IA est un système où le LLM ne se contente pas de générer du texte : il planifie, appelle des outils externes, observe les résultats, et itère. C’est le scénario à plus haut risque en sécurité IA, car l’agent passe de l’information à l’action.
 
 L’architecture typique d’un agent comprend un LLM comme « cerveau » qui reçoit une tâche, décompose cette tâche en étapes, sélectionne les outils appropriés pour chaque étape, exécute les outils, observe les résultats, et décide s’il faut itérer ou répondre. Les outils peuvent être des API, des requêtes de base de données, des commandes système, des appels à d’autres services — tout ce qu’on peut interfacer.
+
+![Un agent : le modèle au centre, relié à des données, des outils et d’autres modèles, avec une boucle de retour](../../../../assets/ia-et-securite-agent-ia-composants.webp)
+
+*Le modèle n’est qu’une pièce de l’agent. La boucle en pointillés le relance avec le résultat de chaque outil. Image : Marxav, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GenAI_Agent.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
 **Modèle, harnais, agent.** Ces trois mots sont souvent confondus :
 

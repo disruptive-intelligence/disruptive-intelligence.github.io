@@ -21,6 +21,10 @@ La conséquence pour la défense est que les filtres historiques basés sur les 
 
 Le clone vocal est accessible et peu coûteux : quelques secondes d’échantillon suffisent pour une imitation convaincante, y compris en direct. L’hameçonnage par téléphone (*vishing*) en profite.
 
+![Conversion de voix : la phrase de B est restituée avec la voix de A](../../../../assets/ia-et-securite-clonage-de-voix.webp)
+
+*Conversion de voix : la phrase dite par B ressort avec la voix de A. Image : Antonelse, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Imitation-based_approach.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 - **Arup** (2024) : un employé de Hong Kong a viré environ 25 millions de dollars après une visioconférence où les participants étaient truqués.[^arup]
 - **Fideuram** (février 2026, révélé en septembre) : fraude de 95 millions d’euros. Après un message imitant le directeur général, une voix clonée d’**avocat** a confirmé l’ordre par téléphone. Une grande partie des fonds a été récupérée.[^fideuram]
 - **Leçon** : le faux ne vient plus seulement du patron. Il fabrique aussi le tiers de confiance qui valide, ce qui contourne une double vérification mal conçue.
@@ -50,6 +54,10 @@ Au-delà de la génération directe, l’IA facilite la réécriture et l’obfu
 L’IA augmente la reconnaissance (la phase initiale d’une attaque) en permettant la collecte et la corrélation d’informations à grande échelle avec une efficacité humaine réduite. Un attaquant peut utiliser un LLM pour analyser l’organigramme d’une entreprise à partir de LinkedIn, identifier les technologies utilisées à partir des offres d’emploi, corréler les informations provenant de multiples sources, et générer des rapports de reconnaissance structurés.
 
 L’OSINT synthétique — la création de faux profils, de faux sites, de faux contenus pour manipuler la perception — est facilitée par l’IA générative. Des sites web à l’apparence légitime mais entièrement générés par IA ont été observés par l’ANSSI, servant à héberger des charges malveillantes ou à effectuer de la caractérisation de cibles.[^certfr-ia]
+
+![Image truquée du panneau Hollywood entouré de flammes](../../../../assets/ia-et-securite-faux-incendie-hollywood.webp)
+
+*Une image fausse, générée par IA : le panneau Hollywood n’a pas brûlé pendant les incendies de janvier 2025. Elle a pourtant circulé massivement. Image : auteur inconnu, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AI-generated_deepfake_hoax_image_of_the_Hollywood_sign_during_the_2025_California_wildfires.jpg), domaine public.*
 
 ## 16.5 Fraude documentaire augmentée par IA
 
@@ -130,6 +138,14 @@ Sources : Google, Unit 42, Kaspersky et la documentation des projets.[^gfriends]
 |13 au 30 novembre 2026|Alertes du FBI, du Canada, du Royaume-Uni et de la CISA ; la Commission européenne confirme une attaque|
 |8 et 9 décembre 2026|Correctif NemesIIS, puis exploitation en moins de quatorze heures|
 |21 décembre 2026|Note du C4|
+
+![Nombre d’événements publics par semaine liés aux environnements agentiques offensifs, de fin août à début décembre 2026](../../../../assets/ia-et-securite-eao-evenements-par-semaine.webp)
+
+*Événements rendus publics chaque semaine sur les EAO. La hausse commence mi-octobre. Orange : intrusions ; bleu : consoles exposées ; rose : alertes d’agences. Figure : X. Bellekens, [arXiv 2612.11607](https://arxiv.org/abs/2612.11607), figure 2 (recadrée), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
+![Du premier rapport public sur Artex à l’alerte de la CISA, en 54 jours](../../../../assets/ia-et-securite-eao-artex-chronologie.webp)
+
+*Du premier rapport public (7 octobre 2026) à l’alerte de la CISA : 54 jours. Dans l’intervalle, l’outil sert déjà à l’espionnage et à plusieurs groupes criminels. Figure : X. Bellekens, [arXiv 2612.11607](https://arxiv.org/abs/2612.11607), figure 3 (recadrée), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
 
 ## 16.10 Des cas réels, par type d’usage
 
@@ -237,6 +253,10 @@ Seuils et mesures : Unit 42.[^u42camp][^u42artex][^u42def]
 |**Préparer les coupures** (PCA)|Mode dégradé écrit par métier, communication de crise hors du SI|Exercice avec les métiers|
 
 Le C4 renvoie au retour d’expérience du CERT-FR sur les violations de données applicatives, qui détaille la mise en œuvre. Le CERT-FR y compte 196 incidents d’exfiltration en 2025 contre 130 en 2024, le plus souvent **sans exploitation de vulnérabilité** : identifiants réutilisés, ingénierie sociale, absence de contrôle d’accès.[^cti008]
+
+![Application web derrière un pare-feu, un frontal applicatif et un VPN ; l’accès direct aux serveurs est bloqué](../../../../assets/ia-et-securite-certfr-points-de-filtrage.webp)
+
+*Réduire l’exposition, en image : tout passe par le pare-feu et le frontal, l’administration par le VPN, et l’accès direct aux serveurs est refusé. Figure : CERT-FR, [CERTFR-2026-CTI-008](https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-008.pdf), figure 2 (recadrée), licence Etalab 2.0.*
 
 **Compléments utiles**
 

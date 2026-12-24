@@ -25,6 +25,10 @@ La fuite de données via un système IA peut emprunter cinq chemins distincts, c
 
 **Par canaux auxiliaires.** Un observateur du trafic chiffré peut déduire le sujet d’un échange à partir de la taille et du rythme des paquets d’une réponse diffusée token par token.[^whisper] Le risque est faible pour un usage courant, réel pour des sujets sensibles. Parades : fournisseur qui ajoute du remplissage, réponse envoyée en bloc, VPN sur réseau non maîtrisé.
 
+![Un observateur du trafic chiffré mesure taille et rythme des paquets, puis un classifieur en déduit le sujet](../../../../assets/ia-et-securite-whisper-leak-principe.webp)
+
+*L’attaquant ne déchiffre rien : la taille et le rythme des paquets suffisent à reconnaître le sujet. Figure : G. McDonald et J. Bar Or, [arXiv 2511.03675](https://arxiv.org/abs/2511.03675), figure 1 (recadrée), CC0.*
+
 ## 6.2 Le RBAC vectoriel
 
 Le RBAC vectoriel (*Role-Based Access Control* appliqué à la base vectorielle) est le contrôle le plus critique d’un RAG.

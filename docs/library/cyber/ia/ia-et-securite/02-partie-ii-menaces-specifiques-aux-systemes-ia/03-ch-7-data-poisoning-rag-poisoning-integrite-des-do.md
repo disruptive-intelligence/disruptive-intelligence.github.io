@@ -38,6 +38,10 @@ Les défenses :
 
 Les attaques spécifiques au ML classique (supervisé, non supervisé) sont trop souvent négligées dans les formations orientées LLM. Elles sont pourtant directement pertinentes pour les déploiements de détection de fraude, de scoring, et de détection d’anomalies.
 
+![Taxonomie du NIST : attaques contre l’IA prédictive classées en disponibilité, intégrité et vie privée](../../../../assets/ia-et-securite-nist-attaques-ia-predictive.webp)
+
+*Les attaques contre le ML classique selon le NIST : évasion, empoisonnement, extraction, inférence. Figure : [NIST AI 100-2 E2025](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf), figure 1 (recadrée).*
+
 **Les adversarial examples (attaques par évasion).** L’attaquant modifie subtilement ses données d’entrée pour tromper le classifieur sans changer la sémantique humaine. Dans le cas d’un détecteur de fraude, un fraudeur peut ajuster les paramètres de sa déclaration (montant, timing, formulation) de manière imperceptible pour un humain mais suffisante pour basculer le scoring en dessous du seuil d’alerte. Ces perturbations peuvent être calculées analytiquement (attaques white-box type FGSM, PGD) ou estimées par tâtonnement (attaques black-box). La défense inclut l’adversarial training (entraîner le modèle sur des exemples adversariaux), le randomized smoothing, et surtout la diversification des features — un modèle trop dépendant d’un petit nombre de features est plus vulnérable.
 
 **Le vol de modèle par interrogation (extraction, distillation) : OWASP LLM06:2026 Unbounded Consumption.** L’attaquant interroge le modèle en masse et entraîne un modèle « élève » avec les réponses. Le ML classique et les LLM sont concernés.
@@ -48,6 +52,10 @@ Les attaques spécifiques au ML classique (supervisé, non supervisé) sont trop
 - **Moins en dire** : ne pas renvoyer scores exacts, probabilités par classe ou logits.
 - **Détecter** : requêtes en grille, couverture systématique de l’espace d’entrée, comptes multiples au même comportement.
 - **Tracer** : journaliser les appels. Le tatouage des réponses aide à prouver, pas à empêcher.
+
+![Distillation abusive : des comptes frauduleux interrogent un modèle par des intermédiaires et entraînent un modèle élève](../../../../assets/ia-et-securite-distillation-abusive.webp)
+
+*Distillation abusive : les comptes frauduleux et les intermédiaires cachent l’origine des requêtes, les réponses servent à entraîner le modèle élève. Image : Lucianix, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Distillation_attack_diagram.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
 **L’inférence d’appartenance (membership inference).** L’attaquant détermine si un échantillon spécifique faisait partie des données d’entraînement du modèle. C’est une atteinte à la vie privée : prouver qu’un individu était dans le dataset d’entraînement d’un modèle médical révèle qu’il avait la pathologie étudiée. Les shadow models (modèles auxiliaires entraînés par l’attaquant pour calibrer la détection) sont la technique dominante. La défense principale est la differential privacy, qui ajoute du bruit calibré pendant l’entraînement pour limiter l’influence de chaque exemple individuel — au prix d’une perte de précision du modèle.
 

@@ -47,6 +47,10 @@ Les acteurs qui menacent un système IA sont les mêmes que ceux qui menacent to
 
 La surface d’attaque d’un système IA est significativement plus large que celle d’une application web classique.
 
+![Application à base de LLM : une injection part de l’utilisateur, traverse l’orchestrateur et atteint le modèle](../../../../assets/ia-et-securite-nist-architecture-application-llm.webp)
+
+*L’orchestrateur relie l’utilisateur, le modèle, les données externes et les applications. Une instruction hostile peut entrer par le prompt, mais aussi par les données externes. Figure : [NIST AI 100-2 E2025](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf), figure 5 (recadrée).*
+
 **Le prompt** est la surface la plus évidente : tout ce que l’utilisateur envoie au modèle. C’est le vecteur du prompt injection direct (jailbreak, manipulation de rôle, encodage).
 
 **Les données de contexte RAG** sont la surface de l’injection indirecte : tout document indexé dans la base vectorielle peut contenir des instructions cachées que le LLM interprétera comme des commandes.
@@ -85,6 +89,10 @@ Trois référentiels complémentaires structurent le threat model d’un systèm
 **NIST AI RMF (AI Risk Management Framework)** est le cadre de gestion des risques IA du NIST.[^nist-rmf] Il est moins technique qu’OWASP ou ATLAS mais plus orienté gouvernance et processus. Il définit quatre fonctions (Govern, Map, Measure, Manage) qui structurent l’intégration de la gestion des risques IA dans l’organisation. Le document NIST AI 100-2 (Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations) est la référence technique associée, qui propose une taxonomie complète des attaques sur les systèmes IA prédictifs et génératifs.[^nist-aml]
 
 L’articulation entre ces trois référentiels est la suivante : OWASP donne les risques prioritaires à traiter pour une application LLM, ATLAS donne le kill chain et les TTPs pour le red teaming, et NIST AI RMF donne le cadre de gouvernance pour structurer l’ensemble. En pratique, un RSSI utilise OWASP pour prioriser les contrôles techniques, ATLAS pour structurer les tests adversariaux, et NIST AI RMF pour intégrer la sécurité IA dans la gouvernance SSI existante.
+
+![Taxonomie du NIST : attaques contre l’IA générative classées en disponibilité, intégrité, vie privée et détournement](../../../../assets/ia-et-securite-nist-attaques-ia-generative.webp)
+
+*Les attaques contre l’IA générative selon le NIST. Au centre, l’objectif de l’attaquant ; autour, l’accès dont il a besoin. Figure : [NIST AI 100-2 E2025](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf), figure 2 (recadrée).*
 
 > **🔵 Fil rouge — Épisode 3**
 > Karim utilise le framework OWASP Top 10 for LLM (numérotation 2026) pour cartographier les risques des trois cas d’usage de NovaSanté. Résultat :
