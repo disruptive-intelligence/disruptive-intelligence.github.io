@@ -34,7 +34,9 @@ Au-delà de l’EXIF (Ch 31), une photo révèle par son contenu visuel :
 
 **OSINT géo-visuel** est une discipline mature (Bellingcat, GeoGuessr). Un combinaison d’indices banaux permet une géolocalisation au quartier voire au bâtiment.
 
-**Pour la publication** : examiner chaque photo en imaginant ce qu’un attaquant motivé peut déduire. Recadrer, flouter agressivement les éléments contextuels.
+**Pour la publication** : examiner chaque photo en imaginant ce qu’un attaquant motivé peut déduire. Recadrer, masquer les éléments contextuels par un aplat plutôt qu’un flou. Des modèles d’IA grand public situent désormais une photo ordinaire en quelques secondes : fais le test sur les tiennes avant de publier. **Publier en différé** : la photo d’un lieu que tu as déjà quitté est bien moins dangereuse.
+
+**Les objets connectés trahissent le lieu autant que les photos.** En mars 2026, un marin a enregistré sa course sur le pont du porte-avions *Charles-de-Gaulle* : son parcours public sur Strava donnait la position du navire[^strava]. Mettre le profil sportif en privé, masquer les abords du domicile et du travail, et supprimer les anciennes activités : ce sont elles qui montrent les habitudes.
 
 ## 35.3 Voix : empreinte vocale et clonage
 
@@ -54,15 +56,16 @@ Ton style d’écriture est une empreinte. Caractéristiques :
 - Erreurs typographiques personnelles.
 - Préférences orthographiques (français de Belgique vs France, anglicismes).
 
-Cas Bitcoin et Satoshi Nakamoto : analyses stylométriques ont éliminé/proposé plusieurs candidats sur la base du seul style.
+Cas Bitcoin et Satoshi Nakamoto : plusieurs analyses de style ont désigné des candidats **différents**. La stylométrie oriente une enquête, elle ne prouve pas seule. Autre exemple : en 2013, elle a aidé à confirmer que J. K. Rowling écrivait sous le nom de Robert Galbraith.
 
 **Quand c’est important** : pour publication sous pseudonyme stable, si l’attaquant peut soupçonner qui tu es, comparer ton écriture pseudonyme à ton écriture connue est trivial. Le pseudonyme tombe.
 
 **Mitigations** :
 
-- **Réécriture par LLM** : faire passer ton texte par un LLM pour reformulation neutre. Atténue ta signature.
+- **Réécriture par LLM** : demander une reformulation neutre atténue la signature. Avec un modèle **local** : un LLM en ligne recevrait l’original, relié à ton compte.
 - **Discipline volontaire** : raccourcir ou allonger systématiquement les phrases par rapport à ton naturel, modifier ponctuation. Coût cognitif élevé, durabilité limitée.
 - **Pseudonymes à publication courte** : moins d’échantillons = moins de signature stable détectable.
+- **Le fond trahit plus que la forme** : anecdotes, références, sujets d’intérêt. C’est surtout cela que les LLM exploitent pour relier deux comptes (Ch 34.7). Tenir une liste de ce que le pseudonyme a déjà révélé.
 
 ## 35.5 Traces comportementales : horaires, lieux, routines
 
@@ -78,19 +81,19 @@ Pour une identité compartimentée : les routines doivent se compartimenter auss
 ## 35.6 Métadonnées comportementales hors numérique
 
 - **Achats** : régularité, lieux, types (cf. Ch 32).
-- **Déplacements** : transports en commun avec carte nominative (Navigo, Métro), péages, parking surveillé.
+- **Déplacements** : transports en commun avec carte nominative (Navigo, MOBIB), péages, lecture automatique des plaques, voiture connectée, vélos et trottinettes en libre-service.
 - **Présence physique** : caméras (CCTV public et privé), reconnaissance faciale en croissance dans certains pays.
 - **Smart home** : assistants vocaux qui enregistrent, thermostats connectés qui révèlent présence/absence.
 
 ## 35.7 Discipline du « jamais en ligne quand X »
 
-Une discipline simple à grande efficacité : *ne jamais* utiliser le compte sensible quand tu es identifiable autrement. Si ton téléphone perso est allumé chez toi, ton compte sensible ne se connecte pas en même temps depuis ton FAI domestique — corrélation triviale.
+Une règle simple : *ne jamais* utiliser le compte sensible quand tu es identifiable autrement. Si le compte sensible se connecte depuis ta box, ou depuis un lieu où ton téléphone personnel est allumé dans ta poche, les deux se relient.
 
 Schéma :
 
 - Compte sensible utilisé exclusivement depuis lieux/réseaux/appareils distincts.
-- Téléphone perso physiquement absent de ces sessions (laissé chez soi, en faraday bag, etc.).
-- Pas de cross-contamination horaire.
+- Téléphone perso physiquement absent de ces sessions (laissé chez soi, **allumé**, comme un jour ordinaire). L’éteindre à chaque session crée un second signal : deux présences qui s’excluent toujours finissent par désigner la même personne.
+- Pas d’horaires calés l’un sur l’autre.
 
 ## 35.8 *Fil rouge* — Léa adopte une routine stricte
 
@@ -98,7 +101,9 @@ Sur l’enquête, Léa s’impose :
 
 - Téléphone perso laissé chez elle (chargeur sur la table, comme si elle ne sortait pas) les jours d’enquête sensible.
 - Travail enquête uniquement depuis le bureau séparé (loué via le consortium), ou Tails sur laptop dédié dans un lieu calme.
-- Horaires d’enquête : afternoon et soir, jamais matin (qui est son créneau pro public).
+- Horaires d’enquête : variables, sans créneau fixe.
 - Communications avec Karim : créneaux convenus, jamais réponse impulsive.
+
+[^strava]: IT-Connect, [StravaLeaks : un footing dévoile la position du porte-avions Charles-de-Gaulle](https://www.it-connect.fr/stravaleaks-quand-un-simple-footing-devoile-la-position-exacte-du-porte-avions-charles-de-gaulle/), mars 2026.
 
 -----

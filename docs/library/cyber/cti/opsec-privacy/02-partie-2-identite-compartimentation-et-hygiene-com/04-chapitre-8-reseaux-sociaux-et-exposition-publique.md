@@ -28,7 +28,9 @@ Pour Facebook spécifiquement, utiliser l’outil intégré « Apparaître en ta
 
 ## 8.3 Paramétrage défensif par plateforme
 
-**Facebook / Meta** : profil verrouillé (public uniquement nom et photo), audience par défaut « Amis », désactivation de la reconnaissance faciale, désactivation du tagging automatique, restriction des recherches par email/téléphone, vérification de l’historique de publications.
+**Facebook / Meta** : profil verrouillé (public uniquement nom et photo), audience par défaut « Amis », validation manuelle des identifications sur les photos, refus de l’accès de l’application à toute la photothèque, restriction des recherches par email/téléphone, vérification de l’historique de publications.
+
+> 🟨 **Meta et l’IA.** Les conversations avec Meta AI servent à personnaliser contenus et publicités, et les publications publiques des adultes servent à entraîner ses modèles en Europe depuis 2025. Le formulaire d’opposition existe, mais ne joue que pour l’avenir. Règle simple : pas de sujet de santé, de politique ou de source dans un assistant intégré à un réseau social.
 
 **Instagram** : compte privé si possible, désactivation du suggéré, désactivation de la synchronisation des contacts (Instagram aspire ton carnet d’adresses si activé), audit des photos taguées.
 
@@ -38,7 +40,9 @@ Pour Facebook spécifiquement, utiliser l’outil intégré « Apparaître en ta
 
 **TikTok** : compte privé, désactivation du téléchargement de tes vidéos par d’autres, restriction des duets/stitch.
 
-**Bluesky, Mastodon** : décentralisé, mais ton serveur (instance) voit tout. Choisir une instance de confiance. Comportement à publication reste sous ton contrôle.
+**Mastodon** : réseau fédéré. L’administrateur de ton instance peut lire les messages directs, qui ne sont pas chiffrés de bout en bout. Choisir une instance de confiance.
+
+**Bluesky** : ouvert, mais bien plus centralisé que Mastodon en pratique. Toutes les publications, les « j’aime » et les listes de comptes **bloqués** sont publics et collectables par n’importe qui.
 
 ## 8.4 Photos et tagging
 
@@ -75,10 +79,10 @@ Ce que tu **ne publies pas** compte autant que ce que tu publies :
 
 ## 8.8 Alternatives décentralisées
 
-Mastodon et Bluesky proposent un modèle fédéré qui change la juridiction (instance choisie) et le modèle économique (souvent associatif). Mais :
+Mastodon fonctionne sur un modèle fédéré : la juridiction dépend de l’instance choisie, et le financement est souvent associatif. Bluesky repose sur un protocole ouvert (AT Protocol) avec un hébergement encore largement assuré par une seule société. Dans les deux cas :
 
 - Tes posts sont publics par design.
-- Ton instance voit tout (administrateur compris).
+- Ton instance (ou ton hébergeur) voit tout, administrateur compris.
 - La fédération expose certaines données à d’autres instances.
 
 Ce ne sont pas des refuges privacy, ce sont des alternatives au modèle économique. Pas la même chose.

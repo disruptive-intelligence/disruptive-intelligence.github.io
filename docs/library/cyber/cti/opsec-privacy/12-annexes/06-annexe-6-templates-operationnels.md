@@ -35,9 +35,9 @@ ADVERSAIRES PLAUSIBLES (top 5, par probabilité × capacité × motivation) :
 5.
 
 HORS PÉRIMÈTRE EXPLICITE :
-- 
-- 
-- 
+-
+-
+-
 
 MESURES PRIORITAIRES ACTUELLES :
 1.
@@ -47,8 +47,8 @@ MESURES PRIORITAIRES ACTUELLES :
 5.
 
 POINTS D'ATTENTION (à surveiller) :
-- 
-- 
+-
+-
 
 SIGNATURE :
 ```
@@ -78,11 +78,11 @@ HOTLINE JURIDIQUE :
 - Avocat de garde :
 
 CHECKLIST PERSONNELLE :
-[ ] Téléphone manif chargé, BFU, faraday bag
-[ ] Téléphone perso laissé éteint chez soi
+[ ] Téléphone manif chargé, à jour, éteint
+[ ] Téléphone perso laissé allumé chez soi
 [ ] Papier avec numéros essentiels
-[ ] Cash + CB prépayée
-[ ] Vêtements anonymes
+[ ] Pièce d’identité + espèces
+[ ] Vêtements ordinaires, visage découvert
 [ ] Lunettes / protection
 [ ] Pas de document compromettant
 
@@ -102,30 +102,30 @@ PROCÉDURE D'INCIDENT — VERSION [X.Y] — [DATE]
 
 CONTACTS D'URGENCE :
 - Avocat : [nom, téléphone]
-- Référent technique (si applicable) : 
+- Référent technique (si applicable) :
 - Famille de confiance :
 - Association de soutien :
-- Hotline crisis : Access Now Digital Security Helpline +1 888 414 0100
+- Aide numérique d’urgence : Access Now, help@accessnow.org
 
 EN CAS DE TÉLÉPHONE PERDU / VOLÉ :
 1. Localisation à distance via [iCloud / Google] : [étapes]
-2. Effacement à distance si nécessaire
+2. Mode perdu, puis effacement à distance si nécessaire (ne pas retirer du compte)
 3. Opérateur : [numéro support pour bloquer SIM]
 4. Comptes à révoquer en priorité : Apple / Google / Microsoft / banques / messageries
-5. Plainte police (numéro IMEI fourni à l'opérateur — noté dans 1Password sous "Matériel")
+5. Plainte police (numéro IMEI fourni à l'opérateur — noté ici, hors du téléphone : ____)
 
 EN CAS DE COMPTE COMPROMIS :
 1. Mot de passe changé depuis [appareil sain — préciser lequel]
-2. Sessions actives révoquées
-3. Audit modifications (mail récup, MFA, filtres)
+2. Sessions actives et applications autorisées révoquées
+3. Audit modifications (mail récup, MFA, filtres, transferts, appareils reliés)
 4. Comptes liés vérifiés
 5. Communication aux contacts si nécessaire
 
 EN CAS DE SPYWARE SUSPECTÉ :
-1. Mode avion + faraday
-2. NE PAS REDÉMARRER
-3. Access Now Helpline
-4. MVT / Citizen Lab
+1. Vérifier sur account.apple.com (ou page de sécurité du service)
+2. Écrire à Access Now depuis un AUTRE appareil
+3. NE PAS REDÉMARRER / RÉINITIALISER / METTRE À JOUR avant avis
+4. Relevé guidé (sysdiagnose, sauvegarde locale chiffrée)
 
 EN CAS DE DOXXING :
 1. Captures + horodatages
@@ -160,6 +160,8 @@ SÉCURITÉ COMPTES :
 [ ] Audit MFA sur 20 comptes critiques
 [ ] Revue gestionnaire de mots de passe (doublons, faibles)
 [ ] Codes de récupération à jour
+[ ] Appareils reliés : Signal, WhatsApp, Telegram
+[ ] Règles de transfert et applications autorisées (e-mail)
 
 APPAREILS :
 [ ] Mises à jour OS et firmware
@@ -186,30 +188,33 @@ NOTES :
 ```
 COMMENT ME JOINDRE CONFIDENTIELLEMENT
 
-Je travaille sur des dossiers parfois sensibles. Si vous souhaitez 
+Je travaille sur des dossiers parfois sensibles. Si vous souhaitez
 me contacter de manière sécurisée, voici les canaux que je vérifie :
 
-1. SECUREDROP : [lien .onion]
+Avant tout : n’écrivez ni depuis votre travail, ni depuis un appareil
+ou un réseau de votre employeur. N’imprimez rien pour moi.
+
+1. SECUREDROP / GLOBALEAKS : [lien .onion]
    À utiliser via Tor Browser (https://torproject.org).
    Anonyme. Préféré pour transmission de documents.
 
 2. SIGNAL : @username (pas de numéro de téléphone)
    Pour discussion préalable et coordination.
-   Vérification : Safety Numbers à comparer.
+   Réglez vos notifications sur « Aucun nom ni contenu ».
 
 3. EMAIL CHIFFRÉ : email@domain.org
-   Clé PGP : [fingerprint] — disponible sur Keys.OpenPGP.org
+   Clé PGP : [fingerprint] — disponible sur keys.openpgp.org
    Pour échanges techniques.
 
 4. SIMPLEX : Sur demande, je peux fournir un lien d'invitation.
 
-Avant tout envoi de documents sensibles, contactez-moi d'abord 
+Avant tout envoi de documents sensibles, contactez-moi d'abord
 pour que nous choisissions ensemble le canal adapté.
 
 Précautions à prendre de votre côté :
-- Ne pas utiliser un appareil professionnel pour me contacter.
+- Je ne vous demanderai jamais de code, de QR code à scanner ni d’argent.
 - Considérer Tor Browser sur Tails pour confidentialité maximale.
-- Ne jamais transmettre depuis un réseau de votre employeur.
+- Lanceur d’alerte : prenez d’abord conseil (Maison des Lanceurs d’Alerte).
 
 Cette page est à jour au [date].
 ```

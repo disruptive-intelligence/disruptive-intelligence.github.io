@@ -34,8 +34,8 @@ Pour chaque compte critique, note : email associé, MFA activé ou non, type de 
 Chaque appareil collecte et transmet :
 
 - Identifiants matériels : adresse MAC (Wi-Fi, Bluetooth), IMEI pour les téléphones, numéros de série, identifiants TPM, identifiants publicitaires (Advertising ID Android, IDFA iOS — désactivables).
-- Capteurs : GPS, accéléromètre (qui révèle des modes de transport, des activités physiques), microphone, caméra.
-- Connectivité : Wi-Fi probing (le téléphone qui hurle les noms des réseaux passés), Bluetooth/BLE beacons.
+- Capteurs : GPS, accéléromètre (qui révèle le mode de transport et l’activité physique, et que les applications lisent souvent sans demander d’autorisation), microphone, caméra.
+- Connectivité : sondes Wi-Fi (les téléphones récents utilisent une adresse MAC aléatoire et ne diffusent plus la liste des réseaux connus, sauf pour les réseaux **cachés**), balises Bluetooth des écouteurs, montres et traqueurs, qui eux ont souvent une adresse stable.
 - Logiciels installés : chaque application installe son SDK, qui collecte typiquement plus que ce que l’application semble faire.
 
 ## 4.4 Exposition par les applications
@@ -54,13 +54,13 @@ Chaque connexion réseau révèle :
 - **Métadonnées TLS** : horodatages, suites cryptographiques, taille des échanges.
 - **Wi-Fi et Bluetooth** : émissions radio en clair de probes et de beacons.
 
-Le FAI voit *tout* ce qui passe par sa box (sauf si VPN). Les opérateurs cellulaires aussi. Les exploitants de Wi-Fi public également.
+Le FAI voit *vers où* part tout ton trafic (adresses IP, volumes, horaires, et noms de domaine si DNS et SNI sont en clair), pas le contenu des échanges HTTPS. Les opérateurs mobiles et les exploitants de Wi-Fi public sont dans la même position. Un VPN déplace cette visibilité vers le fournisseur du VPN.
 
 ## 4.6 Exposition par le cloud
 
 La synchronisation automatique est la fuite cloud la plus massive. Les photos iCloud/Google Photos s’uploadent automatiquement avec leurs métadonnées EXIF (Ch 31). Les contacts iCloud/Google synchronisent ton carnet d’adresses chez Apple/Google. Les sauvegardes WhatsApp dans iCloud/Google Drive ne sont pas chiffrées de bout en bout par défaut (et le sont seulement si activées explicitement).
 
-Quand Apple Advanced Data Protection (ADP) est activée, une partie significative des données iCloud devient chiffrée de bout en bout (photos, sauvegardes iCloud, notes, rappels, signets Safari, etc.). Mais : les contacts, le calendrier, et les mails iCloud restent accessibles à Apple pour des raisons d’interopérabilité (Ch 14 et 30).
+Quand Apple Advanced Data Protection (ADP) est activée, une partie significative des données iCloud devient chiffrée de bout en bout (photos, sauvegardes iCloud, notes, rappels, signets Safari, etc.). Mais les contacts, le calendrier et les mails iCloud restent accessibles à Apple pour des raisons d’interopérabilité (Ch 15 et 30). ADP n’est plus proposée au Royaume-Uni depuis février 2025.
 
 ## 4.7 Exposition par les métadonnées
 
@@ -69,7 +69,7 @@ Les métadonnées sont le gisement le plus sous-estimé. À traiter en profondeu
 - **EXIF photo** : coordonnées GPS, modèle d’appareil, numéro de série, horodatage, profil ICC personnalisé qui peut identifier l’écran de prise de vue ou de retouche.
 - **PDF** : auteur, logiciel de création, historique de révisions, objets cachés, signatures invisibles.
 - **Office (DOCX/XLSX/PPTX)** : auteur, commentaires, suivi des modifications activé sans en avoir conscience.
-- **Audio/vidéo** : tags, codecs, traces de montage, voire artefacts d’enregistrement (gyroscope révélant le modèle exact d’iPhone).
+- **Audio/vidéo** : tags, codecs, traces de montage, modèle d’appareil et position GPS (les vidéos d’un téléphone en contiennent autant que les photos), voire signature propre au capteur photo (bruit PRNU), qui permet de rattacher une image à **un** appareil précis.
 
 ## 4.8 Exposition par l’entourage
 
@@ -85,12 +85,15 @@ L’analyse comportementale identifie des motifs : tu te connectes à Tor tous l
 
 ## 4.10 Exposition par les fuites
 
-HaveIBeenPwned recense, en 2025-2026, plus de 13 milliards de credentials exposées issues de fuites passées. Si tu utilises internet depuis plus de cinq ans, ton email principal a presque certainement été inclus dans au moins une fuite. Le contenu varie : email + mot de passe (le plus courant), email + numéro de téléphone, profil complet (LinkedIn 2021), informations bancaires (rares mais existantes).
+HaveIBeenPwned recense, fin 2026, plus de 18 milliards de comptes exposés dans un peu plus de 1 000 fuites. Si tu utilises internet depuis plus de cinq ans, ton email principal a presque certainement été inclus dans au moins une fuite. Le contenu varie : email + mot de passe (le plus courant), email + numéro de téléphone, profil complet (LinkedIn 2021), informations bancaires (rares mais existantes).
 
 Ces fuites alimentent :
 
 - Le *credential stuffing* : tentative automatisée de réutilisation des mots de passe fuités sur d’autres services. Première cause de compromission de comptes pour la majorité des utilisateurs.
 - L’OSINT : un attaquant peut croiser ton email avec une fuite pour obtenir d’autres infos (numéro de téléphone, anciens mots de passe pouvant révéler des motifs).
+
+En France, les fuites de 2024 à 2026 (opérateurs télécoms, organismes sociaux, santé, fédérations sportives) ont ajouté un ingrédient décisif : l’**IBAN, la date de naissance, l’adresse et parfois le numéro de sécurité sociale**. Un faux conseiller bancaire qui récite ces données n’a donc rien prouvé.
+
 - Le *doxxing* : agrégation pour produire un dossier ciblé.
 
 ## 4.11 Méthode d’audit personnel en 10 étapes
@@ -128,19 +131,19 @@ Léa fait l’exercice. Ses résultats, en synthèse :
 1. WhatsApp synchronisé dans iCloud, sauvegardes non chiffrées par défaut.
 1. Carnet d’adresses iCloud → contient les numéros de plusieurs sources potentielles.
 1. Compte Twitter/X avec géotag occasionnel activé.
-1. Account-pivoted via PimEyes : photos professionnelles publiques permettent reverse image vers comptes personnels.
-1. Identifiants publicitaires actifs sur téléphone (IDFA + Android ID secondaire).
+1. Pivot par le visage : à partir de sa photo professionnelle publique, PimEyes retrouve ses comptes personnels.
+1. Identifiants publicitaires actifs sur téléphone (IDFA de l’iPhone, identifiant publicitaire d’un ancien téléphone Android).
 1. Réutilisation d’un même pseudo « LeaM » sur trois forums professionnels, dont un lié à son identité civile.
 1. Présence Strava active avec parcours de course incluant son domicile et son bureau.
 1. GitHub avec son nom civil et email pro, contributions horodatées révélant son rythme de travail.
 1. Mailing-list professionnelle archivée publiquement avec ses anciennes adresses.
 1. Photos taguées par son frère sur Instagram révèlent vacances, famille, lieux fréquentés.
-1. Adresse postale et téléphone fixe dans le registre du commerce belge (entreprise individuelle).
+1. Adresse postale et téléphone fixe dans la Banque-Carrefour des Entreprises, le registre belge (elle exerce en personne physique).
 
 **Décision** : avant tout outil de chiffrement, Léa décide de consacrer deux week-ends à réduire cette empreinte. Le reste du cours l’accompagne dans cette démarche.
 
 > 🟩 **À retenir du chapitre 4**
-> 
+>
 > - L’empreinte numérique a trois dimensions : volontaire, involontaire, héritée.
 > - Neuf vecteurs d’exposition à auditer systématiquement.
 > - L’audit personnel en 10 étapes est le préalable à toute action de durcissement.

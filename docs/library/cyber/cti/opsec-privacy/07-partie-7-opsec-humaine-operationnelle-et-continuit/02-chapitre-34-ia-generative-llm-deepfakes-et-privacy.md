@@ -22,10 +22,13 @@ L’IA générative 2023-2026 a modifié quatre vecteurs :
 
 Quand tu utilises ChatGPT, Claude, Gemini, Mistral Le Chat depuis le navigateur ou l’app, tu envoies tes prompts à leurs serveurs. Conséquences :
 
-- **Stockage** : par défaut, les conversations sont stockées et utilisables pour amélioration des modèles.
-- **Logs** : disponibles à l’opérateur, accessibles sur réquisition légale.
+- **Stockage** : par défaut, les conversations sont conservées. Leur usage pour l’entraînement dépend d’un **réglage**, souvent activé.
+- **Accès** : employés habilités (sécurité, abus), prestataires, justice sur réquisition.
+- **La suppression n’est pas toujours immédiate, ni garantie.** De mai à septembre 2025, une décision de justice américaine a obligé OpenAI à conserver des conversations que les utilisateurs avaient supprimées, dans son litige avec le *New York Times*[^oaiord].
+- **Liens de partage** : une conversation « partagée » est une page publique. Des milliers se sont retrouvées dans les moteurs de recherche en 2025.
 - **Pas d’E2EE** : du contenu en clair entre toi et le fournisseur.
-- **Sensitivity** : un prompt révèle ton sujet d’intérêt, ton vocabulaire, ton style, ton contexte professionnel.
+- **Publicité** : des annonces ciblées apparaissent depuis 2026 dans l’offre gratuite et l’offre d’entrée de ChatGPT.
+- **Sensibilité** : un prompt révèle ton sujet d’intérêt, ton vocabulaire, ton style, ton contexte professionnel.
 
 **Comportements à éviter** : envoyer à un LLM cloud des informations personnelles identifiantes sensibles (numéros, noms de sources, contenus internes confidentiels, dossiers médicaux).
 
@@ -33,10 +36,11 @@ Quand tu utilises ChatGPT, Claude, Gemini, Mistral Le Chat depuis le navigateur 
 
 Plusieurs fournisseurs proposent des options :
 
-- **ChatGPT « Temporary Chat »** : pas de stockage long terme. À activer manuellement.
-- **Claude.ai** : politique de non-entraînement sur conversations consumer par défaut depuis 2024-2025.
+- **ChatGPT « Temporary Chat »** : hors historique, sans entraînement, supprimé après 30 jours. À activer à chaque fois. L’entraînement se coupe dans Paramètres > Gestion des données.
+- **Claude.ai** : depuis août 2025, les comptes grand public ont un réglage « Aider à améliorer Claude ». Activé : les conversations peuvent servir à l’entraînement et sont gardées jusqu’à **5 ans**. Désactivé : suppression sous 30 jours après effacement. Les conversations privées (*incognito*) sont exclues dans tous les cas[^anthropic].
 - **API mode** vs **interface chat** : l’API offre généralement de meilleures garanties contractuelles (pas d’entraînement, rétention configurable). Pour usage pro sérieux.
 - **Plans entreprise** : politiques de rétention contrôlées contractuellement.
+- **Exception commune** : une conversation signalée comme dangereuse, ou un avis donné par « pouce », peut être conservée bien plus longtemps, quel que soit le réglage.
 
 Lire la politique du fournisseur à jour est indispensable, les choses bougent vite.
 
@@ -48,9 +52,16 @@ L’alternative privacy : faire tourner un LLM **sur ta machine**. Le prompt ne 
 - **LM Studio** : interface graphique, profil grand public.
 - **llama.cpp** : moteur d’inférence efficace, base de plusieurs solutions.
 
-**Performance** : sur Mac M-series ou laptop avec GPU récent, modèles 7-13B donnent qualité utilisable. Modèles 70B exigent matériel sérieux mais possibles. Qualité légèrement inférieure aux frontières (GPT, Claude, Gemini) mais en progression rapide.
+**Performance** : sur Mac M-series ou laptop avec GPU récent, les modèles de 8 à 30 milliards de paramètres suffisent pour résumer, traduire, reformuler ou classer. Prévoir 16 Go de mémoire au minimum, 32 Go pour être à l’aise. L’écart avec les meilleurs modèles en ligne reste net sur le raisonnement complexe.
 
 **Pour qui** : profils qui traitent des informations confidentielles et veulent rester maîtres. Excellent pour analyse de documents sensibles, brainstorming privé, drafting de notes confidentielles.
+
+**Local ne veut pas dire étanche** :
+
+- l’historique est écrit en clair sur le disque : chiffrement du disque obligatoire ;
+- vérifier que l’outil n’a pas de fonctions « cloud » activées, et tester **réseau coupé** ;
+- ne pas exposer le serveur local au réseau : des milliers d’instances Ollama sont trouvables sur Internet ;
+- télécharger les modèles depuis la source officielle, au format GGUF ou safetensors.
 
 ## 34.5 Connecteurs IA (MCP, plug-ins, agents)
 
@@ -59,9 +70,11 @@ L’année 2024-2025 a vu se généraliser les **connecteurs** entre LLM et donn
 **Risques** :
 
 - **Élargissement de surface** : l’agent peut accéder à tes données plus largement que tu ne le réalises.
-- **Prompt injection** : un document piégé peut faire faire des actions à un agent (exfiltration, modifications, envoi de messages). Vecteur d’attaque actif documenté en 2024-2025.
+- **Prompt injection** : un document piégé peut faire faire des actions à un agent (exfiltration, modifications, envoi de messages). Aucune parade complète n’existe à ce jour.
 - **Persistance** : agent qui s’authentifie une fois et tourne en arrière-plan.
 - **Données exposées au fournisseur LLM** : tout ce que l’agent lit, le LLM l’a vu.
+
+**Les trois ingrédients à ne jamais réunir** dans un même agent : accès à des données privées, lecture de contenus venus de l’extérieur (mails, pages web), et moyen d’envoyer quelque chose dehors. Avec les trois, un simple mail piégé suffit à faire sortir tes documents.
 
 **Pratique défensive** :
 
@@ -74,11 +87,13 @@ L’année 2024-2025 a vu se généraliser les **connecteurs** entre LLM et donn
 
 Intégrations IA system-level. Spécificités :
 
-- **Apple Intelligence** : revendique « Private Cloud Compute » avec architecture attestable. Pour requêtes locales (Siri reformulation, etc.) : on-device. Pour requêtes complexes : Apple Cloud Compute en E2EE attestable. Garanties techniques sérieuses mais auditabilité limitée pour utilisateur externe.
-- **Microsoft Copilot dans Windows et Recall** : Recall est annoncée comme une fonctionnalité réservée aux **Copilot+ PCs** (matériel récent intégrant un NPU dédié), **opt-in** au niveau de l’utilisateur (la fonctionnalité n’est pas activée par défaut depuis le re-lancement), avec snapshots stockés localement et index présentés par Microsoft comme chiffrés et liés au Secure Enclave de la machine. La fonctionnalité avait été initialement déployée sans ces garanties en 2024, ce qui avait suscité une vague de critiques de chercheurs en sécurité ; Microsoft a suspendu puis re-lancé Recall fin 2024 avec ces protections additionnelles. Les critiques de fond persistent : capture régulière de l’écran indexée par IA crée par construction une base d’informations sensibles, dont la sécurité repose entièrement sur la robustesse de la TEE locale et l’absence d’exploitation de la machine. Pour profils sensibles : laisser Recall désactivé.
+- **Apple Intelligence** : revendique « Private Cloud Compute » avec architecture attestable. Pour requêtes locales (Siri reformulation, etc.) : on-device. Pour les requêtes complexes : serveurs dédiés d’Apple, sans conservation, dont le code est publié pour vérification par des chercheurs. Ce n’est pas du bout en bout au sens d’une messagerie : le serveur traite la demande en clair, dans un environnement contrôlé. Les demandes confiées à un modèle tiers suivent les règles de ce tiers.
+- **Microsoft Copilot dans Windows et Recall** : Recall est annoncée comme une fonctionnalité réservée aux **Copilot+ PCs** (matériel récent intégrant un NPU dédié), **opt-in** au niveau de l’utilisateur (la fonctionnalité n’est pas activée par défaut depuis le re-lancement), avec snapshots stockés localement et index présentés par Microsoft comme chiffrés et traités dans une enclave isolée par virtualisation (VBS), déverrouillée par Windows Hello. La fonctionnalité avait été initialement déployée sans ces garanties en 2024, ce qui avait suscité une vague de critiques de chercheurs en sécurité ; Microsoft a suspendu puis re-lancé Recall fin 2024 avec ces protections additionnelles. Les critiques de fond persistent : capture régulière de l’écran indexée par IA crée par construction une base d’informations sensibles, dont la sécurité repose sur cette enclave et sur l’absence de compromission de la session. Pour profils sensibles : laisser Recall désactivé.
 - **Gemini sur Android** : intégration profonde aux services Google, transmission cloud par défaut.
 
 **Pour profils sensibles** : désactiver autant que possible les fonctionnalités IA système qui transmettent du contenu hors appareil.
+
+**Désanonymisation par LLM.** Une étude présentée à USENIX Security 2026 montre que des modèles relient automatiquement des comptes pseudonymes à des personnes réelles, à partir du seul contenu publié : jusqu’à 55 % des comptes retrouvés avec 90 % de précision, dans certains jeux de données[^deanon-2]. Ce travail prenait des heures à un enquêteur. Conséquence pour un pseudonyme : **chaque détail biographique compte et s’additionne** (métier, ville, âge des enfants, voyage). Voir Ch 35.4.
 
 ## 34.7 Aspiration de données par entraînement
 
@@ -95,25 +110,25 @@ Les modèles LLM ont été entraînés sur des corpus massifs incluant du conten
 Pour qui produit du contenu en ligne et veut limiter son ingestion :
 
 - **robots.txt** : standard historique, respecté par Google et Bing, ignoré par certains crawlers d’entraînement.
-- **ai.txt** : standard émergent 2024-2025, plus spécifique pour exclure entraînement IA.
-- **Méta-tags HTML** : `<meta name="robots" content="noai, noimageai">` (efficacité variable).
+- **ai.txt** : proposition restée marginale ; les grands robots se bloquent plutôt par leur nom dans `robots.txt` (GPTBot, ClaudeBot, Google-Extended, CCBot).
+- **Méta-tags HTML** : `<meta name="robots" content="noai, noimageai">` (convention non officielle, efficacité faible).
 - **Cloudflare AI bot blocking** : depuis 2024, option dans Cloudflare pour bloquer les bots IA identifiés.
 - **Cadre légal** : le RGPD (art. 21) permet l’opposition au traitement, applicable au scraping pour entraînement selon une lecture progressivement reconnue. La directive sur le droit d’auteur de 2019 (art. 4) prévoit le « opt-out » pour le data mining commercial.
 
 ## 34.9 Deepfakes vidéo : état 2025-2026
 
-La qualité des deepfakes vidéo a passé en 2024-2025 le seuil de plausibilité pour observateur non averti. Outils : Sora (OpenAI), Veo (Google), Gen-3 (Runway), HeyGen, D-ID, plus une cohorte open source.
+La qualité des deepfakes vidéo a passé en 2024-2025 le seuil de plausibilité pour observateur non averti. Outils : Veo (Google), Runway, Kling, HeyGen, et de nombreux modèles ouverts, sans garde-fou. Le remplacement de visage **en direct** pendant un appel est accessible à un particulier.
 
 Cas documentés :
 
 - Faux Zelensky annonçant capitulation (2022, peu convaincant à l’époque).
-- Faux Macron en mai 2024 (deepfake politique en période électorale).
+- Fausses vidéos de responsables politiques avant des scrutins, dans presque chaque campagne européenne depuis 2024.
 - Sextorsion par deepfake en croissance, particulièrement contre femmes (cf. Sensity, Cyber Civil Rights Initiative).
-- Faux call vidéo CFO Arup, Hong Kong, début 2024 : virement de 25 M$ après deepfake convaincant en réunion vidéo.
+- Fausse réunion vidéo chez Arup, Hong Kong, début 2024 : environ 25 M$ virés. Les faux collègues étaient des vidéos **préenregistrées**, d’après la police : la victime n’a presque pas interagi.
 
 ## 34.10 Deepfakes audio : voice cloning
 
-Encore plus mature que la vidéo. Outils : ElevenLabs, Resemble AI, plus solutions open source. **Trois secondes** d’enregistrement de voix suffisent pour cloner avec qualité plausible.
+Encore plus mature que la vidéo. Outils : ElevenLabs, Resemble AI, plus solutions open source. Quelques secondes suffisent pour une imitation reconnaissable, quelques minutes pour une voix difficile à distinguer, surtout au téléphone où le son est dégradé.
 
 Cas en croissance :
 
@@ -123,7 +138,7 @@ Cas en croissance :
 
 ## 34.11 Biométrie vocale et auth téléphonique
 
-Implication : la sécurité par « reconnaissance de la voix » au téléphone (utilisée par certaines banques, services administratifs, parfois Apple ID via Siri) est devenue **structurellement faible**. Les institutions qui en dépendent migrent ou doivent.
+Implication : la sécurité par « reconnaissance de la voix » au téléphone (utilisée par certaines banques, services administratifs, serveurs vocaux) est devenue **structurellement faible**. Les institutions qui en dépendent migrent ou doivent.
 
 **Pour toi** : si une institution te propose auth vocale comme seule MFA, refuser. Demander alternative.
 
@@ -131,9 +146,9 @@ Implication : la sécurité par « reconnaissance de la voix » au téléphone (
 
 Pour réunions sensibles à distance :
 
-- **Codes hors bande** : convenir d’un mot de passe convenu en personne, à prononcer en début de visio pour authentifier.
-- **Vidéo conférencière** : un deepfake en temps réel est aujourd’hui difficile à maintenir sous gestures complexes ; demander à la personne de poser une main de manière inattendue, tourner la tête vivement, montrer une pièce d’identité — peut révéler artefacts.
-- **Rappel sur canal vérifié** : si doute, raccrocher et rappeler sur le numéro connu.
+- **Codes hors bande** : convenir en personne d’une question et d’une réponse, à changer après usage. Mieux qu’un mot unique : une **demande imprévue** dont seule la vraie personne a la réponse.
+- **Test visuel** : passer la main devant le visage, se mettre de profil, changer la lumière. Utile si cela échoue, **sans valeur si cela réussit** : les outils progressent chaque mois.
+- **Rappel sur canal vérifié** : raccrocher et rappeler sur le numéro connu. C’est la seule vérification qui ne dépend pas des progrès de l’IA.
 
 ## 34.13 Détection de deepfake : état de l’art
 
@@ -147,7 +162,7 @@ Outils en croissance, fiabilité partielle :
 
 ## 34.14 Watermarking : C2PA, SynthID
 
-- **C2PA (Coalition for Content Provenance and Authenticity)** : standard de provenance cryptographique d’images, vidéos, documents. Adobe, Microsoft, Sony, BBC. Embarque dans le fichier l’historique de capture/modifications, signé. Pour authentifier l’origine d’un contenu.
+- **C2PA (Coalition for Content Provenance and Authenticity)** : standard de provenance cryptographique d’images, vidéos, documents. Adobe, Microsoft, Sony, BBC. Embarque dans le fichier l’historique signé de capture et de modifications. Présent dans certains appareils photo et téléphones récents, dont les Pixel 10. **Côté OPSEC, c’est aussi une métadonnée** : vérifier ce qui est inscrit avant de publier une image de source. Pour authentifier l’origine d’un contenu.
 - **SynthID** (Google DeepMind) : watermark invisible dans contenus générés par IA Google. Détectable par outils dédiés.
 - **Limites** : volontaire, supprimable, partiellement déployé. Utile mais pas suffisant.
 
@@ -171,14 +186,23 @@ Du côté défensif :
 - **Génération de leurres** (honeypots intelligents).
 - **Aide à la rédaction de procédures, formation, sensibilisation**.
 
-L’asymétrie en 2026 : l’IA aide les deux camps à l’avantage de l’attaquant *à court terme* (l’attaque scale plus facilement que la défense), mais à l’avantage du défenseur à moyen terme si déploiement systématique.
+L’asymétrie en 2026 : l’IA aide les deux camps à l’avantage de l’attaquant *à court terme* (l’attaque scale plus facilement que la défense), le défenseur garde l’avantage de connaître son propre terrain, s’il s’équipe.
 
 ## 34.17 Cadre éthique : usage de l’IA dans son propre travail
 
-Ce cours postule un usage IA éthique : compréhension, rédaction, analyse, formation. Pas de génération de contenu trompeur, pas d’impersonation, pas d’utilisation pour harceler. Le droit (loi française de 2024 sur deepfakes, AI Act UE) sanctionne désormais explicitement plusieurs usages malveillants.
+Ce cours postule un usage IA éthique : compréhension, rédaction, analyse, formation. Pas de génération de contenu trompeur, pas d’impersonation, pas d’utilisation pour harceler. En France, la loi du 21 mai 2024 (SREN) punit la diffusion d’un contenu généré par IA représentant une personne sans son accord, si ce n’est pas évident ou signalé (art. 226-8 du Code pénal), et plus sévèrement un montage à caractère sexuel (art. 226-8-1). Le règlement européen sur l’IA impose depuis août 2026 de signaler les deepfakes.
 
 ## 34.18 *Fil rouge* — Léa face à un deepfake de sa source
 
-Trois mois après sa première rencontre avec Karim, Léa reçoit un appel vidéo Signal. Voix et image de Karim, ton paniqué : « Léa, j’ai besoin que tu rendes les documents, ils savent, c’est dangereux pour ma famille. » Léa ressent le malaise — le ton n’est pas tout à fait celui de Karim. Elle applique le protocole pré-convenu : « Karim, peux-tu me redire le proverbe qu’on a échangé la première fois ? ». Silence côté appel, puis raccrochage. Léa contacte ensuite Karim sur leur canal SimpleX par texte : Karim répond, c’est bien lui, et il n’a pas appelé. Tentative de deepfake confirmée. Bascule en alerte, audit complet des canaux, vérification que la stack tient toujours.
+Au neuvième mois de l’enquête, Léa reçoit un appel vidéo Signal d’un **nouveau numéro**. Le visage et la voix sont ceux de Karim, ton paniqué : « Léa, j’ai besoin que tu rendes les documents, ils savent, c’est dangereux pour ma famille. »
+
+1. Deux anomalies avant même le contenu : Karim n’a jamais utilisé Signal avec elle, et il réclame une action urgente.
+1. Elle pose la question convenue entre eux au début de l’enquête. Silence, puis l’appel est coupé.
+1. Elle écrit à Karim sur leur canal SimpleX, déjà vérifié : il n’a pas appelé.
+1. La conclusion la plus grave n’est pas le deepfake : **quelqu’un sait que Karim est sa source, et connaît le numéro de Léa.** Elle prévient l’avocate et la rédaction, suspend les échanges, puis cherche d’où vient la fuite.
+
+[^oaiord]: OpenAI, [How we’re responding to The New York Times' data demands](https://openai.com/index/response-to-nyt-data-demands/).
+[^anthropic]: Anthropic, [How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data), juillet 2026.
+[^deanon-2]: Lermen et al., [Large-scale online deanonymization with LLMs](https://www.usenix.org/conference/usenixsecurity26/presentation/lermen), USENIX Security 2026. Les auteurs n’ont pas testé la méthode sur de vrais comptes anonymes, pour des raisons éthiques.
 
 -----

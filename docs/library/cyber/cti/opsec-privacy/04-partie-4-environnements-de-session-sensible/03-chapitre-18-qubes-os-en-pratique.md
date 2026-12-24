@@ -75,10 +75,10 @@ Configuration :
 
 ## 18.8 Coût et ergonomie
 
-- **Matériel** : 16 GB RAM minimum (32 recommandé), CPU avec virtualisation et IOMMU, GPU compatible, SSD rapide.
+- **Matériel** : 16 GB RAM minimum (32 recommandé), CPU avec virtualisation et IOMMU, GPU compatible (Intel intégré de préférence), SSD rapide. Vérifier le modèle dans la liste de compatibilité du projet. Qubes ne fonctionne pas sur Apple Silicon.
 - **Apprentissage** : compter 2-4 semaines pour fluidité opérationnelle.
 - **Friction quotidienne** : copier-coller inter-qubes intentionnel, gestion réseau par qubes, raccourcis à apprendre.
-- **Compatibilité** : pas de Wayland pour l’instant, certaines applis graphiques moins fluides.
+- **Compatibilité** : affichage encore fondé sur X11 dans dom0 (l’isolation est assurée par les qubes, pas par le serveur graphique), pas d’accélération 3D dans les qubes. Version courante fin 2026 : 4.3 ; la 4.2 n’est plus maintenue depuis juin 2026.
 
 ## 18.9 Architectures de référence
 
@@ -93,22 +93,22 @@ Yann T., RSSI d’une ONG des droits humains à Genève, déploie Qubes sur les 
 -----
 
 > 🟦 **Capstone 2 — Chaîne complète de session sensible**
-> 
-> **Scénario** : Tu reçois sur Signal un message d’une nouvelle source. Elle annonce avoir des documents. Elle propose de les envoyer via un lien Onion en clic-bouton. Tu sais qu’elle est exposée et que les documents sont sensibles. Comment procèdes-tu, étape par étape ?
-> 
+>
+> **Scénario** : Tu reçois sur Signal un message d’une nouvelle source. Elle annonce avoir des documents. Elle propose de les envoyer par un lien .onion. Tu sais qu’elle est exposée et que les documents sont sensibles. Comment procèdes-tu, étape par étape ?
+>
 > **Procédure attendue** :
-> 
-> 1. **Vérifier l’identité de la source** sur Signal (Safety Number, cf. Ch 26) avant tout échange substantiel.
+>
+> 1. **Vérifier le canal, puis la personne.** Le numéro de sécurité Signal prouve que personne n’intercepte la conversation ; il ne dit pas **qui** tient le téléphone. L’identité se vérifie autrement : question dont seule la source a la réponse, rencontre, recoupement du document. Un inconnu qui presse d’ouvrir un lien est aussi un scénario d’attaque classique contre les journalistes.
 > 1. **Préparer un environnement jetable** : Tails sur USB dédiée à cette enquête, ou un qube disposable sur Qubes si tu travailles sur Qubes au quotidien.
 > 1. **Routage Tor** : Tails route tout via Tor par défaut ; pour Qubes, utiliser anon-whonix.
 > 1. **Téléchargement** : depuis l’environnement isolé, accéder au lien Onion et récupérer les fichiers.
-> 1. **Vérification d’intégrité** : si la source a fourni un hash (SHA-256), le vérifier hors bande (canal Signal ou téléphone). Sinon, accepter le risque.
+> 1. **Vérification d’intégrité** : si la source a fourni un hash (SHA-256), le vérifier par un **autre** canal que celui qui a transmis le fichier. Sinon, accepter le risque.
 > 1. **Sas de transition** : passer les fichiers par Dangerzone (Ch 16) pour produire des PDF propres.
-> 1. **Archivage chiffré** : chiffrer les fichiers source (avec GPG + clé PGP de stockage, ou conteneur VeraCrypt/Cryptomator) avant de les sortir de l’environnement isolé.
+> 1. **Archivage chiffré** : chiffrer les fichiers source (avec GPG + clé PGP de stockage, ou conteneur VeraCrypt) avant de les sortir de l’environnement isolé.
 > 1. **Stockage** : sur un disque chiffré séparé, idéalement dans un qube vault si Qubes, ou sur un disque externe chiffré rangé physiquement.
-> 1. **Destruction des traces** : si Tails, redémarrage = traces effacées ; si dispVM Qubes, fermeture = destruction.
+> 1. **Destruction des traces** : si Tails, extinction = plus de trace sur l’ordinateur ; si dispVM Qubes, fermeture = destruction.
 > 1. **Documentation** : noter dans un journal d’enquête (chiffré) : date, source, hash des fichiers, environnement utilisé. Pour traçabilité interne, pas pour partage.
-> 
+>
 > Léa, dans le fil rouge, applique cette procédure quand Karim B. lui transmet son premier paquet de documents : Tails sur USB neuve achetée pour cette enquête, ouverture des PDF via Dangerzone, archivage dans un conteneur VeraCrypt sur disque externe rangé dans un coffre.
 
 -----

@@ -84,22 +84,22 @@ Pour éviter le sur-dimensionnement (et le sous-dimensionnement) qui sont les de
 
 - *Pour qui* : tout adulte connecté, sans contexte de menace personnalisée. La grande majorité des lecteurs.
 - *Objectif* : réduire significativement la surface d’exposition au capitalisme de surveillance, à la criminalité opportuniste, aux fuites de credentials, aux harcèlements de bas niveau.
-- *Stack type* : gestionnaire de mots de passe (Bitwarden) + MFA matériel (YubiKey) ou TOTP pour comptes critiques + Signal pour communications + chiffrement disque (BitLocker / FileVault / LUKS) + mises à jour disciplinées + sauvegardes 3-2-1 + uBlock Origin + DNS chiffré + ADP iCloud si Apple.
+- *Stack type* : gestionnaire de mots de passe (Bitwarden) + clés d’accès (*passkeys*) ou clé matérielle FIDO2 pour les comptes critiques, TOTP à défaut + Signal pour les communications, notifications sans contenu + chiffrement disque (BitLocker / FileVault / LUKS) + mises à jour disciplinées + sauvegardes 3-2-1 + uBlock Origin + DNS chiffré + ADP iCloud si Apple.
 - *Coût* : 50-200 € de matériel (YubiKey, abonnement gestionnaire éventuel), 2-3 h de configuration initiale, 15-30 min par mois de maintenance.
-- *Ce que ce niveau fait* : élimine 90 % du risque statistique.
+- *Ce que ce niveau fait* : neutralise l’essentiel des attaques de masse (hameçonnage, mots de passe réutilisés, vol d’appareil éteint). Il ne protège pas d’un code malveillant que tu exécutes toi-même (ClickFix, Ch 33).
 
 **Niveau 2 — Profil exposé**
 
 - *Pour qui* : journaliste, militant identifié, dirigeant d’entreprise sensible, personnalité publique modérée, professionnel du droit ou de la santé manipulant des dossiers sensibles, personne ayant un adversaire de proximité connu et motivé.
 - *Objectif* : ajouter une compartimentation forte et une résistance aux attaques ciblées de niveau intermédiaire.
-- *Stack type* : N1 + GrapheneOS sur Pixel dédié *ou* iPhone avec Lockdown Mode + SimpleX pour canaux les plus sensibles + Tails sur USB pour sessions ponctuelles + Mullvad VPN permanent + Mullvad Browser quotidien + email Proton avec alias + procédures BEC si pro + reboot quotidien des appareils sensibles.
+- *Stack type* : N1 + GrapheneOS sur Pixel dédié *ou* iPhone avec Lockdown Mode + SimpleX pour canaux les plus sensibles + Tails sur USB pour les sessions ponctuelles + VPN de confiance permanent + Mullvad Browser au quotidien + email Proton avec alias + procédures BEC si pro + reboot quotidien des appareils sensibles.
 - *Coût* : 500-1500 € (Pixel, USB Tails, abonnements), 1-2 jours de configuration initiale + apprentissage continu, 1-2 h par mois de maintenance disciplinée.
 
 **Niveau 3 — HVT / source / journaliste sensible / cible documentée**
 
 - *Pour qui* : journaliste avec enquête en cours sur acteurs ressourcés, lanceur d’alerte avant divulgation, opposant politique en exil, dissident, avocat de la défense sur dossier sensible, personne ayant reçu une *Threat Notification* d’Apple/Google/Meta.
 - *Objectif* : résister aux attaques par spyware mercenaire, à l’analyse forensique avancée, à la coercition juridique transfrontière.
-- *Stack type* : N2 + Qubes OS sur laptop principal + Whonix dans Qubes + GrapheneOS avec profils multiples + air-gap pour secrets long terme + MVT mensuel + iVerify + audit forensique périodique + plan d’incident documenté + équipe juridique mobilisable + relation établie avec Access Now / Citizen Lab.
+- *Stack type* : N2 + Qubes OS sur laptop principal + Whonix dans Qubes + GrapheneOS avec profils multiples + air-gap pour secrets long terme + relevé régulier (sysdiagnose ou journal d’intrusion Android) analysé par MVT ou iVerify + plan d’incident documenté + équipe juridique mobilisable + relation établie avec Access Now / Citizen Lab.
 - *Coût* : 2000-5000 € (matériel adapté Qubes, multiples appareils), 2-4 semaines d’apprentissage initial, 4-8 h par mois de maintenance, discipline opérationnelle continue.
 
 **Note critique** : un niveau plus élevé ne se substitue pas à un niveau plus bas. Le Niveau 3 *contient* le Niveau 1. Une posture Niveau 3 mal entretenue sur les fondamentaux N1 (mot de passe réutilisé sur un compte de récupération) est moins solide qu’une posture N1 disciplinée. **Aucun lecteur ne devrait viser directement le N3 sans avoir maîtrisé le N1.**
@@ -119,17 +119,17 @@ Pour un audit plus structuré, deux taxonomies de menaces sont utiles.
 - **D**enial of service — déni de service (compte bloqué, appareil rendu inutilisable)
 - **E**levation of privilege — élévation de privilèges (admin sur ton appareil)
 
-**LINDDUN** (focalisée privacy) :
+**LINDDUN** (focalisée privacy, université KU Leuven ; noms à jour depuis la révision de 2023[^linddun]) :
 
-- **L**inkability — possibilité de relier deux activités
-- **I**dentifiability — possibilité d’identifier une personne derrière une activité
-- **N**on-repudiation — impossibilité de nier une action (problème côté privacy)
-- **D**etectability — possibilité de détecter qu’une activité a eu lieu
-- **D**isclosure of information — divulgation d’information
-- **U**nawareness — l’utilisateur ignore ce qui se passe avec ses données
-- **N**oncompliance — non-conformité aux règles applicables
+- **L**inking : relier deux données ou deux activités
+- **I**dentifying : retrouver la personne derrière une activité
+- **N**on-repudiation : ne plus pouvoir nier une action (c’est un problème côté privacy)
+- **D**etecting : déduire qu’une activité a eu lieu, sans en voir le contenu
+- **D**ata disclosure : collecte, stockage ou partage excessifs de données personnelles
+- **U**nawareness & unintervenability : la personne ignore ce qui est fait de ses données, ou ne peut pas agir dessus
+- **N**on-compliance : non-conformité aux règles applicables
 
-LINDDUN est particulièrement utile pour penser privacy plutôt que sécurité pure. *Linkability* notamment recoupe la surface de corrélation discutée au Ch 1.
+LINDDUN est particulièrement utile pour penser privacy plutôt que sécurité pure. *Linking* notamment recoupe la surface de corrélation discutée au Ch 1.
 
 ## 2.8 L’erreur « threat model trop complexe »
 
@@ -139,7 +139,7 @@ Privacy Guides a identifié un anti-pattern récurrent : la personne qui constru
 - Procédures qui exigent une discipline permanente impossible à tenir (rotation manuelle de comptes hebdomadaire).
 - Adversaires fantasmés qui justifient des mesures, en ignorant les adversaires réels.
 
-Le bon test : *« Si l’adversaire que je redoute me ciblait demain, que ferait-il en premier ? »* La réponse, dans 90 % des cas, n’est pas un zero-day Pegasus. C’est un phishing, une réutilisation de mot de passe, une question de récupération de compte mal protégée, une publication imprudente d’un proche. Commence par ça.
+Le bon test : *« Si l’adversaire que je redoute me ciblait demain, que ferait-il en premier ? »* La réponse, dans l’immense majorité des cas, n’est pas un zero-day Pegasus. C’est un phishing, une réutilisation de mot de passe, une question de récupération de compte mal protégée, une publication imprudente d’un proche. Commence par ça.
 
 ## 2.9 Définir ce qui est hors périmètre
 
@@ -190,5 +190,7 @@ Le document tient sur deux pages. Léa le date, le chiffre dans son gestionnaire
 
 > 🟦 **Exercice du chapitre**
 > Produis ton propre threat model en une page : 3 actifs prioritaires, 3 adversaires plausibles, 3 mesures réalistes, 3 éléments explicitement hors périmètre. Date-le, range-le, prévois sa relecture à 3 mois.
+
+[^linddun]: [LINDDUN, threat types](https://linddun.org/threat-types/), KU Leuven.
 
 -----

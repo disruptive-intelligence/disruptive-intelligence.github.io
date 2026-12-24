@@ -15,15 +15,15 @@ Les machines virtuelles et les environnements live permettent d’exécuter un s
 
 ## 16.2 Hyperviseurs courants
 
-- **VirtualBox** (Oracle) : gratuit, multi-plateforme, populaire. Performances modestes. Récents soucis de support sur Apple Silicon.
+- **VirtualBox** (Oracle) : gratuit, multi-plateforme, populaire. Performances modestes. Sur Apple Silicon, il ne fait tourner que des systèmes ARM.
 - **KVM/QEMU** (Linux) : intégré au noyau, performant. virt-manager pour interface graphique.
 - **Hyper-V** (Windows Pro/Enterprise) : intégré, bonne intégration.
-- **VMware Workstation Pro** (devenu gratuit en 2024 pour usage personnel) : commercial historique, performant.
+- **VMware Workstation Pro** (gratuit pour tous les usages depuis novembre 2024) : commercial historique, performant.
 - **UTM** (macOS, gratuit) : surcouche QEMU, support Apple Silicon, références pour macOS.
 
 ## 16.3 Snapshots et restauration
 
-Le **snapshot** capture un état complet de la VM. Avant chaque session sensible : snapshot. Après : revert au snapshot propre. Cela garantit qu’aucun artefact (cookies, fichiers, malware potentiel) ne survit à la session.
+Le **snapshot** capture un état complet de la VM. Avant chaque session sensible : snapshot. Après : revert au snapshot propre. Rien ne survit alors **dans la VM** (cookies, fichiers, logiciel malveillant). L’hôte, lui, garde des traces : fichiers du disque virtuel non effacés physiquement, mémoire d’échange, journaux de l’hyperviseur. Pour ne rien laisser sur la machine, il faut Tails.
 
 Discipline minimale : un snapshot « propre » initial, un revert systématique en fin de session, jamais d’usage long terme sans rotation.
 
@@ -48,7 +48,7 @@ Discipline minimale : un snapshot « propre » initial, un revert systématique 
 
 ## 16.7 Live USB
 
-Booter depuis une clé USB un OS qui n’écrit rien sur le disque local. Le système est en RAM et meurt à l’extinction. Tails et Kicksecure proposent des images live. Avantages : trivial à déployer, aucune persistance. Inconvénients : pas de configuration personnalisée sauvegardée (sauf persistance chiffrée Tails), démarrage lent.
+Booter depuis une clé USB un OS qui n’écrit rien sur le disque local. Le système est en RAM et meurt à l’extinction. Tails est conçu pour cela ; Kicksecure et Whonix proposent un mode live. Avantages : trivial à déployer, aucune persistance. Inconvénients : pas de configuration personnalisée sauvegardée (sauf persistance chiffrée Tails), démarrage lent.
 
 ## 16.8 Erreur fréquente
 

@@ -9,17 +9,19 @@ up:
   - index.md
 ---
 
-> **Niveau de posture (cf. Ch 2.6)** : ce chapitre couvre essentiellement le **Niveau 1** (hygiène essentielle de l’OS quotidien) avec des extensions vers le **Niveau 2** (sandboxing applicatif sérieux, AppArmor/SELinux personnalisés, Lockdown Mode macOS). Le **Niveau 3** se construit sur la base d’un OS durci selon ce chapitre, puis ajoute la compartimentation Qubes (Ch 17-18), Tails ou Whonix.
+> **Niveau de posture (cf. Ch 2.6)** : ce chapitre couvre essentiellement le **Niveau 1** (hygiène essentielle de l’OS quotidien) avec des extensions vers le **Niveau 2** (sandboxing applicatif sérieux, AppArmor/SELinux personnalisés, mode Isolement de macOS). Le **Niveau 3** se construit sur la base d’un OS durci selon ce chapitre, puis ajoute la compartimentation Qubes (Ch 17-18), Tails ou Whonix.
 
 ## 14.1 Windows 11 : baseline raisonnable
 
-**Édition** : Pro ou Enterprise pour avoir BitLocker complet, Hyper-V, Windows Sandbox, et plus de contrôle sur la télémétrie. Home est limité.
+**Édition** : Pro ou Enterprise pour avoir BitLocker complet, Hyper-V, Windows Sandbox, et plus de contrôle sur la télémétrie. Home est limité. **Windows 10** n’a plus de mises à jour gratuites depuis octobre 2025 : hors du programme de prolongation, il ne doit plus servir à rien de sensible.
 
-**Compte** : préférer un compte local (contournement possible à l’installation en désactivant le Wi-Fi avant l’écran de connexion Microsoft, ou via `oobe\BypassNRO`). Si compte Microsoft requis, dissocier le compte cloud de l’usage local autant que possible.
+**Compte** : préférer un compte local : il évite l’envoi automatique de la clé BitLocker et la synchronisation des réglages. Microsoft ferme une à une les astuces d’installation sans compte, dont `oobe\BypassNRO`. La méthode stable consiste à installer avec un compte, puis à passer en compte local dans Paramètres > Comptes > Vos informations. Sur l’édition Pro, l’option « Joindre un domaine » de l’installation peut aussi le permettre selon la version. Si compte Microsoft requis, dissocier le compte cloud de l’usage local autant que possible.
 
-**Télémétrie** : Group Policy `Allow Telemetry = Security` sur Enterprise, `Basic` ailleurs. Désactivation via Settings → Privacy. Limites : Microsoft conserve un niveau de télémétrie irréductible.
+**Télémétrie** : stratégie « Autoriser les données de diagnostic » : *désactivé* sur Entreprise et Éducation, *obligatoires seulement* ailleurs. Dans Paramètres > Confidentialité, couper aussi les données facultatives, les expériences personnalisées et l’identifiant de publicité. Il reste une télémétrie minimale non désactivable sur Pro et Famille.
 
 **Defender, SmartScreen, Tamper Protection** : activés, par défaut, fonctionnent bien sur Windows 11. Ne pas les désactiver sauf raison spécifique.
+
+**Recall et Copilot** : sur les PC Copilot+, Recall prend des captures régulières de l’écran et les rend cherchables. La fonction est désactivée par défaut, et les données sont chiffrées et protégées par Windows Hello, mais elle crée une **archive de tout ce que tu as lu**, y compris des messages éphémères. Pour un profil exposé : la désinstaller dans « Fonctionnalités Windows facultatives », et demander à tes correspondants d’en faire autant. Signal bloque ces captures par défaut sous Windows.
 
 **Audit minimal** : sessions Microsoft account, audit `Sysmon` si tu es technique, désactivation des services inutiles via `services.msc` (avec prudence).
 
@@ -31,9 +33,9 @@ up:
 
 **XProtect** : antivirus intégré, mis à jour silencieusement. Pas de scan visible, mais protections actives.
 
-**Lockdown Mode** (macOS Sonoma et plus, Ventura partiel) : conçu pour cibles à haut risque. Désactive certaines fonctionnalités (pièces jointes complexes en Messages, certaines APIs JS dans Safari, certains profils de configuration). Active uniquement si HVT.
+**Mode Isolement** (*Lockdown Mode*, depuis macOS Ventura) : conçu pour les cibles à haut risque. Désactive certaines fonctionnalités (pièces jointes complexes en Messages, certaines APIs JS dans Safari, certains profils de configuration). Active uniquement si HVT.
 
-**iCloud** : activer **Advanced Data Protection** dans Réglages → ton nom → iCloud → Protection avancée des données. Cela bascule en E2EE : iCloud Drive, photos, sauvegardes iCloud, notes, rappels, signets Safari, Mémos, et plus. Restent en non-E2EE : Mail, Contacts, Calendrier (pour raisons d’interopérabilité). ADP nécessite tous tes appareils sous version récente et une clé de récupération à conserver.
+**iCloud** : activer **Advanced Data Protection** dans Réglages → ton nom → iCloud → Protection avancée des données. Cela bascule en E2EE : iCloud Drive, photos, sauvegardes iCloud, notes, rappels, signets Safari, mémos vocaux et plus (détail au Ch 15.6). Restent en non-E2EE : Mail, Contacts, Calendrier (pour raisons d’interopérabilité). ADP nécessite tous tes appareils sous version récente et une clé de récupération à conserver.
 
 **Audit en 30 min** : Système → Confidentialité (revue des permissions par catégorie), Système → Sécurité (FileVault, Firewall, Lockdown Mode), désactivation des notifications sur écran verrouillé pour comptes sensibles.
 
@@ -60,7 +62,7 @@ Pour la plupart des utilisateurs : laisser le profil par défaut, sans désactiv
 ## 14.5 Sandboxing applicatif
 
 - **Flatpak + bubblewrap** : isolement par défaut des applications Flatpak. Utile pour navigateurs (Firefox flatpak isolé), clients de messagerie.
-- **Firejail** : sandbox basée sur namespaces et seccomp. Profils existants pour la plupart des applications courantes. Limite réelle de Firejail signalée par certains audits : peut élever des privilèges si mal configuré. Préférer Flatpak quand possible.
+- **Firejail** : sandbox basée sur namespaces et seccomp. Profils existants pour la plupart des applications courantes. Limite réelle : Firejail s’exécute avec les droits root (SUID) et a déjà eu des failles d’élévation de privilèges. Préférer Flatpak, en vérifiant ses permissions avec Flatseal : beaucoup d’applications Flatpak demandent l’accès à tout le dossier personnel.
 - **systemd-nspawn** : conteneurs légers, utile pour usages avancés.
 - **Windows Sandbox** : sur Windows 11 Pro/Enterprise, environnement jetable pour test rapide.
 

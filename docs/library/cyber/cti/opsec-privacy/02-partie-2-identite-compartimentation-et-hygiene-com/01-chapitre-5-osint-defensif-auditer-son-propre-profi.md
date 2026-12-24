@@ -31,7 +31,7 @@ L’OSINT défensif sérieux suit une méthode. Improviser conduit à manquer de
 
 ## 5.3 Outils de référence (2025-2026)
 
-- **HaveIBeenPwned** (gratuit, référence) : fuites de credentials.
+- **HaveIBeenPwned** (gratuit, référence) : fuites de credentials. Les fuites « sensibles » (sites de rencontre, santé) n’apparaissent qu’après vérification de ton adresse : passe par l’alerte e-mail, pas seulement par la recherche publique.
 - **Intelligence X** (freemium) : recherche dans des dumps, paste sites, Tor.
 - **Epieos** (freemium) : recherche par email, téléphone, nom.
 - **Hunter.io** : recherche d’emails par domaine (utile pour vérifier ce qu’on expose côté professionnel).
@@ -39,7 +39,7 @@ L’OSINT défensif sérieux suit une méthode. Improviser conduit à manquer de
 - **WhatsMyName, Sherlock** (gratuits) : recherche de pseudonyme sur des centaines de plateformes.
 - **PimEyes, FaceCheck.ID** : reverse image faciale (à utiliser avec une photo *non* affiliée à tes comptes principaux pour éviter d’alimenter leurs bases).
 
-**Limite éthique et légale** : certains de ces outils opèrent en zone grise. PimEyes a été condamné en plusieurs juridictions. L’usage à des fins d’audit défensif sur soi-même est généralement légitime ; l’usage sur des tiers sans consentement ne l’est pas. Ce cours ne couvre pas l’usage offensif.
+**Limite éthique et légale** : certains de ces outils opèrent en zone grise. Clearview AI, qui vend le même type de recherche aux polices, a reçu des amendes de plusieurs autorités européennes, dont 20 millions d’euros de la CNIL en 2022 ; PimEyes fait l’objet de plaintes et d’enquêtes. PimEyes propose un formulaire de retrait : il demande une photo et une pièce d’identité (masque tout sauf le visage), et il faut le répéter. L’usage à des fins d’audit défensif sur soi-même est généralement légitime ; l’usage sur des tiers sans consentement ne l’est pas. Ce cours ne couvre pas l’usage offensif.
 
 ## 5.4 Cartographier les liens entre comptes
 
@@ -48,6 +48,12 @@ Le danger n’est pas chaque compte individuellement, c’est leur connexion. Si
 ## 5.5 Limites de l’auto-OSINT
 
 Tu ne trouveras pas tout ce qu’un attaquant motivé trouvera. Tes angles morts incluent : bases de données vendues qui ne sont pas publiquement indexées, données obtenues par requête judiciaire ou réquisition, données dans des forums fermés, données issues d’OSINT humain (questions posées à ton entourage). L’OSINT défensif est nécessaire mais pas suffisant. Il borne ce que *tout adversaire* trouvera trivialement — pas ce qu’un adversaire ressourcé reconstituera.
+
+**Un adversaire a changé d’échelle : l’IA.** En 2026, des chercheurs de l’ETH Zurich et d’Anthropic ont montré qu’un agent bâti sur un grand modèle de langage peut relier des comptes pseudonymes à une identité réelle, à partir du seul contenu des messages : jusqu’à 55 % des personnes retrouvées, avec 90 % de réponses justes, là où les méthodes classiques échouaient presque toujours[^deanon]. Ce qui protégeait un pseudonyme ordinaire, c’était surtout le temps d’enquête nécessaire. Ce temps tombe à quelques minutes.
+
+- Ajoute à ton audit une question : *que déduirait-on de tous les messages de ce pseudo, mis bout à bout ?* Ville, métier, âge des enfants, études, matériel, événements vécus.
+- Supprime ou réécris les messages porteurs de **détails de vie**, pas seulement ceux qui contiennent un nom.
+- Un pseudonyme ancien et bavard ne se répare pas : on l’abandonne et on en crée un autre, avec moins de détails.
 
 ## 5.6 *Fil rouge* — Léa fait son OSINT
 
@@ -59,5 +65,7 @@ Léa applique la méthode. Découvertes notables :
 - Trois pages d’archives de mailing-lists journalistiques où son adresse pro apparaît en clair.
 
 Elle constate que l’attaquant compétent reconstituerait son identité civile, sa carrière, ses fréquentations professionnelles, et un certain nombre de détails personnels en moins d’une heure. Elle priorise.
+
+[^deanon]: Lermen et al., [Large-scale online deanonymization with LLMs](https://www.usenix.org/conference/usenixsecurity26/presentation/lermen), USENIX Security 2026. Les auteurs n’ont pas testé la méthode sur de vrais comptes anonymes, pour des raisons éthiques.
 
 -----

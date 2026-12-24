@@ -15,7 +15,7 @@ up:
 |------------------------------|----------------------|-------------------------------------------------|
 |Famille / amis grand public   |Signal                |iMessage (Apple) ou WhatsApp avec sauvegarde E2EE|
 |Source journalistique sensible|SimpleX               |Signal avec username                             |
-|Manifestation, offline        |Briar                 |Signal avec disappearing messages                |
+|Manifestation, offline        |Signal, messages éphémères|Briar, en secours sans réseau                |
 |Équipe pro (ONG, rédaction)   |Signal                |Wire ou Matrix                                   |
 |Profil ultra-HVT              |SimpleX sur GrapheneOS|Signal sur GrapheneOS avec username              |
 
@@ -33,8 +33,8 @@ up:
 
 |Compte                                 |MFA recommandée                    |
 |---------------------------------------|-----------------------------------|
-|Email principal                        |FIDO2 matériel (YubiKey)           |
-|Comptes financiers                     |FIDO2 matériel + TOTP secondaire   |
+|Email principal                        |Deux clés FIDO2, SMS retiré        |
+|Comptes financiers                     |FIDO2 si proposé, sinon application de la banque|
 |Réseaux sociaux                        |FIDO2 ou TOTP                      |
 |Comptes utilitaires (boutique en ligne)|TOTP                               |
 |Services SMS-only                      |Tenter de migrer ou minimum d’usage|
@@ -44,7 +44,7 @@ up:
 |OS               |Chiffrement               |Notes                                 |
 |-----------------|--------------------------|--------------------------------------|
 |macOS            |FileVault                 |Activer dès première utilisation      |
-|Windows          |BitLocker (Pro/Enterprise)|TPM + PIN si profil sensible          |
+|Windows          |BitLocker                 |TPM + PIN (Pro). TPM seul contournable|
 |Linux            |LUKS2                     |Argon2id, systemd-cryptenroll pour TPM|
 |Multi-OS portable|VeraCrypt                 |Conteneurs portables                  |
 
@@ -52,7 +52,7 @@ up:
 
 |Profil                               |Recommandation                                 |
 |-------------------------------------|-----------------------------------------------|
-|Grand public Apple                   |iCloud + ADP activée                           |
+|Grand public Apple                   |iCloud + ADP activée (indisponible au Royaume-Uni)|
 |Grand public privacy                 |Proton Drive                                   |
 |Cloud générique gardé pour écosystème|Cryptomator par-dessus                         |
 |Self-hosting                         |Nextcloud + Cryptomator pour E2EE additionnelle|
@@ -62,12 +62,11 @@ up:
 
 | Contexte                               | Choix                                                     |
 | -------------------------------------- | --------------------------------------------------------- |
-| Quotidien grand public                 | DNS chiffré (DoH/DoT) + + navigateur durci + uBlock       |
-| Wi-Fi public                           | + VPN (Mullvad/IVPN)                                      |
+| Quotidien grand public                 | DNS chiffré (DoH/DoT) + navigateur durci + uBlock       |
+| Wi-Fi public                           | Idem, avec VPN (Mullvad/IVPN)                                      |
 | Recherche anonyme                      | Mullvad Browser sur VPN ou Tor Browser                    |
-| Action anonyme                         | Tor Browser sur Tor seul                                  |
-| Environnement bloquant (Iran, etc.)    | Tor avec bridges obfs4 ou Snowflake                       |
-| HVT durable                            | Whonix sur Qubes                                          |
+| Action anonyme                         | Tor Browser, sans VPN                                     |
+| Environnement bloquant (Iran, etc.)    | Tor avec WebTunnel, Snowflake ou obfs4, préparés avant    |
 | Navigation privacy quotidienne         | Mullvad Browser + Mullvad VPN                             |
 | Session source / journalisme sensible  | Tor Browser sur Tails ou Whonix                           |
 | Réduction de métadonnées réseau        | NymVPN Anonymous mode                                     |
@@ -75,6 +74,5 @@ up:
 | Pays censuré / DPI agressif            | AmneziaVPN avec AmneziaWG, XRay Reality ou Cloak          |
 | Self-host VPN personnel                | AmneziaVPN sur VPS                                        |
 | HVT durable                            | Qubes + Whonix ; VPN seulement comme outil complémentaire |
-
 
 -----

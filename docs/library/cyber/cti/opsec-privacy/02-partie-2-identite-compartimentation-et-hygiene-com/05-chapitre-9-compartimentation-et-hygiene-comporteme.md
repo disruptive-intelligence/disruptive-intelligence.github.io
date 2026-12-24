@@ -36,7 +36,7 @@ Cinq dimensions de compartimentation :
 |**Appareil**       |Profils OS séparés                  |Appareils physiquement distincts                  |
 |**Compte**         |Comptes séparés sur même fournisseur|Fournisseurs différents par usage                 |
 |**Numéro**         |Cartes SIM différentes              |Réseaux différents (eSIM + physique + service IP) |
-|**Paiement**       |Cartes virtuelles différentes       |Cartes physiques + cash + dénoués géographiquement|
+|**Paiement**       |Cartes virtuelles différentes       |Cartes de banques différentes + espèces, sans dépense au même endroit|
 |**Lieu et horaire**|Distinction maison/bureau           |Lieux totalement disjoints, horaires distincts    |
 
 Le niveau adéquat dépend du threat model. Un journaliste enquêtant sur la criminalité organisée a besoin d’une compartimentation forte de la dimension *appareil* et *numéro* au minimum.
@@ -59,17 +59,18 @@ Au-delà des identifiants explicites, des corrélations probabilistes :
 - **Style d’écriture** (stylométrie, Ch 35) : longueur de phrases, virgules, expressions, fautes typiques.
 - **Horaires de connexion** : ton compte « anonyme » se connecte aux mêmes heures que ton compte nominal.
 - **Contacts communs** : deux comptes qui suivent les mêmes 50 personnes sont probablement la même.
-- **Appareil/navigateur** : même fingerprint navigateur (cf. Ch 23) = même session probable.
-- **IP** : connexion depuis le même réseau domestique sur deux comptes les corrèle (à moins de VPN).
-- **Métadonnées de fichiers** : un document publié sous pseudonyme avec l’auteur metadata DOCX = nom civil dans le PDF.
+- **Appareil/navigateur** : même empreinte de navigateur (cf. Ch 23) = même appareil probable.
+- **IP** : connexion depuis le même réseau domestique sur deux comptes les corrèle (un VPN ne règle le problème que si chaque compte sort par un tunnel distinct).
+- **Métadonnées de fichiers** : un document publié sous pseudonyme, exporté en PDF depuis un traitement de texte où ton nom civil est enregistré comme auteur.
+- **Contenu** : la somme des détails de vie laissés dans les messages, qu’un modèle de langage recoupe désormais tout seul (Ch 5).
 
 ## 9.6 L’erreur ponctuelle qui suffit
 
 La compartimentation rigoureuse, c’est une discipline continue. **Une seule erreur peut la détruire**. Trois exemples historiques :
 
-- Ross Ulbricht (Silk Road) : pseudonyme « altoid » sur un forum cryptographique posté avec son email gmail au format `rossulbricht@gmail.com`. Cf. Annexe 8.
+- **Ross Ulbricht** (Silk Road) : le pseudonyme « altoid » fait la première publicité du site sur un forum, puis réapparaît sur un autre avec une annonce de recrutement donnant l’adresse `rossulbricht@gmail.com`. Cf. Annexe 8.
 - Hector Monsegur (Sabu, LulzSec) : connexion une seule fois à IRC sans Tor depuis son IP domestique. Cf. Annexe 8.
-- Cas Reality Winner : impression d’un document classifié sur l’imprimante de son employeur. Les yellow dots (Ch 31) identifiaient l’imprimante, la date, l’heure. Cf. Annexe 8.
+- **Reality Winner** : elle imprime un document classifié au travail. L’enquête interne montre que six personnes l’avaient imprimé et qu’une seule avait écrit au média depuis son poste. Les points jaunes de l’imprimante (Ch 31) étaient bien visibles sur le document publié, mais ce sont les **journaux d’impression** qui l’ont désignée. Cf. Annexe 8.
 
 Conséquence opérationnelle : **les routines tuent les erreurs**. Si un comportement sensible est automatique (par exemple : impossibilité physique de se connecter au compte sensible depuis le téléphone quotidien parce qu’aucune appli n’est installée), l’erreur est structurellement empêchée.
 
@@ -99,21 +100,21 @@ Ce n’est pas le sujet de ce cours d’aborder l’usurpation d’identité, la
 -----
 
 > 🟦 **Capstone 1 — Construire son architecture de compartimentation**
-> 
+>
 > **Objectif** : produire pour soi une matrice de compartimentation opérationnelle, applicable dans les 7 jours.
-> 
+>
 > **Livrable** : un tableau cinq colonnes (Identité / Appareils / Comptes / Paiements / Canaux) pour chacun de tes compartiments principaux. Pour chaque ligne, identifier les ponts existants (ce qui *relie* deux compartiments) et les éliminer un à un.
-> 
+>
 > **Exemple — Léa, fin de capstone** :
-> 
+>
 > |Compartiment         |Identité                            |Appareils                      |Comptes                                |Paiements              |Canaux                                   |
 > |---------------------|------------------------------------|-------------------------------|---------------------------------------|-----------------------|-----------------------------------------|
-> |Vie civile et famille|Léa Martens (nom civil)             |iPhone perso, MacBook Air perso|iCloud personnel, Gmail perso          |CB BNP perso           |iMessage, WhatsApp avec proches          |
+> |Vie civile et famille|Léa Martens (nom civil)             |iPhone perso, MacBook Air perso|iCloud personnel, Gmail perso          |CB BNP perso           |Signal, WhatsApp avec proches          |
 > |Vie pro publique     |Léa Martens journaliste             |MacBook Pro pro                |Proton Mail pro, comptes sociaux pro   |CB pro                 |Email, Signal pro                        |
-> |Enquête sensible     |Pseudo non utilisé (compte distinct)|Pixel 8a + GrapheneOS dédié    |Compte SimpleX dédié, Proton avec alias|Cash + cartes prépayées|SimpleX, OnionShare, Signal compartimenté|
-> 
+> |Enquête sensible     |Pseudo non utilisé (compte distinct)|Pixel dédié sous GrapheneOS    |Compte SimpleX dédié, Proton avec alias|Espèces, dépenses pro séparées|SimpleX, OnionShare, Signal compartimenté|
+>
 > **Ponts à éliminer identifiés par Léa** :
-> 
+>
 > - Carnet d’adresses iCloud personnel contient des numéros de sources potentielles → migration vers carnet pro.
 > - Synchronisation iCloud des photos perso pourrait remonter à des photos pro accidentelles → désactivation de la sync auto, tri manuel.
 > - Même MacBook Air pour usage perso et certains comptes pro → bascule vers MacBook Pro pour tout pro.

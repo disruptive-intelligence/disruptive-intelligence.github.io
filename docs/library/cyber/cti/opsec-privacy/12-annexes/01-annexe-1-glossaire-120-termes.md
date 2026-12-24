@@ -11,7 +11,7 @@ up:
 
 **A**
 
-**ADINT (Advertising Intelligence)** — Exploitation de l’écosystème publicitaire numérique comme source de renseignement. Utilise notamment le ciblage publicitaire, le RTB, les identifiants publicitaires mobiles, les données de localisation et les bidstream data pour profiler, suivre ou cibler des personnes ou groupes. Les données publicitaires peuvent produire un risque physique ou opérationnel : identification d’agents, domiciles, trajets, lieux sensibles, patterns of life..
+**ADINT (Advertising Intelligence)** — Exploitation de l’écosystème publicitaire numérique comme source de renseignement. Utilise notamment le ciblage publicitaire, le RTB, les identifiants publicitaires mobiles, les données de localisation et les bidstream data pour profiler, suivre ou cibler des personnes ou groupes. Les données publicitaires peuvent produire un risque physique ou opérationnel : identification d’agents, domiciles, trajets, lieux sensibles, habitudes de vie.
 
 **AFU (After First Unlock)** — État d’un appareil mobile après le premier déverrouillage depuis allumage. Beaucoup de clés sont en mémoire ; vulnérabilité forensique élevée par rapport à BFU.
 
@@ -41,6 +41,8 @@ up:
 
 **Bidstream data** — Données transmises dans l’écosystème publicitaire lors des enchères en temps réel : appareil, IP, localisation, contexte, application, langue, horaires, segments d’intérêt, etc. Ces données peuvent être utilisées à des fins publicitaires, mais aussi détournées à des fins de renseignement.
 
+**Certificats Secure Boot (échéance 2026)** — Certificats Microsoft de 2011, expirés à partir de juin 2026 et remplacés par ceux de 2023. Un PC non mis à jour ne reçoit plus les protections du démarrage.
+
 **BEC (Business Email Compromise)** — Fraude par usurpation d’identité d’un dirigeant pour demande de virement. Pertes mondiales en milliards.
 
 **BlackLotus** — Bootkit UEFI (2022-2023) contournant Secure Boot via signature vulnérable. Illustre que Secure Boot n’est pas inviolable.
@@ -55,7 +57,11 @@ up:
 
 **Capitalisme de surveillance** — Modèle économique fondé sur la collecte et exploitation massive de données personnelles.
 
-**Chat Control / CSAR** — Proposition de règlement UE visant le scan des communications avant E2EE. Bloqué depuis 2022 en négociation.
+**Chat Control / CSAR** — Proposition de règlement UE de 2022 sur la détection de contenus pédocriminels. Pas adoptée fin 2026. À distinguer de la dérogation temporaire, en vigueur jusqu’au 3 avril 2028, qui permet une détection volontaire hors E2EE.
+
+**ClickFix** — Faux contrôle ou faux dépannage qui amène la victime à coller elle-même une commande malveillante.
+
+**Code de contrainte (duress)** — Code secondaire qui efface l’appareil quand il est saisi (GrapheneOS).
 
 **Cold boot attack** — Extraction de clés depuis la RAM peu après extinction (mémoire persiste quelques secondes).
 
@@ -73,9 +79,13 @@ up:
 
 **Dangerzone** — Outil FPF qui reconvertit un PDF en PDF propre via conteneur isolé, supprimant tout contenu actif et métadonnée.
 
+**DBSC (Device Bound Session Credentials)** — Lie une session web à la puce de sécurité de l’ordinateur, pour rendre inutile un cookie volé.
+
 **Deepfake** — Contenu synthétique (image, vidéo, audio) généré par IA, imitant une personne réelle.
 
 **Disposable VM (dispVM)** — VM Qubes éphémère, créée à la demande, détruite à la fermeture.
+
+**Device code phishing** — Attaque où la victime saisit, sur la vraie page de connexion, un code qui autorise l’appareil de l’attaquant.
 
 **DKIM (DomainKeys Identified Mail)** — Signature cryptographique des emails par domaine émetteur, pour vérifier authenticité.
 
@@ -83,7 +93,7 @@ up:
 
 **DoH / DoT (DNS over HTTPS / DNS over TLS)** — Protocoles de DNS chiffré, à privilégier pour confidentialité des résolutions.
 
-**Double ratchet** — Algorithme combinant forward secrecy et post-compromise security. Base de Signal Protocol.
+**Double ratchet** — Algorithme combinant forward secrecy et post-compromise security. Base du protocole Signal, complété depuis 2025 par une couche post-quantique (SPQR, « triple ratchet »).
 
 **Doxxing** — Publication malveillante d’informations personnelles identifiantes sur une cible.
 
@@ -93,7 +103,7 @@ up:
 
 **E2EE (End-to-End Encryption)** — Chiffrement bout en bout : seuls expéditeur et destinataire peuvent lire le contenu.
 
-**ECH (Encrypted Client Hello)** — Extension TLS qui chiffre le SNI dans le ClientHello.
+**ECH (Encrypted Client Hello)** — Extension TLS qui chiffre le nom du site demandé. Norme RFC 9849 (mars 2026).
 
 **EXIF (Exchangeable Image File Format)** — Métadonnées intégrées aux photos (GPS, modèle, date).
 
@@ -111,11 +121,13 @@ up:
 
 **Forward secrecy** — Propriété cryptographique : la compromission d’une clé ne permet pas de déchiffrer le passé.
 
+**FCMP++** — Refonte attendue de Monero, qui remplace les signatures de cercle par une preuve portant sur toute la chaîne.
+
 **fwupd** — Outil Linux pour mises à jour firmware via le LVFS.
 
 **G**
 
-**GrapheneOS** — OS Android durci et dégooglisé, sur Pixel exclusivement.
+**GrapheneOS** — OS Android durci et dégooglisé, sur Pixel ; un premier modèle Motorola est annoncé pour 2027.
 
 **Guard (Tor)** — Premier relais d’un circuit Tor, connaît ton IP réelle.
 
@@ -151,13 +163,13 @@ up:
 
 **LinkedIn (réseau social)** — Plateforme professionnelle, source OSINT majeure.
 
-**Linkability** — Possibilité de relier deux activités à la même entité (dimension LINDDUN).
+**Linkability** — Possibilité de relier deux activités à la même entité (dimension *Linking* de LINDDUN).
 
-**LINDDUN** — Taxonomie de menaces privacy (Linkability, Identifiability, Non-repudiation, Detectability, Disclosure, Unawareness, Noncompliance).
+**LINDDUN** — Taxonomie de menaces privacy (Linking, Identifying, Non-repudiation, Detecting, Data disclosure, Unawareness and unintervenability, Non-compliance).
 
-**Lockdown Mode (iOS)** — Mode haute sécurité iOS désactivant des fonctionnalités exploitées par spyware mercenaires.
+**Lockdown Mode (mode Isolement)** — Mode haute sécurité d’iOS, iPadOS et macOS, qui coupe les fonctions exploitées par les spywares mercenaires.
 
-**LogoFAIL** — Vulnérabilité firmware (2023) dans le parsing d’images au démarrage, contournant Secure Boot.
+**LogoFAIL** — Vulnérabilité firmware (2023) dans l’affichage du logo au démarrage, qui permet d’exécuter du code malgré Secure Boot.
 
 **LUKS** — Standard Linux de chiffrement de disque.
 
@@ -179,9 +191,11 @@ up:
 
 **Mixnet** — Réseau d’anonymisation qui mélange les flux, ajoute de la latence et parfois du bruit réseau pour réduire l’analyse de trafic. Différent de Tor : Tor route en oignon avec trois relais ; un mixnet cherche surtout à réduire la corrélation temporelle et volumétrique.
 
-**MFA (Multi-Factor Authentication)** — Authentification multifacteurs. Hiérarchie : FIDO2 > TOTP > SMS.
+**MFA (Multi-Factor Authentication)** — Authentification multifacteurs. Hiérarchie : FIDO2 et clés d’accès > TOTP > SMS. Seuls les premiers résistent à un faux site.
 
-**Mullvad** — Fournisseur VPN suédois, référence privacy. Sans compte utilisateur.
+**MIE / MTE** — Protections matérielles de la mémoire (iPhone 17 et suivants ; Pixel 8 et suivants) qui rendent plus coûteuse l’exploitation de failles.
+
+**Mullvad** — Fournisseur VPN suédois, référence privacy. Compte réduit à un numéro, sans e-mail.
 
 **MVT (Mobile Verification Toolkit)** — Outil Amnesty pour détecter spyware (Pegasus, Predator) dans sauvegardes mobiles.
 
@@ -223,13 +237,17 @@ up:
 
 **Pseudonymat** — Usage d’un nom de substitution stable. Distinct de l’anonymat.
 
+**Protection avancée (Android)** — Mode renforcé d’Android 16 et plus, équivalent du mode Isolement, avec journal d’intrusion en option.
+
 **Q**
 
 **Qubes OS** — OS basé Xen compartimentant chaque activité en VMs séparées.
 
 **R**
 
-**Recall (Microsoft)** — Fonctionnalité Windows 11 sur Copilot+ PCs, opt-in, capturant régulièrement l’écran et indexant le contenu par IA pour recherche ultérieure. Snapshots et index stockés localement, chiffrés et liés à la TEE. Controversée pour les implications privacy structurelles d’une telle base.
+**Recall (Microsoft)** — Fonctionnalité Windows 11 sur Copilot+ PCs, opt-in, capturant régulièrement l’écran et indexant le contenu par IA pour recherche ultérieure. Snapshots et index stockés localement, chiffrés et traités dans une enclave isolée par virtualisation. Controversée pour les implications privacy structurelles d’une telle base.
+
+**Redémarrage d’inactivité** — Redémarrage automatique d’un téléphone non déverrouillé (72 h sur iOS, 3 jours sur Android, 18 h par défaut sur GrapheneOS), qui le ramène en BFU.
 
 **Ring signature** — Primitive cryptographique de Monero pour masquer l’expéditeur.
 
@@ -239,7 +257,7 @@ up:
 
 **S**
 
-**Safety Numbers (Signal)** — Chaîne dérivée des clés permettant de vérifier l’identité d’un contact.
+**Safety Numbers (Signal)** — Chaîne dérivée des clés, qui permet de vérifier que personne n’intercepte la conversation. Ne prouve pas l’identité civile.
 
 **Sandbox** — Isolement d’une application dans un environnement contrôlé (Flatpak, Firejail, Windows Sandbox).
 
@@ -257,7 +275,7 @@ up:
 
 **SIM swap** — Fraude consistant à faire transférer ta ligne sur la SIM d’un attaquant.
 
-**Signal** — Référence E2EE, protocole open source audité, déployé à 100M+ utilisateurs.
+**Signal** — Référence E2EE, protocole open source audité, des dizaines de millions d’utilisateurs.
 
 **SNI (Server Name Indication)** — Extension TLS qui transmet en clair le nom de domaine joint.
 
@@ -267,7 +285,7 @@ up:
 
 **Stalkerware** — Logiciel espion commercial visant le tracking de partenaires (mSpy, FlexiSpy).
 
-**STRIDE** — Taxonomie de menaces sécurité (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege).
+**STRIDE** — Taxonomie de menaces de sécurité (Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege).
 
 **Stylométrie** — Analyse statistique du style d’écriture pour identification d’auteur.
 
@@ -276,6 +294,8 @@ up:
 **Surface d’exposition** — Ensemble des informations collectables sur toi sans attaque.
 
 **Surveillance, capitalisme de** — Cf. capitalisme de surveillance.
+
+**Sysdiagnose** — Fichier de diagnostic d’iOS, utile à la recherche de spyware (il contient `shutdown.log`).
 
 **T**
 
@@ -321,11 +341,13 @@ up:
 
 **Whonix** — OS d’anonymisation Tor en architecture Gateway/Workstation.
 
+**WebTunnel** — Transport Tor qui imite une connexion HTTPS ordinaire vers un site web.
+
 **WireGuard** — Protocole VPN moderne, rapide, compact.
 
 **Y**
 
-**Yellow dots** — Micro-points jaunes invisibles imprimés par imprimantes couleur pour tracking forensique.
+**Yellow dots** — Micro-points jaunes presque invisibles, imprimés par beaucoup d’imprimantes laser couleur, qui codent le numéro de série et la date.
 
 **YubiKey** — Clé matérielle FIDO2 / WebAuthn / OpenPGP.
 
@@ -333,7 +355,7 @@ up:
 
 **Zed!** — Conteneur chiffré francophone, secteur public/justice.
 
-**Zero-click** — Exploit nécessitant aucune interaction utilisateur (typique des spywares mercenaires sur iMessage, WhatsApp).
+**Zero-click** — Exploit ne nécessitant aucune interaction utilisateur (typique des spywares mercenaires sur iMessage, WhatsApp).
 
 **Zero-day** — Vulnérabilité non publique, sans patch disponible.
 

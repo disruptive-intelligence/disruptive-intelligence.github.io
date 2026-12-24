@@ -25,29 +25,30 @@ Ces trois noms reviennent constamment ensemble dans la littérature privacy. Ils
 
 ## 17.2 Tails : session temporaire, live USB, amnésie
 
-**Tails** est un système live, basé sur Debian, qui démarre depuis une clé USB. Il ne touche pas au disque local. Tout le trafic réseau est routé via Tor (sauf paramétrage avancé). À l’extinction, la RAM est purgée et il ne reste rien de la session.
+**Tails** est un système live, basé sur Debian, qui démarre depuis une clé USB. Il ne touche pas au disque local. Tout le trafic réseau est routé via Tor (sauf paramétrage avancé). À l’extinction, la RAM est purgée et il ne reste rien de la session. Le projet a rejoint le Tor Project en septembre 2024 ; la série 7 est la version courante fin 2026.
 
 **Persistance chiffrée optionnelle** : sur la même clé USB, une partition chiffrée peut stocker certains éléments (bookmarks, clés PGP, configuration Tor, certains fichiers). C’est un opt-in conscient.
 
 **Workflow complet** :
 
 1. Télécharger l’image Tails depuis tails.net.
-1. Vérifier la signature GPG.
-1. Flasher la clé USB (avec balenaEtcher ou `dd`).
-1. Démarrer depuis l’USB sur n’importe quel ordinateur (BIOS/UEFI).
+1. Vérifier l’image, avec l’outil de vérification de la page de téléchargement ou la signature OpenPGP.
+1. L’écrire sur une clé USB de 8 Go ou plus, avec l’outil recommandé par la page d’installation de ton système.
+1. Démarrer depuis l’USB sur un **PC**. **Tails ne fonctionne pas sur les Mac à puce Apple (M1 et suivants)**, ni sur téléphone ou tablette[^tailsreq]. À vérifier avant une mission, pas le jour même.
 1. Travailler. Tout passe par Tor.
 1. Éteindre. Tout disparaît.
 
-**Cas d’usage idéaux** : journaliste en mission ponctuelle reçoit un document d’une source ; lanceur d’alerte transmet des fichiers ; opposant utilise un cybercafé.
+**Cas d’usage idéaux** : journaliste en mission ponctuelle reçoit un document d’une source ; lanceur d’alerte transmet des fichiers ; opposant qui ne peut pas faire confiance à son propre disque.
 
 **Limites** :
 
 - Tails ne protège pas contre un adversaire local actif (firmware compromis, BIOS implanté, keylogger matériel).
-- L’usage répétitif sur la même machine peut laisser des artefacts dans la RAM persistante de certains modèles, et dans les logs du modem cellulaire si connexion 4G/5G.
+- Tails n’efface pas ce qui est **hors** de l’ordinateur : journaux de la box ou du réseau Wi-Fi, caméras du lieu, téléphone resté allumé dans la poche.
 - Tor a ses propres limites (Ch 21).
 - L’usage de Tails depuis chez soi sans précaution réseau (FAI voit du Tor) peut signaler ton activité même si le contenu reste protégé.
+- Une vieille clé Tails est dangereuse : elle contient un Tor Browser aux failles publiques. Mettre à jour avant chaque usage, pas après.
 
-**Fil rouge** : Karim B., lanceur d’alerte, utilise Tails depuis un cybercafé pour transmettre à Léa des documents. Une seule session, jamais réutilisée. Le cybercafé est choisi loin de son domicile et de son travail, payé cash.
+**Fil rouge** : Karim B., lanceur d’alerte, utilise Tails sur son propre PC portable, depuis le Wi-Fi d’un lieu public où il n’a pas d’habitudes. Il évite le cybercafé : machine non maîtrisée, enregistreur de frappe possible, caméra au-dessus du poste. Il laisse son téléphone **allumé chez lui**, comme un soir ordinaire : l’éteindre créerait un trou dans son activité à l’heure exacte de l’envoi.
 
 ## 17.3 Whonix : anonymat Tor persistant via Gateway / Workstation
 
@@ -58,7 +59,7 @@ Ces trois noms reviennent constamment ensemble dans la littérature privacy. Ils
 
 **Effet** : même si la Workstation est compromise par un malware, ce malware ne peut pas révéler l’IP réelle, parce qu’il n’y a pas de chemin réseau direct. Le seul trafic possible passe par la Gateway, donc par Tor.
 
-**Streaming isolation** : Whonix configure des circuits Tor distincts par destination, ce qui réduit la corrélation cross-services.
+**Isolation des flux** (*stream isolation*) : Whonix configure des circuits Tor distincts par destination, ce qui réduit la corrélation cross-services.
 
 **Usage** : sur VirtualBox/KVM en VM normale, ou en qubes sur Qubes OS (la combinaison ultime).
 
@@ -106,5 +107,7 @@ Pour les profils les plus exposés : Qubes OS comme système hôte, avec un qube
 - **Compartimentation forte de plusieurs activités** → Qubes.
 - **Profil HVT avec besoin des deux** → Qubes + Whonix.
 - **Usage quotidien grand public** → ni l’un ni les autres : un OS durci (Ch 14) + GrapheneOS ou iOS durci + bonnes pratiques.
+
+[^tailsreq]: Tails, [Configuration requise](https://tails.net/doc/about/requirements/index.en.html).
 
 -----

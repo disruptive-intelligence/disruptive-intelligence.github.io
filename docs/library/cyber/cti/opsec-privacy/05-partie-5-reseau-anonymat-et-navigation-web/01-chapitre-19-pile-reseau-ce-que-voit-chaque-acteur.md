@@ -18,7 +18,7 @@ Tu tapes `https://example.org` dans ton navigateur. Voilà ce qui se passe, et c
 1. **Négociation TLS** : ton navigateur envoie un *ClientHello* contenant, entre autres, le **SNI** (Server Name Indication) — c’est-à-dire le nom de domaine que tu joins, *en clair*, même si tu utilises HTTPS. C’est pour permettre à un serveur hébergeant plusieurs sites de savoir lequel servir.
 1. **Échange chiffré** : à partir de là, contenu chiffré.
 
-Conséquence : même en HTTPS, ton FAI sait **quel site tu visites** (via DNS et SNI), juste pas *ce que tu fais* sur ce site.
+Conséquence : même en HTTPS, ton FAI sait le plus souvent **quel site tu visites** (via DNS et SNI), juste pas *ce que tu fais* sur ce site.
 
 ## 19.2 DNS en clair : mouchard universel
 
@@ -28,35 +28,46 @@ Le DNS classique (port 53, UDP) est en clair. Toute personne sur le chemin (FAI,
 
 Trois protocoles modernes de DNS chiffré :
 
-- **DoH (DNS over HTTPS)** : DNS dans des requêtes HTTPS. Avantage : indiscernable du trafic HTTPS normal, contournement de certains blocages. Inconvénient : nécessite un résolveur DoH configurable, parfois géré par un acteur centralisé (Cloudflare 1.1.1.1, Google 8.8.8.8, Quad9, NextDNS, Mullvad DNS).
+- **DoH (DNS over HTTPS)** : DNS dans des requêtes HTTPS. Avantage : indiscernable du trafic HTTPS normal, contournement de certains blocages. Inconvénient : nécessite un résolveur DoH configurable, parfois géré par un acteur centralisé (Cloudflare, Google, Quad9, NextDNS, DNS4EU).
 - **DoT (DNS over TLS)** : DNS dans une connexion TLS dédiée sur port 853. Détectable comme « DNS chiffré » (donc bloquable spécifiquement) mais propre techniquement.
-- **DNSCrypt** : alternative open source plus ancienne, support variable.
+- **DNSCrypt** : alternative open source plus ancienne, support variable. Sa variante **Oblivious DoH** sépare qui demande de ce qui est demandé, comme iCloud Private Relay.
 - **DNSSEC** : signe cryptographiquement les réponses DNS pour vérifier leur intégrité (pas leur confidentialité). Complémentaire, pas substitut.
 
-**Choix du résolveur** : Cloudflare est rapide et propose des audits, mais centralise massivement. **Quad9** (Suisse) ou **Mullvad DNS** sont des alternatives plus respectueuses. **NextDNS** offre filtrage personnalisable. Self-hosting d’un résolveur DoH (sur ton propre serveur via Pi-hole + Unbound) est l’option maximale pour qui peut.
+**Choix du résolveur, situation en France fin 2026** : la justice française ordonne désormais aussi aux résolveurs DNS de bloquer des sites de diffusion sportive illicite. Cela a changé l’offre[^quad9] :
+
+- **Quad9** (fondation suisse, sans journalisation d’adresses IP) a **quitté la France** le 24 novembre 2026 plutôt que d’appliquer ces blocages. Il ne répond plus aux utilisateurs situés en France.
+- **Mullvad** a fermé son DNS public en septembre 2026 ; son DNS reste utilisé à l’intérieur de son VPN.
+- **Google** et **DNS4EU** appliquent les blocages ordonnés ; Cisco OpenDNS avait suspendu son service en France dès 2024.
+- **Cloudflare** est rapide et audité, mais concentre une part énorme du web.
+- **NextDNS** offre un filtrage personnalisable, avec un compte et des journaux réglables.
+- **Son propre résolveur** (Pi-hole + Unbound) supprime l’intermédiaire, mais les requêtes partent alors de **ton adresse IP**, en clair vers les serveurs faisant autorité.
+
+> 🟧 **À vérifier chez toi.** Mullvad Browser utilisait Quad9 par défaut. Depuis la France, il faut choisir un autre fournisseur dans les réglages de confidentialité, ou utiliser le DNS de ton VPN. Avec un VPN actif, le bon choix est presque toujours **le DNS du VPN** : un résolveur tiers te distingue des autres abonnés.
 
 ## 19.4 SNI et ECH
 
 Même avec DNS chiffré, le **SNI** trahit ta destination. Le **ECH (Encrypted Client Hello)** chiffre le SNI dans le ClientHello TLS, en s’appuyant sur une clé publique du serveur récupérée via DNS (typiquement via un enregistrement HTTPS / SVCB).
 
-**État du déploiement (2025-2026)** :
+**État du déploiement, fin 2026** : ECH est une norme depuis mars 2026 (RFC 9849)[^ech].
 
-- Côté client : Firefox supporte ECH depuis la version 118 (active par défaut depuis fin 2023 quand le serveur le supporte). Chrome supporte ECH derrière flag. Safari supporte partiellement. Tor Browser inclut ECH.
-- Côté serveur : Cloudflare a activé ECH par défaut pour ses clients en 2023 ; Fastly et certains autres CDN ont suivi. Le déploiement reste partiel pour le web non-CDN.
-- Effet réel : ECH ne fonctionne que si *les deux extrémités* le supportent **et** si le résolveur DNS retourne les enregistrements HTTPS contenant la clé ECH. Sans DNS chiffré (DoH/DoT), l’enregistrement HTTPS lui-même peut être altéré par un attaquant sur le chemin, désactivant ECH.
+- **Navigateurs** : activé par défaut dans Chrome (depuis la version 117) et Firefox (depuis la 119), à condition que le site publie ses clés.
+- **Serveurs** : le déploiement réel repose presque entièrement sur **Cloudflare**. Hors de ses clients, l’adoption reste marginale.
+- **Limite 1** : le FAI voit toujours l’**adresse IP** de destination. ECH ne cache le nom du site que parmi tous ceux qui partagent cette adresse. Un site seul sur son IP reste identifiable.
+- **Limite 2** : sans DNS chiffré, le nom fuit par la requête DNS, et un attaquant peut retirer la clé ECH de la réponse.
+- **Limite 3** : ECH se repère, donc se bloque. La Russie bloque depuis novembre 2024 les connexions ECH vers Cloudflare.
 
-**Bonne pratique** : activer ECH dans le navigateur, utiliser un résolveur DoH qui supporte les enregistrements HTTPS (Cloudflare 1.1.1.1, NextDNS, Mullvad DNS), comprendre que le bénéfice réel dépend des sites visités.
+**Bonne pratique** : garder les réglages par défaut du navigateur, activer le DNS chiffré, et vérifier l’effet réel sur une page de test ECH. Ne pas compter sur ECH pour cacher une visite sensible : c’est le rôle de Tor.
 
 ## 19.5 QUIC et HTTP/3
 
 **QUIC** est un protocole de transport conçu par Google et standardisé par l’IETF (RFC 9000+) en 2021. Il remplace TCP+TLS pour les nouveaux usages : intégration native du chiffrement TLS 1.3, établissement de connexion en 1-RTT (voire 0-RTT), multiplexage sans head-of-line blocking, migration de connexion sans rupture (utile pour mobile en bascule Wi-Fi → 4G).
 
-**HTTP/3** est HTTP au-dessus de QUIC. Adopté par Cloudflare, Google, Facebook, Akamai. Représente une part croissante du trafic web (≈ 30 % du trafic des grands sites en 2025).
+**HTTP/3** est HTTP au-dessus de QUIC. Adopté par Cloudflare, Google, Facebook, Akamai. Représente une part croissante du trafic web (de l’ordre d’un tiers des sites).
 
 **Implications privacy** :
 
 - **Plus difficile à observer en surface** que TCP/TLS classique : QUIC chiffre une partie des en-têtes de transport, pas seulement l’application.
-- **Fingerprint** : QUIC introduit un nouveau vecteur de fingerprinting (paramètres de connexion, comportement). JA4 est l’évolution de JA3 qui couvre QUIC.
+- **Fingerprint** : QUIC introduit un nouveau vecteur de fingerprinting (paramètres de connexion, comportement). JA4, successeur de JA3, calcule une empreinte du client TLS, y compris sur QUIC. C’est grâce à elle qu’un site repère un script déguisé en navigateur, ou un navigateur qui ment sur son nom.
 - **Blocage par DPI** : QUIC en UDP/443 est plus difficile à classifier que TCP/443. Certains États (Russie, Iran) ont périodiquement bloqué UDP/443 dans son ensemble.
 - **Pour les VPN** : WireGuard est en UDP par nature ; ECH+QUIC complète le tableau de protocoles modernes.
 
@@ -78,7 +89,7 @@ Même avec DNS chiffré, le **SNI** trahit ta destination. Le **ECH (Encrypted C
 |**Réseau Wi-Fi public**|Mêmes choses que FAI, sur ton trafic clair                              |Contenu HTTPS                            |
 
 > 🟧 **Évolution récente : l’opérateur comme acteur AdTech**
-> 
+>
 > Les opérateurs télécoms ne sont pas seulement des transporteurs de trafic. Avec des initiatives comme Utiq, certains opérateurs européens cherchent à valoriser leur position dans l’infrastructure réseau pour proposer des identifiants publicitaires post-cookie. Cela ne signifie pas que l’opérateur lit le contenu HTTPS, mais cela rappelle qu’il dispose d’une position privilégiée : relation contractuelle avec l’abonné, attribution d’IP, connaissance du réseau d’accès, signaux mobiles, et capacité à participer à des mécanismes d’identification publicitaire sous consentement.
 
 Cette table cadre toutes les décisions des chapitres suivants.
@@ -99,8 +110,11 @@ Cette analyse est faite à l’échelle massive par les FAI et les agences. Elle
 - **browserleaks.com** : audit complet (WebRTC, IPv6, fonts, canvas, etc.).
 - **ipleak.net** : autre référence.
 - **AmIUnique.org** : mesure le caractère unique de ton fingerprint navigateur (cf. Ch 23).
-- **dnscheck.tools** (Mullvad) : utile pour valider config.
+- **dnscheck.tools** : montre les résolveurs réellement utilisés et l’état de DNSSEC. **mullvad.net/check** : fuites DNS et WebRTC, utile même sans être client.
 
 À tester systématiquement après installation d’un VPN, d’un navigateur, d’une config DNS.
+
+[^quad9]: TorrentFreak, [Quad9 exits France](https://torrentfreak.com/quad9-exits-france-as-expired-piracy-order-lingers-at-google-and-isps/), novembre 2026 ; Mullvad, [Shutting down our public encrypted DNS servers](https://mullvad.net/en/blog/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead), 2026.
+[^ech]: IETF, [RFC 9849, TLS Encrypted Client Hello](https://www.rfc-editor.org/rfc/rfc9849), mars 2026 ; mesure du déploiement : [IFIP Networking 2026](https://dl.ifip.org/db/conf/networking/networking2026/1571261276.pdf).
 
 -----

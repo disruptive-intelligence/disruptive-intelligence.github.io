@@ -50,9 +50,17 @@ La transposition civile ne change pas le cycle, elle change l’échelle : un in
 
 Distinction fondamentale, et probablement la plus sous-estimée du domaine.
 
-Le **contenu** d’une communication, c’est ce qui est dit. Les **métadonnées** sont tout le reste : qui parle à qui, quand, depuis où, combien de temps, à quelle fréquence, avec quel volume de données, depuis quel appareil. Le chiffrement de bout en bout (E2EE) protège typiquement le contenu. Il ne protège presque jamais les métadonnées.
+Le **contenu** d’une communication, c’est ce qui est dit. Les **métadonnées** sont tout le reste : qui parle à qui, quand, depuis où, combien de temps, à quelle fréquence, avec quel volume de données, depuis quel appareil. Le chiffrement de bout en bout (E2EE) protège typiquement le contenu. Il ne protège presque jamais les métadonnées, et il ne protège le contenu que **pendant le transport** : une fois affiché, le message existe en clair sur les deux appareils, dans l’application mais aussi autour d’elle (notifications, clavier, captures, sauvegardes).
 
-Or l’attaquant sérieux préfère les métadonnées. Le général Michael Hayden, ancien directeur de la NSA, l’a résumé brutalement : *« We kill people based on metadata. »* Les drones américains ne lisent pas les conversations, ils lient des numéros à des positions à des contacts à des routines, et tirent.
+**L’exemple à retenir : le cache des notifications.** Au printemps 2026, un procès au Texas a montré que le FBI avait retrouvé des messages Signal sur un iPhone alors que les messages étaient éphémères et que l’application avait été désinstallée[^notif]. Signal n’avait pas été cassé :
+
+- iOS affichait le texte des messages reçus dans les notifications, et en gardait une copie dans sa propre base ;
+- seuls les messages **entrants** étaient concernés, car on ne reçoit pas de notification pour ce qu’on envoie ;
+- Apple a corrigé le défaut dans iOS 26.4.2 et 18.7.8 (22 avril 2026, CVE-2026-28950) : des notifications marquées comme supprimées restaient sur l’appareil[^notifapple].
+
+La leçon dépasse ce bug : la suppression dans une application n’efface que ce que **cette application** contrôle. Le réglage qui coupe le problème à la source est détaillé au Ch 25.
+
+Or l’attaquant sérieux aime les métadonnées : elles sont structurées, faciles à traiter en masse, et ne mentent pas. Le général Michael Hayden, ancien directeur de la NSA et de la CIA, l’a résumé en 2014 : *« We kill people based on metadata. »* Il parlait des frappes à l’étranger, pas des métadonnées téléphoniques des Américains, mais la phrase dit bien le poids opérationnel de ces données : un numéro, des positions, des contacts et des routines suffisent à désigner quelqu’un.
 
 À l’échelle d’un individu non militaire, la même mécanique tient : un harceleur qui sait avec qui tu communiques tous les soirs à 23h connaît probablement ta liaison ; un employeur qui voit que tu écris à un journaliste sait probablement que tu es la source ; un service de renseignement qui voit deux téléphones se géolocaliser quotidiennement au même endroit la nuit a établi une relation, indépendamment du contenu des messages.
 
@@ -113,12 +121,15 @@ L’argument « si tu n’as rien à cacher, tu n’as rien à craindre » se r�
 **Niveau opérationnel** : ce qui est anodin aujourd’hui peut devenir compromettant demain. Une opinion politique légale dans un pays démocratique peut être criminalisée après bascule autoritaire. Une orientation sexuelle banale ici peut être létale ailleurs. Une opinion religieuse, une grossesse, une consultation médicale, une lecture, une association : tout cela est légal aujourd’hui, dans ton pays, dans ton contexte. Réduire ses traces, ce n’est pas cacher des fautes, c’est protéger des futurs qu’on ne contrôle pas.
 
 > 🟩 **À retenir du chapitre 1**
-> 
+>
 > - Cinq mots, cinq concepts : privacy, sécurité, anonymat, pseudonymat, secret. OPSEC est le métaconcept.
 > - Métadonnées > contenu dans la plupart des modèles d’adversaire sérieux.
 > - Trois surfaces : attaque, exposition, corrélation. Toutes trois à réduire.
 > - Trois principes : défense en profondeur, moindre privilège, need-to-know.
 > - La défense efficace coupe la **corrélation**, pas l’identification.
 > - Pas d’outil magique, pas d’anonymat absolu. La protection est probabiliste et contextuelle.
+
+[^notif]: 9to5Mac, [FBI used iPhone notification data to retrieve deleted Signal messages](https://9to5mac.com/2026/04/09/fbi-used-iphone-notification-data-to-retrieve-deleted-signal-messages/), 9 avril 2026 ; EFF, [How push notifications can betray your privacy](https://www.eff.org/deeplinks/2026/04/how-push-notifications-can-betray-your-privacy-and-what-do-about-it), avril 2026.
+[^notifapple]: Apple, [bulletin de sécurité d’iOS 26.4.2](https://support.apple.com/en-us/127002), 22 avril 2026.
 
 -----

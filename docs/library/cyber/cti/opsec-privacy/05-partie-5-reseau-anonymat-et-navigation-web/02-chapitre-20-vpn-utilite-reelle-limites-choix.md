@@ -24,12 +24,13 @@ Un VPN établit un tunnel chiffré entre toi et un serveur distant. Tout ton tra
 
 ## 20.3 Critères de choix
 
-1. **Juridiction** : siège du fournisseur. Suisse, Suède, Panama sont préférables aux US (Patriot Act), au RU (RIPA), à la France (lois antiterrorisme).
-1. **No-logs prouvés** : politique no-logs vérifiée par audit indépendant *et*, idéalement, par contraintes judiciaires passées où le fournisseur n’a rien pu fournir. Mullvad et IVPN ont des historiques solides.
+1. **Juridiction** : siège du fournisseur. Elle compte moins que l’absence de données. Aucune n’est un sanctuaire : la Suisse discute depuis 2025 d’étendre les obligations de surveillance à ses fournisseurs, la Suède aussi, et Panama ou les îles Vierges sont surtout des boîtes aux lettres. Bonne question : *que pourrait remettre ce fournisseur si on l’y obligeait ?*
+1. **No-logs prouvés** : politique no-logs vérifiée par audit indépendant *et*, idéalement, par contraintes judiciaires passées où le fournisseur n’a rien pu fournir. Mullvad a été perquisitionné en avril 2023 et la police est repartie sans données d’utilisateurs.
 1. **Audits indépendants** : Cure53, Radically Open Security, etc. Récents (annuels).
-1. **Paiement** : possibilité de paiement anonyme (cash par courrier pour Mullvad, Monero pour certains).
+1. **Paiement** : possibilité de paiement anonyme (espèces par courrier ou Monero chez Mullvad et IVPN).
 1. **Killswitch** : interruption du trafic si le tunnel tombe. Indispensable.
 1. **Leak protection** : protection contre fuites IPv6, DNS, WebRTC.
+1. **Propriétaire connu** : plusieurs marques concurrentes appartiennent au même groupe, et beaucoup de sites de comparatifs aussi. Se méfier des classements avec liens affiliés, et de tout VPN gratuit sans offre payante derrière.
 
 ## 20.4 Trois familles à ne pas confondre
 
@@ -55,11 +56,11 @@ Mais ils ne rendent pas anonyme. Si l’utilisateur se connecte à son compte Go
 
 Dans cette famille, on peut distinguer deux sous-profils :
 
-**VPN privacy minimalistes** : Mullvad, IVPN.  
+**VPN privacy minimalistes** : Mullvad, IVPN.
 Ils privilégient la minimisation de données, l’absence de compte nominatif, les audits, la simplicité et la cohérence OPSEC. Mullvad est l’exemple typique : compte numéroté, pas d’email nécessaire, paiement possible en cash ou Monero, politique de logs très restrictive.
 
-**VPN privacy grand public / écosystème** : Proton VPN.  
-Proton VPN est solide, suisse, audité, confortable et bien intégré à l’écosystème Proton. Il est très pertinent pour un usage général privacy + confort, mais il est moins minimaliste qu’un service comme Mullvad, notamment parce qu’il s’inscrit dans un écosystème plus large : Proton Mail, Proton Drive, Proton Pass, Proton Calendar.
+**VPN privacy grand public / écosystème** : Proton VPN.
+Proton VPN est solide, suisse, audité, open source, avec une offre gratuite sans revente de données, confortable et bien intégré à l’écosystème Proton. Il est très pertinent pour un usage général privacy + confort, mais il est moins minimaliste qu’un service comme Mullvad, notamment parce qu’il s’inscrit dans un écosystème plus large : Proton Mail, Proton Drive, Proton Pass, Proton Calendar.
 
 **Usage recommandé** : privacy quotidienne, Wi-Fi public, navigation classique, réduction de l’exposition au FAI.
 
@@ -135,8 +136,8 @@ Mais il faut comprendre la limite OPSEC : en self-host, l’adresse IP de sortie
 
 Tor, Whonix et Tails ne doivent pas être classés comme de simples VPN. Ils appartiennent à une autre famille : les réseaux et environnements d’anonymat.
 
-**Tor** route le trafic à travers plusieurs relais et permet l’accès aux services onion.  
-**Whonix** force le trafic d’une machine de travail à passer par une passerelle Tor.  
+**Tor** route le trafic à travers plusieurs relais et permet l’accès aux services onion.
+**Whonix** force le trafic d’une machine de travail à passer par une passerelle Tor.
 **Tails** fournit un système live amnésique qui route tout via Tor.
 
 Ces outils sont plus adaptés aux usages où l’anonymat réseau est prioritaire : contact source, SecureDrop, OnionShare, publication pseudonyme, session sensible ponctuelle.
@@ -147,18 +148,20 @@ Ces outils sont plus adaptés aux usages où l’anonymat réseau est prioritair
 
 ## 20.4.6 Règle finale
 
-Un VPN privacy classique protège surtout contre le FAI, les réseaux locaux et l’exposition IP.  
-Un mixnet cherche à réduire l’analyse des métadonnées.  
-Un VPN anti-censure cherche à passer à travers des réseaux hostiles.  
-Un self-host donne du contrôle, mais réduit souvent l’anonymat par la foule.  
+Un VPN privacy classique protège surtout contre le FAI, les réseaux locaux et l’exposition IP.
+Un mixnet cherche à réduire l’analyse des métadonnées.
+Un VPN anti-censure cherche à passer à travers des réseaux hostiles.
+Un self-host donne du contrôle, mais réduit souvent l’anonymat par la foule.
 Tor, Whonix et Tails restent les références pour l’anonymat réseau structuré.
 
 Le bon choix n’est donc pas « quel est le meilleur VPN ? », mais : **quel problème réseau est-ce que je cherche à résoudre ?**
 
 ## 20.5 Acteurs principaux (2025-2026)
 
-- **Mullvad** : référence privacy. Suède. VPN privacy classique, centralisé, mais très minimaliste : compte numéroté sans email, paiement possible en cash ou Monero, politique no-log détaillée, orientation forte vers la minimisation de données. C’est un bon choix de base pour réduire la visibilité du FAI, éviter l’exposition de son IP réelle aux sites, sécuriser les réseaux Wi-Fi publics et compartimenter des usages.
-- **IVPN** : Gibraltar. Audits Cure53. Très privacy-friendly. Tier business pour multi-appareils.
+- **Mullvad** : référence privacy. Suède. **WireGuard uniquement** depuis l’arrêt d’OpenVPN le 15 janvier 2026[^mullovpn]. VPN privacy classique, centralisé, mais très minimaliste : compte numéroté sans email, paiement possible en cash ou Monero, politique no-log détaillée, orientation forte vers la minimisation de données. C’est un bon choix de base pour réduire la visibilité du FAI, éviter l’exposition de son IP réelle aux sites, sécuriser les réseaux Wi-Fi publics et compartimenter des usages.
+    - **DAITA** : option qui uniformise la taille des paquets et ajoute du trafic fictif, contre l’analyse de trafic par IA. Coûte de la bande passante.
+    - **Obfuscation** : QUIC, Shadowsocks ou UDP dans TCP, pour les réseaux qui bloquent WireGuard.
+- **IVPN** : Gibraltar. Audits Cure53. Très minimaliste lui aussi : compte sans e-mail, paiement en espèces ou en Monero.
 - **Proton VPN** : Suisse, opéré par Proton. Bonne réputation, intégration avec l’écosystème Proton. Plan gratuit existant.
 - **NymVPN** : service plus récent et conceptuellement différent d’un VPN classique. NymVPN propose un mode **Fast** en deux sauts, basé sur une architecture décentralisée et AmneziaWG, et un mode **Anonymous** en cinq sauts via le mixnet Nym avec ajout de bruit. À classer comme outil de réduction des métadonnées et de corrélation, davantage que comme simple VPN de confort. Bon candidat pour profils exposés qui veulent tester une approche plus robuste contre l’analyse de trafic, mais à manier avec prudence : réseau plus jeune, latence plus forte en mode anonymous, et modèle plus complexe qu’un VPN centralisé mature.
 - **AmneziaVPN** : outil hybride : client open source multi-protocoles, service Premium, et surtout solution de self-hosting VPN. Surtout pertinent dans les contextes de censure, de filtrage ou de DPI agressif. Il permet soit d’utiliser une offre VPN classique, soit de déployer son propre VPN sur un serveur VPS, avec des protocoles comme AmneziaWG, XRay Reality, Shadowsocks ou OpenVPN over Cloak. Son intérêt principal n’est pas l’anonymat par foule d’utilisateurs, mais la capacité à contourner des blocages et à masquer la signature du trafic VPN. Moins adapté comme « VPN privacy puriste » si utilisé en self-host : l’utilisateur déplace alors la confiance vers son fournisseur VPS, et son IP de sortie peut être beaucoup plus unique qu’une IP partagée par des milliers d’utilisateurs chez un gros fournisseur. À privilégier pour voyage en pays restrictif, filtrage réseau, DPI, ou besoin de serveur VPN personnel.
@@ -170,8 +173,8 @@ Le bon choix n’est donc pas « quel est le meilleur VPN ? », mais : **quel pr
 
 ## 20.6 Protocoles : WireGuard vs OpenVPN
 
-- **WireGuard** : moderne, rapide, code compact (< 4000 lignes), cryptographie up-to-date. Adopté en standard par la plupart des fournisseurs. Limite historique : IPs statiques par client (donc moins anonyme structurellement) — résolu par les fournisseurs sérieux qui rotationnent.
-- **OpenVPN** : éprouvé, lent comparativement, complexe à auditer. Reste utile pour contourner certaines détections (TCP 443 indistinguable de HTTPS).
+- **WireGuard** : moderne, rapide, code compact (< 4000 lignes), cryptographie up-to-date. Adopté en standard par la plupart des fournisseurs. Limite historique : IPs statiques par client (donc moins anonyme structurellement) — les fournisseurs sérieux renouvellent régulièrement les clés et effacent l’état après quelques minutes d’inactivité.
+- **OpenVPN** : éprouvé, lent comparativement, complexe à auditer. En TCP sur le port 443, il passe des pare-feux simples, mais une inspection approfondie le reconnaît sans peine : ce n’est pas du HTTPS. Pour se cacher, il faut un transport d’obfuscation. Plusieurs fournisseurs l’abandonnent.
 - **Shadowsocks, V2Ray, autres protocoles obfusqués** : pour contourner DPI agressifs (Chine, Iran). À combiner avec VPN ou Tor.
 - **AmneziaWG** : fork de WireGuard conçu pour rendre le trafic VPN plus difficile à détecter par des systèmes de DPI. AmneziaWG ajoute des mécanismes d’obfuscation autour de la négociation et du profil réseau, afin que le trafic ressemble moins à du WireGuard standard. Ce n’est pas une garantie d’invisibilité, mais c’est une réponse pratique au blocage de WireGuard dans certains environnements censurés.
 - **XRay Reality / VLESS Reality** : famille de protocoles utilisée dans les contextes de contournement de censure. Le principe est de rendre le trafic plus proche d’un trafic TLS web classique, avec résistance à l’active probing. C’est utile dans les pays où les censeurs testent activement les serveurs suspects pour déterminer s’ils hébergent un proxy ou un VPN.
@@ -183,6 +186,7 @@ Le bon choix n’est donc pas « quel est le meilleur VPN ? », mais : **quel pr
 - **Leak protection** : DNS, IPv6, WebRTC.
 - **Multihop** (chaînage de deux serveurs) si threat model l’exige : Mullvad et IVPN proposent. Coût en latence et débit.
 - **Split tunneling** : certaines apps hors VPN, d’autres dans. Utile pour banque qui bloque les IPs VPN.
+- **Se déconnecter puis se reconnecter** entre deux activités à séparer. Mullvad a montré en 2026 qu’une même clé donnait des adresses de sortie corrélées d’un serveur à l’autre : changer de pays sans changer de session ne suffit pas à passer pour quelqu’un d’autre[^exitip].
 
 ## 20.8 Erreurs fréquentes
 
@@ -190,6 +194,10 @@ Le bon choix n’est donc pas « quel est le meilleur VPN ? », mais : **quel pr
 - **VPN « gratuits »** : risque très supérieur au bénéfice.
 - **Compter sur le VPN seul pour la confidentialité** : sans navigateur durci, sans hygiène applicative, le VPN est un placebo coûteux.
 - **VPN d’entreprise pour activité personnelle sensible** : ton employeur voit tout ce que voyait ton FAI avant. Pire.
+- **Croire le coupe-circuit étanche** :
+    - *TunnelVision* (CVE-2024-3661) : un réseau local hostile peut, par DHCP, faire sortir une partie du trafic hors du tunnel. Android n’y est pas sensible. Parades : pare-feu du client VPN actif, partage de connexion de son téléphone plutôt que Wi-Fi inconnu.
+    - **Android** laisse fuir certains paquets même avec « VPN permanent » et « Bloquer les connexions sans VPN » : tests de connectivité, et un cas de plus documenté en septembre 2026[^androidleak]. Pour cacher ton IP à coup sûr depuis un mobile, place le VPN sur un **routeur de voyage** (Ch 22).
+    - **iOS** n’envoie pas non plus tout le trafic du système dans le tunnel, et des connexions ouvertes avant le VPN peuvent survivre. Activer le VPN **avant** d’ouvrir les applications, ou basculer le mode avion.
 
 ## 20.9 Matrice de décision rapide
 
@@ -203,5 +211,9 @@ Le bon choix n’est donc pas « quel est le meilleur VPN ? », mais : **quel pr
 | VPN personnel sur VPS                 | VPN self-hosted                         | AmneziaVPN self-hosted                      |
 | Session source / journalisme sensible | Réseau d’anonymat / environnement isolé | Tor, Tails, Whonix                          |
 | HVT durable                           | Compartimentation + anonymat            | Qubes + Whonix, Tor, outils complémentaires |
+
+[^mullovpn]: Mullvad, [Removing OpenVPN 15th January 2026](https://mullvad.net/en/blog/removing-openvpn-15th-january-2026).
+[^exitip]: Mullvad, [Exit IP fingerprinting between VPN servers](https://mullvad.net/en/blog/exit-ip-fingerprinting-between-vpn-servers), 2026.
+[^androidleak]: Mullvad, [Another way to leak traffic on Android has been discovered](https://mullvad.net/en/blog/another-way-to-leak-traffic-on-android-has-been-discovered), septembre 2026.
 
 -----

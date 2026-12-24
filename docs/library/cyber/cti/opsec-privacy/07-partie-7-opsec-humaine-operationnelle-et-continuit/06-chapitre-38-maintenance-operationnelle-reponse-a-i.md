@@ -17,14 +17,14 @@ Une posture sécurisée installée en une semaine et jamais entretenue s’érod
 
 **Hebdomadaire (15 minutes)** :
 
-- Vérifier que les mises à jour OS et apps sont appliquées.
+- Vérifier que les mises à jour OS et apps sont appliquées, **routeur, montre et écouteurs compris**.
 - Audit rapide des notifications de connexion suspecte.
 - Vérification du fonctionnement des sauvegardes automatiques.
 - Reboot des appareils sensibles (si pas quotidien).
 
 **Mensuelle (1 heure)** :
 
-- Audit des sessions actives sur comptes critiques (Google, Apple, Microsoft, Signal).
+- Audit des sessions actives sur comptes critiques (Google, Apple, Microsoft) et des **appareils reliés** (Signal, WhatsApp, Telegram).
 - Vérification HaveIBeenPwned sur emails principaux.
 - Audit des permissions d’apps mobiles (revue de ce qui a accès localisation, micro, photos).
 - Test rapide de restauration sauvegarde (juste vérifier qu’elle se monte et que les fichiers s’ouvrent).
@@ -63,8 +63,8 @@ Hérité de la cybersécurité d’entreprise, applicable au particulier :
 **Téléphone perdu/volé** :
 
 1. Localisation à distance (Find My iPhone / Android Find My Device) si possible.
-1. Effacement à distance si non récupérable.
-1. Désactivation SIM auprès de l’opérateur.
+1. Mode perdu tout de suite ; effacement à distance si non récupérable. Ne pas retirer l’appareil du compte.
+1. Blocage de la ligne auprès de l’opérateur, et du téléphone par son **IMEI** (à noter à l’avance, `*#06#`).
 1. Révocation sessions des comptes critiques.
 1. Désinscription des passkeys liées à l’appareil.
 1. Déclaration de vol (police, assureur).
@@ -72,9 +72,8 @@ Hérité de la cybersécurité d’entreprise, applicable au particulier :
 
 **Compte compromis** :
 
-1. Changer immédiatement le mot de passe depuis appareil sain.
-1. Révoquer toutes les sessions actives.
-1. Audit : modifications récentes, filtre mail, méthodes MFA ajoutées.
+1. Prendre un appareil sain, puis changer le mot de passe **et** révoquer sessions et applications autorisées.
+1. Audit : modifications récentes, règles de transfert, filtres, méthodes MFA et appareils ajoutés.
 1. Activer MFA matériel si pas déjà.
 1. Vérifier comptes liés (cascade depuis email principal).
 1. Communiquer aux contacts si phishing envoyé depuis ton compte.
@@ -82,27 +81,27 @@ Hérité de la cybersécurité d’entreprise, applicable au particulier :
 
 **Spyware suspecté** :
 
-1. Mode avion + faraday bag immédiatement.
-1. Ne pas redémarrer.
-1. Contact Access Now Digital Security Helpline (+1-888-414-0100).
-1. Sauvegarde pour analyse (iTunes/Quicktime pour iOS).
-1. Soumission à Citizen Lab / Amnesty Security Lab pour confirmation.
-1. Bascule appareil neuf, comptes audités, threat model révisé.
+1. Vérifier l’alerte sur account.apple.com (ou la page de sécurité du service), sans cliquer sur le message reçu.
+1. Écrire à la Digital Security Helpline d’Access Now (`help@accessnow.org`) **depuis un autre appareil**.
+1. Ne pas redémarrer, réinitialiser ni mettre à jour avant leur avis ; tenir l’appareil à l’écart.
+1. Relevé guidé : sauvegarde locale chiffrée et sysdiagnose.
+1. Appareil neuf sans restauration, comptes audités, contacts prévenus, modèle de menace révisé. Détail au Ch 33.9.
 
 **Doxxing en cours** :
 
 1. Documentation (captures, URLs, horodatages).
 1. Signalement plateformes hébergeantes.
 1. Évaluation menace physique, mise à l’abri si nécessaire.
-1. Support psychologique et juridique (PEN America, RSF, La Quadrature selon profil).
+1. Support psychologique et juridique (3018, France Victimes 116 006, RSF pour les journalistes).
 1. Plainte (PHAROS, parquet).
 
 #### 38.5 Architectures de référence par profil
 
 **Profil 1 : particulier durci grand public**
 
-- iPhone à jour avec ADP iCloud activée.
-- Mac ou PC Windows 11 Pro avec chiffrement disque.
+- iPhone à jour avec ADP activée, ou Android à jour avec Protection avancée.
+- Contenu des notifications masqué **dans** chaque messagerie.
+- Mac ou PC Windows 11 Pro avec chiffrement disque (et PIN de démarrage sous Windows Pro).
 - Bitwarden + clés YubiKey (principal + backup).
 - Signal pour communications, WhatsApp pour social, Proton Mail principal + alias.
 - Mullvad ou IVPN.
@@ -111,7 +110,7 @@ Hérité de la cybersécurité d’entreprise, applicable au particulier :
 **Profil 2 : journaliste freelance**
 
 - Pixel 8a + GrapheneOS + iPhone perso séparé (ADP).
-- MacBook Pro pro + MacBook Air enquête.
+- MacBook Pro pro + PC portable enquête compatible Tails et Qubes.
 - Bitwarden + YubiKey 5 (principal + backup au coffre).
 - Signal + SimpleX + Proton Mail pro + alias.
 - Tails sur USB pour sessions ponctuelles ultra-sensibles.
@@ -121,21 +120,21 @@ Hérité de la cybersécurité d’entreprise, applicable au particulier :
 
 **Profil 3 : activiste, manifestation à risque**
 
-- GrapheneOS sur Pixel d’occasion dédié manifestation.
+- GrapheneOS sur Pixel encore pris en charge, dédié, biométrie coupée, 2G coupée.
 - Aucune donnée personnelle, contacts limités à 3 numéros essentiels.
-- Faraday bag.
 - Numéros de hotline juridique et avocat sur papier.
 - Procédure d’arrestation préparée (qui appeler, qui prévenir).
-- Vrai téléphone perso laissé chez soi.
+- Téléphone personnel laissé chez soi, allumé.
 
 **Profil 4 : dirigeant PME exposé**
 
-- MacBook avec ADP iCloud, FileVault, Lockdown Mode en voyage sensible.
+- MacBook avec ADP, FileVault, mode Isolement en voyage sensible.
 - iPhone idem.
-- 1Password famille (partage avec direction).
+- Gestionnaire de mots de passe d’entreprise, coffre familial **séparé**.
 - Signal pour interne sensible, iMessage avec Contact Key Verification pour exec team.
 - Compartimentation pro/perso strictes.
 - Formation périodique des collaborateurs (BEC, phishing).
+- Adresse personnelle retirée des registres publics, famille sensibilisée (Ch 32.7 bis si des cryptomonnaies sont en jeu).
 - Politique d’entreprise : MFA obligatoire, MDM Apple Business Manager / Intune.
 
 **Profil 5 : opposant politique en exil (modèle Anya)**
@@ -144,8 +143,8 @@ Hérité de la cybersécurité d’entreprise, applicable au particulier :
 - Qubes OS pour travail public.
 - Tor par défaut pour publications.
 - Signal/SimpleX selon contacts.
-- Liens hebdomadaires avec Citizen Lab / Access Now.
-- Préparation à un éventuel ciblage spyware (MVT installé, iVerify).
+- Contact déjà établi avec Access Now ou une ONG de confiance, **avant** d’en avoir besoin.
+- Préparation à un éventuel ciblage : sauvegarde de référence saine, journal d’intrusion Android ou sysdiagnose régulier.
 - Documentation publique de la situation = stratégie protectrice.
 
 **Profil 6 : RSSI ONG terrain (modèle Yann)**
@@ -160,14 +159,15 @@ Hérité de la cybersécurité d’entreprise, applicable au particulier :
 
 - Changement complet de credentials après séparation.
 - Nouveau téléphone, nouveau Apple ID / Google.
-- Audit physique du domicile (caméras cachées, AirTags, stalkerware).
+- Audit physique du domicile (caméras cachées, traqueurs, logiciels espions). **Ne rien retirer avant d’avoir un plan de sécurité** : la personne qui surveille le saura.
 - Coalition Against Stalkerware ressources.
 - Soutien : association locale, juriste, psychologue.
 - Compartimentation totale avec l’ancien partenaire (canaux, comptes, lieux).
 
-**Profil 8 : Personnel institutionnel, défense ou industrie sensible
+**Profil 8 : personnel institutionnel, défense ou industrie sensible**
 
 Pour qui : militaires, policiers spécialisés, personnels de renseignement, protection rapprochée, agents pénitentiaires exposés, salariés de sites critiques, cadres de l’industrie de défense, sous-traitants sensibles.
+
 Objectif : éviter qu’un téléphone personnel ou professionnel ne révèle des lieux sensibles, des routines, des domiciles, des proches ou des déplacements opérationnels.
 
 - téléphone personnel interdit ou laissé hors zone sensible ;
@@ -175,7 +175,8 @@ Objectif : éviter qu’un téléphone personnel ou professionnel ne révèle de
 - liste blanche d’applications autorisées ;
 - absence d’applications gratuites financées par la publicité ;
 - localisation désactivée par défaut, activée seulement pour les usages strictement nécessaires ;
-- identifiant publicitaire désactivé ou régulièrement réinitialisé ;
+- identifiant publicitaire supprimé ;
+- montres de sport et profils sportifs interdits sur site et en mission ;
 - séparation stricte entre usages personnels, professionnels et opérationnels ;
 - formation régulière sur les risques AdTech, ADINT et data brokers ;
 - procédures écrites : quels appareils sont autorisés dans quels lieux ;
@@ -187,8 +188,8 @@ Point clé : pour ces profils, le risque n’est pas seulement la compromission 
 
 - Qubes OS + GrapheneOS combinés.
 - Tor + VPN obfusqué.
-- Multiples appareils air-gap pour secrets long terme.
-- Procédures forensiques mensuelles (MVT auto-vérification).
+- Un appareil isolé du réseau pour les secrets de long terme.
+- Relevés réguliers analysés par un tiers compétent.
 - Réseau de soutien (avocats, ONG, contacts médias).
 - Documentation publique stratégique.
 
@@ -198,7 +199,7 @@ L’inverse de l’élévation de posture est aussi nécessaire à savoir gérer
 
 - Décommissioning des appareils dédiés.
 - Fusion progressive des comptes si justifié.
-- Effacement des secrets de l’enquête (en gardant copies légales et archives).
+- Effacement des secrets de l’enquête (en gardant ce que la loi oblige à garder, et jamais pendant une procédure).
 - Retour à un standard durci mais soutenable.
 
 Le sur-durcissement permanent sans justification est aussi une faute opérationnelle.
@@ -206,10 +207,10 @@ Le sur-durcissement permanent sans justification est aussi une faute opérationn
 -----
 
 > 🟩 **À retenir de la Partie 7**
-> 
+>
 > - L’humain est le principal vecteur d’attaque moderne. Le travail sur soi et son entourage compte autant que la technique.
 > - L’IA générative a déplacé les seuils : phishing personnalisé indiscernable, deepfakes audio/vidéo accessibles.
-> - Frontières : éteindre vraiment (BFU), burner devices pour pays sensibles.
+> - Frontières : éteindre vraiment (BFU), et surtout ne pas transporter ce qu’on ne veut pas montrer.
 > - Le droit protège, mais sa connaissance et son usage actif sont nécessaires. Pas d’OPSEC sans cadre légal éclairé.
 > - La sécurité est un processus. Routines hebdo/mensuelle/trimestrielle/annuelle.
 > - Architectures par profil : la posture suit le threat model, pas le mode.

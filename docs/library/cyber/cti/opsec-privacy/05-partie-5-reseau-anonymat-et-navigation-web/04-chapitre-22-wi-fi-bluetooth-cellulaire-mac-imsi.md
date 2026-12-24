@@ -11,7 +11,14 @@ up:
 
 ## 22.1 Le téléphone éteint qui n’est pas éteint
 
-Le modem baseband d’un smartphone fonctionne souvent même en mode avion (selon implémentation OEM et version OS). Sur certains téléphones, retirer la batterie était la seule garantie d’isolement radio — mais les batteries modernes sont rarement amovibles. La seule garantie d’isolement physique aujourd’hui : **faraday bag** (sac de Faraday qui bloque les ondes).
+**Mode avion** : sur les appareils récents, il coupe bien l’émission vers le réseau mobile. Mais il ne coupe pas tout : le Wi-Fi et le Bluetooth peuvent rester ou être réactivés, le GPS continue de recevoir, et les applications enregistrent la position pour l’envoyer plus tard. Et il repose sur un logiciel, qu’un spyware peut simuler.
+
+**Éteint n’est pas toujours silencieux** :
+
+- **iPhone 11 et suivants** : après extinction, le téléphone reste localisable plusieurs heures par le réseau Localiser (Bluetooth). C’est annoncé sur l’écran d’extinction : « iPhone localisable après l’arrêt ». Toucher cette ligne permet de le désactiver, à chaque fois ; ou couper « Réseau Localiser » dans les réglages du compte.
+- **Pixel 8 et suivants** : même principe avec Localiser de Google, réglable dans Sécurité > Localisateur.
+
+**Pochette Faraday** : elle bloque les ondes si elle est de qualité et bien fermée. Teste-la : appelle le téléphone, puis vérifie qu’un message Wi-Fi n’arrive pas. Deux pièges : le téléphone cherche le réseau à pleine puissance et se vide ; et la disparition puis la réapparition du signal, **au même endroit et à la même heure** que celles d’une autre personne, est en soi un indice. Le plus sûr reste de laisser le téléphone ailleurs.
 
 ## 22.2 IMSI catchers et générations cellulaires
 
@@ -20,44 +27,56 @@ Un **IMSI catcher** (Stingray, DRT box, Hailstorm) simule une antenne-relais lé
 **Génération par génération** :
 
 - **2G (GSM)** : authentification du téléphone par le réseau, *pas* d’authentification du réseau par le téléphone. IMSI catcher trivial. Chiffrement A5/1 et A5/2 cassables.
-- **3G (UMTS)** : authentification mutuelle introduite. IMSI catchers doivent forcer un downgrade vers 2G ou exploiter des failles. Beaucoup d’opérateurs en 2025 ont éteint la 2G ; le downgrade devient plus difficile.
+- **3G (UMTS)** : authentification mutuelle introduite. L’IMSI catcher doit forcer un retour vers la 2G ou exploiter des failles.
 - **4G (LTE)** : authentification mutuelle. IMSI catchers 4G existent mais plus complexes (capture du TMSI plutôt que de l’IMSI dans certaines configurations).
 - **5G NSA (Non Standalone)** : architecture mixte qui réutilise le cœur 4G ; pas de réelle protection IMSI supplémentaire en pratique.
 - **5G SA (Standalone)** : chiffre l’IMSI (devenu SUPI) à l’aide d’une clé publique du réseau (SUCI). Réellement protecteur si l’opérateur déploie en mode SA, ce qui reste partiel en Europe (déploiement progressif 2024-2026, plus avancé en Asie).
 
+**La 2G en France, fin 2026.** Orange, SFR et Bouygues Telecom éteignent leur 2G en métropole d’ici la mi-décembre 2026 ; la 3G suivra entre 2028 et 2029[^arcep2g]. Attention à la conclusion : que l’opérateur n’émette plus en 2G **n’empêche pas** une fausse antenne d’en émettre. Tant que ton téléphone accepte la 2G, il peut s’y accrocher. Les « SMS blasters », fausses antennes 2G placées dans des voitures pour envoyer des SMS d’hameçonnage, ont déjà été utilisés à Paris. C’est donc sur le **téléphone** qu’il faut couper la 2G.
+
 **Usages documentés des IMSI catchers** : forces de l’ordre (US, Allemagne, France pour terrorisme et certaines enquêtes graves, Suisse, etc.), services de renseignement, criminalité organisée (cas documentés, notamment au Mexique). Déploiement sur manifestations rapporté en plusieurs pays. ACLU et La Quadrature du Net ont documenté l’usage en juridictions diverses.
 
-**Détection** : applications comme AIMSICD (Android), SnoopSnitch (Android, nécessite un modem Qualcomm spécifique et un téléphone rooté) tentent de détecter par anomalies du réseau cellulaire. Fiabilité limitée et taux de faux positifs élevé. Sur iOS, pas d’option utilisateur (l’accès au baseband est verrouillé).
+**Détection** :
+
+- **Rayhunter** (EFF) : logiciel libre à installer sur un petit routeur 4G d’occasion. Il analyse les échanges avec les antennes et signale les comportements anormaux, dont la rétrogradation vers la 2G. C’est l’outil de référence en 2026, avec des limites : faux positifs, et pas de détection d’un équipement 5G natif.
+- **Android 16 et plus** : une page « Sécurité du réseau mobile » peut prévenir quand un réseau demande l’identifiant de l’appareil ou n’est pas chiffré. Elle n’apparaît que sur les modèles dont le modem le permet[^android2g].
+- AIMSICD est abandonné et SnoopSnitch exige un vieux téléphone rooté : ne plus compter dessus.
+- iPhone : pas d’alerte accessible à l’utilisateur.
 
 **Défenses** :
 
+- **Couper la 2G** :
+    - Android : Paramètres > Réseau et Internet > SIM > désactiver « Autoriser la 2G » (les appels d’urgence restent possibles). Automatique avec la Protection avancée.
+    - iPhone : pas d’interrupteur séparé ; le **mode Isolement** coupe la 2G et la 3G.
+
 - Vérifier si l’opérateur propose 5G SA et basculer si possible.
-- Éteindre complètement la radio en zone à risque (faraday bag, *vrai* mode avion vérifié).
-- Pour profils Niveau 3 : usage d’un téléphone sans SIM (Wi-Fi only via routeur de voyage VPN), ou téléphone burner avec eSIM jetable.
+- Laisser le téléphone ailleurs, ou l’éteindre et le mettre en pochette Faraday **avant** d’arriver dans la zone.
+- Pour profils Niveau 3 : usage d’un téléphone sans SIM (Wi-Fi only via routeur de voyage VPN), ou téléphone secondaire. Un second téléphone ne vaut que s’il ne se trouve **jamais allumé au même endroit** que le premier : deux appareils qui voyagent ensemble se relient en quelques jours.
 
 ## 22.3 MAC randomization
 
 L’adresse MAC d’une interface réseau (Wi-Fi, Bluetooth) est en théorie unique et permanente. Les OS modernes la **randomisent** par défaut pour réduire le tracking :
 
-- **iOS** : MAC aléatoire par SSID depuis iOS 14.
-- **Android 10+** : MAC aléatoire par SSID.
-- **Windows 10+** : option à activer manuellement.
-- **macOS** : randomisation depuis Big Sur.
-- **Linux** : via NetworkManager (option `wifi.cloned-mac-address=random`) ou `macchanger`.
+- **iOS** : adresse privée par réseau depuis iOS 14 ; l’option « Alternative » (iOS 18 et plus) la fait changer régulièrement.
+- **Android 10 et plus** : adresse aléatoire par réseau.
+- **GrapheneOS** : nouvelle adresse à **chaque connexion**, par défaut.
+- **Windows 10 et 11** : option « Adresses matérielles aléatoires », à activer manuellement.
+- **macOS** : adresse privée réglable par réseau depuis macOS Sequoia (15).
+- **Linux** : via NetworkManager (option `wifi.cloned-mac-address=random`) ou `macchanger`. Tails le fait par défaut.
 
-**Limite** : MAC aléatoire *par SSID*, pas à chaque connexion. Donc deux connexions au même réseau gardent la même MAC randomisée → corrélation locale possible.
+**Limite** : l’adresse est souvent aléatoire *par réseau*, pas à chaque connexion. Deux passages dans le même café gardent alors la même adresse. Et un portail d’accès qui demande ton e-mail ou ton numéro annule tout l’intérêt.
 
 ## 22.4 Wi-Fi probing
 
-Quand le Wi-Fi est activé, ton téléphone émet en continu des **probe requests** pour rechercher les réseaux qu’il connaît : « Hé, le réseau ‹MaisonJean› est-il là ? Et ‹BureauX› ? Et ‹AirportDubai› ? ». Cette liste de SSID *que tu connais* est en clair dans l’air. Elle révèle ton historique de lieux.
+Quand le Wi-Fi est activé, le téléphone émet des **sondes** (*probe requests*) pour trouver des réseaux. Les appareils anciens y inscrivaient en clair le nom des réseaux connus, donc ton historique de lieux. Les systèmes récents envoient des sondes anonymes, avec une adresse aléatoire. Une exception subsiste : un réseau enregistré comme **masqué** oblige l’appareil à crier son nom partout. Masquer le SSID de chez soi est donc une fausse bonne idée.
 
-**Mitigation** : iOS et Android modernes randomisent et limitent ces probes. Mais l’historique reste parfois exploitable par appareils de surveillance Wi-Fi. **Action** : sur appareils sensibles, désactiver Wi-Fi quand non utilisé, et supprimer périodiquement les SSID enregistrés.
+**Mitigation** : **Action** : sur appareils sensibles, désactiver Wi-Fi quand non utilisé, et supprimer périodiquement les SSID enregistrés.
 
 ## 22.5 Bluetooth et BLE beacons
 
-Le Bluetooth Low Energy (BLE) permet aux magasins, aéroports, transports de te tracker passivement via beacons. AirTags d’Apple et équivalents (Tile, Samsung) permettent aussi le tracking. Apple et Google ont introduit des protections (alertes en cas de tracker inconnu qui te suit), mais elles ne sont pas parfaites.
+Le Bluetooth Low Energy (BLE) permet aux magasins, aéroports, transports de te tracker passivement via beacons. AirTags d’Apple et équivalents (Tile, Samsung) permettent aussi le tracking. Apple et Google ont introduit une norme commune d’alerte (iOS 17.5 et Android 6 et plus) quand un traqueur inconnu se déplace avec toi. Elle ne couvre que les traqueurs qui la respectent : un traqueur GPS avec carte SIM, ou un AirTag modifié, reste muet.
 
-**Cas d’usage offensif** : un harceleur peut glisser un AirTag dans tes affaires. iOS et Android alertent (depuis 2024-2025), mais le délai peut être de plusieurs heures.
+**Cas d’usage offensif** : un harceleur peut glisser un AirTag dans tes affaires. iOS et Android alertent, mais parfois après plusieurs heures. Sur Android, lancer aussi une recherche manuelle : Paramètres > Sécurité et urgence > Alertes de traceur inconnu. Pense à la **voiture** : c’est la cachette la plus courante, et le véhicule connecté a lui-même une application qui donne sa position à qui possède le compte.
 
 ## 22.6 Hotspots Wi-Fi publics
 
@@ -72,7 +91,7 @@ Le Wi-Fi public est moins dangereux qu’il y a 10 ans. Un VPN reste utile pour 
 
 ## 22.7 Routeur domestique et box opérateur
 
-La box opérateur est une boîte noire dont le firmware est contrôlé par l’opérateur. Pour profil sérieusement durci : remplacer par un routeur sous OpenWrt ou pfSense en pont, et reléguer la box à un rôle minimal de modem.
+La box opérateur est une boîte noire dont le firmware est contrôlé par l’opérateur. Pour profil sérieusement durci : placer derrière elle son propre routeur (OpenWrt, OPNsense ou pfSense) et réduire la box au rôle de modem quand l’opérateur le permet.
 
 Configuration minimale du routeur :
 
@@ -82,6 +101,7 @@ Configuration minimale du routeur :
 - DNS chiffré au niveau routeur (DNS via DoH/DoT vers résolveur de confiance).
 - Pas d’UPnP (ouverture automatique de ports) sauf si vraiment nécessaire.
 - Firmware à jour.
+- Un routeur que le fabricant ne met plus à jour se remplace. Ces appareils servent de relais à des attaquants, étatiques compris, qui sortent alors sur Internet **avec ton adresse IP**.
 
 ## 22.8 Routeur de voyage
 
@@ -100,7 +120,7 @@ Aucune communication entre VLANs sauf règles explicites. La TV connectée compr
 
 ## 22.10 Modes avion, faraday bag, isolation
 
-- **Mode avion logiciel** : suffit pour 99 % des usages, mais peut laisser des fonctions actives sur certains OS.
+- **Mode avion logiciel** : suffit pour l’usage courant, mais vérifie que le Wi-Fi et le Bluetooth sont coupés aussi.
 - **Faraday bag** : garantie physique. Pour manifestation, frontière, contexte à haut risque.
 - **Retrait de batterie** : ancienne mesure ultime. Plus possible sur la plupart des téléphones modernes.
 
@@ -108,10 +128,13 @@ Aucune communication entre VLANs sauf règles explicites. La TV connectée compr
 
 Sophie R., activiste, prépare une manifestation à risque d’arrestation. Configuration :
 
-- Téléphone secondaire (vieux Pixel avec GrapheneOS, profil dédié manifestation), aucune donnée personnelle, contacts limités à 3 numéros essentiels.
-- Téléphone principal **laissé à la maison**, vraiment éteint (longueur d’extinction complète vérifiée).
-- Dans son sac, le téléphone secondaire en faraday bag, sorti seulement si nécessaire.
-- Une carte SIM prépayée non liée à son identité (jurisprudence locale à vérifier : en France et Belgique, achat anonyme de SIM prépayée n’est plus possible depuis 2017-2021).
+- Téléphone secondaire sous GrapheneOS encore pris en charge, aucune donnée personnelle, trois contacts essentiels, code long, **biométrie désactivée**, 2G coupée, port USB en charge seule. Il est préparé loin de chez elle et n’a jamais été allumé à côté de son téléphone principal.
+- Téléphone principal **laissé à la maison, allumé**, comme un jour ordinaire.
+- Le téléphone secondaire reste éteint dans son sac et ne sort que si nécessaire.
+- La carte SIM ne la rend pas anonyme : en France comme en Belgique, une carte prépayée exige une pièce d’identité. L’intérêt de ce téléphone n’est pas de la cacher de la police, mais de **ne pas transporter sa vie numérique** dans un lieu où il peut être saisi.
 - Numéros importants notés sur papier (avocat, contact d’urgence, hotline juridique).
+
+[^arcep2g]: Arcep, [Fermeture des réseaux mobiles 2G et 3G](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/extinction-reseaux-mobiles-2g-3g.html).
+[^android2g]: Android Open Source Project, [Mobile network security](https://source.android.com/docs/security/features/cellular-security/mobile-network-security).
 
 -----

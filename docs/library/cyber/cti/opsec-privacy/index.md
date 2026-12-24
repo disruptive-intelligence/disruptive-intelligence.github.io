@@ -2,10 +2,10 @@
 title: OPSEC & privacy
 source: Cyber/01 CTI & renseignement/OPSEC/OPSEC & privacy.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-24'
 ---
 
-*Manuel de sécurité numérique défensive pour journalistes d’investigation, sources, activistes, dirigeants, professionnels exposés et particuliers exigeants (2025-2026)*
+*Manuel de sécurité numérique défensive pour journalistes d’investigation, sources, activistes, dirigeants, professionnels exposés et particuliers exigeants (édition de décembre 2026)*
 
 -----
 
@@ -39,17 +39,21 @@ Le cours s’adresse à toute personne ayant des raisons sérieuses de réduire 
 
 ### Cadre légal et éthique (à lire dès maintenant)
 
-La protection de la vie privée est un droit fondamental garanti par la Convention européenne des droits de l’homme (article 8), la Charte des droits fondamentaux de l’Union européenne (articles 7 et 8) et, en droit français, l’article 9 du Code civil. Le chiffrement est légal en France depuis la LCEN (article 30). Le secret des sources des journalistes est protégé par la loi du 4 janvier 2010 et renforcé par le règlement (UE) 2024/1083 dit *European Media Freedom Act* (EMFA), qui protège notamment les sources journalistiques contre l’usage abusif de spyware par les États membres.
+La protection de la vie privée est un droit fondamental garanti par la Convention européenne des droits de l’homme (article 8), la Charte des droits fondamentaux de l’Union européenne (articles 7 et 8) et, en droit français, l’article 9 du Code civil. Le chiffrement est légal en France depuis la LCEN (article 30). Le secret des sources des journalistes est protégé par la loi du 4 janvier 2010 et par le règlement (UE) 2024/1083, dit *European Media Freedom Act* (EMFA), pleinement applicable depuis le 8 août 2025. Son article 4 interdit par principe aux États membres de déployer un logiciel de surveillance intrusif sur les appareils des médias, des journalistes et de leur entourage, avec des exceptions encadrées par un juge[^emfa].
 
 Ces droits ne sont **pas absolus**. Ils s’inscrivent dans un cadre de proportionnalité : ordre public, enquête judiciaire, sécurité nationale peuvent fonder des restrictions, sous contrôle d’un juge. Ce cours respecte intégralement ce cadre. Il n’enseigne pas à dissimuler des activités illicites. Il enseigne à exercer un droit légitime : celui de la confidentialité, de la sécurité personnelle, et de la liberté d’enquête, d’information et d’expression.
 
 Le cadre légal complet est traité au **chapitre 37**.
+
+[^emfa]: [Règlement (UE) 2024/1083 sur la liberté des médias](https://eur-lex.europa.eu/eli/reg/2024/1083/oj?locale=fr), articles 4 et 29.
 
 ### Comment lire ce cours
 
 Le cours est conçu pour être lu **dans l’ordre** : chaque partie installe les concepts utilisés par la suivante. Une lecture par picorage est possible mais réduit la valeur des renvois croisés et de la progression du fil rouge narratif.
 
 Les **trois capstones intermédiaires** sont des exercices de mise en pratique. Les **quatre cas de synthèse** finaux mobilisent l’ensemble du cours dans des scénarios complets. Les **neuf annexes** sont des outils opérationnels (matrices, templates, architectures de référence, cadre juridique, cas d’échec OPSEC célèbres, ressources).
+
+> 🟨 **Dates de validité.** Les outils, les réglages et le droit cités ici ont été vérifiés en **décembre 2026**. En OPSEC, une information périmée est dangereuse : avant de t’appuyer sur un réglage précis pour te protéger, vérifie-le dans la documentation de l’éditeur, à ta version.
 
 ### Le fil rouge
 
@@ -59,7 +63,7 @@ Cinq personnages secondaires apparaissent quand un chapitre se prête mieux à u
 
 Le fil rouge n’est pas décoratif. Il illustre les concepts au moment où ils sont abordés.
 
-> 🟨 **Avertissement** : Léa, Karim, Sophie, Olivier, Yann, Anya, Catherine et tous les autres personnages et scénarios du cours (y compris dans les cas de synthèse finaux) sont **fictifs**, même lorsqu’ils s’inspirent de situations réalistes documentées dans la presse et les rapports d’ONG. Toute ressemblance avec des personnes réelles serait fortuite. Les cas nommément cités (Ross Ulbricht, Eldo Kim, Reality Winner, John McAfee, etc.) en Annexe 8 sont, eux, des cas réels publics et judiciairement clos, traités à des fins pédagogiques sur la base de documentation publique.
+> 🟨 **Avertissement** : Léa, Karim, Sophie, Olivier, Yann, Anya, Catherine et tous les autres personnages et scénarios du cours (y compris dans les cas de synthèse finaux) sont **fictifs**, même lorsqu’ils s’inspirent de situations réalistes documentées dans la presse et les rapports d’ONG. Toute ressemblance avec des personnes réelles serait fortuite. Les cas nommément cités (Ross Ulbricht, Eldo Kim, Reality Winner, John McAfee, etc.) en Annexe 8 sont, eux, des cas réels et publics, traités à partir de sources ouvertes. Quand une procédure est encore en cours, c’est indiqué.
 
 -----
 

@@ -20,7 +20,7 @@ up:
 ## 9.2 Documentation francophone
 
 - **CNIL** (https://cnil.fr) : RGPD, droits, guides.
-- **ANSSI** (https://ssi.gouv.fr) : guides cyber, recommandations.
+- **ANSSI** (https://cyber.gouv.fr) : guides cyber, recommandations.
 - **La Quadrature du Net** (https://laquadrature.net) : veille libertés numériques en France.
 - **Nothing2Hide** (https://nothing2hide.org) : formation journalistes / activistes francophones.
 - **Bortzmeyer, blog** : technique réseau, DNS, Internet (https://www.bortzmeyer.org).
@@ -37,7 +37,7 @@ up:
 
 ## 9.4 Organisations de soutien activistes et défenseurs
 
-- **Access Now Digital Security Helpline** (+1 888 414 0100, https://accessnow.org/help) : assistance gratuite 24/7 pour profils à risque (journalistes, activistes, défenseurs droits humains).
+- **Access Now Digital Security Helpline** (help@accessnow.org, https://www.accessnow.org/help/) : assistance gratuite 24/7 pour profils à risque (journalistes, activistes, défenseurs droits humains).
 - **Front Line Defenders** : protection physique et numérique des défenseurs.
 - **EFF** (https://eff.org) : litiges stratégiques, ressources.
 - **La Quadrature du Net** : recours juridiques France.
@@ -52,20 +52,21 @@ up:
 ## 9.6 Soutien victimes violences conjugales et stalkerware
 
 - **Coalition Against Stalkerware** (https://stopstalkerware.org) : ressources, outils, partenaires.
-- **France : 3919** (numéro national violences conjugales).
+- **France : 3919** (numéro national violences conjugales, jour et nuit). **114** par SMS en cas de danger. **116 006** : France Victimes. **3018** : violences numériques.
 - **CIDFF** (Centres d’information sur les droits des femmes et des familles).
 - **Solidarité Femmes** (réseau associatif).
-- **EFF Surveillance Self-Defense, section « Domestic Abuse Survivors »**.
+- **Echap** (https://echap.eu.org) et **Centre Hubertine Auclert** : guides en français sur les cyberviolences conjugales.
+- **Safety Net / NNEDV** (https://www.techsafety.org) : fiches pratiques, en anglais.
 
 ## 9.7 Analyse forensique mobile suspicion spyware
 
 - **Citizen Lab** (Université de Toronto, https://citizenlab.ca) : recherche et analyse forensique, soumission de cas via Access Now.
-- **Amnesty Security Lab** : recherches Pegasus, Predator. MVT outil officiel (https://github.com/mvt-project/mvt).
+- **Amnesty Security Lab** : recherches Pegasus, Predator. Outil MVT (https://github.com/mvt-project/mvt).
 - **iVerify** (commercial) : application Android/iOS de monitoring.
 
 ## 9.8 Communautés et apprentissage
 
-- **r/privacy, r/privacytoolsIO, r/qubes, r/Tor (Reddit)** : discussions techniques (modération variable).
+- **r/privacy, r/PrivacyGuides, r/qubes, r/Tor (Reddit)** : discussions techniques (modération variable).
 - **Privacy Guides forum** : technique, modéré.
 - **Tor mailing-lists** : pour profils techniques.
 - **Local CryptoParties** : ateliers d’initiation locaux, mouvement international.
@@ -97,17 +98,17 @@ up:
 -----
 
 > 🟩 **Mot final**
-> 
+>
 > La sécurité parfaite n’existe pas. La sécurité *suffisante pour ton threat model, soutenable dans le temps*, est atteignable.
-> 
+>
 > Ce cours t’a appris à raisonner. Les outils changeront, les protocoles évolueront, les adversaires se transformeront. Le raisonnement, lui, dure.
-> 
+>
 > Trois principes à retenir au-delà de tous les chapitres :
-> 
+>
 > 1. **Threat model d’abord, outil ensuite.** Toujours.
 > 1. **Compartimentation et minimisation** sont plus puissantes que tout outil magique.
 > 1. **Durer**. Une posture brillante trois semaines puis abandonnée vaut moins qu’une posture moyenne tenue dix ans.
-> 
+>
 > Bonne route.
 
 -----
