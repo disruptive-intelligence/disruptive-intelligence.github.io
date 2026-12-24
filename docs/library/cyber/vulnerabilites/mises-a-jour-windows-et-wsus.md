@@ -2,7 +2,7 @@
 title: Mises à jour Windows et WSUS
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Mises à jour Windows et WSUS.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-24'
 ---
 
 Tous les termes qu'on croise en gestion des correctifs Microsoft, ce qu'ils désignent, comment les pièces
@@ -33,6 +33,8 @@ winver          # la fenêtre « À propos de Windows »
 ```
 
 
+> Une machine en **hotpatch** affiche un UBR différent, plus bas, pour le même niveau de sécurité.
+>
 > Piège connu : `ProductName` affiche encore « Windows 10 » sur beaucoup de Windows 11. Le build fait foi :
 > **≥ 22000 = Windows 11**.
 
@@ -45,7 +47,7 @@ winver          # la fenêtre « À propos de Windows »
 |---|---|---|
 | Windows 10, 2015-2020 | 1507, 1511, 1607, 1703, 1709, 1803, 1809, 1903, 1909, 2004 | deux par an |
 | Windows 10, 2020-2022 | 20H2, 21H1, 21H2, **22H2** (dernière) | deux puis une par an |
-| Windows 11 | 21H2, 22H2, 23H2, **24H2**, **25H2**, 26H2 | **une par an**, au second semestre |
+| Windows 11 | 21H2, 22H2, 23H2, 24H2, **25H2**, **26H2** | **une par an**, au second semestre |
 
 ### Les builds de Windows 11
 
@@ -88,7 +90,7 @@ de sécurité, la machine devient une dette.
 | Windows 11 Famille / Pro (version annuelle) | **24 mois** | il faut changer de version tous les 2 ans au plus |
 | Windows 11 **Entreprise** / Éducation | **36 mois** | d'où une mise à niveau annuelle ou tous les deux ans en entreprise |
 | Windows 11 Entreprise **LTSC** 2024 | 5 ans (IoT : 10 ans) | pas de nouvelles fonctions, pour les systèmes figés (industrie, santé) |
-| Windows Server (LTSC) | 5 ans standard + 5 ans étendu | Server 2016 : fin du support étendu en **janvier 2027** |
+| Windows Server (LTSC) | 5 ans standard + 5 ans étendu | Server 2016 : fin le **12 janvier 2027**, puis ESU payantes ; Server 2012 R2 : terminé, ESU comprises, depuis le 13 octobre 2026 |
 | Windows 10 | fin le **14 octobre 2025** | puis **ESU** (*Extended Security Updates*) payantes, jusqu'à 3 ans pour les organisations |
 
 Conséquence pour WSUS : une machine en **version non supportée** ne reçoit plus de cumulative ; elle apparaîtra
@@ -199,20 +201,20 @@ Get-WindowsPackage -Online | Where-Object PackageName -match 'ServicingStack|Rol
 
 | Type | Ce que c'est | Rythme | Dans WSUS |
 |---|---|---|---|
-| **.NET Framework** | Cumulative séparée pour .NET 3.5 / 4.8.x (pas .NET 8/9, qui ont leur propre canal) | mensuelle, même jour | produit Windows 11 / Server, classification Security Updates |
+| **.NET Framework** | Cumulative séparée pour .NET 3.5 / 4.8.x (pas .NET 10 ou 11, produits distincts ; .NET 8 et 9 ne sont plus corrigés depuis le 10 novembre 2026) | mensuelle, même jour | produit Windows 11 / Server, classification Security Updates |
 | **MSRT** (KB890830) | Outil de suppression de logiciels malveillants : exécuté une fois, cherche des familles connues, puis s'efface | mensuel | *Update Rollups* |
 | **Defender – security intelligence** (KB2267602) | Définitions antivirus | **plusieurs fois par jour** | *Definition Updates*, approbation automatique |
 | **Defender – plateforme** (KB4052623) et moteur | Le logiciel antivirus lui-même | mensuel | produit Microsoft Defender Antivirus |
-| **Edge** | Navigateur Chromium : version majeure toutes les 4 semaines, correctifs de sécurité dès que nécessaire | 1 à 2 par semaine | produit **Microsoft Edge**, classification *Updates* ; canaux Stable / Extended Stable / Beta / Dev |
-| **Office MSI** (2016, 2019…) | Correctifs d'Office installé en MSI | mensuel | produits Office |
-| **Microsoft 365 Apps** | Office « Click-to-Run » : canaux Current / Monthly Enterprise / Semi-Annual | selon le canal | **pas** par WSUS seul (CDN Microsoft, Intune, ConfigMgr) |
-| **Pilotes** (*Drivers*) | Pilotes publiés par les constructeurs via Microsoft | continu | classification *Drivers* ; énorme, synchronisation dépréciée : en entreprise, outils du constructeur |
+| **Edge** | Navigateur Chromium : version majeure toutes les 2 semaines depuis août 2026 (8 en Extended Stable), correctifs de sécurité dès que nécessaire | chaque semaine ou presque | produit **Microsoft Edge**, classification *Updates* ; canaux Stable / Extended Stable / Beta / Dev |
+| **Office 2016 en MSI** | Dernier Office installé en MSI, hors support depuis le 14 octobre 2025 | terminé | produits Office |
+| **Microsoft 365 Apps, Office 2019 et suivants** | Office « Click-to-Run » : canaux Current / Monthly Enterprise / Semi-Annual | selon le canal | **pas** par WSUS seul (CDN Microsoft, Intune, ConfigMgr) |
+| **Pilotes** (*Drivers*) | Pilotes publiés par les constructeurs via Microsoft | continu | classification *Drivers* ; énorme, synchronisation dépréciée mais toujours active : en entreprise, outils du constructeur |
 | **Firmware / BIOS / UEFI** | Microcode, firmware (dont la base Secure Boot, *DBX*) | rare | parfois via Windows Update, surtout via le constructeur |
 | **Dynamic Update** | Paquets utilisés **pendant** une mise à niveau ou une installation : Setup DU, SSU, LCU, **Safe OS** | mensuel | produit « Windows 11 Dynamic Update » (pour les supports et les mises à niveau) |
 | **Safe OS / WinRE** | Mise à jour de l'environnement de récupération. Exemple marquant : KB5034441 (janvier 2024), échec 0x80070643 quand la partition de récupération était trop petite | rare | Security Updates |
 | **KIR** (*Known Issue Rollback*) | Microsoft **désactive à distance** une modification non sécurité qui pose problème, sans retirer la cumulative. Sur les machines gérées (WSUS), via une **GPO** fournie par Microsoft | à l'occasion | hors WSUS |
-| **Hotpatch** | Correctif appliqué **en mémoire, sans redémarrage**, avec un mois « de base » par trimestre qui redémarre (janvier, avril, juillet, octobre). Windows 11 Entreprise 24H2+ (Autopatch / Intune) et Server 2025 (Azure Arc, payant) | mensuel | hors WSUS |
-| **ESU** | Correctifs de sécurité payants pour une version arrivée en fin de support (Windows 10, Server 2012) | mensuel | oui, si la licence ESU est activée sur la machine |
+| **Hotpatch** | Correctif appliqué **en mémoire, sans redémarrage**, avec un mois « de base » par trimestre qui redémarre (janvier, avril, juillet, octobre). Windows 11 Entreprise 24H2+ (Autopatch / Intune) et Server 2025 (Azure Arc, sans supplément depuis mai 2026) | mensuel | hors WSUS |
+| **ESU** | Correctifs de sécurité payants pour une version arrivée en fin de support (Windows 10, puis Server 2016 à partir de janvier 2027) | mensuel | oui, si la licence ESU est activée sur la machine |
 
 ---
 
@@ -222,7 +224,7 @@ Get-WindowsPackage -Online | Where-Object PackageName -match 'ServicingStack|Rol
 |---|---|
 | **2e mardi du mois**, 10 h à Redmond = **~19 h à Paris** | **Patch Tuesday** : cumulatives Windows, .NET, Office, serveurs… |
 | le lendemain | *Exploit Wednesday* : les correctifs sont analysés (*patch diffing*), des exploits apparaissent pour les failles corrigées. D'où l'importance de ne pas traîner |
-| 4e semaine | préversions non sécurité (D) |
+| 4e semaine, sauf décembre | préversions non sécurité (D) |
 | n'importe quand | **hors cycle** (OOB) : faille exploitée, régression |
 | chaque semaine ou presque | Edge (correctifs Chromium) |
 | plusieurs fois par jour | définitions Defender |
@@ -243,7 +245,7 @@ pas « le 2e mercredi du mois » (qui tombe parfois avant).
 | **.psf** + **.cab** / **.wim** | Formats des cumulatives récentes (fichiers différentiels) | via le .msu |
 | **.exe** / **.msi** | Office MSI, Edge, MSRT, Defender | l'installeur du produit |
 | **Express** | Variante « différentielle » d'une cumulative : le client ne télécharge que ce qui lui manque. Très lourde côté serveur WSUS (option à éviter) | — |
-| **UUP** (*Unified Update Platform*) | Mode de livraison de Windows Update : un seul format pour toutes les sources, téléchargement différentiel | Windows Update, WUfB |
+| **UUP** (*Unified Update Platform*) | Mode de livraison actuel de Windows 11 : un seul format pour toutes les sources, téléchargement différentiel | Windows Update, WUfB, WSUS depuis 2023 |
 
 ```powershell
 wusa C:\Temp\windows11.0-kb50xxxxx-x64.msu /quiet /norestart
@@ -264,7 +266,7 @@ DISM /Online /Remove-Package /PackageName:Package_for_RollupFix~31bf3856ad364e35
 | Windows Update | `wuauserv` | l'**agent** : recherche, téléchargement, dialogue avec WSUS |
 | Update Orchestrator | `UsoSvc` | **orchestre** : planification, échéances, redémarrages, notifications |
 | BITS | `BITS` | téléchargement en arrière-plan, avec reprise |
-| Delivery Optimization | `DoSvc` | téléchargement en pair à pair entre machines du réseau (Windows Update, Intune) |
+| Delivery Optimization | `DoSvc` | téléchargement en pair à pair entre machines du réseau (Windows Update, Intune, WSUS) |
 | Windows Modules Installer | `TrustedInstaller` | **installe** les paquets CBS dans le magasin de composants |
 | Windows Update Medic | `WaaSMedicSvc` | **répare** les composants Windows Update s'ils ont été désactivés ou abîmés |
 
@@ -289,7 +291,8 @@ DISM /Online /Remove-Package /PackageName:Package_for_RollupFix~31bf3856ad364e35
 | `C:\Windows\Logs\WindowsUpdate\*.etl` | traces de l'agent → `Get-WindowsUpdateLog` reconstruit un `WindowsUpdate.log` lisible |
 | `C:\Windows\Logs\CBS\CBS.log` | installation des paquets (erreurs de TrustedInstaller) |
 | `C:\Windows\Logs\DISM\dism.log` | opérations DISM |
-| Observateur d'événements → *Microsoft-Windows-WindowsUpdateClient/Operational* | 19 réussite, 20 échec, 43 installation démarrée, 44 téléchargement démarré |
+| Observateur d'événements → journal *Système*, source *WindowsUpdateClient* | 19 réussite, 20 échec, 43 installation démarrée, 44 téléchargement démarré |
+| Observateur d'événements → *Microsoft-Windows-WindowsUpdateClient/Operational* | 26 mises à jour trouvées, 25 échec de la recherche, 31 échec du téléchargement |
 | `HKLM\…\Component Based Servicing\RebootPending`, `…\WindowsUpdate\Auto Update\RebootRequired` | redémarrage en attente |
 
 ### Entretien et réparation
@@ -425,9 +428,9 @@ SUSDB, surveillance du disque.
 
 ### Statut
 
-Microsoft a annoncé en 2024 que WSUS est **déprécié** : plus de nouvelles fonctions, mais toujours présent dans
-Windows Server 2025 et supporté selon le cycle de vie de ce système. La synchronisation des pilotes est elle aussi
-dépréciée. WSUS reste très répandu (seul ou sous Configuration Manager), en particulier sur les réseaux qui ne
+WSUS est **déprécié** depuis septembre 2024 (plus de nouvelles fonctions) et **absent de Windows Server 2028**, en
+préversion depuis novembre 2026. Il reste pris en charge sur Windows Server 2025 et les versions antérieures, selon
+leur cycle de vie. La synchronisation des pilotes est elle aussi dépréciée, sans date d'arrêt. WSUS reste très répandu (seul ou sous Configuration Manager), en particulier sur les réseaux qui ne
 doivent pas dépendre du cloud.
 
 ---
@@ -437,7 +440,8 @@ doivent pas dépendre du cloud.
 Le système de mises à jour a les droits les plus élevés sur toutes les machines : c'est une cible.
 
 - **WSUS en HTTP** : un attaquant sur le réseau peut s'interposer et proposer de faux « correctifs » (outils
-    signés Microsoft détournés). En production, WSUS se configure en **HTTPS (8531)** avec un certificat d'entreprise.
+    signés Microsoft détournés). En production, WSUS se configure en **HTTPS (8531)** avec un certificat d'entreprise ; depuis
+    l'attaque ESC17 (2026), il faut aussi des modèles de certificats sains et, si possible, l'épinglage du certificat.
 - **Le serveur WSUS lui-même** : CVE-2025-59287 (octobre 2025), exécution de code à distance sur le service WSUS,
     exploitée, corrigée hors cycle. Leçons : patcher le serveur WSUS en priorité, **ne jamais exposer 8530 / 8531 sur
     Internet**, filtrer qui peut joindre le serveur.

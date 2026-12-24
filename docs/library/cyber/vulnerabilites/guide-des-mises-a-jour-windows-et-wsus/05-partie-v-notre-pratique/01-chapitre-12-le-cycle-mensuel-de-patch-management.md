@@ -17,10 +17,11 @@ up:
 
 ## 12.1 Le processus de bout en bout
 
-```
-Inventaire ─► Veille ─► Qualification ─► Test (pilote) ─► Déploiement ─► Vérification ─► Rapport ─► Amélioration
-    ▲                                                                                                    │
-    └────────────────────────────────────────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+    A["Inventaire"] --> B["Veille"] --> C["Qualification"] --> D["Test<br/>pilote"]
+    D --> E["Déploiement"] --> F["Vérification"] --> G["Rapport"] --> H["Amélioration"]
+    H -. "mois suivant" .-> A
 ```
 
 
@@ -50,9 +51,9 @@ Inventaire ─► Veille ─► Qualification ─► Test (pilote) ─► Déplo
 
 ## 12.3 Le cycle mensuel en J+n
 
-J = le Patch Tuesday (2e mardi, ~19 h à Paris). Le cycle ci-dessous est celui de l'équipe, réécrit en J+n (Ch.5) :
+J = le Patch Tuesday (2e mardi, ~19 h à Paris). Le cycle ci-dessous est celui de l'équipe d'ORIAN, réécrit en J+n (Ch.5) :
 
-| Jour | Applicatifs (Office MSI, .NET, composants tiers…) | Système (cumulatives Windows) | Autres |
+| Jour | Applicatifs (.NET, serveurs applicatifs, composants tiers…) | Système (cumulatives Windows) | Autres |
 |---|---|---|---|
 | **J** (mardi soir) | — | — | synchronisation WSUS après 19 h 30, première lecture (gravités, *Exploited*) |
 | **J+1** (mercredi) | **pilote** | qualification ; voie d'urgence si P0 | fiche de veille, avis CERT-FR |
@@ -61,12 +62,24 @@ J = le Patch Tuesday (2e mardi, ~19 h à Paris). Le cycle ci-dessous est celui d
 | **J+22** (mercredi) | — | — | **nettoyage WSUS**, rapport de conformité, préversion non sécurité sur le pilote IT |
 | **J+28 ou J+35** | — | — | Patch Tuesday suivant |
 
+```mermaid
+flowchart LR
+    J["J, mardi<br/>publication,<br/>synchronisation"] --> J1["J+1<br/>applicatifs :<br/>pilote"]
+    J1 --> J8["J+8<br/>applicatifs : production<br/>système : pilote"]
+    J8 --> J15["J+15<br/>système :<br/>production"]
+    J15 --> J22["J+22<br/>nettoyage,<br/>rapport"]
+    J -. "faille exploitée" .-> U["Voie d'urgence"]
+    J8 -. "correctif hors<br/>calendrier" .-> U
+```
+
+
 **Pourquoi séparer applicatifs et système ?** Si une régression apparaît, on sait d'où elle vient. Et les deux familles n'ont pas le même risque : une cumulative Windows touche tout le système et exige un redémarrage.
 
-> 💡 **Exemple — Les vraies dates de fin 2026**
+> 💡 **Exemple — Les vraies dates, de novembre 2026 à janvier 2027**
 >
 > - **Novembre 2026** : J = mardi 10. **J+1 = mercredi 11 novembre, jour férié** (Armistice). La qualification et le pilote applicatif glissent au jeudi 12 : à prévoir dans le planning d'astreinte. J+8 = 18 ; J+15 = 25 ; J+22 = 2 décembre. Patch Tuesday suivant : 8 décembre (J+28).
-> - **Décembre 2026** : J = mardi 8 ; J+15 = **mercredi 23 décembre**, veille de Noël, effectifs réduits. Décision à prendre en CAB dès novembre : avancer la production système à J+14, ou la décaler au 5 janvier avec une analyse de risque écrite.
+> - **Décembre 2026** : J = mardi 8 ; J+8 = 16 ; J+15 = **mercredi 23 décembre**, effectifs réduits. Décision à prendre en CAB dès novembre : avancer la production système, ou la décaler début janvier avec une analyse de risque écrite. Les publications du 10 et du 11 décembre (Ch.5) sont tombées **entre J et le pilote** : le pilote du 16 est donc parti avec la dernière version, sans refaire le cycle.
+> - **Janvier 2027** : J = mardi 12 ; J+1 = 13 ; J+8 = 20 ; J+15 = 27 ; J+22 = 3 février. Patch Tuesday suivant : 9 février (J+28). C'est le mois du dernier correctif gratuit de Server 2016 : le déployer sur **tous** les 2016, y compris ceux qu'on va éteindre.
 
 **Forces et limites de ce cycle**
 
@@ -119,7 +132,7 @@ Une dérogation contient au minimum : machines concernées, correctif(s) non ins
 | Source | Ce qu'elle mesure | Limite |
 |---|---|---|
 | **WSUS** | ce que les clients ont **déclaré** à leur dernier rapport | une machine silencieuse garde un état ancien ; hors support = « conforme » |
-| **UBR** (registre, inventaire) | le niveau de cumulative **réellement installé et actif** | ne couvre pas .NET, Office, Edge |
+| **UBR** (registre, inventaire) | le niveau de cumulative **réellement installé et actif** | ne couvre pas .NET, Office, Edge ; valeur différente en hotpatch (Ch.2) |
 | **Scanner de vulnérabilités** | les failles détectables depuis le réseau ou un agent | faux positifs (KB remplacée, redémarrage en attente, détection par version de fichier) |
 
 Une conformité sérieuse **croise** les trois et traite les écarts.
@@ -133,7 +146,9 @@ Une conformité sérieuse **croise** les trois et traite les écarts.
 - machines en **redémarrage en attente** depuis plus de 3 jours ;
 - dérogations actives et leur échéance.
 
-**Le cadre** : le guide d'hygiène informatique de l'ANSSI demande une politique de mises à jour définie et appliquée ; l'ISO/IEC 27001:2022 en fait une mesure (A.8.8, gestion des vulnérabilités techniques) ; la directive **NIS2** inclut la gestion des vulnérabilités parmi les mesures exigées des entités concernées (suivre l'état de la transposition française sur le site de l'ANSSI) ; pour le secteur financier, **DORA** et son règlement délégué sur la gestion des risques TIC (2024/1774) consacrent des exigences explicites à la gestion des vulnérabilités et des correctifs. Dans tous les cas, l'auditeur demandera : **la politique, les délais, la preuve, les exceptions**.
+**Un chiffre honnête se présente avec son dénominateur.** « 97,8 % » n'a de sens que si l'on dit : 97,8 % de quoi, mesuré quand, avec combien de machines qui n'ont pas répondu. Les trois lignes à toujours joindre au taux : le nombre de machines **connues de l'annuaire mais absentes de WSUS**, les silencieuses, les versions hors support.
+
+**Le cadre** : le guide d'hygiène informatique de l'ANSSI demande une politique de mises à jour définie et appliquée ; l'ISO/IEC 27001:2022 en fait une mesure (A.8.8, gestion des vulnérabilités techniques) ; la directive **NIS2** inclut la gestion des vulnérabilités parmi les mesures exigées des entités concernées. En France, la loi de transposition (« loi Résilience ») a été définitivement adoptée le 15 décembre 2026[^w12-res] ; sa promulgation et ses décrets restent à suivre sur le site de l'ANSSI. Pour le secteur financier, **DORA** et son règlement délégué 2024/1774 sont plus précis : l'article 10 demande une procédure de gestion des correctifs, des délais, une procédure d'urgence, et une analyse de vulnérabilités **au moins hebdomadaire** sur les actifs qui soutiennent des fonctions critiques ou importantes[^w12-dora]. Dans tous les cas, l'auditeur demandera : **la politique, les délais, la preuve, les exceptions**.
 
 ## 12.8 Encart : les serveurs
 
@@ -142,11 +157,14 @@ Une conformité sérieuse **croise** les trois et traite les écarts.
 - **Clusters** : *Cluster-Aware Updating* (CAU) bascule les rôles d'un nœud à l'autre pendant la mise à jour.
 - **Avant** : sauvegarde ou instantané (*snapshot*) vérifié pour les serveurs critiques, fenêtre de maintenance convenue avec le métier, plan de retour arrière.
 - **Windows Server 2016** : approuver la SSU **et** la cumulative (Ch.4) ; fin de support le **12 janvier 2027**.
-- **Hotpatch** sur Server 2025 : possible via Azure Arc (abonnement payant), hors WSUS (Ch.14).
+- **Hotpatch** sur Server 2025 : possible via Azure Arc, sans supplément depuis mai 2026, hors WSUS (Ch.14).
+- **Serveurs IIS exposés** : à traiter en premier quand un OOB touche IIS, comme le 10 décembre 2026 (Ch.5).
 
 > 🧵 **Fil rouge — Mardi 10 novembre 2026 (et après)**
 >
 > 19 h 40 : synchronisation terminée. Inès lit les gravités : une faille exploitée touche un composant présent sur tous les postes, mais seulement en élévation de privilèges locale. Grille : **P1**. Elle propose pilote système dès le jeudi 12 (le 11 est férié), production à J+8 au lieu de J+15. Pour les 40 postes 23H2 de Lille sous dérogation, c'est la **dernière** cumulative : leur dérogation expire le 10 décembre. Le 2 décembre (J+22), le rapport montre 97,8 % des postes au bon UBR, 31 machines silencieuses (dont 22 portables jamais rallumés depuis les congés) et 0 serveur en retard. Le rapport part chez Claire avec la liste nominative.
+>
+> **Décembre.** Le 10 au soir, l'OOB sur IIS tombe. Inès le qualifie en deux lignes : **P1** pour les serveurs web et les quatre WSUS, sans objet pour les postes, qui n'ont pas IIS. Les serveurs concernés passent dans la nuit du 11 au 12 ; les postes prennent la version du 11 au pilote du 16, comme prévu. Les 40 postes 23H2 de Lille, dont la dérogation expirait le 10, sont passés en 26H2 le 9 : l'éditeur a livré sa version compatible la semaine précédente.
 
 > 📌 **À retenir**
 >
@@ -154,5 +172,8 @@ Une conformité sérieuse **croise** les trois et traite les écarts.
 > - Une **voie d'urgence** écrite, avec qui décide et en combien de temps.
 > - Pilote représentatif ; suspendre = retirer l'approbation ; désinstaller = décision de risque + dérogation.
 > - Prouver = croiser WSUS, UBR et scanner ; suivre les silencieux, les hors-support, les redémarrages en attente.
+
+[^w12-res]: Sénat, [La loi en clair : résilience des infrastructures critiques et renforcement de la cybersécurité](https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-relatif-a-la-resilience-des-infrastructures-critiques-et-au-renforcement-de-la-cybersecurite.html).
+[^w12-dora]: Règlement délégué (UE) 2024/1774, article 10, sur [EUR-Lex](https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj).
 
 ---

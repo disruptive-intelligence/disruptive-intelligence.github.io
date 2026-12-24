@@ -34,31 +34,37 @@ Un correctif modifie des fichiers (DLL, pilotes, exécutables), parfois des clé
 
 ## 1.2 Le cycle de vie d'une vulnérabilité
 
-```
-Découverte ──► Signalement à Microsoft (MSRC) ──► Correctif développé en secret
-                                                        │
-                                                        ▼
-         Patch Tuesday : publication du correctif ET de l'avis (CVE)
-                                                        │
-                                                        ▼
-   Analyse du correctif par les attaquants (« patch diffing ») ──► Exploit
-                                                        │
-                                                        ▼
-                Organisations qui n'ont pas installé = cibles
+```mermaid
+flowchart LR
+    A["Découverte"] --> B["Signalement<br/>à Microsoft"]
+    B --> C["Correctif préparé<br/>en secret"]
+    C --> D["Patch Tuesday<br/>correctif et avis"]
+    D --> E["Les attaquants<br/>comparent avant<br/>et après"]
+    E --> F["Exploit<br/>disponible"]
+    F --> G["Cibles : ceux qui<br/>n'ont pas installé"]
+    A -. "exploitée avant<br/>le correctif : 0-day" .-> G
 ```
 
 
 - **Divulgation coordonnée** : le chercheur prévient Microsoft, qui publie le correctif et l'avis en même temps. C'est le cas normal.
 - **0-day** (*zero-day*) : la faille est exploitée **avant** que le correctif existe. Microsoft l'indique par la mention *Exploitation Detected* dans son avis.
-- **n-day** : la faille est connue et corrigée, mais encore exploitable sur les machines non mises à jour. **La grande majorité des attaques réelles utilisent des n-days** : c'est exactement le terrain du MCS.
+- **n-day** : la faille est connue et corrigée, mais encore exploitable sur les machines non mises à jour. C'est le terrain principal du MCS : la plupart des vulnérabilités exploitées le sont **après** leur publication.
 - **Patch diffing** : en comparant les fichiers avant et après le correctif, un attaquant voit ce qui a changé et en déduit la faille. Plus le délai est long entre publication et installation, plus le risque monte (Ch.5, *Exploit Wednesday*).
+
+**Ce que disent les chiffres de 2026**
+
+- **Environ une vulnérabilité exploitée sur quatre l'est avant ou le jour même de sa publication** : 23 % au premier semestre 2026 selon VulnCheck[^w1-vc]. Les trois quarts restants sont des n-days : un correctif existait.
+- **Le temps d'avance du défenseur a fondu.** Dans les enquêtes de Mandiant, le délai moyen entre correctif et exploitation est devenu négatif, à environ −7 jours[^w1-mt]. C'est une moyenne, tirée par des attaques très précoces sur les équipements exposés (VPN, pare-feu).
+- **Corriger prend toujours des semaines** : 43 jours en délai médian dans le rapport 2026 de Verizon, contre 32 l'année précédente[^w1-db].
+
+La conséquence pratique : un cycle mensuel bien tenu couvre l'essentiel, mais il ne suffit pas seul. Il faut aussi une **voie d'urgence** (Ch.12) et des **mesures d'attente** (bloquer un port, désactiver un rôle) pour les jours où l'attaque précède le correctif.
 
 La **fenêtre d'exposition** est la durée entre la publication du correctif et le moment où il est **actif** sur la machine. Réduire cette fenêtre, sans casser la production, est tout l'objet du métier.
 
 > 💡 **Exemple — Deux cas réels qui fondent la discipline**
 >
-> - **MS17-010 / WannaCry** : Microsoft corrige une faille du protocole SMBv1 le 14 mars 2017. Le rançongiciel WannaCry l'exploite à grande échelle le 12 mai 2017, soit **deux mois** plus tard. Les organisations touchées n'avaient pas installé un correctif disponible depuis huit semaines.
-> - **CVE-2025-59287 (WSUS)** : faille critique dans WSUS lui-même, publiée au Patch Tuesday du 14 octobre 2025 avec un correctif **incomplet**. Un code d'exploitation devient public, Microsoft publie un correctif hors calendrier le **23 octobre 2025**, et des exploitations sont observées dans les heures qui suivent. Le serveur qui distribue les correctifs était lui-même la cible (Ch.11).
+> - **MS17-010 / WannaCry** : Microsoft corrige une faille du protocole SMBv1 le 14 mars 2017. Le rançongiciel WannaCry l'exploite à grande échelle le 12 mai 2017, soit **deux mois** plus tard. Un correctif était disponible depuis huit semaines, sauf pour les systèmes déjà hors support (Windows XP, Server 2003), que Microsoft a corrigés à titre exceptionnel dans les heures qui ont suivi l'attaque.
+> - **CVE-2025-59287 (WSUS)** : faille critique dans WSUS lui-même, publiée au Patch Tuesday du 14 octobre 2025 avec un correctif **incomplet**. Un code d'exploitation devient public, Microsoft publie un correctif hors calendrier le **23 octobre 2025**[^w1-oob], et des exploitations sont observées dans les heures qui suivent. Le serveur qui distribue les correctifs était lui-même la cible (Ch.11).
 
 ## 1.3 Le dilemme sécurité / stabilité
 
@@ -68,6 +74,7 @@ Mettre à jour vite réduit le risque d'attaque. Mais une mise à jour est aussi
 >
 > - **KB5034441** (janvier 2024) : mise à jour de l'environnement de récupération (WinRE) qui échouait avec l'erreur **0x80070643** sur les machines dont la partition de récupération était trop petite. Des milliers de postes en échec « rouge » dans les rapports, pour un problème de partitionnement.
 > - Les correctifs de **PrintNightmare** (2021) ont durci le spouleur d'impression et cassé l'installation de pilotes d'imprimante pour les utilisateurs non administrateurs dans beaucoup d'entreprises.
+> - **Décembre 2026** : la cumulative du 8 décembre casse les appels mains libres en Bluetooth sur certains postes ; correction le 11. Les machines en hotpatch, elles, risquaient de ne plus démarrer (erreur 0xC0000428) ; correction le 14[^w1-dec]. L'histoire complète est au Ch.5.
 
 D'où la méthode de toute équipe MCS : **tester sur un petit groupe représentatif, puis élargir** (les « anneaux », Ch.12), avec une **voie rapide** pour les failles exploitées.
 
@@ -78,7 +85,13 @@ D'où la méthode de toute équipe MCS : **tester sur un petit groupe représent
 > 📌 **À retenir**
 >
 > - Une vulnérabilité est un bug exploitable ; un correctif ne protège qu'une fois installé **et actif** (souvent après redémarrage).
-> - Les attaques réelles exploitent surtout des failles **déjà corrigées** mais pas déployées.
+> - Trois vulnérabilités exploitées sur quatre l'ont été **après** leur publication ; pour les autres, il faut une voie d'urgence et des mesures d'attente.
 > - Le métier MCS consiste à réduire la fenêtre d'exposition sans casser la production : tests progressifs + voie d'urgence.
+
+[^w1-vc]: VulnCheck, [State of Exploitation 1H 2026](https://www.vulncheck.com/blog/state-of-exploitation-1h-2026), 28 juillet 2026 : 23,43 % des vulnérabilités exploitées ajoutées à son catalogue.
+[^w1-mt]: Mandiant, [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026).
+[^w1-db]: Verizon, *Data Breach Investigations Report 2026*, chiffres repris par [SecurityWeek](https://www.securityweek.com/verizon-dbir-2026-vulnerability-exploitation-overtakes-credential-theft-as-top-breach-vector/).
+[^w1-oob]: Microsoft, [October 23, 2025, KB5070881 (Out-of-band)](https://support.microsoft.com/help/5070881). Les serveurs en hotpatch ont reçu un correctif séparé le lendemain, [KB5070893](https://support.microsoft.com/help/5070893).
+[^w1-dec]: Microsoft, [KB5143899](https://support.microsoft.com/help/5143899) (11 décembre 2026) et [KB5144098](https://support.microsoft.com/help/5144098) (14 décembre 2026).
 
 ---

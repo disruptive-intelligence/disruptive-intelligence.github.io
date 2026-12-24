@@ -18,12 +18,24 @@ up:
 
 | Canal | Rythme | Usage |
 |---|---|---|
-| **Stable** | nouvelle version majeure **toutes les 4 semaines** ; **correctifs de sécurité dès que nécessaire**, souvent chaque semaine | le canal par défaut en entreprise |
-| **Extended Stable** | version majeure **toutes les 8 semaines** (versions paires) ; correctifs de sécurité importants entre-temps | organisations qui veulent moins de changements fonctionnels |
-| **Beta** | la version majeure suivante, environ 4 semaines avant Stable | tester la prochaine version (pilote IT) |
+| **Stable** | nouvelle version majeure **toutes les 2 semaines** depuis la version 152 (27 août 2026), contre 4 auparavant ; **correctifs de sécurité dès que nécessaire** | le canal par défaut |
+| **Extended Stable** | version majeure **toutes les 8 semaines**, soit une sur quatre (152, 156, 160, 164…) ; correctifs de sécurité entre-temps | organisations qui doivent tester avant de changer |
+| **Beta** | la version majeure suivante, environ 2 semaines avant Stable | tester la prochaine version (pilote IT) |
 | **Dev** / **Canary** | hebdomadaire / quotidien | développeurs, curiosité ; pas en production |
 
-Les failles Chromium **exploitées** (0-day) sont régulières : Google publie un correctif de Chrome, Microsoft publie l'équivalent pour Edge en général dans les jours qui suivent. Pour le MCS, **Edge est donc un cycle à part, beaucoup plus rapide que le Patch Tuesday**.
+**Ce que change le passage à deux semaines.** Chrome a pris le même rythme, et Edge a suivi[^w13-cyc]. Pour une équipe MCS, la question du canal se repose :
+
+| Votre situation | Canal conseillé |
+|---|---|
+| Applications web standard, peu d'incidents navigateur | **Stable** : petits changements fréquents, retour arrière simple |
+| Applications métier fragiles, mode Internet Explorer, peu de testeurs | **Extended Stable** : une vraie campagne de test toutes les 8 semaines |
+| Parc mixte | Stable sur le pilote, Extended Stable en production : le pilote a jusqu'à 6 semaines d'avance |
+
+**Extended Stable ne dispense pas du rythme de sécurité.** Il espace les nouveautés, pas les correctifs. En décembre 2026, le canal Stable a reçu **cinq** publications en trois semaines (les 3, 10, 17, 18 et 21), et Extended Stable a été corrigé les 17 et 18[^w13-sec].
+
+**Les dates à prévoir** (indicatives, publiées par Microsoft) : version 160 la semaine du 7 janvier 2027, prochaine Extended Stable ; version 164 la semaine du 4 mars ; version 168 celle du 29 avril[^w13-plan].
+
+Les failles Chromium **exploitées** (0-day) sont régulières : Google publie un correctif de Chrome, Microsoft publie l'équivalent pour Edge en général dans les jours qui suivent. En novembre 2026, CVE-2026-125350, exploitée, a été corrigée le 9 dans Edge Stable et le 10 dans Extended Stable[^w13-sec]. Pour le MCS, **Edge est donc un cycle à part, beaucoup plus rapide que le Patch Tuesday**.
 
 ## 13.2 Le mécanisme de mise à jour
 
@@ -46,7 +58,7 @@ Les valeurs se trouvent sous `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate`, avec
 
 ## 13.3 La cadence bi-hebdomadaire
 
-Le rythme de l'équipe — **deux passes par semaine, avec un groupe test, principalement pour les mises à jour de sécurité** — est adapté au rythme Chromium. Une organisation possible :
+Un rythme de **deux passes par semaine, avec un groupe test, principalement pour les mises à jour de sécurité**, est adapté au rythme Chromium. Une organisation possible :
 
 | Jour | Action |
 |---|---|
@@ -57,7 +69,7 @@ Le rythme de l'équipe — **deux passes par semaine, avec un groupe test, princ
 
 **Ce que le groupe test doit couvrir** : les applications web critiques (portail de tiers payant, intranet, outils RH), l'authentification (SSO, Entra ID), les extensions autorisées, l'impression depuis le navigateur, et les sites en **mode Internet Explorer** (applications anciennes déclarées dans la liste de sites d'entreprise), qui sont les plus fragiles.
 
-**À suivre aussi** : le **runtime WebView2**, composant Edge utilisé par de nombreuses applications (nouveau Teams, nouvel Outlook, applications métier). Il suit le même cycle et se met à jour par Edge Update ; vérifier comment il est couvert dans votre configuration.
+**À suivre aussi** : le **runtime WebView2**, composant Edge utilisé par de nombreuses applications (nouveau Teams, nouvel Outlook, applications métier). Il se met à jour par Edge Update, **séparément du navigateur** : bloquer Edge Update pour figer Edge peut figer aussi WebView2, donc laisser Teams ou Outlook avec un moteur vulnérable. Vérifier comment il est couvert avant de couper quoi que ce soit.
 
 **Vérifier** : `edge://version` sur un poste ; à l'échelle du parc, l'inventaire de la version d'`msedge.exe` ou le rapport WSUS du produit *Microsoft Edge*.
 
@@ -67,8 +79,12 @@ Le rythme de l'équipe — **deux passes par semaine, avec un groupe test, princ
 
 > 📌 **À retenir**
 >
-> - Edge = cycle Chromium : version majeure toutes les 4 semaines, sécurité chaque semaine ou presque.
+> - Edge = cycle Chromium : version majeure toutes les 2 semaines (8 en Extended Stable), sécurité chaque semaine ou presque dans les deux cas.
 > - Un seul mécanisme maître (WSUS ou Edge Update piloté), sinon le groupe test ne sert à rien.
 > - 0-day Chromium exploité : production sous 24 à 48 h.
+
+[^w13-cyc]: Microsoft, [Faster updates, enterprise-friendly schedule: the new Microsoft Edge release cycle](https://blogs.windows.com/msedgedev/2026/06/11/faster-updates-enterprise-friendly-schedule-the-new-microsoft-edge-release-cycle/), 11 juin 2026.
+[^w13-sec]: Microsoft Learn, [Release notes for Microsoft Edge Security Updates](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security), consulté le 24 décembre 2026.
+[^w13-plan]: Microsoft Learn, [Microsoft Edge release schedule](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-release-schedule).
 
 ---

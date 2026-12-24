@@ -2,13 +2,13 @@
 title: Guide des mises à jour Windows et WSUS
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Guide des mises à jour Windows et WSUS.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-24'
 ---
 
 *Comprendre • Identifier • Qualifier • Déployer • Entretenir • Sécuriser*
 
 **Guide pratique — 14 chapitres • 5 parties • 6 annexes**
-**État des connaissances : novembre 2026**
+**État des connaissances : 24 décembre 2026**
 
 ---
 
@@ -18,7 +18,7 @@ Aucune connaissance préalable n'est supposée : chaque chapitre commence par un
 
 Il est conçu pour être lu **une fois en entier** (comptez une à deux journées), puis gardé sous la main : les annexes (glossaire, cheat sheet, calendrier type, erreurs fréquentes) servent au quotidien.
 
-L’annexe F permet de retrouver le chapitre utile à partir d’une question. Pour un rappel des termes et des journaux, consulter aussi [Mises à jour Windows et WSUS](../mises-a-jour-windows-et-wsus.md).
+L’annexe F permet de retrouver le chapitre utile à partir d’une question. Pour un rappel des termes et des journaux, consulter aussi [Mises à jour Windows et WSUS](../mises-a-jour-windows-et-wsus.md). La politique de correctifs elle-même (inventaire, délais, obsolescence, indicateurs) est traitée dans [Maintien en condition de sécurité (MCS)](../maintien-en-condition-de-securite-mcs/index.md).
 
 ### Les encadrés
 
@@ -33,7 +33,7 @@ L’annexe F permet de retrouver le chapitre utile à partir d’une question. P
 
 ### Faits, hypothèses, fiction
 
-- Les **dates Microsoft, numéros de KB, CVE et versions** cités dans le corps du texte sont réels et vérifiés à la date du guide. Ils évoluent : vérifiez toujours sur *Windows release health* et le *Security Update Guide* avant une décision.
+- Les **dates Microsoft, numéros de KB, CVE et versions** cités dans le corps du texte sont réels et vérifiés à la date du guide ; les sources sont en note à la fin de chaque chapitre. Ils évoluent : vérifiez toujours sur *Windows release health* et le *Security Update Guide* avant une décision.
 - Les **encadrés Fil rouge** sont fictifs (entreprise, personnes, incidents), mais construits sur des situations réelles.
 - Quand une information est une tendance ou une estimation, elle est signalée comme telle.
 
@@ -46,6 +46,7 @@ L’annexe F permet de retrouver le chapitre utile à partir d’une question. P
 > **ORIAN Mutuelle** est une mutuelle santé-prévoyance basée à Lyon : 2 400 salariés, 4 sites (Lyon siège, Nantes, Lille, et un datacenter). Elle relève du secteur financier, donc du règlement européen **DORA** (résilience opérationnelle numérique), et traite des données de santé (hébergement **HDS**, **RGPD**).
 >
 > **Le parc :**
+>
 > - environ 3 400 postes Windows 11 Entreprise, en 23H2, 24H2 et 25H2 ;
 > - 60 postes Windows 10 sous ESU (numériseurs, laboratoire, poste de l'imprimerie) ;
 > - 320 serveurs, de Windows Server 2016 à 2025 ;
@@ -53,13 +54,14 @@ L’annexe F permet de retrouver le chapitre utile à partir d’une question. P
 > - des GPO Active Directory pour configurer les postes ; un projet Intune démarre.
 >
 > **Les personnages :**
+>
 > - **Inès Moreau**, ingénieure MCS junior, arrive le lundi 5 janvier 2026. C'est vous.
 > - **Karim Benali**, lead MCS, référent WSUS depuis huit ans.
 > - **Claire Dumont**, RSSI (responsable de la sécurité des systèmes d'information).
 > - **Thomas Leroy**, responsable de l'exploitation serveurs.
 > - Le **CAB** (*Change Advisory Board*), comité qui valide les changements chaque semaine.
 >
-> On suit Inès de janvier à novembre 2026 : premier Patch Tuesday, une mise à jour qui casse l'impression, une faille exploitée à traiter en urgence, un WSUS qui sature, la fin de service de Windows 11 23H2 Entreprise le 10 novembre 2026.
+> On suit Inès de janvier à décembre 2026 : premier Patch Tuesday, une faille à traiter en accéléré, un WSUS qui sature, la fin de service de Windows 11 23H2 Entreprise le 10 novembre, puis un mois de décembre où Microsoft publie trois fois en quatre jours.
 
 ---
 

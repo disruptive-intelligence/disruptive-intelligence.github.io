@@ -41,12 +41,14 @@ up:
 | Dynamic Update | Paquets utilisés pendant une mise à niveau / installation |
 | eKB / enablement package | Petit paquet qui active une version annuelle (24H2 → 25H2 → 26H2) |
 | EPSS | Score statistique de probabilité d'exploitation d'une CVE |
+| Épinglage (*pinning*) | Le client n'accepte que le certificat précis du WSUS |
+| ESC17 | Faux certificat WSUS obtenu de la PKI interne (Ch.11) |
 | ESU | Correctifs de sécurité payants après la fin de support |
 | Exploit Wednesday | Le lendemain du Patch Tuesday, quand les correctifs sont analysés pour produire des exploits |
 | Express | Fichiers différentiels d'une cumulative (lourds côté WSUS) |
 | Feature update | Mise à jour de fonctionnalités : change la version |
 | Fenêtre d'exposition | Durée entre publication d'un correctif et son activation sur la machine |
-| Hotpatch | Correctif sans redémarrage (Windows 11 Entreprise via Autopatch/Intune, Server 2025 avec Arc) |
+| Hotpatch | Correctif sans redémarrage (Windows 11 Entreprise via Autopatch/Intune, Server 2025 avec Arc) ; UBR propre |
 | KB | Numéro d'article Microsoft, et par extension la mise à jour |
 | KEV | Catalogue CISA des failles exploitées |
 | KIR | *Known Issue Rollback* : désactivation à distance d'un changement non sécurité défectueux |
@@ -172,9 +174,10 @@ sqlcmd -S np:\\.\pipe\MICROSOFT##WID\tsql\query -i C:\Scripts\WsusDBMaintenance.
 | Repère | Valeur |
 |---|---|
 | Patch Tuesday | 2e mardi, ~19 h Paris |
-| Préversion non sécurité | 4e semaine |
+| Préversion non sécurité | 4e semaine, sauf décembre |
 | Ports WSUS | 8530 (HTTP), **8531 (HTTPS)** |
-| Événements client | 19 réussite, 20 échec, 43 installation, 44 téléchargement |
+| Événements client (journal *Système*) | 19 réussite, 20 échec, 43 installation, 44 téléchargement |
+| Edge | Stable : 2 semaines ; Extended Stable : 8 semaines |
 | Build Windows 11 | ≥ 22000 ; 24H2 = 26100, 25H2 = 26200, 26H2 = 26300, 26H1 = 28000 |
 | Server 2016 / 2019 / 2022 / 2025 | 14393 / 17763 / 20348 / 26100 |
 | Bases hotpatch | janvier, avril, juillet, octobre (+ imprévues) |
@@ -193,9 +196,10 @@ sqlcmd -S np:\\.\pipe\MICROSOFT##WID\tsql\query -i C:\Scripts\WsusDBMaintenance.
 | J+1 à J+8 | suivi des retours (support, communauté, *known issues*) | ☐ |
 | J+8 | applicatifs → production ; système → pilote | ☐ |
 | J+15 | système → production postes ; serveurs par vagues | ☐ |
-| J+22 | nettoyage WSUS ; réindexation SUSDB ; rapport de conformité ; préversion sur pilote IT | ☐ |
+| J+22 | sauvegarde de SUSDB, nettoyage WSUS, réindexation ; rapport de conformité ; préversion sur pilote IT | ☐ |
 | En continu | Edge (2 passes/semaine) ; Defender (automatique) ; OOB | ☐ |
 | Janvier | publier le calendrier annuel en tenant compte des jours fériés et congés | ☐ |
+| Chaque trimestre | droits WSUS, certificat, fins de support | ☐ |
 
 **C.2 Fiche de veille mensuelle**
 
@@ -218,6 +222,7 @@ Décision CAB / RSSI : ___________________________   Date : ___/___/______
 
 **C.3 Checklist avant déploiement**
 
+- ☐ Dernière version du mois retenue (OOB ?)
 - ☐ Page KB lue, *Known issues* et prérequis (SSU, checkpoint) vérifiés
 - ☐ Windows release health consulté pour chaque version du parc
 - ☐ Retours du pilote collectés (référents métier) ; aucun ticket corrélé ouvert
@@ -282,6 +287,8 @@ Validation RSSI : ______________   Date : ___/___/______
 | 16 | `/ResetBase` pour gagner de la place | rend les mises à jour non désinstallables | réservé aux images de référence |
 | 17 | Machine « Inconnu » depuis des semaines | elle ne contacte plus WSUS : état périmé | liste des silencieux > 14 jours |
 | 18 | Mise à niveau via WSUS sans vérifier les incompatibilités | pas de blocages de protection automatiques hors cloud | consulter Windows release health avant |
+| 19 | Postes à jour mais « en retard » d'UBR | le hotpatch a son propre UBR | une valeur par canal (Ch.2) |
+| 20 | « WSUS en HTTPS, donc protégé » | modèle de certificat trop ouvert | revue AD CS, épinglage (Ch.11) |
 
 ---
 
@@ -299,7 +306,8 @@ Validation RSSI : ______________   Date : ___/___/______
 | **Message Center** Microsoft 365 | changements planifiés (si tenant Microsoft 365) |
 | **CERT-FR** (cert.ssi.gouv.fr) | avis, alertes, bulletin d'actualité |
 | **CISA KEV** | failles exploitées (RSS, JSON) |
-| Notes de version **Microsoft Edge** (sécurité et Stable) | cycle Edge |
+| **EUVD** (euvd.enisa.europa.eu) | équivalent européen |
+| Notes de version et calendrier **Microsoft Edge** | cycle Edge |
 | Mégafil *Patch Tuesday* de r/sysadmin, liste patchmanagement.org | retours de terrain |
 | Documentation Microsoft *WSUS maintenance guide* | entretien de WSUS |
 
@@ -329,4 +337,4 @@ Validation RSSI : ______________   Date : ___/___/______
 
 ---
 
-*Fin du guide — version 1.0, novembre 2026. Les dates, numéros de KB et statuts cités sont à revérifier sur les sources officielles avant toute décision.*
+*Fin du guide — version 1.1, 24 décembre 2026. Les dates, numéros de KB et statuts cités sont à revérifier sur les sources officielles avant toute décision.*

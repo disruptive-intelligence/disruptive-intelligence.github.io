@@ -51,6 +51,23 @@ Il évite que 3 400 postes téléchargent chacun chez Microsoft, et surtout il d
 | **Console** (MMC) et module PowerShell **UpdateServices** | administration (API .NET `Microsoft.UpdateServices.Administration`) |
 | `wsusutil.exe` | outil en ligne de commande : `postinstall` (finalise l'installation), `reset` (revérifie les fichiers), `export` / `import` (réseau isolé), `checkhealth`, `usecustomwebsite`, `configuressl` |
 
+```mermaid
+flowchart LR
+    MU["Microsoft Update"] -- "catalogue<br/>et fichiers" --> S["Service<br/>WsusService"]
+    S --> DB[("SUSDB<br/>catalogue,<br/>approbations")]
+    S --> CT[("WsusContent<br/>fichiers")]
+    DB --- IIS["IIS<br/>WsusPool"]
+    CT --- IIS
+    IIS <-- "recherche,<br/>rapport" --> P["Postes et<br/>serveurs"]
+    IIS --> AV["WSUS<br/>aval"]
+    ADM["Console,<br/>PowerShell"] --> IIS
+```
+
+
+![Console Update Services : arborescence à gauche, états des ordinateurs et des mises à jour au centre](../../../../assets/guide-des-mises-a-jour-windows-et-wsus-console-wsus.webp)
+
+*La console WSUS. À gauche, les six entrées utilisées tous les mois : mises à jour, ordinateurs, serveurs aval, synchronisations, rapports, options. Image : Microsoft, documentation [Configure a shared SUSDB](https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-configure-shared-database), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
 ## 9.4 Les services web : ce que le client appelle
 
 | URL (port 8530 en HTTP / 8531 en HTTPS) | Rôle |
@@ -62,6 +79,10 @@ Il évite que 3 400 postes téléchargent chacun chez Microsoft, et surtout il d
 | `/Content/` | **fichiers** à télécharger |
 | `/ApiRemoting30/WebService.asmx` | console et PowerShell |
 | `/ServerSyncWebService/` | serveurs **aval** qui se synchronisent sur celui-ci |
+
+![Gestionnaire IIS : site WSUS Administration déplié, avec ses répertoires virtuels](../../../../assets/guide-des-mises-a-jour-windows-et-wsus-iis-wsus.webp)
+
+*Les mêmes services vus dans IIS, sous le site « WSUS Administration ». C’est ici que se règlent le certificat, l’exigence SSL et les types MIME. Image : Microsoft, documentation [Configure a shared SUSDB](https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-configure-shared-database), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
 
 Chaque client est identifié par son **SusClientId** (GUID stocké dans `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate`), **pas par son nom**. Deux machines clonées sans *sysprep* ont le même identifiant et n'apparaissent que comme **une seule** dans la console, qui « clignote » entre les deux noms.
 
@@ -94,6 +115,7 @@ Start-Service wuauserv
 | **Approbations automatiques** | règles : classification + produit → groupe, avec échéance éventuelle. Bien pour Defender, risqué ailleurs |
 | **Stockage** | local (recommandé), ou les clients téléchargent chez Microsoft (WSUS ne fait alors que les approbations) |
 | **Fichiers express** | désactivés sauf besoin précis (Ch.7) |
+| **Serveur hôte** | une version de Windows Server encore prise en charge : **pas Server 2016 après le 12 janvier 2027** |
 
 ## 9.7 La GPO côté client
 
@@ -103,12 +125,16 @@ Chemin : *Configuration ordinateur > Modèles d'administration > Composants Wind
 |---|---|---|
 | *Specify intranet Microsoft update service location* | `WUServer`, `WUStatusServer` (+ `UseWUServer=1` sous `AU`) | l'URL du WSUS, ex. `https://wsus.orian.local:8531` |
 | *Enable client-side targeting* | `TargetGroupEnabled=1`, `TargetGroup` | le groupe WSUS de la machine |
-| *Configure Automatic Updates* | `AUOptions` (sous `AU`) | **2** notifier ; **3** télécharger et notifier ; **4** télécharger et installer selon un planning ; **7** télécharger, notifier l'installation, notifier le redémarrage |
+| *Configure Automatic Updates* | `AUOptions` (sous `AU`) | **2** notifier ; **3** télécharger et notifier ; **4** télécharger et installer selon un planning ; **7** télécharger, notifier l'installation et le redémarrage (**Windows Server 2016 et suivants seulement**, sans effet sur les postes) |
 | | `ScheduledInstallDay`, `ScheduledInstallTime` | planning (avec AUOptions = 4) |
 | *Specify deadlines for automatic updates and restarts* | échéances (jours) et période de grâce | installation et redémarrage forcés après X jours |
 | *Turn off auto-restart for updates during active hours* | heures d'activité | pas de redémarrage automatique pendant les heures de travail |
 | *Do not connect to any Windows Update Internet locations* | `DoNotConnectToWindowsUpdateInternetLocations=1` | empêche le client d'aller chercher chez Microsoft (sources mixtes, contournements) |
 | *Specify source service for specific classes of Windows Updates* | `SetPolicyDrivenUpdateSourceFor…` | choisir WSUS ou Windows Update par type (qualité, fonctionnalités, pilotes, autres) |
+
+![Éditeur de stratégie : adresse du service intranet, case sur l’épinglage TLS, choix du proxy](../../../../assets/guide-des-mises-a-jour-windows-et-wsus-gpo-emplacement-intranet.webp)
+
+*Le réglage principal sur un Windows récent. Les deux options du bas sont souvent oubliées : la case « Do not enforce TLS certificate pinning » doit rester décochée si l’on épingle le certificat (Ch.11), et le proxy utilisateur doit rester sur sa valeur par défaut. Image : Microsoft, documentation [How Windows Update client determines which proxy server to connect to](https://learn.microsoft.com/en-us/troubleshoot/windows-server/installing-updates-features-roles/windows-update-client-determines-proxy-server-connect), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
 
 ```powershell
 # Vérifier ce que le poste a réellement reçu
@@ -128,15 +154,36 @@ gpresult /r /scope computer        # quelles GPO s'appliquent
 
 ## 9.9 Le statut de WSUS en 2026
 
-Microsoft a annoncé le **20 septembre 2024** que WSUS est **déprécié** : plus de nouvelles fonctions, plus de demandes d'évolution acceptées. Mais :
+**Deux annonces à distinguer**
 
-- WSUS reste **présent dans Windows Server 2025** et supporté selon le cycle de vie de ce système (support étendu jusqu'en novembre 2034) ;
+| Date | Annonce | Effet |
+|---|---|---|
+| 20 septembre 2024 | WSUS est **déprécié** | plus de nouvelles fonctions ; tout continue de marcher |
+| novembre 2026 | WSUS est **retiré de Windows Server 2028** | on ne pourra plus installer le rôle sur la prochaine version |
+
+**Ce qui ne change pas**[^w9-dep][^w9-blog] :
+
+- WSUS reste **présent et pris en charge dans Windows Server 2025 et les versions antérieures**, selon le cycle de vie de chacune ;
 - Microsoft continue d'y **publier les mises à jour** ;
-- Configuration Manager, qui s'appuie sur WSUS, n'est pas affecté.
+- un WSUS installé sur une version antérieure pourra gérer des machines sous Windows Server 2028[^w9-2028] ;
+- Configuration Manager continue de s'appuyer dessus.
 
-La **synchronisation des pilotes** dans WSUS est elle aussi dépréciée (fin effective en 2025) : les pilotes restent disponibles dans le catalogue Microsoft Update, à importer manuellement, mais en entreprise on passe plutôt par les outils des constructeurs.
+**La vraie échéance est donc celle du serveur qui l'héberge :**
 
-En pratique : WSUS reste très répandu (seul ou sous ConfigMgr), en particulier sur les réseaux qui ne doivent pas dépendre du cloud. Le sujet n'est pas « WSUS va s'arrêter demain », mais « **les nouveautés (hotpatch, rapports cloud…) n'y arriveront pas** » (Ch.14).
+| WSUS installé sur | Tient jusqu'au |
+|---|---|
+| Windows Server 2016 | **12 janvier 2027** (ESU payante ensuite) |
+| Windows Server 2019 | 9 janvier 2029 |
+| Windows Server 2022 | 14 octobre 2031 |
+| Windows Server 2025 | 14 novembre 2034 |
+
+Un WSUS encore sur Server 2016 est l'urgence du moment : c'est le serveur qui distribue les correctifs, et il cesse d'en recevoir. Le migrer vers Server 2025 donne huit ans, le temps de choisir la suite sans précipitation.
+
+**Trois dépendances vieillissent avec lui.** La base **WID** sera retirée d'une future version de Windows ; **BranchCache** et le rôle de déploiement **WDS** sont dépréciés à partir de Server 2028[^w9-dep]. Les inventorier en même temps que WSUS évite trois projets successifs.
+
+La **synchronisation des pilotes** dans WSUS est dépréciée aussi. Son arrêt était prévu le 18 avril 2025 ; Microsoft l'a **reporté** à la demande des clients, sans nouvelle date[^w9-drv]. Elle fonctionne donc encore, mais on évite de bâtir dessus : en entreprise, on passe plutôt par les outils des constructeurs.
+
+En pratique : WSUS reste très répandu (seul ou sous ConfigMgr), en particulier sur les réseaux qui ne doivent pas dépendre du cloud. Le sujet n'est pas « WSUS va s'arrêter demain », mais « **il a maintenant une date de fin, et les nouveautés (hotpatch, rapports cloud…) n'y arriveront pas** » (Ch.14).
 
 > 🧵 **Fil rouge — Janvier 2026**
 >
@@ -148,6 +195,11 @@ En pratique : WSUS reste très répandu (seul ou sous ConfigMgr), en particulier
 > - Clients identifiés par **SusClientId** (attention aux clones).
 > - Cocher **uniquement** les produits, classifications et langues du parc.
 > - GPO : `WUServer`, `TargetGroup`, `AUOptions`, échéances ; vérifier les sources mixtes.
-> - WSUS est déprécié mais supporté ; il ne recevra plus de nouvelles fonctions.
+> - WSUS est déprécié et absent de Windows Server 2028, mais pris en charge sur les versions antérieures. Sa date de fin est celle de son serveur hôte.
+
+[^w9-dep]: Microsoft Learn, [Features removed or no longer developed in Windows Server](https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server). Windows Server 2028 étant en préversion, la liste peut encore changer.
+[^w9-blog]: Microsoft, [Windows Server Update Services (WSUS) deprecation](https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-server-update-services-wsus-deprecation/4250436), 20 septembre 2024.
+[^w9-2028]: BleepingComputer, [Microsoft removes WSUS server role in Windows Server 2028](https://www.bleepingcomputer.com/news/microsoft/microsoft-removes-wsus-server-role-in-windows-server-2028/), novembre 2026 ; [Petri](https://petri.com/microsoft-remove-wsus-windows-server-2028/).
+[^w9-drv]: Microsoft, [Continuing WSUS support for driver synchronization](https://techcommunity.microsoft.com/blog/windows-itpro-blog/continuing-wsus-support-for-driver-synchronization/4401042), avril 2025.
 
 ---

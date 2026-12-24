@@ -25,7 +25,7 @@ up:
 | **.exe** / **.msi** | Office MSI, Edge, MSRT, Defender | l'installeur du produit |
 | **.esd** / **.wim** / ISO | Images complètes de Windows (mises à niveau, installations) | `setup.exe`, outils de déploiement |
 | **Express** | Variante différentielle d'une cumulative : le client ne télécharge que ce qui lui manque. **Très lourde côté serveur WSUS** (plusieurs fois la taille de la cumulative en stockage), option à éviter en général | — |
-| **UUP** (*Unified Update Platform*) | Mode de livraison de Windows Update et des services cloud : un seul format pour toutes les sources, téléchargement différentiel optimisé | Windows Update, Intune, Autopatch |
+| **UUP** (*Unified Update Platform*) | Mode de livraison actuel de Windows 11 : un seul format pour toutes les sources, téléchargement différentiel optimisé. **WSUS compris** depuis 2023 | Windows Update, WSUS, Intune, Autopatch |
 
 ```powershell
 wusa C:\Temp\windows11.0-kb50xxxxx-x64.msu /quiet /norestart
@@ -34,6 +34,15 @@ DISM /Online /Get-Packages /Format:Table
 DISM /Online /Remove-Package /PackageName:Package_for_RollupFix~31bf3856ad364e35~amd64~~26100.xxxx.1.x
 ```
 
+
+**UUP dans WSUS : le prérequis oublié.** Depuis mars 2023, les mises à jour de Windows 11 arrivent dans WSUS au format UUP. Deux conséquences côté serveur[^w7-uup][^w7-plan] :
+
+- **IIS doit savoir servir les fichiers `.wim` et `.msu`.** Les serveurs WSUS à jour (cumulative de février 2023 ou plus récente) ont ces deux types MIME. Sur un serveur ancien ou durci à la main, leur absence donne une erreur 404 sur le téléchargement, donc **0x80244019** côté poste.
+- **Il faut de la place** : Microsoft compte 10 Go de plus par version de Windows et par architecture.
+
+![Barres de taille des mises à jour mensuelles : complète en jaune, delta en vert, express en orange](../../../../assets/guide-des-mises-a-jour-windows-et-wsus-tailles-express.webp)
+
+*Ce que gagne un téléchargement différentiel, mesuré par Microsoft sur Windows 10 1607 : 5 à 10 % de la taille complète pour le poste. L’ordre de grandeur reste parlant ; les chiffres datent de 2016 et 2017. Image : Microsoft, documentation [Express updates](https://learn.microsoft.com/en-us/windows-server/get-started/express-updates), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
 
 **Ce que contient vraiment une cumulative moderne.** Pas une copie de chaque fichier corrigé, mais, pour chaque fichier, un **différentiel « vers l'avant »** (de la version de base à la nouvelle) et un **différentiel « vers l'arrière »** (pour revenir à la version de base). C'est ce qui permet des cumulatives raisonnables en taille malgré « tout depuis la sortie », et la désinstallation.
 
@@ -46,7 +55,7 @@ DISM /Online /Remove-Package /PackageName:Package_for_RollupFix~31bf3856ad364e35
 | Windows Update | `wuauserv` | l'**agent** (WUA) : recherche, téléchargement, dialogue avec WSUS ou Windows Update |
 | Update Orchestrator | `UsoSvc` | **orchestre** : planification, échéances, redémarrages, notifications |
 | BITS | `BITS` | téléchargement en arrière-plan, avec reprise après coupure et bande passante adaptative |
-| Delivery Optimization | `DoSvc` | téléchargement en pair à pair entre machines du réseau (Windows Update, Intune, ConfigMgr) |
+| Delivery Optimization | `DoSvc` | téléchargement en pair à pair entre machines du réseau (Windows Update, Intune, ConfigMgr, et WSUS) |
 | Windows Modules Installer | `TrustedInstaller` | **installe** les paquets CBS dans le magasin de composants |
 | Windows Update Medic | `WaaSMedicSvc` | **répare** les composants Windows Update s'ils ont été désactivés ou abîmés |
 | Services de chiffrement | `CryptSvc` | vérifie les signatures, gère `catroot2` |
@@ -56,15 +65,18 @@ DISM /Online /Remove-Package /PackageName:Package_for_RollupFix~31bf3856ad364e35
 ## 7.3 Les étapes d'une mise à jour
 
 1. **Recherche** (*scan*) : l'agent demande à sa source (WSUS ou Windows Update) les **métadonnées**, puis évalue lui-même les **règles d'applicabilité** de chaque mise à jour (version, build, fichiers présents, prérequis, mises à jour déjà installées). Résultat : applicable, non applicable, ou déjà installée. **C'est le client qui décide de ce dont il a besoin**, pas le serveur.
-2. **Téléchargement** : via BITS (ou Delivery Optimization avec les sources cloud), dans `C:\Windows\SoftwareDistribution\Download`. Vérification des empreintes.
+2. **Téléchargement** : via Delivery Optimization ou BITS selon la version et la configuration, dans `C:\Windows\SoftwareDistribution\Download`. Vérification des empreintes.
 3. **Installation** (*staging*) : TrustedInstaller prépare les nouvelles versions des composants dans le **magasin de composants** (`C:\Windows\WinSxS`). Les fichiers qui ne sont pas utilisés sont remplacés tout de suite ; les fichiers **verrouillés** (DLL chargées, pilotes, noyau) sont inscrits dans une liste d'opérations à faire au redémarrage (`C:\Windows\WinSxS\pending.xml`).
 4. **Redémarrage** : à l'arrêt puis au démarrage, Windows applique les opérations en attente (« Mise à jour en cours, ne pas éteindre l'ordinateur »). **Avant ce redémarrage, la machine n'est pas protégée** : les anciennes versions vulnérables sont toujours en mémoire.
 5. **Rapport** : l'agent envoie à la source l'état de chaque mise à jour (installée, échec avec code, redémarrage en attente).
 
-```
- Scan ──► Téléchargement ──► Staging (WinSxS) ──► Redémarrage ──► Rapport
-  │            │                    │                  │            │
- WUA        BITS / DO         TrustedInstaller     CBS au boot     WUA
+```mermaid
+flowchart LR
+    A["1. Recherche<br/>agent WUA"] --> B["2. Téléchargement<br/>BITS ou DO"]
+    B --> C["3. Installation<br/>TrustedInstaller"]
+    C --> D["4. Redémarrage<br/>CBS au démarrage"]
+    D --> E["5. Rapport<br/>agent WUA"]
+    C -. "pas encore<br/>protégée" .-> D
 ```
 
 
@@ -93,6 +105,10 @@ Une machine « installée, redémarrage en attente » **n'est pas corrigée**. C
 | Renommages de fichiers en attente | valeur `PendingFileRenameOperations` sous `HKLM\SYSTEM\CurrentControlSet\Control\Session Manager` |
 | WSUS | état *Installed/Pending Reboot* |
 
+![Liste de paquets DISM, certains à l’état Install Pending](../../../../assets/guide-des-mises-a-jour-windows-et-wsus-paquets-en-attente.webp)
+
+*Un serveur qui n’a pas redémarré, vu par DISM : plusieurs cumulatives (RollupFix) restent à « Install Pending ». Elles sont copiées sur le disque, pas appliquées. Image : Microsoft, documentation [de dépannage Windows Server](https://github.com/MicrosoftDocs/SupportArticles-docs/blob/main/support/windows-server/installing-updates-features-roles/media/error-2359302-installing-windows-updates/install-pending.png), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
 ```powershell
 Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Component Based Servicing\RebootPending'
 Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Update\RebootRequired'
@@ -111,5 +127,8 @@ L'orchestrateur (`UsoSvc`) gère le moment du redémarrage selon les stratégies
 > - Tant que la machine n'a pas redémarré, l'ancienne version vulnérable reste active.
 > - On ne bloque pas Windows Update en désactivant des services ; on le pilote par stratégie.
 > - `/ResetBase` rend les mises à jour **non désinstallables**.
+
+[^w7-uup]: Microsoft, [Adding file types for Unified Update Platform on premises](https://techcommunity.microsoft.com/blog/windows-itpro-blog/adding-file-types-for-unified-update-platform-on-premises/3620876).
+[^w7-plan]: Microsoft Learn, [Plan your WSUS deployment](https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/plan/plan-your-wsus-deployment), section *UUP considerations*.
 
 ---

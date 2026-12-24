@@ -26,6 +26,10 @@ up:
 
 Les approbations s'**héritent** des groupes parents vers les groupes enfants. Approuver sur *Tous les ordinateurs* revient à approuver pour **tout le parc** : c'est l'erreur la plus coûteuse qu'on puisse faire dans la console.
 
+![Fenêtre Approve Updates : All Computers sélectionné, Unassigned Computers hérite](../../../../assets/guide-des-mises-a-jour-windows-et-wsus-approbation-groupes.webp)
+
+*La fenêtre d’approbation. La ligne sélectionnée par défaut est « All Computers » : vérifier le groupe avant de cliquer. Image : Microsoft, documentation [WSUS maintenance guide](https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-maintenance-guide), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
 ```powershell
 # Les mises à jour de sécurité non approuvées, nécessaires à au moins une machine
 Get-WsusUpdate -Classification Security -Approval Unapproved -Status FailedOrNeeded
@@ -83,10 +87,17 @@ Les rapports intégrés de la console nécessitent l'installation de *Microsoft 
 
 Un WSUS non entretenu se dégrade : recherches clients de plus en plus longues, console qui plante, pool IIS qui s'arrête → erreur HTTP 503 côté client (**0x80244022**). Chaque mois (après le déploiement en production, à J+22 dans le cycle d'ORIAN) :
 
-1. **Refuser** les mises à jour remplacées et expirées.
-2. Lancer l'**assistant de nettoyage** (console : *Options > Assistant de nettoyage du serveur*) ou son équivalent PowerShell.
-3. **Réindexer SUSDB** avec le script fourni par Microsoft (*Reindex the WSUS database*).
-4. **Surveiller** l'espace disque de WsusContent et la santé du pool IIS.
+1. **Sauvegarder SUSDB** : un nettoyage raté sur une base jamais entretenue se rattrape par une restauration.
+2. **Refuser** les mises à jour remplacées et expirées.
+3. Lancer l'**assistant de nettoyage** (console : *Options > Assistant de nettoyage du serveur*) ou son équivalent PowerShell.
+4. **Réindexer SUSDB** avec le script fourni par Microsoft (*Reindex the WSUS database*).
+5. **Surveiller** l'espace disque de WsusContent et la santé du pool IIS.
+
+L'ordre compte : la sauvegarde et la réindexation d'abord sur une base négligée, sinon le nettoyage expire avant la fin. Suspendre les synchronisations pendant l'opération, et commencer par les serveurs aval[^w10-guide].
+
+![Assistant de nettoyage du serveur WSUS avec ses cinq cases à cocher](../../../../assets/guide-des-mises-a-jour-windows-et-wsus-assistant-nettoyage.webp)
+
+*L’assistant de nettoyage. Sur un serveur jamais entretenu, cocher une case à la fois : la première est la plus longue. Image : Microsoft, documentation [WSUS maintenance guide](https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-maintenance-guide), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
 
 ```powershell
 # Nettoyage complet (peut être long la première fois : des heures sur un WSUS jamais nettoyé)
@@ -117,11 +128,24 @@ sqlcmd -S np:\\.\pipe\MICROSOFT##WID\tsql\query -i C:\Scripts\WsusDBMaintenance.
 |---|---|---|
 | Clients en **0x80244022** (503) | pool **WsusPool arrêté** (mémoire dépassée) | redémarrer le pool, puis corriger la cause (réglages IIS, nettoyage) |
 | Console qui expire ou plante | SUSDB jamais réindexée, trop de mises à jour non refusées | nettoyage + réindexation ; *Réinitialiser le nœud du serveur* dans la console |
-| Synchronisation en échec | proxy, certificat, accès à Microsoft Update, base saturée | journaux de synchronisation (console) et `C:\Program Files\Update Services\LogFiles\SoftwareDistribution.log` sur le serveur |
+| Synchronisation en échec | proxy, certificat, accès à Microsoft Update, base saturée | **la console n'affiche plus le détail de l'erreur** (voir ci-dessous) : `C:\Program Files\Update Services\LogFiles\SoftwareDistribution.log` sur le serveur |
 | Une machine « clignote » entre deux noms | **SusClientId dupliqué** (clone) | §9.4 |
 | Machines qui ne rapportent plus | GPO non appliquée, DNS, pare-feu, agent cassé | `gpresult`, `Test-NetConnection -Port 8530`, journaux client |
 | Fichiers manquants après restauration | WsusContent incomplet | `wsusutil reset` (revérifie et retélécharge) |
 | Disque plein | fichiers express, produits/langues en trop, absence de nettoyage | revoir la configuration, nettoyer |
+| Recherches en **0x80244010**, synchronisations interminables depuis juillet 2026 | métadonnées de test publiées par erreur par Microsoft | nettoyage manuel décrit dans KB5121986 |
+| Windows 11 en **0x80244019**, Windows 10 sans problème | types MIME `.wim` et `.msu` absents dans IIS | §7.1 |
+
+**Le détail des erreurs a disparu, et c'est voulu.** Depuis le correctif d'octobre 2025 pour CVE-2025-59287, WSUS n'affiche plus le détail des erreurs de synchronisation : Microsoft a retiré la fonction parce qu'elle faisait partie du chemin d'attaque. En décembre 2026, elle est toujours absente[^w10-580]. Ce n'est donc pas une panne à réparer ; il faut lire les journaux du serveur.
+
+> 💡 **Étude de cas — Juillet 2026 : quand la panne vient de Microsoft**
+>
+> À partir du 13 juillet 2026, la veille du Patch Tuesday, des WSUS du monde entier ne finissent plus leurs synchronisations. Côté postes, les recherches échouent. La cause : une accumulation de **détecteurs de test** publiés dans le canal WSUS. Ce sont de petites règles qui servent à repérer un produit ; chaque client devait toutes les évaluer.
+>
+> - **18 juillet** : Microsoft corrige de son côté. Les serveurs neufs ou reconstruits ne sont plus touchés.
+> - **Les serveurs existants gardent les métadonnées en base.** Il faut les retirer soi-même, en suivant la procédure de Microsoft : sauvegarde de chaque SUSDB, réplicas compris, suppression, retour aux réglages d'origine, réindexation[^w10-986].
+>
+> **La leçon** : une panne simultanée sur tous les sites, sans changement chez vous, se vérifie d'abord sur *Windows release health*. Et un serveur « qui remarche » peut rester lent tant que la base n'a pas été nettoyée.
 
 > 🧵 **Fil rouge — Lundi 16 mars 2026**
 >
@@ -131,6 +155,11 @@ sqlcmd -S np:\\.\pipe\MICROSOFT##WID\tsql\query -i C:\Scripts\WsusDBMaintenance.
 >
 > - Approuver **par groupe**, jamais sur *Tous les ordinateurs* par réflexe ; refuser ne désinstalle rien.
 > - États à surveiller : *Échec*, *Redémarrage en attente*, *Inconnu* qui dure.
-> - Chaque mois : refuser remplacées/expirées, nettoyage, réindexation SUSDB, surveillance du pool IIS et du disque.
+> - Chaque mois : sauvegarde de SUSDB, refus des remplacées/expirées, nettoyage, réindexation, surveillance du pool IIS et du disque.
+> - Panne générale et soudaine sans changement chez soi : consulter *Windows release health* avant de toucher au serveur.
+
+[^w10-guide]: Microsoft Learn, [The complete guide to WSUS and Configuration Manager SUP maintenance](https://learn.microsoft.com/en-us/troubleshoot/mem/configmgr/update-management/wsus-maintenance-guide).
+[^w10-580]: Microsoft, [December 10, 2026, KB5143580](https://support.microsoft.com/help/5143580), section *Known issues*.
+[^w10-986]: Microsoft, [Windows Server Update Services sync operations issues and timeouts](https://support.microsoft.com/help/5121986) (KB5121986), juillet 2026.
 
 ---

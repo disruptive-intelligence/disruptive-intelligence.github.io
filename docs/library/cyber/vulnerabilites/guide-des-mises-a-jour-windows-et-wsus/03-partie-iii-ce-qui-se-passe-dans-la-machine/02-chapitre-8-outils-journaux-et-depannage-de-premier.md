@@ -39,7 +39,8 @@ up:
 | `C:\Windows\Logs\CBS\CBS.log` | installation des paquets (erreurs de TrustedInstaller) — **le journal à lire quand l'installation échoue** |
 | `C:\Windows\Logs\DISM\dism.log` | opérations DISM |
 | `C:\$Windows.~BT\Sources\Panther\` puis `C:\Windows\Panther\` | journaux des **mises à niveau** (`setupact.log`, `setuperr.log`) |
-| Observateur d'événements → journal *Système* (source *WindowsUpdateClient*) et *Microsoft-Windows-WindowsUpdateClient/Operational* | **19** réussite, **20** échec (avec le code), **43** installation démarrée, **44** téléchargement démarré |
+| Observateur d'événements → journal *Système*, source *WindowsUpdateClient* | **19** réussite, **20** échec (avec le code), **43** installation démarrée, **44** téléchargement démarré |
+| Observateur d'événements → *Microsoft-Windows-WindowsUpdateClient/Operational* | la **recherche** : **26** nombre de mises à jour trouvées, **25** échec de la recherche, **41** téléchargement terminé, **31** échec du téléchargement |
 | `HKLM\…\Component Based Servicing\RebootPending`, `…\WindowsUpdate\Auto Update\RebootRequired` | redémarrage en attente (Ch.7) |
 
 ```powershell
@@ -59,17 +60,23 @@ Select-String -Path C:\Windows\Logs\CBS\CBS.log -Pattern 'error|failed' | Select
 | Code | Signification | Piste |
 |---|---|---|
 | **0x80244022** | le serveur répond HTTP 503 (service indisponible) | **pool IIS WsusPool arrêté** (Ch.10) |
+| 0x80244010 | trop d'allers-retours avec WSUS pendant la recherche | catalogue trop gros : nettoyage (Ch.10), incident de juillet 2026 |
+| 0x80244007 / 0x8024400e | échange SOAP refusé ou trop long côté serveur | base ou pool saturés (Ch.10) |
 | 0x8024401c | délai dépassé en joignant le serveur | WSUS surchargé, réseau, proxy |
-| 0x80244017 / 0x80244019 | HTTP 401 (refusé) / 404 (introuvable) | URL WSUS erronée dans la GPO, droits IIS, contenu manquant |
+| 0x80244017 / 0x80244019 | HTTP 401 (refusé) / 404 (introuvable) | URL WSUS erronée dans la GPO, droits IIS, contenu manquant, type MIME absent (§7.1) |
 | 0x8024402c / 0x80072ee2 / 0x80072efd | nom introuvable, délai réseau, connexion impossible | DNS, proxy, pare-feu, port 8530/8531 |
 | **0x800f0922** | échec d'installation CBS (souvent : espace insuffisant sur une partition système/récupération, ou échec à l'application au démarrage) | `CBS.log`, espace disque, VPN/agent de sécurité qui interfère |
-| 0x800f081f / 0x800f0906 | fichiers sources introuvables (réparation, fonctionnalités facultatives) | stratégie de source de réparation (§8.4) |
+| 0x800f081f / 0x800f0906 | fichiers sources introuvables (réparation, fonctionnalités facultatives, **cumulative depuis fin 2026**) | stratégie de source de réparation (§8.4), problème connu ci-dessous |
 | 0x80073701 | composant (assembly) manquant dans le magasin | `DISM /RestoreHealth` |
 | 0x80070002 | fichier introuvable | téléchargement incomplet, cache corrompu |
 | 0x8007000d | données invalides | fichier corrompu, cache à reconstruire |
 | **0x80070643** | échec fatal pendant l'installation | cas célèbre de WinRE (KB5034441), ou installeur .msi (.NET, Defender) |
 | 0xC1900101 (et variantes) | **mise à niveau** annulée, souvent à cause d'un pilote | `SetupDiag`, mise à jour des pilotes |
 | 0xC1900208 | application incompatible bloquant la mise à niveau | identifier et retirer/mettre à jour l'application |
+
+> 💡 **Exemple — Un code connu, une cause nouvelle**
+>
+> Depuis la préversion du 28 octobre 2026 (KB5127936), certains Windows 11 échouent sur chaque cumulative avec **0x800f081f**, parfois à 99 %. Microsoft l'a reconnu en décembre[^w8-566]. La réparation automatique passe **par Windows Update** : un poste qui n'a que WSUS pour source ne la recevra pas de lui-même. Avant de réparer poste par poste, vérifier si la machine avait installé la préversion d'octobre : c'est un argument de plus pour garder les préversions hors production.
 
 > ✅ **Bonne pratique** — Un même code peut avoir plusieurs causes. Le code oriente ; **le journal (`CBS.log`, `WindowsUpdate.log`, Panther) confirme**. Chercher d'abord le code dans la documentation Microsoft (*Windows Update error codes*) et dans les *known issues* de la KB du mois.
 
@@ -111,7 +118,7 @@ Quand ce n'est pas un enablement package, une mise à jour de fonctionnalités e
 - En cas d'échec, Windows **revient automatiquement** à l'ancienne version.
 - L'ancien système est conservé dans `C:\Windows.old` pendant **10 jours** par défaut (retour arrière possible), puis supprimé.
 - **SetupDiag** (outil Microsoft) analyse les journaux Panther et donne la cause probable d'un échec.
-- **Blocages de protection** (*safeguard holds*) : Microsoft empêche la mise à niveau des machines ayant une incompatibilité connue (pilote, application). Ils s'appliquent aux machines qui passent par **Windows Update / stratégies cloud** ; une machine gérée par **WSUS** n'en bénéficie pas : c'est à l'équipe de vérifier Windows release health avant de diffuser une mise à niveau.
+- **Blocages de protection** (*safeguard holds*) : Microsoft empêche la mise à niveau des machines ayant une incompatibilité connue (pilote, application). Ils s'appliquent aux machines qui passent par **Windows Update / stratégies cloud** ; une machine gérée par **WSUS** n'en bénéficie pas[^w8-safe] : c'est à l'équipe de vérifier Windows release health avant de diffuser une mise à niveau.
 - Rappel : 23H2 → 24H2 = mise à niveau complète ; 24H2 → 25H2 → 26H2 = enablement package. 26H1 ne se met pas à niveau vers 26H2.
 
 > 🧵 **Fil rouge — Février 2026**
@@ -120,9 +127,12 @@ Quand ce n'est pas un enablement package, une mise à jour de fonctionnalités e
 
 > 📌 **À retenir**
 >
-> - Les trois journaux clés : `WindowsUpdate.log` (scan/téléchargement), `CBS.log` (installation), Panther (mise à niveau). Événements 19/20.
+> - Les trois journaux clés : `WindowsUpdate.log` (scan/téléchargement), `CBS.log` (installation), Panther (mise à niveau). Événements 19/20 du journal *Système*.
 > - Le code d'erreur oriente, le journal confirme.
 > - Réparer : `DISM /RestoreHealth` puis `sfc /scannow`. Réinitialiser `SoftwareDistribution` = dernier recours.
 > - Plusieurs machines avec la même erreur = problème de parc.
+
+[^w8-566]: Microsoft, [December 8, 2026, KB5135566](https://support.microsoft.com/help/5135566), section *Known issues*.
+[^w8-safe]: Microsoft Learn, [Safeguard holds](https://learn.microsoft.com/en-us/windows/deployment/update/safeguard-holds).
 
 ---

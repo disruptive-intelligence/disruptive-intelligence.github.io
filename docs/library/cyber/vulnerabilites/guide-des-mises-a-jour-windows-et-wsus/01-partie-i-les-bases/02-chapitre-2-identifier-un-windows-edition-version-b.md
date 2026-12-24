@@ -27,9 +27,9 @@ C'est la confusion n°1 des débutants. Ces cinq notions répondent à des quest
 | **Édition** | Famille, Professionnel, **Entreprise**, Éducation, LTSC ; Server Standard / Datacenter | les fonctions disponibles et la licence | « Quels droits, quelle durée de support ? » |
 | **Version** | **24H2**, **25H2**, **26H2** | la mouture annuelle | « Quel millésime ? » |
 | **Build** | 26200 | le numéro de compilation de cette version | « Quelle base de code ? » |
-| **Révision (UBR)** | 26200.**9818** | le niveau de correctifs installé | « Quel mois de correctifs ? » |
+| **Révision (UBR)** | 26200.**10248** | le niveau de correctifs installé | « Quel mois de correctifs ? » |
 
-Le numéro complet s'écrit `Majeur.Mineur.Build.UBR`, par exemple `10.0.26200.9818` :
+Le numéro complet s'écrit `Majeur.Mineur.Build.UBR`, par exemple `10.0.26200.10248` (25H2 avec la cumulative de décembre 2026) :
 
 - **Majeur.Mineur = 10.0** : resté figé depuis Windows 10, même sous Windows 11, pour des raisons de compatibilité des applications (beaucoup de logiciels testent « version ≥ 10 »). **Ce n'est donc pas lui qui distingue Windows 10 de Windows 11.**
 - **Build** : distingue les versions. **Build ≥ 22000 = Windows 11.**
@@ -61,7 +61,7 @@ Le numéro complet s'écrit `Majeur.Mineur.Build.UBR`, par exemple `10.0.26200.9
 
 > 💡 **Exemple — Même UBR, versions différentes**
 >
-> La préversion d'octobre 2026 (KB5127936) a porté 26H2 et 25H2 aux builds **26300.9818** et **26200.9818**. Le même UBR (9818) sur deux builds différents : c'est la signature de deux versions sur le même socle. La version 26H1, elle, a reçu un paquet distinct (KB5127653, build 28000.3365).
+> La préversion d'octobre 2026 (KB5127936) a porté 26H2 et 25H2 aux builds **26300.9818** et **26200.9818**. Le même UBR (9818) sur deux builds différents : c'est la signature de deux versions sur le même socle. La version 26H1, elle, a reçu un paquet distinct (KB5127653, build 28000.3365)[^w2-rel].
 
 **Enablement package** (*eKB*) : un tout petit paquet (quelques centaines de Ko) qui **active** des fonctions déjà présentes, mais en sommeil, dans les cumulatives. Un seul redémarrage, et la version change (24H2 → 25H2 → 26H2). Ce n'est possible **que si les deux versions partagent le même socle**. Sinon, il faut une **mise à niveau complète** (réinstallation sur place, environ une heure, plusieurs Go) : par exemple 23H2 → 24H2.
 
@@ -75,6 +75,8 @@ Le numéro complet s'écrit `Majeur.Mineur.Build.UBR`, par exemple `10.0.26200.9
 | **Windows Server 2025** | **26100** | LTSC | dans WSUS : produit **« Microsoft Server Operating System-24H2 »** |
 
 Server 2025 et Windows 11 24H2 partagent le socle 26100 : leurs cumulatives sont **distinctes** (KB différentes), publiées le même jour, avec des correctifs très proches. Une faille du socle touche donc souvent les deux.
+
+La version suivante, **Windows Server 2028**, est en préversion publique depuis novembre 2026. Elle change la donne pour ce guide : le rôle WSUS n'y figure plus (Ch.9).
 
 > ⚠️ **Piège — Le nom de produit dans WSUS**
 >
@@ -92,15 +94,9 @@ Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' |
 # EditionID      : Enterprise
 # DisplayVersion : 25H2
 # CurrentBuild   : 26200
-# UBR            : 9818
+# UBR            : 10248
 
 winver          # fenêtre « À propos de Windows » : version + build complet
-
-Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion' | Select-Object ProductName, DisplayVersion, CurrentBuild, UB
-
-# ProductName    DisplayVersion CurrentBuild  UBR
-# -----------    -------------- ------------  ---
-# Windows 10 Pro 26H2           26300        9711
 
 # Construire le numéro complet
 $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
@@ -121,6 +117,7 @@ $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
 > - `ProductName` affiche encore **« Windows 10 »** sur beaucoup de Windows 11. **Le build fait foi : ≥ 22000 = Windows 11.**
 > - `ReleaseId` est figé à « 2009 » depuis Windows 10 20H2 : il ne faut plus l'utiliser. Utilisez `DisplayVersion`.
 > - 24H2, 25H2 et 26H2 ont **le même UBR** pour un même mois : l'UBR seul ne dit pas la version ; il faut le couple **build + UBR**.
+> - **Une machine en hotpatch a un UBR différent**, plus bas, pour le même niveau de sécurité. En décembre 2026, un poste 25H2 à jour affiche 26200.**10248** avec la cumulative classique, mais 26200.**10185** avec le hotpatch[^w2-hot]. Un rapport qui compare tout le parc à un seul UBR attendu déclare les postes en hotpatch « en retard » à tort. Il faut une valeur attendue **par canal**.
 > - Un inventaire qui ne remonte que `Win32_OperatingSystem` ne peut pas prouver le niveau de correctifs (pas d'UBR).
 
 > 🧵 **Fil rouge — Semaine du 5 janvier 2026**
@@ -132,5 +129,8 @@ $cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
 > - Édition = droits et durée de support ; version = millésime ; build = base de code ; **UBR = niveau de correctifs**.
 > - Build ≥ 22000 = Windows 11 ; 24H2/25H2/26H2 partagent le socle 26100 et les mêmes cumulatives.
 > - La source fiable est le registre (`DisplayVersion`, `CurrentBuild`, `UBR`).
+
+[^w2-rel]: Microsoft Learn, [Windows 11 release information](https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information), consulté le 24 décembre 2026.
+[^w2-hot]: Microsoft, [Release notes for Hotpatch on Windows 11 Enterprise](https://support.microsoft.com/en-us/topic/release-notes-for-hotpatch-public-preview-on-windows-11-version-24h2-enterprise-clients-c117ee02-fd35-4612-8ea9-949c5d0ba6d1), section 26H2 : KB5135659 du 8 décembre 2026, à comparer à [KB5135566](https://support.microsoft.com/help/5135566).
 
 ---
