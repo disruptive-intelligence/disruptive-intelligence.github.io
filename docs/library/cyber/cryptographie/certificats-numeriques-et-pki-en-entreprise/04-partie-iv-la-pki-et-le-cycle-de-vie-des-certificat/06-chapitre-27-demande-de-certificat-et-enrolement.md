@@ -55,7 +55,7 @@ openssl req -in demande.csr -noout -text
 |---|---|---|
 | Version | Toujours 0 | |
 | *Subject* | Le nom demandé (CN, O, OU…) | L'AC peut le remplacer par les valeurs de l'annuaire |
-| *SubjectPublicKeyInfo* | La clé publique et son algorithme (RSA 2048, ECDSA P-256…) | Ce que l'AC va certifier |
+| *SubjectPublicKeyInfo* | La clé publique et son algorithme (RSA 3072, ECDSA P-384, ML-DSA-65…) | Ce que l'AC va certifier |
 | Attributs | Extensions demandées (*extensionRequest* : SAN, KU, EKU), parfois un mot de passe de défi (SCEP) | Simples souhaits : c'est la politique ou le modèle qui décide |
 | Algorithme de signature | Par exemple `sha256WithRSAEncryption` | |
 | Signature | Signature de tout ce qui précède avec la clé **privée** | Preuve de possession de la clé privée |
@@ -105,6 +105,7 @@ La CSR PKCS#10 est le format universel, mais les protocoles d'enrôlement l'enve
 - Réutiliser indéfiniment la même CSR à chaque renouvellement : la même clé sert pendant des années.
 - Demander une clé trop courte ou un algorithme refusé par la politique : la demande est rejetée.
 - Supprimer la demande en attente sur le serveur avant d'avoir installé le certificat : la clé privée part avec elle.
+- Reprendre un vieux script qui crée une clé en P-256 (`prime256v1`) : c'est la valeur par défaut de beaucoup de modes d'emploi. La remplacer par P-384 (`secp384r1`) ou RSA 3072.
 
 ## L'enrôlement (enrollment)
 
@@ -116,7 +117,7 @@ L'enrôlement désigne le processus complet par lequel un utilisateur ou un équ
 | Auto-enrollment | Enrôlement automatique des postes et utilisateurs du domaine, activé par GPO |
 | GPO | Stratégie de groupe Active Directory qui active l'auto-enrollment et déploie les racines |
 | Intune / MDM | Déploiement de profils de certificats sur les appareils administrés |
-| SCEP | Protocole d'enrôlement automatisé, ancien mais très répandu (équipements réseau, MDM) |
+| SCEP | Protocole d'enrôlement automatisé, ancien mais très répandu (équipements réseau, MDM) ; décrit seulement en 2020 par la RFC 8894 |
 | NDES | Service Microsoft qui fait le pont entre SCEP et AD CS |
 | EST | Protocole d'enrôlement sécurisé via TLS, successeur moderne de SCEP |
 | ACME | Automatisation de la délivrance et du renouvellement (Let's Encrypt, step-ca) |
@@ -150,6 +151,25 @@ Pour les appareils gérés par Intune (PC Entra ID, mobiles), le poste ne parle 
 
 Avec le mode **PKCS**, c'est le connecteur Intune qui demande le certificat à l'AC puis le pousse vers l'appareil (la clé est alors générée hors de l'appareil). Microsoft propose aussi une PKI managée dans le cloud (*Microsoft Cloud PKI*) qui évite de maintenir NDES.
 
+**Ne pas oublier le SID.** Une AC qui reçoit une demande SCEP ne sait pas à quel compte AD elle correspond : elle ne peut pas ajouter l'extension SID toute seule. Sans elle, le contrôleur de domaine refuse le certificat (mapping fort, chapitre 36). Il faut donc :
+
+- en **SCEP** : ajouter au profil un SAN de type **URI** qui contient la variable `{{OnPremisesSecurityIdentifier}}` ;
+- en **PKCS** : activer l'ajout du SID sur le connecteur de certificats, dans une version de juin 2024 ou plus récente ;
+- dans les deux cas, **réémettre** les certificats déjà déployés : le changement de profil ne corrige pas l'existant.
+
+La marche à suivre est décrite par l'équipe Intune.[^intune-sid]
+
+**Microsoft Cloud PKI : à choisir en connaissance de cause**[^cloudpki]
+
+| Point | Détail |
+|---|---|
+| Architecture | Racine et émettrice dans le cloud, ou émettrice rattachée à une racine existante (*BYOCA*) |
+| Clés des AC | RSA 2048, 3072 ou 4096, dans un HSM managé ; en version d'essai, la clé est logicielle et **ne peut pas être convertie** ensuite |
+| Limite | Trois AC par tenant |
+| Enrôlement | SCEP, pour les seuls appareils inscrits dans Intune |
+| CRL | Valable 7 jours, republiée tous les 3,5 jours |
+| Ce qu'elle ne fait pas | Certificats de serveurs, contrôleurs de domaine, équipements réseau : une autre PKI reste nécessaire |
+
 ## ACME : l'automatisation des certificats serveur
 
 ACME (RFC 8555) automatise la délivrance des certificats TLS. Le client (certbot, win-acme, ou le serveur web lui-même) prouve qu'il contrôle le nom de domaine par un **défi** :
@@ -157,7 +177,22 @@ ACME (RFC 8555) automatise la délivrance des certificats TLS. Le client (certbo
 | Défi | Preuve |
 |---|---|
 | HTTP-01 | Publier un fichier précis sur `http://<domaine>/.well-known/acme-challenge/` |
-| DNS-01 | Créer un enregistrement TXT `_acme-challenge.<domaine>` (seul moyen d'obtenir un wildcard) |
+| DNS-01 | Créer un enregistrement TXT `_acme-challenge.<domaine>` ; nécessaire pour un wildcard chez Let's Encrypt |
 | TLS-ALPN-01 | Répondre avec un certificat spécial sur le port 443 |
+| DNS-PERSIST-01 | Publier **une fois** un enregistrement TXT qui autorise un compte ACME précis ; plus de modification du DNS à chaque renouvellement. Adopté par le CA/Browser Forum fin 2025, en préparation chez Let's Encrypt |
 
-Le renouvellement devient automatique, ce qui est indispensable avec des certificats de quelques semaines.
+**DNS-01 : le défi pratique qui ouvre une porte.** Le client a besoin d'un secret capable de modifier la zone DNS. Volé sur un serveur web, ce secret permet de détourner tout le domaine. Deux parades : déléguer `_acme-challenge` par un CNAME vers une zone dédiée, ou un secret limité à ce seul enregistrement. DNS-PERSIST-01 supprime ce secret, mais déplace le risque sur la **clé du compte ACME**, qui devient l'élément à protéger.[^dns-persist]
+
+**Bien renouveler :**
+
+- **ARI** (*ACME Renewal Information*, RFC 9773) : l'autorité indique au client quand renouveler. Lors d'une révocation massive, elle avance la date et les certificats sont remplacés avant la coupure.[^ari]
+- Sans ARI, renouveler aux **deux tiers** de la durée de vie, jamais à intervalle fixe.
+- Étaler les demandes par un délai aléatoire, et **vérifier le certificat réellement servi** : le cas classique est un fichier renouvelé, mais un service jamais rechargé.
+- Surveiller les échecs, pas seulement les échéances : à 47 jours, trois semaines de panne silencieuse suffisent.
+
+**ACME en interne.** AD CS ne parle pas ACME nativement ; step-ca, EJBCA ou Vault, si. On peut les rattacher à la racine de l'entreprise comme autorité dédiée aux serveurs.
+
+[^intune-sid]: Microsoft, [Implementing strong mapping in Microsoft Intune certificates](https://techcommunity.microsoft.com/t5/intune-customer-success/support-tip-implementing-strong-mapping-in-microsoft-intune/ba-p/4053376).
+[^cloudpki]: Microsoft Learn, [Microsoft Cloud PKI : vue d'ensemble](https://learn.microsoft.com/en-us/intune/intune-service/protect/microsoft-cloud-pki-overview).
+[^dns-persist]: Let's Encrypt, [DNS-PERSIST-01](https://letsencrypt.org/2026/02/18/dns-persist-01), février 2026.
+[^ari]: IETF, [RFC 9773 : ACME Renewal Information](https://www.rfc-editor.org/rfc/rfc9773.html), 2025.

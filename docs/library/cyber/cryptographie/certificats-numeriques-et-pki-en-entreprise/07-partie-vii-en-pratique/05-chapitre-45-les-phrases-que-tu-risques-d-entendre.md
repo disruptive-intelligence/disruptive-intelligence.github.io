@@ -43,3 +43,8 @@ up:
 | « Il me faut une CSR avec tous les SAN. » | Génère la demande sur le serveur, avec tous les noms par lesquels il sera appelé. |
 | « Qui est RCS sur ce certificat ? » | Qui est le responsable nommé de ce certificat serveur, celui qui reçoit les alertes d'expiration ? |
 | « C'est un DV, pas un OV. » | L'autorité publique a vérifié la possession du domaine, pas l'identité de l'organisation. |
+| « On est en hybride. » | À faire préciser : TLS hybride (classique + post-quantique), chiffrement hybride (symétrique + asymétrique) ou annuaire hybride (AD + Entra ID). |
+| « La chaîne passe par une P-256. » | Une autorité de la chaîne a une clé P-256 : le certificat sera refusé par Chrome et Edge le 15 mars 2027. |
+| « Il n'a plus le clientAuth. » | Le certificat public renouvelé ne permet plus le mTLS : il faut un certificat de PKI privée. |
+| « On est crypto-agiles. » | On sait où sont nos algorithmes, et on peut en changer sans tout reconstruire. |
+| « L'AC est patchée contre Certighost ? » | Le serveur AD CS a-t-il la mise à jour de juillet 2026 ? |

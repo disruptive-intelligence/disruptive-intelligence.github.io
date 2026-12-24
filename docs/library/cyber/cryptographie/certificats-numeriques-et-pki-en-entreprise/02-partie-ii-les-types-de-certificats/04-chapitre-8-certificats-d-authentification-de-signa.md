@@ -29,7 +29,7 @@ sequenceDiagram
 ```
 
 
-C'est essentiel, car n'importe qui peut récupérer une copie d'un certificat public : il est envoyé en clair à chaque connexion. **Posséder le certificat public ne permet pas de se faire passer pour son propriétaire.** Le défi étant aléatoire et différent à chaque fois, une réponse enregistrée ne peut pas non plus être rejouée.
+C'est essentiel, car n'importe qui peut récupérer une copie d'un certificat public. Il figure dans un annuaire, dans un mail signé ou dans la connexion elle-même (en clair jusqu'à TLS 1.2 ; TLS 1.3 le chiffre, mais l'interlocuteur le reçoit quand même). **Posséder le certificat public ne permet pas de se faire passer pour son propriétaire.** Le défi étant aléatoire et différent à chaque fois, une réponse enregistrée ne peut pas non plus être rejouée.
 
 Les mêmes mécanismes servent dans de nombreux contextes :
 
@@ -76,7 +76,12 @@ Ce qu'on signe détermine le format de la signature :
 
 Dans les organisations, la signature des documents passe souvent par un **parapheur électronique** : le document circule de signataire en signataire, chacun signe avec sa carte ou son token, et le parapheur conserve le circuit de validation.
 
-Une particularité des administrations françaises : le **certificat double usage**, qui sert à la fois à l'authentification et à la signature avec une même clé. C'est acceptable, car les deux usages exigent le même contrôle exclusif du porteur ; seule la clé de confidentialité doit rester séparée (chapitre 5).
+Une particularité des administrations françaises : le **certificat double usage**, qui sert à la fois à l'authentification et à la signature avec une même clé. C'est admis, car les deux usages exigent le même contrôle exclusif du porteur ; seule la clé de confidentialité doit rester séparée (chapitre 5).
+
+Ce choix a tout de même un coût. S'authentifier, c'est signer une valeur envoyée par le serveur ; signer un contrat, c'est signer l'empreinte d'un document. Avec une seule clé, rien dans la carte ne distingue les deux gestes : un logiciel malveillant qui obtient une « authentification » peut obtenir une signature. Deux parades :
+
+- des **PIN distincts**, ou un PIN redemandé à chaque signature, quand la carte le permet ;
+- une clé **réservée à la signature** pour les actes les plus engageants : c'est le choix de beaucoup de prestataires qualifiés.
 
 ## Le certificat de chiffrement (ou de confidentialité)
 
@@ -138,4 +143,9 @@ Les besoins sont opposés :
 | Copie de secours (séquestre) | **Interdite** : une copie ruinerait la non-répudiation | **Souhaitable** pour l'entreprise |
 | Contrôle | Exclusif au titulaire | Partagé avec un agent de recouvrement |
 
-D'où la bonne pratique : **deux certificats distincts**, l'un pour signer (*Key Usage* Digital Signature), l'autre pour chiffrer (*Key Usage* Key Encipherment).
+D'où la bonne pratique : **deux certificats distincts**, reconnaissables à leur *Key Usage* :
+
+| Certificat | Clé RSA | Clé sur courbe elliptique |
+|---|---|---|
+| Signature | Digital Signature, et Content Commitment (ex-*Non Repudiation*) pour un engagement | Identique |
+| Chiffrement | Key Encipherment | Key Agreement |

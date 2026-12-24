@@ -23,7 +23,8 @@ up:
 | Expiration d'un certificat serveur | Erreurs de connexion ou interruption de service |
 | Expiration d'une CRL | Certificats invérifiables : refus d'authentification en chaîne |
 | Compromission d'une clé privée | Révocation (motif *Key Compromise*) et génération d'une nouvelle paire de clés |
-| Compromission d'une AC | Remise en cause de la confiance dans tout ou partie de la PKI : révocation de l'AC, retrait de NTAuth, réémission de tous ses certificats |
+| Compromission d'une AC | Remise en cause de la confiance dans tout ou partie de la PKI : révocation de l'AC, retrait de NTAuth, réémission de tous ses certificats. Les certificats fabriqués par l'attaquant n'apparaissent dans aucun journal de l'AC (chapitre 36) |
+| Retrait d'une autorité publique par les navigateurs | Certificats refusés du jour au lendemain, bien avant leur expiration : changer de fournisseur en urgence |
 | Perte d'une clé de chiffrement | Données irrécupérables sans archivage |
 
 !!! warning "Ne jamais effacer un TPM pour un simple problème de certificat"
@@ -49,6 +50,9 @@ up:
 | PIN Blocked | Code PIN bloqué | Procédure PUK du support |
 | Mapping Failure | Association certificat/compte incorrecte | Événements 39, 40, 41 du KDC ; extension SID |
 | Enrollment Failed | Modèle, droits, communication ou politique | Modèle publié ? droit *Inscription* ? AC joignable ? |
+| Mapping Failure après une mise à jour | AC absente de NTAuth, ou certificat sans extension SID (Intune, PKI tierce) | Événement 45 du KDC ; profil SCEP |
+| Panne mTLS juste après un renouvellement | Le nouveau certificat public n'a plus l'EKU *Client Authentication* | Comparer l'EKU de l'ancien et du nouveau |
+| Refusé par un navigateur, accepté par un autre | Magasins de racines et listes de révocation différents | Détail de l'erreur ; clé de l'AC en P-256 ? |
 
 ## Diagnostic pas à pas
 

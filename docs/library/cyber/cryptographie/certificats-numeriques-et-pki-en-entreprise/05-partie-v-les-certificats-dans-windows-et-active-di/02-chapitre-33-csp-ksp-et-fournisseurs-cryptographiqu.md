@@ -28,3 +28,5 @@ Ce sont les composants par lesquels Windows accède aux fonctions et aux clés c
 | SafeNet CSP/KSP | Accès à certains tokens et dispositifs Thales |
 
 Si un collègue dit : « On a changé le provider du template pour utiliser le Platform Crypto Provider », cela signifie qu'il veut faire protéger les clés par le TPM plutôt que par un stockage purement logiciel.
+
+Le fournisseur décide aussi des **algorithmes possibles**. Un ancien CSP CryptoAPI ne connaît que RSA ; P-384 et ML-DSA exigent un KSP (CNG). Quand un modèle refuse P-384, le fournisseur est la première chose à regarder.

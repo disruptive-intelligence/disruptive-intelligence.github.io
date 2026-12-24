@@ -43,7 +43,10 @@ Un certificat peut devenir indigne de confiance avant sa date d'expiration : per
 | Superseded | Le certificat est remplacé par un autre |
 | Cessation of Operation | Le certificat n'est plus utilisé (poste mis au rebut) |
 | Certificate Hold | Suspension temporaire, levable (seul motif réversible) |
+| Privilege Withdrawn | Un droit inscrit dans le certificat a été retiré |
+| Unspecified | Aucun motif précis : à éviter, il n'aide personne après coup |
 
+Le motif n'est pas décoratif : *Key Compromise* dit aux vérificateurs que même les signatures **antérieures** sont douteuses, si la date de compromission est inconnue. La suspension (*Certificate Hold*) est interdite pour le TLS public et exclue par beaucoup de politiques, car elle laisse planer un doute sur ce qui a été signé entre-temps.
 Deux mécanismes permettent aux systèmes de connaître les révocations :
 
 **CRL (Certificate Revocation List)** : liste signée contenant les numéros de série des certificats révoqués par une autorité. Elle est publiée périodiquement, avec une date de prochaine mise à jour (*Next Update*). Les clients la téléchargent depuis le **CDP** inscrit dans le certificat (URL HTTP ou LDAP) et la gardent en cache jusqu'à cette date. Une **delta CRL** contient seulement les révocations récentes, pour éviter de retélécharger une grosse liste.
@@ -58,7 +61,18 @@ Deux mécanismes permettent aux systèmes de connaître les révocations :
 | Vie privée | Neutre | Le répondeur voit quels certificats sont consultés |
 | Usage | PKI internes, Windows | PKI internes ; abandonné par plusieurs AC publiques |
 
-Pour le TLS public, la tendance s'est inversée : Let's Encrypt a arrêté son service OCSP en 2025, et les navigateurs s'appuient sur des listes de révocation compactes qu'ils distribuent eux-mêmes (CRLSets pour Chrome, CRLite pour Firefox). Les PKI d'entreprise, elles, continuent à utiliser CRL et OCSP.
+**Côté TLS public, OCSP disparaît.** Il est devenu facultatif pour les autorités publiques, alors que la CRL est obligatoire.[^br-2] Let's Encrypt a arrêté son répondeur en 2025. Les navigateurs reçoivent désormais les révocations à l'avance :
+
+| Navigateur | Mécanisme | Couverture |
+|---|---|---|
+| Firefox | **CRLite** : l'ensemble des révocations publiques, compressé, mis à jour toutes les 12 heures | Toutes les révocations connues ; OCSP coupé pour les certificats DV depuis Firefox 142 |
+| Chrome, Edge | **CRLSets** : une sélection de révocations jugées importantes | Environ 1 % des révocations, selon Mozilla |
+
+Un certificat révoqué peut donc être refusé par Firefox et accepté par Chrome : ce n'est pas une panne.[^crlite]
+
+**L'autre réponse : des certificats si courts qu'on ne les révoque plus.** Un certificat de six jours expire avant qu'une révocation ait fini de se propager. Les règles publiques dispensent ces certificats d'information de révocation.
+
+**Les PKI d'entreprise, elles, continuent à utiliser CRL et OCSP** : Windows, les VPN et les serveurs RADIUS en dépendent.
 
 ## Les états possibles d'un certificat
 
@@ -75,5 +89,10 @@ Pour le TLS public, la tendance s'est inversée : Let's Encrypt a arrêté son s
 
 - La révocation **ne supprime pas** physiquement le certificat ni sa clé privée du poste. Elle informe les systèmes chargés de vérifier le certificat qu'ils doivent le considérer comme révoqué.
 - Inversement, **supprimer localement un certificat ne le révoque pas** : une copie de la clé (PFX exporté par un attaquant) reste utilisable.
-- La prise en compte effective dépend des caches : un client qui a téléchargé la CRL hier ne verra la révocation qu'à la prochaine publication. Une CRL publiée toutes les semaines laisse donc jusqu'à une semaine d'exploitation à un attaquant. En cas d'incident, on publie une CRL immédiatement (`certutil -crl`) ; les clients qui ont encore l'ancienne en cache ne la verront qu'après.
+- La prise en compte effective dépend des caches : un client qui a téléchargé la CRL hier ne verra la révocation qu'à la prochaine publication. Une CRL publiée toutes les semaines laisse donc jusqu'à une semaine d'exploitation à un attaquant. OCSP a le même défaut : ses réponses sont aussi mises en cache, et un répondeur Windows s'appuie lui-même sur la CRL. En cas d'incident, on publie une CRL immédiatement (`certutil -crl`) ; les clients qui ont encore l'ancienne en cache ne la verront qu'après.
+- **Révoquer ne ferme pas les sessions.** Un ticket Kerberos ou un jeton déjà obtenu avec le certificat reste valable jusqu'à sa propre expiration. Il faut le traiter à part (chapitre 36).
+- En urgence, **désactiver le compte** agit plus vite que la CRL.
 - **La CRL elle-même expire.** Si l'AC racine hors ligne n'a pas republié sa CRL avant la date *Next Update*, tous les certificats de la hiérarchie peuvent devenir invérifiables du jour au lendemain. C'est une panne classique : la tâche de republication de la racine doit figurer au calendrier d'exploitation.
+
+[^br-2]: CA/Browser Forum, [Baseline Requirements for TLS Server Certificates](https://cabforum.org/working-groups/server/baseline-requirements/requirements/), version 2.3.2, décembre 2026.
+[^crlite]: Mozilla Hacks, [CRLite: Fast, private, and comprehensive certificate revocation checking in Firefox](https://hacks.mozilla.org/2025/08/crlite-fast-private-and-comprehensive-certificate-revocation-checking-in-firefox/), août 2025.

@@ -11,7 +11,12 @@ up:
 
 **PKI** signifie *Public Key Infrastructure*, ou **IGC** en français (infrastructure de gestion de clés). La PKI représente tout l'écosystème qui permet de **délivrer, administrer, renouveler, contrôler et révoquer** des certificats : des serveurs, mais aussi des procédures, des documents et des personnes.
 
-Dans les environnements Microsoft, on rencontre surtout **AD CS** (*Active Directory Certificate Services*), intégré à Active Directory. Ailleurs : EJBCA, step-ca, HashiCorp Vault, les PKI managées des clouds, ou des prestataires.
+Dans les environnements Microsoft, on rencontre surtout **AD CS** (*Active Directory Certificate Services*), intégré à Active Directory. Ailleurs :
+
+- **EJBCA** : PKI complète (CRL, OCSP, SCEP, EST, CMP), en édition communautaire libre et en édition commerciale ;
+- **step-ca** : petite autorité libre, pensée pour ACME et les certificats de courte durée ;
+- **HashiCorp Vault** et **OpenBao**, son dérivé libre depuis le changement de licence de 2023 : certificats délivrés à la volée pour les applications et les conteneurs ;
+- les PKI managées des clouds et des prestataires.
 
 ## La hiérarchie des autorités
 
@@ -45,7 +50,9 @@ flowchart TB
 | Deux niveaux | Racine hors ligne + une ou plusieurs émettrices | Le standard en entreprise |
 | Trois niveaux | Racine + AC de politique + émettrices | Grandes organisations, plusieurs politiques ou pays |
 
-**Durées de validité typiques** : racine 15 à 20 ans, émettrice 5 à 10 ans, certificats finaux 1 à 2 ans (beaucoup moins pour le TLS public). Une autorité ne peut pas délivrer un certificat qui expire après elle : AD CS raccourcit automatiquement la durée demandée.
+**Durées de validité typiques** : racine 10 à 20 ans, émettrice 5 à 10 ans, certificats finaux 1 à 2 ans (beaucoup moins pour le TLS public). Une autorité ne peut pas délivrer un certificat qui expire après elle : AD CS raccourcit automatiquement la durée demandée.
+
+Une racine créée aujourd'hui pour vingt ans vivrait jusqu'en 2046, bien après la date où RSA et ECC doivent disparaître (chapitre 3). Mieux vaut prévoir une racine classique plus courte, dix ans par exemple, et une racine post-quantique à côté. Côté public, Chrome retire d'ailleurs les racines dont la clé a plus de quinze ans.[^chrome-policy-2]
 
 ## La chaîne de confiance
 
@@ -96,3 +103,14 @@ Une entreprise utilise souvent les trois en même temps : une PKI interne pour s
 ## La cérémonie des clés
 
 La création de la clé d'une AC racine se fait lors d'une **cérémonie des clés** : une procédure écrite, exécutée devant témoins, filmée ou consignée, où chaque étape est contrôlée (génération de la clé dans le HSM, signature du certificat racine, sauvegarde, répartition des cartes d'administration M parmi N). Le procès-verbal sert ensuite de preuve lors des audits. C'est cette rigueur qui justifie la confiance dans la racine.
+
+L'affaire **eMudhra** (octobre 2026) montre ce que coûte une cérémonie ratée. L'autorité publique a relié la faiblesse des clés de huit de ses intermédiaires à un défaut de sa cérémonie d'avril 2025 : une fois découvert, dix-huit mois plus tard, il a fallu tout révoquer.[^emudhra-2] Les points à contrôler et à écrire au procès-verbal :
+
+- [ ] La clé est générée **par le HSM**, avec son générateur aléatoire certifié, jamais importée depuis un fichier.
+- [ ] La version du firmware est notée et comparée aux avis de sécurité du fabricant (cas ROCA, chapitre 16).
+- [ ] L'algorithme et la taille obtenus sont **relus sur le certificat produit**, pas seulement dans le script.
+- [ ] Une personne étrangère à l'équipe assiste à la cérémonie et signe le procès-verbal.
+- [ ] La sauvegarde de la clé est **restaurée une fois**, sur un second HSM, avant la mise en service.
+
+[^chrome-policy-2]: Google, [Chrome Root Program Policy](https://googlechrome.github.io/chromerootprogram/crp/policy), version 1.8.
+[^emudhra-2]: BleepingComputer, [Mozilla, Google, Apple block compromised eMudhra CA certificates](https://www.bleepingcomputer.com/news/security/mozilla-google-apple-block-compromised-emudhra-ca-certificates/), octobre 2026.

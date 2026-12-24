@@ -31,7 +31,15 @@ Windows dispose également de magasins propres à certains services (un service 
 
 **D'où viennent les racines ?** Les racines publiques sont mises à jour automatiquement par Windows Update (programme de racines de Microsoft). Les racines de la PKI interne sont déployées par **GPO** (*Stratégies de clé publique*) ou publiées dans Active Directory, où chaque poste du domaine les récupère automatiquement. Ajouter une racine dans le magasin *Root* d'un poste, c'est lui faire confiance pour **tout** ce qu'elle signera : c'est aussi ce que fait un logiciel d'inspection TLS (proxy, antivirus), et ce que tente parfois un logiciel malveillant pour intercepter le trafic.
 
+La mise à jour automatique des racines publiques repose sur une **liste de confiance** signée par Microsoft, que chaque poste télécharge. Trois conséquences :
+
+- Le magasin d'un poste neuf est presque vide : une racine n'y apparaît qu'au premier usage. Une racine publique absente de `certlm.msc` n'est pas forcément refusée.
+- Un réseau **isolé d'Internet** ne reçoit ni les ajouts ni les retraits : il continue à approuver une autorité que Microsoft a exclue. Il faut lui distribuer la liste à la main.
+- Le retrait d'une racine arrive sans action de ta part. Prochain rendez-vous : le **23 février 2027**, les racines publiques en P-256.[^ms-trp-3]
+
 !!! note "Le magasin ne contient pas toujours la clé"
     Le magasin Windows contient le certificat public et une **référence** vers la clé privée. La clé elle-même peut être
     dans un fichier protégé par DPAPI, dans le TPM ou sur un token USB. C'est pour cela qu'un certificat peut apparaître
     dans `certmgr.msc` alors que sa clé est inutilisable (token débranché, TPM effacé).
+
+[^ms-trp-3]: Microsoft Trusted Root Program, [Announcements](https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md), consulté en décembre 2026.

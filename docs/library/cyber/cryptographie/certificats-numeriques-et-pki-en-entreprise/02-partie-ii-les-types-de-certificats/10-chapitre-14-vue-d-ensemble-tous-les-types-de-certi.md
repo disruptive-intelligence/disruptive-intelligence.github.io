@@ -21,7 +21,7 @@ up:
 | Poste de travail | Équipement | Client Authentication | TPM | 1 an | PKI interne (auto-enrollment) | 9 |
 | Contrôleur de domaine | Équipement | KDC Authentication, Server Authentication | TPM ou logiciel | 1 an | PKI interne | 9 |
 | Serveur TLS interne | Serveur | Server Authentication | Logiciel, TPM, HSM | 1 à 2 ans | PKI interne | 10 |
-| Serveur TLS public | Serveur | Server Authentication | Logiciel, HSM | 200 jours en 2026, 47 jours en 2029 | Autorité publique (Sectigo, DigiCert, Let's Encrypt…) | 10 |
+| Serveur TLS public | Serveur | Server Authentication | Logiciel, HSM | 200 jours, 100 jours au 15 mars 2027, 47 jours en 2029 | Autorité publique (Sectigo, DigiCert, Let's Encrypt…) | 10 |
 | Client de service (mTLS) | Application | Client Authentication | Coffre, HSM | 1 an | PKI interne | 11 |
 | RADIUS, VPN | Serveur | Server Authentication, IKE | Logiciel, HSM | 1 à 2 ans | PKI interne | 9 |
 | Équipement réseau, objet | Équipement | Client Authentication | Puce de l'équipement | Variable | Fabricant puis PKI interne | 9 |
@@ -29,9 +29,9 @@ up:
 | Téléphone sécurisé | Utilisateur et terminal | Propre à la solution | Carte à puce amovible | Propre à la solution | IGC de la solution | 12 |
 | Téléphone IP | Appareil | Client Authentication | Puce du téléphone | Variable | Fabricant puis serveur de téléphonie | 12 |
 | Cachet | Organisation | Document Signing, Email Protection | HSM | 1 à 3 ans | IGC, prestataire qualifié | 11 |
-| Signature de code | Éditeur | Code Signing | Token, HSM (obligatoire) | 1 à 3 ans | PKI interne ou autorité publique | 11 |
+| Signature de code | Éditeur | Code Signing | Token, HSM (obligatoire) | 460 jours maximum (public), 1 à 3 ans (interne) | PKI interne ou autorité publique | 11 |
 | Horodatage | Service | Time Stamping | HSM | Plusieurs années | IGC, prestataire | 11 |
-| Fédération (*token-signing*) | Service d'identité | Signature de jetons | Logiciel, HSM | 1 an | Autosigné ou PKI interne | 11 |
+| Fédération (*token-signing*) | Service d'identité | Signature de jetons | Logiciel, HSM | 1 an (AD FS), 3 ans (Entra ID) | Autosigné ou PKI interne | 11 |
 | AC racine | Autorité | Certificate et CRL Signing | HSM hors ligne | 10 à 20 ans | Elle-même | 13 |
 | AC émettrice | Autorité | Certificate et CRL Signing | HSM | 5 à 10 ans | Racine | 13 |
 | Répondeur OCSP | Service | OCSP Signing | HSM ou logiciel | Courte | AC émettrice | 13 |
@@ -40,6 +40,7 @@ up:
 | KRA | Personne habilitée | Key Recovery Agent | Carte à puce | 2 ans | PKI interne | 13 |
 | EFS et agent de récupération EFS | Personne | Encrypting File System | Logiciel | 1 an | PKI interne ou autosigné | 8 |
 | Attestation (TPM, FIDO) | Puce, modèle de token | Attestation | Puce | Vie de l'équipement | Fabricant | 16 |
+| Secure Boot (KEK, DB) | Éditeur du système ou fabricant | Signature des chargeurs de démarrage | Firmware UEFI | 15 ans environ | Microsoft, fabricant | 11 |
 
 ## Le même mot, des réalités différentes
 

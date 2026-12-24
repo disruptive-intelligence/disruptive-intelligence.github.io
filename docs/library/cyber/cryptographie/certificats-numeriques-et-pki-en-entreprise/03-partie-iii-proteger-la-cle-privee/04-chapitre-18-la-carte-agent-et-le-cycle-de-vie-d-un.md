@@ -67,7 +67,7 @@ flowchart TB
 | Révocation | Transmet les révocations à l'AC |
 | Journal | Enregistre chaque opération et l'opérateur qui l'a faite |
 
-Exemples de produits : MyID (Intercede), vSEC:CMS (Versasec), ou les briques fournies par les opérateurs d'IGC. Microsoft a longtemps proposé MIM CM, aujourd'hui en fin de vie.
+Exemples de produits : MyID (Intercede), vSEC:CMS (Versasec), ou les briques fournies par les opérateurs d'IGC. Microsoft a longtemps proposé MIM CM, module de *Microsoft Identity Manager 2016*, un produit qui n'évolue plus et dont le support s'arrête en janvier 2029.[^mim]
 
 ## Le cycle de vie d'une carte
 
@@ -131,3 +131,5 @@ L'opérateur ne connaît **jamais** le PIN du porteur. Pour débloquer une carte
 | PIN oublié | Déblocage par le CMS après authentification | Nouveau PIN choisi par le porteur |
 | Carte abîmée | Révocation, nouvelle carte | Destruction de l'ancienne |
 | Départ de l'agent | Révocation, restitution de la carte | Destruction ; séquestre conservé pour d'éventuels besoins de lecture |
+
+[^mim]: Microsoft, [Cycle de vie de Microsoft Identity Manager 2016](https://learn.microsoft.com/en-us/lifecycle/products/microsoft-identity-manager-2016).

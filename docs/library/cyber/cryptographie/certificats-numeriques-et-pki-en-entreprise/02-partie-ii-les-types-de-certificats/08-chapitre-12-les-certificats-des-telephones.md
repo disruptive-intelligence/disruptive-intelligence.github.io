@@ -61,7 +61,7 @@ Pour les échanges sensibles, des administrations équipent leurs agents de tél
 | Élément sécurisé | Une carte à puce amovible, au format microSD ou SIM selon les versions, qui contient les clés et les certificats |
 | Activation | PIN saisi par l'utilisateur, comme pour une carte agent |
 | IGC | Les certificats sont délivrés et révoqués par l'infrastructure d'administration de la solution, gérée par l'organisation |
-| Agrément | Agrément ANSSI pour les informations **Diffusion Restreinte** depuis 2015 ; Ercom indique des équipements au ministère des Armées et à la présidence de la République |
+| Agrément | Agrément ANSSI pour les informations **Diffusion Restreinte** annoncé en 2015 (vérifier sa validité dans le catalogue de l'ANSSI avant tout achat) ; Ercom indique des équipements au ministère des Armées et à la présidence de la République |
 | Équivalent poste de travail | Cryptosmart PC, sur le même principe |
 
 La logique est exactement celle de la carte à puce (chapitre 17) : la clé ne quitte pas la puce, le PIN autorise son usage, et un téléphone perdu se neutralise par **révocation** de son certificat dans la console d'administration. Ces certificats appartiennent à la solution de chiffrement : ils sont distincts des certificats de la carte agent.

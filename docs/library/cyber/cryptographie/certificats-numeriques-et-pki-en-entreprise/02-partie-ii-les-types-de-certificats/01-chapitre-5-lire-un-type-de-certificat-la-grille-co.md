@@ -64,7 +64,7 @@ La règle qui ne souffre aucune exception : la **clé de confidentialité est to
 
 Deux référentiels fixent, en France, le niveau de confiance d'un certificat.
 
-**Le RGS** (*Référentiel général de sécurité*, publié par l'ANSSI) s'impose aux **autorités administratives** (administrations de l'État, collectivités, établissements publics) pour leurs échanges électroniques. Ses « politiques de certification types » (PC Types) couvrent deux grandes catégories :
+**Le RGS** (*Référentiel général de sécurité*, publié par l'ANSSI, version 2.0 de 2014, toujours en vigueur) s'impose aux **autorités administratives** (administrations de l'État, collectivités, établissements publics) pour leurs échanges électroniques. Ses « politiques de certification types » (PC Types) couvrent deux grandes catégories :
 
 | PC Type | Familles couvertes |
 |---|---|
@@ -83,7 +83,9 @@ Chaque famille existe à trois niveaux, notés en étoiles. Tableau simplifié (
 
 | Politique ETSI | Signification | OID |
 |---|---|---|
-| LCP, NCP, NCP+ | Certificats non qualifiés, de niveau croissant (NCP+ : clé sur dispositif sécurisé) | 0.4.0.2042.1.x |
+| LCP | Certificat non qualifié, niveau de base | 0.4.0.2042.1.3 |
+| NCP | Certificat non qualifié, niveau normalisé (identité vérifiée comme pour un qualifié) | 0.4.0.2042.1.1 |
+| NCP+ | NCP avec clé sur dispositif sécurisé | 0.4.0.2042.1.2 |
 | QCP-n | Certificat qualifié de **personne physique** | 0.4.0.194112.1.0 |
 | QCP-l | Certificat qualifié de **personne morale** (cachet) | 0.4.0.194112.1.1 |
 | QCP-n-qscd | Certificat qualifié de personne physique dont la clé est sur un **QSCD** : il permet la **signature qualifiée** | 0.4.0.194112.1.2 |

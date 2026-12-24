@@ -37,7 +37,7 @@ Les extensions sont des **conventions** : elles ne garantissent pas le contenu r
 | Sensibilité | Aucune : à partager pour la vérification ou la distribution de confiance | **Secret** : généralement protégé par un mot de passe |
 | Usage | Installer une racine, envoyer son certificat pour recevoir des mails chiffrés | Déplacer un certificat serveur et sa clé vers un autre serveur |
 
-**Un PFX contenant une clé privée doit être traité comme un secret.** Si une autre personne récupère ce fichier et peut l'ouvrir, elle peut usurper l'identité correspondante. Le mot de passe d'un PFX se casse hors ligne s'il est faible : un PFX qui traîne sur un partage réseau, dans un dépôt Git ou dans une boîte mail est une découverte classique lors des audits et des intrusions.
+**Un PFX contenant une clé privée doit être traité comme un secret.** Si une autre personne récupère ce fichier et peut l'ouvrir, elle peut usurper l'identité correspondante. Le mot de passe d'un PFX se casse hors ligne s'il est faible. À l'export, choisir **AES256-SHA256** plutôt que *TripleDES-SHA1* si le système de destination le permet, et envoyer le mot de passe par un autre canal. Attention : un PFX qui traîne sur un partage réseau, dans un dépôt Git ou dans une boîte mail est une découverte classique lors des audits et des intrusions.
 
 Une clé TPM ou token générée comme non exportable ne peut pas être incluse dans un PFX par une exportation classique : l'assistant d'export grise l'option « Oui, exporter la clé privée ».
 

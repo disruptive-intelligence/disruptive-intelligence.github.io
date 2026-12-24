@@ -19,7 +19,7 @@ up:
 | Serial Number | `4A:82:9F:31:07` | Numéro unique chez cette autorité ; c'est lui que liste la CRL |
 | Not Before | 10/12/2026 | Début de validité |
 | Not After | 10/12/2027 | Fin de validité |
-| Public Key | RSA 2048 bits | La clé publique du titulaire |
+| Public Key | RSA 2048 bits (clé dans le TPM) | La clé publique du titulaire |
 | Signature Algorithm | SHA-256 with RSA | Algorithme utilisé par l'autorité pour signer |
 | SAN | `UPN=jean.dupont@entreprise.fr` | Noms alternatifs : DNS, UPN, adresse mail |
 | Key Usage | Digital Signature | Opérations cryptographiques autorisées |
@@ -86,7 +86,7 @@ L'EKU précise la **finalité applicative** du certificat. Chaque usage est dés
 | IP Security IKE Intermediate (VPN IPsec) | 1.3.6.1.5.5.8.2.2 |
 | Any Purpose | 2.5.29.37.0 |
 
-Lorsque les extensions KU et EKU sont toutes les deux présentes, l'usage doit être compatible avec **les deux**. Un certificat **sans EKU** ou avec **Any Purpose** est accepté pour tous les usages applicatifs : c'est pratique, mais dangereux sur un modèle que des utilisateurs peuvent demander.
+Lorsque les extensions KU et EKU sont toutes les deux présentes, l'usage doit être compatible avec **les deux**. Un certificat **sans EKU** ou avec **Any Purpose** est accepté pour tous les usages applicatifs : c'est dangereux sur un modèle que des utilisateurs peuvent demander.
 
 Exemple concret : un certificat peut être valide, non expiré et associé à une clé privée utilisable, mais être refusé par le VPN parce qu'il n'a pas l'EKU *Client Authentication*.
 

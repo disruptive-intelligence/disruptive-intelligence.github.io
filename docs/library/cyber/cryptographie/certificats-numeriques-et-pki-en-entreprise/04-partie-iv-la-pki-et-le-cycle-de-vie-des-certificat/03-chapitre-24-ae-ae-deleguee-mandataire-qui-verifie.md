@@ -89,7 +89,9 @@ La vérification en présence de la personne reste la règle pour les niveaux é
 | Code à usage unique reçu par le porteur | Prouver que c'est bien la personne qui a reçu la convocation |
 | Lecture des CGU | Le porteur s'engage en connaissance de cause |
 
-L'opérateur conserve le numéro de la pièce ou une copie signée, selon la politique. Il existe désormais des **prestataires de vérification d'identité à distance** (PVID), qualifiés par l'ANSSI, qui remplacent le face-à-face par une vidéo contrôlée ; ils servent surtout aux prestataires de certification grand public.
+L'opérateur conserve le numéro de la pièce ou une copie signée, selon la politique. Il existe désormais des **prestataires de vérification d'identité à distance** (PVID), certifiés par l'ANSSI selon un référentiel publié en 2021, qui remplacent le face-à-face par une vidéo contrôlée ; ils servent surtout aux prestataires de certification grand public.
+
+Un contrôle à distance se trompe autrement qu'un guichet. Il faut résister au **visage généré ou échangé en temps réel**, à la vidéo injectée à la place de la caméra et à la fausse pièce présentée à l'écran. D'où les défis imprévisibles demandés à la personne et la vérification finale par un opérateur humain.
 
 ## Et dans AD CS ?
 

@@ -37,7 +37,7 @@ Il conditionne plusieurs fonctions critiques de l'annuaire :
 |---|---|
 | Ouverture de session par carte à puce et Windows Hello | Le poste vérifie le certificat du contrôleur avant d'accepter la réponse Kerberos (PKINIT) |
 | LDAPS (port 636) | Le contrôleur présente un certificat serveur |
-| Réplication sur certains liens | Authentification entre contrôleurs |
+| Réplication entre sites par messagerie (SMTP) | Cas ancien et rare. La réplication normale passe par RPC et s'authentifie avec Kerberos, sans certificat |
 
 Le modèle moderne s'appelle *Kerberos Authentication* ; il porte l'EKU **KDC Authentication** et le nom DNS du domaine dans le SAN. Un contrôleur dont le certificat a expiré provoque des échecs d'ouverture de session par carte sur tout le site.
 
@@ -49,6 +49,15 @@ Avec PEAP ou EAP-TLS, c'est le **serveur RADIUS** qui présente un certificat au
 - vérifier le **nom** du serveur RADIUS, configuré dans le profil Wi-Fi.
 
 Sans cette vérification, un attaquant qui monte une borne au même nom (*evil twin*) peut présenter son propre certificat et capturer les échanges d'authentification des postes.
+
+**Le vrai sujet est la méthode d'authentification choisie :**
+
+| Méthode | Ce que le poste prouve | Faiblesse |
+|---|---|---|
+| PEAP-MSCHAPv2 | La connaissance du mot de passe | Un faux point d'accès récupère un échange dérivé du mot de passe, à casser hors ligne |
+| **EAP-TLS** | La possession d'une clé privée | Rien à casser : c'est la méthode à viser |
+
+Sur les postes récents, le choix est déjà fait : **Credential Guard**, actif par défaut depuis Windows 11 22H2 et Windows Server 2025, empêche l'ouverture de session unique avec MSCHAPv2. L'utilisateur doit ressaisir son mot de passe, ou le Wi-Fi ne se connecte plus. Microsoft recommande de passer à PEAP-TLS ou EAP-TLS.[^credguard]
 
 ## L'identité d'usine et l'identité de l'entreprise (IDevID, LDevID)
 
@@ -82,3 +91,5 @@ Le certificat machine prouve qu'un équipement a été **enrôlé** par l'entrep
 - l'identité de l'utilisateur (« cette personne est autorisée »).
 
 Un contrôle d'accès réseau (NAC) peut ainsi placer un poste au certificat valide, mais non conforme, dans un réseau de quarantaine.
+
+[^credguard]: Microsoft Learn, [Credential Guard : points d'attention et problèmes connus](https://learn.microsoft.com/en-us/windows/security/identity-protection/credential-guard/considerations-known-issues).

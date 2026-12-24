@@ -16,7 +16,14 @@ Deux menaces sont à distinguer :
 | **Vol de la clé** (copie) | Un attaquant exporte la clé et l'utilise ailleurs, depuis sa propre machine, pendant des mois | Clé non exportable, stockage matériel (TPM, token, HSM) |
 | **Usage abusif sur place** | Un logiciel malveillant sur le poste demande au TPM de signer à la place de l'utilisateur | PIN ou biométrie à chaque usage, présence physique (toucher le token), détection sur le poste |
 
-Le stockage matériel supprime la première menace, pas la seconde : un poste compromis peut **utiliser** la clé tant qu'il a la main, même s'il ne peut pas la **copier**. C'est déjà beaucoup : l'attaquant perd l'accès dès qu'il perd le poste.
+Le stockage matériel supprime la première menace, pas la seconde : un poste compromis peut **utiliser** la clé tant qu'il a la main, même s'il ne peut pas la **copier**. C'est déjà beaucoup : l'attaquant ne peut plus **signer** dès qu'il perd le poste.
+
+Mais il peut garder ce qu'il a obtenu pendant qu'il avait la main :
+
+- un **ticket Kerberos** ou un **jeton** de session (Entra ID, application web), valable des heures, parfois des semaines ;
+- un **autre certificat**, demandé au nom de la victime avec une clé qu'il contrôle, valable un an si un modèle le permet.
+
+Couper le poste ne suffit donc pas : il faut aussi fermer les sessions, chercher les certificats émis depuis le compte et les révoquer (chapitre 36).
 
 ## Dans cette partie
 

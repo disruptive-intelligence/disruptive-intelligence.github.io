@@ -43,6 +43,10 @@ Si tu ne devais retenir qu'une partie de ce cours, ce serait celle-ci.
 | **Certificat opérateur** | Certificat d'une personne habilitée à agir sur l'IGC ; le plus sensible de tous |
 | **CMS** | Système qui gère le cycle de vie des cartes à puce |
 | **DV / OV / EV** | Ce que l'autorité publique a vérifié : le domaine, l'organisation, l'organisation en profondeur |
+| **Taille de clé en 2026** | RSA 3072 ou P-384 au minimum pour toute nouvelle autorité ; plus de P-256 |
+| **Post-quantique** | ML-KEM pour l'échange de clés (maintenant), ML-DSA pour les certificats (à préparer) |
+| **Durée du TLS public** | 200 jours, 100 au 15 mars 2027, 47 en 2029 : automatiser |
+| **Certificat client public** | N'existe plus : mTLS = PKI privée |
 
 Les quatre questions à se poser devant n'importe quel certificat : **à qui appartient-il, à quoi sert-il, où est sa clé privée, qui l'a délivré ?**
 

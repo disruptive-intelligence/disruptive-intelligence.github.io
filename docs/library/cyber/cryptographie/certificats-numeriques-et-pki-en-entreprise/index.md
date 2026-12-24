@@ -2,13 +2,15 @@
 title: Certificats numériques et PKI en entreprise
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 format: cours
-revue: '2026-12-15'
+revue: '2026-12-24'
 revision: library/revision/cryptographie.md
 ---
 
 Certificat utilisateur, certificat machine, PKI, TPM, token USB, HSM, signature électronique, clé privée : tous ces termes sont liés, mais ils ne désignent pas la même chose. Certains désignent une identité, d'autres un usage, un moyen de stockage ou un mécanisme de sécurité. Ce cours les remet en ordre, des bases de la cryptographie jusqu'à l'administration d'une PKI Active Directory, avec un regard de cybersécurité : comment ça marche, ce qui casse, ce qu'un attaquant cherche et comment on le détecte. Il passe en revue tous les types de certificats d'une organisation (personnes, équipements, serveurs, cachets, téléphones, opérateurs de l'IGC) et l'organisation d'une IGC : rôles, autorités d'enregistrement déléguées, mandataires, postes d'enregistrement, formulaires. L'annexe C applique le tout aux IGC publiques des ministères économiques et financiers.
 
 Le contexte de référence est celui d'une entreprise sous Windows avec Active Directory, Microsoft Entra ID et Intune. Les principes valent pour n'importe quel environnement.
+
+Les règles, les dates et les tailles de clés sont à jour au **24 décembre 2026**. Le sujet a beaucoup bougé en un mois : le chapitre 3 résume l'alerte de décembre 2026 sur les courbes elliptiques, le chapitre 44 donne le calendrier et l'ordre des actions.
 
 ---
 
@@ -55,7 +57,11 @@ Le contexte de référence est celui d'une entreprise sous Windows avec Active D
     - [Chapitre 34 — Inspecter et diagnostiquer les certificats sous Windows](05-partie-v-les-certificats-dans-windows-et-active-di/03-chapitre-34-inspecter-et-diagnostiquer-les-certifi.md)
     - [Chapitre 35 — AD CS et les modèles de certificats](05-partie-v-les-certificats-dans-windows-et-active-di/04-chapitre-35-ad-cs-et-les-modeles-de-certificats.md)
     - [Chapitre 36 — La sécurité d'AD CS](05-partie-v-les-certificats-dans-windows-et-active-di/05-chapitre-36-la-securite-d-ad-cs.md)
-- [Partie VI — AUTHENTIFICATION moderne et SIGNATURE électronique](06-partie-vi-authentification-moderne-et-signature-el.md)
+- [Partie VI — AUTHENTIFICATION moderne et SIGNATURE électronique](06-partie-vi-authentification-moderne-et-signature-el/index.md)
+    - [Chapitre 37 — Windows Hello for Business](06-partie-vi-authentification-moderne-et-signature-el/01-chapitre-37-windows-hello-for-business.md)
+    - [Chapitre 38 — Smart Card Logon, cartes virtuelles et authentification par certificat](06-partie-vi-authentification-moderne-et-signature-el/02-chapitre-38-smart-card-logon-cartes-virtuelles-et.md)
+    - [Chapitre 39 — Authentification et autorisation](06-partie-vi-authentification-moderne-et-signature-el/03-chapitre-39-authentification-et-autorisation.md)
+    - [Chapitre 40 — La signature électronique et sa valeur juridique](06-partie-vi-authentification-moderne-et-signature-el/04-chapitre-40-la-signature-electronique-et-sa-valeur.md)
 - [Partie VII — En pratique](07-partie-vii-en-pratique/index.md)
     - [Chapitre 41 — Une journée dans une entreprise sécurisée](07-partie-vii-en-pratique/01-chapitre-41-une-journee-dans-une-entreprise-securi.md)
     - [Chapitre 42 — Pourquoi plusieurs certificats sur le même poste ?](07-partie-vii-en-pratique/02-chapitre-42-pourquoi-plusieurs-certificats-sur-le.md)

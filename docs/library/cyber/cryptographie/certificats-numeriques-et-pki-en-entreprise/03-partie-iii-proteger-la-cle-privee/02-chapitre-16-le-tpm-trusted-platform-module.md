@@ -67,6 +67,17 @@ Point commun : le certificat est **lié au poste**. Un utilisateur qui change d'
 - Si tu changes d'ordinateur ou de carte mère, les clés non migrables protégées par l'ancien TPM ne peuvent pas être transférées : il faut générer de nouvelles clés et obtenir de nouveaux certificats.
 - **Effacer le TPM** (`Clear TPM`) détruit toutes les clés qu'il protège : BitLocker passera en récupération, Windows Hello devra être reconfiguré, les certificats à clé TPM deviendront inutilisables.
 - Le TPM protège la clé contre la **copie**, pas contre l'**usage** par un logiciel malveillant qui s'exécute dans la session de l'utilisateur.
+- **Tous les TPM ne savent pas tout faire.** RSA 2048 est universel ; P-384 et RSA 3072 dépendent du modèle et du firmware ; RSA 4096 est presque toujours absent. Avant de durcir un modèle de certificat, il faut tester sur chaque génération de PC. Si le choix est entre une clé RSA 2048 **dans** le TPM et une clé P-384 **logicielle**, la première reste en général préférable.[^hicks-ee-2]
+
+**Le matériel aussi a des failles.** « La clé ne sort pas de la puce » est vrai par conception, pas par magie :
+
+| Cas | Ce qui a cassé | Leçon |
+|---|---|---|
+| **ROCA** (2017, CVE-2017-15361) | Une bibliothèque Infineon générait des clés RSA prévisibles : la clé privée se recalculait depuis la clé **publique**. TPM, tokens et 760 000 cartes d'identité estoniennes touchés | Une clé matérielle peut être faible dès sa naissance ; il faut savoir réémettre tout un parc |
+| **EUCLEAK** (2024, CVE-2024-45678) | Mesure électromagnétique d'une puce Infineon pendant une signature ECDSA : la clé se déduit. YubiKey 5 d'avant le firmware 5.7 touchées, sans mise à jour possible | L'attaque exige d'avoir la clé en main et de l'ouvrir ; elle vise des cibles choisies, pas un parc |
+| **Écoute du bus** (BitLocker avec TPM seul) | Sur les PC à TPM séparé, la clé du disque passe en clair entre la puce et le processeur au démarrage | Ajouter un **PIN de démarrage** aux portables sensibles |
+
+Sources : ROCA,[^roca] EUCLEAK,[^eucleak] recommandations BitLocker de Microsoft.[^bitlocker]
 
 Pour vérifier la présence et l'état du TPM :
 
@@ -78,3 +89,9 @@ Get-Tpm
 ```text
 tpm.msc
 ```
+
+
+[^hicks-ee-2]: Richard Hicks, [P-256 End-Entity Certificates](https://directaccess.richardhicks.com/2026/12/06/p256-end-entity-certificates/), 6 décembre 2026.
+[^roca]: CERT-EU, [avis 2017-023](https://www.cert.europa.eu/publications/security-advisories/2017-023/), octobre 2017.
+[^eucleak]: Yubico, [Security Advisory YSA-2024-03](https://www.yubico.com/support/security-advisory-ysa-2024-03/), septembre 2024.
+[^bitlocker]: Microsoft Learn, [Contre-mesures BitLocker](https://learn.microsoft.com/en-us/windows/security/operating-system-security/data-protection/bitlocker/countermeasures).

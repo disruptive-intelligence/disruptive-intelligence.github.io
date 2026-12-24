@@ -27,3 +27,10 @@ up:
 | [RFC 2986](https://datatracker.ietf.org/doc/html/rfc2986) | Format de la CSR (PKCS#10) |
 | [IGC des ministères économiques et financiers](https://igc1.finances.gouv.fr/) | Politiques publiées, exemple de l'annexe C |
 | [ANSSI — Obtenir un certificat de signature électronique](https://cyber.gouv.fr/reglementation/reglementation-identite-confiance-numerique/securite-echanges-voie-electronique/reglement-eidas/obtenir-certificat-signature-electronique/) | Certificats qualifiés et prestataires |
+| [CA/Browser Forum — Baseline Requirements](https://cabforum.org/working-groups/server/baseline-requirements/requirements/) | Règles des certificats TLS publics |
+| [Chrome Root Program Policy](https://googlechrome.github.io/chromerootprogram/crp/policy) | Ce que Chrome exige des autorités |
+| [Microsoft Trusted Root Program — Annonces](https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md) | Ajouts et retraits de racines dans Windows |
+| [NIST IR 8547](https://csrc.nist.gov/pubs/ir/8547/final) | Calendrier d'abandon de RSA et des courbes elliptiques |
+| [Microsoft Learn — ML-DSA dans AD CS](https://learn.microsoft.com/en-us/windows-server/identity/ad-cs/ml-dsa-overview) | PKI post-quantique sous Windows Server 2025 |
+| [ANSSI — Courbes elliptiques et transition post-quantique](https://cyber.gouv.fr/actualites/courbes-elliptiques-et-transition-post-quantique/) | Avis de décembre 2026 |
+| [Certipy — Catalogue des ESC](https://github.com/ly4k/Certipy/wiki/06-%E2%80%90-Privilege-Escalation) | Description technique de chaque mauvaise configuration |

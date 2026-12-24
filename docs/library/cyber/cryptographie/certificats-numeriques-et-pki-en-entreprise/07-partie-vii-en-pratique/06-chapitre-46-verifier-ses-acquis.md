@@ -17,7 +17,7 @@ Chaque réponse est repliée : réfléchir avant de l'ouvrir.
 
 ??? question "2. Quelqu'un récupère une copie de ton certificat public. Peut-il se faire passer pour toi ?"
     **Non.** Pour s'authentifier, il faut prouver la possession de la clé privée en signant un défi aléatoire. Le
-    certificat seul est envoyé en clair à chaque connexion.
+    certificat seul est public : tous ceux à qui il se présente en reçoivent une copie.
 
 ??? question "3. Quelle clé sert à signer, et laquelle à vérifier ?"
     On **signe** avec sa clé **privée** ; les autres **vérifient** avec la clé **publique** contenue dans le certificat.
@@ -100,3 +100,28 @@ Chaque réponse est repliée : réfléchir avant de l'ouvrir.
 ??? question "22. Une CSR demande un SAN `admin@entreprise.fr`. L'AC doit-elle le reprendre tel quel ?"
     **Non.** La CSR est une demande : une AC bien configurée reconstruit le sujet et le SAN à partir de l'annuaire, ou
     vérifie que le demandeur a droit à ces noms. Accepter le nom fourni sur un modèle d'authentification, c'est ESC1.
+
+??? question "23. Un site a un certificat P-384 signé par une intermédiaire P-256. Que se passe-t-il le 15 mars 2027 ?"
+    Chrome et Edge le **refusent** : c'est la clé de l'**autorité** qui compte. À l'inverse, un certificat P-256 signé
+    par une autorité RSA reste accepté. Une PKI interne approuvée localement n'est pas concernée par ce blocage.
+
+??? question "24. Une liaison mTLS entre deux entreprises tombe juste après un renouvellement réussi. Pourquoi ?"
+    Les autorités publiques ne mettent plus l'EKU **Client Authentication** dans leurs certificats TLS. Le nouveau
+    certificat est valide comme serveur, plus comme client. Solution : un certificat client de PKI privée.
+
+??? question "25. Un certificat frauduleux au nom d'un administrateur est révoqué et la CRL publiée. Est-ce fini ?"
+    **Non.** Les tickets et jetons déjà obtenus restent valables, les caches gardent l'ancienne CRL, et le modèle
+    vulnérable peut servir de nouveau. Il faut aussi désactiver le compte, fermer le modèle et chercher les autres
+    certificats émis.
+
+??? question "26. Peut-on migrer une AC vers le post-quantique en la renouvelant avec une clé ML-DSA ?"
+    **Non.** Une AC existante ne se convertit pas. On construit une hiérarchie **parallèle** et on déplace les usages
+    un par un.
+
+??? question "27. La clé de l'AC a été volée. Pourquoi l'audit de l'AC ne montre-t-il rien ?"
+    Parce que l'attaquant signe **ailleurs**, avec sa copie. L'AC n'a reçu aucune demande : ni événement 4886 ou 4887,
+    ni ligne dans sa base. On le voit seulement à l'usage, dans les 4768 des contrôleurs de domaine.
+
+??? question "28. Pourquoi l'échange de clés hybride est-il plus urgent que les certificats post-quantiques ?"
+    Un trafic enregistré **aujourd'hui** pourra être déchiffré plus tard. Une signature, elle, doit être falsifiée au
+    moment de la connexion : tant que l'attaque n'existe pas, le certificat protège encore.
