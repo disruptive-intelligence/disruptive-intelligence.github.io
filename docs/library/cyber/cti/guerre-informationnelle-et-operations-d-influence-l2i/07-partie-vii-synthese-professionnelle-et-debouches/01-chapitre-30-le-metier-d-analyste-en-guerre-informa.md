@@ -13,11 +13,19 @@ up:
 
 Le champ professionnel de la lutte contre les manipulations de l'information s'est structuré et diversifié entre 2020 et 2026. Les principaux métiers incluent : l'**analyste OSINT/influence** (VIGINUM, services de renseignement, think tanks — profil hybride combinant compétences techniques et analytiques), le **modérateur/Trust & Safety** (plateformes — détection et suppression de CIB), le **fact-checker** (médias, ONG — vérification factuelle), le **chercheur académique** (universités, centres de recherche — analyse fondamentale et méthodologique), le **consultant en communication stratégique** (cabinets de conseil — accompagnement des organisations face aux menaces informationnelles), et l'**analyste CTI spécialisé influence** (intersection entre cybersécurité et analyse informationnelle).
 
-VIGINUM recrute des profils variés : analystes géopolitiques, data scientists, développeurs, linguistes, chercheurs en sciences sociales. Le Datalab emploie 8 agents docteurs et ingénieurs en sciences des données et IA. La moyenne d'âge du service est de 33 ans, illustrant la jeunesse du secteur.
+VIGINUM recrute des profils variés : analystes géopolitiques, data scientists, développeurs, linguistes, chercheurs en sciences sociales. Son Datalab réunit des docteurs et ingénieurs en science des données et en IA, et le service a ouvert un laboratoire consacré à l'IA. L'âge moyen était de 33 ans fin 2024.
 
 ## 30.2 Les compétences
 
 Le profil de l'analyste en guerre informationnelle est intrinsèquement hybride. Les compétences clés incluent : l'OSINT technique (analyse de réseau, analyse d'infrastructure, collecte sur les plateformes), l'analyse narrative (compréhension des narratifs, des frames, des dynamiques culturelles), la psychologie cognitive (biais, émotions, persuasion), la géopolitique (compréhension des acteurs, des motivations, des contextes), le droit (cadre juridique applicable, limites de l'investigation), la communication (capacité à restituer des analyses complexes à des décideurs non techniques), et de plus en plus la data science et l'IA (NLP, analyse de données, classification automatique).
+
+**Se construire un dossier de preuves** compte plus qu'un intitulé :
+
+- une analyse de réseau publiée, avec méthode et limites ;
+- une vérification d'image ou de vidéo documentée pas à pas ;
+- un outil ou un script partagé ;
+- une langue utile : russe, arabe, chinois, persan, ou une langue africaine ;
+- une note de deux pages lisible par un décideur.
 
 ## 30.3 L'éthique professionnelle
 
@@ -27,11 +35,18 @@ Le comité éthique et scientifique de VIGINUM, qui reçoit l'ensemble des notes
 
 ## 30.4 La santé mentale
 
-L'exposition continue à la désinformation, au contenu extrémiste, aux deepfakes violents, et au cynisme informationnel est un risque professionnel documenté. Le burnout, la fatigue compassionnelle, la radicalisation secondaire (adoption progressive des positions des acteurs étudiés) et le cynisme (perte de confiance dans la possibilité de distinguer le vrai du faux) sont des risques réels qui nécessitent des mesures de prévention : rotation des missions, supervision psychologique, déconnexion régulière, et reconnaissance institutionnelle du risque.
+L'exposition continue à la désinformation, au contenu extrémiste, aux deepfakes violents, et au cynisme informationnel est un risque professionnel documenté. Le burnout, la fatigue compassionnelle, la radicalisation secondaire (adoption progressive des positions des acteurs étudiés) et le cynisme (perte de confiance dans la possibilité de distinguer le vrai du faux) sont réels.
 
-## 30.5 Perspectives de carrière 2025-2026
+**Ce qui aide concrètement :**
 
-La demande est croissante et structurelle. Le nombre de postes en analyse d'influence a significativement augmenté dans les administrations européennes (VIGINUM est passé de quelques agents à 56 en trois ans), dans les organisations internationales (EEAS, OTAN), dans les plateformes (malgré les réductions d'effectifs), et dans le secteur privé (cabinets de conseil, entreprises de cybersécurité). Les certifications spécifiques au domaine restent émergentes mais des formations se structurent dans les écoles de journalisme, les cursus de sciences politiques et les formations en cybersécurité.
+- vignettes réduites, noir et blanc, son coupé pour les contenus violents ;
+- visionnage limité dans le temps, jamais en fin de journée ;
+- travail à deux sur les corpus extrémistes ;
+- rotation des sujets et suivi psychologique accessible sans passer par sa hiérarchie ;
+- protection personnelle : les analystes nommés dans la presse sont parfois harcelés (cours OPSEC).
 
+## 30.5 Perspectives de carrière fin 2026
+
+La demande progresse en Europe et recule aux États-Unis, où plateformes et agences ont réduit leurs équipes. Le nombre de postes en analyse d'influence a significativement augmenté dans les administrations européennes (VIGINUM, créé en 2021, compte 67 équivalents temps plein en 2026), dans les organisations internationales (SEAE, OTAN), chez les fournisseurs d'IA, et dans le secteur privé (cabinets de conseil, entreprises de cybersécurité). Les certifications spécifiques au domaine restent émergentes mais des formations se structurent dans les écoles de journalisme, les cursus de sciences politiques et les formations en cybersécurité.
 
 ---

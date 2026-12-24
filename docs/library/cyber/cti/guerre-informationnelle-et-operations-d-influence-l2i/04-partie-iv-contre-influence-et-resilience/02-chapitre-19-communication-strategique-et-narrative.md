@@ -21,11 +21,24 @@ La résilience informationnelle ne se construit pas dans l'urgence d'une crise �
 
 ## 19.3 La communication de crise informationnelle
 
-Quand une campagne de désinformation devient un incident (faux document viral, deepfake d'un dirigeant, hack-and-leak), la gestion des premières 24 heures est déterminante. Les principes de gestion de crise informationnelle incluent : réagir vite (le silence prolongé est interprété comme un aveu), sans réagir trop vite (une réponse précipitée peut être contre-productive), communiquer ce qui est sûr (ne pas spéculer), documenter ce qui est en cours d'analyse, et coordonner en interne avant de communiquer en externe.
+Quand un faux devient un incident, les 24 premières heures comptent :
+
+| Délai | À faire |
+|---|---|
+| **0-1 h** | Archiver (URL, captures, fichiers), désigner un responsable unique, prévenir la personne visée |
+| **1-4 h** | Vérifier l'authenticité, chercher l'original, estimer la portée. Message d'attente si la presse appelle : « nous vérifions, voici quand nous reparlerons » |
+| **4-12 h** | Décider : se taire, démentir, attribuer. Signaler aux plateformes et aux autorités |
+| **12-24 h** | Publier ce qui est sûr, par la bonne voix. Informer les équipes **avant** l'extérieur |
+| **Après** | Suivre la reprise, corriger, écrire le retour d'expérience |
+
+> **Erreur classique.** Nier en bloc une fuite dont une partie est vraie. Au premier document authentifié, toute la parole suivante est perdue.
 
 ## 19.4 L'écosystème de fact-checking
 
-Les organisations de fact-checking (AFP Factuel, Les Décodeurs, Full Fact, Snopes, Maldita) jouent un rôle dans l'écosystème de réponse mais avec des limites significatives. La principale est le **biais perçu** : une partie de l'audience perçoit les fact-checkers comme partisans, ce qui réduit leur impact précisément sur les populations les plus exposées à la désinformation. L'articulation entre analystes gouvernementaux et fact-checkers indépendants est un enjeu : la légitimité du fact-checking repose sur son indépendance, et toute instrumentalisation perçue par un gouvernement l'affaiblirait.
+Les organisations de fact-checking (AFP Factuel, Les Décodeurs, Full Fact, Snopes, Maldita) jouent un rôle dans l'écosystème de réponse mais avec des limites significatives. La principale est le **biais perçu** : une partie de l'audience perçoit les fact-checkers comme partisans, ce qui réduit leur impact précisément sur les populations les plus exposées à la désinformation.
+Leur modèle économique est fragile : Meta finançait une grande part du secteur, et a mis fin à ce programme aux États-Unis en 2025. Les rédactions sont aussi devenues des **cibles** : Matriochka les sollicite en masse pour les occuper, et usurpe leur identité.
+
+L'articulation entre analystes gouvernementaux et fact-checkers indépendants est un enjeu : la légitimité du fact-checking repose sur son indépendance, et toute instrumentalisation perçue par un gouvernement l'affaiblirait.
 
 ## 19.5 La dimension proactive
 

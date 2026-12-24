@@ -17,7 +17,7 @@ La **distinction entre un narratif et un message** est opérationnellement impor
 
 ## 14.2 Analyse des narratifs déployés
 
-L'analyse narrative consiste à identifier les **thèmes dominants** (immigration, corruption, politique étrangère, sécurité), les **frames** utilisés (le cadrage interprétatif — « menace » vs « opportunité », « eux » vs « nous »), les **mots-clés stratégiques** et les **oppositions binaires construites**. Storm-1516 déploie typiquement des narratifs autour de deux axes principaux : la décrédibilisation de l'Ukraine et de ses dirigeants (accusations de corruption, de détournement de l'aide occidentale) et le ciblage de personnalités et processus électoraux occidentaux (fausses accusations, deepfakes, contenus anxiogènes liés à l'immigration et au terrorisme).
+L'analyse narrative consiste à identifier les **thèmes dominants** (immigration, corruption, politique étrangère, sécurité), les **frames** utilisés (le cadrage interprétatif — « menace » vs « opportunité », « eux » vs « nous »), les **mots-clés stratégiques** et les **oppositions binaires construites**. Storm-1516 travaille surtout deux axes : le discrédit de l'Ukraine et de ses dirigeants (plus de 40 % de ses récits d'août 2023 à mars 2026, selon Bloomberg[^meduza]) et les scrutins occidentaux (environ un tiers).
 
 Le framework DISARM identifie des techniques narratives spécifiques : « Exploiter des récits existants » (T0003) — capitaliser sur des préoccupations réelles plutôt que créer des narratifs de toutes pièces, « Développer des récits contradictoires » (T0004) — polariser en proposant des versions antagonistes, « Exploiter des théories conspirationnistes » (T0022) — s'appuyer sur des communautés complotistes existantes.
 
@@ -37,11 +37,16 @@ La **chaîne de passage du fringe au mainstream** est un mécanisme central qui 
 
 ## 14.4 Analyse sémantique computationnelle
 
-Le NLP (*Natural Language Processing*) appliqué à l'analyse de campagne permet de traiter des volumes de données inaccessibles à l'analyse humaine. Les techniques mobilisées incluent le *topic modeling* (identification automatique des thèmes dominants dans un corpus), le *sentiment analysis* (mesure de la polarité émotionnelle des contenus), l'*entity extraction* (identification des personnes, organisations et lieux mentionnés), et la détection de duplications sémantiques.
+Le NLP (*Natural Language Processing*) appliqué à l'analyse de campagne permet de traiter des volumes de données inaccessibles à l'analyse humaine. Les techniques mobilisées incluent le *topic modeling* (identification automatique des thèmes dominants dans un corpus), le *sentiment analysis* (mesure de la polarité émotionnelle des contenus), l'*entity extraction* (personnes, organisations et lieux cités) et la détection de duplications sémantiques. Le *sentiment analysis* gère mal l'ironie et l'argot : ne pas en tirer de conclusion fine.
 
 VIGINUM a développé et publié sous licence libre la bibliothèque **D3lta**, qui permet de détecter les duplications massives de contenus en distinguant le copy-pasta (forte proximité graphique et sémantique), la reformulation (forte proximité sémantique, moindre proximité graphique, même langue), et la traduction (forte proximité sémantique, moindre proximité graphique, langue différente). Cet outil est directement opérationnel pour identifier les campagnes d'amplification coordonnée.
 
-Les **LLM** sont de plus en plus utilisés comme outils d'analyse (pas de détection) — pour classifier des contenus, identifier des thèmes, résumer de grands volumes de données, et explorer des patterns. Leur utilisation comme outil analytique est prometteuse mais doit intégrer les biais des modèles et ne pas se substituer au jugement humain.
+Les **LLM** servent à classer, traduire, résumer et proposer des thèmes. Règles d'emploi :
+
+- **Échantillon de contrôle** : faire coder 100 à 200 messages par deux humains, comparer, puis seulement passer à l'échelle.
+- **Consigne et version figées** : noter le modèle, la date et la consigne, sinon le résultat n'est pas reproductible.
+- **Texte hostile** : un message collecté peut contenir une instruction destinée au modèle. Traiter le corpus comme une donnée non fiable.
+- **Pas d'attribution** : un modèle interrogé sur « qui est derrière » répond avec ce qu'il a lu, pas avec une preuve.
 
 ## 14.5 Évaluation d'impact : portée, pénétration et effet réel
 
@@ -51,14 +56,39 @@ La **portée** (nombre de vues, d'impressions) est la métrique la plus facile �
 
 L'**engagement** (likes, partages, commentaires) est un indicateur intermédiaire qui mesure l'activation émotionnelle mais pas la conviction. Un contenu peut être massivement commenté par des personnes qui le contestent.
 
-La **pénétration narrative** — le fait qu'un narratif injecté soit repris et intégré par des communautés authentiques — est un indicateur plus significatif. La transition d'un narratif de l'espace des comptes inauthentiques vers des conversations organiques est un seuil critique. VIGINUM note que des narratifs de Storm-1516 ont atteint « une visibilité très importante en ligne » et ont été « repris, de manière inconsciente ou opportuniste, par des personnalités et des représentants politiques de premier plan ».
+La **pénétration narrative** — le fait qu'un narratif injecté soit repris et intégré par des communautés authentiques — est un indicateur plus significatif. La transition d'un narratif de l'espace des comptes inauthentiques vers des conversations organiques est un seuil critique. Plusieurs récits de Storm-1516 l'ont franchi, jusqu'à être répétés par des élus de premier plan[^s1516-6].
 
-Le **déplacement d'agenda** — le fait qu'un narratif injecté modifie les priorités du débat public — est un indicateur de niveau stratégique. Les chercheurs de Clemson University ont estimé que sur X, un narratif de Storm-1516 représentait 35 % des posts contenant un mot-clé spécifique dans les 48 heures suivant sa primo-diffusion — ce qui constitue un déplacement d'agenda documenté.
+Le **déplacement d'agenda** — le fait qu'un narratif injecté modifie les priorités du débat public — est un indicateur de niveau stratégique. Les chercheurs de Clemson le mesurent par les **conversations** et les **recherches en ligne** : après la fable des yachts de Volodymyr Zelensky (novembre 2023), les internautes ont davantage parlé du sujet et l'ont davantage cherché[^agenda]. Leur conclusion : la propagande n'a pas besoin de convaincre pour agir, il lui suffit d'occuper la discussion.
 
-Le **changement de comportement** (vote, décision, action) est l'impact ultime mais il est quasi impossible à prouver par l'analyse seule. La corrélation entre exposition à une campagne de désinformation et changement de vote ne peut pas être établie avec certitude — trop de facteurs confondants interviennent. Le rapport VIGINUM reconnaît explicitement que « l'impact réel du mode opératoire sur le débat public numérique demeure difficile à estimer ».
+Le **changement de comportement** (vote, décision, action) est l'impact ultime mais il est quasi impossible à prouver par l'analyse seule. La corrélation entre exposition à une campagne de désinformation et changement de vote ne peut pas être établie avec certitude — trop de facteurs confondants interviennent. Les rares études qui y parviennent trouvent des effets faibles ou nuls pour l'exposition aux réseaux sociaux[^eady-2].
 
-La **Breakout Scale** de Ben Nimmo (Brookings, 2020) et l'**Impact-Risk Index** de EU DisinfoLab (2022) sont des cadres méthodologiques pour évaluer l'impact des opérations d'influence, mais ils restent des outils exploratoires, pas des mesures définitives.
+**Trois grilles pour noter la portée**, sans prétendre mesurer l'effet :
+
+| Échelle | Auteur | Principe |
+|---|---|---|
+| *Breakout Scale* | Ben Nimmo, Brookings, 2020 | Six catégories, d'une seule plateforme sans reprise (1) à une réaction politique concrète ou un risque de violence (6) |
+| VIGISCORE | VIGINUM | Risque d'impact estimé dès la détection : éléments techniques, passage entre plateformes et communautés, nouveauté, contexte politique et social |
+| *Impact-Risk Index* | EU DisinfoLab, 2022, revu en 2025 | Score de risque d'un contenu trompeur, à partir de critères simples |
+
+La plus utilisée est la première[^breakout] :
+
+1. une plateforme, une communauté ;
+2. une plateforme et plusieurs communautés, ou plusieurs plateformes et une communauté ;
+3. plusieurs plateformes et plusieurs communautés ;
+4. reprise par de grands médias ;
+5. reprise par des personnalités très exposées ;
+6. réponse politique, action concrète ou appel à la violence.
+
+**Repère.** En octobre 2026, OpenAI a classé pour la première fois une opération en catégorie 5 : *Dark Clark*, menée depuis la Russie en Amérique latine. Ses faux ont provoqué des démentis officiels[^openai-3]. À l'inverse, les quatre ingérences des municipales françaises ont eu une visibilité limitée et un impact jugé faible[^muni-3].
 
 Le praticien doit intégrer cette incertitude structurelle : il est possible de documenter rigoureusement une opération, ses mécanismes et sa portée, mais l'affirmation de son « impact » sur les opinions ou les votes reste une évaluation probabiliste, jamais une démonstration.
+
+[^meduza]: [Russian disinformation network Storm-1516 is flooding the West with fake stories](https://meduza.io/en/feature/2026/04/29/russian-disinformation-network-storm-1516-is-flooding-the-west-with-fake-stories-and-jd-vance-repeated-one-of-them), Meduza, d'après Bloomberg, 29 avril 2026.
+[^s1516-6]: VIGINUM, [Analyse du mode opératoire informationnel russe Storm-1516](https://www.sgdsn.gouv.fr/publications/analyse-du-mode-operatoire-informationnel-russe-storm-1516), 6 mai 2025.
+[^agenda]: [Researchers Say Propaganda Doesn't Have to Persuade to Work](https://techpolicy.press/researchers-say-propaganda-doesnt-have-to-persuade-to-work), Tech Policy Press, entretien avec l'équipe de Clemson University.
+[^eady-2]: Eady et al., [Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter](https://doi.org/10.1038/s41467-022-35576-9), *Nature Communications*, janvier 2023.
+[^breakout]: Ben Nimmo, [The Breakout Scale: Measuring the impact of influence operations](https://www.brookings.edu/articles/the-breakout-scale-measuring-the-impact-of-influence-operations/), Brookings, septembre 2020.
+[^openai-3]: Rapport d'OpenAI du 8 octobre 2026 sur les opérations *Dark Clark* et *Bogus Bylines*, d'après [Qazinform](https://qazinform.com/news/openai-disrupts-russian-iranian-ai-enabled-influence-operations-e46004) et [BusinessToday](https://www.businesstoday.in/technology/news/story/openai-bans-russian-and-iranian-accounts-over-ai-powered-fake-news-campaigns-targeting-global-audiences-560608-2026-10-09).
+[^muni-3]: VIGINUM et réseau de coordination et de protection des élections, [Ingérences numériques étrangères : élections municipales 2026](https://www.vie-publique.fr/files/rapport/pdf/303672.pdf), 11 juin 2026.
 
 ---

@@ -19,16 +19,33 @@ L'IRA a démontré en 2016 un ciblage extrêmement granulaire des fractures soci
 
 Le modèle Cambridge Analytica — collecte de données personnelles via une application tierce, profilage psychographique, ciblage publicitaire individualisé — a sensibilisé l'opinion au risque d'exploitation des données pour l'influence. Depuis 2018, les plateformes ont restreint l'accès aux données (fermeture de l'API Graph de Facebook, restriction des APIs Twitter/X), mais les data brokers continuent de commercialiser des profils comportementaux à grande échelle. Les fuites de données massives (des milliards de records exposés chaque année) constituent une autre source de données exploitables.
 
-En pratique, les opérations documentées en 2024-2026 s'appuient moins sur des données personnelles individualisées que sur un ciblage communautaire et thématique — exploiter les fractures existantes plutôt que cibler des individus spécifiques. Les publicités ciblées de Facebook/Instagram restent un vecteur (documenté dans Doppelgänger/RRN), mais les contrôles renforcés du DSA et des plateformes elles-mêmes ont réduit ce risque.
+En pratique, les opérations documentées ciblent moins des **individus** que des **communautés** et des thèmes. La publicité reste un vecteur, et laisse des traces :
+
+1. Ouvrir la bibliothèque publicitaire de Meta, de Google ou de TikTok.
+2. Chercher par page, par mot-clé et par domaine, **toutes catégories confondues**.
+3. Relever le payeur déclaré, les dates, le public et les pays visés.
+4. Comparer avec d'autres pages : mêmes visuels, mêmes heures de lancement, même moyen de paiement affiché.
+
+Autres filons récents : des **sondages en ligne** servent à la fois à influencer et à collecter. En 2026, un réseau d'ANO Dialog a diffusé de faux sondages en Moldavie, puis présenté les résultats comme des statistiques[^metah2-6].
 
 ## 10.3 Le ciblage des diasporas
 
-Le ciblage des diasporas est un mode opératoire spécifique qui exploite les communautés linguistiques et culturelles vivant hors de leur pays d'origine. Les exemples documentés incluent le ciblage de la diaspora russophone en Baltique par des médias russophones pro-Kremlin (amplifiant les narratifs de discrimination des russophones dans les États baltes), le ciblage de la diaspora chinoise par les opérations de type Spamouflage (visant à maintenir une adhésion au récit officiel de Pékin et à réprimer la dissidence transnationale), et le ciblage de la diaspora turque en Europe par des campagnes pro-Ankara.
+Les diasporas sont visées parce qu'elles votent, financent ou contestent, et parce que peu de modérateurs parlent leur langue :
 
-Le rapport VIGINUM sur l'IA et la menace informationnelle souligne que l'IA permet des « expérimentations de micro ciblage ayant recours à des présentateurs générés par l'IA, utilisant différents accents et tonalités de couleur de peau pour attirer des audiences locales », une capacité particulièrement préoccupante pour le ciblage des diasporas.
+- **Russophones** des pays baltes et d'Allemagne : récit de la discrimination.
+- **Chinois** de l'étranger : adhésion au récit officiel et intimidation des dissidents (Spamouflage).
+- **Turcs** d'Europe : campagnes favorables au pouvoir.
+- **Arméniens** d'Allemagne, de France et des États-Unis : avant les législatives de juin 2026, de fausses jeunes femmes générées par IA donnaient un avis « personnel » sur le pays[^metah2-6].
+
+> **Répression transnationale.** Quand la même infrastructure menace des opposants nommés, on sort de l'influence : il y a des victimes. Prévenir les autorités et protéger les personnes passe avant la cartographie.
+
+L'IA permet d'adapter le présentateur lui-même : accent, apparence, vocabulaire local[^vigia-2].
 
 ## 10.4 Telegram et les espaces non modérés
 
-Le déplacement progressif des opérations d'influence vers des espaces moins modérés — Telegram en premier lieu, mais aussi Discord, WhatsApp, groupes Facebook privés — représente un défi majeur pour la détection. Telegram fonctionne comme un espace de transit et d'amplification central : les canaux de diffusion permettent de toucher des dizaines de milliers d'abonnés, les groupes permettent la coordination, et les bots facilitent l'automatisation. Le rapport VIGINUM sur Storm-1516 identifie Telegram comme le vecteur de diffusion final vers les audiences russophones, avec des chaînes comme @golosmordora comme primo-diffuseurs systématiques.
+Le déplacement progressif des opérations d'influence vers des espaces moins modérés — Telegram en premier lieu, mais aussi Discord, WhatsApp, groupes Facebook privés — représente un défi majeur pour la détection. Telegram fonctionne comme un espace de transit et d'amplification central : les canaux de diffusion permettent de toucher des dizaines de milliers d'abonnés, les groupes permettent la coordination, et les bots facilitent l'automatisation. Le rapport VIGINUM sur Storm-1516 identifie Telegram comme le vecteur de diffusion final vers les audiences russophones, avec quelques chaînes qui publient presque toujours les premières. Repérer ces **chaînes d'amorçage** permet d'anticiper la suite.
+
+[^metah2-6]: Meta, [Adversarial Threat Report, second semestre 2026](https://transparency.meta.com/sr/H2-2026-adversarial-threat-report/), août 2026.
+[^vigia-2]: VIGINUM, *Défis et opportunités de l'intelligence artificielle dans la lutte contre les manipulations de l'information*, 7 février 2025 ([liste des publications](https://www.sgdsn.gouv.fr/viginum/publications)).
 
 ---

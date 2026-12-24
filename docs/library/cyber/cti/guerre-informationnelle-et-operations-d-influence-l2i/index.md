@@ -2,13 +2,13 @@
 title: Guerre informationnelle et opérations d'influence (L2I)
 source: Cyber/01 CTI & renseignement/Influence & intelligence économique/Guerre informationnelle et opérations d'influence (L2I).md
 format: cours
-revue: '2026-04-15'
+revue: '2026-12-24'
 ---
 
 *DISINT / IO — Désinformation, influence et cognitive warfare*
 
 **Cours expert — Niveau professionnel opérationnel**
-**Version 1.0 — Avril 2026**
+**Version 2.0 — Décembre 2026**
 
 ---
 
@@ -48,8 +48,22 @@ revue: '2026-04-15'
     - [Chapitre 20 — Rôle des plateformes](04-partie-iv-contre-influence-et-resilience/03-chapitre-20-role-des-plateformes.md)
     - [Chapitre 21 — Résilience sociétale et éducation aux médias](04-partie-iv-contre-influence-et-resilience/04-chapitre-21-resilience-societale-et-education-aux.md)
     - [Chapitre 22 — Capstone Partie IV](04-partie-iv-contre-influence-et-resilience/05-chapitre-22-capstone-partie-iv.md)
-- [Partie V — Études de cas et opérations documentées](05-partie-v-etudes-de-cas-et-operations-documentees.md)
-- [Partie VI — IA générative, prospective et gouvernance](06-partie-vi-ia-generative-prospective-et-gouvernance.md)
+- [Partie V — Études de cas et opérations documentées](05-partie-v-etudes-de-cas-et-operations-documentees/index.md)
+    - [Chapitre 23 — IRA/GRU 2016 : l'opération fondatrice](05-partie-v-etudes-de-cas-et-operations-documentees/01-chapitre-23-ira-gru-2016-l-operation-fondatrice.md)
+    - [Chapitre 24 — Doppelgänger/RRN, Storm-1516 et les opérations post-2022](05-partie-v-etudes-de-cas-et-operations-documentees/02-chapitre-24-doppelganger-rrn-storm-1516-et-les-ope.md)
+    - [Chapitre 25 — Campagnes chinoises, iraniennes et autres](05-partie-v-etudes-de-cas-et-operations-documentees/03-chapitre-25-campagnes-chinoises-iraniennes-et-autr.md)
+    - [Chapitre 26 — Opérations d'influence en France : cas documentés](05-partie-v-etudes-de-cas-et-operations-documentees/04-chapitre-26-operations-d-influence-en-france-cas-d.md)
+- [Partie VI — IA générative, prospective et gouvernance](06-partie-vi-ia-generative-prospective-et-gouvernance/index.md)
+    - [Chapitre 27 — IA générative et industrialisation des opérations d'influence](06-partie-vi-ia-generative-prospective-et-gouvernance/01-chapitre-27-ia-generative-et-industrialisation-des.md)
+    - [Chapitre 28 — Vers une gouvernance de l'information](06-partie-vi-ia-generative-prospective-et-gouvernance/02-chapitre-28-vers-une-gouvernance-de-l-information.md)
+    - [Chapitre 29 — Capstone final : opération d'influence complète](06-partie-vi-ia-generative-prospective-et-gouvernance/03-chapitre-29-capstone-final-operation-d-influence-c.md)
 - [Partie VII — Synthèse professionnelle et débouchés](07-partie-vii-synthese-professionnelle-et-debouches/index.md)
     - [Chapitre 30 — Le métier d'analyste en guerre informationnelle](07-partie-vii-synthese-professionnelle-et-debouches/01-chapitre-30-le-metier-d-analyste-en-guerre-informa.md)
-- [Annexes](08-annexes.md)
+- [Annexes](08-annexes/index.md)
+    - [Annexe A — Glossaire](08-annexes/01-annexe-a-glossaire.md)
+    - [Annexe B — Framework DISARM : matrice de référence](08-annexes/02-annexe-b-framework-disarm-matrice-de-reference.md)
+    - [Annexe C — Tableau d'outils de référence](08-annexes/03-annexe-c-tableau-d-outils-de-reference.md)
+    - [Annexe D — Templates opérationnels](08-annexes/04-annexe-d-templates-operationnels.md)
+    - [Annexe E — Ressources et formation continue](08-annexes/05-annexe-e-ressources-et-formation-continue.md)
+    - [Annexe F — Cadre juridique comparatif](08-annexes/06-annexe-f-cadre-juridique-comparatif.md)
+    - [Annexe G — Mapping de la bibliothèque](08-annexes/07-annexe-g-mapping-de-la-bibliotheque.md)

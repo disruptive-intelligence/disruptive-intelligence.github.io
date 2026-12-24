@@ -13,7 +13,12 @@ up:
 
 Les modèles nordiques — en particulier la Finlande et l'Estonie — sont les références en matière de résilience sociétale face à la désinformation. La Finlande a intégré la littératie médiatique dans le curriculum scolaire dès le primaire, avec un focus sur l'évaluation critique des sources, la compréhension des biais, et la détection des techniques de manipulation. Ce modèle produit des résultats mesurables : la Finlande est régulièrement classée parmi les pays les plus résistants à la désinformation dans les indices internationaux.
 
-Le modèle français s'appuie sur le CLEMI (Centre de liaison de l'enseignement et des médias d'information) et sur des initiatives comme la Semaine de la presse et des médias dans l'école. VIGINUM a publié un guide de sensibilisation à destination du grand public (« Kit adulte ») et un guide spécifique pour les entreprises avec le CDSE (Club des directeurs de sécurité et de sûreté des entreprises).
+Le modèle français s'appuie sur le CLEMI (Centre de liaison de l'enseignement et des médias d'information) et sur des initiatives comme la Semaine de la presse et des médias dans l'école. Le décret de février 2026 a confié à VIGINUM une mission d'information et d'éducation. Ses supports sont gratuits et réutilisables :
+
+- kit grand public ;
+- guide pour les **entreprises**, avec le Club des directeurs de sécurité et de sûreté des entreprises (décembre 2025) ;
+- guide pour les **créateurs de contenus** (9 novembre 2026) ;
+- guide **présidentielle 2027** pour les partis, candidats et médias (novembre 2026).
 
 Les pays baltes (Estonie, Lettonie, Lituanie) ont développé des réponses structurées à la désinformation russe ciblant leurs populations russophones, combinant éducation aux médias, médias publics en langue russe, et coopération avec les partenaires OTAN et UE.
 
@@ -26,5 +31,7 @@ Les leçons pour la prochaine crise : l'importance de la communication instituti
 ## 21.3 Les limites de l'éducation
 
 La littératie médiatique est un levier nécessaire mais insuffisant. Elle protège contre les manipulations grossières mais pas nécessairement contre les opérations sophistiquées qui exploitent des informations réelles dans un cadre trompeur. La désinformation est un problème systémique — algorithmique, économique, géopolitique — pas seulement un problème de compétence individuelle. L'éducation ne peut pas compenser à elle seule les incitations structurelles des plateformes à promouvoir le contenu polarisant, l'industrialisation des capacités de production de faux par l'IA, ou la géopolitique de l'information.
+
+**Le risque inverse** existe : à force de répéter que tout peut être faux, on fabrique des citoyens qui ne croient plus rien, ce qui profite au menteur (Ch.1). Une bonne formation apprend d'abord à **reconnaître une source fiable**, ensuite à repérer un faux.
 
 ---

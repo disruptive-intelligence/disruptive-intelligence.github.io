@@ -13,17 +13,53 @@ up:
 
 La guerre informationnelle désigne l'ensemble des actions offensives et défensives visant à exploiter, protéger ou dégrader l'environnement informationnel d'un adversaire — c'est-à-dire les systèmes, les contenus et les processus cognitifs par lesquels une société produit, diffuse et interprète l'information. Elle ne se limite pas à la diffusion de faux contenus : elle englobe la manipulation des perceptions, la subversion des processus de décision et l'exploitation des vulnérabilités cognitives d'une population cible.
 
-Plusieurs terminologies coexistent, issues de traditions stratégiques différentes. L'*information warfare* anglo-saxonne renvoie historiquement à une acception large, incluant la guerre électronique, les opérations psychologiques (PSYOP), la déception militaire et les opérations sur les réseaux informatiques. Les *influence operations* (IO) se concentrent sur la dimension cognitive : modifier les attitudes, les comportements ou les décisions d'un public cible par des moyens informationnels. Les PSYOP, issues du vocabulaire militaire américain (renommées MISO — Military Information Support Operations en 2010), visent spécifiquement à influencer les émotions, attitudes et comportements d'audiences étrangères. La *propagande*, enfin, est un terme plus ancien, aujourd'hui connoté péjorativement, mais qui reste une catégorie analytique pertinente : la diffusion délibérée et systématique de messages pour influencer les opinions, qu'elle soit ouverte (propagande blanche, source identifiée) ou clandestine (propagande noire, source dissimulée ou attribuée faussement).
+Plusieurs termes coexistent, issus de traditions différentes :
 
-La convergence de ces concepts est croissante : les opérations contemporaines combinent typiquement des composantes cyber (compromission de systèmes), informationnelles (diffusion de contenus) et cognitives (exploitation de biais). Le terme de « manipulation de l'information », retenu par la France dans sa stratégie nationale de lutte (2018) et repris au niveau européen sous l'acronyme FIMI (*Foreign Information Manipulation and Interference*), a l'avantage de qualifier à la fois le contenu (inexact ou trompeur), le comportement (artificiel ou coordonné) et l'intention (porter atteinte aux intérêts fondamentaux).
+- **Information warfare** : acception anglo-saxonne large, qui inclut la guerre électronique, les opérations psychologiques, la déception militaire et les opérations sur les réseaux informatiques.
+- **Influence operations** (IO) : la dimension cognitive seule. Modifier les attitudes, les comportements ou les décisions d'un public cible par des moyens informationnels.
+- **PSYOP** : opérations psychologiques militaires américaines visant des audiences étrangères. Renommées MISO (*Military Information Support Operations*) en 2010, elles ont retrouvé le nom de PSYOP par un mémorandum du 2 décembre 2025[^psyop]. Les deux termes cohabitent dans les textes.
+- **Propagande** : diffusion délibérée et systématique de messages pour influencer les opinions. *Blanche* quand la source est identifiée, *grise* quand elle est incertaine, *noire* quand elle est dissimulée ou faussement attribuée.
+- **FIMI** (*Foreign Information Manipulation and Interference*) : le terme de l'Union européenne. Il décrit un **comportement** étranger, manipulateur, intentionnel et coordonné, le plus souvent légal, et ne préjuge pas de la véracité du contenu.
+- **INE** (ingérence numérique étrangère) : la catégorie du droit français, définie par quatre critères (1.2).
+
+Ces notions convergent : les opérations contemporaines combinent des composantes cyber (compromission de systèmes), informationnelles (diffusion de contenus) et cognitives (exploitation de biais).
+
+En France, la **stratégie nationale de lutte contre les manipulations de l'information 2026-2030**, première du genre, sépare trois métiers[^strat] :
+
+| Domaine | Pilote | Objet |
+|---|---|---|
+| Stratégie d'influence | Ministère de l'Europe et des Affaires étrangères | Porter les positions et l'image de la France |
+| Lutte informatique d'influence (L2I) | Ministère des Armées, COMCYBER | Agir dans le champ informationnel hors du territoire national, en appui des opérations |
+| Lutte contre les manipulations de l'information (LMI) | SGDSN et VIGINUM | Détecter, caractériser et entraver ce qui vise le débat public français |
+
+> **Piège de vocabulaire.** « L2I » désigne au sens strict la **doctrine militaire** de 2021. Le travail décrit dans ce cours relève surtout de la **LMI**. Confondre les deux dans une note fait croire que les armées agissent sur le débat public national, ce que la doctrine exclut.
 
 ## 1.2 Le spectre de la manipulation de l'information
 
-Toute influence n'est pas manipulation. La diplomatie publique, le plaidoyer (advocacy), le lobbying, la communication politique, le journalisme d'opinion sont des pratiques légitimes d'influence dans une société démocratique. Le problème commence quand l'influence recourt à des moyens inauthentiques (faux comptes, identités fictives, coordination clandestine), à des contenus délibérément inexacts ou trompeurs, ou quand elle implique un acteur étranger qui dissimule son rôle.
+Toute influence n'est pas manipulation. La diplomatie publique, le plaidoyer, le lobbying, la communication politique et le journalisme d'opinion sont légitimes dans une démocratie. Le problème commence quand l'influence :
 
-La qualification repose donc sur un faisceau de critères, pas sur le contenu seul. VIGINUM, le service français de vigilance et de protection contre les ingérences numériques étrangères, utilise quatre critères cumulatifs pour qualifier une ingérence numérique étrangère (INE) : un contenu manifestement inexact ou trompeur ; une diffusion artificielle ou automatisée, massive et délibérée ; une atteinte potentielle aux intérêts fondamentaux de la Nation ; et l'implication directe ou indirecte d'un acteur étranger. Cette grille permet de distinguer le débat public interne, même virulent, de l'ingérence caractérisée.
+- recourt à des **moyens inauthentiques** : faux comptes, identités fictives, coordination clandestine ;
+- s'appuie sur des **contenus délibérément inexacts ou trompeurs** ;
+- vient d'un **acteur étranger qui dissimule son rôle**.
 
-La « ligne grise » entre influence légitime et manipulation hostile est cependant l'un des défis structurants du domaine. Un narratif peut être factuellement exact mais présenté de manière trompeuse (sélection de faits, décontextualisation, cadrage émotionnel). Un acteur étatique peut exprimer une position officielle (légitime) tout en la faisant amplifier clandestinement par des réseaux inauthentiques (illégitime). La distinction entre propagande d'État assumée (RT, CGTN) et manipulation clandestine (Storm-1516, Doppelgänger) est analytiquement claire mais opérationnellement poreuse, car les deux se renforcent mutuellement.
+La qualification repose donc sur un faisceau de critères, pas sur le contenu seul. VIGINUM, le service français de vigilance et de protection contre les ingérences numériques étrangères, en utilise quatre, **cumulatifs**, fixés par décret (n° 2021-922, modifié par le n° 2026-70 du 11 février 2026)[^pr27] :
+
+1. des allégations ou imputations de faits **manifestement inexactes ou trompeuses** ;
+2. une diffusion **artificielle ou automatisée, massive et délibérée** ;
+3. une atteinte, réelle ou potentielle, aux **intérêts fondamentaux de la Nation** ;
+4. l'implication, directe ou indirecte, d'un **acteur étranger**, étatique ou non.
+
+Ce que cela écarte :
+
+- une **opinion**, même extrême ou reprise d'un récit étranger : le premier critère ne porte que sur des faits ;
+- le débat interne virulent, même coordonné, sans acteur étranger ;
+- un compte officiel d'ambassade qui ment à visage découvert : c'est de l'influence hostile, pas une INE.
+
+La « ligne grise » entre influence légitime et manipulation hostile reste le défi central :
+
+- **Le vrai peut tromper.** Un récit exact peut être présenté de manière trompeuse (sélection, décontextualisation, cadrage émotionnel). Selon le SGDSN, environ 80 % des opérations suivies par VIGINUM instrumentalisent du vrai ; seules 20 % créent du faux[^aud].
+- **L'ouvert et le clandestin se renforcent.** Un État peut exprimer une position officielle tout en la faisant amplifier par des réseaux inauthentiques. La distinction entre propagande assumée (RT, CGTN) et manipulation clandestine (Storm-1516, Doppelgänger) est nette sur le papier, poreuse en pratique.
+- **Le visible n'est qu'une fraction.** Sur un échantillon d'environ 3 000 canaux analysés par le Service européen pour l'action extérieure (SEAE), 9,5 % sont liés ouvertement à un État ; plus de 90 % sont clandestins[^eeas4].
 
 ## 1.3 Mésinformation, désinformation, malinformation (MDM)
 
@@ -35,21 +71,39 @@ La **désinformation** implique une intention délibérée de tromper. Elle reco
 
 La **malinformation** est la diffusion d'informations réelles mais dans un but malveillant : fuites ciblées de données privées, doxxing, publication de conversations privées hors contexte. Le hack-and-leak (Ch.9) relève typiquement de cette catégorie quand les documents publiés sont authentiques mais instrumentalisés.
 
-**Limites du triptyque.** En pratique, la distinction est souvent floue. Les opérations sophistiquées mêlent contenus vrais et faux — une technique efficace consiste à injecter des documents falsifiés dans un corpus de vrais documents fuitées (poison pill). De plus, le triptyque ne capture pas la dimension comportementale : un contenu factuel diffusé par des milliers de comptes coordonnés inauthentiques constitue une manipulation même si le message est exact. C'est pourquoi les cadres d'analyse contemporains — DISARM (Ch.6, Annexe B), ABCDE Framework de l'EEAS, Online Operations Kill Chain de Nimmo et Hutchins — complètent la taxonomie MDM en intégrant les comportements, les acteurs et les canaux, pas seulement le contenu.
+**Limites du triptyque.** La distinction est souvent floue. Les opérations sophistiquées mêlent vrai et faux : une technique efficace consiste à glisser des documents falsifiés dans un lot de vrais documents fuités (*poison pill*). Surtout, le triptyque ne capture pas la dimension comportementale : un contenu factuel diffusé par des milliers de comptes coordonnés inauthentiques constitue une manipulation même si le message est exact. D'où trois cadres complémentaires, qui décrivent aussi les acteurs, les comportements et les canaux :
 
-## 1.4 Pourquoi c'est un sujet critique en 2025-2026
+- **ABCDE** : *Actor, Behaviour, Content, Degree, Effect*. Formalisé par James Pamment pour la fondation Carnegie en 2020, à la demande du SEAE[^abcde]. Bon plan de note d'analyse.
+- **DISARM** : catalogue de tactiques et techniques, sur le modèle d'ATT&CK (Ch.6, Annexe B). Bon langage d'échange entre équipes.
+- **Online Operations Kill Chain** : dix phases, de l'acquisition des moyens à la persistance, proposées par Ben Nimmo et Eric Hutchins en 2023[^killchain]. Bon outil pour chercher **où** entraver l'opération.
+
+## 1.4 Pourquoi c'est un sujet critique en 2026-2027
 
 Plusieurs dynamiques convergent pour faire de la guerre informationnelle l'un des enjeux stratégiques majeurs de la période actuelle.
 
-L'**IA générative** a transformé l'économie de la désinformation. Le coût marginal de production d'un contenu trompeur — texte, image, audio, vidéo — tend vers zéro. Un opérateur peut désormais produire des articles adaptés culturellement et linguistiquement dans des dizaines de langues, générer des deepfakes audio de qualité suffisante pour être crédibles, et créer des milliers de profils visuellement uniques pour les réseaux sociaux. Le rapport VIGINUM de février 2025 sur les défis de l'IA dans la lutte contre les manipulations de l'information constate toutefois que l'IA représente pour l'instant davantage une « évolution » qu'une « révolution » : elle industrialise les modes opératoires existants mais n'a pas encore engendré de modes opératoires inédits. Le verrou principal reste la diffusion et la viralité, pas la production. Cette évaluation est toutefois susceptible d'évoluer rapidement (voir Ch.27).
+L'**IA générative** a transformé l'économie de la désinformation, pas sa logique :
+
+- **Ce qui change** : le coût de production d'un texte, d'une image, d'une voix ou d'une vidéo tend vers zéro. Un opérateur produit des articles dans des dizaines de langues et des milliers de profils uniques.
+- **Ce qui ne change pas** : la diffusion et la viralité restent le verrou. VIGINUM parlait en février 2025 d'une « évolution » plus que d'une « révolution »[^vigia].
+- **Où l'on en est** : l'IA apparaît dans 27 % des incidents recensés par le SEAE en 2025 (147 cas, contre 41 un an plus tôt), avec une qualité et un engagement souvent faibles[^eeas4]. Chez Meta, **tous** les réseaux démantelés au premier semestre 2026 l'utilisaient, et tous ont été trouvés par des signaux de comportement[^metah2].
+
+Le détail est au Ch.27.
 
 La **polarisation politique** dans les démocraties occidentales crée un terreau fertile pour les opérations d'influence. Les sociétés fragmentées sont plus vulnérables : les opérations n'ont pas besoin de créer des fractures, elles exploitent et amplifient celles qui existent déjà. Les sujets de polarisation — immigration, identité, coût de la vie, politique étrangère — sont systématiquement instrumentalisés par les campagnes documentées.
 
-Le **cycle électoral mondial** est dense. Le 4e rapport EEAS sur les menaces FIMI (mars 2026) documente 540 incidents à l'échelle mondiale pour 2025, avec une intensification autour des processus électoraux. L'Ukraine reste la cible principale, suivie de la France, de la Moldavie et de l'Allemagne. En 2024, les élections européennes à elles seules avaient fait l'objet de 42 tentatives FIMI russes documentées par l'EEAS.
+Le **cycle électoral** est dense :
+
+- Le SEAE recense **540 incidents** FIMI en 2025, portés par environ 10 500 canaux. Premières cibles : Ukraine (112), France (107), Moldavie (94), Allemagne (71), États-Unis (51)[^eeas4].
+- En 2024, les élections européennes avaient à elles seules fait l'objet de 42 tentatives russes documentées par le SEAE.
+- En 2026, des opérations ont visé la Hongrie (avril), l'Arménie (juin) et les municipales françaises (mars).
+- La **présidentielle française** se tient les 18 avril et 2 mai 2027. VIGINUM anticipe une accentuation de la menace (Ch.26).
 
 Les **conflits armés** sont devenus des champs de bataille informationnels majeurs. Le conflit russo-ukrainien est le cas le plus documenté de guerre informationnelle moderne, combinant propagande militaire, désinformation massive, contre-narratif stratégique et OSINT citoyenne à une échelle sans précédent. Le conflit au Proche-Orient a ajouté une dimension supplémentaire avec une guerre des images multipartite et un fact-checking sous pression opérationnelle extrême.
 
-L'**effondrement de la confiance institutionnelle** amplifie la vulnérabilité. La défiance envers les médias, les gouvernements, les institutions scientifiques et les plateformes technologiques crée un vide que les opérations d'influence comblent. Le phénomène du « deep doubt » — un scepticisme généralisé où les citoyens ne parviennent plus à distinguer le vrai du faux — est lui-même une conséquence et un objectif des campagnes de manipulation. Le concept de « dividende du menteur » théorisé par des chercheurs de Yale illustre ce mécanisme : plus une société apprend à douter, plus il devient facile pour un menteur de nier des faits pourtant irréfutables.
+L'**effondrement de la confiance institutionnelle** amplifie la vulnérabilité. La défiance envers les médias, les gouvernements, les institutions scientifiques et les plateformes crée un vide que les opérations d'influence comblent. Deux notions à distinguer :
+
+- **Deep doubt** : scepticisme généralisé, où l'on ne croit plus rien parce que tout peut être faux. C'est à la fois une conséquence et un objectif des campagnes.
+- **Dividende du menteur** (*liar's dividend*) : le bénéfice qu'un menteur tire de ce doute en niant un fait réel. Concept des juristes Robert Chesney et Danielle Citron (2019). Testé sur plus de 15 000 Américains, l'effet existe pour un scandale rapporté par **écrit**, et presque pas quand il existe une **vidéo**[^liar].
 
 ## 1.5 Articulation avec la bibliothèque
 
@@ -65,5 +119,16 @@ Le cours **APT** traite des groupes de menace persistante avancée, dont certain
 
 > **🔵 BROUILLARD — Épisode 1**
 > Élise Renaud reçoit un signalement automatique un lundi matin : le système de monitoring a détecté 47 comptes X créés en moins de 72 heures, partageant les mêmes URLs vers trois sites web se présentant comme des médias d'actualité alternative en français. Les noms de domaine sont enregistrés depuis moins de deux semaines. Les comptes ont des biographies construites, des photos de profil variées, et ont commencé à publier du contenu non politique avant de pivoter vers des narratifs polarisants sur l'immigration et la politique étrangère européenne. Premier réflexe d'Élise : s'agit-il d'un faux positif — une campagne marketing mal calibrée, un réseau de spam commercial — ou des signaux précurseurs d'une opération coordonnée ? Elle ouvre une fiche de triage et lance les premières vérifications : ancienneté des comptes, cohérence des photos de profil, analyse des URLs partagées, horaires de publication.
+
+[^psyop]: [Changing the Term Military Information Support Operations Back to Psychological Operations](https://media.defense.gov/2025/Dec/08/2003839440/-1/-1/0/CHANGING-THE-TERM-MILITARY-INFORMATION-SUPPORT-OPERATIONS-BACK-TO-PSYCHOLOGICAL-OPERATIONS.PDF), mémorandum du 2 décembre 2025.
+[^strat]: SGDSN, *Stratégie nationale de lutte contre les manipulations de l'information 2026-2030*, février 2026. Présentation dans le [rapport du Sénat n° 881](https://www.senat.fr/rap/r25-881/r25-881.pdf), juillet 2026.
+[^pr27]: VIGINUM, [Élection présidentielle 2027 : guide de sensibilisation](https://www.sgdsn.gouv.fr/files/files/viginum/Publications/VIGINUM_Guide_Sensibilisation_PR27.pdf), novembre 2026.
+[^aud]: Assemblée nationale, [audition du SGDSN et de VIGINUM](https://www.assemblee-nationale.fr/dyn/17/comptes-rendus/cion_afetr/l17cion_afetr2526058_compte-rendu.pdf), 28 avril 2026.
+[^eeas4]: SEAE, [4th EEAS Annual Report on Foreign Information Manipulation and Interference Threats](https://www.eeas.europa.eu/eeas/4th-eeas-annual-report-foreign-information-manipulation-and-interference-threats_en), mars 2026.
+[^abcde]: James Pamment, [The EU's Role in Fighting Disinformation: Crafting a Disinformation Framework](https://carnegieendowment.org/research/2020/09/the-eus-role-in-fighting-disinformation-crafting-a-disinformation-framework), Carnegie Endowment, septembre 2020.
+[^killchain]: Ben Nimmo et Eric Hutchins, [Phase-based Tactical Analysis of Online Operations](https://carnegieendowment.org/research/2023/03/phase-based-tactical-analysis-of-online-operations), Carnegie Endowment, mars 2023.
+[^vigia]: VIGINUM, *Défis et opportunités de l'intelligence artificielle dans la lutte contre les manipulations de l'information*, 7 février 2025 ([liste des publications](https://www.sgdsn.gouv.fr/viginum/publications)).
+[^metah2]: Meta, [Adversarial Threat Report, second semestre 2026](https://transparency.meta.com/sr/H2-2026-adversarial-threat-report/), août 2026.
+[^liar]: Schiff, Schiff et Bueno, [The Liar's Dividend: Can Politicians Claim Misinformation to Evade Accountability?](https://www.cambridge.org/core/journals/american-political-science-review/article/liars-dividend-can-politicians-claim-misinformation-to-evade-accountability/687FEE54DBD7ED0C96D72B26606AA073), *American Political Science Review*, février 2024.
 
 ---

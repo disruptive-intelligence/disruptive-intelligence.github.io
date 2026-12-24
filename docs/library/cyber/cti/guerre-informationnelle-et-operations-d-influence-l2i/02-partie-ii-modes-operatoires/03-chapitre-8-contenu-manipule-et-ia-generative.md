@@ -13,23 +13,38 @@ up:
 
 Le contenu manipulé recouvre trois catégories distinctes qui ne posent pas les mêmes problèmes de détection.
 
-Le **contenu fabriqué** est créé de toutes pièces : articles inventés présentés comme des reportages, faux documents officiels, deepfakes vidéo ou audio, sites web entiers imitant des médias existants. L'opération Doppelgänger/RRN illustre cette catégorie à grande échelle — des centaines de clones de sites médiatiques (Le Monde, Der Spiegel, The Guardian) avec des articles fabriqués qui modifient subtilement le contenu original pour y injecter des narratifs pro-russes.
+Le **contenu fabriqué** est créé de toutes pièces : reportages inventés, faux documents officiels, deepfakes, sites entiers. Deux familles de faux sites :
+
+- **Clone** (*typosquatting*) : copie de la charte d'un vrai média sur une adresse voisine. C'est Doppelgänger, avec *Le Monde*, *Der Spiegel* ou *The Guardian*. L'article est **inventé**, la mise en page et les liens autour sont vrais.
+- **Faux média local** : titre inventé mais plausible, rempli d'articles réécrits par IA pour noyer quelques faux. C'est CopyCop.
 
 Le **contenu manipulé** est un contenu réel qui a été modifié : images retouchées, vidéos montées pour modifier le sens, citations tronquées ou sorties de leur contexte, données statistiques présentées avec des échelles trompeuses. Cette catégorie est plus difficile à détecter car elle s'appuie sur un substrat réel — la modification est souvent subtile et nécessite une comparaison avec l'original.
 
 Le **contenu détourné** est un contenu authentique, non modifié, mais placé dans un contexte faux. Une photographie réelle d'un événement ancien présentée comme illustrant un événement récent, un document officiel réel cité dans un contexte qui en altère le sens, une statistique réelle interprétée de manière trompeuse. C'est la forme la plus difficile à qualifier car le contenu lui-même n'est pas faux — c'est l'usage qui est manipulateur.
 
-## 8.2 Deepfakes vidéo : état de l'art 2025-2026
+## 8.2 Deepfakes vidéo : état de l'art fin 2026
 
-La technologie de deepfake vidéo a franchi plusieurs seuils de qualité depuis 2022. Les modèles actuels produisent des vidéos suffisamment réalistes pour être crédibles en première analyse, particulièrement en basse résolution et dans des conditions de visionnage rapide (format court, écran de smartphone). La démocratisation des outils — Stable Video Diffusion, DeepFaceLab, outils commerciaux comme Synthesia — rend la technologie accessible à des acteurs disposant de moyens modestes.
+Le seuil de crédibilité est franchi pour les formats courts, vus sur téléphone. Trois familles à distinguer :
 
-Dans le domaine des opérations d'influence, l'usage documenté des deepfakes vidéo reste à ce stade relativement limité en nombre mais significatif en impact. Le deepfake de Volodymyr Zelensky appelant les soldats ukrainiens à déposer les armes (mars 2022) a été un moment de cristallisation — techniquement grossier mais démontrant le potentiel de déstabilisation. Storm-1516 utilise des deepfakes vidéo pour crédibiliser de faux témoignages, comme le cas Matthew Metro/Walz décrit au Ch.6.
+- **Échange ou réanimation de visage** : on plaque un visage ou on fait parler une personne à partir d'une vraie vidéo. Reste la méthode la plus crédible pour imiter quelqu'un de connu.
+- **Génération complète** à partir d'un texte, avec son synchronisé (modèles comme Veo, Sora ou Kling, et leurs équivalents ouverts). Reste reconnaissable sur la durée, les mains, les foules et la physique des objets.
+- **Avatar parlant** : un présentateur fictif lit un script dans n'importe quelle langue. Peu coûteux, très utilisé pour de faux journaux télévisés.
+
+Meta constate en 2026 que la vidéo générée sert désormais autant aux acteurs étatiques qu'aux prestataires, avec des personnages **cohérents d'une vidéo à l'autre**[^metah2-5].
+
+Dans les opérations d'influence :
+
+- **Mars 2022** : faux Volodymyr Zelensky appelant à déposer les armes. Grossier, démenti en quelques minutes, parce que l'Ukraine avait **prévenu à l'avance** qu'un tel faux viendrait.
+- **Depuis 2023** : Storm-1516 mélange de vrais **acteurs payés** et des visages générés pour ses faux témoins.
+- **2025-2026** : Matriochka reprend la voix et le logo de vrais médias pour leur faire dire autre chose. Pendant les municipales françaises, sept opérations ont usurpé notamment *20 Minutes*, BFM TV, RTL, *Le Monde* et Euronews[^muni-2].
+
+> **Le plus courant n'est pas le deepfake de dirigeant**, mais la fausse vidéo de presse : images d'archives réelles, voix synthétique, habillage volé. On la démonte en cherchant l'original **chez le média**, pas en analysant les pixels.
 
 La recherche de VIGINUM souligne une nuance importante : des contenus manipulés de faible sophistication (*cheapfakes* — montages simples, décontextualisation, légendes trompeuses) peuvent être aussi nuisibles que des deepfakes sophistiqués. Le coût de production d'un cheapfake est quasi nul, sa diffusion est identique, et son impact émotionnel peut être supérieur car il repose sur des images réelles (et donc plus crédibles) décontextualisées.
 
 ## 8.3 Deepfakes audio et voice cloning
 
-Le clonage vocal est probablement la menace technique la plus sous-estimée. La qualité des synthèses vocales actuelles est remarquable — quelques secondes d'échantillon audio suffisent pour produire une voix synthétique difficile à distinguer de l'originale. L'usage dans le domaine politique est documenté : Storm-1516 a diffusé en août 2024 un enregistrement audio présenté comme un appel entre Barack Obama et David Axelrod, incluant trois fichiers audio probablement générés artificiellement.
+Le clonage vocal est probablement la menace technique la plus sous-estimée. Quelques secondes d'échantillon suffisent pour produire une voix difficile à distinguer de l'originale. Les usages politiques sont documentés : faux appels de Joe Biden aux électeurs du New Hampshire (janvier 2024), faux enregistrement d'un chef de parti slovaque deux jours avant le scrutin (septembre 2023). Storm-1516 a diffusé en août 2024 un enregistrement audio présenté comme un appel entre Barack Obama et David Axelrod, incluant trois fichiers audio probablement générés artificiellement.
 
 L'analyse spectrale permet de détecter certains artefacts de synthèse vocale, mais les détecteurs automatiques restent incertains — le rapport VIGINUM sur Storm-1516 illustre cette difficulté avec un cas où l'analyse humaine experte a identifié des artefacts spectraux confirmant la synthèse, mais le détecteur automatique donnait un résultat « incertain ».
 
@@ -37,9 +52,14 @@ Le deepfake audio est particulièrement dangereux dans les opérations d'influen
 
 ## 8.4 Textes AI-generated : production de masse
 
-L'utilisation de LLM pour la production de masse de contenus textuels est documentée dans plusieurs opérations. Le réseau CopyCop, opéré par John Mark Dougan dans le cadre de Storm-1516, utilise des outils d'IA générative pour reformuler automatiquement des articles et les publier sur un réseau de faux sites d'information. VIGINUM a noté une « montée en compétences des opérateurs » et une amélioration de leurs procédures de sécurité opérationnelle, potentiellement avec l'appui technique du Centre d'expertise géopolitique et du GRU.
+Le réseau **CopyCop**, animé par John Mark Dougan, ancien policier américain installé à Moscou, est le cas le mieux décrit :
 
-L'IA permet trois usages distincts en production textuelle : la **génération** de contenus originaux à partir de consignes (articles, commentaires, posts), la **traduction** idiomatique permettant de cibler des audiences multilingues avec un coût marginal quasi nul, et la **reformulation** permettant de produire des milliers de variantes d'un même message pour contourner la détection de duplications. Le rapport VIGINUM sur l'IA et la menace informationnelle souligne que ces capacités pourraient rendre obsolètes des techniques de détection comme la détection de copy-pasta, en les remplaçant par des reformulations plus complexes à identifier.
+- Réécriture automatique d'articles de presse avec une consigne d'orientation, puis publication sur des centaines de faux sites locaux.
+- Passage probable, en 2025, de services commerciaux à des modèles **ouverts et hébergés par l'opérateur** (variantes non censurées de Llama 3). Conséquence : plus aucun fournisseur ne peut bannir le compte[^copycop].
+- Appui du Centre d'expertise géopolitique et du GRU selon Recorded Future et le Trésor américain. L'intéressé conteste. L'UE l'a sanctionné en décembre 2025.
+- En France, plus de 100 domaines en `.fr` imitant la presse locale ont été enregistrés à partir de février 2025 ; l'Afnic en a suspendu la plupart, faute d'identité vérifiable du titulaire[^muni-2].
+
+L'IA permet trois usages distincts en production textuelle : la **génération** de contenus originaux à partir de consignes (articles, commentaires, posts), la **traduction** idiomatique permettant de cibler des audiences multilingues avec un coût marginal quasi nul, et la **reformulation** permettant de produire des milliers de variantes d'un même message pour contourner la détection de duplications. La reformulation rend peu à peu obsolète la recherche de copier-coller. Il faut comparer le **sens** (plongements sémantiques), ce que fait l'outil D3lta de VIGINUM (Ch.14).
 
 ## 8.5 Images AI-generated
 
@@ -49,14 +69,31 @@ La transition des GANs vers les modèles de diffusion (Midjourney, DALL-E, Stabl
 
 ## 8.6 Détection : état des lieux et principes
 
-La détection de contenu synthétique en 2025-2026 repose sur un paysage d'outils en évolution rapide mais aux performances variables.
+**Ce que valent les outils, fin 2026 :**
 
-**Détecteurs de texte AI-generated** (GPTZero, Originality.ai, Binocular et al.) ont des performances médiocres sur les textes courts, une forte sensibilité aux paraphrases, des taux de faux positifs significatifs, et ne constituent en aucun cas un verdict autonome. Le rapport VIGINUM souligne que la méthode Binocular, qui mesure la probabilité qu'un texte ait été écrit par un humain, s'appuie elle-même sur des LLM.
+**Détecteurs de texte** (GPTZero, Originality.ai, méthode Binoculars) :
 
-**Détecteurs d'images et de vidéo** utilisent des approches variées : analyse de métadonnées, Error Level Analysis (ELA), détection d'artefacts statistiques, classificateurs entraînés. Leur fiabilité varie considérablement selon le modèle générateur et la post-production appliquée au contenu.
+- médiocres sur les textes courts, donc sur les réseaux sociaux ;
+- trompés par une simple reformulation ;
+- faux positifs plus fréquents sur les textes de personnes qui n'écrivent pas dans leur langue maternelle.
 
-**Provenance et watermarking.** Le standard C2PA (*Content Credentials*), porté par Microsoft, Adobe et la BBC, vise à intégrer des métadonnées de provenance vérifiables dans les contenus numériques. Le concept est prometteur mais son adoption reste limitée et il ne résout pas le problème des contenus existants ou produits hors écosystème C2PA. L'AI Act européen prévoit des obligations de marquage des contenus générés par IA, mais la mise en œuvre effective est encore à venir.
+Ne jamais accuser quelqu'un sur cette seule base.
+
+**Détecteurs d'images et de vidéo** : leur score dépend du modèle générateur et de la compression. Un classificateur entraîné sur les générateurs de 2024 peut rater ceux de 2026. L'analyse du niveau d'erreur (ELA) réagit à toute recompression : elle donne beaucoup de faux positifs sur des images déjà passées par un réseau social.
+
+**Provenance et tatouage** répondent à la question inverse : non pas « est-ce faux ? » mais « d'où cela vient-il ? ».
+
+- **C2PA / Content Credentials** : métadonnées signées qui décrivent l'origine et les modifications. Portées par Adobe, Microsoft, la BBC et des fabricants d'appareils. Limites : beaucoup de plateformes les effacent à l'envoi, et une capture d'écran les supprime.
+- **Tatouage invisible** (SynthID chez Google) : inséré dans le contenu lui-même, il résiste mieux à la compression, mais seul son éditeur sait bien le lire.
+- **Obligation légale** : le règlement européen sur l'IA impose un marquage lisible par une machine depuis le 2 août 2026, et depuis le 2 décembre 2026 pour les systèmes plus anciens[^aiact-2].
+
+> **Lecture correcte.** Un marqueur présent est une information forte. Un marqueur **absent ne prouve rien** : un opérateur hostile utilise un modèle ouvert ou retire la marque.
 
 **Principe fondamental.** La détection automatique est un signal exploratoire, jamais une preuve. La corroboration multi-méthode est obligatoire : un détecteur automatique produit une hypothèse qui doit être corroborée par l'analyse manuelle, la vérification contextuelle, l'analyse de la chaîne de diffusion et d'autres éléments convergents. Ce principe est un fil conducteur de l'ensemble du cours (voir aussi Ch.15 et le cours OSINT Mastery Ch.14).
+
+[^metah2-5]: Meta, [Adversarial Threat Report, second semestre 2026](https://transparency.meta.com/sr/H2-2026-adversarial-threat-report/), août 2026.
+[^muni-2]: VIGINUM et réseau de coordination et de protection des élections, [Ingérences numériques étrangères : élections municipales 2026](https://www.vie-publique.fr/files/rapport/pdf/303672.pdf), 11 juin 2026.
+[^copycop]: Recorded Future (Insikt Group), [CopyCop Deepens Its Playbook with New Websites and Targets](https://www.recordedfuture.com/research/copycop-deepens-its-playbook-with-new-websites-and-targets), septembre 2025.
+[^aiact-2]: [État des obligations du règlement sur l'IA après l'omnibus 2026/1744](https://www.actuia.com/en/news/ai-act-obligations-in-force-and-delays-under-omnibus-2026-1744/), ActuIA, 2026.
 
 ---
