@@ -31,6 +31,10 @@ L'**ACH** (Analysis of Competing Hypotheses) a été développée par **Richards
 - I : Incompatible.
 - N : Neutre.
 
+![Matrice ACH : quatre éléments croisés avec quatre hypothèses sur la secte Aum Shinrikyo](../../../../assets/osint-cours-complet-ach-tokyo.webp)
+
+*Une matrice remplie par la CIA, sur la secte Aum Shinrikyo. La dernière ligne est compatible avec tout : elle ne sert à rien pour trancher. Figure : CIA, [*A Tradecraft Primer*](https://www.cia.gov/resources/csi/static/Tradecraft-Primer-apr09.pdf), 2009 (recadrée).*
+
 **Étape 5.** Refine. Identifier évidences les plus discriminantes.
 
 **Le test qui compte : le pouvoir discriminant.** Un élément compatible avec **toutes** les hypothèses ne sert à rien, même s'il est spectaculaire. Demandez-vous pour chaque ligne : « si l'hypothèse était fausse, verrais-je quand même cet élément ? » Si oui, retirez-le de votre conclusion.

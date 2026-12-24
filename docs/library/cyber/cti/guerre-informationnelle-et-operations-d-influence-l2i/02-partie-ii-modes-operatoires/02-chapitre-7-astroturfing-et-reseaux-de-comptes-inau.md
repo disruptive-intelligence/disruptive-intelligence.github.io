@@ -37,6 +37,10 @@ L'amplification est le mécanisme par lequel un contenu initialement diffusé pa
 
 La **coordination temporelle** est le marqueur comportemental le plus caractéristique : les comptes publient ou partagent le même contenu dans des fenêtres temporelles serrées. VIGINUM l'a relevé dans les opérations liées au Baku Initiative Group.
 
+![Dix comptes publient presque la même phrase à quelques minutes d’intervalle](../../../../assets/guerre-informationnelle-et-operations-d-influence-l2i-bots-meme-message.webp)
+
+*Dix comptes, une seule phrase, trois minutes : la coordination saute aux yeux (Twitter, novembre 2016). Image : Mikko Paananen, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Twitter_bots_2016-11-13.png), domaine public.*
+
 Il n'existe pas de seuil universel : une alerte de presse, un match ou une consigne militante produisent aussi des pics. Comparer toujours à un **échantillon témoin** pris sur un sujet voisin, à la même heure.
 
 Le **hashtag hijacking** consiste à s'emparer d'un hashtag existant (populaire ou lié à un événement en cours) pour y injecter du contenu manipulé, ou à créer un hashtag dédié et le propulser dans les tendances par la coordination de comptes inauthentiques.

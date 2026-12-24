@@ -65,6 +65,10 @@ L'IA permet trois usages distincts en production textuelle : la **génération**
 
 Les générateurs d'images IA sont utilisés à deux niveaux dans les opérations d'influence : la création de photos de profil pour les faux comptes (usage massif, documenté dans pratiquement toutes les opérations récentes) et la création de fausses scènes ou de faux documents (usage plus ciblé mais en croissance).
 
+![Image générée par IA montrant les lettres Hollywood entourées de flammes](../../../../assets/guerre-informationnelle-et-operations-d-influence-l2i-faux-incendie-hollywood.webp)
+
+*Une fausse image, générée par IA pendant les incendies de Los Angeles en janvier 2025. Les lettres n’ont jamais brûlé. Image : auteur inconnu, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AI-generated_deepfake_hoax_image_of_the_Hollywood_sign_during_the_2025_California_wildfires.jpg), domaine public.*
+
 La transition des GANs vers les modèles de diffusion (Midjourney, DALL-E, Stable Diffusion) a amélioré la qualité des images générées et réduit les artefacts caractéristiques qui facilitaient la détection. VIGINUM a développé en interne des capacités de détection d'images « probablement artificielles » mais insiste sur le fait que cette détection produit des signaux, pas des certitudes.
 
 ## 8.6 Détection : état des lieux et principes

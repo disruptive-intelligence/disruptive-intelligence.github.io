@@ -42,6 +42,10 @@ Un marché dark web typique présente une interface familière. Comparable à Am
 
 **AlphaBay (2014-2017)** — plus grand marché de l'histoire au moment de sa saisie (Ch.2).
 
+![Page de saisie d’AlphaBay, avec les logos des polices participantes](../../../../assets/dark-web-alphabay-saisie.webp)
+
+*La page de saisie d’AlphaBay, juillet 2017. Image : ministère américain de la Justice, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AlphaBay_shutdown_notice.png), domaine public.*
+
 **Hansa (2013-2017)** — « capté » par la police néerlandaise pendant près d'un mois en 2017, à cheval sur la saisie d'AlphaBay.
 
 **Dream Market (2013-2019)** — longue durée de vie, fermeture volontaire des opérateurs avril 2019.

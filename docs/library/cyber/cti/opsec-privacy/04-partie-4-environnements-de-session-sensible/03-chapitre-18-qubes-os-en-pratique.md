@@ -21,6 +21,10 @@ Trois qubes système :
 - **sys-firewall** : entre sys-net et les app qubes, applique des règles de pare-feu.
 - **sys-usb** : isole les périphériques USB. Aucun USB ne touche dom0.
 
+![Trois machines virtuelles, travail, achats et divers, isolées par l’hyperviseur et réunies sur un même bureau](../../../../assets/opsec-privacy-qubes-domaines.webp)
+
+*Le principe de Qubes : chaque activité dans sa machine virtuelle, une couleur par niveau de confiance, un seul bureau. Image : Brunogabuzomeu, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Qubes_security_domains.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
 ## 18.2 Qubes critiques
 
 - **vault** : qube *offline* (aucune connexion réseau autorisée), stocke gestionnaire de mots de passe, clés GPG, secrets. Communication avec autres qubes via copier-coller contrôlé ou qrexec.

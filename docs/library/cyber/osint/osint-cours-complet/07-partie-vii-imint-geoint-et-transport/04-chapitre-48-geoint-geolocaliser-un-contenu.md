@@ -111,6 +111,10 @@ Pour une géolocalisation précise :
 
 Bellingcat a publié de nombreuses méthodologies. Par exemple, l'investigation du **MH17** (Bellingcat 2015-2018) a utilisé des dizaines de géolocalisations pour suivre le mouvement du convoi BUK russe en Ukraine.
 
+![Carte du trajet du vol MH17, d’Amsterdam jusqu’à la région de Donetsk](../../../../assets/osint-cours-complet-mh17-trajet.webp)
+
+*Le trajet du vol MH17, le 17 juillet 2014, jusqu’au dernier contact. Image : Geordie Bosanko et cmglee, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:MH17_map-en.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
 Méthode type : prendre des photos / vidéos publiées sur les réseaux sociaux par les habitants locaux, géolocaliser chacune, reconstituer l'itinéraire.
 
 ## 48.7 Sources d'images à géolocaliser

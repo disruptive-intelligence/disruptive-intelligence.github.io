@@ -22,6 +22,10 @@ Le navigateur exécute du code (JavaScript) reçu de tiers, dispose d’accès �
 - **Seule exception** : le niveau de sécurité, prévu pour être changé. Le changer, puis **redémarrer** le navigateur pour qu’il s’applique partout.
 - **« Nouvelle identité »** ferme les onglets, efface la session et change de circuits. **« Nouveau circuit pour ce site »** ne change que le chemin : le site te reconnaît toujours.
 
+![Alerte de Tor Browser : un site tente de lire une image canvas pour identifier l’ordinateur](../../../../assets/opsec-privacy-tor-browser-canvas.webp)
+
+*Tor Browser (ancienne version) bloque une prise d’empreinte : le site voulait identifier l’ordinateur par une image *canvas*. Image : Anne Onimous, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Typical_Tor_Browser_notification_of_a_canvas_read_attempt.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 **Usage** : navigation anonyme ponctuelle, accès aux services onion, accès à des sites depuis des comptes anonymes.
 
 ## 24.3 Mullvad Browser

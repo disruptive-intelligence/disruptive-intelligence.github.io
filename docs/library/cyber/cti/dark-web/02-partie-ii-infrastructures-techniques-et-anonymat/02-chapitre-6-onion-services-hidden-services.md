@@ -25,6 +25,10 @@ Un hidden service (aussi appelé **onion service**) est un service accessible un
 
 Cette architecture implique **six hops** (trois côté client + trois côté serveur) pour la communication — ce qui explique la lenteur relative des sites .onion.
 
+![Connexion à un service onion : trois relais côté client, trois côté serveur](../../../../assets/dark-web-service-onion.webp)
+
+*Vers un service onion, chaque côté apporte ses relais. Le trafic ne quitte jamais Tor : il n’y a pas de relais de sortie. Image : Tga.D, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tor_Onion_Service_Diagram.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 ## 6.2 Onion v3 : les adresses modernes
 
 Les adresses .onion historiques (« v2 ») étaient des hashs tronqués de 16 caractères, calculés avec SHA-1 et RSA 1024 bits. Cette génération, trop faible, a été **retirée** en 2021.

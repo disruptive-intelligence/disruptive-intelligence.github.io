@@ -74,6 +74,10 @@ Volt Typhoon est l’exemple le plus cité d’une APT reposant sur le LotL.
 - **Living off the Land quasi exclusif** : PowerShell, WMI, `net`, `ntdsutil`, `netsh`, `reg`, `wmic`, `certutil`, `wevtutil`.
 - **Mouvement latéral** : RDP avec credentials admin, WMI, SMB.
 
+![L’attaquant se connecte au pare-feu par VPN, puis aux serveurs par RDP, et ressort une archive](../../../../assets/apt-menaces-persistantes-avancees-volt-typhoon-exfiltration.webp)
+
+*Le chemin d’une exfiltration : VPN jusqu’au pare-feu, puis bureau à distance vers les serveurs. Chaque connexion, prise seule, semble légitime. Figure : CISA, NSA, FBI et partenaires, [avis AA24-038A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a), figure 3 (recadrée).*
+
 **Command and Control** :
 
 - **Routeurs SOHO compromis comme relais C2** : les opérateurs passent par des routeurs compromis, souvent dans la même région que la victime. Le trafic C2 semble donc provenir d’**IP résidentielles US légitimes** . L’adresse n’alerte donc pas ; le **compte utilisé depuis elle**, si.

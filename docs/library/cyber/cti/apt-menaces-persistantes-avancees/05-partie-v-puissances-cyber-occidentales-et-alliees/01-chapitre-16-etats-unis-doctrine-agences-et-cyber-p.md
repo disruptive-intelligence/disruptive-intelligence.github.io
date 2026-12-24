@@ -38,6 +38,10 @@ Les quatre piliers de l’appareil cyber américain sont : **USCYBERCOM** (comma
 
 La **National Security Agency** (NSA) est l’agence de renseignement d’origine électromagnétique des États-Unis. Elle collecte le SIGINT mondial et développe des capacités cyber offensives majeures.
 
+![Vue aérienne du siège de la NSA, deux grands immeubles de verre sombre entourés de parkings](../../../../assets/apt-menaces-persistantes-avancees-nsa-fort-meade.webp)
+
+*Le siège de la NSA, à Fort Meade (Maryland). Image : NSA, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:National_Security_Agency_headquarters,_Fort_Meade,_Maryland.jpg), domaine public.*
+
 **Tailored Access Operations (TAO)**, dont le nom a changé lors de réorganisations internes, est la branche historique de la NSA pour les opérations cyber offensives. TAO développait et déployait des outils d’intrusion pour la collecte de renseignement. Les capacités TAO ont été partiellement révélées par les fuites **Shadow Brokers** (2016-2017), qui ont publié des outils internes dont **EternalBlue** (exploit SMB utilisé ensuite par WannaCry et NotPetya), **DoublePulsar**, **Fuzzbunch**, et d’autres. Ces fuites ont été l’un des événements les plus graves de l’histoire du renseignement américain — des outils offensifs étatiques passés dans le domaine public ont été exploités massivement par des acteurs criminels et étatiques.
 
 **Cybersecurity Directorate** (depuis 2019) : le volet défensif public, avec le *Cybersecurity Collaboration Center* qui travaille avec l’industrie de défense. Selon The Record, l’agence remplace depuis septembre 2026 ses directions par cinq centres de mission (Chine, cybersécurité, IA, soutien aux opérations, renseignement mondial), sans confirmation officielle du détail.

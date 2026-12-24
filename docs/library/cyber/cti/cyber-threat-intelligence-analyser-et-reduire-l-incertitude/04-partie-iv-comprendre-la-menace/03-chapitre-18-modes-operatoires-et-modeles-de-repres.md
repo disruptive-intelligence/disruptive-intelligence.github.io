@@ -66,6 +66,10 @@ Deux autres modèles courants, avec leur domaine d'utilité propre.
 | **Modèle du diamant** (*Diamond Model*, 2013) | Quatre sommets — adversaire, infrastructure, capacité, victime — et leurs relations | **Pivoter** : d'un sommet connu vers les autres · relier des incidents | Ne dit rien de la chronologie |
 | **Référentiel de techniques** (ATT&CK) | Un catalogue structuré de comportements | Décrire, mesurer, comparer | Volumineux, et sans hiérarchie de gravité |
 
+![Les sept phases de la chaîne d’attaque, de la reconnaissance aux actions sur l’objectif](../../../../assets/cyber-threat-intelligence-analyser-et-reduire-l-incertitude-kill-chain.webp)
+
+*Les sept phases de la chaîne d’attaque. Couper une seule phase suffit à interrompre l’intrusion. Image : commission du Commerce du Sénat américain, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intrusion_Kill_Chain_-_v2.png), domaine public.*
+
 **La règle de choix**, qui évite l'essentiel des débats stériles :
 
 > **La chaîne pour expliquer. Le diamant pour relier. Le référentiel pour mesurer.**

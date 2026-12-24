@@ -29,6 +29,10 @@ Le cycle HUMINT suit une progression méthodique en cinq phases, plus une sixiè
 
 **La gestion (handling).** C'est la maintenance de la relation et de la sécurité opérationnelle : canaux de communication sécurisés, rendez-vous discrets, rémunération, soutien psychologique, gestion des crises (si la source est soupçonnée). La gestion est souvent la phase la plus longue et la plus délicate du cycle HUMINT.
 
+![Passerelle dans un parc boisé en hiver](../../../../assets/humint-social-engineering-ellis-boite-morte.webp)
+
+*La gestion évite souvent le contact direct. Sous cette passerelle de Virginie, le site « Ellis », Robert Hanssen (FBI) déposait des documents pour les Russes. Il y a été arrêté en février 2001. Image : FBI, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ellis_dead_drop.jpg), domaine public.*
+
 **La fin de la relation (termination).** Toute source finit par perdre son accès, son utilité ou sa fiabilité. Le service interrompt alors le contact en réduisant le risque pour elle et pour lui. Une rupture mal gérée produit une source aigrie qui parle.
 
 Tout au long du cycle, le renseignement recueilli est évalué sur deux axes séparés : la fiabilité de la source et la crédibilité de l'information (code de l'Amirauté, A à F et 1 à 6, détaillé dans le cours CTI). Une source sûre peut se tromper, et une source douteuse dire vrai.
@@ -36,6 +40,10 @@ Tout au long du cycle, le renseignement recueilli est évalué sur deux axes sé
 ## 3.3 Les services de renseignement et l'élicitation d'entreprise
 
 Les services de renseignement étrangers ciblent activement les employés des entreprises stratégiques et des administrations. Ce n'est pas une menace théorique : la DGSI publie régulièrement des alertes sur les tentatives d'ingérence économique visant les entreprises françaises dans les secteurs de la défense, de l'aéronautique, de l'énergie, des télécommunications et de la recherche.
+
+![Pièce d’un dollar ouverte en deux, creuse à l’intérieur](../../../../assets/humint-social-engineering-dollar-creux.webp)
+
+*Une fausse pièce d’un dollar, creuse, pour cacher un message ou un film (musée de la CIA). Image : CIA, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hollow_dollar.jpg), domaine public.*
 
 Les vecteurs de contact les plus fréquents sont les salons professionnels internationaux (où les cibles sont accessibles, ouvertes au networking et éloignées de leur cadre de sécurité habituel), les plateformes professionnelles en ligne (LinkedIn est devenu le terrain de chasse principal pour le repérage et le contact initial), les invitations à des séminaires académiques ou professionnels dans certains pays, et les approches par des « journalistes », « consultants » ou « recruteurs » dont l'identité est difficile à vérifier.
 

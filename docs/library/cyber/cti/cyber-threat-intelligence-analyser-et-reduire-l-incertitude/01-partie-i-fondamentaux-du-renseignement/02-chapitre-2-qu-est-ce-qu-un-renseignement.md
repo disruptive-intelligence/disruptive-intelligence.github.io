@@ -94,6 +94,10 @@ La colonne « vérifiable » du tableau précédent contient l'enseignement cent
 
 > **À mesure qu'on progresse vers le renseignement, on gagne en utilité et on perd en vérifiabilité.**
 
+![Entonnoir : de l’environnement aux données, puis à l’information et au renseignement](../../../../assets/cyber-threat-intelligence-analyser-et-reduire-l-incertitude-donnees-information-renseignement.webp)
+
+*Du terrain au renseignement : à chaque étape (collecte, traitement, analyse), le volume diminue et l’interprétation augmente. Image : état-major interarmées américain, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Relationship_of_data,_information_and_intelligence.png), domaine public.*
+
 C'est un échange, et il faut l'assumer. Une donnée est incontestable et inutile. Un jugement analytique est utile et contestable. Il n'existe pas d'objet qui soit les deux à la fois — et chercher à en produire un est l'origine de deux dérives symétriques :
 
 | Dérive | Manifestation | Conséquence |

@@ -13,6 +13,10 @@ up:
 
 Une adresse Bitcoin (ou Ethereum, ou toute autre cryptomonnaie) n'est pas une identité — c'est un nœud financier dans un réseau de flux. Un même acteur peut contrôler des centaines d'adresses, et une même adresse peut être utilisée successivement par plusieurs acteurs (dans le cas de wallets de services comme les exchanges ou les mixers).
 
+![Trois transactions Bitcoin chaînées par les clés publiques et les signatures](../../../../assets/cartographie-des-ecosystemes-cybercriminels-transaction-bitcoin.webp)
+
+*Chaque transaction signe la précédente : l’historique complet est public, et c’est ce qui rend le suivi possible. Image : Graingert, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitcoin_Transaction_Visual.svg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr).*
+
 Le **clustering** est la technique fondamentale de l'analyse blockchain. L'heuristique la plus courante pour Bitcoin est le Common Input Ownership (CIO) : si deux adresses sont utilisées comme inputs dans une même transaction, elles sont probablement contrôlées par la même entité (parce qu'il faut détenir les clés privées de toutes les inputs pour signer la transaction). Cette heuristique permet de regrouper des dizaines ou des centaines d'adresses en « clusters » représentant une seule entité.
 
 Les limites du clustering sont réelles. L'heuristique CIO échoue quand les transactions utilisent des techniques de privacy (CoinJoin, PayJoin) qui mélangent les inputs de plusieurs utilisateurs. Elle peut aussi produire des faux positifs quand un service (exchange, mixer) utilise des inputs de plusieurs clients dans une même transaction. Les clusters ne sont pas des certitudes — ils sont des estimations probabilistes.

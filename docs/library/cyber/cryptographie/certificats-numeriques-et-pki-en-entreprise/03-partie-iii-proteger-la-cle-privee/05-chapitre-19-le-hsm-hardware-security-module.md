@@ -20,6 +20,14 @@ Il protège notamment :
 
 Il peut prendre la forme d'un boîtier réseau, d'une carte PCIe, d'une clé USB spécialisée ou d'un service dans le cloud. Les produits du marché : Thales Luna, Entrust nShield, Utimaco.
 
+![Boîtier noir au format rack](../../../../assets/certificats-numeriques-et-pki-en-entreprise-hsm-reseau.webp)
+
+*Un HSM réseau, le Luna SA : il se monte en baie et sert plusieurs serveurs. Image : HelmSE1, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Luna_SA_Hardware_Security_Module.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
+![Carte PCIe nCipher nShield F3](../../../../assets/certificats-numeriques-et-pki-en-entreprise-hsm-pcie.webp)
+
+*Un HSM en carte PCIe, le nShield F3 : il ne sert que la machine où il est installé. Image : Alexander Klink, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NCipher_nShield_F3_Hardware_Security_Module.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.fr).*
+
 Ce qui distingue un HSM :
 
 - **certification** : FIPS 140-3 (États-Unis), Critères communs ou qualification ANSSI. Les certificats **FIPS 140-2** sont tous passés en liste « historique » en septembre 2026 : ils restent tolérés pour l'existant, mais un nouvel achat doit viser 140-3 ;[^fips]

@@ -18,6 +18,10 @@ Le **TPM** (module de plateforme de confiance) est un composant cryptographique 
 - **firmware** : implémenté dans l'environnement sécurisé du processeur (Intel PTT, AMD fTPM) ;
 - **virtuel** : fourni par l'hyperviseur à une machine virtuelle (vTPM).
 
+![Puce TPM Infineon soudée sur la carte mère d’un ordinateur portable](../../../../assets/certificats-numeriques-et-pki-en-entreprise-tpm-infineon.webp)
+
+*Un TPM discret : une puce Infineon soudée sur la carte mère d’un portable Lenovo. Image : Raimond Spekking, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Lenovo_N20_Chrome_-_motherboard_-_Infineon_SLB9655TT12-49890.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 La version actuelle est **TPM 2.0**, exigée par Windows 11.
 
 Le TPM permet de générer, protéger et utiliser des clés cryptographiques. Imagine un coffre-fort intégré dans le PC : tu peux demander au coffre d'effectuer une opération cryptographique **sans qu'il te remette jamais la clé**. La clé privée est utilisée à l'intérieur de la frontière de sécurité du TPM ; l'application reçoit seulement le résultat (la signature, le déchiffrement).

@@ -95,6 +95,10 @@ Le programme européen **Copernicus** diffuse gratuitement les images **Sentinel
 
 **Surveillance industrielle.** Évolution d'un site (cas Iran nuclear : suivi sites enrichissement).
 
+![Trois images satellite du même désert en 2016, 2018 et 2020 : des centrales solaires apparaissent](../../../../assets/osint-cours-complet-bhadla-sentinel2.webp)
+
+*Suivre un chantier avec Sentinel-2 : les centrales solaires de Bhadla, en Inde, en 2016, 2018 et 2020. Trois images gratuites suffisent. Image : Solargis, données Copernicus Sentinel-2, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PV_power_plants_cluster_Bhadla_%28India%29_develpment_2016_2018_2020.png), réutilisation libre avec mention de l’auteur.*
+
 **Documentation crimes de guerre.** Identification de bombardements, mouvements de population.
 
 **Environnement.** Déforestation, pollutions, exploitations illégales.

@@ -37,6 +37,10 @@ Le modèle MICE (Money, Ideology, Coercion, Ego) est le cadre classique du rense
 
 **Money.** La motivation financière reste un levier puissant, particulièrement pour les individus qui perçoivent un décalage entre leur contribution et leur rémunération, ou qui traversent des difficultés financières. Les « consultations rémunérées » proposées par de faux cabinets de conseil sont un vecteur classique.
 
+![Boîte aux lettres bleue sur un trottoir de Washington](../../../../assets/humint-social-engineering-ames-boite-aux-lettres.webp)
+
+*L’argent, cas d’école : Aldrich Ames, officier de la CIA, a vendu ses sources à Moscou. Une marque à la craie sur une boîte aux lettres comme celle-ci demandait un rendez-vous. Image : dbking, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Aldrich_Ames_mailbox.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.fr).*
+
 **Ideology.** L'adhésion à une cause — politique, environnementale, religieuse, nationaliste — peut motiver la divulgation d'informations. Ce levier est moins fréquent en contexte d'entreprise qu'en contexte étatique, mais il existe (lanceurs d'alerte convaincus de servir l'intérêt public, employés politisés ciblés par des acteurs étrangers partageant apparemment les mêmes convictions).
 
 **Coercion.** Le chantage, la compromission (kompromat) et les menaces constituent le levier le plus risqué et le moins stable — une source recrutée par la coercition est une source hostile qui cherchera à se libérer. En contexte de red team, ce levier est formellement interdit.

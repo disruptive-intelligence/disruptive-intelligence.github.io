@@ -25,6 +25,10 @@ Un **hash** est une empreinte de taille fixe calculée à partir de données de 
 
 Pour un certificat, la collision suffit à tricher : un attaquant fait signer un document anodin par l'autorité, puis recopie la signature sur un second document de même empreinte. C'est pour cela que SHA-1 est interdit dans les signatures de certificats, même si personne ne sait « inverser » SHA-1.
 
+![Cinq textes presque identiques donnent cinq empreintes sans rapport](../../../../assets/certificats-numeriques-et-pki-en-entreprise-fonction-hachage.webp)
+
+*L’effet avalanche : une lettre change, toute l’empreinte change. Sa longueur, elle, ne varie pas. Image : Jorge Stolfi, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cryptographic_Hash_Function.svg), domaine public.*
+
 Exemple réel, en SHA-256 : un seul chiffre change, et l'empreinte n'a plus rien à voir.
 
 ```text
@@ -69,6 +73,10 @@ flowchart LR
 5. Il vérifie la signature avec la clé publique contenue dans le certificat.
 6. Si les deux correspondent, le document n'a pas été modifié et il a bien été signé avec la clé privée associée au certificat.
 
+![Alice signe avec sa clé privée, Bob vérifie avec la clé publique d’Alice](../../../../assets/certificats-numeriques-et-pki-en-entreprise-signature-cle-privee.webp)
+
+*Alice signe avec sa clé privée ; tous ceux qui ont sa clé publique peuvent vérifier. Image : FlippyFlink, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Private_key_signing.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 Il reste ensuite à vérifier que le **certificat** lui-même est digne de confiance (chapitre 26) : une signature mathématiquement correcte faite avec un certificat autosigné par un inconnu ne prouve rien.
 
 Un certificat est lui-même un document signé : l'autorité de certification signe l'empreinte de son contenu avec **sa** clé privée. C'est exactement le même mécanisme.
@@ -86,6 +94,10 @@ Un certificat est lui-même un document signé : l'autorité de certification si
 | Exemples | AES, ChaCha20 | RSA, ECDSA, ECDH, Ed25519 |
 | Vitesse | Très rapide | Lent (de l'ordre de mille fois plus) |
 | Difficulté | Partager la clé secrète sans qu'elle soit interceptée | Prouver à qui appartient la clé publique (d'où le certificat) |
+
+![Bob chiffre avec la clé publique d’Alice, Alice déchiffre avec sa clé privée](../../../../assets/certificats-numeriques-et-pki-en-entreprise-chiffrement-cle-publique.webp)
+
+*Le chiffrement asymétrique. Les rôles sont inversés par rapport à la signature : on chiffre avec la clé publique, on déchiffre avec la clé privée. Image : Davidgothberg, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Public_key_encryption.svg), domaine public.*
 
 En pratique, on combine les deux : la cryptographie asymétrique met en place une **clé symétrique** aléatoire, qui chiffre ensuite les données. La façon de faire dépend du contexte :
 

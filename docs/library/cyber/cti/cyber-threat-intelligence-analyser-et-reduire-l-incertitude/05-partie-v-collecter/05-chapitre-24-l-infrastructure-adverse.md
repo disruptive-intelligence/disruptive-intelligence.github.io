@@ -94,6 +94,10 @@ Trois évolutions affaiblissent l'adresse IP comme indicateur :
 | Le rendement décroît vite | La majorité de la valeur d'un indicateur est consommée dans ses premiers jours |
 | **Les faux positifs s'accumulent** | Adresses réattribuées, hébergement mutualisé, services légitimes compromis puis nettoyés |
 
+![Fast flux : un nom de domaine change d’adresse IP toutes les cinq minutes grâce à un botnet](../../../../assets/cyber-threat-intelligence-analyser-et-reduire-l-incertitude-fast-flux-simple.webp)
+
+*L’infrastructure jetable poussée à l’extrême, le *fast flux* : le nom de domaine reste le même, mais son adresse IP change toutes les quelques minutes. Bloquer l’adresse ne sert à rien, il faut viser le domaine. Figure : NSA, CISA, FBI et partenaires, [avis *Fast Flux*](https://www.ic3.gov/CSA/2025/250403.pdf), avril 2025, figure 1 (recadrée).*
+
 ✅ **BONNE PRATIQUE (P0) — la date d'expiration**
 Tout indicateur d'infrastructure entre en blocage **avec une date de retrait**. Trente à quatre-vingt-dix jours selon le type, sauf réexamen explicite. Une liste de blocage sans mécanisme d'expiration devient, en dix-huit mois, une source majeure d'incidents pour les utilisateurs — et personne ne fait le lien.
 

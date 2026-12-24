@@ -53,6 +53,10 @@ Hors auto-enrollment, presque chaque certificat naît d'un **formulaire**. Ce do
 | Preuve de légitimité | Propriété du nom de domaine, accord du responsable de l'application | Éviter qu'un tiers obtienne un certificat pour un nom qui n'est pas le sien |
 | Date de mise en service et renouvellement | Échéance, automatisation possible (ACME) | Préparer le renouvellement avant l'expiration |
 
+![Neuf étapes entre le serveur, l’administrateur, l’autorité d’enregistrement et l’autorité de certification](../../../../assets/certificats-numeriques-et-pki-en-entreprise-demande-certificat.webp)
+
+*La demande en neuf étapes. La clé privée naît sur le serveur et n’en sort pas : seule la CSR circule. Figure : NIST, [SP 1800-16](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1800-16.pdf), figure 2-8 (recadrée).*
+
 ## Le circuit d'une demande
 
 ```mermaid

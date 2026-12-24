@@ -102,6 +102,10 @@ Ce chapitre approfondit le profil des groupes APT chinois les plus importants. C
 
 **Cibles documentées** : opérateurs de télécommunications, fournisseurs d’énergie électrique, systèmes d’eau, infrastructures de transport aux États-Unis et dans les territoires du Pacifique (Guam est particulièrement ciblée — point stratégique en cas de conflit Taïwan).
 
+![Étapes typiques de Volt Typhoon : reconnaissance, accès initial, mouvement latéral, impact potentiel](../../../../assets/apt-menaces-persistantes-avancees-volt-typhoon-activite.webp)
+
+*Une intrusion typique de Volt Typhoon : une application exposée, de vrais identifiants, l’annuaire copié, puis une position gardée près des systèmes industriels. Figure : CISA, NSA, FBI et partenaires, [avis AA24-038A](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a), figure 1 (recadrée).*
+
 **TTP signature** — le profil Volt Typhoon est **extrême dans sa pureté opérationnelle** :
 
 - **Exploitation d’appliances edge** : pare-feu et VPN (Fortinet, Ivanti, Citrix, Cisco), avec des failles connues ou **inédites** : Versa Director (CVE-2024-39717) dès 2024, puis N-able N-central, Cisco SD-WAN et VeloCloud.

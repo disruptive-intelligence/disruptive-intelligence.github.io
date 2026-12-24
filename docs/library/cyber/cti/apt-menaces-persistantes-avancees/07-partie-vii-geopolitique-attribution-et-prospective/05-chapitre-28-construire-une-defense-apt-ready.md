@@ -23,6 +23,10 @@ La justification de l’« assume breach » : face à Volt Typhoon (LotL), APT29
 
 **Zero Trust** : ne pas faire confiance par défaut aux utilisateurs, appareils, ou applications, même à l’intérieur du périmètre. Chaque accès est authentifié, autorisé, et validé. Le concept a été formalisé par Forrester (John Kindervag, 2010) et adopté largement — **NIST SP 800-207** (Zero Trust Architecture, 2020)[^zero-trust] en donne un cadre de référence.
 
+![Architecture Zero Trust : un moteur de politique décide, un point de contrôle applique](../../../../assets/apt-menaces-persistantes-avancees-zero-trust-composants.webp)
+
+*Zero Trust selon le NIST : chaque demande passe par un point de contrôle. La décision s’appuie sur l’identité, l’état du poste, les journaux et le renseignement sur la menace. Figure : NIST, [SP 800-207](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-207.pdf), figure 2 (recadrée).*
+
 Application Zero Trust : MFA résistant au phishing pour tous les accès, conditional access basé sur le contexte, micro-segmentation réseau, verification continue plutôt que session persistante, principle of least privilege strict.
 
 ## 28.2 Contrôles minimum viables

@@ -42,6 +42,10 @@ Approfondissement des mécanismes fiduciaires du dark web. Ce chapitre détaille
 4. **Confirmation de réception** : acheteur reçoit le produit, marque la transaction comme « finalized ».
 5. **Libération** : marché libère les fonds au wallet du vendeur (moins la commission).
 
+![Schéma de l’escrow de Silk Road : l’argent de l’acheteur est bloqué jusqu’à la validation](../../../../assets/dark-web-silk-road-paiement.webp)
+
+*Le même mécanisme sur Silk Road, présenté au procès de Ross Ulbricht. Image : gouvernement américain, pièce 113 A du procès Ulbricht, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Silk_road_payment.jpg), domaine public.*
+
 **En cas de litige** :
 
 - Acheteur ouvre un dispute : explique pourquoi (non-livraison, produit non conforme, produit de moindre qualité).

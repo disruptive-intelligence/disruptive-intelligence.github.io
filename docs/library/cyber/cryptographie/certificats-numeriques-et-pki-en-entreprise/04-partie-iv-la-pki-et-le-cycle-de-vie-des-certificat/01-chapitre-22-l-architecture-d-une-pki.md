@@ -28,6 +28,10 @@ Une PKI est organisée de manière hiérarchique.
 
 Cette organisation limite l'utilisation de la clé privée de la racine : si une autorité émettrice est compromise, on la révoque et on en crée une nouvelle, sans redistribuer la racine à tous les postes.
 
+![La racine certifie l’autorité intermédiaire, qui certifie le serveur TLS](../../../../assets/certificats-numeriques-et-pki-en-entreprise-racine-intermediaire-serveur.webp)
+
+*Deux signatures en cascade : la racine certifie l’autorité émettrice, qui certifie le serveur. Figure : NIST, [SP 1800-16](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1800-16.pdf), figure 2-6 (recadrée).*
+
 ```mermaid
 flowchart TB
     R["Entreprise Root CA<br/>hors ligne · HSM · 20 ans"]
@@ -64,6 +68,10 @@ Lorsqu'un ordinateur reçoit un certificat, il cherche à établir un **chemin d
 | Intermédiaire | Entreprise Issuing CA | Root CA | Magasin des autorités intermédiaires, envoyé par le serveur, ou téléchargé via l'AIA |
 | Certificat final | Jean Dupont | Issuing CA | Présenté par le titulaire |
 
+![Certificat final, intermédiaire et racine : chacun désigne et est signé par le suivant](../../../../assets/certificats-numeriques-et-pki-en-entreprise-chaine-de-confiance.webp)
+
+*La chaîne se remonte de proche en proche : le nom de l’émetteur désigne le certificat suivant, dont la clé publique vérifie la signature. La racine se signe elle-même. Image : Yanpas, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Chain_of_trust.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 Si le chemin ne peut pas être validé, le certificat est rejeté, **même si sa date d'expiration est correcte**.
 
 ## PKI interne et PKI externe
@@ -99,6 +107,10 @@ Une entreprise utilise souvent les trois en même temps : une PKI interne pour s
 | KRA | Agent de récupération de clés archivées |
 | CP / PC | Politique de certification : ce que la PKI garantit et à quelles conditions |
 | CPS / DPC | Déclaration des pratiques de certification : comment elle le met en œuvre concrètement |
+
+![Un demandeur, une RA, une CA, une VA et un site marchand échangent des certificats](../../../../assets/certificats-numeriques-et-pki-en-entreprise-pki-composants.webp)
+
+*Les rôles en action : la RA vérifie la demande, la CA délivre, la VA répond sur la validité au site qui reçoit le certificat. Image : Chris 論, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Public-Key-Infrastructure.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
 
 ## La cérémonie des clés
 

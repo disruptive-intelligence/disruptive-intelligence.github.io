@@ -43,6 +43,10 @@ up:
 
 **MFA résistant au phishing.** Le déploiement de FIDO2/WebAuthn (clés de sécurité physiques ou passkeys) bloque le phishing en temps réel, parce que l'authentification est liée au domaine : la clé ne répond que sur le site légitime. C'est la mesure technique la plus efficace contre la collecte d'identifiants, à trois conditions : supprimer les méthodes plus faibles laissées en secours, protéger l'enregistrement de nouvelles clés, et traiter à part ce qu'elle ne couvre pas (code d'appareil, autorisation d'application, vol de session sur le poste).
 
+![Clé YubiKey 5C NFC sur un trousseau, à côté d’une clé neuve dans son emballage](../../../../assets/humint-social-engineering-cle-fido2.webp)
+
+*Une clé de sécurité FIDO2. Sur un faux site, elle ne répond pas : elle vérifie l’adresse à la place de l’utilisateur. Image : Daniel Aleksandersen, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:YubiKey_5C_NFC.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
 **Principe du moindre privilège.** Chaque utilisateur ne dispose que des accès nécessaires à ses fonctions. Cela limite l'impact d'une compromission : un identifiant d'employé standard compromis par phishing donne accès aux ressources de l'employé, pas aux ressources de l'ensemble de l'organisation.
 
 **Surveillance des accès anormaux.** UEBA (User and Entity Behavior Analytics) et ITDR (Identity Threat Detection and Response) détectent les comportements anormaux après compromission : connexion depuis une géolocalisation inhabituelle, accès à des ressources hors du périmètre habituel, escalade de privilèges.

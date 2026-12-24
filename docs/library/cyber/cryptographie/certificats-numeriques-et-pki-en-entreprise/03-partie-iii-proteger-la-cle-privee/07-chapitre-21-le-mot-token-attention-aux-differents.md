@@ -25,6 +25,10 @@ En informatique, un « token » (jeton) ne désigne pas toujours un équipement 
 | Jeton d'accès Windows | Structure du système qui porte l'identité et les groupes d'un processus (*access token*) |
 | Ticket Kerberos (TGT, TGS) | Jeton délivré par le contrôleur de domaine après authentification |
 
+![Porte-clés affichant un code à huit chiffres devant un écran de connexion](../../../../assets/certificats-numeriques-et-pki-en-entreprise-token-otp.webp)
+
+*Un token à code unique : il affiche un code à recopier. Il ne contient aucun certificat. Image : Brian Ronald, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CryptoCard_two_factor.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 ## Exemple : le certificat et le jeton dans Microsoft 365
 
 Lorsque tu te connectes à Microsoft 365, tu peux t'authentifier avec un mot de passe, Windows Hello, une clé FIDO2 ou un certificat, selon les politiques de l'entreprise. Microsoft Entra ID délivre ensuite des **jetons** (ID token, access token, refresh token) qui permettent à tes applications d'accéder aux ressources autorisées, sans te redemander de t'authentifier à chaque fois.

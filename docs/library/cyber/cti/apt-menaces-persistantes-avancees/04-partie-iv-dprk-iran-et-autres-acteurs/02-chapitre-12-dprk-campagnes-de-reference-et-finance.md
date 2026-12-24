@@ -52,6 +52,10 @@ Ce chapitre documente les campagnes nord-coréennes les plus emblématiques, en 
 - **Telefónica** (Espagne), **Renault-Nissan**, **FedEx**, **Deutsche Bahn** (panneaux d’affichage) touchés à des degrés divers.
 - Dommages mondiaux estimés en milliards de dollars (sur des périmètres variables d’estimation).
 
+![Carte du monde : en rouge, les pays touchés par WannaCry](../../../../assets/apt-menaces-persistantes-avancees-wannacry-pays.webp)
+
+*En rouge, les pays touchés dès les premiers temps de l’attaque. Image : TheAwesomeHwyh, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Countries_initially_affected_in_WannaCry_ransomware_attack.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
 **Particularité** : un chercheur britannique (**Marcus Hutchins**, pseudonyme MalwareTech) a découvert un **kill switch** dans le code — une requête vers un domaine spécifique non enregistré. En enregistrant le domaine, Hutchins a activé le kill switch, arrêtant la propagation pour la première vague. Conséquence pratique : un réseau qui **bloquait** ce domaine restait vulnérable, car le code devait pouvoir le joindre pour s’arrêter.
 
 **Paradoxe** : WannaCry a généré peu de revenus directs (~140 000 dollars en Bitcoin avant saisie). Le mécanisme de paiement/déchiffrement était mal conçu — les victimes qui payaient ne recevaient souvent pas la clé. Les hypothèses d’une fuite prématurée ou d’un sabotage déguisé restent ouvertes ; aucune n’est démontrée.

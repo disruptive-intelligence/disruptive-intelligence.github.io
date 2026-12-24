@@ -74,6 +74,10 @@ Les deux structures sont **complémentaires** et **indispensables** pour analyse
 - Nœuds : entités (personnes, sociétés, comptes, domaines, contenus, lieux).
 - Arêtes : relations (types diverses, cotées par force).
 
+![Grand graphe social : un noyau dense, des grappes périphériques et de nombreux nœuds isolés](../../../../assets/osint-cours-complet-reseau-gephi.webp)
+
+*Nœuds et arêtes en grand : les archives de la Société des Nations mises en graphe. Image : Martin Grandjean, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Social_Network_Analysis_Visualization.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
 **Outils.**
 
 - **Maltego** (version gratuite limitée).
@@ -88,6 +92,10 @@ Les deux structures sont **complémentaires** et **indispensables** pour analyse
 - **Degree centrality** : connexions par nœud (nœud très connecté = central).
 - **Betweenness centrality** : à quel point un nœud relie sous-graphes.
 - **Communautés** (algorithme Louvain).
+
+![Graphe coloré du rouge au bleu selon la centralité d’intermédiarité](../../../../assets/osint-cours-complet-centralite-intermediarite.webp)
+
+*La *betweenness* en couleurs : du rouge (nulle) au bleu (maximale). Un nœud bleu peut avoir peu de liens, mais beaucoup de chemins passent par lui. Image : Claudio Rocchini, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Graph_betweenness.svg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/deed.fr).*
 
 **Pour MIRAGE.**
 

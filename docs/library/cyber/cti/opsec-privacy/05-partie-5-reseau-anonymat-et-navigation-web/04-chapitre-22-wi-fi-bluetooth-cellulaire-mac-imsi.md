@@ -24,6 +24,10 @@ up:
 
 Un **IMSI catcher** (Stingray, DRT box, Hailstorm) simule une antenne-relais légitime. Le téléphone du sujet, par fonctionnement normal du protocole cellulaire, se connecte à l’antenne offrant le meilleur signal sans authentifier en retour cette antenne — c’est l’asymétrie d’authentification historique du GSM. L’IMSI catcher capture les IMSI (identifiants SIM) des téléphones présents, peut downgrader la connexion vers du 2G (où le chiffrement est faible ou absent), et selon les variantes, intercepter ou injecter des SMS/appels.
 
+![IMSI-catcher exposé dans un musée : deux antennes, un boîtier radio et un ordinateur portable](../../../../assets/opsec-privacy-imsi-catcher.webp)
+
+*Un IMSI-catcher fonctionnel fabriqué par un amateur, exposé au Musée allemand des techniques de Berlin : deux antennes, un boîtier radio, un ordinateur. Image : 1971markus, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:IMSI-Catcher.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 **Génération par génération** :
 
 - **2G (GSM)** : authentification du téléphone par le réseau, *pas* d’authentification du réseau par le téléphone. IMSI catcher trivial. Chiffrement A5/1 et A5/2 cassables.
@@ -123,6 +127,10 @@ Aucune communication entre VLANs sauf règles explicites. La TV connectée compr
 - **Mode avion logiciel** : suffit pour l’usage courant, mais vérifie que le Wi-Fi et le Bluetooth sont coupés aussi.
 - **Faraday bag** : garantie physique. Pour manifestation, frontière, contexte à haut risque.
 - **Retrait de batterie** : ancienne mesure ultime. Plus possible sur la plupart des téléphones modernes.
+
+![Boîte de Faraday de laboratoire, avec un écran et des ouvertures gantées](../../../../assets/opsec-privacy-boite-faraday.webp)
+
+*La version laboratoire : une boîte de Faraday, avec des gants pour manipuler le téléphone sans qu’aucun signal n’entre ni ne sorte. Image : The wub, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Faraday_box.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
 ## 22.11 *Fil rouge* — Sophie en manifestation
 

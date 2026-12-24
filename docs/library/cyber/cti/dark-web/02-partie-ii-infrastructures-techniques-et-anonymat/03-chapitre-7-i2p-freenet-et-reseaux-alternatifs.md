@@ -19,6 +19,10 @@ Tor n'est pas le seul darknet. Plusieurs réseaux alternatifs coexistent, avec d
 
 **Tunnels unidirectionnels** : contrairement à Tor qui utilise des circuits bidirectionnels, I2P utilise des tunnels séparés pour l'entrée et la sortie. Un serveur a ses tunnels entrants, un client a ses tunnels sortants — cette séparation complique l'analyse de trafic.
 
+![Tunnels entrants et sortants entre Alice, Bob, Charlie et Dave](../../../../assets/dark-web-i2p-tunnels.webp)
+
+*Les tunnels d’I2P : en rose ceux qui sortent, en vert ceux qui entrent. L’aller et le retour ne passent jamais par le même chemin. Image : I2P Team, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:I2P_network_topology.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 **Distribution peer-to-peer** : I2P n'a pas de directory authorities centraux (contrairement aux 9 directory authorities Tor). Chaque nœud participe au routage. Cette décentralisation renforce la résilience mais complique le bootstrap.
 
 **Terminologie propre** : les sites sur I2P s'appellent des **eepsites** et utilisent des adresses en `.i2p` (par exemple `stats.i2p`, `i2p-projekt.i2p`).
@@ -34,6 +38,10 @@ Tor n'est pas le seul darknet. Plusieurs réseaux alternatifs coexistent, avec d
 **Freenet**, lancé en 2000 par Ian Clarke, est l'un des plus anciens darknets. Depuis 2023, **deux projets** se partagent l'histoire : le réseau d'origine, décrit ici, s'appelle **Hyphanet**[^hyphanet] ; le nom Freenet désigne un **nouveau réseau**, entièrement réécrit, en service depuis 2026[^freenet-neuf] et qui ne promet pas le même anonymat. Modèle radicalement différent de Tor et I2P : **stockage distribué**.
 
 **Principe** : les utilisateurs contribuent de l'espace disque local au réseau. Les contenus publiés sont **chiffrés et dispersés** sur les machines des utilisateurs, sans qu'aucune ne connaisse l'intégralité d'un contenu. Les contenus populaires sont automatiquement répliqués ; les contenus oubliés s'effacent.
+
+![Une requête passe de nœud en nœud jusqu’au détenteur de la donnée, puis revient](../../../../assets/dark-web-freenet-requete.webp)
+
+*Une requête Freenet, de A jusqu’à D. Chaque nœud ne connaît que ses voisins : aucun ne sait qui a posé la question. Image : contributeurs de Wikimedia, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Freenet_Request_Sequence_ZP.svg), domaine public.*
 
 **Propriétés** :
 

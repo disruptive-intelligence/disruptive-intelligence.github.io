@@ -17,6 +17,10 @@ Le dark web n'est pas une accumulation fortuite d'infrastructures. Il existe par
 
 La mesure n'est pas théorique. Pendant les manifestations en Iran (2022-2023, mouvement Woman Life Freedom), l'usage de Tor a bondi. Après l'invasion russe de l'Ukraine (février 2022) et le durcissement du régime russe vis-à-vis des médias (blocage de Facebook, Twitter, de nombreux médias indépendants), les connexions russes à Tor ont augmenté. Fin 2026, la Russie représente environ 43 % des utilisateurs de ponts et l'Iran 11 %[^tor-size] : la censure se lit dans l'usage des **ponts** plus que dans le total. Tor y est un **outil opérationnel de résistance informationnelle**.
 
+![Carte en hexagones du nombre d’utilisateurs quotidiens de Tor par pays en 2015](../../../../assets/dark-web-geographie-tor.webp)
+
+*Les utilisateurs de Tor en 2015 : la taille donne leur nombre, la couleur leur part parmi les internautes. Des chiffres anciens, mais l’usage massif dans les démocraties est bien visible. Image : Stefano De Sabbata et Digitale Gesellschaft, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Geographies_of_Tor.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 **Protection des sources journalistiques**. La protection des sources est un pilier de la liberté de la presse, reconnu dans les législations démocratiques (article 10 CEDH, jurisprudence Goodwin c. Royaume-Uni 1996, First Amendment américain, loi française sur la liberté de la presse). Le dark web offre des canaux techniques pour que les sources communiquent avec les journalistes sans risque d'identification.
 
 **SecureDrop** (créée par Aaron Swartz et Kevin Poulsen, avec James Dolan, maintenue par la Freedom of the Press Foundation) est la plateforme de référence. L'annuaire public recense **24 instances** fin 2026, dont le New York Times, le Guardian, le Washington Post, Der Spiegel, le Financial Times, Bloomberg et Forbidden Stories ; **aucun média français n'y figure**[^sd-annuaire]. En France, **SourceSûre** (GlobaLeaks) remplit ce rôle pour plusieurs rédactions.

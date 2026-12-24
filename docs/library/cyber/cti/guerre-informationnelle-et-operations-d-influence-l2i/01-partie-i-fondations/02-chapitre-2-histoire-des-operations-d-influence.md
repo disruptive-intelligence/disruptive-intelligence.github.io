@@ -17,6 +17,10 @@ de la propagande de guerre aux opérations actives soviétiques
 
 Les opérations d'influence ne sont pas un phénomène numérique. La propagande de guerre organisée à l'échelle industrielle apparaît dès la Première Guerre mondiale, avec la commission Creel (*Committee on Public Information*, 1917-1919) aux États-Unis et le War Propaganda Bureau britannique (Wellington House). Les affiches, tracts, films et articles de presse sont déjà calibrés pour cibler des émotions spécifiques — la colère, la peur, le patriotisme — et modifier les comportements d'une population.
 
+![Affiche britannique de 1914 : Lord Kitchener pointe le doigt vers le lecteur](../../../../assets/guerre-informationnelle-et-operations-d-influence-l2i-kitchener-affiche.webp)
+
+*Royaume-Uni, 1914. Le regard et le doigt visent chaque passant personnellement : un procédé repris ensuite dans de nombreux pays. Image : Alfred Leete, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:30a_Sammlung_Eybl_Gro%C3%9Fbritannien._Alfred_Leete_%281882%E2%80%931933%29_Britons_%28Kitchener%29_wants_you_%28Briten_Kitchener_braucht_Euch%29._1914_%28Nachdruck%29,_74_x_50_cm._%28Slg.Nr._552%29.jpg), domaine public.*
+
 Pendant la Seconde Guerre mondiale, la propagande devient une arme stratégique assumée. Le ministère de la Propagande du Reich (Goebbels), la BBC comme outil de guerre psychologique, la Voice of America : chaque belligérant investit massivement dans la capacité d'influencer les perceptions de l'ennemi, des neutres et de sa propre population.
 
 La Guerre froide marque l'âge d'or des opérations d'influence institutionnalisées.
@@ -27,6 +31,10 @@ La Guerre froide marque l'âge d'or des opérations d'influence institutionnalis
 - **Côté occidental.** La CIA finance des médias, des syndicats et des organisations culturelles (Congrès pour la liberté de la culture) et mène des opérations de déstabilisation politique.
 
 > **Leçon pour l'analyste.** Planter dans un média périphérique, attendre, citer ce média, faire valider par un faux expert : c'est exactement le « blanchiment » de Storm-1516 quarante ans plus tard (Ch.24).
+
+![Quatre étapes : placement discret, média sympathisant, agences, grands médias](../../../../assets/guerre-informationnelle-et-operations-d-influence-l2i-desinformation-diffusion.webp)
+
+*Le même enchaînement, présenté par le Pentagone en 2001 : placement discret, média ami, agence de presse, puis grands médias. Image : département américain de la Défense, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:How_Disinformation_Can_Be_Spread.jpg), domaine public.*
 
 Ce qui change avec le numérique n'est pas la nature des opérations mais leur échelle, leur coût et la difficulté d'attribution. Les mécanismes psychologiques exploités restent fondamentalement les mêmes (Ch.4).
 

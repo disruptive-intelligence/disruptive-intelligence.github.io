@@ -25,6 +25,10 @@ Ce système de réputation a une conséquence analytique importante : la destruc
 
 L'escrow (séquestre) est le mécanisme qui permet les transactions entre inconnus. Fonctionnement : l'acheteur dépose les fonds auprès d'un tiers de confiance (le forum ou un service dédié), le vendeur livre le produit, l'acheteur confirme la réception, et le tiers libère les fonds. Si l'acheteur conteste, un arbitre examine le litige et tranche.
 
+![Schéma de l’escrow de Silk Road : l’argent de l’acheteur est bloqué jusqu’à la validation](../../../../assets/cartographie-des-ecosystemes-cybercriminels-silk-road-paiement.webp)
+
+*L’escrow de Silk Road, dessiné par l’accusation au procès : les bitcoins restent bloqués jusqu’à la validation, puis le site prend sa commission. Image : gouvernement américain, pièce 113 A du procès Ulbricht, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Silk_road_payment.jpg), domaine public.*
+
 Les admins et modérateurs des forums jouent le rôle d'arbitres. Leur pouvoir de sanction (bannissement, gel des fonds en escrow, exposition publique) est le principal mécanisme de discipline dans l'écosystème.
 
 ## 19.4 Exit scams et sanctions internes

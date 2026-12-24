@@ -34,6 +34,10 @@ Dans le cadre d'un red team autorisé, les techniques de bypass physique complè
 
 **Lock picking.** Le crochetage de serrures à goupilles standard est une compétence de base du red teamer physique. Les serrures à goupilles standard (cylindres européens de base) peuvent être ouvertes en quelques minutes par une personne entraînée. Les cylindres de haute sécurité sont bien plus résistants. En France, la certification A2P (une à trois étoiles) donne un temps de résistance testé, et une carte de propriété limite la copie des clés.
 
+![Coupe d’une serrure à goupilles avec la clé insérée](../../../../assets/humint-social-engineering-serrure-goupilles.webp)
+
+*Une serrure à goupilles, clé insérée : la clé aligne toutes les goupilles sur la même ligne, et le cylindre peut tourner. Image : Wapcaplet et Pbroks13, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pin_tumbler_with_key.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
 **Portes à verrouillage électrique.** Trois points à contrôler lors d'un audit :
 
 - **La demande de sortie (REX)** : une ventouse se libère de l'intérieur par un bouton ou un détecteur. Un détecteur de mouvement trop sensible ou mal orienté peut se déclencher depuis l'extérieur. Vérifier son réglage, et que l'ouverture est journalisée.

@@ -27,6 +27,10 @@ Ce chapitre présente les campagnes russes les plus emblématiques, en compléme
 
 **Synthèse** : déploiement initial via une mise à jour compromise du logiciel comptable ukrainien **M.E.Doc** (largement utilisé en Ukraine pour les déclarations fiscales — une forme de supply chain massive). Une fois exécuté, NotPetya se propage latéralement via **EternalBlue** (exploit SMB de la NSA leaké par Shadow Brokers) et via des credentials collectés sur les systèmes initiaux. Il chiffre les fichiers de manière **irréversible** — le mécanisme de rançon est factice, la clé de déchiffrement n’existe pas réellement. C’est un wiper déguisé, pas un ransomware.
 
+![Écran d’un poste touché par NotPetya, avec un message de rançon en anglais](../../../../assets/apt-menaces-persistantes-avancees-notpetya-ecran.webp)
+
+*L’écran d’un poste touché en juin 2017. Le message promet un déchiffrement qui n’était pas possible. Image : Jbuket, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PetyaA.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr) (recadrée).*
+
 **Propagation mondiale** : de l’Ukraine, NotPetya se propage aux multinationales ayant des bureaux en Ukraine, puis à leur réseau global. Victimes notables : **Maersk** (~300 M$ de dommages, opérations maritimes mondiales paralysées), **Merck** (~870 M$), **FedEx/TNT Express** (~400 M$), **Saint-Gobain** (~384 M$), **Mondelez** (~188 M$), et des dizaines d’autres. Dommages mondiaux estimés à **10+ milliards de dollars**.[^notpetya-wired-3]
 
 **Attribution** : CIA (évaluation interne révélée par la presse en janvier 2018), Royaume-Uni et Maison-Blanche (février 2018), US Treasury (sanctions 2018), Five Eyes. Six officiers de l’unité 74455 ont été inculpés en octobre 2020.

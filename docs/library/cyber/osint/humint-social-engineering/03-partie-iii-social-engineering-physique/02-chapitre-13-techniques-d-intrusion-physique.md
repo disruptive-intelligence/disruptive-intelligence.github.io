@@ -19,6 +19,10 @@ Le piggybacking est une variante où le red teamer engage activement la conversa
 
 **Contre-mesures** : tourniquets unitaires (sas qui ne laissent passer qu'une personne par badge), détection de double passage, anti-passback (un badge entré ne peut pas rentrer sans être sorti ; utile contre le prêt de badge, sans effet contre celui qui suit), sensibilisation ciblée du personnel (autorisation de refuser poliment — « désolé, c'est la procédure, chacun doit badger »), culture où la vérification n'est pas perçue comme impolie.
 
+![Tourniquets à panneaux de verre dans une entrée d’immeuble](../../../../assets/humint-social-engineering-tourniquets.webp)
+
+*Des tourniquets à badge : une personne par passage. Une porte battante, elle, laisse entrer tous ceux qui suivent. Image : Fabtron, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Q-Lane_Turnstiles.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 ## 13.2 L'impersonation
 
 L'impersonation — se faire passer pour quelqu'un d'autre — est le cœur du social engineering physique. La crédibilité du prétexte est tout. Les prétextes les plus efficaces exploitent des rôles qui ont un accès légitime aux locaux et qui ne sont pas questionnés.
@@ -40,6 +44,10 @@ Les techniques de manipulation incluent : le **name-dropping** (« je viens voir
 ## 13.4 L'exploitation des badges
 
 La faisabilité du clonage dépend de la puce, mais aussi de deux points moins visibles : **les clés** (celles d'usine ou celles du site) et **les technologies encore acceptées par le lecteur**. Un badge récent ne protège rien si le lecteur accepte toujours l'ancien format.
+
+![Deux cartes blanches et trois porte-clés bleus RFID](../../../../assets/humint-social-engineering-badges-rfid.webp)
+
+*Des badges à 13,56 MHz. De l’extérieur, rien ne distingue une puce solide d’une puce cassée depuis des années. Image : Anonymous Agent, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:13.56MHz_RFID_tags.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
 **RFID basse fréquence (125 kHz)** — HID ProxCard, EM4100 : facilement clonable avec un Proxmark3, un Flipper Zero ou même des lecteurs/graveurs basiques disponibles en ligne. La lecture peut se faire à distance de quelques centimètres (suffisant pour lire un badge dans la poche d'un employé qui passe près de vous) et la copie sur un badge vierge prend quelques secondes.
 

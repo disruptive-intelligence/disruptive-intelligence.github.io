@@ -55,6 +55,10 @@ Le **FSB** (Федеральная служба безопасности — Ser
 
 Deux centres du FSB conduisent des cyberopérations publiquement attribuées. Chacun opère **plusieurs** modes opératoires.
 
+![Organigramme : FSB, SVR et GRU, avec les unités et les groupes APT associés](../../../../assets/apt-menaces-persistantes-avancees-services-russes-structure.webp)
+
+*Qui est rattaché à qui, selon le gouvernement britannique : FSB, SVR (APT29) et GRU (APT28, Sandworm). Le schéma ne montre que le Centre 16 du FSB. Image : ministère britannique des Affaires étrangères, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Russian_Intelligence_Services_Cyber_Structure.jpg), [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/).*
+
 **Centre 16** (unité militaire 71330) est le centre de renseignement technique du FSB : interception radio et opérations cyber. Il opère au moins deux modes opératoires très différents :
 
 - **Turla** / **Secret Blizzard** / **Venomous Bear** : espionnage diplomatique et gouvernemental. Actif depuis au moins 2004 selon l’ANSSI, avec des parentés techniques qui remontent à la fin des années 1990 (Moonlight Maze). Son outil emblématique, **Snake** (ou **Uroburos**), est un implant noyau présent sur Windows, Linux et macOS.[^snake]
@@ -108,6 +112,10 @@ Pour l’analyste : l’origine russophone d’un rançongiciel ne prouve pas un
 **KillNet** (depuis 2022) : DDoS pro-russe à fort effet médiatique, faible impact technique. Son fondateur se faisait appeler KillMilk ; son départ fin 2023 a fait éclater le groupe, qui a ensuite glissé vers des services payants. Aucun lien organique avec l’État n’a été établi publiquement.
 
 **NoName057(16)** (actif depuis 2022) est plus technique que KillNet. Le groupe déploie un outil DDoS distribué (**DDosia Project**) qui recrute des volontaires via Telegram et les paie en cryptomonnaies pour participer à des attaques. L’outil télécharge régulièrement des listes de cibles depuis des serveurs centralisés. Démantèlement partiel en juillet 2025 (opération Eastwood, Europol et Eurojust)[^eastwood], puis reprise. En décembre 2025, la justice américaine a décrit le groupe comme un projet du **CISM**, un organisme créé sur ordre présidentiel.[^doj-hacktivistes-2] L’UE l’a sanctionné en décembre 2026.
+
+![Bilan chiffré de l’opération Eastwood contre NoName057(16)](../../../../assets/apt-menaces-persistantes-avancees-operation-eastwood.webp)
+
+*Bilan de l’opération Eastwood : plus de 100 serveurs perturbés, 9 mandats d’arrêt dont 2 exécutés, plus de 1 000 participants avertis de leur responsabilité pénale. Infographie : Europol, [IOCTA 2026](https://www.europol.europa.eu/cms/sites/default/files/documents/IOCTA-2026.pdf), page 29 (recadrée).*
 
 **Cyber Army of Russia Reborn (CARR) et Z-Pentest** : la même action judiciaire les présente comme fondés, financés et dirigés par le **GRU**. Ils ne se limitent pas au DDoS : ils manipulent des interfaces industrielles exposées sur Internet (eau aux États-Unis, en France et en Pologne). Le renseignement danois attribue à Z-Pentest le sabotage d’un réseau d’eau fin 2024 : pression modifiée, trois conduites rompues.[^dk-eau]
 

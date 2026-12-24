@@ -36,6 +36,10 @@ Voir Ch.35 pour méthodologie détaillée.
 - Trolls coordonnés.
 - Médias relais (sympathisants idéologiques ou agents).
 
+![Quatre étapes : placement discret, média sympathisant, agences, grands médias](../../../../assets/osint-cours-complet-desinformation-diffusion.webp)
+
+*La chaîne des relais, déjà décrite par le Pentagone en 2001. L’enquête la remonte de droite à gauche. Image : département américain de la Défense, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:How_Disinformation_Can_Be_Spread.jpg), domaine public.*
+
 **Narratifs.**
 
 - Histoire dominante propagée.

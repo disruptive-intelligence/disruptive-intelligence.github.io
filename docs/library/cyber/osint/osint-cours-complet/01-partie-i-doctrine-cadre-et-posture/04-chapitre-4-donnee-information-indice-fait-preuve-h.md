@@ -15,6 +15,10 @@ C'est le **chapitre pivot** du cours. La distinction rigoureuse entre donnée br
 
 Un investigateur qui présente une hypothèse comme un fait commet une faute professionnelle. Un investigateur qui prend un indice unique pour une preuve produit du bruit. Un investigateur qui présente une donnée brute non contextualisée comme du renseignement actionnable trompe son commanditaire. Maîtriser ces distinctions est la condition de la crédibilité du métier.
 
+![Entonnoir : de l’environnement aux données, puis à l’information et au renseignement](../../../../assets/osint-cours-complet-donnees-information-renseignement.webp)
+
+*De la donnée au renseignement : la collecte filtre, le traitement met en forme, l’analyse donne le sens. Image : état-major interarmées américain, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Relationship_of_data,_information_and_intelligence.png), domaine public.*
+
 ## 4.2 Donnée brute
 
 Une **donnée brute** est un élément informationnel non contextualisé, isolé, sans qualification ni interprétation.

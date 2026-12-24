@@ -32,6 +32,10 @@ Il figure dans toutes les formations, sous des variantes de cinq à six étapes.
 
 **Vous avez remarqué la ressemblance avec la boucle analytique du §1.2.** Elle est réelle, et la différence tient en un mot : le cycle décrit une **organisation**, la boucle décrit un **raisonnement**. Le cycle est un modèle de processus, la boucle est un modèle mental.
 
+![Schéma ancien : quatre engrenages, direction, collecte, traitement et usage, autour de la mission](../../../../assets/cyber-threat-intelligence-analyser-et-reduire-l-incertitude-cycle-renseignement-1948.webp)
+
+*Un des premiers dessins du cycle du renseignement, publié en 1948 : quatre roues dentées, entraînées par la mission. Image : R. Glass et P. Davidson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:First_Drawn_Intelligence_Cycle.png), domaine public.*
+
 ## 15.2 Ce que le modèle apporte réellement
 
 Trois choses, et elles justifient qu'on l'enseigne :

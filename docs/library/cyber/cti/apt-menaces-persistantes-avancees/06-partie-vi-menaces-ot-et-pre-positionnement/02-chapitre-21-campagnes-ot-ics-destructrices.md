@@ -24,6 +24,14 @@ Ce chapitre documente les campagnes OT emblématiques dans un ordre globalement 
 - **Modification de la logique PLC** : une fois sur le système de contrôle, Stuxnet modifiait la programmation du PLC pour faire osciller la vitesse des centrifugeuses entre limites extrêmes, provoquant des contraintes mécaniques qui les détruisaient progressivement.
 - **Masquage** : parallèlement, Stuxnet interceptait les signaux de télémétrie et **affichait des valeurs normales aux opérateurs**. Les ingénieurs voyaient sur leurs HMI que tout fonctionnait normalement pendant que les centrifugeuses s’auto-détruisaient.
 
+![Stuxnet se place entre le logiciel Step 7 et l’automate et renvoie un code falsifié](../../../../assets/apt-menaces-persistantes-avancees-stuxnet-interception.webp)
+
+*Le cœur de Stuxnet : une bibliothèque remplacée entre Step 7 et l’automate. L’ingénieur qui relit le programme voit une version falsifiée. Image : Grixlkraxl, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Stuxnet_modifying_plc.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
+![Automate Siemens SIMATIC S7-300 monté sur rail](../../../../assets/apt-menaces-persistantes-avancees-siemens-s7-300.webp)
+
+*Un automate Siemens S7-300, une des deux familles visées par Stuxnet. Image : Ulli1105, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:S7300.JPG), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.fr).*
+
 **Impact** : environ 1 000 centrifugeuses remplacées à Natanz fin 2009 ou début 2010, au-delà du taux de casse habituel.[^stuxnet-isis] L’ampleur du retard infligé au programme iranien reste débattue.
 
 **Leçons OT** :

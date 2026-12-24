@@ -24,6 +24,10 @@ up:
 - **Le vol sans chiffrement**, et l'identité comme porte d'entrée.
 - **Des équipes anglophones, jeunes et sociales**, à côté du monde russophone (voir Ch.7).
 
+![Courbe des pertes déclarées au FBI, de 17,8 millions de dollars en 2001 à 20,9 milliards en 2025](../../../../assets/cartographie-des-ecosystemes-cybercriminels-ic3-pertes-par-an.webp)
+
+*Les pertes déclarées au FBI : 17,8 millions de dollars en 2001, 20,9 milliards en 2025. Attention, l’axe des années n’est pas régulier. Graphique : FBI, [rapport IC3 2025](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), page 4 (recadré).*
+
 ## 14.2 Les leçons des grandes disruptions
 
 Chaque opération de disruption majeure révèle la structure de l'écosystème visé et démontre sa capacité — ou son incapacité — d'adaptation.

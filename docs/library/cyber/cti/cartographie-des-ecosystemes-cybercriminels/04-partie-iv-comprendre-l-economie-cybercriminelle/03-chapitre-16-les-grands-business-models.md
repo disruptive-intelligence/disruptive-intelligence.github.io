@@ -22,6 +22,10 @@ Le modèle le plus structurant de la cybercriminalité actuelle. L'opérateur d�
 
 **La concurrence se joue sur les services.** Pour attirer les affiliés, les plateformes ajoutent des prestations : conseil juridique aux affiliés chez Qilin,[^qilin-juridique] analyse des données volées pour trouver le bon levier chez DragonForce,[^europol-rancon-2] marque blanche, appels aux salariés et aux clients de la victime.
 
+![Histogramme par secteur critique : plaintes pour fuite de données et pour rançongiciel](../../../../assets/cartographie-des-ecosystemes-cybercriminels-ic3-secteurs-critiques.webp)
+
+*Les secteurs critiques américains en 2025 : en bleu les plaintes pour rançongiciel, en vert les fuites de données. La santé arrive en tête, l’industrie est surtout visée par les rançongiciels. Graphique : FBI, [rapport IC3 2025](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), page 16 (recadré).*
+
 **Lire un chiffre de rançongiciel.** Quatre mesures, quatre réalités, à ne jamais mélanger :
 
 | Mesure | Ce qu'elle compte | Dernière valeur | Biais |

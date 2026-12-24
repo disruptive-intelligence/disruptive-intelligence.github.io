@@ -28,6 +28,10 @@ up:
 
 Le volet IRA est remarquable par sa compréhension granulaire des fractures sociales américaines. Les opérateurs ont créé des personnages et des groupes ciblant spécifiquement les communautés afro-américaines (page Facebook « Blacktivist », plus de 11 millions d'interactions), les communautés latino-américaines, les chrétiens évangéliques, les groupes pro-armes, les mouvements pro-LGBTQ+ (pour polariser), et les vétérans militaires. L'IRA a même organisé des manifestations réelles aux États-Unis via des personnages fictifs — des citoyens américains ont participé à des rassemblements physiques organisés depuis Saint-Pétersbourg.
 
+![Immeuble de bureaux de quatre étages au crépuscule, à Saint-Pétersbourg](../../../../assets/guerre-informationnelle-et-operations-d-influence-l2i-savushkina-55.webp)
+
+*Le 55, rue Savouchkina à Saint-Pétersbourg, ancienne adresse de l’Internet Research Agency (photo de 2018). Image : Charles Maynes, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:55_Savushkina_Street.jpg), domaine public.*
+
 **Les chiffres exacts**, souvent mal cités[^ira-3] :
 
 - **3 519 publicités** au total, transmises par Facebook à la commission du renseignement de la **Chambre des représentants** ; plus de 11,4 millions d'Américains exposés.

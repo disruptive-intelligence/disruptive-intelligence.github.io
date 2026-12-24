@@ -25,6 +25,10 @@ Ce chapitre approfondit les groupes APT russes les plus importants. Chaque profi
 
 **OPSEC** : parmi la plus élevée du monde APT. Infrastructure compartimentée (chaque cible a sa propre chaîne d’infrastructure C2), opérateurs disciplinés, adaptation rapide aux mitigations (changement de techniques dès qu’une campagne est publiée).
 
+![Schéma comparé des outils et des flux d’APT29 et d’APT28 vers les systèmes visés](../../../../assets/apt-menaces-persistantes-avancees-apt29-apt28-comparaison.webp)
+
+*Deux groupes, une même cible, des méthodes différentes : APT29 et APT28 vus par l’US-CERT en décembre 2016. Image : US-CERT, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:APT28_APT29_Techniques_-_Spearphising.png), domaine public.*
+
 **Campagnes majeures** :
 
 - **SolarWinds / SUNBURST** (2020-2021) : ~18 000 organisations infectées via la mise à jour trojanisée d’Orion, ~100 cibles de haute valeur activement exploitées (Trésor US, Département du Commerce, Département de la Sécurité Intérieure, Microsoft, FireEye/Mandiant, et autres).[^sunburst][^sunburst-bilan] Détaillé au Ch.29.
@@ -56,6 +60,10 @@ Ce chapitre approfondit les groupes APT russes les plus importants. Chaque profi
 - **Mimikatz** pour le credential dumping.
 
 **OPSEC** : moyen à élevé — nettement moins furtif que le SVR/APT29. APT28 assume un niveau de bruit plus élevé pour l’efficacité opérationnelle. Plusieurs campagnes ont été identifiées par des erreurs d’OPSEC (réutilisation d’infrastructure, horaires compatibles Moscou, artefacts langue russe).
+
+![APT28 envoie un lien vers un faux site, récolte les identifiants, puis accède aux systèmes](../../../../assets/apt-menaces-persistantes-avancees-apt28-vol-identifiants.webp)
+
+*Le vol d’identifiants par APT28, étape par étape : un lien, un faux site, puis une connexion avec un vrai compte. Image : US-CERT, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:APT28_APT29_Techniques_-_Malware.png), domaine public.*
 
 **Campagnes majeures** :
 

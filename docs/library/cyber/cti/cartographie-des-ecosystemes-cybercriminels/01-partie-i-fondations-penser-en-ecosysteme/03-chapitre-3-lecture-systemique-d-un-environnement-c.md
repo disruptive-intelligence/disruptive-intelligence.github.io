@@ -47,6 +47,10 @@ Les **hubs** sont des nœuds très connectés — ils ont un grand nombre de lie
 
 Les **brokers** (ou intermédiaires de ponts) sont des nœuds qui connectent des communautés qui seraient sinon séparées. Un acteur qui est à la fois actif sur un forum anglophone de carding et sur un forum russophone de ransomware est un broker : il relie deux communautés. Un IAB qui vend des accès à des affiliés de trois plateformes RaaS différentes est un broker : il relie trois écosystèmes. La métrique formelle est la betweenness centrality — le nombre de chemins les plus courts entre paires de nœuds qui passent par un nœud donné.
 
+![Graphe coloré du rouge au bleu selon la centralité d’intermédiarité](../../../../assets/cartographie-des-ecosystemes-cybercriminels-centralite-intermediarite.webp)
+
+*La centralité d’intermédiarité en couleurs : du rouge (nulle) au bleu (maximale). Les nœuds bleus sont les points de passage obligés, donc les brokers. Image : Claudio Rocchini, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Graph_betweenness.svg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/deed.fr).*
+
 Les brokers sont souvent les cibles les plus intéressantes pour la disruption, car leur suppression fragmente le réseau en communautés isolées.
 
 **Une centralité mesure ce qu'on a collecté.** Un nœud paraît central parce qu'il l'est, ou parce que l'analyste a passé trois jours dessus. Avant de conclure, noter quels nœuds ont été explorés et lesquels ne l'ont pas été, puis recalculer en retirant quelques liens faibles : si le classement s'inverse, il ne vaut rien.

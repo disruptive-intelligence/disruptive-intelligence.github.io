@@ -69,6 +69,10 @@ Au-delà du crime et de l'hacktivisme (qui peut être contesté), le dark web se
 
 **Journalisme et protection des sources**. SecureDrop est utilisé par une vingtaine de rédactions et d'ONG (New York Times, Guardian, Washington Post, Der Spiegel, Forbidden Stories…)[^sd-annuaire-2]. Aucun média français n'y figurait fin 2026 ; d'autres outils existent, comme GlobaLeaks. Plateforme permettant à des sources de transmettre documents aux journalistes de manière anonyme. Sans ces canaux, beaucoup de journalisme d'investigation serait impossible.
 
+![Ordinateur affichant l’activité d’un relais Tor dans une bibliothèque universitaire](../../../../assets/dark-web-relais-tor-bibliotheque.webp)
+
+*Un relais Tor hébergé par une bibliothèque universitaire canadienne, dans le cadre du Library Freedom Project. Image : Gogerr, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Tor_Node_at_the_FIMS_Graduate_Library.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
 **Contournement de censure**. Dans régimes autoritaires (Chine, Iran, Russie post-2022, Biélorussie, Myanmar, Érythrée) :
 
 - Accès à médias bloqués (BBC, Deutsche Welle, qui ont chacune une adresse .onion).

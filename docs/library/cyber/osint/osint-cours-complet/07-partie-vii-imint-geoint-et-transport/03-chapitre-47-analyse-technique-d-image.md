@@ -37,6 +37,14 @@ L'analyse technique ne remplace pas la lecture méthodique — elle la complète
 
 L'**ELA** (Analyse de niveau d'erreur) compare la compression locale d'une image. Les zones modifiées (re-compressées) ressortent différemment.
 
+![Photo d’un chat sauvage dont la compression augmente vers la gauche](../../../../assets/osint-cours-complet-chat-compression.webp)
+
+*Une photo dont la compression JPEG augmente de droite à gauche. Image : Michael Gäbler et AzaToth, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Felis_silvestris_silvestris_small_gradual_decrease_of_quality.png), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.fr).*
+
+![Image de différence du chat : bords et poils ressortent en rouge et en vert](../../../../assets/osint-cours-complet-chat-difference.webp)
+
+*La même photo, comparée à sa version réenregistrée. Les yeux et les bords ressortent, alors que rien n’a été ajouté : c’est le piège de l’ELA. Image : d’après Michael Gäbler et AzaToth, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Felis_silvestris_silvestris_small_gradual_decrease_of_quality_-_difference_image.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 **Outils.**
 
 - **FotoForensics** (fotoforensics.com) : interface web simple.

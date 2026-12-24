@@ -22,6 +22,10 @@ Le modèle français s'appuie sur le CLEMI (Centre de liaison de l'enseignement 
 
 Les pays baltes (Estonie, Lettonie, Lituanie) ont développé des réponses structurées à la désinformation russe ciblant leurs populations russophones, combinant éducation aux médias, médias publics en langue russe, et coopération avec les partenaires OTAN et UE.
 
+![Infographie en huit réflexes : source, auteur, date, préjugés, titre, autres sources, humour, experts](../../../../assets/guerre-informationnelle-et-operations-d-influence-l2i-ifla-reperer-fake-news.webp)
+
+*Huit réflexes à transmettre au grand public, traduits par la Bibliothèque nationale de France. Image : IFLA, traduction de la BnF, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Comment_r%C3%A9perer_de_%C2%AB_fake_news_%C2%BB_%28How_To_Spot_Fake_News%29.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
 ## 21.2 Les « infodémies » et les leçons de la pandémie
 
 La pandémie de COVID-19 a constitué le plus grand cas d'étude de désinformation de masse de l'ère numérique. La convergence de la peur, de l'incertitude scientifique, de la méfiance institutionnelle et de la disponibilité d'outils de diffusion a produit une « infodémie » — un volume massif de désinformation circulant à une vitesse comparable à celle du virus lui-même. Les théories du complot (origines du virus, efficacité des vaccins, 5G), les faux traitements (ivermectine, hydroxychloroquine), et la méfiance vaccinale ont eu des conséquences sanitaires mesurables.

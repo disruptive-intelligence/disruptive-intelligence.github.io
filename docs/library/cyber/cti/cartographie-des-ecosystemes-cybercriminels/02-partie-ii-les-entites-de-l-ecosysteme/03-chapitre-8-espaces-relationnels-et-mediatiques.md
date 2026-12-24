@@ -49,6 +49,10 @@ Discord est moins utilisé que Telegram pour la cybercriminalité « sérieuse �
 
 Les leak sites sont les plateformes sur lesquelles les opérateurs de ransomware publient les données des victimes qui refusent de payer la rançon. Ces sites, généralement hébergés sur le réseau Tor, remplissent une double fonction de pression directe sur la victime actuelle et de démonstration de capacité pour les victimes futures.
 
+![Page de rançon de REvil : prix en Monero, compte à rebours, prix doublé à l’échéance](../../../../assets/cartographie-des-ecosystemes-cybercriminels-revil-demande-rancon.webp)
+
+*L’autre face du leak site, la page de paiement. Ici REvil en juillet 2021 : 5 millions de dollars en Monero, doublés à la fin du compte à rebours. Image : groupe REvil, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Revil-ransom-demand.png), domaine public.*
+
 L'analyse des leak sites est une source d'intelligence précieuse. Elle révèle :
 
 - les cibles d'un opérateur (secteurs, pays, tailles d'entreprise) ;

@@ -46,6 +46,10 @@ La technique centrale du métier. Voici la méthode complète, en sept étapes.
 | `−` | Peu compatible — l'hypothèse le rend surprenant |
 | `−−` | **Fortement contredit** — l'hypothèse le rend très improbable |
 
+![Matrice ACH : quatre éléments croisés avec quatre hypothèses sur la secte Aum Shinrikyo](../../../../assets/cyber-threat-intelligence-analyser-et-reduire-l-incertitude-ach-tokyo.webp)
+
+*Un exemple de la CIA, sur la secte Aum Shinrikyo. C : compatible, I : incompatible, N : neutre. La dernière ligne est compatible avec tout : elle ne départage aucune hypothèse. Figure : CIA, [*A Tradecraft Primer*](https://www.cia.gov/resources/csi/static/Tradecraft-Primer-apr09.pdf), 2009 (recadrée).*
+
 **Étape 5 — Lire les colonnes, pas les lignes.** C'est le renversement méthodologique de la technique.
 
 > **On ne retient pas l'hypothèse qui a le plus de `++`. On écarte d'abord celles que des éléments solides contredisent.**
@@ -124,6 +128,10 @@ L'étape 1 est celle qu'on bâcle, et une matrice construite sur des hypothèses
 | C — changement légitime | Correspondance avec une note de version, un ticket, un déploiement | Aucune trace de changement dans les registres |
 
 **Ce que cette grille change** : elle transforme une analyse figée en **dispositif de veille orienté**. Et surtout, elle permet de conclure honnêtement en attendant : *« nous ne pouvons pas trancher ; voici les trois signaux que nous surveillons et qui trancheraient »*. C'est une conclusion parfaitement acceptable, et infiniment plus utile qu'une conclusion forcée.
+
+![Grille d’indicateurs d’instabilité politique, suivis par trimestre avec un code couleur](../../../../assets/cyber-threat-intelligence-analyser-et-reduire-l-incertitude-indicateurs-instabilite.webp)
+
+*Une grille remplie : les indicateurs sont fixés à l’avance, puis notés chaque trimestre. C’est la tendance d’une ligne qui alerte. Figure : CIA, [*A Tradecraft Primer*](https://www.cia.gov/resources/csi/static/Tradecraft-Primer-apr09.pdf), 2009 (recadrée).*
 
 ✅ **BONNE PRATIQUE (P1)** — Cette grille est aussi ce qui alimente le chapitre 30 : les signaux d'alerte deviennent des requêtes de détection. C'est le lien le plus direct entre l'analyse et l'opérationnel, et il est rarement exploité.
 

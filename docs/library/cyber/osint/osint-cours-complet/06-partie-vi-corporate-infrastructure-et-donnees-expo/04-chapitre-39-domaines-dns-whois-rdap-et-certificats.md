@@ -27,6 +27,10 @@ Un **nom de domaine** (`technovert.fr`) est résolu par DNS en adresse(s) IP. Le
 
 L'enregistrement crée des informations stockées dans le **WHOIS** historiquement, et désormais le **RDAP** (Registration Data Access Protocol).
 
+![Arbre des noms de domaine, de la racine aux sous-domaines, découpé en zones](../../../../assets/osint-cours-complet-espace-noms-domaine.webp)
+
+*L’arbre des noms de domaine. Chaque pointillé entoure une zone, gérée par ses propres serveurs : c’est là que se lisent les enregistrements. Image : contributeurs de Wikimedia, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Domain_name_space.svg), domaine public.*
+
 ## 39.3 WHOIS : l'histoire
 
 Le **WHOIS** historique exposait publiquement :

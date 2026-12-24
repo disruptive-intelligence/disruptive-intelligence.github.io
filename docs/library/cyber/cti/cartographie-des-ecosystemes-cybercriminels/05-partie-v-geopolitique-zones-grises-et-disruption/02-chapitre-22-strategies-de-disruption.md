@@ -54,6 +54,10 @@ Le retournement d'informateurs et la coopération de certains acteurs arrêtés 
 
 La forme de disruption la plus sous-estimée. La publication des échanges internes a précipité la fin de Conti (2022) puis de Black Basta (2025). La révélation de l'identité de LockBitSupp (mai 2024) a tué l'anonymat qui faisait son autorité, et rendu tout paiement à LockBit juridiquement risqué, puisqu'il est sous sanctions. Celle des opérateurs présumés de Lumma, publiée par des rivaux, a fait fuir ses clients.
 
+![Page de saisie du marché Hansa, avec la mention « contrôlé depuis le 20 juin »](../../../../assets/cartographie-des-ecosystemes-cybercriminels-hansa-saisie.webp)
+
+*La page affichée sur Hansa en juillet 2017. La phrase qui sème la méfiance : « contrôlé depuis le 20 juin ». La police gérait donc le marché en secret depuis un mois. Image : FBI, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hansa_market_seizure_notice.png), domaine public.*
+
 La méfiance est l'arme la plus puissante contre un écosystème basé sur la confiance. Si les acteurs soupçonnent que leur forum est infiltré, que leur opérateur partage des informations avec les forces de l'ordre, ou que leurs communications sont surveillées, la coopération devient plus chère et plus lente. Elle ne s'arrête pas : après la saisie de RAMP, les acteurs ont resserré les entrées et reconstruit ailleurs.
 
 ## 22.6 Mesurer l'effet d'une disruption

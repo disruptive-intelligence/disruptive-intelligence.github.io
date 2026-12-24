@@ -15,6 +15,10 @@ Le **cycle du renseignement** est le cadre méthodologique qui structure toute p
 
 Son utilité, appliquée à l'OSINT, est triple : il **prévient les deux pièges classiques** (collecte qui ne mène à rien faute d'orientation, rapport bâclé faute d'analyse), il **structure la communication** avec le commanditaire (chaque étape est lisible), et il **rend l'enquête reproductible** (un confrère peut reprendre à n'importe quelle étape).
 
+![Cercle en cinq étapes autour de la mission, entouré par l’évaluation et le retour](../../../../assets/osint-cours-complet-cycle-renseignement.webp)
+
+*Le cycle dans la doctrine américaine. La mission est au centre, et l’évaluation entoure toutes les étapes : on corrige en permanence, pas à la fin. Image : état-major interarmées américain, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:The_Intelligence_Process_JP_2-0.png), domaine public.*
+
 ## 5.2 Phase 1 — Orientation
 
 L'**orientation** est la phase la plus importante et la plus négligée. C'est ici que se forme la **question de renseignement**.

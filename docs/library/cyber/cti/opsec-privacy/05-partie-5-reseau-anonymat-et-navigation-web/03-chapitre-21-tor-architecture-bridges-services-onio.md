@@ -19,6 +19,10 @@ Tor (The Onion Router) route ton trafic à travers **trois relais successifs** :
 1. **Middle** : ne connaît ni l’origine ni la destination.
 1. **Exit** : connaît la destination mais pas l’origine.
 
+![Circuit Tor : client, guard, middle, exit, serveur](../../../../assets/opsec-privacy-circuit-tor.webp)
+
+*Les trois relais. Chacun ne connaît que ses deux voisins. Image : Tga.D, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tor_Circuit_Diagram.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 Chaque couche est chiffrée de manière à ce qu’aucun relais individuel n’ait l’image complète. C’est l’essence du *onion routing*.
 
 ## 21.2 Limites du modèle

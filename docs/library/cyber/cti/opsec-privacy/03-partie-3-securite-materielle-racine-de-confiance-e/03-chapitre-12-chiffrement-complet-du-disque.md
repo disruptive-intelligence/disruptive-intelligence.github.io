@@ -81,6 +81,10 @@ Au-dessus du chiffrement disque, des outils pour conteneurs individuels :
 
 **AFU (After First Unlock)** : l’appareil a été déverrouillé au moins une fois depuis le démarrage. Beaucoup de clés sont en mémoire ou dans le keychain. Dans cet état, l’écran verrouillé n’est plus qu’une interface : une faille du système, souvent exploitée par le port USB, donne accès aux données sans connaître le code. C’est le terrain des outils forensiques (Cellebrite, GrayKey).
 
+![Boîtier Cellebrite UFED avec écran et menu d’extraction](../../../../assets/opsec-privacy-ufed-extraction.webp)
+
+*Un boîtier d’extraction Cellebrite UFED (photo de 2013). Ce qu’il obtient dépend beaucoup de l’état du téléphone : éteint, ou déjà déverrouillé une fois. Image : jon crel, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Ufed_mobile_phone_imaging_device_%288661348282%29.jpg), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.fr).*
+
 **Conséquence opérationnelle critique** : avant une frontière, une manifestation ou une situation à risque de saisie, *éteindre complètement* l’appareil, pas seulement le verrouiller.
 
 - **iPhone** : maintenir le bouton latéral et un bouton de volume, puis glisser pour éteindre. Le même geste, **sans** aller jusqu’à l’extinction, désactive déjà Face ID et exige le code : utile en une seconde dans la poche.

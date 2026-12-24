@@ -77,6 +77,10 @@ Les **métadonnées EXIF** des photos sont l'un des sélecteurs OSINT les plus p
 - Auteur si renseigné.
 - Miniature intégrée : elle peut montrer l'image **avant** recadrage ou floutage.
 
+![Logiciel affichant latitude, longitude, altitude et heure d’une photo de chemin forestier](../../../../assets/osint-cours-complet-exif-gps.webp)
+
+*Rien ne permet de situer ce chemin à l’œil. Les métadonnées, elles, donnent ses coordonnées. Image : Emilio Gómez Fernández, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:EXIF_Reveal_-_GPS_Info.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
 **Outils.**
 
 - **ExifTool** (universel).

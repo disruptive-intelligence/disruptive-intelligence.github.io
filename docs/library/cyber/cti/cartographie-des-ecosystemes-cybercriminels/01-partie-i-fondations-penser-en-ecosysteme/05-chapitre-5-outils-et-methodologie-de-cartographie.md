@@ -56,6 +56,10 @@ Gephi est un logiciel open source d'analyse et de visualisation de réseaux, par
 - de calculer des métriques (degree centrality pour les hubs, betweenness centrality pour les brokers, modularity pour la détection de communautés) ;
 - de filtrer visuellement (par attribut, par métrique, par composante connectée).
 
+![Grand graphe social : un noyau dense, des grappes périphériques et de nombreux nœuds isolés](../../../../assets/cartographie-des-ecosystemes-cybercriminels-reseau-gephi.webp)
+
+*Un grand graphe bien mis en page : les métadonnées des archives de la Société des Nations. Les communautés et les nœuds de liaison se voient d’un coup d’œil. Image : Martin Grandjean, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Social_Network_Analysis_Visualization.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
 **Forces :** gratuit et open source, puissant sur les grands graphes (des dizaines de milliers de nœuds), calcul de métriques statistiques, visualisation sophistiquée.
 
 **Limites :** pas d'enrichissement automatique (contrairement à Maltego, Gephi ne va pas chercher de données — il analyse des données déjà collectées), courbe d'apprentissage non négligeable, interface moins intuitive que Maltego pour l'investigation interactive, développement ralenti ces dernières années (la communauté reste active mais les mises à jour majeures sont rares).

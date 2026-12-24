@@ -25,6 +25,10 @@ Concrètement, pour une requête du client Alice vers le site `example.com` :
 4. Guard → middle. Le middle déchiffre sa couche, voit l'adresse de l'exit mais ne connaît ni Alice (qui a parlé au guard) ni la destination finale.
 5. Middle → exit. L'exit déchiffre sa couche, voit la requête en clair (si HTTP) et l'envoie vers example.com. L'exit connaît la destination mais ne connaît pas Alice.
 
+![Le message entouré de trois couches de chiffrement, une par routeur](../../../../assets/dark-web-onion-couches.webp)
+
+*Les couches de l’oignon : chaque relais retire la sienne et ne découvre que l’étape suivante. Image : Harrison Neal, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Onion_diagram.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
 Réponse : même mécanisme en sens inverse. Au retour, chaque nœud ajoute sa couche, et le client les retire toutes.
 
 **Propriété clé** : dans ce modèle, aucun nœud seul ne connaît à la fois l'identité de l'origine (Alice) et la destination (example.com). Un adversaire doit **observer les deux extrémités** (guard et exit, ou les réseaux autour) pour corréler. C'est toute la sécurité du système — et son talon d'Achille.
@@ -38,6 +42,10 @@ Le réseau Tor comprend environ **10 000 relais** et 2 500 ponts fin 2026[^tor-s
 **Middle relays** : relais intermédiaires, les plus nombreux. Rôle de relais pur, sans visibilité ni sur l'origine ni sur la destination.
 
 **Exit relays** : relais qui parlent au monde extérieur. Les moins nombreux (risque juridique élevé — un abus commis via Tor sort par l'exit, dont l'opérateur peut recevoir des plaintes ou des requêtes légales). Ils forment une minorité des relais. Certains exits ont des politiques restrictives (bloquent certains ports, certains protocoles).
+
+![Circuit Tor : client, guard, middle, exit, serveur](../../../../assets/dark-web-circuit-tor.webp)
+
+*Un circuit Tor. Le dernier trajet, en vert, sort du réseau : le relais de sortie voit donc ce qui n’est pas chiffré par HTTPS. Image : Tga.D, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tor_Circuit_Diagram.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
 **Directory authorities** : serveurs qui maintiennent la liste des relais (le « consensus »). Il y a **9 directory authorities** actuellement, opérées par des entités de confiance (universités, Tor Project, individus de long terme). Tous les clients Tor téléchargent périodiquement ce consensus pour choisir leurs circuits.
 

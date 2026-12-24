@@ -40,6 +40,10 @@ sequenceDiagram
 ```
 
 
+![Chronologie : échange TCP, puis échange TLS 1.3 en un aller-retour](../../../../assets/certificats-numeriques-et-pki-en-entreprise-tls13-echanges.webp)
+
+*TLS 1.3 dans le temps : un aller-retour pour TCP, un seul pour TLS, puis les données. Image : Fleshgrinder et le projet Tango, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Full_TLS_1.3_Handshake.svg), domaine public.*
+
 Points importants :
 
 - Le serveur envoie son certificat **et les certificats intermédiaires** ; la racine est déjà dans le magasin du client. Un serveur qui oublie l'intermédiaire provoque l'erreur « chaîne incomplète ».
@@ -110,6 +114,10 @@ Ces obligations figurent dans les règles du CA/Browser Forum.[^br]
 
 Tout certificat TLS délivré par une autorité publique est inscrit dans des **journaux publics en ajout seul** (CT logs) : on peut y ajouter une entrée, pas en retirer ni en modifier une sans que cela se voie. Les principaux navigateurs refusent un certificat public qui n'apporte pas la preuve de son inscription (*SCT*).
 
+![Arbre de hachage : quatre blocs, leurs empreintes, jusqu’à une empreinte unique au sommet](../../../../assets/certificats-numeriques-et-pki-en-entreprise-arbre-merkle.webp)
+
+*La structure des journaux CT, un arbre de Merkle : modifier une seule entrée change l’empreinte du sommet, donc la fraude se voit. Image : Azaghal, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Hash_Tree.svg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr).*
+
 - Pour la défense : une entreprise peut surveiller ces journaux (par exemple sur crt.sh) et détecter un certificat émis à son nom sans qu'elle l'ait demandé. Le journal détecte, il n'empêche pas : la prévention, c'est CAA.
 - Pour l'attaquant et l'OSINT : ces journaux révèlent les sous-domaines d'une organisation (`vpn.`, `preprod.`, `admin.`), ce qui en fait une source classique de reconnaissance.
 - Un certificat **wildcard** ou un certificat de la PKI interne évite de publier un nom sensible. Un nom déjà publié reste dans les journaux : inutile de le « retirer ».
@@ -139,6 +147,10 @@ Pour le navigateur, un DV et un EV chiffrent exactement de la même façon : la 
 | GlobalSign | Autorité commerciale historique |
 | HARICA | Autorité académique grecque ; fournit depuis 2025 les certificats du réseau de la recherche européen |
 | Certigna, et d'autres prestataires français | Autorités françaises, également prestataires qualifiés eIDAS pour la signature et le cachet |
+
+![La racine publique est transmise à l’éditeur, qui la livre dans son logiciel](../../../../assets/certificats-numeriques-et-pki-en-entreprise-racine-vers-magasin.webp)
+
+*Pourquoi le navigateur fait confiance : l’éditeur du logiciel a déjà placé la racine dans son magasin. Figure : NIST, [SP 1800-16](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.1800-16.pdf), figure 2-5 (recadrée).*
 
 ## Zoom : Sectigo
 

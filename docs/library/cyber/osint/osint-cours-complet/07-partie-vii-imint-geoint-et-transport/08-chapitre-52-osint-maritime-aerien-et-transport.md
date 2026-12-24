@@ -23,6 +23,10 @@ Le **transport** (maritime, aérien, terrestre) est un terrain OSINT spécifique
 
 **AIS** (Automatic Identification System). Obligatoire pour les navires de 300 de jauge brute et plus en voyage international, et pour les navires à passagers. Émet position, vitesse, cap, identité.
 
+![Carte du pas de Calais couverte de navires identifiés par AIS](../../../../assets/osint-cours-complet-ais-pas-de-calais.webp)
+
+*Le pas de Calais vu par l’AIS. Un navire absent de la carte n’est pas forcément absent de la mer : beaucoup de petits bateaux n’émettent pas. Image : Pline, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AIS_Manche_Est.png), domaine public.*
+
 **Sources publiques AIS.**
 
 **Global Fishing Watch** (globalfishingwatch.org). Gratuit, conçu pour l'enquête : trajets, rencontres en mer, coupures d'AIS et détections radar de navires qui n'émettent pas.
@@ -100,6 +104,10 @@ Depuis 2022, une **dark fleet** russe et iranienne s'est développée pour conto
 ## 52.6 Aérien — ADS-B
 
 **ADS-B** (Automatic Dependent Surveillance-Broadcast). Système d'identification aérienne. Émet position, vitesse, altitude, identité.
+
+![Fenêtre listant des avions reçus : indicatif, altitude, vitesse, cap, position](../../../../assets/osint-cours-complet-adsb-reception.webp)
+
+*Des signaux ADS-B reçus avec une simple clé USB radio : code de l’avion, vol, altitude, vitesse, position. Rien n’est chiffré. Certaines lignes n’ont pas de position. Image : Wtshymanski, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Adscapture.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
 **Sources publiques ADS-B.**
 

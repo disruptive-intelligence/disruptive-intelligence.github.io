@@ -13,6 +13,10 @@ up:
 
 Un email de phishing est un système de composantes interdépendantes, chacune contribuant à la crédibilité globale du leurre. Comprendre ces composantes est essentiel pour le praticien — qu'il construise un test autorisé ou qu'il analyse une attaque en cours.
 
+![E-mail annoté : en-tête, objet, pièce jointe, salutation, corps, signature](../../../../assets/humint-social-engineering-anatomie-email.webp)
+
+*Les parties d’un e-mail où chercher un indice : en-tête, objet, pièce jointe, salutation, corps, signature, mention finale. Figure : NIST, [TN 2276](https://nvlpubs.nist.gov/nistpubs/TechnicalNotes/NIST.TN.2276.pdf), figure 1 (recadrée).*
+
 **L'expéditeur.** C'est le premier élément évalué par le destinataire — souvent le seul, sur mobile. L'attaquant dispose de plusieurs techniques pour simuler un expéditeur légitime. Le spoofing d'adresse exploite l'absence ou la mauvaise configuration de SPF/DKIM/DMARC pour envoyer un email qui affiche une adresse légitime dans le champ « From ». Le typosquatting utilise un domaine visuellement similaire (helios-aero.fr → helios-aer0.fr avec un zéro, ou heIios-aero.fr avec un « I » majuscule à la place du « l » : l'illusion tient dans un email, mais la barre d'adresse du navigateur affiche les domaines en minuscules, donc « heiios »). Le display name spoofing modifie le nom affiché sans toucher à l'adresse réelle : « Marc Tessier - DG Helios » <attaquant@domaine-malveillant.com> — sur mobile, seul le display name est visible par défaut. La compromission d'email légitime (reply-chain attack) est la technique la plus difficile à détecter : l'attaquant compromet une boîte mail réelle et s'insère dans un fil de conversation existant.
 
 **L'objet.** L'objet détermine l'ouverture de l'email. Les objets les plus efficaces combinent pertinence contextuelle et urgence modérée : « Mise à jour obligatoire — Portail RH » est plus efficace que « URGENT !!! Votre compte sera supprimé !!! » (trop agressif, signaux d'alerte). Les objets qui exploitent la curiosité (« Résultats de l'évaluation annuelle ») ou l'intérêt professionnel (« Invitation keynote — Congrès Aéronautique Lyon ») ont des taux d'ouverture supérieurs.
@@ -28,6 +32,10 @@ Un email de phishing est un système de composantes interdépendantes, chacune c
 - **Aucune pièce jointe, une consigne** : voir ClickFix ci-dessous.
 
 **ClickFix : faire exécuter la commande par la victime.** Une page affiche un faux contrôle « Vérifiez que vous êtes humain » ou une fausse erreur, et demande de copier-coller une commande dans la fenêtre Exécuter, un terminal ou la barre d'adresse de l'explorateur (variante FileFix).
+
+![Fausse page de vérification qui demande d’ouvrir Exécuter, de coller et de valider](../../../../assets/humint-social-engineering-clickfix-exemple.webp)
+
+*Une maquette de page ClickFix, inoffensive. Le signal d’alarme : aucun vrai contrôle ne demande d’ouvrir « Exécuter » ni de coller quoi que ce soit. Image : contributeurs de Wikimedia, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ClickFix_Example_English.png), domaine public.*
 
 - **Pourquoi cela marche** : aucun fichier n'est téléchargé par le navigateur, et l'utilisateur lance lui-même l'action. L'antivirus voit une commande légitime.
 - **Ampleur** : plus de la moitié des attaques détectées par Push Security au deuxième trimestre 2026[^pushq2] ; détections en hausse de 108 % entre le second semestre 2025 et le premier semestre 2026 chez ESET.[^esetcf] L'arrivée se fait surtout par des recherches web et des sites compromis, pas par email.

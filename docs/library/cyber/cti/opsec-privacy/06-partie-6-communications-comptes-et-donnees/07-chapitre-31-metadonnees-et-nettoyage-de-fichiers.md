@@ -23,6 +23,10 @@ Standard EXIF (Exchangeable Image File Format), embarqué dans la plupart des fo
 - **Paramètres techniques** (ouverture, ISO, focale, exposition, balance des blancs).
 - **Orientation** physique au moment de la prise (accéléromètre).
 
+![Logiciel affichant latitude, longitude, altitude et heure d’une photo de chemin forestier](../../../../assets/opsec-privacy-exif-gps.webp)
+
+*Un simple chemin en forêt, mais la photo contient la latitude, la longitude, l’altitude et l’heure. Image : Emilio Gómez Fernández, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:EXIF_Reveal_-_GPS_Info.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
 **Métadonnées image étendues, souvent négligées** :
 
 - **Profil ICC personnalisé** : si tu utilises un écran calibré ou un workflow professionnel, le profil ICC embarqué peut identifier ton matériel ou ton studio.
@@ -72,11 +76,19 @@ Office propose un « Inspecter le document » qui retire la plupart, mais pas to
 
 **Le principe.** Beaucoup d’imprimantes laser **couleur** ajoutent sur chaque page des micro-points jaunes presque invisibles, qui codent le numéro de série, la date et l’heure.
 
+![Le même texte imprimé, à droite sous un éclairage qui révèle des points jaunes](../../../../assets/opsec-privacy-points-jaunes.webp)
+
+*Même feuille, deux éclairages. À droite, la lumière bleue fait apparaître les points jaunes (HP Color LaserJet 3700). Image : Florian Heise, Druckerchannel.de, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HP_Color_Laserjet_3700_schutz_g.jpg), domaine public.*
+
 **Le cas Reality Winner (2017), souvent mal raconté.** Cette prestataire de la NSA a envoyé un document imprimé à The Intercept. Les points étaient bien visibles sur la version publiée. Mais, d’après la déclaration sous serment du FBI, l’enquête a abouti autrement : la rédaction avait montré une copie à un tiers pour l’authentifier, le pli du papier trahissait une impression, les **journaux** de la NSA listaient six personnes ayant imprimé ce document, et une seule avait écrit au média depuis son poste de travail.
 
 Deux leçons, donc : les points jaunes existent, et surtout **la journalisation interne suffit** à trouver qui a ouvert ou imprimé un document.
 
 **Mécanisme** : la quasi-totalité des imprimantes couleur professionnelles intègrent depuis les années 2000 un système de marquage forensique. Les motifs varient selon le constructeur. Rarement documenté par eux, étudié par l’EFF et par l’université de Dresde (« Machine Identification Code »). Les imprimantes noir et blanc ne sont pas concernées par ce procédé.
+
+![Motif de points répété sur une page, encadré en rouge](../../../../assets/opsec-privacy-points-jaunes-motif.webp)
+
+*Sous ultraviolets, le même motif se répète sur toute la page : un petit fragment suffit à lire le code. Image : Heino Sauerbrey, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Machine_Identification_Code.png), [CC BY-SA 3.0 de](https://creativecommons.org/licenses/by-sa/3.0/de/deed.fr).*
 
 **Défense** :
 

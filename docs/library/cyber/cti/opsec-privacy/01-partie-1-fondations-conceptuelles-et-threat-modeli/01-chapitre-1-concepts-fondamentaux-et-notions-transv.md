@@ -36,6 +36,10 @@ héritage militaire, cycle en 5 étapes, transposition civile
 
 L’OPSEC est née dans l’armée américaine pendant la guerre du Vietnam (opération Purple Dragon, 1966) après le constat que les Nord-Vietnamiens anticipaient les opérations sans avoir besoin de casser les codes : ils observaient des indicateurs (mouvements logistiques, communications radio routinières, rotations de personnel) qui, agrégés, révélaient les intentions. La parade fut de cesser de raisonner en *secrets* et de commencer à raisonner en *indicateurs*.
 
+![Affiche : un navire coule dans la fumée, avec le slogan « Loose lips might sink ships »](../../../../assets/opsec-privacy-loose-lips.webp)
+
+*« Les bavardages peuvent couler des navires » : l’idée de l’OPSEC, plus de vingt ans avant son nom. Image : affiche américaine, Seconde Guerre mondiale, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Loose_lips_might_sink_ships.jpg), domaine public.*
+
 Le cycle OPSEC formalisé comporte cinq étapes :
 
 1. **Identification des informations critiques** — qu’est-ce qui, si appris par l’adversaire, lui donnerait un avantage décisif ? Pour un individu : son adresse, ses contacts sensibles, sa localisation en temps réel, ses identifiants, sa relation à une source.

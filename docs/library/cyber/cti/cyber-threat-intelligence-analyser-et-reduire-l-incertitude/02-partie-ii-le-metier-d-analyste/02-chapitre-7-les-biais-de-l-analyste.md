@@ -25,6 +25,10 @@ Une mise au point préalable, parce qu'elle change complètement la façon d'abo
 
 ⚠️ Ce chapitre n'expose aucun mécanisme cognitif sous-jacent. Ce qui compte ici est : **comment ça se voit dans un livrable**, et **quel dispositif l'évite**. Les références académiques figurent en annexe.
 
+![Roue de plus de 180 biais cognitifs, regroupés en quatre familles](../../../../assets/cyber-threat-intelligence-analyser-et-reduire-l-incertitude-codex-biais-cognitifs.webp)
+
+*Plus de 180 biais recensés, en quatre familles : trop d’information, pas assez de sens, besoin d’agir vite, que retenir. Cliquer pour agrandir. Image : John Manoogian III et Buster Benson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cognitive_bias_codex_en.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 ## 7.2 Le biais de confirmation
 
 **Ce que c'est** : chercher, retenir et pondérer plus fortement ce qui va dans le sens de l'hypothèse qu'on a déjà.
@@ -89,6 +93,10 @@ Le jour 3 aurait dû remettre en cause le jour 1. Il a été absorbé.
 **Ce que c'est** : dans un collectif, la convergence prématurée vers une conclusion partagée, et la difficulté croissante à exprimer un désaccord à mesure que le consensus se forme.
 
 **Sa forme particulière en CTI** : le **récit dominant** du domaine à un moment donné. Il existe toujours une explication en vogue — une année ce sont les acteurs étatiques, une autre les chaînes d'approvisionnement, une autre l'automatisation par des modèles de langage. Ces sujets sont réels. Le biais consiste à les voir **partout**, y compris là où une explication banale suffirait.
+
+![Une ligne de référence à gauche, trois lignes A, B et C de longueurs différentes à droite](../../../../assets/cyber-threat-intelligence-analyser-et-reduire-l-incertitude-experience-asch.webp)
+
+*L’expérience d’Asch (1951) : quelle ligne a la même longueur que celle de gauche ? La réponse est C. Pourtant, quand tout le groupe en désignait une autre, environ un tiers des réponses suivaient le groupe. Image : Fred the Oyster, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Asch_experiment.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
 **Comment ça se voit** : quand tous les produits d'une organisation, sur six mois, convergent vers le même type d'explication.
 

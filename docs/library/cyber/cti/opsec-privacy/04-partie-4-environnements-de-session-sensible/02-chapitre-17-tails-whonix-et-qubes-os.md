@@ -27,6 +27,10 @@ Ces trois noms reviennent constamment ensemble dans la littérature privacy. Ils
 
 **Tails** est un système live, basé sur Debian, qui démarre depuis une clé USB. Il ne touche pas au disque local. Tout le trafic réseau est routé via Tor (sauf paramétrage avancé). À l’extinction, la RAM est purgée et il ne reste rien de la session. Le projet a rejoint le Tor Project en septembre 2024 ; la série 7 est la version courante fin 2026.
 
+![Bureau de Tails avec le menu des applications ouvert](../../../../assets/opsec-privacy-tails-bureau.webp)
+
+*Le bureau de Tails, ici dans une ancienne version (5.4) : un système Linux complet, qui oublie tout à l’extinction. Image : DerekTDR, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TAILS_5.4_screenshot.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 **Persistance chiffrée optionnelle** : sur la même clé USB, une partition chiffrée peut stocker certains éléments (bookmarks, clés PGP, configuration Tor, certains fichiers). C’est un opt-in conscient.
 
 **Workflow complet** :

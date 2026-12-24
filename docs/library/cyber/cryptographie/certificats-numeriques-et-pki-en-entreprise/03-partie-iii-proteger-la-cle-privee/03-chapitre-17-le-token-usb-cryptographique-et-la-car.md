@@ -13,6 +13,10 @@ up:
 
 Petit équipement cryptographique externe que l'utilisateur transporte et branche à son ordinateur. Exemples de familles de produits : YubiKey, Thales SafeNet eToken, HID Crescendo.
 
+![Clé YubiKey 5C NFC sur un trousseau, à côté d’une clé neuve dans son emballage](../../../../assets/certificats-numeriques-et-pki-en-entreprise-token-yubikey.webp)
+
+*Un token USB, ici une YubiKey 5C NFC. Image : Daniel Aleksandersen, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:YubiKey_5C_NFC.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
 Contrairement à une clé USB de stockage, un token cryptographique contient une **puce sécurisée** (*secure element*) qui génère et utilise les clés en interne. On ne peut pas « copier le contenu » d'un token comme on copie des fichiers.
 
 Le fonctionnement typique :
@@ -43,6 +47,10 @@ Pour que Windows et les applications utilisent le token, il faut un **middleware
 ## La carte à puce (smart card)
 
 Carte au format badge contenant un composant sécurisé, utilisable avec un lecteur (contact ou sans contact NFC). Le principe est le même que celui du token USB ; la différence réside dans le format physique et les interfaces.
+
+![Coupe d’une carte à puce : contacts, puce, fils de liaison, corps de la carte](../../../../assets/certificats-numeriques-et-pki-en-entreprise-carte-puce-coupe.webp)
+
+*Sous les contacts dorés, une vraie puce : c’est elle qui garde la clé et qui calcule. Image : Justin Ormont, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Smartcard_chip_structure_and_packaging_EN.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
 
 On en trouve dans les administrations (la carte agent des ministères, par exemple), les banques, les hôpitaux (carte CPS des professionnels de santé) et les environnements industriels sensibles.
 

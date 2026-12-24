@@ -92,6 +92,10 @@ Un écosystème **opportuniste** est un rassemblement temporaire autour d'une op
 
 Un écosystème **en réseau ouvert** est une communauté dont émergent, puis se dissolvent, des équipes et des marques. L'archétype est « The Com », nébuleuse surtout anglophone de jeunes gens recrutés sur Discord, Telegram et les plateformes de jeu, d'où viennent Scattered Spider, Lapsus$ et une partie de ShinyHunters. Il n'y a ni opérateur, ni règlement, ni frontière d'appartenance : une marque peut changer de mains, et un même nom couvrir des équipes sans lien entre elles (voir Ch.8).
 
+![Six formes de réseau : centralisé, dense, fragmenté, fermeture, attributs différents, deux types de liens](../../../../assets/cartographie-des-ecosystemes-cybercriminels-structures-reseau.webp)
+
+*Reconnaître une structure sur un graphe : centralisée (a), dense sans chef (b), fragmentée (c). Retirer le centre détruit la première, pas la deuxième. Image : Ö. Bodin, M. Mancilla García et G. Robins, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Social_network_characteristics_diagram.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
 > **Bonne pratique :** Lors de la cartographie d'un écosystème, l'une des premières questions analytiques à se poser est : « Quelle est la structure interne ? » La réponse conditionne l'évaluation de la résilience et oriente la stratégie de disruption (voir Ch.22).
 
 ## 2.6 Fil rouge — NEXUS : premier indice de classification

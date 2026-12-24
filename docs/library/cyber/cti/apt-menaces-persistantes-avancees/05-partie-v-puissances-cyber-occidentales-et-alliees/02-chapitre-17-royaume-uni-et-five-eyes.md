@@ -13,6 +13,10 @@ up:
 
 **Government Communications Headquarters** (GCHQ) est l’agence britannique d’origine électromagnétique et cyber. Héritière de Bletchley Park (déchiffrement Enigma pendant la Seconde Guerre mondiale), GCHQ est un partenaire étroit de la NSA — la relation US-UK en matière de SIGINT est la plus intégrée au monde, formalisée par l’**UKUSA Agreement** (1946) qui a évolué vers les Five Eyes.
 
+![Vue aérienne du siège circulaire du GCHQ](../../../../assets/apt-menaces-persistantes-avancees-gchq-cheltenham.webp)
+
+*Le siège du GCHQ à Cheltenham, surnommé « le Doughnut ». Image : ministère britannique de la Défense, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GCHQ-aerial.jpg), [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/).*
+
 **Mission** : collecte SIGINT mondiale, analyse cyber, soutien aux opérations militaires britanniques, protection de la sécurité nationale.
 
 **Structure** : GCHQ dispose d’une branche cyber offensive intégrée au **National Cyber Force** (voir 17.3) et d’une branche défensive dans le **NCSC** (voir 17.2). 

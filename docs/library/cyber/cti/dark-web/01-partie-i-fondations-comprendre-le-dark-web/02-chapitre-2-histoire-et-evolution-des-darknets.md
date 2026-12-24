@@ -27,6 +27,10 @@ Silk Road grandit rapidement. Au moment de sa saisie par le FBI en octobre 2013,
 
 Ulbricht est arrêté le 1er octobre 2013 dans une bibliothèque publique de San Francisco, ordinateur portable ouvert sur son interface administrateur. Identifié via plusieurs **erreurs OPSEC** cumulatives : une question sur Stack Overflow publiée sous son vrai nom puis renommée « frosty », un post sur un forum Bitcoin en avril 2011 sous le pseudonyme « altoid » promouvant Silk Road (alors tout nouveau), le même compte donnant plus tard son adresse Gmail nominative, un serveur CAPTCHA qui a leaké l'IP du serveur Silk Road lors d'une requête mal configurée (point débattu — les défenseurs d'Ulbricht ont soutenu que cette découverte était une reconstruction *a posteriori* par le FBI, possiblement couvrant une méthode de collecte classifiée).
 
+![Page « This hidden site has been seized » affichée sur Silk Road](../../../../assets/dark-web-silk-road-saisie.webp)
+
+*La page affichée sur Silk Road après la saisie d’octobre 2013. Image : FBI, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Silk_Road_Seized.jpg), domaine public.*
+
 Ulbricht est condamné en mai 2015 à **double perpétuité sans possibilité de libération conditionnelle plus 40 ans**, peine considérée comme disproportionnée par de nombreux observateurs (aucun meurtre n'a été commis ; les commandites alléguées ont pesé sur la peine sans condamnation, et l'inculpation séparée du Maryland a été abandonnée). Il est gracié par Donald Trump le 21 janvier 2025.
 
 L'héritage Silk Road est ambivalent : démonstration que l'e-commerce clandestin à grande échelle est possible (inspiration pour des dizaines de successeurs), mais aussi démonstration des limites de l'OPSEC individuelle face à une enquête FBI déterminée.

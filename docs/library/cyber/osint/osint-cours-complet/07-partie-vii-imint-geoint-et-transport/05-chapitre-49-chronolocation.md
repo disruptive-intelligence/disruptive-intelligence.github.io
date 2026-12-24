@@ -45,6 +45,10 @@ L'**analyse des ombres** est la technique la plus précise pour dater une photo 
 
 **L'ambiguïté à toujours écrire.** Le soleil passe à la même hauteur deux fois par an, de part et d'autre du solstice de juin : le 21 avril et le 21 août se ressemblent. Une ombre seule donne donc **deux dates**. La végétation, la météo ou un chantier départagent.
 
+![Trois angles du soleil au-dessus d’une maison : solstice d’hiver, équinoxe, solstice d’été](../../../../assets/osint-cours-complet-hauteur-soleil.webp)
+
+*À midi, au même endroit, le soleil passe de bas en hiver à haut en été. La ligne de l’équinoxe sert deux fois, en mars et en septembre : c’est l’ambiguïté. Image : Hartz, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Solar_altitude.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
 **Outils.**
 
 **SunCalc.org**. Version la plus complète : position du soleil, direction et **longueur** des ombres pour un objet de hauteur donnée.

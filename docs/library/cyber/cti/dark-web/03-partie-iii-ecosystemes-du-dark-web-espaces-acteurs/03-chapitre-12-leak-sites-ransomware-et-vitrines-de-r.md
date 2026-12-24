@@ -17,6 +17,10 @@ Historiquement, un ransomware chiffrait les données et demandait une rançon po
 
 Le modèle **double extorsion** (popularisé par Maze en 2019-2020) ajoute une couche. L'attaquant **exfiltre les données avant de les chiffrer**, puis menace de les publier publiquement si la rançon n'est pas payée — même si la victime a des backups et peut restaurer. L'intérêt criminel : augmente la pression (risque réputationnel, légal, contractuel de la publication), élargit le levier (même les victimes avec backups sont touchées).
 
+![Page de rançon de REvil : prix en Monero, compte à rebours, prix doublé à l’échéance](../../../../assets/dark-web-revil-demande-rancon.webp)
+
+*La pression par le temps : 5 millions de dollars en Monero, le double si le délai expire (REvil, juillet 2021). Image : groupe REvil, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Revil-ransom-demand.png), domaine public.*
+
 Le **leak site** est l'outil de cette menace. Plateforme publique où le groupe **revendique** la victime (nom, secteur, pays), **publie des échantillons** de données volées (documents sensibles, financiers, RH), **affiche un countdown** jusqu'à publication intégrale, et **publie intégralement** si non-paiement.
 
 L'effet psychologique est considérable. Une victime qui voit son nom publié sur un leak site majeur est dans une position extrêmement inconfortable — ses clients, partenaires, journalistes, autorités voient le post. La pression au paiement est forte.

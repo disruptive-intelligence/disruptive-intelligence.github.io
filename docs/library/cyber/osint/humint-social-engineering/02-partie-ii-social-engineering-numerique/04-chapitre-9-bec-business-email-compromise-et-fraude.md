@@ -18,6 +18,10 @@ Le Business Email Compromise est l'une des formes de cybercriminalité les plus 
 - **France, 2025, vu des banques** : la fraude par détournement de virement augmente de 62 % en valeur. Toutes victimes confondues, la fraude par manipulation atteint 516 millions d'euros (+34 %), soit 41,6 % de la fraude aux moyens de paiement.[^osmp-2]
 - **France, 2026, déclaratif** : 85 % des ETI et grandes entreprises et 60 % des PME disent avoir subi au moins une tentative de fraude en un an ; 40 % des entreprises ciblées en ont vu aboutir une.[^allianz]
 
+![Barres : investissement 8,6 milliards, BEC 3 milliards, faux support 2,1 milliards de dollars](../../../../assets/humint-social-engineering-ic3-top5-pertes.webp)
+
+*Les cinq fraudes les plus coûteuses déclarées au FBI en 2025. Le BEC est deuxième. Graphique : FBI, [rapport IC3 2025](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), page 9 (recadré).*
+
 Les chiffres de police sous-estiment le phénomène (beaucoup d'entreprises ne portent pas plainte), les sondages le mesurent plus largement (toutes fraudes confondues).
 
 Le BEC est redoutable parce qu'il ne repose sur aucun composant technique sophistiqué : pas de malware, pas de vulnérabilité logicielle, pas de zero-day. C'est une attaque de pure manipulation humaine — un email suffisamment crédible pour déclencher un virement vers un compte contrôlé par l'attaquant. La détection technique est donc intrinsèquement limitée : l'email ne contient ni lien malveillant ni pièce jointe piégée — seulement du texte convaincant.

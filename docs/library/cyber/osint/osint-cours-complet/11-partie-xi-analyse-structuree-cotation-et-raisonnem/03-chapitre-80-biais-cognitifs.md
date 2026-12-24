@@ -13,6 +13,10 @@ up:
 
 L'**analyste OSINT** est humain. Ses jugements sont sujets aux biais cognitifs documentés en psychologie. Reconnaître ses biais est la première défense contre eux.
 
+![Roue de plus de 180 biais cognitifs, regroupés en quatre familles](../../../../assets/osint-cours-complet-codex-biais-cognitifs.webp)
+
+*Plus de 180 biais recensés, en quatre familles. Cliquer pour agrandir. Image : John Manoogian III et Buster Benson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cognitive_bias_codex_en.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 ## 80.2 Biais de confirmation
 
 **Le plus important.** Tendance à chercher / privilégier les informations qui confirment l'hypothèse de départ.

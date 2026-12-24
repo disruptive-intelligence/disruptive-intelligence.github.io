@@ -13,6 +13,10 @@ up:
 
 L’**E2EE** signifie : seul l’émetteur et le destinataire peuvent lire le contenu. Les serveurs intermédiaires (fournisseur de messagerie, opérateur, FAI) voient du chiffré indéchiffrable. C’est la propriété fondatrice de Signal, WhatsApp (contenu), iMessage, Proton Mail (entre comptes Proton), etc.
 
+![Bob chiffre avec la clé publique d’Alice, Alice déchiffre avec sa clé privée](../../../../assets/opsec-privacy-chiffrement-cle-publique.webp)
+
+*Le principe : tout le monde peut chiffrer avec la clé publique d’Alice, elle seule peut déchiffrer. Le serveur au milieu ne voit que du chiffré. Image : Davidgothberg, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Public_key_encryption.svg), domaine public.*
+
 **Ce que l’E2EE protège** : le *contenu* des messages contre les intermédiaires.
 
 **Ce que l’E2EE ne protège pas** :
@@ -31,6 +35,10 @@ La **forward secrecy** (PFS) garantit qu’une clé compromise *aujourd’hui* n
 Sans elle, celui qui obtient ta clé privée aujourd’hui déchiffre toutes les communications passées qu’il avait enregistrées.
 
 **Signal Protocol** (utilisé par Signal, WhatsApp, Wire) implémente la forward secrecy par double ratchet. **PGP/GPG** ne l’implémente pas (cf. Ch 27, l’une des grandes limites de PGP).
+
+![Double Ratchet : des échanges Diffie-Hellman successifs renouvellent la clé racine et les clés de chaîne](../../../../assets/opsec-privacy-double-ratchet.webp)
+
+*Le double ratchet : de nouvelles clés naissent à chaque aller-retour, et les anciennes sont effacées. Image : contributeurs de Wikimedia, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Double_Ratchet_Algorithm.png), domaine public.*
 
 **Ce que la forward secrecy ne fait pas** : elle protège les messages **en transit**. Un message encore affiché dans l’application se lit sur l’appareil, forward secrecy ou non. D’où l’intérêt de l’effacement automatique.
 

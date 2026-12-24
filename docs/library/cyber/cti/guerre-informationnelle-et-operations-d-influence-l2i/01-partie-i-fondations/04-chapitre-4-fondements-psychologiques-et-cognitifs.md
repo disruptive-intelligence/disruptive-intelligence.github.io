@@ -48,6 +48,10 @@ Les notions de **chambre d'écho** et de **bulle de filtre** (Pariser, 2011) son
 - Sur Facebook, les sources du même bord sont majoritaires dans le fil, mais les réduire d'environ un tiers pendant l'élection américaine de 2020 n'a pas modifié les attitudes mesurées[^nyhan].
 - L'exposition aux contenus faux ou extrêmes est **concentrée** sur une petite minorité déjà très engagée, qui les recherche activement[^budak].
 
+![Entonnoir en deux temps : semer la tromperie, puis la faire résonner](../../../../assets/guerre-informationnelle-et-operations-d-influence-l2i-semer-amplifier.webp)
+
+*Un modèle en deux temps : *seeding*, on sème en cachant la source ; *echoing*, le récit s’appuie sur des disputes qui existaient déjà et circule tout seul. Image : C. Diaz Ruiz et T. Nilsson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disinformation_and_echo_chambers.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 Conséquence pratique : mesurer **qui** est exposé vaut mieux que compter les vues.
 
 ## 4.4 Le concept de cognitive warfare (OTAN)

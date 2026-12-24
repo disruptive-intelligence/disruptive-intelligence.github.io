@@ -41,6 +41,10 @@ Le **Trusted Platform Module** est une puce dédiée au stockage de clés crypto
 - Mesurer la chaîne de démarrage (Measured Boot) et libérer ces clés *seulement* si l’état correspond à un état attendu.
 - Attester à un service distant que l’appareil n’a pas été modifié.
 
+![Module TPM enfiché sur une carte mère Asus](../../../../assets/opsec-privacy-tpm-carte-mere.webp)
+
+*Un TPM sous forme de module enfichable. Aujourd’hui, il est le plus souvent intégré au processeur. Image : FxJ, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:TPM_Asus.jpg), domaine public.*
+
 **Effet pratique** : avec TPM 2.0 et déverrouillage automatique du disque, ton ordinateur déverrouille tout seul s’il démarre dans un état attendu, mais si quelqu’un a modifié le firmware, le bootloader ou les paramètres TPM, le déverrouillage échoue et tu es prévenu d’une intrusion. C’est puissant — mais cela suppose que tu surveilles les échecs (souvent un échec TPM est interprété par l’utilisateur comme un bug à contourner, ce qui annule la protection).
 
 ## 11.4 Coreboot, Heads, Pureboot

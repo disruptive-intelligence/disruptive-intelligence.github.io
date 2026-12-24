@@ -23,6 +23,10 @@ Le vocabulaire technique est dense et mérite d’être maîtrisé.
 
 **HMI** (Human-Machine Interface) : les écrans et interfaces par lesquels les opérateurs interagissent avec le SCADA/DCS. Peuvent être des applications Windows dédiées, des web clients, ou des panneaux industriels.
 
+![Architecture SCADA : centre de contrôle, liaisons, et stations distantes avec automates, capteurs et vannes](../../../../assets/apt-menaces-persistantes-avancees-scada-architecture.webp)
+
+*Une installation SCADA complète. En orange, le centre de contrôle ; en bleu, les stations distantes, où l’automate (PLC) lit les capteurs et commande vannes et pompes. Figure : NIST, [SP 800-82r3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf), figure 5 (recadrée).*
+
 **Historian** : base de données spécialisée qui stocke les valeurs historiques des capteurs et des commandes — utilisée pour l’analyse, le reporting, la conformité réglementaire. Exemples : OSIsoft PI System (racheté par AVEVA), GE Proficy Historian, Wonderware Historian.
 
 **SIS** (Safety Instrumented System — systèmes de sécurité industrielle) : systèmes **indépendants** du contrôle opérationnel, dont la **seule fonction** est d’arrêter le processus en cas de conditions dangereuses pour prévenir les accidents. Les SIS sont l’ultime filet de sécurité — si les contrôles classiques échouent, le SIS déclenche un arrêt d’urgence (shutdown). Exemples : Schneider Triconex, Rockwell/Allen-Bradley GuardLogix, Siemens SIMATIC S7-400F/FH, Honeywell Safety Manager. Les SIS font l’objet d’une norme spécifique (**IEC 61511**) et d’un niveau d’exigence (SIL — Safety Integrity Level) calibré selon le risque.
@@ -50,6 +54,10 @@ Le **modèle Purdue** (Purdue Enterprise Reference Architecture — PERA, étend
 **Niveau 5 — Internet / Cloud** : connectivité externe.
 
 **Niveaux SIS (parallèles)** : les SIS sont architecturalement **indépendants** des niveaux 1-3 du contrôle normal — ils ont leurs propres capteurs, leur propre logique, leurs propres actionneurs. Cette indépendance est la raison pour laquelle ils peuvent intervenir quand le contrôle normal échoue.
+
+![Trois modèles côte à côte : Purdue avec DMZ, ISA/IEC 62443 et IIC](../../../../assets/apt-menaces-persistantes-avancees-purdue-iec62443.webp)
+
+*À gauche, le modèle Purdue et ses deux DMZ. Au centre, l’approche ISA/IEC 62443, par zones reliées par des conduits contrôlés. Figure : NIST, [SP 800-82r3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf), figure 16 (recadrée).*
 
 **Le principe** : les flux doivent être **contrôlés strictement entre niveaux**, notamment entre les niveaux IT (4-5) et OT (3 et moins). Un accès au niveau 4 ne devrait jamais donner un accès direct au niveau 2 — il doit passer par la DMZ industrielle avec authentification et inspection.
 

@@ -31,11 +31,19 @@ Dans le langage courant, on distingue trois couches — simplification utile mê
 
 **Dark web**. Sous-ensemble du deep web accessible **uniquement via des réseaux d'anonymisation spécifiques** — principalement Tor (sites `.onion`), accessoirement I2P (eepsites), Hyphanet (ex-Freenet), Lokinet et quelques autres darknets plus confidentiels. Le dark web n'est pas simplement « non indexé » — il est **volontairement caché**, hébergé sur des infrastructures d'anonymisation qui masquent à la fois l'identité du serveur (son IP) et du visiteur (son IP). En volume, le dark web est une fraction **minuscule** d'Internet : quelques centaines de milliers d'adresses .onion observées par le Tor Project, dont beaucoup sont inactives, dupliquées, générées en masse ou sans site web derrière (§1.5).
 
+![Iceberg : le web de surface émerge, le deep web est immergé, les darknets sont un petit point](../../../../assets/dark-web-iceberg-web.webp)
+
+*Un iceberg aux bonnes proportions : la partie immergée, ce sont surtout nos boîtes mail et nos comptes bancaires. Les darknets n’en sont qu’un point. Image : Pierreangy, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Internet,_web,_deepweb_et_darknets_illustr%C3%A9s.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 ## 1.3 Darknets vs dark web : une distinction technique utile
 
 Un **darknet** est un réseau **overlay** (superposé à Internet) conçu pour l'anonymat. Tor est un darknet. I2P est un darknet. Freenet est un darknet. Chacun implémente un modèle d'anonymisation différent (onion routing, garlic routing, freenet caching) avec ses propres propriétés.
 
 Le **dark web** est l'ensemble des **contenus accessibles via ces darknets**. La distinction est importante : on peut utiliser le darknet Tor **sans visiter de site .onion** — par exemple, en utilisant Tor uniquement comme proxy pour naviguer de manière anonyme sur le web classique. Et on ne peut visiter un site .onion **qu'en passant par le réseau Tor**.
+
+![Ensembles emboîtés : Internet, web, web de surface, deep web, et darknet contenant le dark web](../../../../assets/dark-web-deep-dark-darknet.webp)
+
+*Le darknet est le réseau, le dark web les sites qu’il héberge. Certains sites existent des deux côtés. Image : inspection générale du ministère américain de la Justice, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Deep_web,_dark_web,_and_darknet_as_segments_of_the_Internet.png), domaine public.*
 
 En pratique, l'analyste manipule les deux termes. « Investiguer sur le dark web » signifie explorer les contenus hébergés sur les darknets. « Utiliser le darknet Tor » signifie exploiter l'infrastructure d'anonymisation, qu'on aille sur un .onion ou sur le clearnet via Tor.
 

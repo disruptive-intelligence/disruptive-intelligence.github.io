@@ -167,6 +167,10 @@ Adoption en 2025-2026 : Google, Apple, Microsoft, GitHub, Amazon, et beaucoup d�
 - **Nitrokey 3** : open source matériel et logiciel. Allemagne. Bon pour profil sensible/transparence.
 - **SoloKey** : open source, plus militante. Développement très ralenti : ne plus acheter sans vérifier l’état du projet.
 
+![Clé YubiKey 5C NFC sur un trousseau, à côté d’une clé neuve dans son emballage](../../../../assets/opsec-privacy-yubikey-5c.webp)
+
+*Une principale sur le trousseau, une de secours encore emballée : la bonne façon d’acheter ses clés. Image : Daniel Aleksandersen, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:YubiKey_5C_NFC.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
 **Stratégie à deux clés** : toujours avoir une clé principale et une clé de secours, enregistrées toutes deux sur tes comptes critiques. La principale au quotidien, la secondaire dans un coffre. Une clé FIDO2 **ne se copie pas** : il faut enregistrer les deux séparément sur chaque compte. Leur définir un code PIN.
 
 ## 29.13 Procédure en cas de compromission

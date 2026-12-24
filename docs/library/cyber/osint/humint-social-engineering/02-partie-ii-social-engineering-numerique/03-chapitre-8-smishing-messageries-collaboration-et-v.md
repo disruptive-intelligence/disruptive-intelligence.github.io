@@ -13,6 +13,10 @@ up:
 
 Le smishing (SMS phishing) exploite les spécificités du canal SMS : messages courts, contexte limité, URLs raccourcies qui masquent la destination réelle, et confiance instinctive dans les SMS (perçus comme plus personnels et plus fiables que les emails). Le spoofing d'expéditeur SMS (sender ID spoofing) permet d'afficher un nom d'entreprise (« Helios-RH », « IT-Support ») au lieu d'un numéro, ce qui renforce la crédibilité : le faux message peut même s'insérer dans le fil des vrais messages du même expéditeur. En France, un SMS douteux se transfère au 33700.
 
+![SMS de fausse livraison avec un lien court](../../../../assets/humint-social-engineering-exemple-smishing.webp)
+
+*Un SMS typique : une livraison, un code crédible, un lien illisible. Image : Belbury, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Example_phishing_SMS.svg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr).*
+
 Les prétextes classiques incluent : notification de livraison avec lien de suivi, alerte bancaire avec demande de vérification, message RH sur les congés ou la paie, et alerte de sécurité (« accès suspect à votre compte »). En simulation, le taux de clic médian sur les canaux téléphoniques est 40 % plus élevé que par email (environ 2 % contre 1,4 %)[^dbir-4], parce que les utilisateurs mobiles sont moins entraînés à la vigilance sur ce canal et que les indicateurs de fraude (URL complète, en-têtes, adresse d'expéditeur) sont moins visibles sur un écran de smartphone.
 
 ## 8.2 Messageries chiffrées et réseaux sociaux
