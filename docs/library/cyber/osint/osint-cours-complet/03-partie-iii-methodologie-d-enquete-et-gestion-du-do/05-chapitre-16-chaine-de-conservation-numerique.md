@@ -27,7 +27,7 @@ L'objectif : garantir qu'**un élément présenté en preuve est bien celui qui 
 
 ## 16.3 Hash SHA-256 : la signature de l'intégrité
 
-Le **hash cryptographique** est la signature mathématique d'un fichier. Un changement d'un seul bit produit un hash totalement différent. SHA-256 est le standard contemporain (SHA-1 et MD5 sont obsolètes pour usage forensique).
+Le **hash cryptographique** est l'empreinte d'un fichier (ce n'est pas une signature : il ne dit pas qui l'a calculé). Un changement d'un seul bit produit un hash totalement différent. SHA-256 est le standard contemporain (SHA-1 et MD5 sont obsolètes pour usage forensique).
 
 **Pratique.**
 
@@ -54,9 +54,9 @@ L'horodatage prouve **quand** l'élément a été collecté.
 
 **Horodatage simple.** Date et heure consignées dans le journal. Suffisant pour l'enquête interne, mais auto-déclaratif (l'analyste peut, théoriquement, ré-écrire son journal).
 
-**Horodatage matériel** (timestamping qualifié). Un tiers de confiance horodate la donnée. Services européens conformes eIDAS : Universign, DocuSign, certaines API gratuites. Le hash + horodatage est signé par le tiers de confiance et opposable.
+**Horodatage électronique qualifié.** Un prestataire de confiance signe le couple hash + heure. Au sens du règlement eIDAS (art. 41 et 42), il bénéficie d'une **présomption** d'exactitude de la date et d'intégrité des données dans toute l'UE. Choisissez un prestataire inscrit sur la liste de confiance européenne (Universign, Certigna, par exemple).
 
-**Horodatage blockchain.** Certaines solutions ancrent le hash dans une blockchain publique (OpenTimestamps via Bitcoin), créant un timestamp impossible à falsifier rétroactivement. Pour les enquêtes à fort enjeu judiciaire.
+**Horodatage blockchain.** Certaines solutions ancrent le hash dans une blockchain publique (OpenTimestamps via Bitcoin), créant un timestamp impossible à falsifier rétroactivement. Gratuit et vérifiable par tous, mais ce n'est **pas** un horodatage qualifié : le juge l'apprécie librement, sans présomption. À utiliser en complément.
 
 **Pour le journalisme et l'enquête privée.** Horodatage simple en général suffit. Pour les éléments destinés au judiciaire, **horodatage qualifié** recommandé.
 
@@ -136,23 +136,31 @@ Quand un élément est transmis (au client, à un avocat, à un magistrat) :
 
 ## 16.9 Limites OSINT versus forensique judiciaire
 
-La chaîne de conservation OSINT **n'équivaut pas** à la chaîne forensique judiciaire stricte (saisie pénale, scellés, hash devant huissier).
+La collecte OSINT **n'équivaut pas** à une saisie judiciaire (perquisition, scellés, expertise). Entre les deux, le **constat par commissaire de justice** (nom des huissiers depuis juillet 2022) donne une force particulière à ce que vous avez vu.
 
 **OSINT.**
 
 - Auto-collectée par l'analyste.
 - Hash auto-déclaré (sauf horodatage qualifié).
 - Intégrité technique, mais pas d'autorité judiciaire de saisie.
-- **Valeur indicative et orientante**, pas évidence pénale autosuffisante.
+- **Recevable mais discutable** : en matière pénale la preuve est libre (art. 427 du code de procédure pénale), et le juge apprécie. Une capture d'écran n'est pas dépourvue de valeur par nature, mais elle se conteste facilement.[^capture]
+
+**Constat de commissaire de justice.**
+
+- Ses constatations matérielles font foi jusqu'à preuve contraire.
+- La norme **NF Z67-147** (2010) décrit le protocole attendu sur Internet : adresse IP, horloge, cache et cookies vidés, absence de proxy. Elle n'est pas obligatoire, mais s'en écarter fragilise le constat.
+- À demander tôt, quand un contenu décisif risque de disparaître.
 
 **Forensique judiciaire.**
 
 - Saisie sous procédure (perquisition, réquisition).
-- Scellés, horodatage huissier, contre-signature.
+- Scellés, procès-verbal, contradictoire.
 - Hash certifié par expert judiciaire.
-- **Valeur probante directe**.
+- **Forte valeur probante**, mais toujours débattue contradictoirement : le juge n'est lié par aucune expertise.
 
 **Implication.** L'OSINT produit du renseignement orienteur, qui peut justifier une enquête judiciaire. Lors de cette enquête, les éléments seront **re-collectés** sous procédure pour acquérir valeur probante. La chaîne de conservation OSINT facilite cette re-collecte (les magistrats savent où chercher), mais ne la remplace pas.
+
+**Et la preuve obtenue de façon déloyale ?** Au pénal, un particulier peut produire une preuve même illicite, que le juge évaluera. Au civil, l'Assemblée plénière l'admet depuis le 22 décembre 2023 si elle est **indispensable** et l'atteinte **proportionnée**. Cela rend la preuve recevable, mais n'efface pas l'infraction commise pour l'obtenir.
 
 ## 16.10 Admissibilité 2026 dans un monde post-deepfakes
 
@@ -185,5 +193,7 @@ L'arrivée des contenus synthétiques sophistiqués (Ch.53-59) complique l'admis
 | Limites | Renseignement orienteur, pas preuve pénale autonome |
 
 La chaîne de conservation n'est pas un luxe — c'est ce qui transforme votre travail en livrable opposable. Sans elle, vous produisez du commentaire.
+
+[^capture]: Cass. com., 7 juillet 2021, n° 20-22.048 ; exposé et règles du constat : [PV de constat de SMS, WhatsApp ou iMessage](https://www.simonnetavocat.fr/pv-de-constat-de-sms-whatsapp-ou-imessage-comment-letablir-et-comment-le-contester/).
 
 -----

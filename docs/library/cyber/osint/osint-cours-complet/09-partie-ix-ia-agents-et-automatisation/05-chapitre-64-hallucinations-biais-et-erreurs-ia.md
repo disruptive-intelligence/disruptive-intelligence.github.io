@@ -134,7 +134,7 @@ Le piège n'est pas dans le LLM, mais dans la **psychologie de l'analyste**.
 
 **Exemple section méthodologique.**
 
-> « Cette enquête a mobilisé des LLMs (Claude 4, GPT-4) pour assistance en extraction d'entités, traduction et reformulation. Tous les faits et conclusions ont fait l'objet d'une vérification directe sur sources primaires. Aucune affirmation n'est issue de la seule production LLM sans corroboration externe. Les limites connues des LLMs (hallucinations, biais d'entraînement, cutoff training) ont été prises en compte dans la cotation des faits. »
+> « Cette enquête a mobilisé des LLMs ([nom et version exacts], [date]) pour assistance en extraction d'entités, traduction et reformulation. Tous les faits et conclusions ont fait l'objet d'une vérification directe sur sources primaires. Aucune affirmation n'est issue de la seule production LLM sans corroboration externe. Les limites connues des LLMs (hallucinations, biais d'entraînement, cutoff training) ont été prises en compte dans la cotation des faits. »
 
 ## 64.12 Synthèse
 

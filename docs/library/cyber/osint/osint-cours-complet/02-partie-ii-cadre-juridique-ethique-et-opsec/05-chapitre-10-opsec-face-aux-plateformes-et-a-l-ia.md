@@ -42,10 +42,10 @@ Les outils OSINT modernes communiquent avec leurs serveurs. Chaque requête rév
 **Vecteurs typiques.**
 
 - **APIs OSINT commerciales** (Shodan, DeHashed, IntelX, Hunter) : le fournisseur sait ce que vous cherchez, par horodatage et IP. Logs conservés.
-- **LLMs commerciaux** (ChatGPT, Claude, Gemini) : le contenu de vos prompts est conservé selon les conditions du fournisseur. Vos prompts d'investigation révèlent vos cibles, vos hypothèses, votre méthode.
+- **LLM commerciaux** (ChatGPT, Claude, Gemini) : vos requêtes révèlent vos cibles, vos hypothèses et votre méthode. Leur conservation dépend de l'offre et des réglages : chez Anthropic, 30 jours si l'amélioration des modèles est désactivée, 5 ans si elle est activée.[^claudedata] Vérifiez ce réglage avant la première requête.
 - **Outils SaaS OSINT** (Maltego cloud, Hunchly cloud, plateformes commerciales) : centralisation des données d'enquête chez le fournisseur.
 - **Reverse image cloud** : votre image cible est envoyée au serveur de recherche, indexée potentiellement.
-- **Outils de géolocalisation IA** (GeoSpy, GeoSeer) : votre image cible est envoyée et conservée.
+- **Outils de géolocalisation IA** (GeoSeer, Picarta, assistants multimodaux) : votre image cible est envoyée et conservée.
 
 **Le risque réel.** Une compromission, une réquisition judiciaire, une faille, ou simplement un employé indiscret du fournisseur peut exposer l'ensemble de vos investigations. Pour des cibles étatiques avec capacités SIGINT, l'observation directe du trafic est possible.
 
@@ -64,7 +64,7 @@ Les LLMs commerciaux sont devenus des outils de recherche au quotidien. Leur uti
 
 - **Anonymiser les prompts** : ne pas inclure de noms réels, d'identifiants, de données personnelles si évitable. Utiliser des placeholders (« la cible », « l'individu A »).
 - **Compte d'investigation dédié** : pas le compte personnel professionnel, pas le compte client.
-- **Privilégier les modèles avec opt-out** : OpenAI Enterprise, Anthropic Claude avec opt-out, Mistral hébergé en UE.
+- **Choisir une offre professionnelle** qui exclut contractuellement l'entraînement sur vos données et limite la conservation, avec un hébergement européen si le client l'exige. À défaut, modèle local (Ch.65).
 - **LLMs locaux** pour les sujets sensibles (Ch.65) : Ollama, LM Studio, vLLM auto-hébergé.
 - **Cloisonner les contextes** : ne pas mélanger plusieurs investigations dans la même session.
 
@@ -111,14 +111,14 @@ Une cible compétente peut détecter qu'elle est investiguée.
 **Signaux côté cible.**
 
 - **Recherches Google** : un dirigeant qui surveille « son nom » avec Google Alerts voit les nouvelles indexations.
-- **Visites LinkedIn** : LinkedIn notifie qui consulte un profil (sauf mode privé, qui implique une perte de fonctionnalité d'investigation).
+- **Visites LinkedIn** : LinkedIn indique qui a consulté un profil. Le mode privé masque votre nom à la personne visitée ; en contrepartie, un compte gratuit ne voit plus ses propres visiteurs.
 - **Notifications Twitter/X** : les retweets, likes, mentions remontent.
 - **Audit des connexions** : les comptes consultés via une connexion suspecte sont signalés.
 - **Honeypots** : la cible elle-même peut déposer des fichiers piégés (canary tokens) ou des liens piégés.
 
 **Contre-mesures.**
 
-- Mode privé LinkedIn (ou compte premium pour le voir).
+- Activer le mode privé de LinkedIn **avant** la première visite, et vérifier après chaque reconnexion qu'il l'est resté.
 - Pas d'interaction (pas de like, pas de retweet, pas de réponse).
 - Connexion via VPN constante.
 - Pas de téléchargement de fichiers d'origine suspecte sans isolation.
@@ -171,5 +171,7 @@ Pour les sujets de haute sensibilité, le local est la règle.
 | Centralisation cloud | Knowledge graph local pour sensibles |
 
 > **Principe directeur 2026.** Plus votre boîte à outils OSINT est puissante, plus elle est observable. La maîtrise consiste à choisir consciemment quel outil pour quel niveau de sensibilité — pas à utiliser l'outil le plus puissant par défaut.
+
+[^claudedata]: Anthropic, [How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data), consulté en décembre 2026.
 
 -----

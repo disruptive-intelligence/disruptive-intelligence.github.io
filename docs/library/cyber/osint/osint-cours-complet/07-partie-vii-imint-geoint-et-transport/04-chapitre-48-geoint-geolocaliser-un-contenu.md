@@ -68,7 +68,7 @@ Pour une investigation Ukraine, un journaliste Bellingcat peut géolocaliser une
 
 **Végétation.**
 
-- Essences révélant climat (palmiers = tropical, conifères = nord).
+- Essences révélant le climat, avec prudence : les palmiers poussent aussi en Méditerranée et jusqu'en Cornouailles. Cherchez des associations (olivier + cyprès + chêne vert), pas une plante isolée.
 - Saisonnalité.
 
 **Lignes électriques.**
@@ -87,6 +87,13 @@ Pour une investigation Ukraine, un journaliste Bellingcat peut géolocaliser une
 **Mapillary** (mapillary.com, racheté Meta) : Street View collaboratif, mondial.
 
 **KartaView** (anciennement OpenStreetCam) : alternative open source à Street View.
+
+**Outils gratuits de Bellingcat et de la communauté.**
+
+- **OpenStreetMap Search** (Bellingcat) : trouver un endroit d'après ce qui se côtoie (« un pont ferroviaire à moins de 200 m d'une église »), sans écrire de requête Overpass.
+- **Shadow Finder** (Bellingcat) : à partir de la hauteur d'un objet, de son ombre et de l'heure, trace sur la carte toutes les zones possibles.
+- **PeakVisor** : reconnaître un profil de montagnes.
+- Leur boîte à outils en ligne, tenue à jour, indique le prix et les limites de chaque service.[^bctoolkit]
 
 **Wikimapia** : couches contributives sur points d'intérêt.
 
@@ -155,5 +162,7 @@ Les **LLMs multimodaux** (GPT, Claude, Gemini) peuvent suggérer des géolocalis
 | Confirmation | Cohérence relative |
 | Documentation | Captures avec coordonnées GPS |
 | Cotation | Niveau de confiance |
+
+[^bctoolkit]: Bellingcat, [Online Investigation Toolkit](https://bellingcat.gitbook.io/toolkit/).
 
 -----

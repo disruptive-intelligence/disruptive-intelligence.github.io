@@ -23,7 +23,7 @@ Usages :
 
 ## 46.2 Yandex Images : référence 2026
 
-**Yandex Images** est régulièrement classé comme le meilleur moteur de recherche inversée pour 2026.
+**Yandex Images** reste, avec Google Lens, l'un des deux moteurs à lancer en premier : il excelle sur les visages et les scènes d'Europe de l'Est. L'image part sur des serveurs russes (Ch.19).
 
 **Forces.**
 
@@ -118,7 +118,7 @@ Les résultats sont **différents**. Aucun moteur n'indexe tout. La combinaison 
 | Multi-moteurs | Yandex + Google Lens + TinEye + Bing |
 | Recadrages | Tester crops si nécessaire |
 | Examen résultats | Sources primaires identifiées |
-| Provenance | Source la plus ancienne (TinEye « first seen ») |
+| Provenance | Première apparition connue. La date de TinEye est celle de **son** indexation, pas de la publication |
 | Documentation | Captures avec timestamps |
 | Synthèse | Cotation et hypothèses |
 

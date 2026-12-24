@@ -13,6 +13,7 @@ up:
 
 Un SOC détecte des tentatives de connexion suspectes depuis une IP particulière vers l'infrastructure de l'organisation. L'analyste OSINT est mandaté pour caractériser l'infrastructure adverse en sources ouvertes : qui possède cette IP, quelle infrastructure y est associée, quel acteur potentiel.
 
+Le domaine, le pseudonyme et les sociétés de ce cas sont inventés.
 ## 100.2 Étape 1 — IP de départ
 
 **IP.** `185.XXX.XXX.XXX`.
@@ -27,33 +28,33 @@ Un SOC détecte des tentatives de connexion suspectes depuis une IP particulièr
 
 **ASN.** `XXX Hosting LLC` : hébergement type « bulletproof » avec historique d'usage criminel.
 
-**Reverse IP.** 87 sites hébergés sur cette IP. Examen :
+**Reverse IP.** 87 sites hébergés sur cette IP. Ces sites partagent un serveur, ce qui ne prouve pas qu'ils aient le même propriétaire. Examen :
 
 - 12 domaines avec patterns de typosquatting bancaires.
 - 23 domaines avec aspect phishing.
 - 14 domaines avec activité douteuse (carding).
 
-**Conclusion.** IP très probable d'infrastructure criminelle.
+**Conclusion.** Hébergement très probablement complaisant, loué par **plusieurs** acteurs.
 
 ## 100.4 Étape 3 — Domaines liés
 
 **Sur l'IP.** Identification de domaines actifs avec dernière activité.
 
-**Cross-recherche.** Un domaine `update-windows[.]com` est notamment actif et utilisé pour phishing crédentiels Windows.
+**Cross-recherche.** Un domaine `maj-windows[.]example` est notamment actif et utilisé pour hameçonnage d'identifiants.
 
 **Recherche dans bases CTI.**
 
 - abuse.ch URLhaus : confirmé URL malveillante.
-- VirusTotal : associé à malware Vidar.
+- VirusTotal : échantillon Vidar qui contacte ce domaine.
 - MalwareBazaar : sample disponible (hash documenté).
 
 ## 100.5 Étape 4 — Acteur
 
-**Vidar.** Infostealer connu, vendu sur forums russophones depuis 2018.
+**Vidar.** Infostealer connu, vendu sur forums russophones depuis 2018 et toujours maintenu (version 2 annoncée à l'automne 2025).
 
 **Operators.** Plusieurs groupes utilisent Vidar (modèle MaaS — Malware-as-a-Service). Attribution précise difficile.
 
-**Recherche complémentaire.** Le domaine `update-windows[.]com` a été enregistré récemment (3 mois). Recherche WHOIS historique : email enregistrement masqué.
+**Recherche complémentaire.** Le domaine `maj-windows[.]example` a été enregistré récemment (3 mois). RDAP : titulaire masqué.
 
 **Recherche dans canaux Telegram cybercriminels.** Un canal vend des « configs Vidar ready-to-use » avec mention d'un C2 server identique à l'IP examinée. Vendeur : `@vidar_panels`. Compte actif depuis 1 an.
 
@@ -67,36 +68,36 @@ Un SOC détecte des tentatives de connexion suspectes depuis une IP particulièr
 
 **Cross-recherche.** `vidar_panels` apparaît également sur XSS forum (russophone cybercriminel). Membre depuis 18 mois.
 
-**Conclusion.** Acteur cybercriminel privé opérant un C2 Vidar et vendant accès. Pas signature étatique apparente.
+**Conclusion.** Le vendeur loue probablement ce panneau à des clients. Celui qui a attaqué l'organisation est sans doute l'un d'eux, et reste inconnu.
 
 ## 100.7 Étape 6 — IOCs consolidés
 
 **Liste d'IOCs.**
 
 - IP `185.XXX.XXX.XXX`.
-- Domaines : `update-windows[.]com`, `[autres]`.
+- Domaines : `maj-windows[.]example`, `[autres]`.
 - Hashes Vidar samples : [SHA-256].
 - TTPs : phishing email → Vidar dropper → C2 → exfiltration browser data.
 
-**Format STIX/TAXII** pour partage MISP communauté.
+**Partage** : événement MISP, ou objets STIX transmis par TAXII. Ce sont deux formats distincts, MISP sait convertir de l'un à l'autre.
 
 ## 100.8 Étape 7 — Recommandations défensives
 
 **Pour l'organisation.**
 
-- Bloquer IP + domaines identifiés.
+- Bloquer l'IP et les domaines, avec une **date d'expiration** : une IP louée change de client.
 - Hunt sur réseau : recherche d'IOCs sur logs historiques.
 - Awareness employés : phishing Windows.
 - Renforcement EDR sur postes Windows.
 - Veille active sur acteur `@vidar_panels`.
 
-**Partage.** IOCs partagés via MISP communauté (TLP:AMBER).
+**Partage.** IOCs partagés via MISP communauté (TLP:GREEN, ou AMBER si la victime est reconnaissable).
 
 ## 100.9 Étape 8 — Production
 
 **Note CTI.**
 
-> **BLUF.** L'IP `185.XXX.XXX.XXX` identifiée comme C2 Vidar opéré par l'acteur cybercriminel privé `@vidar_panels`. Infrastructure associée comprend 87+ domaines, dont `update-windows[.]com` (phishing Windows). Pas de signature étatique. **Recommandations : blocage immédiat, hunt sur logs, awareness employés, partage IOCs MISP.**
+> **BLUF.** L'IP `185.XXX.XXX.XXX` héberge un serveur de commande Vidar, très probablement loué par le vendeur `@vidar_panels`. L'IP est partagée par 87 sites, dont 12 imitent des banques ; rien n'établit qu'ils appartiennent au même acteur. Le client à l'origine de l'attaque n'est pas identifié. **Recommandations : blocage immédiat, hunt sur logs, awareness employés, partage IOCs MISP.**
 
 ## 100.10 Pédagogie
 
@@ -154,6 +155,6 @@ Au-delà de la réponse à incident, le **threat hunting** OSINT :
 
 **Niveau 3 — Strategic.** Analyse de tendances, anticipation, coordination internationale, sponsoring de recherche, threat modeling stratégique.
 
-**Pour OSINT externe.** Le master OSINT permet d'atteindre niveau 2 sur les composantes externes. Niveau 3 demande investissement institutionnel (CrowdStrike Falcon X, Recorded Future, Mandiant Advantage, équipe dédiée).
+**Pour OSINT externe.** Le master OSINT permet d'atteindre niveau 2 sur les composantes externes. Niveau 3 demande investissement institutionnel (CrowdStrike, Google Threat Intelligence, Recorded Future, équipe dédiée).
 
 -----

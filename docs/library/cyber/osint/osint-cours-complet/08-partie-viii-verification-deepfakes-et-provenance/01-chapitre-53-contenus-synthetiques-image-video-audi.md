@@ -30,14 +30,14 @@ Conséquences pour l'OSINT :
 
 **Vidéos.**
 
-- **Face swap** : remplacer un visage dans une vidéo (DeepFaceLab, FaceFusion, dernières évolutions IA).
+- **Face swap** : remplacer un visage dans une vidéo (FaceFusion, Deep-Live-Cam en direct pendant une visioconférence).
 - **Reenactment** : faire dire / faire faire des choses à un visage existant (Wav2Lip, et nouvelles générations).
-- **Synthèse complète** : créer une vidéo entièrement (Sora, Veo, Runway Gen-3, Pika).
+- **Synthèse complète** : créer une vidéo entière, son compris (Veo, Kling, Runway, Seedance). L'application grand public Sora d'OpenAI a fermé en 2026, mais ses vidéos circulent toujours.
 - **Avatars vidéo** : HeyGen, Synthesia créent des présentateurs synthétiques convaincants.
 
 **Audio.**
 
-- **Voice cloning** : reproduire une voix à partir de courts samples (ElevenLabs, Resemble AI, Tortoise TTS). En 2026, 10-30 secondes d'échantillon suffisent.
+- **Voice cloning** : reproduire une voix à partir de courts samples (ElevenLabs, Resemble AI, Tortoise TTS). En 2026, quelques secondes à une minute d'échantillon suffisent.
 - **Synthèse vocale** : créer une voix originale (TTS classique évolué).
 
 **Texte.**
@@ -79,13 +79,13 @@ L'analyste OSINT doit pouvoir distinguer **usage légitime** (souvent étiqueté
 
 ## 53.5 Détection : limites de l'œil humain
 
-L'**œil humain non-entraîné** ne distingue plus fiablement un deepfake moderne d'une vidéo réelle. Études 2024-2025 :
+L'**œil humain non-entraîné** ne distingue plus fiablement un deepfake moderne d'une vidéo réelle. Ordres de grandeur issus des études publiées (50 % = le hasard) :
 
-- Visages synthétiques (StyleGAN3, diffusion) : taux de détection humaine ~50 % (équivalent hasard).
-- Voix clonées sophistiquées : taux de détection humaine ~60 %.
-- Vidéos deepfake haut de gamme : taux de détection ~55-65 %.
+- Visages et images de synthèse : entre 50 et 60 % de bonnes réponses.
+- Voix clonées : autour de 60 à 70 %, moins sur un extrait court ou au téléphone.
+- Vidéos soignées : 55 à 65 %, avec une forte **surestimation** de sa propre capacité.
 
-**Implication.** La détection technique est devenue **obligatoire**.
+**Implication.** Ni l'œil ni l'outil ne suffisent. Ce qui tranche le plus souvent n'est pas la détection, c'est **la source** : qui a publié en premier, d'où vient le fichier, l'original existe-t-il ?
 
 ## 53.6 Outils de détection 2026
 
@@ -94,20 +94,20 @@ Voir Ch.56 pour le détail. Liste indicative :
 **Images.**
 
 - **Hive Moderation** : multi-modèles, score AI-generated.
-- **Optic AI or Not** : interface simple.
-- **AI or Not** (similaire).
+- **SynthID Detector**, vérification **C2PA**.
+- **AI or Not** : interface simple.
 - **Sensity AI** : détection deepfakes.
 
 **Vidéos.**
 
 - **Sensity AI** : ground truth video.
-- **Intel FakeCatcher** : analyse physiologique (rougeurs, micro-mouvements).
+- **InVID-WeVerify** : images clés, recherche inversée, détecteurs intégrés (accès complet pour les journalistes et chercheurs).
 - **Deepware Scanner** : grand public.
 - **Reality Defender** : standard institutionnel.
 
 **Audio.**
 
-- **AI Voice Detector** (variantes diverses).
+- **Hiya Deepfake Voice Detector** (extension) et outils similaires, sensibles à la compression.
 - **Resemble Detect**.
 
 **Texte.**
@@ -129,7 +129,7 @@ Génération et détection évoluent en parallèle. Un détecteur efficace en 20
 **Implication méthodologique.**
 
 - Pas un seul outil de détection.
-- Combiner plusieurs (Hive + Sensity + Optic).
+- Combiner plusieurs de familles **différentes** : filigrane, provenance, analyse d'image, classifieur.
 - Cotation prudente, jamais « 100 % réel » ou « 100 % fake ».
 - Veille continue sur outils.
 
@@ -150,10 +150,10 @@ Voir Ch.35 sur CIB pour le développement.
 
 | Type contenu | État de la détection 2026 |
 |---|---|
-| Images StyleGAN classiques | Bonne détection (Hive, Optic) |
+| Images StyleGAN classiques | Bonne détection (géométrie du visage, classifieurs) |
 | Images diffusion (SD, Midjourney récent) | Moyenne, en course |
 | Vidéos face swap | Variable selon qualité |
-| Vidéos full synth (Sora, Veo) | Mauvaise, en émergence |
+| Vidéos full synth (Veo, Kling) | Mauvaise, en émergence |
 | Voix clonées sophistiquées | Difficile |
 | Texte IA fluent | Très mauvaise (faux positifs) |
 | Documents IA | Mauvaise, ad hoc |

@@ -37,6 +37,8 @@ La dé-anonymisation se conduit avec rigueur méthodologique et éthique.
 
 **Étape 1 — Justification.** Pourquoi dé-anonymiser ? Quelle est la base légitime et proportionnée ? La justification est documentée dans le SOR.
 
+**Le cas à refuser.** Une mission qui consiste à retrouver qui se cache derrière un compte critique, un signalement interne ou une source de journaliste n'est pas une enquête comme une autre. La confidentialité de l'identité d'un **lanceur d'alerte** est protégée par la loi (Ch.95).
+
 **Étape 2 — Sélecteurs cross-plateformes.** Username, photo de profil, style d'écriture, fuseau horaire, sujets, cercles sociaux.
 
 **Étape 3 — Faisceau d'indices.** Aucun sélecteur isolé ne suffit. Le faisceau converge.
@@ -90,8 +92,12 @@ Le **style d'écriture** est un signal sous-utilisé en OSINT.
 
 **Outils.**
 
-- **JStylo** (open source, académique).
-- Analyses manuelles fines pour corpus limité.
+- **JStylo**, ou le paquet **stylo** pour R (plus vivant), pour comparer des corpus.
+- Analyse manuelle fine pour un corpus limité.
+- **Grands modèles de langage** : ils ont changé l'échelle du problème. Un article présenté à USENIX Security 2026 relie des comptes pseudonymes à des personnes avec jusqu'à 55 % de rappel à 90 % de précision, sur des textes libres.[^llmdeanon]
+
+**Ce que cela implique.** Neuf bonnes réponses sur dix, c'est encore une personne innocente désignée sur dix. Une ressemblance de style oriente une recherche ; elle ne suffit **jamais** à nommer quelqu'un. Et votre propre avatar est exposé au même risque.
+
 - LLMs assistants (avec validation) pour comparaison de styles.
 
 **Cas d'usage.** Comparer le style d'un compte pseudonyme suspect avec le style identifié de la cible (emails, posts publics).
@@ -143,7 +149,7 @@ Une investigation patiente expose souvent ces erreurs accumulées.
 
 | Type de corrélation | Force |
 |---|---|
-| Username identique | Forte |
+| Username identique | Moyenne s'il est rare, faible s'il est banal |
 | Photo profil identique | Très forte |
 | Erreur OPSEC explicite (tweet depuis mauvais compte) | Quasi-certitude |
 | Style d'écriture cohérent | Moyenne |
@@ -159,6 +165,7 @@ Une dé-anonymisation crédible repose sur **plusieurs corrélations** convergen
 > L'analyste cherche à confirmer si l'username `mdelaunay76` détecté sur Twitter/Instagram/GitHub correspond bien à Marc Delaunay personne civile.
 >
 > Vérifications cross-comptes :
+>
 > - **Twitter @mdelaunay76** : compte verrouillé, créé en 2010. Photo profil : silhouette en costume sombre devant un fond uni. Description : « Finance & Tech enthusiast | Paris ». 87 followers, 312 following.
 > - **Instagram mdelaunay76** : compte privé, photo de profil identique (silhouette costume). Bio : « 🌍 Voyages 🏠 Provence ».
 > - **GitHub mdelaunay** : compte inactif depuis 2019, deux dépôts personnels (configurations Linux, scripts), email visible dans les commits : `marc.delaunay76@gmail.com`.
@@ -167,10 +174,12 @@ Une dé-anonymisation crédible repose sur **plusieurs corrélations** convergen
 >
 > Holehe sur `marc.delaunay76@gmail.com` : présence détectée sur Twitter, Instagram, Pinterest, Spotify, Adobe, Apple. Cohérent avec un email personnel actif. GHunt sur cet email : compte Google actif, photo profil Google identique à celle des autres comptes (silhouette).
 >
-> Cross-recherche : `marc.delaunay76@gmail.com` apparaît également dans le WHOIS historique (DomainTools) du domaine `delaunay-patrimoine.fr` enregistré en 2017 (depuis abandonné). Ce domaine était une vitrine de conseil patrimonial personnel — cohérent avec un DAF qui aurait, en parallèle de son emploi, une activité personnelle accessoire.
+> Cross-recherche : `marc.delaunay76@gmail.com` apparaît également dans le WHOIS historique (DomainTools) du domaine `delaunay-patrimoine.com`, enregistré en 2017, avant la généralisation du masquage de 2018 (depuis abandonné). Ce domaine était une vitrine de conseil patrimonial personnel — cohérent avec un DAF qui aurait, en parallèle de son emploi, une activité personnelle accessoire.
 >
 > **Conclusion partielle (avec cotation prudente).** L'email `marc.delaunay76@gmail.com` est très probablement l'email personnel de Marc Delaunay (cotation B2 : faisceau d'indices convergents : GitHub + Holehe + WHOIS + cohérence des photos profil et bios).
 >
-> Implications : ce sélecteur ouvre de nouveaux pivots. Recherche HIBP / DeHashed sur cet email pour identifier exposition dans des stealer logs. Recherche WHOIS et certificats TLS sur tous les domaines potentiellement enregistrés. Ces pistes seront explorées dans MIRAGE 9 et MIRAGE 10.
+> Implications : ce sélecteur ouvre de nouveaux pivots. Recherche HIBP et Hudson Rock sur cet email pour savoir s'il est exposé. Recherche WHOIS historique sur les domaines enregistrés avec cette adresse. Ces pistes seront explorées dans MIRAGE 9 et MIRAGE 10.
+
+[^llmdeanon]: Lermen et al., [article présenté à USENIX Security 2026](https://www.usenix.org/conference/usenixsecurity26/presentation/lermen) sur la désanonymisation à grande échelle par grands modèles de langage.
 
 -----

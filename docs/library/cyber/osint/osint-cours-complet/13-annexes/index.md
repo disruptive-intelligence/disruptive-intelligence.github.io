@@ -9,21 +9,22 @@ up:
 
 > **Avant-propos aux annexes.** Les annexes constituent la **boîte à outils opérationnelle** du master OSINT. Référentiel à conserver à portée de main pendant les enquêtes, mis à jour avec les évolutions du domaine. Chaque annexe est conçue pour être consultable indépendamment.
 >
-> ### Convention « État des connaissances : mai 2026 »
+> ### Convention « État des connaissances : décembre 2026 »
 >
-> L'ensemble du cours et des annexes reflète l'écosystème OSINT à **mai 2026**. La discipline évolue à un rythme **mensuel** sur certains compartiments :
+> L'ensemble du cours et des annexes reflète l'écosystème OSINT à **décembre 2026**. La discipline évolue à un rythme **mensuel** sur certains compartiments :
 >
 > - **Outils OSINT** : disponibilité, accès gratuit / payant, fonctionnalités, API. Les outils gratuits peuvent passer payants, ou être abandonnés. Tester avant usage critique.
-> - **Politiques de plateformes** : conditions d'utilisation, restrictions d'accès, suppressions de fonctionnalités. Particulièrement volatiles depuis 2023-2026.
+> - **Politiques de plateformes** : conditions d'utilisation, restrictions d'accès, suppressions de fonctionnalités. Particulièrement volatiles depuis 2023.
 > - **Modèles IA** : générations successives mensuelles. Capacités, prix, restrictions évoluent. Llama, Claude, GPT, Gemini, Mistral en révisions régulières.
-> - **Statut des API** : payantes / restreintes / supprimées. X (Twitter) API, Reddit API, Meta Graph API sont en évolution constante depuis 2023.
+> - **Statut des API** : X facture à l'usage depuis février 2026, Reddit a coupé ses flux RSS en novembre 2026 et annonce la fin de son API publique, Bing a fermé la sienne en août 2025.
 > - **Doctrine française / alliée** : VIGINUM, ANSSI, ODNI publications régulières. Évolutions doctrinales suivies.
-> - **Telegram / Durov** : suite arrestation France août 2024, modération et coopération LEA renforcées progressivement.
+> - **Telegram / Durov** : depuis l'arrestation de Pavel Durov en août 2024, modération accrue et réponses plus fréquentes aux demandes judiciaires.
 > - **Acteurs de désinformation** : Doppelgänger, Spamouflage, Storm-1516 et autres évoluent en continu, démantèlements et re-émergences.
-> - **Outils de détection deepfake / contenu IA** : course armement permanente entre générateurs et détecteurs. Scores et fiabilité varient.
-> - **Cadres juridiques** : AI Act, DSA, CSDDD, NIS2 en application progressive 2024-2026. Interprétations et décrets continuent.
+> - **Outils de détection deepfake / contenu IA** : fiabilité faible hors laboratoire. Un score ne fait jamais une conclusion.
+> - **Cadres juridiques** : AI Act, DSA, CSDDD, NIS 2 : calendriers révisés plusieurs fois en 2025-2026. Vérifiez la date d'application avant de citer une obligation.
 >
 > **Discipline analyste 2026.**
+>
 > - **Vérifier la documentation officielle** avant tout usage opérationnel.
 > - **Tester l'outil** avant de le mobiliser sur enquête critique.
 > - **Cross-référencer** avec sources d'actualité de la communauté OSINT.
@@ -31,6 +32,7 @@ up:
 > - **Audit annuel** de la méthodologie.
 >
 > **Niveaux de risque d'obsolescence** mentionnés dans les annexes :
+>
 > - **Faible** : outil mature, infrastructure stable (registres officiels, standards ouverts).
 > - **Moyen** : outil dépendant de plateformes tierces ou évolutions techniques.
 > - **Élevé** : outil dépendant d'une API ou plateforme sujette à restrictions fréquentes.

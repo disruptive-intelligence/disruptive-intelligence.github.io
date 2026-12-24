@@ -35,11 +35,11 @@ En 2026, l'imagerie satellite OSINT est mature pour : suivi de chantiers, survei
 
 ## 50.3 Sentinel Hub (Copernicus)
 
-**Sentinel Hub** (sentinel-hub.com) donne accès à l'imagerie **Sentinel** du programme européen **Copernicus**.
+Le programme européen **Copernicus** diffuse gratuitement les images **Sentinel** par le **Copernicus Browser** (dataspace.copernicus.eu), avec un compte gratuit. EO Browser, longtemps recommandé, a fermé le 20 mars 2026.
 
-**Sentinel-2.** Résolution 10m. **Mises à jour très fréquentes (5 jours)** sur l'ensemble de la planète. Idéal pour surveillance continue.
+**Sentinel-2.** Résolution 10 m. Outre les couleurs naturelles, les bandes infrarouges révèlent incendies, terres retournées et végétation coupée. **Mises à jour très fréquentes (5 jours)** sur l'ensemble de la planète. Idéal pour surveillance continue.
 
-**Sentinel-1.** Imagerie radar (SAR). Pénètre nuages. Utile en zones tropicales.
+**Sentinel-1.** Imagerie radar (SAR). Voit la nuit et à travers les nuages. Un navire en acier y brille : c'est le moyen gratuit de retrouver un bateau qui a coupé son AIS. Sentinel-1D, dont les données sont ouvertes depuis avril 2026, a rétabli la fréquence de passage à deux satellites.[^s1d]
 
 **Avantages.** Gratuit, mises à jour rapides, scriptable.
 
@@ -53,11 +53,13 @@ En 2026, l'imagerie satellite OSINT est mature pour : suivi de chantiers, survei
 
 **Cas d'usage.** Suivi quasi-quotidien d'un site.
 
+**Limite apparue en 2026.** À la demande du gouvernement américain, Planet retient depuis avril ses images de l'Iran et d'une partie du Moyen-Orient, avec effet rétroactif au 9 mars. La restriction était toujours en vigueur fin novembre.[^planet-2] **Conséquence** : un fournisseur commercial peut fermer une zone du jour au lendemain. Prévoyez une seconde source (Sentinel, fournisseurs non américains) et téléchargez tôt.
+
 ## 50.5 Maxar Technologies
 
-**Maxar** (anciennement DigitalGlobe). Imagerie **très haute résolution** (30 cm). Source principale de Google Earth pour zones urbaines.
+**Vantor** (nom de la branche imagerie de Maxar depuis octobre 2025). Imagerie **très haute résolution** (30 cm). L'un des principaux fournisseurs de Google Earth.
 
-**Limites.** Accès commercial très cher. Certaines images disponibles via partenaires (services presse, ONG).
+**Limites.** Accès commercial très cher, et soumis aux mêmes demandes du gouvernement américain. Certaines images disponibles via partenaires (services presse, ONG).
 
 ## 50.6 SkySat (Planet)
 
@@ -69,7 +71,13 @@ En 2026, l'imagerie satellite OSINT est mature pour : suivi de chantiers, survei
 
 **NASA Worldview** : imagerie quotidienne MODIS/VIIRS (basse résolution mais quotidien).
 
-**Bhuvan** (Inde), **Roscosmos** : sources nationales.
+**NASA FIRMS** : points de chaleur presque en temps réel (incendies, frappes, torchères).
+
+**Esri World Imagery Wayback** : anciennes versions du fond de carte satellite, pour comparer un site à des années d'écart.
+
+**Umbra, Capella, ICEYE** : jeux de données radar ouverts, limités mais à très haute résolution.
+
+**IGN, Remonter le temps** : photographies aériennes de la France depuis les années 1920. **Bhuvan** pour l'Inde.
 
 ## 50.8 Méthodes d'analyse satellite
 
@@ -83,7 +91,7 @@ En 2026, l'imagerie satellite OSINT est mature pour : suivi de chantiers, survei
 
 ## 50.9 Cas d'usage OSINT
 
-**Vérification conflits.** Bellingcat utilise massivement Sentinel et Maxar pour confirmer mouvements de troupes en Ukraine.
+**Vérification conflits.** Bellingcat utilise massivement Sentinel, Planet et l'imagerie commerciale pour confirmer mouvements de troupes en Ukraine.
 
 **Surveillance industrielle.** Évolution d'un site (cas Iran nuclear : suivi sites enrichissement).
 
@@ -101,8 +109,11 @@ En 2026, l'imagerie satellite OSINT est mature pour : suivi de chantiers, survei
 
 **Latence.** Mises à jour pas toujours en temps réel.
 
-**Coût haute résolution.** Maxar / Planet hors de portée du budget OSINT individuel.
+**Coût haute résolution.** Vantor / Planet hors de portée du budget OSINT individuel.
 
 **Analyse expertise.** Lire une image satellite demande expertise.
+
+[^s1d]: Copernicus Data Space Ecosystem, [ouverture des données Sentinel-1D](https://dataspace.copernicus.eu/node/3210), 17 avril 2026.
+[^planet-2]: The Defense Post, [US Restricts Mideast Satellite Imagery](https://thedefensepost.com/2026/11/30/us-restricts-mideast-satellite-imagery/), 30 novembre 2026 ; Columbia Journalism Review, [Blind Spots](https://cjr.org/feature/blind-spots-satellite-osint-open-source-middle-east-iran-blackout-planet-labs-vantor-maxar.php), 2026.
 
 -----

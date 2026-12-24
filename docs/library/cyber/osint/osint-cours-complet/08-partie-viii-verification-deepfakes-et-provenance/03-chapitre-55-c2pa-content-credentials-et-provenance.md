@@ -15,7 +15,7 @@ Face à l'impasse de la détection a posteriori, l'industrie a basculé vers la 
 
 **Coalition for Content Provenance and Authenticity (C2PA).** Coalition créée 2021 par Adobe, Microsoft, BBC, Intel, Truepic, autres. Standard ouvert.
 
-**Implication.** En 2026, les principales plateformes et créateurs commencent à intégrer C2PA. **Standard émergent de référence** pour la preuve d'authenticité.
+**Implication.** C2PA est devenu le standard de référence pour tracer la **provenance**. Provenance ne veut pas dire vérité : une photo signée d'une mise en scène reste une mise en scène.
 
 ## 55.2 Principe C2PA
 
@@ -31,7 +31,7 @@ L'ensemble est appelé **manifest C2PA**. Embarqué dans le fichier ou stocké s
 
 ## 55.3 Comment ça fonctionne
 
-**Création.** Un appareil photo C2PA (Leica M11-P, Sony Alpha 1 II, etc.) ou un logiciel C2PA (Photoshop avec Content Credentials, etc.) crée un manifest signé.
+**Création.** Un appareil photo C2PA (Leica M11-P, certains Sony et Nikon, téléphones Pixel 10 et Galaxy S25) ou un logiciel C2PA (Photoshop avec Content Credentials, etc.) crée un manifest signé.
 
 **Édition.** Toute édition signée ajoute un nouveau manifest à la chaîne, prouvant ce qui a été modifié.
 
@@ -43,7 +43,7 @@ L'ensemble est appelé **manifest C2PA**. Embarqué dans le fichier ou stocké s
 
 **Indicateur visuel.** Petite icône « CR » sur les contenus avec Content Credentials.
 
-**Verify Tool.** contentcredentials.org/verify permet de vérifier un fichier.
+**Outil de vérification.** contentauthenticity.adobe.com/inspect et contentcredentials.org/verify permettent d'examiner un fichier.
 
 ## 55.5 Déploiement 2024-2026
 
@@ -52,9 +52,11 @@ L'ensemble est appelé **manifest C2PA**. Embarqué dans le fichier ou stocké s
 - **TikTok** : étiquetage automatique des contenus IA (2024).
 - **Meta** (Facebook, Instagram) : étiquetage IA progressif.
 - **YouTube** : labels « altered / synthetic content ».
-- **OpenAI** : intègre C2PA dans DALL-E.
+- **OpenAI, Google** : manifeste C2PA et filigrane dans leurs images générées.
 - **Adobe Firefly** : C2PA natif.
 - **Leica, Sony, Nikon** : appareils photo C2PA-compatibles.
+- **Pixel 10** : toutes les photos sont signées par défaut, avec une clé protégée dans le téléphone.[^pixelc2pa]
+- **Nikon** a dû **révoquer** ses certificats en septembre 2025 : un défaut permettait de faire signer une image qui ne venait pas de l'appareil.[^nikonc2pa]
 
 **Mais.** Adoption fragmentaire en 2026. Beaucoup de contenus ne portent pas encore C2PA. **Absence** de C2PA ne prouve pas faux.
 
@@ -72,7 +74,7 @@ L'ensemble est appelé **manifest C2PA**. Embarqué dans le fichier ou stocké s
 
 **Adoption partielle.** Pas tous les créateurs / appareils / logiciels intègrent C2PA en 2026.
 
-**Manipulation possible.** Un faux peut être créé sans C2PA, ou avec un C2PA falsifié si la clé privée du créateur est compromise.
+**Manipulation possible.** Photographier un écran avec un appareil signé donne une photo « authentique » d'un contenu faux. Une clé peut aussi être compromise, comme l'a montré le cas Nikon.
 
 **Stripping.** Les métadonnées peuvent être supprimées (capture d'écran, re-upload sans préservation).
 
@@ -89,7 +91,7 @@ L'ensemble est appelé **manifest C2PA**. Embarqué dans le fichier ou stocké s
 3. Examiner la chaîne (créateur, outil, édition).
 4. Documenter résultat.
 
-**Présence C2PA cohérent = forte présomption d'authenticité.**
+**Un manifeste valide dit trois choses** : quel outil a signé, quand, et que le fichier n'a pas changé depuis. Il ne dit pas que la scène est vraie. Vérifiez **qui** a signé : un certificat non reconnu par la liste de confiance n'a pas de valeur.
 
 **Absence C2PA ≠ preuve de faux.** Beaucoup de contenus légitimes (anciens, ou créateurs non équipés) n'ont pas C2PA.
 
@@ -109,12 +111,15 @@ Voir chapitre suivant pour l'autre branche : watermarks invisibles dans contenu 
 
 ## 55.11 Implication judiciaire émergente
 
-En 2026, les magistrats commencent à demander des **provenance reports** sur les pièces numériques sensibles. Pas obligation légale en France, mais tendance.
+En France, aucune obligation légale n'impose de rapport de provenance. Le juge apprécie librement. Mais une pièce numérique dont l'origine n'est pas documentée se conteste de plus en plus facilement.
 
 **Pour l'analyste OSINT.**
 
 - Documenter systématiquement la provenance dans le rapport.
 - Préserver les manifests C2PA quand ils existent.
 - Recommander expertise complémentaire pour pièces centrales.
+
+[^pixelc2pa]: Google, [Pixel and Android: trusted images with C2PA Content Credentials](https://security.googleblog.com/2025/09/pixel-android-trusted-images-c2pa-content-credentials.html), septembre 2025.
+[^nikonc2pa]: [Nikon revokes C2PA image authenticity certificates](https://tech.yahoo.com/cameras/articles/nikon-revokes-c2pa-image-authenticity-121453153.html), septembre 2025.
 
 -----

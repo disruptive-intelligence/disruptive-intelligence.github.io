@@ -46,7 +46,7 @@ Un **sélecteur identifiant** est une information qui distingue **uniquement** u
 
 **Sélecteurs très forts.**
 
-- Numéro SIREN comme dirigeant.
+- SIREN des sociétés où la personne exerce un mandat. Un dirigeant n'a pas de SIREN à ce titre ; seul un entrepreneur individuel en a un.
 - Email professionnel confirmé.
 - Numéro de téléphone.
 - Identifiant officiel (CNI, passeport, fiscal) — rarement publics.
@@ -90,9 +90,9 @@ L'investigation doit parfois remonter à l'identité antérieure.
 - Membres de famille.
 - Voisins.
 
-**Limites RGPD.** Ces services traitent données personnelles. Leur usage par analyste en UE doit reposer sur base légale (intérêt légitime documenté), et reste juridiquement délicat.
+**Limites RGPD.** Ces services agrègent des données personnelles sans base claire en droit européen. Pour une cible américaine, leur usage par un analyste européen exige une base légale documentée et le strict nécessaire. Ils mélangent souvent les homonymes : cotez C3 au mieux.
 
-**Pour cibles US.** Restent référence. Pour cibles UE, à utiliser avec parcimonie et documentation rigoureuse.
+**Pour une cible européenne.** Ils sont peu utiles et difficiles à justifier. Préférez les registres publics.
 
 ## 26.7 Outils français de people search
 
@@ -100,7 +100,9 @@ L'investigation doit parfois remonter à l'identité antérieure.
 
 **Verif.com, Societe.com.** Croisement avec sociétés.
 
-**Avis de naissance / mariage / décès.** Presse régionale (archives partiellement payantes).
+**Actes et avis d'état civil.** Avis de naissance, de mariage et de décès dans la presse régionale (archives en partie payantes).
+
+**Fichier des personnes décédées (INSEE).** Publié en accès libre depuis 2019, il couvre les décès depuis 1970 : nom, prénoms, date et lieu de naissance et de décès. Le service public **matchID** permet de l'interroger. Très utile pour écarter un homonyme ou repérer un prête-nom décédé.
 
 **Geneanet, FamilySearch.** Généalogie. Utile pour cartographie familiale et héritages.
 
@@ -137,38 +139,41 @@ Une identification mature **fait converger** plusieurs dimensions.
 
 ## 26.10 Cotation finale d'identification
 
-Pour chaque identification, **cotation Admiralty** explicite.
+Pour chaque identification, donnez une **cotation Admiralty** à **chaque source**, puis une conclusion en probabilité. La lettre note la fiabilité de la source, le chiffre la crédibilité de l'information. Une identification « A1 » n'existe pas : ce sont ses éléments qui sont cotés.
 
-**A1.** Identification multi-corroborée par sources officielles + cohérence parcours + photos + multiples sélecteurs.
+**Identification établie.** Au moins une source officielle (A1 ou A2) et un second élément indépendant concordant sur deux attributs stables (date de naissance, parcours, photo).
 
-**B2.** Identification probable, faisceau d'indices convergents, mais source unique ou corroboration partielle.
+**Identification très probable.** Plusieurs éléments B2 convergents, sans contradiction, mais aucune source officielle.
 
-**C3.** Identification possible, signaux convergents mais pas suffisamment.
+**Identification possible.** Éléments C3, ou un seul sélecteur commun. À présenter comme piste.
 
-**D4-F6.** Identification douteuse ou non évaluable. Ne pas conclure.
+**Identification non retenue.** Éléments D4 à F6, ou contradiction non levée. Ne pas conclure, et ne pas nommer la personne dans le rapport.
 
 > **MIRAGE — Épisode 4 : Identification de personne**
 >
 > L'analyste vérifie l'identification de Marc Delaunay, DAF de TechnoVert SAS, sujet central du mandat.
 >
 > **Sources convergentes.**
-> - **Pappers TechnoVert** : « Marc Delaunay, Directeur Administratif et Financier, nommé le 15 juin 2019 » (A1).
-> - **Communiqué TechnoVert** du 12 juin 2019 : annonce de nomination, photo officielle (A1).
-> - **LinkedIn Marc Delaunay** : profil correspondant, photo identique au communiqué, parcours cohérent (X-Ponts, audit Big 4, DAF industrie depuis 2014, DAF TechnoVert depuis juin 2019) (A1 pour parcours déclaré).
-> - **Interview vidéo professionnelle 2023** (chaîne YouTube secteur) : voix, image, prénom et nom mentionnés (A1).
+>
+> - **Pappers TechnoVert** : la société et ses mandataires sont confirmés (A1). Delaunay n'y figure pas, et c'est normal : un DAF **salarié** n'est pas mandataire social. L'absence n'est pas une contradiction.
+> - **Communiqué TechnoVert** du 12 juin 2019 : annonce de nomination, photo officielle (B1).
+> - **LinkedIn Marc Delaunay** : profil correspondant, photo identique au communiqué, parcours cohérent (X-Ponts, cabinets d'audit, DAF industrie depuis 2015, DAF TechnoVert depuis juin 2019) (B2 : la page est authentique, mais son contenu est déclaré par l'intéressé).
+> - **Interview vidéo professionnelle 2023** (chaîne YouTube secteur) : voix, image, prénom et nom mentionnés (B1).
 > - **Mentions presse économique régionale** : 4 articles entre 2020 et 2024 mentionnant « Marc Delaunay, DAF de TechnoVert » (B1).
 >
 > **Désambiguïsation.** Plusieurs profils LinkedIn portent ce nom. Le profil cible est isolé par : photo correspondant communiqué + parcours déclaré cohérent avec presse + employeur actuel.
 >
 > **Sélecteurs forts retenus.**
-> - Email professionnel : marc.delaunay@technovert.fr (déduit format standard TechnoVert ; à confirmer via Hunter.io).
-> - SIREN TechnoVert : Delaunay listé comme représentant.
-> - Photo : capturée et hashée.
-> - Année de naissance estimée : 1976 (déduit X-Ponts promo 2002, généralement 23-26 ans à la sortie).
 >
-> **Cotation identification globale.** A1. Identification multi-corroborée, plusieurs sources indépendantes, photo confirmée, parcours cohérent.
+> - Email professionnel : m.delaunay@technovert.fr (fourni par le client, format confirmé).
+> - Mandats sociaux trouvés à son nom, avec sa date de naissance (mois et année) : c'est l'attribut qui départage les homonymes.
+> - Photo : capturée et hashée.
+> - Année de naissance : 1976 (mois et année figurent au registre pour ses mandats), cohérente avec un diplôme obtenu en 1999.
+>
+> **Conclusion.** Identification **établie** : registre officiel (A1), communiqué et presse (B1), profil déclaré (B2), sans contradiction.
 >
 > **Sélecteurs disponibles pour pivots ultérieurs.**
+>
 > - Nom complet : Marc Delaunay.
 > - Email pro : marc.delaunay@technovert.fr (à valider).
 > - Email perso : à rechercher.

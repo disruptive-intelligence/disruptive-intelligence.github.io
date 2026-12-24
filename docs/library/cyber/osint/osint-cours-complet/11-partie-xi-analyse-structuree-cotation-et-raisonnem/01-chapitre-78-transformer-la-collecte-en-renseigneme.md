@@ -125,7 +125,7 @@ L'IC US a structuré en **Structured Analytic Techniques (SATs)** un ensemble de
 **Hypothesis.**
 
 - ACH (Ch.79).
-- ACH-CD (Cluster Deception variant).
+- **ACH-CD** (*Counter-Deception*) : variante qui ajoute l'hypothèse d'une tromperie organisée par l'adversaire.
 - Argument Mapping.
 
 **Causal.**
@@ -188,7 +188,7 @@ Représentation graphique du **raisonnement** : prémisses, inférences, conclus
 
 **Méthode.** Schéma arborescent ou réseau qui rend visible la structure logique de l'analyse. Permet d'identifier les sauts logiques, les inférences faibles, les hypothèses cachées.
 
-**Outils.** Argumap, Rationale, papier-crayon, Miro / FigJam.
+**Outils.** Rationale, Argdown (texte libre), papier-crayon, Miro / FigJam.
 
 ## 78.15 Synthèse — analyste senior
 

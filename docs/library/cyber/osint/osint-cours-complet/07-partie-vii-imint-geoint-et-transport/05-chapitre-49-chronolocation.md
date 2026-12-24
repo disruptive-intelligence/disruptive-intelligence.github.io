@@ -41,17 +41,19 @@ L'**analyse des ombres** est la technique la plus précise pour dater une photo 
 
 **Principe.** À latitude/longitude/jour donnés, le soleil est à un endroit précis du ciel à chaque instant. Les ombres pointent dans une direction précise et ont une longueur précise.
 
-**Inversion.** En mesurant la **direction** et la **longueur** des ombres sur une photo, et en connaissant la latitude/longitude, on peut déterminer **l'heure et la date** approximatives.
+**Inversion.** Si le lieu est connu, la **direction** de l'ombre donne l'heure, et le rapport entre hauteur et **longueur** donne la hauteur du soleil, donc la période de l'année.
+
+**L'ambiguïté à toujours écrire.** Le soleil passe à la même hauteur deux fois par an, de part et d'autre du solstice de juin : le 21 avril et le 21 août se ressemblent. Une ombre seule donne donc **deux dates**. La végétation, la météo ou un chantier départagent.
 
 **Outils.**
 
-**SunCalc** (suncalc.org). Calculateur position solaire. Donné une localisation et une date/heure, il affiche position solaire et direction des ombres.
+**SunCalc.org**. Version la plus complète : position du soleil, direction et **longueur** des ombres pour un objet de hauteur donnée.
 
-**SunCalc.net** : version étendue.
+**SunCalc.net** : la version d'origine, plus simple (direction du soleil seulement).
 
 **ShadowMap** (shadowmap.org) : visualisation 3D des ombres en temps réel.
 
-**TPE — The Photographer's Ephemeris** : app payante très précise.
+**The Photographer's Ephemeris (TPE)** : prévue pour les photographes, utile en relief grâce à la prise en compte de l'horizon.
 
 ## 49.5 Méthodologie shadow analysis
 
@@ -68,9 +70,9 @@ L'**analyse des ombres** est la technique la plus précise pour dater une photo 
 
 **Outils.**
 
-- **Wolfram Alpha** : météo historique précise.
-- **Weather Underground** historique.
-- **Time and Date** : conditions historiques.
+- **Open-Meteo** et **Meteostat** : archives horaires gratuites, par coordonnées.
+- **Infoclimat** et **Météo-France** (données publiques ouvertes) pour la France.
+- **Time and Date**, **Weather Underground** : relevés de stations, commodes pour une vérification rapide.
 
 **Cas d'usage.** Une photo « prise à Paris le 15 juillet 2024 » montrant neige est immédiatement suspecte.
 
@@ -109,7 +111,7 @@ EXIF si présent (Ch.29). Date de création du fichier.
 
 > **MIRAGE — Épisode 12 : GEOINT et chronolocation**
 >
-> L'analyste examine une photo publiée par Delaunay sur LinkedIn (visible via compte d'investigation) en mai 2025 : « vue depuis la terrasse de la maison de famille ». Pas de géolocalisation EXIF (LinkedIn strippe).
+> L'analyste examine une photo publiée par Delaunay sur LinkedIn (publication publique) en mai 2025 : « vue depuis la terrasse de la maison de famille ». Pas de géolocalisation EXIF (LinkedIn strippe).
 >
 > **Lecture.** Photo paysage, terrasse avec table en pierre, vue ouverte sur paysage rural méditerranéen : collines, oliviers, vignes au loin, cyprès. Architecture du muret : pierre sèche typique du sud de la France.
 >
@@ -119,14 +121,14 @@ EXIF si présent (Ch.29). Date de création du fichier.
 >
 > **Recherche.** Google Maps / Street View dans le triangle Provence (Drôme, Vaucluse, Bouches-du-Rhône, Var, Alpes-de-Haute-Provence). Recherche d'églises rurales isolées avec clocher carré.
 >
-> **Croisement avec MIRAGE 8.** Delaunay a déclaré (Pappers SCI) une propriété « La Provence Familiale ». Recherche cadastre.gouv.fr pour SCI « La Provence Familiale » avec dirigeant ou bénéficiaire Delaunay. **Hit** : SCI domiciliée à Goult (Vaucluse). Parcelle identifiée.
+> **Croisement avec les registres.** Une recherche de mandats au nom de Delaunay (nom + mois et année de naissance) fait apparaître une SCI « La Provence Familiale », dont le siège est à Goult (Vaucluse). Le cadastre en ligne donne les parcelles, **pas** leur propriétaire. Mais la DGFiP publie en données ouvertes le fichier des parcelles détenues par des **personnes morales** : la SCI y figure, avec une parcelle bâtie à Goult.
 >
 > **Vérification croisée.** Google Earth sur la parcelle Goult : terrasse correspond au cadrage de la photo LinkedIn. Église rurale à 1.2 km au sud-est, clocher carré identique à l'arrière-plan. **Géolocalisation confirmée** : maison de Delaunay à Goult, Vaucluse.
 >
-> **Chronolocation.** Photo publiée mai 2025 mais date de prise potentiellement antérieure. Indices : végétation luxuriante, oliviers en feuilles, ombres modérément longues (mi-journée). Saison probable : printemps ou été. Shadow analysis : ombres pointant SO-NE, environ 12-13h heure locale. SunCalc à Goult : compatible avec mois avril-septembre, heure 12h-13h GMT+2.
+> **Chronolocation.** Publication en mai 2025, prise de vue peut-être antérieure. Les ombres sont courtes et pointent vers le nord-ouest : le soleil est au sud-est, donc avant midi solaire (vers 13 h 40, heure légale, à Goult). SunCalc.org donne environ 12 h à 12 h 45. La hauteur du soleil laisse deux fenêtres, d'avril à début mai ou d'août à septembre. Le feuillage vert tendre des vignes retient la première. L'olivier, toujours vert, ne renseigne pas.
 >
-> **Synthèse.** Maison de Delaunay confirmée à Goult, Vaucluse. SCI propriétaire identifiée. Patrimoine immobilier ajouté à la fiche : Mas en Provence, estimation 1.8 M€ (valeurs locales typiques pour bien similaire).
+> **Synthèse.** Mas à Goult, propriété d'une SCI dont Delaunay est cogérant avec son épouse. La répartition des parts se lit dans les statuts déposés. Estimation : 1,8 M€, d'après les ventes comparables publiées dans DVF (fourchette 1,5 à 2,1 M€). Le crédit éventuel est inconnu.
 >
-> **Cotation.** A1 pour le lieu (croisement multi-sources : photo + Pappers + cadastre + Google Earth). C3 pour la chronolocation précise (large fenêtre temporelle, mais suffisant pour le rapport).
+> **Cotation.** Lieu : établi (fichier DGFiP et statuts A1, comparaison visuelle vérifiable). Date de prise de vue : hypothèse, crédibilité 3. L'adresse exacte reste dans l'annexe confidentielle, pas dans le corps du rapport.
 
 -----

@@ -147,7 +147,7 @@ La **section méthodologie** est la signature de la rigueur. Elle décrit :
 
 **Exemple section méthodologie.**
 
-> Cette enquête a mobilisé exclusivement des sources publiques (registres officiels, presse établie, médias accessibles, leaks journalistiques vérifiés, plateformes ouvertes). Aucune intrusion technique, aucune ingénierie sociale active, aucune surveillance d'individu n'a été conduite. Les outils suivants ont été utilisés : Pappers Pro (registres FR), OpenCorporates (cross-juridictions), OpenSanctions (sanctions / PEP), Hunchly (captures), Yandex / Google Lens / TinEye (recherche inversée), ExifTool (métadonnées), crt.sh (certificats), Sensity AI et Hive Moderation (détection IA), parmi d'autres listés en annexe outils. L'analyse a appliqué la cotation Admiralty (A-F / 1-6) sur chaque fait, et les niveaux de confiance WEP sur chaque conclusion. Des analyses de hypothèses concurrentes (ACH) ont été conduites sur les 5 questions de renseignement principales (matrices en annexe). L'usage des LLMs (Claude Opus 4.7, Llama 3.3 local) a été circonscrit aux tâches d'extraction et de synthèse, sans qu'aucune affirmation produite par LLM n'ait été intégrée au rapport sans vérification directe contre la source primaire (protocole Retrieve-Store-Cite). L'enquête a mis en œuvre une OPSEC stricte : VPN no-log, navigateurs cloisonnés (Tor, Brave, Firefox profils dédiés), captures Hunchly avec hash, archivage local chiffré (VeraCrypt).
+> Cette enquête a mobilisé des sources publiques (registres officiels, presse, plateformes ouvertes, fuites publiées par des consortiums de presse) et, pour une adresse électronique, un service commercial qui signale la présence d'une adresse dans des données volées. Ces données n'ont été ni téléchargées, ni conservées. Aucune intrusion technique, aucune ingénierie sociale active, aucune surveillance d'individu n'a été conduite. Les outils suivants ont été utilisés : Pappers Pro (registres FR), OpenCorporates (cross-juridictions), OpenSanctions (sanctions / PEP), Hunchly (captures), Yandex / Google Lens / TinEye (recherche inversée), ExifTool (métadonnées), crt.sh (certificats), Sensity AI et Hive Moderation (détection IA), parmi d'autres listés en annexe outils. L'analyse a appliqué la cotation Admiralty (A-F / 1-6) sur chaque fait, et les niveaux de confiance WEP sur chaque conclusion. Des analyses de hypothèses concurrentes (ACH) ont été conduites sur les 5 questions de renseignement principales (matrices en annexe). L'usage des LLMs (Claude Opus 4.7, un modèle Qwen en local) a été circonscrit aux tâches d'extraction et de synthèse, sans qu'aucune affirmation produite par LLM n'ait été intégrée au rapport sans vérification directe contre la source primaire (protocole Retrieve-Store-Cite). L'enquête a mis en œuvre une OPSEC stricte : VPN no-log, navigateurs cloisonnés (Tor, Brave, Firefox profils dédiés), captures Hunchly avec hash, archivage local chiffré (VeraCrypt).
 
 Cette section installe la confiance. Tout magistrat instruit comprend la posture professionnelle.
 
@@ -169,14 +169,16 @@ Le **cœur du rapport** est l'analyse par question de renseignement.
 > **IR1.** Marc Delaunay détient-il, contrôle-t-il ou bénéficie-t-il de sociétés offshore non déclarées ?
 >
 > **Faits clés.**
-> - Delta Consulting Ltd (Malte) : administrateur unique Marc Delaunay (A1).
-> - Verde Holdings (Chypre) : Marc Delaunay administrateur et UBO 100 % (A1).
-> - Cyprus Confidential mémo : structure documentée, flux entrants depuis Delta vers Verde (B2).
-> - Aucune mention de ces entités dans déclarations françaises identifiables publiquement (D3).
 >
-> **Analyse.** Les éléments collectés documentent l'existence formelle de Delta et Verde, leur contrôle juridique par Delaunay, et un lien organique entre les deux structures. Le mémo Cyprus Confidential, leak journalistique vérifié par ICIJ, atteste qu'à l'époque considérée (2022), Verde recevait des flux depuis Delta. La non-déclaration en France de ces entités est cohérente avec l'usage juridictionnel offshore typique, sans que cela constitue à soi seul une preuve d'irrégularité fiscale.
+> - Delta Consulting Ltd (Malte) : administrateur unique Marc Delaunay (A1).
+> - Verde Holdings (Chypre) : Marc Delaunay administrateur, Delta Consulting Ltd actionnaire (A1).
+> - Cyprus Confidential mémo : structure documentée, flux entrants depuis Delta vers Verde (B2).
+> - Déclaration de ces entités en France : non vérifiable (secret fiscal). Point signalé à l'autorité compétente.
+>
+> **Analyse.** Les éléments collectés documentent l'existence formelle de Delta et Verde, leur contrôle juridique par Delaunay, et un lien organique entre les deux structures. Le mémo Cyprus Confidential, leak journalistique vérifié par ICIJ, atteste qu'à l'époque considérée (2022), Verde recevait des flux depuis Delta. L'absence de toute activité commerciale publique de ces entités est cohérente avec l'usage juridictionnel offshore typique, sans que cela constitue à soi seul une preuve d'irrégularité fiscale.
 >
 > **Hypothèses concurrentes (ACH, voir annexe ACH-1).**
+>
 > - H1 (préférée) : Delaunay détient et bénéficie personnellement des structures offshore — fortement soutenue.
 > - H2 : Delaunay est nominee pour un tiers réel — résiduellement possible.
 > - H3 : Pas de lien réel — réfutée.

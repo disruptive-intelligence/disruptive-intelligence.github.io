@@ -19,7 +19,7 @@ Voir Ch.7 et Ch.38. Régimes principaux :
 
 - **OFAC** (US Treasury) : SDN List. Extraterritorialité forte.
 - **UE** : liste consolidée par la Commission.
-- **UK OFSI** post-Brexit.
+- **Royaume-Uni** : UK Sanctions List, liste unique depuis le 28 janvier 2026.
 - **ONU** : sanctions obligatoires globalement.
 - **Sanctions sectorielles** (Iran, Russie, Corée du Nord, etc.).
 
@@ -43,9 +43,9 @@ Recherche presse négative sur entité / personne. Voir Ch.38.
 
 ## 71.6 Outils intégrés
 
-**OpenSanctions.** Gratuit, agrège sanctions + PEP + adverse media. Standard 2026 pour budget limité.
+**OpenSanctions.** Agrège sanctions et PEP, mais pas la presse. Gratuit hors usage commercial.
 
-**WorldCheck (Refinitiv / LSEG).** Standard institutionnel.
+**World-Check (LSEG).** Standard institutionnel.
 
 **Dow Jones Risk & Compliance.** Équivalent.
 
@@ -73,15 +73,18 @@ Les screening produisent souvent des faux positifs (homonymes). **Validation hum
 
 ## 71.9 Évolution réglementaire 2024-2026
 
-- **CSDDD** : nouvel impératif supply chain.
-- **Failure to Prevent Fraud UK** (sept 2025) : new offence.
-- **MiCA** : régulation crypto VASPs.
-- **Refonte AMLD** : 6e AMLD UE.
+- **CSDDD** : périmètre réduit en 2026 aux très grands groupes, application en juillet 2029.
+- **Failure to Prevent Fraud UK** (sept 2025) : nouvelle infraction pour les grandes organisations.
+- **MiCA** : agrément obligatoire des prestataires crypto, période transitoire close le 1er juillet 2026.
+- **Paquet anti-blanchiment de l'UE** : règlement applicable le 10 juillet 2027, directive (AMLD6) à transposer par étapes, et une autorité européenne, l'**AMLA**, à Francfort.
+- **Règle des 50 % côté exportations américaines** : le ministère du Commerce l'a étendue aux filiales de sociétés listées, puis suspendue jusqu'au 10 janvier 2027.[^bis] À revérifier à cette date.
 
 Conformité dynamique.
 
 ## 71.10 Renvois
 
 Pour profondeur : cours FININT et cours Compliance / Due Diligence dédié.
+
+[^bis]: Clifford Chance, [BIS suspends Affiliates Rule until January 10, 2027](https://www.cliffordchance.com/briefings/2026/11/bis-suspends-affiliates-rule-until-january-10-2027.html), novembre 2026.
 
 -----

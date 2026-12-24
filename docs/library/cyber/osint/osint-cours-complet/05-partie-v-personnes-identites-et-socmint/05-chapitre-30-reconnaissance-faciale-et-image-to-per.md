@@ -11,7 +11,7 @@ up:
 
 ## 30.1 Une technologie puissante et controversée
 
-La **reconnaissance faciale** est l'une des technologies OSINT les plus puissantes et **les plus encadrées** en 2026. L'AI Act européen restreint son usage privé. Le RGPD la classe comme donnée biométrique sensible. Plusieurs juridictions interdisent ou limitent ses outils commerciaux.
+La **reconnaissance faciale** est l'une des technologies OSINT les plus puissantes et **les plus encadrées** en 2026. Le RGPD classe la donnée biométrique parmi les données sensibles, dont le traitement est interdit par principe. L'AI Act interdit de constituer une base de visages par aspiration non ciblée d'images, ce qui est exactement le modèle des moteurs de visages.
 
 L'analyste OSINT doit maîtriser la technique tout en respectant un cadre légal strict.
 
@@ -37,14 +37,14 @@ Les outils OSINT de reconnaissance faciale fonctionnent en :
 
 **Restrictions.**
 
-- Tarification payante ($14.99-$299/mois).
-- AI Act et RGPD : usage restreint en UE.
+- Service payant sur abonnement ; la version gratuite floute les sources.
+- Statut contesté dans l'UE. Le 30 avril 2026, l'association noyb a attaqué l'autorité de Hambourg, qui juge le service illégal mais dit ne pas pouvoir agir contre une société aux adresses successives (Pologne, Seychelles, Belize, Dubaï).[^pimeyes]
 - PimEyes a introduit un système d'opt-out pour les personnes (à demande).
 
 **Précautions OSINT.**
 
 - Usage strictement professionnel et documenté.
-- Base légale RGPD requise (intérêt légitime documenté).
+- Base légale : l'**intérêt légitime ne suffit pas**. Il faut aussi une exception de l'article 9 du RGPD, par exemple la constatation ou la défense d'un droit en justice (art. 9-2-f), ou le régime du journalisme.
 - Pas de recherche « pour curiosité ».
 - Documentation des résultats dans le journal.
 
@@ -52,11 +52,11 @@ Les outils OSINT de reconnaissance faciale fonctionnent en :
 
 **FaceCheck.ID** : outil concurrent, indexation différente. Parfois meilleur pour certaines populations géographiques.
 
-**Search4Faces, FindClone** : moteurs russes, couverture forte pour la CEI.
+**Search4Faces, FindClone** : moteurs russes, couverture forte pour la CEI. L'image part sur des serveurs russes : jamais pour une source, une victime ou un opposant.
 
-**Clearview AI** : usage réservé aux LEA, non accessible au privé.
+**Clearview AI** : réservé à des services de police, hors UE. Sanctionné par plusieurs autorités européennes, dont la CNIL (20 M€ en 2022) et l'autorité néerlandaise (30,5 M€ en 2024).
 
-**Yandex Images** : reverse image incluant recherche faciale fonctionnelle (sans biométrie explicite).
+**Yandex Images** : recherche par image qui retrouve bien les visages, sans se présenter comme un outil biométrique.
 
 **Google Lens** : recherche par image, parfois identifie des personnalités publiques.
 
@@ -67,6 +67,7 @@ Les outils OSINT de reconnaissance faciale fonctionnent en :
 - Photos à basse qualité ou angle défavorable génèrent des matches fragiles.
 - Jumeaux ou ressemblances fortes peuvent confondre.
 - Maquillage, vieillissement, lunettes peuvent perturber.
+- Un score élevé n'est pas une identité. Des arrestations de personnes innocentes aux États-Unis ont pour origine une correspondance faciale prise pour une preuve.
 
 **Faux négatifs.**
 
@@ -96,16 +97,16 @@ En 2026, les photos générées par IA (StyleGAN, Stable Diffusion, Midjourney, 
 
 **Détection.**
 
-- **Hive Moderation** : score « AI-generated ».
-- **Sensity AI** : détection de deepfakes.
-- **Optic AI or Not** : interface simple.
-- **Intel FakeCatcher** : analyse physiologique.
+- **SynthID Detector** (Google) : ouvert à tous depuis octobre 2026, il reconnaît le filigrane des images de Google et de plusieurs partenaires, dont OpenAI. Une réponse positive est solide ; une réponse négative **ne prouve rien**.[^synthid]
+- **Métadonnées C2PA** (contentcredentials.org) : indiquent l'outil de création, quand elles n'ont pas été retirées par la plateforme.
+- **Hive, AI or Not, Sensity** : classifieurs, à prendre comme un avis. Leur score chute sur les images compressées ou les générateurs récents.
+- **Recherche inversée** : une personne « réelle » dont la photo n'existe nulle part ailleurs est un signal.
 
 **Signaux visuels.**
 
 - Asymétries faciales subtiles.
-- Pupilles incohérentes (StyleGAN classique).
-- Mains, oreilles, dents souvent défectueuses.
+- Yeux exactement au même endroit d'une photo à l'autre (anciens générateurs GAN).
+- Mains, oreilles, dents, bijoux ou texte défectueux. Ces défauts disparaissent chez les générateurs récents : leur **absence** ne rassure pas.
 - Arrière-plan flou ou incohérent.
 - Cheveux qui « fondent » au niveau du contour.
 
@@ -126,11 +127,11 @@ Pour identifier une personne à partir d'une photo :
 
 L'**AI Act** classe la reconnaissance faciale comme **risque élevé** voire **inacceptable** selon usage.
 
-**Inacceptable (interdit).** Identification biométrique en temps réel dans l'espace public (sauf exceptions strictes terrorisme).
+**Interdit.** Identification biométrique à distance **en temps réel** dans l'espace public par la police (sauf exceptions strictes). **Création ou extension de bases de visages par moissonnage non ciblé**, par quiconque (art. 5-1-e, depuis le 2 février 2025).
 
-**Risque élevé.** Identification biométrique différée. Soumis à conformité stricte.
+**Risque élevé.** Identification biométrique différée. Obligations applicables à partir du 2 décembre 2027 après l'omnibus numérique.
 
-**Pour OSINT privé.** Zone grise. L'usage de PimEyes pour due diligence est généralement toléré mais doit reposer sur une base légale claire (intérêt légitime documenté).
+**Pour l'OSINT privé.** Interroger un moteur de visages revient à traiter une donnée biométrique d'une personne identifiable, avec un fournisseur dont la base est elle-même contestée. Pour une due diligence ordinaire en Europe, **la réponse est non** : d'autres sélecteurs suffisent. L'usage se discute pour le journalisme, la recherche de victimes ou la défense d'un droit en justice, après avis juridique.
 
 **Recommandation.** Documenter explicitement dans le SOR la finalité, la base légale, la proportionnalité. En cas de doute, consulter un avocat.
 
@@ -144,5 +145,8 @@ L'**AI Act** classe la reconnaissance faciale comme **risque élevé** voire **i
 | Recherche dans cadre de stalking suspect | Refus mandat |
 | Photo source potentiellement IA | Vérifier authenticité d'abord |
 | Documentation | Toujours : capture, source, cotation prudente |
+
+[^pimeyes]: noyb, [recours contre l'autorité de Hambourg au sujet de PimEyes](https://noyb.eu/node/1627), 30 avril 2026 ; netzpolitik.org, [Gesichtersuchmaschine PimEyes](https://netzpolitik.org/2026/gesichtersuchmaschine-pimeyes-ein-verbot-das-niemand-durchsetzt/), 2026.
+[^synthid]: The Decoder, [Google says 180 billion images and videos now carry SynthID watermarks as detector goes public](https://the-decoder.com/google-says-180-billion-images-and-videos-now-carry-synthid-watermarks-as-detector-goes-public/), 2026.
 
 -----

@@ -52,15 +52,15 @@ Voir Ch.35 pour méthodologie détaillée.
 
 ## 76.6 Acteurs de référence à connaître
 
-**Internet Research Agency (IRA, Russie).** Active 2014-2024. Saint-Pétersbourg.
+**Internet Research Agency (IRA, Russie).** Saint-Pétersbourg, 2013-2023, groupe Prigojine.
 
-**Doppelgänger (Russie).** Faux médias imitant Le Monde, Bild, etc. Documenté VIGINUM 2024.
+**Doppelgänger (Russie).** Faux médias imitant Le Monde, Bild, etc. Révélé par EU DisinfoLab en 2022, documenté par VIGINUM en 2023 sous le nom RRN.
 
 **Spamouflage (Chine).** Campagnes pro-PRC sur X, YouTube, Facebook.
 
-**Indian Chronicles (Inde, EU DisinfoLab 2019-2020).** 750+ faux médias.
+**Indian Chronicles (Inde, EU DisinfoLab 2019-2020).** Plus de 750 faux médias.
 
-**Storm-1516** (Russie, MS Threat Intelligence). Operations 2024-2026.
+**Storm-1516** (Russie, nom donné par Microsoft). Actif depuis 2023, rapport de VIGINUM en mai 2025.
 
 ## 76.7 Méthodes de détection
 
@@ -88,7 +88,7 @@ Voir Ch.35 pour détail.
 
 **EEAS** (European External Action Service). EUvsDisinfo : monitoring désinformation Russie.
 
-**DSA** (Digital Services Act 2024). Obligations plateformes sur modération, transparence, accès chercheurs.
+**DSA** (règlement européen, pleinement applicable depuis février 2024). Obligations plateformes sur modération, transparence, accès chercheurs.
 
 ## 76.10 Cas d'usage MIRAGE
 
@@ -116,7 +116,7 @@ Le volet désinformation MIRAGE intègre :
 
 **Volume.** Plus de 1000 domaines typosquats identifiés. Production mensuelle de centaines d'articles. Touches multiples langues : anglais, français, allemand, espagnol, polonais, italien, hébreu.
 
-**Attribution.** Selon rapports US Treasury 2024 et UE Sanctions, opérée par sociétés russes Structura National Technology et Social Design Agency, liées au Kremlin.
+**Attribution.** Selon le Conseil de l'UE (sanctions de juillet 2023) et le Trésor américain (mars 2024), opérée par sociétés russes Structura National Technology et Social Design Agency, liées au Kremlin.
 
 **Indicateurs détectables.**
 
@@ -145,11 +145,11 @@ Le volet désinformation MIRAGE intègre :
 - Bots peu sophistiqués (cadence anormale, photos volées).
 - Amplification mutuelle artificielle (faible engagement organique).
 
-**Documentation.** Graphika rapports successifs, Stanford Internet Observatory, Microsoft Threat Analysis Center, Mandiant.
+**Documentation.** Rapports de Graphika, du DFRLab, de Meta et de Microsoft ; archives de l'observatoire de Stanford.
 
 ## 76.13 Cas Storm-1516 : opérations 2024-2026
 
-**Storm-1516** (Microsoft Threat Intelligence). Opération russe identifiée à partir de 2024.
+**Storm-1516** (Microsoft Threat Intelligence). Mode opératoire russe, actif depuis 2023.
 
 **Caractéristiques.**
 
@@ -160,7 +160,7 @@ Le volet désinformation MIRAGE intègre :
 
 **Sophistication.** Storm-1516 marque la **maturation de l'usage IA dans les opérations d'influence**. Distinction avec opérations précédentes : moins de comptes-zombies, plus de production de contenu synthétique convaincant.
 
-**Pour OSINT.** Cas d'étude pour détection deepfakes (Partie VIII du cours). Outils : Sensity, Intel FakeCatcher, analyse contextuelle. Attribution par Microsoft / partenaires.
+**Pour OSINT.** Cas d'étude pour détection deepfakes (Partie VIII du cours). La méthode qui marche : retrouver l'acteur payé ou la vidéo d'origine, et la première publication, toujours sur un compte ou un faux site créé pour l'occasion. Attribution par Microsoft, VIGINUM et leurs partenaires.
 
 ## 76.14 Méthodologie de détection de campagne CIB
 
@@ -205,7 +205,7 @@ Pour une organisation visée par campagne de désinformation :
 - Signalement aux plateformes (X, Meta, Telegram, YouTube).
 - Communication factuelle ciblée (pas amplification du narratif).
 - Action judiciaire si caractérisée (diffamation, atteinte à l'image).
-- Plainte VIGINUM si caractère étatique étranger.
+- **Signalement à VIGINUM** si une ingérence numérique étrangère est plausible. VIGINUM est un service de détection : il ne reçoit pas de plainte. La plainte va au procureur, à la police ou à la gendarmerie.
 
 **Résilience long terme.**
 
@@ -221,7 +221,7 @@ Un marché émergent : **désinformation as a service**. Officines proposent cam
 
 - **Team Jorge** (Israël) : révélé par Forbidden Stories 2023. Campagnes ciblées politiques et corporates.
 - **Cambridge Analytica** (UK, fermée 2018) : historique. Manipulation Brexit, Trump.
-- **Officines russes** : Internet Research Agency (Prigozhin, dissoute 2024), Social Design Agency (Doppelgänger).
+- **Officines russes** : Internet Research Agency (Prigojine, dissoute en 2023), Social Design Agency (Doppelgänger).
 - **Officines diverses** au Moyen-Orient, Inde, Asie du Sud-Est, Afrique.
 
 **Pour OSINT.** L'attribution à une officine commerciale (par opposition à étatique) est elle aussi complexe. Indicateurs : qualité technique commerciale, ciblage économique vs politique, mode opératoire.
@@ -234,17 +234,18 @@ Un marché émergent : **désinformation as a service**. Officines proposent cam
 - **NATO StratCom Centre of Excellence** (Riga). Rapports techniques.
 - **VIGINUM rapports** (France).
 - **EU DisinfoLab** publications.
-- **Stanford Internet Observatory** études.
+- Archives du **Stanford Internet Observatory** (jusqu'en 2024).
 - **Graphika** rapports CIB.
-- **First Draft / Meedan** ressources fact-checking.
+- **Meedan**, et les guides archivés de **First Draft** (fermé en 2022).
 
 > **MIRAGE — Épisode 17 : Campagne d'influence coordonnée**
 >
 > L'analyste synthétise le volet désinformation.
 >
 > **Architecture identifiée.**
-> 1. Cluster X : 8 comptes coordonnés (création septembre-octobre 2025, activité concentrée sur diffamation Berthier).
-> 2. Cluster Telegram : 9 canaux retweetant et amplifiant.
+>
+> 1. Cluster X : 8 comptes coordonnés (créés en octobre 2025, activité concentrée sur diffamation Berthier).
+> 2. Cluster Telegram : 9 canaux qui relaient et amplifient.
 > 3. Faux médias : `verites-technovert.com` + `info-finance-eu.com`, Google Analytics partagé.
 > 4. Fausses photographies : 3 face swap sur backgrounds Unsplash/Pexels.
 > 5. Vidéo deepfake : audio-vidéo composite avec voice cloning.
@@ -252,13 +253,14 @@ Un marché émergent : **désinformation as a service**. Officines proposent cam
 >
 > **Narratif central.** « Berthier est un employé malveillant ayant manipulé les comptes pour nuire à TechnoVert ».
 >
-> **Cohérence temporelle.** Démarrage octobre 2025 (1 mois après licenciement Berthier). Pic en mars 2026 (avant audience prud'homale).
+> **Cohérence temporelle.** Démarrage octobre 2025 (4 à 5 semaines après le licenciement de Berthier). Pic en mars 2026 (avant audience prud'homale).
 >
 > **Attribution.**
+>
 > - Lien direct au commanditaire (Delaunay ou entourage TechnoVert) : non démontré directement.
 > - Cohérence d'intérêt : forte (Berthier est le lanceur d'alerte des écritures suspectes liées à Delaunay).
 > - Cohérence temporelle : forte.
-> - Cotation B3 sur attribution à Delaunay : hypothèse cohérente, démonstration à approfondir judiciairement.
+> - Implication de Delaunay : **possible, non démontrée**. L'intérêt et le calendrier rendent l'hypothèse plausible, mais d'autres personnes y avaient intérêt aussi. Seule une réquisition (paiement du prestataire, connexions aux comptes, bureau d'enregistrement) peut trancher.
 >
 > **Pour le rapport.** « Une campagne de désinformation coordonnée a été identifiée, ciblant Antoine Berthier, lanceur d'alerte, articulée sur 8 comptes X, 9 canaux Telegram, 2 faux médias, 3 photographies fabriquées, 1 vidéo deepfake. La cohérence temporelle et thématique de cette campagne avec les intérêts de Marc Delaunay (mis en cause par le signalement Berthier) suggère un lien d'attribution probable, sans démonstration directe en sources ouvertes. Une expertise complémentaire dans le cadre judiciaire (réquisitions opérateurs Telegram et registrars) permettrait l'attribution formelle. »
 

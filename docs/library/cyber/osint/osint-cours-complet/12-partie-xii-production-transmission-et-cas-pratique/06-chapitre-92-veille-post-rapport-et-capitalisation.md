@@ -79,7 +79,7 @@ Certaines informations factuelles sont **réutilisables** d'une enquête à l'au
 
 Selon mandat et juridiction :
 
-- **Durée de conservation** documentée (typique 3-10 ans).
+- **Durée de conservation** documentée, justifiée par un motif précis (procès en cours, prescription, obligation contractuelle).
 - **Chiffrement** maintenu.
 - **Accès** restreint.
 - **Intégrité** vérifiée périodiquement (re-hash).
@@ -90,11 +90,11 @@ Selon mandat et juridiction :
 
 **Fin de la durée de conservation.**
 
-- Suppression sécurisée (overwrite, wipe).
+- Suppression sécurisée : sur SSD, l'écrasement n'est pas fiable. **Détruisez la clé** du conteneur chiffré, puis effacez le support, sans oublier les sauvegardes.
 - Documentation de la purge.
 - Conservation éventuelle d'un récapitulatif anonymisé.
 
-**Pour MIRAGE.** Si la procédure se conclut sous 5 ans, archivage 7 ans (durée légale post-procédure), puis purge.
+**Pour MIRAGE.** Si la procédure se conclut sous 5 ans, conservation jusqu'à la décision définitive, puis pendant la durée de la responsabilité contractuelle du cabinet (5 ans), puis purge.
 
 ## 92.8 Suivi du commanditaire
 
@@ -110,7 +110,7 @@ Bénéfices : amélioration continue, relation long terme, opportunités futures
 
 L'analyste se forme continûment :
 
-- Suivi de Bellingcat, OCCRP, EU DisinfoLab, VIGINUM, Stanford SIO publications.
+- Suivi de Bellingcat, OCCRP, EU DisinfoLab, VIGINUM, DFRLab, GIJN et Indicator.
 - Conférences (OSMOSIS, OSINT Day, NICAR, IRE).
 - Formation en ligne (Bellingcat training, NATO StratCom).
 - Communautés (Discord, Reddit /r/OSINT, Twitter/X OSINT communauté).

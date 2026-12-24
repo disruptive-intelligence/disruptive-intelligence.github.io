@@ -67,8 +67,8 @@ Le **CIB** combine plusieurs signaux indiquant qu'une activité apparemment orga
 
 **Outils.**
 
-- **Hamilton 2.0** (Alliance for Securing Democracy) : monitoring Russie/Chine.
-- **Information Laundromat** (Stanford Internet Observatory).
+- **Tableaux de bord sur les médias d'État** (Hamilton, de l'Alliance for Securing Democracy) : vérifiez la fraîcheur des données avant de les citer.
+- **Information Laundromat** (Alliance for Securing Democracy et partenaires) : compare les textes et les empreintes techniques de sites pour repérer des copies et des réseaux.
 - Graphes Gephi avec algorithmes communautés.
 
 ## 35.6 Détection des photos IA (signal 2026 majeur)
@@ -78,7 +78,7 @@ Une part croissante des faux comptes utilise des photos générées par IA.
 **Détection.**
 
 - **Hive Moderation** : score AI-generated.
-- **Optic AI or Not** : interface simple.
+- **AI or Not** : interface simple.
 - **Sensity AI** : détection deepfakes.
 - Inspection visuelle (anomalies mains, dents, asymétries).
 
@@ -111,13 +111,15 @@ L'attribution étatique (« cette campagne est russe / chinoise ») demande des 
 
 ## 35.9 Cas de référence
 
-**Internet Research Agency (IRA, Russie).** Ferme de trolls Saint-Pétersbourg. Active 2014-2024. Documentée par Stanford, Mueller Report, Graphika.
+**Internet Research Agency (IRA, Russie).** Ferme de trolls Saint-Pétersbourg. Active de 2013 à 2023, liée à Evgueni Prigojine. Documentée par Stanford, Mueller Report, Graphika.
 
-**Doppelgänger (Russie).** Campagne de faux médias imitant Le Monde, Bild, etc., diffusée via X et Telegram. Documentée par VIGINUM (rapport 2024).
+**Doppelgänger (Russie).** Campagne de faux médias imitant Le Monde, Bild, etc., diffusée via X et Telegram. Documentée par VIGINUM (rapport 2023 sur le réseau RRN) et par EU DisinfoLab dès 2022.
 
 **Spamouflage (Chine).** Campagnes pro-PRC sur X, YouTube, Facebook. Volume massif. Documentée par Graphika.
 
-**Indian Chronicles (EU DisinfoLab, 2019-2020).** 750+ faux médias en 116 pays orchestrés depuis l'Inde.
+**Indian Chronicles (EU DisinfoLab, 2019-2020).** Plus de 750 faux médias, dans plus d'une centaine de pays, au service d'intérêts indiens.
+
+**Modes opératoires récents.** Storm-1516, Portal Kombat, Matriochka : ils sont détaillés dans le cours [Guerre informationnelle et opérations d'influence (L2I)](../../../cti/guerre-informationnelle-et-operations-d-influence-l2i/index.md), avec le référentiel **DISARM** qui sert à décrire les tactiques.
 
 ## 35.10 Cadre légal et institutionnel France
 

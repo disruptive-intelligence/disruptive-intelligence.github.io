@@ -61,7 +61,7 @@ Trois niveaux : **lab minimal** (analyste débutant, missions ponctuelles), **la
 
 **Graphes.**
 
-- **Maltego CE** (Community Edition, gratuit) + **Casefile** (offline).
+- **Maltego**, offre gratuite (résultats limités, compte obligatoire).
 - **Maltego Pro** (payant) pour transforms automatiques.
 - **Gephi** (open source, analyses statistiques).
 - **Neo4j Community** (graph DB locale).
@@ -95,7 +95,7 @@ Trois niveaux : **lab minimal** (analyste débutant, missions ponctuelles), **la
 
 **IA locale.**
 
-- **Ollama** (LLMs locaux). Llama 3, Mistral, Qwen.
+- **Ollama** (LLM en local) avec des modèles ouverts récents : Qwen 3, Gemma, Mistral Small, gpt-oss (Ch.65).
 - **LM Studio** (interface graphique).
 - **GPT4All**.
 
@@ -132,7 +132,7 @@ Présentée au Ch.17 (vault Obsidian). Le principe :
 - Création conteneur VeraCrypt dédié.
 - Création vault Obsidian.
 - Snapshot VM d'investigation.
-- Génération sous-domaines hashes initiaux.
+- Première liste de sous-domaines, calcul des hashes des captures initiales.
 - Activation VPN si non permanent.
 
 **En cours.**
@@ -164,20 +164,21 @@ L'écosystème OSINT évolue mensuellement. Une **veille outils** est nécessair
 - **OSINT-FR ressources**.
 - **Bellingcat Online Investigation Toolkit**.
 - **IntelTechniques** (Michael Bazzell).
-- **OSINT Curious** podcast et blog.
-- Newsletters spécialisées : ConductORE, OSINT Daily, Bellingcat newsletter.
+- **Bellingcat** (guides et boîte à outils en ligne), **GIJN** (fiches pratiques), **Indicator** (désinformation et outils).
+- **OSINT Navigator** (Indicator, bêta depuis mars 2026) : cherche un outil dans neuf boîtes à outils reconnues à la fois.[^navigator]
 
 **Discipline.** Garder une liste maître à jour. Tester les nouveaux outils dans un environnement isolé avant adoption. Documenter dans le wiki interne.
 
 > **MIRAGE — Épisode 3 : OPSEC et plan de collecte**
 >
-> Mardi 20 mai 2026. L'analyste finalise son environnement d'enquête.
+> Mercredi 20 mai 2026. L'analyste finalise son environnement d'enquête.
 >
-> Création d'un conteneur VeraCrypt 50 Go nommé `MIRAGE_2026`. Création d'un vault Obsidian dedans, avec l'arborescence type. Création d'une VM Ubuntu dédiée, snapshot initial. Activation Mullvad VPN avec port forwarding sur un nœud français (cohérence géographique avec l'enquête sur cible française).
+> Création d'un conteneur VeraCrypt 50 Go nommé `MIRAGE_2026`. Création d'un vault Obsidian dedans, avec l'arborescence type. Création d'une VM Ubuntu dédiée, snapshot initial. Activation de Mullvad VPN sur un nœud français (cohérence géographique avec l'enquête sur cible française).
 >
-> Évaluation du threat model : Delaunay est techniquement compétent (DAF expérimenté), sa structure offshore suppose des partenaires (cabinet d'avocats spécialisé, fiduciaire), la branche désinformation suggère un prestataire criminel actif. Threat model : entre « sensible » et « criminelle ». Pas d'enjeu étatique identifié à ce stade.
+> Évaluation du threat model : Delaunay est un financier expérimenté, sans compétence technique connue mais sur ses gardes, sa structure offshore suppose des partenaires (cabinet d'avocats spécialisé, fiduciaire), la branche désinformation suggère un prestataire criminel actif. Threat model : entre « sensible » et « criminelle ». Pas d'enjeu étatique identifié à ce stade.
 >
 > Conséquence OPSEC :
+>
 > - VM dédiée, jamais de connexion personnelle dessus.
 > - Profil Firefox dédié, Hunchly activé en permanence.
 > - Trois avatars LinkedIn matures déjà disponibles dans le parc du cabinet, l'un d'eux (« Camille Roux », créé en 2024, profil RH) sera utilisé pour observation LinkedIn de Delaunay.
@@ -187,5 +188,7 @@ L'écosystème OSINT évolue mensuellement. Une **veille outils** est nécessair
 > Plan de collecte détaillé sur 6 semaines validé avec Me Legrand. Premier jalon à J+15 (29 mai). Critères d'arrêt précisés : faisceau d'indices convergents suffisant pour saisine PNF sur IR1, IR2, IR4, IR5 ; IR3 (patrimoine) à profondeur d'orientation.
 >
 > L'enquête peut désormais entrer dans sa phase de collecte active. Le Chapitre 19 ouvre la Partie IV — Moteurs, recherche web et restrictions plateformes.
+
+[^navigator]: Indicator, [Announcing the beta of OSINT Navigator](https://indicator.media/p/announcing-the-beta-of-osint-navigator-tools-directory), mars 2026.
 
 -----

@@ -18,23 +18,40 @@ up:
 
 ### 16.1 Concepts pour l'investigateur
 
-**Bitcoin** : pseudo-anonyme (adresses publiques, transactions publiques, identité derrière l'adresse = investigation OSINT). Explorateurs : Blockchain.com, Blockchair, OXT. **Ethereum** : comptes + tokens + smart contracts ; Etherscan. **Stablecoins** (USDT/USDC — la majorité des flux illicites en 2025 passe par les stablecoins, principalement USDT sur TRON — Tronscan). Les **exchanges** (Binance, Coinbase, Kraken — les exchanges KYC sont le point de dé-anonymisation : la réquisition judiciaire révèle l'identité).
+- **Bitcoin** : adresses et transactions publiques, identité à trouver ailleurs. Explorateurs : mempool.space, Blockchair.
+- **Ethereum** : comptes, jetons, contrats. Etherscan.
+- **Stablecoins** : l'essentiel des flux illicites, surtout l'USDT sur TRON (Tronscan). L'émetteur peut **geler** des fonds.
+- **Plateformes** (Binance, Coinbase, Kraken) : elles connaissent leurs clients. Seule une réquisition ouvre ce dossier.
 
 ### 16.2 Les pivots OSINT → crypto
 
-Un email lié à un exchange via Holehe (signal fort), un ENS (.eth → adresse Ethereum), une adresse publiée sur un profil (forum, Telegram, site web, QR code), un wallet hardware via un leak (dump Ledger 2020), un paiement crypto visible sur la blockchain.
+- Adresse publiée par la personne : profil, site, QR code, page de dons. Le meilleur pivot.
+- Nom ENS (`.eth`) rattaché à une adresse Ethereum.
+- Compte sur une plateforme, repéré par l'e-mail : dit qu'un compte existe peut-être, ne donne **aucune adresse**.
+- Fuite Ledger de 2020 : la détenir est un recel.
 
 ### 16.3 Investigation blockchain de base
 
-Explorer une adresse : volume total, nombre de transactions, dates, adresses en relation. Le **clustering** (heuristiques de co-spending — si deux adresses sont inputs dans la même transaction, elles appartiennent probablement au même wallet). Le suivi des flux : adresse → adresse → exchange KYC → réquisition = identité. Outils : explorateurs gratuits (Blockchain.com, Etherscan, Tronscan), OXT (analyse graphique Bitcoin), outils professionnels (Chainalysis Reactor, TRM Labs, Elliptic — cours OSINT Crypto pour la profondeur).
+**Lire une adresse.** Volume, dates, contreparties, étiquettes.
+
+**Regrouper.** Plusieurs adresses en entrée d'une même transaction Bitcoin appartiennent **probablement** au même portefeuille. Exception : CoinJoin et PayJoin.
+
+**Suivre.** D'adresse en adresse jusqu'à une plateforme identifiée, puis réquisition. Après l'entrée sur une plateforme, le suivi public s'arrête : les fonds y sont mélangés.
+
+**Outils.** Explorateurs, Arkham et MetaSleuth (offres gratuites). Chainalysis, TRM Labs et Elliptic pour les professionnels. OXT a fermé.
 
 ### 16.4 Limites et schémas d'opacification
 
-Les **mixers/tumblers** (mélangent les fonds → cassent la traçabilité — le traçage au-delà nécessite des outils pro et des heuristiques probabilistes). Les **bridges cross-chain** (Bitcoin → Ethereum → TRON — complique le suivi). Le **DeFi** (exchanges décentralisés sans KYC → traçage possible mais complexe). Les **privacy coins** (Monero — traçage extrêmement difficile). L'analyste OSINT doit connaître ces limites et savoir quand le traçage nécessite une expertise spécialisée.
+- **Mixers** : cassent le lien. Au-delà, tout est probabiliste.
+- **Bridges** entre blockchains : suivi possible, mais lourd. Beaucoup d'enquêtes s'y perdent.
+- **DeFi** : public, sans identification des utilisateurs.
+- **Monero** : suivi public presque impossible.
 
-**Ce qui constitue une piste vs un élément corroboré :** une adresse Bitcoin trouvée sur un profil Telegram = piste. La même adresse avec des flux vers un exchange KYC dont le compte est au nom du suspect (via Holehe + corroboration) = élément fortement corroboré.
+Sachez où s'arrête votre compétence, et passez la main.
 
-> **🎯 MIRAGE — Épisode 8 :** L'adresse Bitcoin du groupe Telegram (bc1q...xyz) → Blockchain.com → 12,4 BTC sur 18 mois, flux vers Binance. Le compte Binance de Delaunay (identifié via Holehe) correspond. Lien OSINT → blockchain → exchange KYC établi.
+**Piste ou élément corroboré.** Une adresse Bitcoin sur un profil Telegram est une piste : n'importe qui peut y copier celle d'un autre. Elle devient solide si la personne l'a signée ou publiée ailleurs, puis si la plateforme confirme le titulaire à la justice.
+
+> **🎯 MIRAGE — Épisode 8 :** le compte Binance signalé par Hudson Rock ne donne ni adresse, ni montant, ni date. Aucune analyse on-chain n'est donc possible. Le rapport le mentionne (C3) et recommande une expertise si une enquête est ouverte. Voir [OSINT & cryptoactifs](../osint-cryptoactifs/index.md).
 
 ---
 
@@ -45,17 +62,28 @@ Les **mixers/tumblers** (mélangent les fonds → cassent la traçabilité — l
 
 ### 17.1 Analyse financière par sources ouvertes
 
-Les comptes publiés (Infogreffe, Companies House, SEC EDGAR). Red flags comptables pour l'analyste OSINT : CA en forte croissance sans explication, charges de « conseil » à des sociétés liées, résultat très faible malgré un CA élevé, absence de commissaire aux comptes au-delà des seuils. **Limite :** les comptes publiés sont une déclaration — ils montrent ce que la société veut montrer. L'analyste cherche les incohérences entre les comptes, les flux visibles et la réalité opérationnelle.
+Les comptes publiés (Infogreffe, Companies House, SEC EDGAR). Red flags comptables pour l'analyste OSINT : CA en forte croissance sans explication, hausse du poste « autres achats et charges externes », qui contient les prestations de conseil sans les détailler, résultat très faible malgré un CA élevé, absence de commissaire aux comptes au-delà des seuils. **Limite :** les comptes publiés sont une déclaration — ils montrent ce que la société veut montrer. L'analyste cherche les incohérences entre les comptes, les flux visibles et la réalité opérationnelle.
 
 ### 17.2 Due diligence et KYC/AML
 
-Le KYC utilise l'OSINT pour vérifier l'identité au-delà des documents (profil LinkedIn cohérent ? présence en ligne plausible ? sanctions ?). Screening sanctions (OFAC, listes UE, ONU). Identification PEP (dirigeants politiques, hauts fonctionnaires, proches). Due diligence approfondie M&A (le cours IE traite l'IE stratégique — ici c'est la composante OSINT).
+- **KYC** : vérifier une identité au-delà des documents (parcours cohérent, présence plausible).
+- **Sanctions** : OFAC, UE, ONU, et UK Sanctions List, liste unique britannique depuis janvier 2026.[^uksl] OpenSanctions les réunit.
+- **Règle des 50 %** : une société détenue à moitié par une personne sanctionnée l'est aussi, même absente des listes.
+- **PEP** : responsables publics, leur famille et leurs proches associés.
+- **Assujettis** (banques, notaires…) : déclaration de soupçon à Tracfin, sans jamais prévenir le client. Un enquêteur privé n'a pas cette voie.
 
 ### 17.3 Investigation patrimoniale
 
-L'immobilier (cadastre, publicité foncière, SCI), les véhicules, les biens de luxe (bateaux, avions — registres d'immatriculation publics), le train de vie visible (Instagram, Facebook — voyages, hôtels, marques). L'incohérence patrimoine/revenus est un signal fort.
+- **Immobilier** : mandats de SCI, fichier DGFiP des personnes morales, prix de vente (DVF).
+- **Véhicules** : pas de registre public en France.
+- **Bateaux, avions** : registres selon les pays.
+- **Train de vie** : publications en ligne. Un hôtel photographié peut être payé par un autre.
 
-**Faux positifs :** un patrimoine élevé peut être hérité, pas nécessairement frauduleux. Un dirigeant qui possède une société au Luxembourg peut faire de l'optimisation fiscale légale. **Distinguer signal et corroboration :** patrimoine incohérent avec les revenus = signal à investiguer. Patrimoine incohérent + sociétés offshore + flux crypto + train de vie excessif = faisceau convergent.
+Un patrimoine supérieur aux revenus est un signal, qui demande une explication.
+
+**Faux positifs :** un patrimoine élevé peut être hérité, pas nécessairement frauduleux. Un dirigeant qui possède une société au Luxembourg peut faire de l'optimisation fiscale légale. **Distinguer signal et corroboration :** patrimoine incohérent avec les revenus = signal à investiguer. Emprunt, héritage et revenus du conjoint sont à exclure d'abord. Plusieurs signaux ne s'additionnent que s'ils sont **indépendants**.
+
+[^uksl]: GOV.UK, [Moving to a single list for UK sanctions designations, 28 January 2026](https://www.gov.uk/guidance/moving-to-a-single-list-for-uk-sanctions-designations-28-january-2026).
 
 ---
 
@@ -70,11 +98,17 @@ Les APT et cybercriminels laissent des traces en sources ouvertes : infrastructu
 
 ### 18.2 Reconnaissance offensive passive
 
-Ce que le pentester collecte en OSINT avant de tester : DNS/sous-domaines (Amass, Sublist3r → surface d'attaque), services exposés (Shodan, Censys → versions vulnérables), technologies web (Wappalyzer → CMS, frameworks), emails d'employés (Hunter.io → phishing ciblé), credentials dans les leaks (DeHashed → password spraying).
+Ce qu'un pentester collecte, **avec autorisation écrite**, avant de tester :
+
+- DNS et sous-domaines (Amass, subfinder) ;
+- services exposés (Shodan, Censys) ;
+- technologies web (Wappalyzer) ;
+- adresses d'employés (Hunter.io), pour un hameçonnage de test prévu au contrat ;
+- comptes déjà compromis (HIBP par domaine, Hudson Rock), pour les faire changer.
 
 ### 18.3 Monitoring de surface d'attaque
 
-Surveiller en continu : domaines, sous-domaines, services exposés (SecurityTrails, Censys), fuites de credentials (Intelligence X, paste sites), mentions sur forums dark web et Telegram.
+Surveiller en continu : domaines, sous-domaines, services exposés (SecurityTrails, Censys), comptes compromis (HIBP par domaine, Hudson Rock), mentions sur forums dark web et Telegram.
 
 **Limites :** le monitoring de surface d'attaque ne couvre que ce qui est exposé et indexé. Un C2 sur une infrastructure cloud éphémère (serverless) peut être invisible pour Shodan/Censys. Les IOCs trouvés en OSINT doivent être vérifiés — un domaine similaire peut être un typosquatting légitime (une entreprise qui enregistre des variantes défensives de son propre domaine).
 
@@ -87,15 +121,32 @@ Surveiller en continu : domaines, sous-domaines, services exposés (SecurityTrai
 
 ### 19.1 Les restrictions 2025
 
-X/Twitter quasi inaccessible sans API payante, LinkedIn bloque les profils OSINT, Facebook restreint les recherches, Instagram limite l'accès sans compte, Google réduit les résultats des dorks avancés. Ces restrictions transforment l'OSINT : ce qui était simple en 2020 est devenu complexe en 2025.
+- **X** : compte obligatoire, API facturée à l'usage, miroirs fermés.
+- **LinkedIn** : bloque les comptes d'enquête et le moissonnage.
+- **Facebook, Instagram** : très peu sans compte. CrowdTangle a fermé en 2024.
+- **Reddit** : contenus bientôt réservés aux connectés, API publique en fin de vie.
+- **Google** : JavaScript obligatoire, dix résultats par page. **Bing** : API fermée en août 2025.[^bingapi]
 
 ### 19.2 Stratégies d'adaptation
 
-L'archivage anticipé (capturer AVANT que les données ne deviennent inaccessibles), les APIs alternatives (Nitter pour X — instances en déclin mais encore utiles à date, unddit pour Reddit supprimé), les moteurs alternatifs (Yandex, Baidu), la recherche multi-langues (translitération, moteurs locaux). Chaque stratégie a une durée de vie — l'adaptabilité est la compétence, pas la connaissance d'un outil spécifique.
+- **Archiver tôt**, avant la fermeture ou la suppression.
+- **Archives tierces** : Arctic Shift pour Reddit, Wayback Machine pour le reste.
+- **Moteurs et langues** : Yandex, Baidu, translittération des noms.
+- **Accès chercheurs** du DSA (art. 40) : données publiques des très grandes plateformes, pour des travaux sur les risques systémiques.[^dsa40]
+
+Chaque contournement dure quelques mois. S'adapter est la compétence, pas l'outil.
 
 ### 19.3 Automatisation Python
 
-requests (APIs), BeautifulSoup (parsing HTML), Selenium (sites dynamiques), Scrapy (crawling à grande échelle), pandas (traitement de données), networkx (graphes), rapidfuzz (entity resolution). La gestion des anti-scraping (rotation user-agents, délais, proxies, CAPTCHAs). Les APIs (Shodan, VirusTotal, Reddit/PRAW — pagination, rate limiting, authentification). Les LLMs comme assistant (résumé, extraction d'entités — avec précaution : les LLMs hallucinent → vérifier chaque fait).
+- **Collecte** : `requests`, BeautifulSoup, Playwright (sites dynamiques), Scrapy. API d'abord, quand elle existe.
+- **Traitement** : pandas, networkx (graphes), rapidfuzz (rapprochement de noms).
+- **Cadre** : respecter `robots.txt`, les limites de débit et les refus. Contourner un blocage ou un CAPTCHA peut devenir un accès frauduleux.
+- **LLM** : résumé, extraction d'entités, traduction. Vérifiez chaque fait à la source. Rien de confidentiel dans un service en ligne.
+- **Agents** : une page web peut contenir des consignes cachées. Un agent qui lit le web ne doit pas avoir accès au dossier.[^ipi]
+
+[^bingapi]: Microsoft, [Bing Search API retirement](https://learn.microsoft.com/en-us/lifecycle/announcements/bing-search-api-retirement).
+[^dsa40]: Commission européenne, [FAQ : accès des chercheurs aux données au titre du DSA](https://algorithmic-transparency.ec.europa.eu/news/faqs-dsa-data-access-researchers-2025-07-03_en).
+[^ipi]: Unit 42, [AI agent prompt injection](https://unit42.paloaltonetworks.com/ai-agent-prompt-injection/), mars 2026 ; Zscaler, [Indirect prompt injection: web content targets AI agents](https://www.zscaler.com/blogs/security-research/indirect-prompt-injection-web-content-targets-ai-agents), juillet 2026.
 
 ---
 
@@ -104,9 +155,19 @@ requests (APIs), BeautifulSoup (parsing HTML), Selenium (sites dynamiques), Scra
 
 *Angle : transformer les données collectées en renseignement fiable — c'est la compétence qui distingue l'analyste du chercheur amateur.*
 
-L'**ACH** (Analysis of Competing Hypotheses) : H1 Delaunay détourne des fonds, H2 optimisation fiscale agressive mais légale, H3 innocent. Tester chaque hypothèse contre les évidences : quel fait est compatible avec H1 mais pas H2 ? Quel fait pourrait invalider H1 ? L'ACH force l'analyste à considérer les alternatives et à documenter son raisonnement.
+**L'ACH** (*Analysis of Competing Hypotheses*) teste les explications rivales. Dans MIRAGE :
 
-La **cotation de fiabilité** (grille A-F/1-6 — chaque fait porte une cotation explicite). La **corroboration multi-sources** (un fait n'est établi que s'il est confirmé par 2+ sources indépendantes). Les **biais cognitifs** : biais de confirmation (on cherche ce qui confirme notre hypothèse), biais d'ancrage (la première info pèse trop), biais de disponibilité (on surestime ce qui est facilement trouvable), effet de halo (un suspect qui ment sur un point est suspecté de tout — ce n'est pas nécessairement vrai). La **timeline** (chronologie annotée — ordonne les éléments dans le temps et révèle les corrélations temporelles).
+- **H1** : Delaunay détourne des fonds.
+- **H2** : activité parallèle réelle, ou optimisation, sans détournement.
+- **H3** : aucun lien réel avec ces sociétés.
+- **H4** : Delaunay agit pour un tiers.
+
+Seuls comptent les faits **discriminants**, ceux qui contredisent une hypothèse sans gêner les autres. On retient la moins contredite, pas la plus confirmée.
+
+- **Cotation** : chaque fait porte sa lettre et son chiffre.
+- **Corroboration** : deux sources **indépendantes**. Trois articles qui reprennent la même dépêche n'en font qu'une.
+- **Biais** : confirmation, ancrage, disponibilité, effet de halo (un mensonge sur un point ne prouve pas les autres).
+- **Timeline** : elle montre l'ordre des faits. « Après » ne veut pas dire « à cause de ».
 
 **La distinction fondamentale** — ce qui constitue une piste vs un élément corroboré : une piste = un indice unique, issu d'une source, non vérifié par une source indépendante (ex : un username commun entre deux plateformes). Un élément corroboré = un indice confirmé par 2+ sources indépendantes (ex : le même username + même avatar + même fuseau horaire + même style d'écriture sur deux plateformes). Le rapport doit distinguer les deux explicitement.
 

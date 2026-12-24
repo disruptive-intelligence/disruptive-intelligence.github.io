@@ -12,32 +12,69 @@ up:
 
 ## Chapitre 26 — Cas complet : synthèse Opération MIRAGE
 
-Synthèse du fil rouge. De la sollicitation du cabinet Legrand & Associés au rapport final transmis aux autorités.
+Synthèse du fil rouge, du mandat du cabinet Legrand & Associés au rapport remis à ce seul cabinet.
 
-**Le schéma reconstitué :** Delaunay, DAF de TechnoVert, détourne des fonds via des paiements de « consulting » à Delta Consulting Ltd (Malte) — société contrôlée via un nominee maltais mais dont l'infrastructure est liée à Delaunay (email SPF, certificat SAN, Whois historique). Les fonds transitent de Malte vers un prestataire chypriote (identifié dans les Pandora Papers via ICIJ). Une partie est convertie en Bitcoin via Binance (compte KYC au nom de Delaunay — identifié via Holehe, adresse publiée sur Telegram, flux tracés sur la blockchain). L'immobilier (SCI, 1,2 M€) et le train de vie (forum luxe, voyages Instagram) sont incohérents avec les revenus déclarés. Parallèlement, Delaunay a orchestré une campagne de désinformation (blog lié par Whois historique, 8 faux comptes Twitter coordonnés, photos AI-generated) et publié une photo synthétique pour créer un faux alibi (détecté par la méthodologie de vérification Ch.14).
+**Ce qui est établi ou presque.**
 
-**Livrables :** rapport 25 pages (sommaire exécutif, 47 constatations cotées, ACH, conclusions avec niveaux de confiance, recommandations), graphe relationnel (47 entités, 83 relations, 5 juridictions), timeline 3 ans, annexes hashées, pistes de réquisitions (Binance KYC, Telegram admin, opérateur télécom, publicité foncière). Le C3N reprend avec les pouvoirs légaux — gel des actifs par ordonnance du juge.
+- Delaunay contrôle Delta Consulting (Malte) et, par elle, Verde Holdings (Chypre) : **très probable**.
+- Un flux de Delta vers Verde est documenté par une fuite (B2).
+- Une SCI familiale possède un mas à Goult, estimé 1,8 M€. Patrimoine visible de 3 à 4 M€, pour une épargne estimée entre 400 et 700 k€.
+- La campagne contre Berthier est coordonnée : **très probable**. Photos et vidéo sont fabriquées : **presque certain**.
+
+**Ce qui ne l'est pas.**
+
+- L'origine des fonds de Delta : TechnoVert est une hypothèse à peine plus probable que non.
+- L'explication du patrimoine : emprunt, héritage et revenus du conjoint restent possibles.
+- Le blanchiment en crypto : aucun élément.
+- Le commanditaire de la campagne : non déterminable en source ouverte.
+
+**Confiance dans l'analyse : modérée.** Les registres sont solides, mais les comptes, les factures et les données des plateformes manquent.
+
+**Livrables.** Rapport de 47 pages, constatations cotées, ACH, graphe, chronologie, annexes hachées, TLP:AMBER+STRICT. S'y ajoute la liste des demandes à faire par la justice : factures de Delta, titulaire du compte Binance, connexions des comptes X et Telegram. Le client décide d'une plainte. L'analyste ne contacte ni Berthier, ni la presse, ni les autorités.
 
 ---
 
 
 ## Chapitre 27 — Cas complet : investigation GEOINT
 
-Une vidéo virale prétend montrer un événement dans un pays. L'investigateur applique la méthodologie complète : extraction d'indices visuels (enseignes en arabe dialecte spécifique, plaques format jordanien, signalétique non cohérente avec le pays prétendu, végétation méditerranéenne), hypothèses de localisation (3 villes possibles), vérification via Street View/Mapillary (correspondance exacte d'un carrefour), chronolocation par SunCalc (ombres → 14h30 le 15 mars, cohérent avec les archives météo), vérification d'authenticité (TinEye — pas de recyclage, ELA — pas de manipulation). Conclusion : la vidéo est authentique mais le lieu n'est pas celui prétendu.
+Une vidéo virale prétend montrer un événement dans un pays.
+
+1. **Indices** : enseignes en arabe, plaques au format jordanien, signalétique incohérente avec le pays annoncé, végétation méditerranéenne.
+2. **Hypothèses** : trois villes possibles.
+3. **Vérification** : Street View et Mapillary, carrefour identique sur plusieurs détails fixes.
+4. **Date** : ombres avec SunCalc, vers 14 h 30 à la mi-mars **ou** fin septembre. La végétation et les archives météo retiennent mars.
+5. **Authenticité** : aucune version antérieure trouvée, un lieu réel retrouvé dans ses détails.
+
+**Conclusion.** Vidéo très probablement authentique, lieu différent de celui annoncé. La légende ment, pas l'image.
 
 ---
 
 
 ## Chapitre 28 — Cas complet : dé-anonymisation d'un compte pseudonyme
 
-Un compte pseudonyme « insider_leak42 » publie des informations confidentielles sur une entreprise. Username → Maigret → même username sur GitHub et forum de jeux. GitHub → commit signé avec j.martin.dev@outlook.com. Holehe → profils LinkedIn et Instagram. Instagram photo → PimEyes → correspondance avec Julien Martin, développeur chez l'entreprise. Corrélation : même fuseau horaire (posts Twitter et commits GitHub aux mêmes heures), même style d'écriture, même intérêts. L'attribution est « haute probabilité » (pas certitude). **Limites documentées :** le username pourrait avoir été recyclé, l'email pourrait être un piège, la reconnaissance faciale est un indice pas une preuve.
+**Le cas.** Un pseudonyme, `labo_verites`, harcèle une chercheuse et publie son adresse. L'avocat de la victime mandate l'analyste.
+
+1. **Préserver** avant de signaler : messages, identifiant numérique du compte, constat pour les plus graves.
+2. **Relier les comptes** : même pseudonyme sur un forum, mêmes griefs, une phrase identique. Lien probable.
+3. **S'arrêter là.** Ni reconnaissance faciale, ni liste de collègues « qui pourraient coller » : dans une liste que l'on a soi-même choisie, il y a toujours un meilleur candidat, même si l'auteur n'y est pas.
+4. **Passer la main** : la justice demande IP et numéro à la plateforme, avant que ces données soient effacées.
+
+**Le mandat à refuser.** Identifier l'auteur de révélations pour l'entreprise qu'il accuse. S'il est lanceur d'alerte, divulguer son identité peut valoir 2 ans de prison et 30 000 €.[^lanceur] Proposez plutôt de vérifier les allégations.
+
+[^lanceur]: Le Club des juristes, [Lanceurs d'alerte : qui protège ceux qui nous alertent ?](https://www.leclubdesjuristes.com/droit/lanceurs-dalerte-qui-protege-ceux-qui-nous-alertent-17842/).
 
 ---
 
 
 ## Chapitre 29 — Cas complet : vérification d'une campagne de désinformation
 
-Un réseau de faux comptes sur X et Telegram diffuse de fausses informations sur une entreprise cotée (impact sur le cours). Détection (12 comptes créés le même jour, photos AI-generated — aucune source en recherche inversée), analyse réseau (retweets mutuels, timing identique ±5 min), analyse infrastructure (3 domaines enregistrés le même jour, même registrar, même serveur — Whois + reverse IP), attribution (email dans le Whois historique lié à un concurrent), documentation (timeline, graphe, preuves cotées B2 — source fiable + info probablement vraie). Le cas illustre la convergence SOCMINT + OSINT technique + IMINT + analyse de réseau.
+Un réseau de comptes sur X et Telegram diffuse de fausses informations sur une entreprise cotée.
+
+1. **Détection** : 12 comptes créés le même jour, avatars générés.
+2. **Réseau** : partages mutuels, écarts de quelques minutes, répétés sur plusieurs jours.
+3. **Infrastructure** : 3 domaines du même jour, avec un traceur commun.
+4. **Attribution** : une adresse de l'ancien WHOIS mène à un prestataire de communication. Son client reste inconnu.
+5. **Suites** : signalement aux plateformes, et à l'AMF, car une fausse information sur un titre coté peut être une manipulation de marché.
 
 ---
 

@@ -33,10 +33,12 @@ Un cabinet d'avocats mandate l'analyste pour triage initial sur une affaire impl
 
 **Indicateurs.**
 
-- Comptes EuroTrade montrent ligne « services financiers internationaux » de 4.2 M€ sur 2024-2025.
+- Le grand livre remis par le DAF (document du client, pas une source ouverte) montre 4,2 M€ de « services financiers internationaux » sur 2024-2025.
 - Pas de détail public.
 
 **Hypothèse.** Ces flux peuvent transiter en crypto.
+
+**Limite.** Rien dans les pièces ne parle de crypto. C'est l'hypothèse du plaignant, à tester comme les autres.
 
 ## 101.5 Étape 4 — Pivots crypto en surface
 
@@ -81,7 +83,7 @@ Ce cas illustre :
 
 **Variante 1 — Wallet identifié publiquement.** L'entité a publié son adresse ENS ou wallet en clair. Triage : Etherscan, historique transactions, contreparties. Pivots possibles si DeFi avec adresses labellisées.
 
-**Variante 2 — Stealer log avec credentials exchange.** Email cible apparaît dans stealer log avec accès Binance / Coinbase. Triage : confirmation usage exchange, hypothèses sur volumes (sans accès au compte). Escalade : exchange réquisition.
+**Variante 2 — Stealer log avec credentials exchange.** Email cible apparaît dans stealer log avec accès Binance / Coinbase. Triage : confirmation usage exchange, aucun essai des identifiants, ce serait un accès frauduleux. Escalade : exchange réquisition.
 
 **Variante 3 — Donation publique à organisation.** L'entité a fait donation crypto à organisation (publique sur Etherscan). Pivot : identité publique → wallet. Réutilisation du wallet pour autres flux.
 
@@ -94,8 +96,8 @@ Ce cas illustre :
 Pour vérification rapide :
 
 1. **Liste OFAC** : OFAC SDN crypto addresses list à jour (mise à jour fréquente).
-2. **Chainalysis Sanctions Screening** (gratuit pour adresses individuelles).
-3. **TRM Labs Public** (limité gratuit).
+2. **Chainalysis**, API et oracle publics gratuits pour tester une adresse.
+3. **TRM Labs**, API de criblage gratuite en volume limité.
 4. **Cross-recherche** : adresses associées (clusters connus).
 
 **Limites.** L'OSINT pur ne peut pas garantir absence de sanction (adresses nouvelles, clustering avancé requis). Pour conformité institutionnelle, outils payants nécessaires (Chainalysis KYT, TRM, Elliptic Lens).
@@ -114,6 +116,6 @@ Le cas typique mobilise OSINT classique ET crypto :
 - Pivots crypto → email/identité via leaks ou KYC d'exchange (judiciaire).
 - Pattern d'ensemble (offshore + crypto + désinformation) en cohérence.
 
-Pour MIRAGE : le compte Binance personnel de Delaunay identifié via stealer log (OSINT classique) ouvre le pivot crypto. Le clustering on-chain et l’attribution des wallets sont détaillés dans le cours [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md).
+Pour MIRAGE : l'existence d'un compte Binance (signalée par Hudson Rock, C3) ne donne aucune adresse, donc aucun pivot on-chain. Elle se signale, sans plus. Le clustering on-chain et l’attribution des wallets sont détaillés dans le cours [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md).
 
 -----

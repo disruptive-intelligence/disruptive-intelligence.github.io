@@ -11,7 +11,7 @@ up:
 
 ## 34.1 Discord : la plateforme dominante 2026
 
-**Discord** (lancé 2015, orienté gaming initialement) est devenu en 2026 l'une des plateformes principales pour communautés thématiques, projets crypto, criminalité organisée, désinformation politique.
+**Discord** (lancé 2015, orienté gaming initialement) est devenu l'une des plateformes importantes pour communautés thématiques, projets crypto, criminalité organisée, désinformation politique.
 
 **Caractéristiques.**
 
@@ -59,7 +59,7 @@ up:
 
 ## 34.5 4chan, 8kun et l'imageboard underground
 
-**4chan** (créé 2003) et son fork **8kun** (anciennement 8chan) sont des imageboards anonymes, sources majeures de :
+**4chan** (créé 2003) et **8kun**, né d'un site concurrent, (anciennement 8chan) sont des imageboards anonymes, sources majeures de :
 
 - Génération de mèmes politiques.
 - Désinformation et harcèlement coordonné.
@@ -69,10 +69,10 @@ up:
 **Méthodologie.**
 
 - Consultation prudente (contenu potentiellement traumatique, dont CSAM épisodique sur certaines boards — refus immédiat de consultation, signalement).
-- Outils : **4plebs** (archive 4chan), **archive.4plebs.org**.
+- Outils : archives de fils (**4plebs**, **desuarchive**), selon le forum. Aucune ne couvre tout.
 - Pas d'interaction.
 
-**OPSEC.** Tor recommandé.
+**OPSEC.** Navigateur isolé, images désactivées par défaut. Tor est souvent bloqué par ces sites ; un VPN dédié convient.
 
 ## 34.6 Forums clandestins de surface
 
@@ -100,7 +100,7 @@ Au-delà de 4chan, plusieurs forums hostent des activités borderline ou crimine
 - Recherche d'identités, photos, groupes.
 - API plus ouverte que Facebook (mais évolutive).
 
-**Outils.** Search engines russes, scripts VK API, **220vk** (outil OSINT VK dédié).
+**Outils.** Recherche interne de VK (très riche), API VK, moteurs russes. Les services tiers comme **220vk** apparaissent et disparaissent : à tester avec un compte d'enquête.
 
 **OPSEC.** Service russe, requêtes loguées potentiellement. VPN.
 
@@ -130,9 +130,9 @@ Spécificités OSINT : langues locales (besoin traduction), restrictions politiq
 
 ## 34.10 Autres plateformes émergentes
 
-**Session.** Successeur Signal anonyme. Pas de numéro de téléphone requis. Utilisé dans certaines communautés cybercriminelles.
+**Session.** Messagerie dérivée à l'origine du code de Signal, sans numéro de téléphone, acheminée par un réseau de relais. Utilisée dans certaines communautés cybercriminelles.
 
-**Signal usage public.** Channels et groupes Signal publics émergent. Limité par design.
+**Signal.** Pas de canaux publics ni de recherche. Des **liens d'invitation** de groupes circulent toutefois ailleurs, et c'est là qu'on les trouve.
 
 **SimpleX.** Application chiffrée sans identifiant utilisateur. Émergente.
 

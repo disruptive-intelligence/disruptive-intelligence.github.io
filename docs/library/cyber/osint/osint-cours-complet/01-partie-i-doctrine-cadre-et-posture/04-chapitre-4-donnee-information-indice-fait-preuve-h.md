@@ -46,7 +46,7 @@ Un **indice** est une information qui **oriente une hypothèse**.
 
 **Exemples.**
 
-- « L'email `m.delaunay@technovert.fr` apparaît également dans le WHOIS du domaine `delta-consulting.eu`. » C'est un indice : il oriente l'hypothèse que Delaunay est lié à Delta Consulting.
+- « L'email `m.delaunay@technovert.fr` apparaît dans une version **historique** du WHOIS de `delta-consulting.eu`, avant l'activation de la protection. » C'est un indice : il oriente l'hypothèse que Delaunay est lié à Delta Consulting.
 - « La photographie de profil LinkedIn de Marc Delaunay a un score Hive Moderation de 78 % "likely AI-generated". » C'est un indice : il oriente l'hypothèse que la photo est synthétique.
 
 Un indice **n'établit pas un fait**. Il oriente, il suggère, il appelle vérification. Un indice isolé ne suffit pas. Un faisceau d'indices convergents peut établir un fait.
@@ -57,16 +57,16 @@ Un **faisceau d'indices** est un ensemble d'indices convergents pointant vers la
 
 **Exemple.**
 
-- Indice 1 : email `m.delaunay@technovert.fr` dans WHOIS de `delta-consulting.eu`.
+- Indice 1 : email `m.delaunay@technovert.fr` dans le WHOIS historique de `delta-consulting.eu`.
 - Indice 2 : Marc Delaunay enregistré comme director unique de Delta Consulting Ltd auprès du Companies Registry maltais.
-- Indice 3 : adresse de domiciliation Delta Consulting partagée avec 46 autres entités identifiées par un même registered agent.
-- Indice 4 : flux entrant de TechnoVert SAS vers Delta Consulting documenté dans une fuite de comptes maltais (Cyprus Confidential).
+- Indice 3 : adresse de domiciliation Delta Consulting partagée avec 47 autres entités identifiées par un même registered agent.
+- Indice 4 : flux sortant de Delta Consulting vers Verde Holdings, sa filiale chypriote, mentionné dans une fuite de documents publiée par l'ICIJ.
 
-Le faisceau **converge** vers la conclusion : Delaunay contrôle Delta Consulting et a organisé des flux entre TechnoVert et cette société. Aucun indice isolé ne le prouverait. Ensemble, ils établissent un fait avec un niveau de confiance élevé.
+Le faisceau **converge** : Delaunay dirige Delta Consulting (indice 2, registre légal) et s'en sert très probablement lui-même, sans être un simple prête-nom (indices 1 et 4). Remarquez que les indices n'ont pas le même poids : le deuxième suffit à établir le mandat, le troisième ne vaut presque rien seul. Et aucun ne dit **d'où vient l'argent** de Delta : le lien avec TechnoVert reste une hypothèse.
 
 ## 4.6 Fait établi
 
-Un **fait** est un élément établi par au moins deux sources indépendantes, cotées, et corroborantes.
+Un **fait** est un élément établi soit par une source primaire faisant autorité sur ce point (registre légal, acte authentique), soit par au moins deux sources **indépendantes**, cotées et concordantes. Deux articles qui reprennent la même dépêche ne font qu'une source.
 
 **Critères.**
 
@@ -78,7 +78,7 @@ Un **fait** est un élément établi par au moins deux sources indépendantes, c
 **Exemple.**
 
 - Fait : « Delaunay est administrateur de Delta Consulting Ltd à Malte. »
-- Sources : Companies Registry maltais (A1) + acte notarié reproduit dans Cyprus Confidential (B2).
+- Sources : registre maltais des sociétés (A1) + acte reproduit dans une fuite publiée par l'ICIJ (B2).
 - Conclusion : fait établi avec niveau de confiance élevé.
 
 Un fait est **opposable**. Il peut être versé dans un rapport, défendu en audition, contre-expertisé. Il porte sa cotation.

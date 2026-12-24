@@ -13,13 +13,15 @@ up:
 
 Une banque mandate l'analyste pour due diligence sur un nouveau client : une société immatriculée à Limassol (Chypre), dont l'UBO déclaré semble peu transparent. Avant d'ouvrir le compte, due diligence approfondie.
 
+Les noms de personnes et de sociétés de ce cas sont inventés.
+
 ## 97.2 Étape 1 — Identification
 
 **Société.** « Apollo Trading Ltd ». Companies Registry CY : immatriculée 09/2024, capital 1000 €, activité « general trading and consulting », adresse Limassol.
 
 **Director.** « Andreas Antoniou », résidence Limassol.
 
-**UBO déclaré.** « Petros Sokratis », résidence à Limassol (selon registre UBO CY accessible).
+**UBO déclaré.** « Petros Sokratis », résidence à Limassol (registre chypriote des bénéficiaires effectifs, que la banque peut consulter en tant qu'établissement assujetti).
 
 ## 97.3 Étape 2 — Profilage du UBO
 
@@ -44,7 +46,7 @@ Une banque mandate l'analyste pour due diligence sur un nouveau client : une soc
 
 ## 97.5 Étape 4 — Adresse de domiciliation
 
-**24 Athinon Street, Limassol.** OpenCorporates : 312 autres sociétés enregistrées à cette adresse.
+**Adresse de Limassol.** OpenCorporates : 312 autres sociétés enregistrées à cette adresse.
 
 **Conclusion.** Registered agent typique. Anonymisation.
 
@@ -56,13 +58,13 @@ Une banque mandate l'analyste pour due diligence sur un nouveau client : une soc
 
 ## 97.7 Étape 6 — OpenCorporates cross-search
 
-**Cross-recherche.** Le director « Andreas Antoniou » à 24 Athinon Street est administrateur de 247 sociétés.
+**Cross-recherche.** Le director « Andreas Antoniou » à la même adresse est administrateur de 247 sociétés.
 
 **Analyse de ces 247.** Filtres par activité similaire (trading, consulting) → 84 sociétés.
 
 **Sociétés liées plausibles.** 12 d'entre elles ont des noms semblables à Apollo Trading (Apollo Marketing, Apollo Logistics, Apollo Properties, etc.).
 
-**Hypothèse.** Cluster de sociétés liées sous structure nominee commune. UBO réel peut être unique acteur derrière 12 sociétés.
+**Hypothèse.** Cluster de sociétés liées sous structure nominee commune. Un nom commun comme « Apollo » ne suffit pas : cherchez un second point commun (dates, actes, site, téléphone).
 
 ## 97.8 Étape 7 — Réseau et empreinte
 
@@ -73,7 +75,7 @@ Une banque mandate l'analyste pour due diligence sur un nouveau client : une soc
 
 **Cross-recherche.** Cette entreprise russe est-elle sanctionnée ? OpenSanctions : oui, depuis 2023, sanctions UE pour contournement.
 
-**Conclusion partielle.** Lien probable Apollo → entreprise sanctionnée. Risque sérieux pour la banque.
+**Conclusion partielle.** Lien **possible**, sur une source unique et peu connue (cotation D3). Suffisant pour poser la question au client, pas pour l'affirmer.
 
 ## 97.9 Étape 8 — Synthèse
 
@@ -81,7 +83,13 @@ Une banque mandate l'analyste pour due diligence sur un nouveau client : une soc
 
 > **BLUF.** Apollo Trading Ltd présente un profil hautement opaque (capital symbolique, director nominee, UBO superficiel, adresse registered agent partagée, cluster de 12 sociétés liées). Une mention publique partielle suggère un lien commercial avec une entreprise russe sanctionnée. **Recommandation : refus d'ouverture de compte ou KYC renforcé avec demande de pièces complémentaires** (justificatifs UBO, audit indépendant). Niveau de risque : élevé.
 
-**Cotation.** B2 globale (faisceau d'indices convergents).
+**Confiance dans l'analyse : modérée.** L'opacité est bien documentée ; le lien avec l'entreprise sanctionnée ne l'est pas.
+
+**Ce qui revient à la banque, et à elle seule.**
+
+- Ne pas ouvrir le compte si elle ne peut pas identifier le bénéficiaire effectif (art. L.561-8 du code monétaire et financier).
+- Examiner s'il faut une **déclaration de soupçon** à Tracfin (art. L.561-15), même sans entrée en relation.
+- **Ne jamais dire au client** qu'une déclaration est faite ou envisagée (art. L.561-18). Votre rapport ne doit pas circuler hors du service conformité.
 
 ## 97.10 Pédagogie
 
@@ -95,11 +103,11 @@ Ce cas illustre :
 
 ## 97.11 Variantes du cas
 
-**Variante 1 — Holding luxembourgeoise.** Société dont la structure de détention passe par holding luxembourgeoise. Plus accessible que BVI (registre UBO partiel post-CJUE) mais structure profonde possible. Approfondir avec : RCS Luxembourg + LBR.lu + leaks ICIJ.
+**Variante 1 — Holding luxembourgeoise.** Société dont la structure de détention passe par holding luxembourgeoise. Plus accessible que BVI (registre des sociétés en ligne, bénéficiaires effectifs sur intérêt légitime) mais structure profonde possible. Approfondir avec : RCS Luxembourg + LBR.lu + leaks ICIJ.
 
 **Variante 2 — Trust irrévocable.** Société dont UBO formel est trustee d'un trust. Le bénéficiaire effectif est masqué par trust. ICIJ Pandora Papers riche en trusts. Pour OSINT, identifier le settlor, les trustees, les beneficiaries (souvent partiellement révélés dans leaks).
 
-**Variante 3 — Cluster de sociétés liées.** Plusieurs sociétés apparemment indépendantes mais liées par : même registered agent, même director nominee, même infrastructure web (sites partageant trackers), même adresse de domiciliation. Investigation par cross-recherche OpenCorporates et Aleph.
+**Variante 3 — Cluster de sociétés liées.** Plusieurs sociétés apparemment indépendantes mais liées par : même registered agent, même director nominee, même infrastructure web (sites partageant trackers), même adresse de domiciliation. Investigation par cross-recherche OpenCorporates et Aleph Pro.
 
 **Variante 4 — Société de façade pour pays sanctionné.** Société européenne servant d'intermédiaire pour entreprise iranienne / russe sanctionnée. Détectable par : analyse des partenaires commerciaux mentionnés en presse, signaux de contournement (changements fréquents de dirigeants, structures multi-couches).
 

@@ -22,12 +22,13 @@ Pour l'analyste OSINT, ces données représentent une **source riche mais juridi
 **Capacités.**
 
 - Recherche par email : « cet email est-il dans des breaches connues ? ».
-- Recherche par téléphone (limitée).
+- Recherche par domaine, après preuve que vous le contrôlez.
 - API : Pwned Passwords (vérification password sans le révéler).
+- Signalement des adresses vues dans des **journaux d'infostealers**.
 
 **Sources.** Troy Hunt vérifie chaque breach avant inclusion. Pas tous les leaks (filtré).
 
-**Tarification.** Lookup gratuit individuel, API payante ($3.95/mois pour API key).
+**Tarification.** Recherche individuelle gratuite sur le site ; API sur abonnement, à partir de quelques dollars par mois.
 
 ## 42.3 DeHashed
 
@@ -39,9 +40,9 @@ Pour l'analyste OSINT, ces données représentent une **source riche mais juridi
 - Données dans certaines breaches en clair (selon ce que le leak originel contenait).
 - Pivots multi-fields.
 
-**Tarification.** ~$5/jour ou abonnement mensuel ~$30/mois.
+**Tarification.** Abonnement et crédits de requête. Vérifiez les conditions : l'accès aux données en clair est réservé à des usages déclarés.
 
-**Précaution.** Les données peuvent inclure passwords. **Ne jamais utiliser** pour tenter d'accéder à un compte. Usage strictement d'investigation.
+**Précaution.** Ces services **revendent des données volées**, mots de passe compris. Interroger la base pour savoir qu'une adresse y figure est une chose ; acheter, conserver et exploiter la donnée en est une autre, exposée au recel (art. 321-1) et à l'article 323-3. Ne testez jamais un mot de passe.
 
 ## 42.4 Intelligence X (IntelX)
 
@@ -55,6 +56,7 @@ Pour l'analyste OSINT, ces données représentent une **source riche mais juridi
 - Snapshots historiques.
 
 **Tarification.** Plus chère, orientée institutionnel.
+**Usage.** Compte obligatoire ; les résultats complets demandent une offre payante.
 
 ## 42.5 Snusbase, LeakPeek et autres
 
@@ -70,7 +72,7 @@ Les **leaks journalistiques majeurs** sont différents techniquement (documents 
 - **FinCEN Files** (2020) : 2100 Suspicious Activity Reports.
 - **Cyprus Confidential** (2023) : leak chypriote majeur.
 
-**Accès.** ICIJ Offshore Leaks Database (extracts + métadonnées). Documents bruts réservés aux journalistes ICIJ partenaires.
+**Accès.** La base **Offshore Leaks** de l'ICIJ publie les entités, les personnes et les liens issus des fuites offshore (Panama, Paradise, Pandora, etc.). Les FinCEN Files n'y figurent pas, et tous les documents de Cyprus Confidential non plus. Les pièces elles-mêmes restent chez les médias partenaires.
 
 ## 42.7 Pastebins
 
@@ -84,14 +86,15 @@ Les **leaks journalistiques majeurs** sont différents techniquement (documents 
 
 ## 42.8 Cadre légal d'usage
 
-**Pour les LEA.** Largement autorisés à utiliser les leaks pour orientation.
+**Pour les services d'enquête.** Leur pouvoir vient de leur cadre procédural (réquisition, saisie, enquête sous pseudonyme), pas d'une liberté générale d'exploiter des données volées.
 
 **Pour les journalistes.** Liberté de presse et intérêt public sont des protections fortes (jurisprudence française et européenne).
 
-**Pour les analystes privés non-journalistes.** Zone grise :
+**Pour les analystes privés.** Il n'y a pas de tolérance écrite, seulement une politique de poursuite (Ch.6) :
 
-- **Consulter** un leak public reste généralement toléré.
-- **Exploiter** (intégrer dans rapport commercial, citer comme source) est juridiquement plus risqué, particulièrement si données issues d'un piratage avéré.
+- **Savoir** qu'une adresse figure dans une fuite, par un service de vérification : risque faible, à documenter.
+- **Télécharger, conserver ou acheter** le fichier : c'est là que se situent le recel, l'article 323-3 et le RGPD. À éviter hors mandat encadré par un avocat.
+- **Citer** dans un rapport : écrivez l'existence et la date de la fuite, pas son contenu.
 
 **Règle pratique.**
 
@@ -104,7 +107,7 @@ Les **leaks journalistiques majeurs** sont différents techniquement (documents 
 
 Une fois un email/username confirmé dans une breach, plusieurs pivots :
 
-- **Password reuse** : si un password leakée pour un compte est testé sur un autre compte de la même personne. **Ne jamais exploiter** (CFAA US, art. 323-1 FR). Mais signal que la personne réutilise → faiblesse OPSEC.
+- **Réutilisation d'un mot de passe** : tester un mot de passe volé est un accès frauduleux (art. 323-1). Rechercher les autres comptes qui utilisent le **même** mot de passe est techniquement un pivot connu, mais il suppose de manipuler la donnée volée : hors de portée d'un privé.
 - **Date de breach** : situe la création du compte avant la date de breach.
 - **Username dans breach** : ouvre Sherlock pour autres plateformes.
 - **Phone dans breach** : pivot téléphone.

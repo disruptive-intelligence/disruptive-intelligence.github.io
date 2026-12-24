@@ -11,7 +11,7 @@ up:
 
 ## 44.1 Définition et périmètre
 
-Le **dark web** désigne l'ensemble des services accessibles uniquement via des réseaux de routage anonymisé : principalement **Tor** (The Onion Router), mais aussi **I2P** (Invisible Internet Project), **Freenet**, et plus récemment des solutions émergentes.
+Le **dark web** désigne l'ensemble des services accessibles uniquement via des réseaux de routage anonymisé : principalement **Tor** (The Onion Router), mais aussi **I2P** (Invisible Internet Project), **Hyphanet** (l'ancien Freenet) et Lokinet.
 
 Le **DARKINT** (Dark Web Intelligence) est la discipline OSINT spécialisée dans la collecte et analyse de ces espaces.
 
@@ -32,8 +32,8 @@ Ce chapitre fournit une **vue opérationnelle**. Pour approfondir (architecture 
 **Typologie.**
 
 - Marketplaces drogues/fraudes (Mainstream).
-- Forums clandestins cybercriminels (XSS, Exploit — surface borderline ; Russian Anonymous Marketplace en dark web).
-- Leak sites ransomware (Conti, LockBit, etc.).
+- Forums clandestins cybercriminels (XSS, Exploit — surface borderline ; Dread et RAMP côté Tor, ce dernier saisi en janvier 2026).
+- Leak sites ransomware (Qilin, Akira, etc.).
 - Carding shops.
 - Services divers (faux papiers, etc.).
 
@@ -45,7 +45,7 @@ Ce chapitre fournit une **vue opérationnelle**. Pour approfondir (architecture 
 
 ## 44.4 Leak sites ransomware
 
-Les **leak sites** des gangs ransomware (Conti, LockBit, ALPHV/BlackCat, AlphV) publient les données des victimes qui n'ont pas payé.
+Les **leak sites** des gangs ransomware (hier Conti, LockBit, ALPHV/BlackCat ; en 2026 surtout Qilin et Akira) publient les données des victimes qui n'ont pas payé.
 
 **Pour OSINT corporate.**
 
@@ -55,7 +55,7 @@ Les **leak sites** des gangs ransomware (Conti, LockBit, ALPHV/BlackCat, AlphV) 
 **Approche.**
 
 - Monitoring via outils CTI (Recorded Future, Flashpoint, KELA, Flare, Searchlight).
-- Vue indirecte via rapports publiés (DarkOwl, Cybersixgill).
+- Vue indirecte via rapports publiés (DarkOwl, Bitsight) et par les suivis publics **ransomware.live** et **RansomLook**, gratuits et sans connexion à Tor.
 
 ## 44.5 Outils de monitoring dark web
 
@@ -64,7 +64,7 @@ Les **leak sites** des gangs ransomware (Conti, LockBit, ALPHV/BlackCat, AlphV) 
 - **Flare** : monitoring dark web et leaks.
 - **Recorded Future** : standard institutionnel CTI.
 - **KELA** : focus dark web.
-- **Cybersixgill** : standard CTI.
+- **Bitsight** (qui a racheté Cybersixgill en 2024).
 - **DarkOwl** : indexation deep web.
 - **Searchlight Cyber**.
 
@@ -108,7 +108,7 @@ Ce renvoi est explicite parce que :
 >
 > L'analyste s'interroge sur d'éventuelles traces de Delaunay ou TechnoVert sur le dark web.
 >
-> **Vérification leak sites ransomware.** Recherche dans agrégateurs publics (DarkTracer, RansomLook) : aucune mention de TechnoVert. Pas victime ransomware identifiée.
+> **Vérification leak sites ransomware.** Recherche dans agrégateurs publics (ransomware.live, RansomLook) : aucune mention de TechnoVert. Pas victime ransomware identifiée.
 >
 > **Vérification marketplaces.** Hors de portée pour OSINT privé sans outil CTI premium. Si pertinence forte se révèle, escalade vers partenaire CTI ou inclusion dans réquisition judiciaire ultérieure.
 >

@@ -2,7 +2,7 @@
 title: OSINT — synthèse
 source: Cyber/02 OSINT/Méthode & enquête/OSINT — synthèse.md
 format: synthese
-revue: '2026-12-22'
+revue: '2026-12-24'
 ---
 
 *Investiguer • Collecter • Analyser • Documenter*
@@ -15,9 +15,9 @@ revue: '2026-12-22'
 
 ## Fil rouge : Opération MIRAGE
 
-> **Contexte narratif — ce fil rouge traverse les 25 premiers chapitres et se conclut au Ch.26.**
+> **Contexte narratif : ce fil rouge traverse les 25 premiers chapitres et se conclut au Ch.26.** Le cours complet le développe en 21 épisodes ; cette fiche en garde l'essentiel. Personnes et sociétés sont fictives.
 >
-> Un cabinet d'avocats parisien, **Legrand & Associés**, mandate une investigation OSINT sur **Marc Delaunay**, 48 ans, directeur financier de **TechnoVert SAS** — ETI française spécialisée dans les technologies de recyclage industriel, 450 collaborateurs, CA 85 M€. Le cabinet représente un actionnaire minoritaire qui soupçonne Delaunay de détournement de fonds vers des structures offshore, de blanchiment partiel via des crypto-actifs, et de campagne de désinformation contre un lanceur d'alerte interne.
+> Un cabinet d'avocats parisien, **Legrand & Associés**, mandate une investigation OSINT sur **Marc Delaunay**, né en 1976, directeur financier **salarié** de **TechnoVert SAS** (recyclage industriel, 450 personnes, CA 85 M€). Le client est un actionnaire minoritaire (12 %). Il soupçonne un détournement de fonds vers des structures offshore, un blanchiment en crypto-actifs et une campagne de désinformation contre un lanceur d'alerte, **Antoine Berthier**.
 >
 > Sélecteurs initiaux fournis par le client : nom complet (Marc Delaunay), poste (DAF TechnoVert SAS), email professionnel (m.delaunay@technovert.fr).
 

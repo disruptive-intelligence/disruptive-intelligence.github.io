@@ -21,7 +21,7 @@ La distinction la plus importante du métier est celle entre **information** et 
 
 Une **information** est un fait brut, isolé, non qualifié : « Marc Delaunay est administrateur de Delta Consulting Ltd à Malte ».
 
-Un **renseignement** est une information traitée, contextualisée, corrélée à d'autres sources, évaluée en fiabilité, et présentée avec un niveau de confiance explicite : « Marc Delaunay est administrateur déclaré de Delta Consulting Ltd, société maltaise au capital symbolique, dont le siège est une adresse de domiciliation partagée par 47 autres entités, et dont les flux entrants depuis TechnoVert SAS représentent 89 % du chiffre d'affaires déclaré sur les trois derniers exercices — niveau de confiance élevé, sources A1 et B2 ».
+Un **renseignement** est une information traitée, contextualisée, corrélée à d'autres sources, évaluée en fiabilité, et présentée avec un niveau de confiance explicite : « Marc Delaunay est administrateur déclaré de Delta Consulting Ltd, société maltaise au capital symbolique, dont le siège est une adresse de domiciliation partagée par 47 autres entités. Il contrôle très probablement cette société. Confiance élevée dans cette analyse : un registre officiel (A1) et un document publié par l'ICIJ (B2) concordent ».
 
 La différence n'est pas cosmétique. C'est ce qui distingue le travail d'un investigateur professionnel d'une recherche amateur, et c'est ce qui rend un livrable défendable devant un client exigeant, un magistrat, ou une contre-expertise.
 
@@ -43,13 +43,13 @@ L'OSINT est mobilisée dans une variété croissante de métiers et de contextes
 
 **Renseignement militaire et théâtre.** Suivi des conflits (Ukraine depuis 2022 a été un cas d'école), targeting, évaluation des dommages, identification de violations du droit international. Le **B2RS** (Bataillon de Réserve en Renseignement Spécialisé) créé en France illustre l'institutionnalisation de l'OSINT militaire chez les réservistes.
 
-**Investigation judiciaire et police.** OSINT mobilisée par les services d'enquête (Section de Recherches gendarmerie, OCLCTIC, JIRS, C3N en France ; FBI Cyber, NCA en UK) pour l'investigation pénale ; par les magistrats instructeurs comme source d'orientation ; par les douanes (DNRED en France) pour les enquêtes fiscales et de trafic.
+**Investigation judiciaire et police.** OSINT mobilisée par les services d'enquête (Section de Recherches gendarmerie, Office anti-cybercriminalité, JIRS, Unité nationale cyber en France ; FBI Cyber, NCA en UK) pour l'investigation pénale ; par les magistrats instructeurs comme source d'orientation ; par les douanes (DNRED en France) pour les enquêtes fiscales et de trafic.
 
 **Conformité, AML/CFT, KYC.** Banques, sociétés de gestion, assurances, courtiers, mobilisent l'OSINT pour le KYC (Know Your Customer), le KYB (Know Your Business), la due diligence renforcée sur les PEP, l'adverse media screening. Renforcement réglementaire avec **MiCA**, **AMLD**, **Travel Rule**.
 
 **Cyber Threat Intelligence.** Identification d'infrastructures adverses, attribution prudente, monitoring de leak sites et forums, surveillance de la surface d'attaque. L'OSINT est l'une des sources majeures de la CTI, aux côtés de l'analyse interne et des feeds commerciaux.
 
-**Due diligence et intelligence économique.** Vérification de partenaires commerciaux, M&A, supply chain (la **CSDDD** européenne 2024 impose un devoir de vigilance qui mobilise massivement l'OSINT), investigation de fraude interne, lutte contre la contrefaçon.
+**Due diligence et intelligence économique.** Vérification de partenaires commerciaux, M&A, supply chain (la **CSDDD** européenne, recentrée en 2026 sur les très grands groupes, impose un devoir de vigilance qui mobilise l'OSINT), investigation de fraude interne, lutte contre la contrefaçon.
 
 **Journalisme d'investigation.** Bellingcat est devenue la référence mondiale. ICIJ et OCCRP mobilisent l'OSINT pour leurs enquêtes (Panama, Pandora, FinCEN, Cyprus Confidential). Le journalisme d'investigation contemporain est profondément OSINT-augmenté.
 
@@ -61,7 +61,7 @@ L'OSINT est mobilisée dans une variété croissante de métiers et de contextes
 
 ## 1.5 L'OSINT comme discipline professionnelle
 
-L'OSINT est devenue **un métier**. En 2026, il existe des intitulés de postes dédiés (analyste OSINT, investigateur OSINT, OSINT specialist), des certifications reconnues (GIAC GOSI, TCM PORP, IntelTechniques OSIP), des cursus universitaires, des associations professionnelles (OSMOSIS, AFCOSINT en France). Les rémunérations et les responsabilités se sont structurées.
+L'OSINT est devenue **un métier**. En 2026, il existe des intitulés de postes dédiés (analyste OSINT, investigateur OSINT, OSINT specialist), des certifications reconnues (GIAC GOSI, TCM PORP, IntelTechniques OSIP), des cursus universitaires, des associations professionnelles (OSMOSIS à l'international, OSINT-FR en France). Les rémunérations et les responsabilités se sont structurées.
 
 Cette professionnalisation s'accompagne d'une **exigence déontologique croissante**. L'analyste OSINT n'est plus un curieux solitaire derrière son écran : il est un professionnel responsable, tenu à des standards de méthode, de traçabilité, de proportionnalité, de respect des personnes. Le cours forme à cette posture professionnelle, pas à une virtuosité technique sans cadre.
 

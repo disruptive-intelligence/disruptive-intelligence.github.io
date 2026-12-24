@@ -32,16 +32,16 @@ Le présent corrigé n'est **pas une solution unique**. Plusieurs cadrages valid
 - Sources ouvertes exclusivement.
 - Pas d'ingénierie sociale active.
 - Pas de surveillance physique.
-- Pas d'accès aux comptes privés sans nécessité absolue.
+- Pas d'accès aux comptes privés, jamais, quel que soit l'enjeu.
 - Respect RGPD strict.
 
 **OPSEC.**
 
-- VPN no-log + Tor pour les recherches sensibles.
+- VPN de confiance, Tor pour les recherches sensibles.
 - Comptes d'investigation matures (LinkedIn, X, Instagram).
 - Captures Hunchly systématiques.
 - Vault Obsidian local chiffré + knowledge graph local (Neo4j).
-- LLMs locaux (Ollama Llama 3.3) pour tâches sensibles.
+- LLMs locaux (Ollama ou LM Studio, modèle récent adapté à la machine) pour tâches sensibles.
 
 ## 103.4 Plan de collecte sur 3 semaines
 
@@ -69,23 +69,24 @@ Le présent corrigé n'est **pas une solution unique**. Plusieurs cadrages valid
 
 **IR1 — Bénéfice indirect.**
 
-- Pappers / Infogreffe (TechnoVert structure).
-- RCS Luxembourg + LBR.lu (Lumière Stratégie).
+- Pappers / Infogreffe (VenturaTech structure).
+- Luxembourg Business Registers (statuts, dirigeants, associés d'une Sàrl) (Lumière Stratégie).
 - ICIJ Offshore Leaks Database.
+- RESA : publications officielles luxembourgeoises.
 - OpenCorporates cross-juridictions.
 - Recherche presse sur Faure / Lumière.
 
 **IR2 — Conventions réglementées.**
 
 - BODACC (modifications statutaires VenturaTech).
-- Procès-verbaux AG si publics.
-- Communiqués déclaration conventions.
+- Rapport spécial du commissaire aux comptes : remis aux associés, le client peut le demander.
+- Comptes annexes déposés (transactions avec les parties liées).
 - Presse spécialisée.
 
 **IR3 — Amplification artificielle.**
 
 - X / LinkedIn analyse réseau.
-- Comptes amplificateurs : photos profil (Hive Moderation pour IA).
+- Comptes amplificateurs : photos profil (répétitions, artefacts, recherche inversée).
 - Stylométrie comparative LLM-generated.
 - Analyse temporelle (cadence, synchronisations).
 - Recherche infrastructure (sites tiers amplifiant).
@@ -94,7 +95,7 @@ Le présent corrigé n'est **pas une solution unique**. Plusieurs cadrages valid
 
 - Presse boursière sur société cotée mentionnée.
 - AMF déclarations dirigeants si Vidal lié.
-- Publication des transactions au-dessus de seuils.
+- Franchissements de seuils déclarés à l'AMF.
 - LinkedIn / réseaux : indices sur intérêt boursier de Vidal.
 
 **IR5 — Signaux d'alerte généraux.**
@@ -111,14 +112,15 @@ Le présent corrigé n'est **pas une solution unique**. Plusieurs cadrages valid
 | Fait type | Cotation typique |
 |---|---|
 | Identification corporate via Pappers | A1 |
-| Identification UBO Luxembourg via LBR | A1 |
-| Présence dans ICIJ leak | B2 |
+| Associés d'une Sàrl luxembourgeoise (registre des sociétés) | A1 |
+| Bénéficiaire effectif luxembourgeois (RBE) | non accessible sans intérêt légitime |
+| Présence dans ICIJ leak | B2, à vérifier dans le document d'origine |
 | Compte X verrouillé / privé | non cotable directement |
 | Amplification artificielle détectée par signaux convergents | B2 |
-| Communiqué officiel | A1 |
+| Communiqué officiel | A1 sur l'existence du communiqué, pas sur son contenu |
 | Article presse établie | B2 |
 | Stylométrie comparative LLM | B3 |
-| Photo IA détectée Hive Moderation | A1 sur la détection, B2 sur l'attribution opérateur |
+| Photo jugée générée par IA (artefacts, série homogène) | B2 |
 
 ## 103.7 ACH sur IR1 et IR3 (illustration)
 
@@ -127,7 +129,7 @@ Le présent corrigé n'est **pas une solution unique**. Plusieurs cadrages valid
 | Évidence | H1 (béné. dir) | H2 (consultante régulière) | H3 (pas de lien éco) |
 |---|---|---|---|
 | Faure ou famille citée RCS Lumière | (à vérifier) | — | — |
-| Conventions réglementées TechnoVert ↔ Lumière | C | C | I |
+| Conventions réglementées VenturaTech ↔ Lumière | C | C | I |
 | ICIJ Pandora mention | (à vérifier) | — | — |
 | Taille des flux vs activité réelle | (à vérifier) | (à vérifier) | (à vérifier) |
 | Capital symbolique Lumière | C | C | C |
@@ -143,17 +145,17 @@ Le présent corrigé n'est **pas une solution unique**. Plusieurs cadrages valid
 | Comptes créés en lot | C | I | C |
 | Mentions par influenceurs authentiques | N | C | C |
 
-**Lecture.** Sur IR3, H2 réfutée. H1 fortement soutenue. H3 plausible (campagne coordonnée + amplification organique consécutive).
+**Lecture.** Sur IR3, H2 est la plus contredite. H1 et H3 résistent toutes deux, car presque toutes les évidences leur conviennent : elles ne les départagent pas. Pour trancher, il faut mesurer la part du volume due au groupe suspect.
 
 ## 103.8 Limites identifiées
 
 **À documenter dans le rapport.**
 
-- Registre UBO Luxembourg accès partiel post-CJUE.
+- Registre luxembourgeois des bénéficiaires effectifs : accès sur intérêt légitime.
 - Conventions réglementées détaillées non publiques (accès actionnaire seul, ou expertise comptable).
 - Identification précise de chaque acteur derrière les comptes amplificateurs limitée sans réquisitions plateformes.
 - Identification précise du commanditaire derrière la campagne d'amplification limitée.
-- Transactions Vidar (si elles existent) non visibles publiquement sans accès aux comptes-titres.
+- Transactions Vidal (si elles existent) non visibles publiquement sans accès aux comptes-titres.
 - Cross-recherche crypto limitée (voir [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md) si signaux).
 
 ## 103.9 Escalades à recommander
@@ -167,9 +169,9 @@ Le présent corrigé n'est **pas une solution unique**. Plusieurs cadrages valid
 **Vers procédure.**
 
 - Action sociétaire (cabinet mandataire).
-- Saisine PNF si éléments suggèrent fraude fiscale.
-- Saisine AMF si Vidar lié à transaction boursière concrète.
-- Signalement TRACFIN si élément blanchiment.
+- Plainte auprès du PNF, par l'avocat, si les éléments le justifient.
+- Signalement AMF si Vidal lié à transaction boursière concrète.
+- Tracfin : seuls les professionnels assujettis lui déclarent un soupçon. Le client ou l'analyste n'ont pas cette voie.
 
 ## 103.10 Structure du rapport final
 
@@ -187,9 +189,9 @@ Le présent corrigé n'est **pas une solution unique**. Plusieurs cadrages valid
 
 ## 103.11 Executive summary type
 
-> **BLUF.** L'investigation OSINT conduite sur le périmètre Solène Faure / VenturaTech / Lumière Stratégie / Pierre Vidal identifie : (a) probable lien économique entre Faure et Lumière Stratégie Sàrl (B2, cohérence convergente, démonstration directe demande expertise), (b) conventions réglementées documentées mais opacité sur conditions économiques (B3), (c) campagne d'amplification artificielle des communiqués positifs très probable (B1-A1, signaux techniques convergents), (d) absence d'élément public direct concernant transactions boursières de M. Vidar (D-F selon signaux), (e) absence de sanctions, PEP, adverse media majeur sur les acteurs (A1). **Niveau de confiance global : probable** sur l'architecture des soupçons, **élevé** sur les signaux factuels individuels, **modéré** sur l'attribution finale des campagnes d'amplification.
+> **BLUF.** L'investigation OSINT conduite sur le périmètre Solène Faure / VenturaTech / Lumière Stratégie / Pierre Vidal identifie : (a) probable lien économique entre Faure et Lumière Stratégie Sàrl (la démonstration demande un accès aux actes), (b) conventions réglementées dont l'existence est documentée, pas les conditions, (c) campagne d'amplification artificielle des communiqués positifs très probable, (d) absence d'élément public direct concernant transactions boursières de M. Vidal, (e) aucune sanction ni fonction publique trouvée à la date de consultation. **Confiance dans l'analyse : modérée**, faute d'accès aux conventions. Le commanditaire de l'amplification reste inconnu.
 >
-> **Recommandations principales.** (1) Audit comptable forensique VenturaTech 2020-2025 par expert inscrit. (2) Action sociétaire prudente avec demande pièces conventions réglementées. (3) Signalement AMF et expertise complémentaire sur amplification réseaux sociaux. (4) Si éléments fraude fiscale se précisent, dénonciation art. 40 vers PNF.
+> **Recommandations principales.** (1) Audit comptable forensique VenturaTech 2020-2025 par expert inscrit. (2) Action sociétaire prudente avec demande pièces conventions réglementées. (3) Si une opération précise de M. Vidal apparaît, signalement à l'AMF ; expertise complémentaire sur amplification réseaux sociaux. (4) Si éléments fraude fiscale se précisent, plainte auprès du PNF, sur décision du client.
 
 ## 103.12 Pédagogie du corrigé
 
@@ -205,7 +207,7 @@ L'apprenant compare :
 
 **Indicateurs de qualité dans la réponse.**
 
-- IR fermées et vérifiables.
+- IR précises et vérifiables.
 - OPSEC mentionnée explicitement.
 - Cotations utilisées correctement.
 - ACH mentionné.

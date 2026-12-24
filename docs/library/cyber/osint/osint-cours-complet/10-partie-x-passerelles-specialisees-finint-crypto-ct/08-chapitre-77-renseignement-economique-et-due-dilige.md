@@ -56,9 +56,9 @@ Voir Parties VI et X. Pappers, OpenCorporates, sanctions, adverse media, etc.
 
 ## 77.6 Acteurs sectoriels
 
-**France.** Cabinet IE : ESL & Network, Anios, etc. **École militaire** : EGE.
+**France.** Cabinets : ADIT, ESL Rivington, Avisa Partners, etc. Formation : **EGE** (École de guerre économique, Paris).
 
-**International.** Kroll, Control Risks, FTI Consulting, K2 Intelligence.
+**International.** Kroll, Control Risks, FTI Consulting, K2 Integrity.
 
 ## 77.7 Méthodologie due diligence
 

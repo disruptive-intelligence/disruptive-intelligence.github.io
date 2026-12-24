@@ -45,31 +45,31 @@ Si la pièce est transmise au magistrat, **bordereau** mentionnant ces élément
 
 ## 90.4 Horodatage qualifié eIDAS
 
-Le règlement **eIDAS** (UE 910/2014) reconnaît les horodatages qualifiés émis par prestataires de services de confiance.
+Le règlement **eIDAS** (UE 910/2014, révisé en 2024) donne aux horodatages **qualifiés** une présomption d'exactitude de la date et d'intégrité. Un horodatage non qualifié reste recevable, mais sans cette présomption.
 
 **Pour OSINT.**
 
 - **OpenTimestamps** (open source, blockchain Bitcoin) : preuve d'antériorité non qualifiée mais robuste.
-- **Prestataires qualifiés eIDAS** (LuxTrust, Certigna, etc.) : valeur juridique renforcée.
+- **Prestataires qualifiés eIDAS** (Certigna, Universign, LuxTrust, etc.) : à vérifier sur la liste de confiance de l'UE, service par service.
 - **Cachet électronique qualifié** : pour personne morale (cabinet, organisation).
 
-**Pratique.** Pour pièces centrales, double horodatage : OpenTimestamps + cachet électronique qualifié.
+**Pratique.** Pour pièces centrales, double horodatage : horodatage qualifié pour le juge, OpenTimestamps en secours indépendant.
 
 ## 90.5 Signature électronique AdES
 
-**AdES** (Advanced Electronic Signatures) : signature électronique reconnue eIDAS.
+**AdES** (*Advanced Electronic Signature*) : signature **avancée** au sens d'eIDAS. Seule la signature **qualifiée** (QES), avec certificat qualifié et dispositif sécurisé, vaut signature manuscrite dans toute l'UE.
 
 **Pour rapport.**
 
 - **PAdES** (PDF Advanced Electronic Signatures) : standard pour PDF.
-- **CAdES** : pour ensemble de fichiers.
+- **ASiC** : conteneur signé pour un ensemble de fichiers ; **CAdES** pour un fichier quelconque.
 - **XAdES** : pour XML.
 
 **Niveaux.**
 
-- **AdES-B** : niveau de base.
-- **AdES-T** : avec horodatage.
-- **AdES-LT** : long terme (preuves intégrées).
+- **B-B** : niveau de base.
+- **B-T** : avec horodatage.
+- **B-LT** : long terme (preuves intégrées).
 - **AdES-LTA** : avec horodatage périodique de la chaîne entière.
 
 **Pour OSINT judiciaire.** PAdES-LT au minimum.
@@ -126,11 +126,13 @@ L'analyste OSINT peut être convoqué comme **témoin** dans la procédure. Sa p
 
 ## 90.10 Cas particulier — la procédure prud'homale
 
-En cas MIRAGE, le volet désinformation contre Berthier impacte sa **procédure prud'homale** contre TechnoVert. Le rapport OSINT peut servir à :
+Dans MIRAGE, la campagne vise une personne en **procédure prud'homale** contre TechnoVert. Le client, actionnaire minoritaire, n'est pas partie à ce procès. Le rapport peut toutefois éclairer :
 
-- **Démontrer** que les pièces TechnoVert contre Berthier sont compatibles avec une fabrication.
-- **Préciser** le contexte (campagne coordonnée).
-- **Documenter** l'authenticité douteuse de pièces présentées comme « preuves » contre Berthier.
+- la fabrication des images et de la vidéo, démontrée par les originaux ;
+- le contexte (campagne coordonnée) ;
+- la prudence à garder devant toute pièce issue de ces canaux.
+
+**Qui décide de le produire ?** Le client et son avocat, jamais l'analyste. Aux prud'hommes comme devant tout juge civil, une preuve obtenue de façon déloyale n'est plus écartée d'office depuis l'arrêt d'Assemblée plénière du 22 décembre 2023 : le juge vérifie qu'elle était **indispensable** et l'atteinte **proportionnée**.
 
 ## 90.11 Différence avec l'expertise judiciaire
 
@@ -148,7 +150,7 @@ En cas MIRAGE, le volet désinformation contre Berthier impacte sa **procédure 
 |---|---|---|
 | Chain of custody | Recommandée | **Obligatoire** |
 | Horodatage | OpenTimestamps | **eIDAS qualifié** |
-| Signature électronique | DocuSign / similaire | **AdES PAdES** |
+| Signature électronique | Signature simple ou avancée | **PAdES, avancée ou qualifiée** |
 | Vocabulaire | Calibré WEP | **Renforcé sans qualification pénale** |
 | Préservation pièces | 3-2-1 | **3-2-1 chiffré, intégrité vérifiée** |
 | Annexes | Variables | **Catalogue exhaustif des pièces** |

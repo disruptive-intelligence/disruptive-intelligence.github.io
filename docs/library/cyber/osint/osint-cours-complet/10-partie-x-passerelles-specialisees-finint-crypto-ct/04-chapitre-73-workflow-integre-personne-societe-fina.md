@@ -88,7 +88,7 @@ L'analyste OSINT master coordonne ces escalades, prépare le terrain pour les sp
 | Sociétés | Pappers, OpenCorporates, ICIJ | [FININT — investigation financière](../../finint-investigation-financiere/index.md) |
 | Finance | Cadastre, indicateurs visibles | [FININT — investigation financière](../../finint-investigation-financiere/index.md) |
 | Crypto | Etherscan, Walletexplorer | [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md) |
-| Dark web | Vue ICIJ leaks | [Dark Web](../../../cti/dark-web/index.md) |
+| Dark web | ransomware.live, RansomLook | [Dark Web](../../../cti/dark-web/index.md) |
 | Désinformation | Méthodes CIB | (master + EU DisinfoLab) |
 
 -----

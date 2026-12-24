@@ -11,13 +11,15 @@ up:
 
 ## 51.1 La rupture 2024-2026
 
-L'**IA appliquée à la géolocalisation** a connu une rupture majeure en 2024-2026. Des outils comme **GeoSpy** (et son successeur **GeoSeer**) ont démontré la capacité d'agents IA à géolocaliser des photos à partir d'indices visuels avec une précision impressionnante — parfois meilleure qu'un analyste humain en temps record.
+L'**IA appliquée à la géolocalisation** a connu une rupture majeure en 2024-2026. Des outils spécialisés comme **GeoSpy**, puis les grands modèles généralistes, ont démontré la capacité d'agents IA à géolocaliser des photos à partir d'indices visuels avec une précision impressionnante — parfois meilleure qu'un analyste humain en temps record.
 
 Cette rupture transforme la pratique GEOINT. L'analyste 2026 ne fait plus de géolocalisation purement manuelle : il **collabore avec des agents IA** spécialisés.
 
 ## 51.2 GeoSpy et GeoSeer
 
-**GeoSpy** (geospy.ai). Premier outil grand public, lancé en 2023, devenu très populaire.
+**GeoSpy** (société Graylark). Premier outil spécialisé connu du public. L'accès libre a été coupé début 2025, après la révélation d'usages de harcèlement. En 2026, le produit s'appelle **Raven**, se vend aux forces de l'ordre et prétend localiser jusqu'aux **intérieurs**.[^raven]
+
+**Ce qu'il faut en retenir pour sa propre sécurité** : une photo de salon sans fenêtre n'est plus une photo neutre.
 
 **Capacités.**
 
@@ -37,7 +39,15 @@ Cette rupture transforme la pratique GEOINT. L'analyste 2026 ne fait plus de gé
 - Moins bon sur zones rurales / pays sous-représentés dans l'entraînement.
 - Précision variable.
 
-**GeoSeer**, **PicArta**, autres : alternatives concurrentes.
+**GeoSeer**, **Picarta** : alternatives accessibles.
+
+**Les modèles généralistes ont pris le dessus.** Bellingcat a refait son banc d'essai le 22 octobre 2026 : les meilleurs modèles d'Anthropic et de Google progressent nettement, surtout quand on leur donne des outils de recherche. Ils se trompent encore avec assurance, et la vérification humaine reste décisive.[^bcllm]
+
+**Comment les utiliser.**
+
+- Demander des **indices et des hypothèses classées**, pas une réponse unique.
+- Donner l'image sans contexte, puis avec, et comparer : le contexte pousse le modèle à confirmer.
+- Vérifier chaque indice sur carte. Une coordonnée précise n'est pas un signe de fiabilité.
 
 ## 51.3 Architecture multi-agents
 
@@ -93,8 +103,8 @@ L'IA accélère ; elle ne remplace pas.
 
 **Si l'image est sensible**, ne pas l'uploader vers services cloud publics :
 
-- Utiliser LLMs locaux (Ollama avec modèles multimodaux : LLaVA, Qwen-VL).
-- GeoSpy a une version self-hosted limited.
+- Utiliser un modèle local multimodal (Qwen-VL, Gemma, Mistral) sur votre propre machine (Ch.65).
+- Recadrer l'image sur l'indice utile, sans visage ni élément identifiant.
 - Préférer méthode manuelle pour très sensible.
 
 ## 51.8 Reconnaissance de scène par IA
@@ -122,12 +132,15 @@ Tous à utiliser comme suggestions, à valider.
 
 | Capacité | Outils | Niveau de confiance |
 |---|---|---|
-| Géoloc rapide tentative | GeoSpy | Hypothèse, à vérifier |
+| Géoloc rapide tentative | Modèle multimodal, Picarta | Hypothèse, à vérifier |
 | Description fine image | GPT / Claude / Gemini | À vérifier |
 | Identification monuments | Google Lens + LLM | Souvent fiable |
 | Géoloc rurale précise | Méthode manuelle Bellingcat | Standard |
 | Confirmation | Google Maps / Street View / OSM | Fiable |
 
 > **Principe 2026.** L'IA est devenue un copilote GEOINT puissant. Mais le pilote reste l'analyste humain qui valide chaque suggestion contre des sources cartographiques canoniques.
+
+[^raven]: Malwarebytes, [Raven AI lets cops find your home from a photo taken inside](https://www.malwarebytes.com/blog/privacy/2026/10/raven-ai-lets-cops-find-your-home-from-a-photo-taken-inside), octobre 2026 ; 404 Media, [The Powerful AI Tool That Cops (or Stalkers) Can Use to Geolocate Photos in Seconds](https://www.404media.co/the-powerful-ai-tool-that-cops-or-stalkers-can-use-to-geolocate-photos-in-seconds/), 2025.
+[^bcllm]: Bellingcat, [Can LLMs Supercharge Geolocations?](https://www.bellingcat.com/resources/how-tos/2026/10/22/can-llms-supercharge-geolocations-our-tests-show-big-improvements-but-humans-remain-key/), 22 octobre 2026.
 
 -----

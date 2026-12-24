@@ -13,7 +13,7 @@ up:
 
 Cet exercice **non guidé** est conçu comme un test de synthèse complet du master OSINT. L'apprenant le conduit en autonomie, avant consultation du corrigé (Ch.103).
 
-**Scénario fictif.** Un cabinet d'avocats vous mandate (cabinet « Marchand & Partenaires », spécialisé en contentieux corporate) pour conduire une enquête OSINT préalable à un audit comptable. La cible est **Solène Faure**, directrice générale d'une société française « VenturaTech SAS » (PME dans la transition énergétique, CA 18 M€, 65 employés). 
+**Scénario fictif.** Un cabinet d'avocats vous mandate (cabinet « Marchand & Partenaires », spécialisé en contentieux corporate) pour conduire une enquête OSINT préalable à un audit comptable. La cible est **Solène Faure**, directrice générale d'une société française « VenturaTech SAS » (PME dans la transition énergétique, CA 18 M€, 65 employés).
 
 Les soupçons portés par un actionnaire minoritaire qui mandate le cabinet :
 
@@ -69,7 +69,7 @@ L'évaluation porte sur :
 
 **Cadrage (15 %).**
 
-- IR formulées correctement (fermées, vérifiables, couvrent le périmètre).
+- IR formulées correctement (précises, vérifiables, couvrant le périmètre).
 - Bornes explicites.
 - OPSEC adaptée.
 

@@ -29,6 +29,23 @@ Le **Règlement Général sur la Protection des Données** (RGPD, règlement UE 
 
 **Régimes spécifiques.** Les données sensibles (santé, opinions politiques, religion, orientation sexuelle, biométrie) bénéficient d'une protection renforcée (art. 9). Leur collecte est en principe interdite, sauf exceptions strictes.
 
+**Données « manifestement publiques ».** L'article 9 lève l'interdiction pour les données sensibles que la personne a manifestement rendues publiques elle-même. L'exception se lit étroitement : un « j'aime », une inscription dans une liste de membres ou une photo postée par un tiers n'en relèvent pas.
+
+**L'obligation d'informer, souvent oubliée.** Quand les données ne viennent pas de la personne, l'article 14 impose en principe de l'informer dans le mois. L'investigateur peut s'en dispenser si l'information compromettrait gravement l'objectif du traitement (art. 14-5-b) ou si un secret professionnel s'y oppose (art. 14-5-d). Cette dispense se **documente** au dossier : elle ne se présume pas.
+
+**Les régimes à part.**
+
+- **Journalisme et recherche** : l'article 85 du RGPD et l'article 80 de la loi Informatique et Libertés écartent une partie des règles (information, données sensibles, droit d'accès) quand c'est nécessaire à la liberté d'informer.
+- **Usage strictement personnel** : hors RGPD, mais l'exception tombe dès que vous publiez ou transmettez le résultat.
+- **Client et enquêteur** : fixez par écrit qui est responsable de traitement et qui est sous-traitant.
+- **Analyse d'impact (AIPD)** : à prévoir dès qu'une enquête croise des sources à grande échelle ou profile des personnes.
+
+**Ce que sanctionne la CNIL : l'affaire KASPR.** Le 5 décembre 2024, 240 000 € d'amende pour une extension qui aspirait des coordonnées sur LinkedIn.[^kaspr] Trois leçons pour l'OSINT :
+
+- une donnée dont la personne a **restreint la visibilité** à ses relations n'est pas une donnée publique ;
+- une conservation prolongée à chaque mise à jour du profil est excessive ;
+- répondre « ces données viennent de sources publiques » ne suffit pas à satisfaire une demande d'accès : il faut pouvoir dire **lesquelles**.
+
 ## 6.2 Code pénal : les infractions à connaître
 
 Plusieurs articles du Code pénal français encadrent l'investigation et fixent les limites pénales.
@@ -37,25 +54,47 @@ Plusieurs articles du Code pénal français encadrent l'investigation et fixent 
 
 **Article 226-18 — Collecte déloyale.** Punit la collecte de données à caractère personnel par moyen frauduleux, déloyal ou illicite. C'est l'un des articles centraux pour l'OSINT : une collecte qui contourne des protections techniques, qui ruse délibérément, ou qui usurpe une qualité peut tomber sous ce coup. **5 ans d'emprisonnement et 300 000 € d'amende.**
 
+- **Le point que l'on croit réglé et qui ne l'est pas : une donnée en libre accès peut quand même être collectée de façon déloyale.** La Cour de cassation l'a jugé le 30 avril 2024 (n° 23-80.962), à propos d'un enquêteur privé payé par une entreprise pour se renseigner sur des salariés et des candidats.[^ikea]
+- **Ce qui a fait basculer** : le recoupement de sites publics, de réseaux sociaux et d'annuaires pour **profiler** des personnes et fouiller leur vie privée, à leur insu, pour un usage sans rapport avec la raison de la mise en ligne.
+- **Portée exacte** : la condamnation a été cassée pour un autre motif (la période couverte par les poursuites) et l'affaire renvoyée devant la cour d'appel de Versailles. La règle sur la déloyauté, elle, est bien posée.
+- **Traduction pratique** : un mandat écrit, une question précise, un lien direct entre chaque donnée collectée et cette question, et aucun « portrait complet » de la personne.
+
 **Article 226-19 — Conservation illicite de données sensibles.** Punit la conservation illégale de certaines catégories de données (origine raciale, opinions politiques, syndicales, religieuses, mœurs, santé). **5 ans et 300 000 €.**
 
-**Article 226-22 — Détournement de finalité.** Punit le détournement de la finalité d'un traitement. Un investigateur qui utilise des données collectées pour une autre fin que celle annoncée tombe sous ce coup. **5 ans et 300 000 €.**
+**Article 226-21 — Détournement de finalité.** Punit le détournement de la finalité d'un traitement. Un investigateur qui réutilise des données pour une autre fin que celle prévue tombe sous ce coup. **5 ans et 300 000 €.** L'article **226-22** vise un cas voisin : divulguer à un tiers non habilité des données dont la diffusion porte atteinte à la considération ou à l'intimité de la personne.
 
 **Article 323-1 — Accès frauduleux à un STAD (Système de Traitement Automatisé de Données).** Punit l'accès ou le maintien frauduleux dans un système informatique. **3 ans et 100 000 €**, 5 ans et 150 000 € si suppression ou modification de données.
 
+**Article 323-3 — Extraction, détention, reproduction ou transmission de données d'un STAD.** C'est le texte qui vise le plus directement la copie d'une fuite. **5 ans et 150 000 €.**
+
+**Article 321-1 — Recel.** Détenir ou transmettre, en connaissance de cause, le produit d'un délit. **5 ans et 375 000 €.** La Cour de cassation a confirmé le 18 février 2026 qu'une **information** peut faire l'objet d'un recel, même sans support matériel.[^recel]
+
+- **Conséquence sur les fuites de données** : le parquet de Paris a dit publiquement en 2025 ne pas poursuivre les professionnels qui exploitent des fuites à des fins d'enquête ou de protection.[^leaksfr] C'est une politique de poursuite, donc révocable, et non une autorisation.
+- **Ligne de conduite** : consulter un service qui indique la présence d'une adresse dans une fuite, oui ; télécharger, conserver ou acheter le fichier, non ; tester un mot de passe trouvé, jamais.
+
 **Article 323-3-1 — Mise à disposition de programmes ou données pour accès frauduleux.** **5 ans et 150 000 €.**
 
-**Article 433-19 — Usurpation d'identité.** **1 an et 15 000 €.**
+**Article 226-4-1 — Usurpation d'identité.** Punit le fait d'usurper l'identité d'un tiers, ou d'utiliser des données qui l'identifient, pour troubler sa tranquillité ou porter atteinte à son honneur, y compris en ligne. **1 an et 15 000 €.** Un avatar au nom inventé n'est pas visé ; un avatar construit avec la photo ou le nom d'une personne réelle peut l'être. L'usurpation de titre (433-17) et de fonctions (433-12) s'ajoute si vous vous présentez comme policier, magistrat ou avocat.
 
 **Articles 226-15 et suivants — Atteinte au secret des correspondances**. L'interception non autorisée de communications privées tombe ici. Risque pénal majeur en cas de tentation d'accéder à un compte.
+
+**Article 223-1-1 — Divulgation d'informations exposant une personne.** Punit la diffusion de données de vie privée, familiale ou professionnelle qui permettent d'identifier ou de localiser quelqu'un, dans le but de l'exposer à un risque direct. **3 ans et 45 000 €**, 5 ans et 75 000 € si la victime est mineure, élue, journaliste ou dépositaire de l'autorité publique. C'est l'infraction de doxxing.
+
+**Article 226-8 — Montages et hypertrucages.** Depuis la loi SREN du 21 mai 2024, vise aussi les contenus générés par IA diffusés sans consentement ni mention. L'article **226-8-1** réprime les hypertrucages à caractère sexuel.
+
+**L'activité elle-même est réglementée.** Rechercher, pour le compte d'autrui, des informations destinées à des tiers en vue de défendre leurs intérêts relève de la profession d'**agent de recherches privées** (code de la sécurité intérieure, livre VI, titre II). Il faut un agrément pour le dirigeant et une carte professionnelle délivrée par le CNAPS.[^arp]
+
+- **Concernés** : le consultant indépendant qui vend des enquêtes sur des personnes ou des litiges.
+- **Hors de ce cadre en principe** : le salarié qui enquête pour son propre employeur, le journaliste, le chercheur, l'avocat et ses collaborateurs.
+- **Zone à clarifier avant de signer** : la veille, l'intelligence économique et la CTI vendues à un client. Aucun texte ne traite de l'OSINT en tant que tel ; faites valider votre cas.
 
 ## 6.3 La jurisprudence Bluetouff — le cas fondateur
 
 L'**arrêt Bluetouff** (Cour de cassation, chambre criminelle, 20 mai 2015) est l'arrêt fondamental pour comprendre la limite OSINT en France.
 
-**Faits.** Olivier Laurelli (alias Bluetouff), journaliste et blogueur, a accédé à environ 8 Go de données internes de l'ANSES (Agence nationale de sécurité sanitaire) via une simple recherche Google. Les données étaient accessibles publiquement via une URL non protégée, mais leur accès reposait sur une défaillance de configuration. Bluetouff a téléchargé ces données.
+**Faits.** Olivier Laurelli (alias Bluetouff), blogueur, a téléchargé près de 8 Go de documents de travail de l'ANSES (agence de sécurité sanitaire) trouvés par une simple recherche Google. L'extranet était accessible par erreur, sans authentification. En remontant l'arborescence jusqu'à la page d'accueil, il avait constaté que celle-ci demandait un identifiant et un mot de passe.
 
-**Décision.** La Cour de cassation a confirmé la condamnation pour **maintien frauduleux dans un système de traitement automatisé de données** (art. 323-1). Argument central : même si l'accès initial était techniquement possible sans contournement, le maintien dans le système après avoir compris qu'il s'agissait de données internes constituait un maintien frauduleux. Bluetouff a été condamné à 3 000 € d'amende.
+**Décision.** Relaxé en première instance, il a été condamné par la cour d'appel de Paris le 5 février 2014, et son pourvoi a été rejeté le 20 mai 2015 : **maintien frauduleux** dans un système de traitement automatisé de données (art. 323-1) et **vol** des fichiers copiés. L'argument central est la conscience : après avoir vu la demande d'authentification, il savait que l'accès ne lui était pas ouvert. Peine : 3 000 € d'amende.
 
 **Conséquences pour l'OSINT.** Cet arrêt établit le principe que **« accessible n'équivaut pas à exploitable sans limite »**. Une donnée techniquement accessible peut être pénalement protégée si l'analyste comprend (ou aurait dû comprendre) qu'il s'agissait d'une donnée non destinée à la diffusion publique.
 
@@ -90,7 +129,7 @@ Trois principes opérationnels structurent l'enquête OSINT en droit français.
 
 **Le mandat.** L'investigateur agit sur mandat (contrat avec un client, mission interne, mandat judiciaire). Le mandat encadre ce qui peut et ce qui ne peut pas être fait. Une investigation sans mandat clair est juridiquement exposée. Pour un consultant : contrat écrit, périmètre défini, finalité documentée.
 
-**La finalité.** Toute collecte a une finalité. L'utilisation des données pour une finalité autre que celle annoncée tombe sous l'art. 226-22 (détournement de finalité). Si la finalité initiale était la due diligence M&A, on ne peut pas réutiliser les données pour une investigation pénale sans une nouvelle base légale.
+**La finalité.** Toute collecte a une finalité. L'utilisation des données pour une finalité autre que celle annoncée tombe sous l'art. 226-21 (détournement de finalité). Si la finalité initiale était la due diligence M&A, on ne peut pas réutiliser les données pour une investigation pénale sans une nouvelle base légale.
 
 **La proportionnalité.** La collecte doit être proportionnée à la finalité. Si l'objectif est de vérifier l'existence d'une société écran, on ne collecte pas l'intégralité du profil familial du dirigeant. La sur-collecte est une violation RGPD.
 
@@ -99,9 +138,9 @@ Trois principes opérationnels structurent l'enquête OSINT en droit français.
 Les **services d'État et autorités judiciaires** ont des pouvoirs que le secteur privé n'a pas :
 
 - Réquisitions judiciaires (accès aux données opérateurs, plateformes).
-- Interceptions légales (cadre loi renseignement, art. 100 et suivants CPP).
+- Interceptions : judiciaires (art. 100 et suivants du code de procédure pénale) ou administratives, pour les services de renseignement (livre VIII du code de la sécurité intérieure).
 - Perquisitions et saisies.
-- Accès à des bases protégées (FOVeS, FIJAIT, etc.).
+- Accès à des bases protégées (FICOBA pour les comptes bancaires, système d'immatriculation des véhicules, FOVeS, etc.).
 
 Les **investigateurs privés** doivent rester strictement dans le périmètre OSINT (accessible publiquement, sans contournement). La tentation d'utiliser des moyens « gris » (bases de données illégalement constituées, paiement de tipsters internes, accès via leaks) expose à des sanctions pénales.
 
@@ -131,7 +170,7 @@ Si l'investigateur est sollicité par la personne ciblée (droit d'accès, droit
 La **CNIL** (Commission nationale de l'informatique et des libertés) est l'autorité de contrôle française. Elle peut :
 
 - Contrôler les pratiques (sur plainte ou d'office).
-- Sanctionner (jusqu'à 4 % du chiffre d'affaires mondial pour les violations RGPD majeures).
+- Sanctionner : jusqu'à 20 M€ ou 4 % du chiffre d'affaires mondial, le montant le plus élevé étant retenu.
 - Publier des recommandations et guidelines (à suivre).
 
 Pour les professionnels de l'OSINT, la CNIL n'a pas publié de doctrine sectorielle complète, mais ses recommandations générales sur le RGPD s'appliquent. En cas de doute, consulter le **registre des activités de traitement** de l'organisation et désigner un DPO si l'activité OSINT est significative.
@@ -148,5 +187,11 @@ Pour les professionnels de l'OSINT, la CNIL n'a pas publié de doctrine sectorie
 8. Encadrer la durée de conservation.
 9. Préparer les réponses aux droits des personnes concernées.
 10. Consulter un avocat en cas de doute, ne pas improviser.
+
+[^kaspr]: CNIL, [Aspiration de données : sanction de 240 000 euros à l'encontre de la société KASPR](https://www.cnil.fr/fr/node/166438), décembre 2024.
+[^ikea]: Cass. crim., 30 avril 2024, n° 23-80.962, [texte de l'arrêt](https://www.dalloz-actualite.fr/document/crim-30-avr-2024-fs-b-n-23-80962) ; Dalloz actualité, [Principe de loyauté dans la collecte de données personnelles](https://www.dalloz-actualite.fr/flash/principe-de-loyaute-dans-collecte-de-donnees-personnelles).
+[^recel]: Option Finance, [La chambre criminelle confirme que le recel peut porter sur des informations stratégiques](https://www.optionfinance.fr/entreprise-expertise/la-chambre-criminelle-de-la-cour-de-cassation-confirme-que-le-recel-peut-porter-sur-des-informations-strategiques-non-retranscrites-sur-un-support.html), 2026.
+[^leaksfr]: Journal du Net, [Intelligence économique : quand les pouvoirs publics ferment les yeux](https://www.journaldunet.com/cybersecurite/1548233-intelligence-economique-quand-les-pouvoirs-publics-ferment-les-yeux-sur-les-pratiques-illegales-des-agences-cyber/) et [OSINT : autoriser la récupération de leaks](https://www.journaldunet.com/cybersecurite/1541623-osint-des-professionnels-et-deputes-veulent-autoriser-la-recuperation-de-leaks/), 2025.
+[^arp]: Bpifrance Création, [Agent de recherches privées : réglementation](https://bpifrance-creation.fr/activites-reglementees/agent-recherches-privees).
 
 -----

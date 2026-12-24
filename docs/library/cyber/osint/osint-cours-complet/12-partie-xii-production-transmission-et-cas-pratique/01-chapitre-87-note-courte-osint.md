@@ -52,7 +52,7 @@ Le **BLUF** (Bottom Line Up Front) est l'usage militaire qui place la **conclusi
 
 **Exemple BLUF court.**
 
-> **BLUF.** Les recherches effectuées sur la société Verde Holdings (Chypre) confirment son immatriculation, sa direction par Marc Delaunay et Marina Constantinidou, et son lien probable avec un montage offshore impliquant Delta Consulting Ltd (Malte) et TechnoVert SAS. Niveau de confiance : probable. Approfondissement et expertise complémentaires recommandés.
+> **BLUF.** Les recherches effectuées sur la société Verde Holdings (Chypre) établissent son immatriculation, sa direction par Marc Delaunay et Marina Constantinidou, et sa détention par Delta Consulting Ltd (Malte), dont Marc Delaunay est l'actionnaire unique. Un lien financier avec TechnoVert SAS est plausible, sans être démontré. Confiance dans cette analyse : modérée. Approfondissement et expertise complémentaires recommandés.
 
 Le BLUF est calibré : « probable », pas « prouvé ». Il intègre la recommandation, pas seulement le constat. Il pose les enjeux : à lui seul, il informe.
 
@@ -75,10 +75,10 @@ Cadrage = 2-5 lignes. Pas de remplissage. Le destinataire connaît son mandat.
 | Fait | Source | Cotation |
 |---|---|---|
 | Verde Holdings est immatriculée à Chypre depuis 01/2022 | Companies Registry CY | A1 |
-| Marc Delaunay est administrateur déclaré et UBO 100 % | Registre UBO CY (accès partiel) | A1 |
-| Marina Constantinidou est administratrice locale (probable nominee) | Cross-référence cabinets locaux | B2 |
+| Marc Delaunay est administrateur ; l'actionnaire déclaré est Delta Consulting Ltd | Registre des sociétés CY | A1 |
+| Marina Constantinidou est administratrice locale (probable nominee) | Nombreux mandats du même type à la même adresse | C3 |
 | Verde a reçu des flux entrants depuis Delta Consulting Ltd | Cyprus Confidential (ICIJ leak) | B2 |
-| Aucune sanction / PEP active | OpenSanctions | A1 |
+| Aucune sanction / PEP active | OpenSanctions | B2 |
 
 Chaque fait est :
 
@@ -91,7 +91,7 @@ Chaque fait est :
 
 **Limites.**
 
-> - L'accès au registre UBO chypriote est restreint depuis 2022 (arrêt CJUE). Les éléments retenus s'appuient sur la portion accessible et sur Cyprus Confidential. Une réquisition judiciaire permettrait l'accès complet.
+> - Le registre chypriote des bénéficiaires effectifs n'est pas ouvert au public. Les éléments retenus viennent du registre des sociétés et d'une fuite publiée par l'ICIJ. Une demande fondée sur un intérêt légitime, ou une réquisition, compléterait l'analyse.
 > - L'analyse des flux financiers réels reste hors périmètre OSINT (comptes consolidés non publiés au-delà des obligations légales chypriotes).
 > - L'attribution effective des bénéfices économiques de Verde reste à confirmer par audit comptable forensique.
 
@@ -161,19 +161,19 @@ Mandat : 2026-05-16, Cabinet Legrand & Associés
 Auteur : Cellule MIRAGE
 Date : 2026-05-XX
 Référence interne : MIRAGE/N-014
-Diffusion : TLP:AMBER (cabinet, magistrat saisissant uniquement)
-Niveau de confiance global : probable
+Diffusion : TLP:AMBER+STRICT (cabinet Legrand & Associés uniquement)
+Confiance globale dans l'analyse : modérée
 
 BLUF
-Verde Holdings (Chypre) est confirmée comme société détenue 
-intégralement par Marc Delaunay, recevant des flux entrants depuis 
-Delta Consulting Ltd (Malte) elle-même alimentée probablement par 
-TechnoVert SAS. Niveau de confiance : probable. Approfondissement 
+Verde Holdings (Chypre) est détenue par Delta Consulting Ltd (Malte),
+dont Marc Delaunay est l'actionnaire unique. Elle a reçu des flux de
+Delta, peut-être alimentée par TechnoVert SAS (lien non
+démontré). Approfondissement
 judiciaire et expertise comptable forensique recommandés.
 
 Cadrage
-Note produite dans le cadre du mandat MIRAGE (cabinet Legrand & 
-Associés). Volet investigué : structures offshore et bénéficiaire 
+Note produite dans le cadre du mandat MIRAGE (cabinet Legrand &
+Associés). Volet investigué : structures offshore et bénéficiaire
 effectif. Périmètre : sources ouvertes exclusivement.
 
 Faits saillants cotés
@@ -194,7 +194,7 @@ Annexes (sur demande)
 - Capture Cyprus Confidential mémo (avec hash).
 - Synthèse cluster offshore (graphe Maltego).
 
-Signature et hash de cette note : [SHA-256]
+Hash SHA-256 : consigné dans un fichier séparé (un document ne peut pas contenir son propre hash)
 ```
 
 

@@ -122,9 +122,9 @@ Le **Verification Handbook** (European Journalism Centre, multiples éditions) p
 
 ## 57.9 Information Laundromat et outils
 
-**Information Laundromat** (Stanford Internet Observatory). Outil de cross-référencement de narratifs et opérations d'influence. Plus mature en 2025-2026.
+**Information Laundromat** (Alliance for Securing Democracy et partenaires). Compare des textes et des empreintes techniques de sites pour repérer copies et réseaux.
 
-**Hamilton 2.0** (German Marshall Fund). Monitoring opérations Russie/Chine.
+**DISARM** : référentiel ouvert de tactiques et de techniques de manipulation de l'information, utilisé par le service diplomatique européen et VIGINUM. Il donne un vocabulaire commun à vos constats.
 
 **EU DisinfoLab.** Méthodologie référence pour CIB.
 

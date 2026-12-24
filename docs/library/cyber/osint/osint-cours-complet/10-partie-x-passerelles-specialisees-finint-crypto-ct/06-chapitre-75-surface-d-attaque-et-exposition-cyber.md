@@ -45,9 +45,9 @@ Voir Ch.41 pour la vue technique. Ce chapitre approfondit l'angle CTI.
 
 **Commercial.**
 
-- **Bitsight** : standard.
+- **Bitsight** : notation de sécurité.
 - **SecurityScorecard**.
-- **RiskIQ** (Microsoft).
+- **Microsoft Defender EASM** (ex-RiskIQ).
 - **Censys Continuous**.
 - **Shodan Monitor**.
 - **PaloAlto Cortex Xpanse**.

@@ -21,9 +21,11 @@ Le **transport** (maritime, aérien, terrestre) est un terrain OSINT spécifique
 
 ## 52.2 Maritime — AIS et MarineTraffic
 
-**AIS** (Automatic Identification System). Système obligatoire pour navires > 300 tonneaux internationaux. Émet position, vitesse, cap, identité.
+**AIS** (Automatic Identification System). Obligatoire pour les navires de 300 de jauge brute et plus en voyage international, et pour les navires à passagers. Émet position, vitesse, cap, identité.
 
 **Sources publiques AIS.**
+
+**Global Fishing Watch** (globalfishingwatch.org). Gratuit, conçu pour l'enquête : trajets, rencontres en mer, coupures d'AIS et détections radar de navires qui n'émettent pas.
 
 **MarineTraffic** (marinetraffic.com). Le plus populaire. Couverture mondiale. Recherche par navire, port, route.
 
@@ -57,7 +59,8 @@ Le **transport** (maritime, aérien, terrestre) est un terrain OSINT spécifique
 
 - **Equasis** (equasis.org) : portail multi-sources pour navires (registres, accidents, inspections).
 - **Lloyd's List Intelligence** (payant).
-- **IHS Markit / S&P Global Maritime** (payant).
+- **S&P Global Maritime** (ex-IHS Markit, payant), qui attribue les numéros IMO.
+- **Le numéro IMO** (7 chiffres) suit la **coque** toute sa vie. Le nom, le pavillon et le numéro MMSI changent : cherchez toujours par IMO.
 - **Shipfinder**, **VesselTracker**.
 
 ## 52.4 Pavillons et registres
@@ -78,9 +81,18 @@ Depuis 2022, une **dark fleet** russe et iranienne s'est développée pour conto
 - Documentation des ship-to-ship transferts.
 - Identification des opérateurs réels via sociétés écrans.
 
+**L'AIS ment, et il faut le vérifier.** Une étude de SkyTruth a repéré 245 pétroliers qui ont falsifié leur position entre janvier 2025 et mars 2026.[^aisfaux] Signaux à chercher :
+
+- trajectoire géométrique ou immobile au mètre près pendant des jours ;
+- vitesse impossible entre deux points ;
+- tirant d'eau qui change alors que le navire n'a touché aucun port ;
+- absence du navire sur une image Sentinel prise à l'heure et au lieu déclarés.
+
+**Ne pas conclure trop vite** : une zone de brouillage GPS (mer Noire, golfe Persique, Baltique) déplace aussi des navires honnêtes.
+
 **Outils spécialisés.**
 
-- **Tankertrackers.com** : focus pétrolier.
+- **Tankertrackers.com** : focus pétrolier, images satellites à l'appui.
 - **Lloyd's List Intelligence**.
 - **Windward AI** (CTI maritime).
 - **Pole Star** (sanctions screening maritime).
@@ -91,11 +103,13 @@ Depuis 2022, une **dark fleet** russe et iranienne s'est développée pour conto
 
 **Sources publiques ADS-B.**
 
-**Flightradar24** (flightradar24.com). Populaire, freemium. Beaucoup d'aéronefs militaires masqués.
+**Flightradar24** (flightradar24.com). Populaire, freemium. Masque les avions dont le propriétaire l'a demandé (programme américain LADD) et beaucoup d'appareils militaires.
 
-**ADS-B Exchange** (adsbexchange.com). **Référence OSINT** : ne filtre pas, montre tous les avions trackés (y compris militaires, présidentiels). Communauté de récepteurs amateurs.
+**ADS-B Exchange** (adsbexchange.com). **Référence OSINT** : ne filtre pas les aéronefs, y compris militaires quand ils émettent. Racheté par la société JETNET en 2023 ; **airplanes.live** et **adsb.lol** en sont des équivalents communautaires.[^adsb] **OpenSky Network** ouvre ses archives à la recherche.
 
-**FlightAware**, **RadarBox**, **Plane Finder**. Alternatives.
+**FlightAware**, **Plane Finder**, **AirNav Radar** (ex-RadarBox). Alternatives.
+
+**GPSJam** : carte quotidienne du brouillage GPS, déduite des avions. À consulter avant d'interpréter une trajectoire étrange.
 
 ## 52.7 Investigation avion
 
@@ -103,7 +117,7 @@ Depuis 2022, une **dark fleet** russe et iranienne s'est développée pour conto
 
 **Immatriculation.** Format pays-spécifique (F- France, N- US, D- Allemagne, G- UK). Identifiable visuellement.
 
-**ICAO 24-bit code.** Identifiant technique unique.
+**Code ICAO 24 bits.** Identifiant technique de l'appareil, stable tant qu'il ne change pas d'immatriculation. Aux États-Unis, le programme PIA permet à un propriétaire d'utiliser un code temporaire.
 
 **Tail number / registration.** Plaque sur l'aéronef.
 
@@ -116,7 +130,7 @@ Depuis 2022, une **dark fleet** russe et iranienne s'est développée pour conto
 
 ## 52.8 Cas d'usage aérien
 
-**Jets privés et oligarques.** Investigation des déplacements de personnalités via leurs jets privés. Communauté @JetTracker, @ElonJet (avant suspension X).
+**Jets privés et oligarques.** Investigation des déplacements de personnalités via leurs jets privés. Le compte @ElonJet, suspendu sur X en 2022, a montré que la donnée est publique mais que la publier en direct peut exposer une personne : préférez un délai.
 
 **Vols de renseignement / militaires.** Suivi des avions de reconnaissance OTAN, US, Russie via ADS-B Exchange.
 
@@ -130,19 +144,19 @@ Le terrestre est plus opaque que maritime et aérien (pas d'équivalent AIS / AD
 
 **Trains.**
 
-- **Live Trains** sites par pays (Trainsdvfr en France, RailwayLive UK).
+- **Live Trains** sites par pays (Signal Eco ou Carto Tchoo en France, Realtime Trains et OpenTrainTimes au Royaume-Uni).
 - Information opérateurs.
 - Twitter / X des enthousiastes ferroviaires (rail community publie observations).
 
 **Camions et fret.**
 
-- **TruckTraffic** et équivalents : limité, souvent commercial.
-- Plateformes de fret (DeliveryGuru, etc.).
+- Bases de lettres de transport (**ImportYeti**, gratuit pour les importations maritimes américaines ; Panjiva, ImportGenius, payants).
+- Avis de marchés publics et appels d'offres de transport.
 - Caméras autoroute publiques (Sytadin pour Paris).
 
 **Véhicules.**
 
-- Caméras de surveillance publiques (où légalement accessible).
+- Webcams publiques, touristiques ou routières. Une caméra mal protégée n'est pas une caméra publique : y accéder est une intrusion.
 - Photos de capture (parking, accidents, événements publics).
 - Plaques d'immatriculation : recherche limitée légalement (variable par pays — en France, recherche directe interdite hors LEA).
 
@@ -162,14 +176,17 @@ Le terrestre est plus opaque que maritime et aérien (pas d'équivalent AIS / AD
 
 | Domaine | Outil principal | Niveau accès |
 |---|---|---|
-| Maritime | MarineTraffic + ADS-B Exchange | Freemium, premium étendu |
+| Maritime | MarineTraffic + Global Fishing Watch + Sentinel-1 | Freemium, puis gratuit |
 | Maritime forensic | Equasis + Lloyd's List | Mixte |
 | Aérien standard | Flightradar24 | Freemium |
-| Aérien militaire / non-filtré | ADS-B Exchange | Gratuit |
+| Aérien militaire / non-filtré | ADS-B Exchange, airplanes.live | Gratuit |
 | Photos aéronefs | planespotters.net | Gratuit |
 | Terrestre | Live Trains, Twitter/X observers | Gratuit |
 | Plaques | Limité, juridiction-dépendant | Souvent restreint |
 
 Pour les enquêtes avancées (sanctions maritimes complexes, traffic flow analysis), partenariat avec acteurs spécialisés (Windward, Tankertrackers) ou agence (Lloyd's, IHS Markit).
+
+[^aisfaux]: The Maritime Executive, [Study: One-Third of AIS Transmissions From Tankers Are False](https://maritime-executive.com/article/study-one-third-of-ais-transmissions-from-tankers-are-false), 2026 ; OCCRP, [How a shadow fleet of tankers faked their location](https://www.occrp.org/en/investigation/how-a-shadow-fleet-of-tankers-faked-their-location-and-moved-sanctioned-oil-for-iran-russia-and-venezuela).
+[^adsb]: GIJN, [Tip sheet: how to track airplanes](https://gijn.org/tip-sheet-how-to-track-airplanes/).
 
 -----

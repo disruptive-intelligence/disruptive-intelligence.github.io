@@ -48,24 +48,24 @@ Les deux structures sont **complémentaires** et **indispensables** pour analyse
 
 | Date | Événement | Source | Cot. |
 |---|---|---|---|
-| 2002 | Diplôme X-Ponts Delaunay | LinkedIn | A1 |
-| 2019-06 | Embauche TechnoVert DAF | Communiqué | A1 |
+| 1999 | Diplôme X-Ponts de Delaunay | LinkedIn (auto-déclaré) | B2 |
+| 2019-06 | Embauche TechnoVert DAF | Communiqué | B1 |
 | 2020-03 | Création Delta Consulting | Companies Registry Malta | A1 |
-| 2020-Q3 | Premiers flux TechnoVert→Delta | Cyprus Confidential indirect | B2 |
+| 2021-09 | Premières prestations supposées TechnoVert → Delta | Déduction | C3 |
 | 2022-01 | Création Verde Holdings | Companies Registry CY | A1 |
-| 2025-04 | Audit interne révèle écritures suspectes | Berthier presse | B2 |
-| 2025-05 | Berthier signale en interne | (présumé) | C3 |
+| 2025-04 | Début de l'audit interne sur des écritures suspectes | Berthier presse | B2 |
+| 2025-05 | Berthier signale en interne | Récit de Berthier dans la presse | C3 |
 | 2025-06 | Procédure interne TechnoVert | (présumé) | C3 |
-| 2025-09-15 | Licenciement Berthier | Presse RH | B2 |
-| 2025-10-12 | Création domaine verites-technovert.com | WHOIS historique | A1 |
-| 2025-10-18 | Création domaine info-finance-eu.com | WHOIS historique | A1 |
+| 2025-09-15 | Licenciement Berthier | Presse régionale | B2 |
+| 2025-10-12 | Création domaine verites-technovert.com | RDAP | A1 |
+| 2025-10-18 | Création domaine info-finance-eu.com | RDAP | A1 |
 | 2025-11-XX | Premiers posts blog | Wayback | A2 |
-| 2026-01-XX | Cluster X actif | archive.today | A2 |
+| 2025-10 et 11 | Cluster X actif | Captures datées | A2 |
 | 2026-03-03 | Vidéo deepfake publiée | yt-dlp capture | A1 |
 | 2026-03-XX | Trois fausses photos publiées | Captures | A1 |
 | 2026-05-16 | Mandat Legrand & Associés | Mandat | A1 |
 
-**Patterns évidents.** Création des domaines de désinformation **5-8 semaines après le licenciement** de Berthier. Vidéo deepfake **avant audience prud'homale**. Cohérence temporelle forte.
+**Patterns évidents.** Création des domaines de désinformation **4 à 5 semaines après le licenciement** de Berthier (27 et 33 jours). Vidéo deepfake **avant audience prud'homale**. La succession est nette, mais elle ne prouve pas la cause.
 
 ## 83.5 Graphe d'enquête
 
@@ -76,7 +76,7 @@ Les deux structures sont **complémentaires** et **indispensables** pour analyse
 
 **Outils.**
 
-- **Maltego** (Casefile pour offline).
+- **Maltego** (version gratuite limitée).
 - **Neo4j Community**.
 - **Gephi**.
 - **Obsidian** (avec plugin Graph View).
@@ -174,7 +174,7 @@ Certains **motifs** récurrents dans les graphes ont une signification :
 
 **Pour graphes.**
 
-- **Maltego** (commercial + Casefile gratuit) : standard professionnel OSINT.
+- **Maltego** (commercial, offre gratuite limitée) : standard professionnel OSINT.
 - **Gephi** (open source) : standard académique, algorithmes communautés.
 - **Neo4j Bloom** : pour graphes property locaux.
 - **yEd Graph Editor** : simple, exports clairs.
@@ -183,7 +183,7 @@ Certains **motifs** récurrents dans les graphes ont une signification :
 
 **Pour timelines.**
 
-- **Timeline Explorer (Eric Zimmerman)** : standard forensique gratuit.
+- **Timesketch** (Google, libre) : frises collaboratives, plutôt pour le forensique.
 - **Aeon Timeline** : commercial puissant pour multi-couches.
 - **TimelineJS (Knightlab)** : publication web gratuite.
 - **Plotly Python** : pour intégration scripted.
@@ -201,17 +201,19 @@ Certains **motifs** récurrents dans les graphes ont une signification :
 > **Graphe final.** ~280 nœuds (60 personnes, 25 sociétés, 35 comptes sociaux, 8 domaines, 12 contenus, 5 lieux, 15 événements, 120 mentions). Maltego export.
 >
 > **Communautés identifiées par algorithme.**
+>
 > 1. Cluster TechnoVert (Delaunay + dirigeants + employés).
 > 2. Cluster offshore (Delta + Verde + nominees).
 > 3. Cluster patrimoine (SCI Provence + villa Marrakech + appartements).
 > 4. Cluster désinformation (faux comptes + faux médias + contenus IA).
 > 5. Cluster lanceur d'alerte (Berthier + presse + cabinets soutien).
 >
-> **Timeline.** Sur 6 années (2019-2026), patterns temporels révélés :
+> **Timeline.** Sur 7 années (2019-2026), patterns temporels révélés :
+>
 > - 2019-2022 : structuration offshore (Delta, Verde) en parallèle des montées en responsabilité TechnoVert.
 > - 2025-04 à 2025-09 : escalade liée au signalement Berthier (audit interne, licenciement).
 > - 2025-10 à 2026-03 : déploiement campagne désinformation (création domaines, faux comptes, contenus IA).
-> - 2026-03 à 2026-05 : pic d'amplification (vidéo deepfake, mandat).
+> - 2026-03 à 2026-05 : pic d'amplification (vidéo deepfake), puis mandat donné au cabinet.
 >
 > Ces structures intégreront le rapport final en annexe.
 

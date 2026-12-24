@@ -20,7 +20,7 @@ Les LLMs sont matures pour plusieurs cas d'usage OSINT spécifiques. Ce chapitre
 **Méthode.**
 
 ```
-Prompt: 
+Prompt:
 Tu es un analyste OSINT. Voici un document. Extrais en tableau structuré :
 - Sociétés mentionnées (nom, juridiction si indiquée)
 - Personnes physiques (nom, fonction si indiquée)
@@ -63,12 +63,12 @@ Articles : [...]
 
 **Traduction.** LLMs équivalents ou supérieurs à Google Translate / DeepL pour la plupart des langues majeures. Particulièrement bons pour contexte culturel.
 
-**Transcription audio.** OpenAI Whisper (open source) reste référence. Multilingue, précis, gratuit en local.
+**Transcription audio.** OpenAI Whisper (open source) reste une référence, gratuite et utilisable hors ligne. Son défaut connu : il **invente** des phrases pendant les silences ou la musique. Réécoutez tout passage cité.
 
 **Méthode transcription.**
 
 ```bash
-whisper audio.mp3 --model large --language fr
+whisper audio.mp3 --model large-v3 --language fr
 ```
 
 
@@ -143,7 +143,7 @@ Pour chaque paire, donne un score de similarité (0-100) avec justification.
 ```
 
 
-**Limite.** L'IA peut hallucinations en stylométrie. Vérification par signaux objectifs (mots récurrents, longueur phrases).
+**Limite.** Le score est inventé : il n'a pas d'échelle, et la même question posée deux fois en donne deux. Vérification par signaux objectifs (mots récurrents, longueur phrases).
 
 ## 61.9 Aide au code et à l'automatisation
 

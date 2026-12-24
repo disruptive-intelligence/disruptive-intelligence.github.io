@@ -17,13 +17,13 @@ L'objectif pédagogique est triple : (1) montrer comment des épisodes apparemme
 
 ## 93.2 Rappel du mandat
 
-**Cabinet** Legrand & Associés, mandaté par TechnoVert SAS (Pierre Dubois, DG), dans le cadre d'une procédure interne post-audit. Saisine également du PNF en parallèle (dénonciation art. 40 CPP).
+**Cabinet** Legrand & Associés, conseil d'un actionnaire minoritaire (12 %) de TechnoVert SAS. Le client envisage une plainte auprès du Parquet national financier.
 
 **Périmètre.** Investigation OSINT sur Marc Delaunay (DAF de TechnoVert) et son entourage corporate proche, dans le cadre de 5 soupçons : détournement, blanchiment crypto, désinformation contre lanceur d'alerte Berthier, cluster faux comptes, vidéo deepfake.
 
 **Bornes.** Sources ouvertes exclusivement, OPSEC stricte, déontologie défensive, escalade vers expertise forensique et procédure judiciaire pour profondeur.
 
-**Durée.** 4 semaines.
+**Durée.** 6 semaines.
 
 ## 93.3 Architecture de l'enquête conduite
 
@@ -33,7 +33,7 @@ L'enquête s'est articulée en **5 volets** correspondant aux 5 IR formulées au
 
 **Volet 2 — Flux financiers visibles (IR2).** Indicateurs ouverts de transferts TechnoVert vers offshore.
 
-**Volet 3 — Patrimoine et cohérence (IR3).** Patrimoine visible de Delaunay et cohérence avec revenus déclarés.
+**Volet 3 — Patrimoine et cohérence (IR3).** Patrimoine visible de Delaunay et cohérence avec revenus estimés.
 
 **Volet 4 — Désinformation contre Berthier (IR4).** Cluster X, Telegram, faux médias, contenu IA.
 
@@ -49,15 +49,15 @@ L'enquête s'est articulée en **5 volets** correspondant aux 5 IR formulées au
 | Director unique Marc Delaunay | Companies Registry Malta | A1 |
 | Adresse domiciliation type registered agent | OpenCorporates | A1 |
 | Verde Holdings Chypre 01/2022 | Companies Registry CY | A1 |
-| UBO Marc Delaunay 100 % | Registre UBO CY (partiel) | A1 |
+| Actionnaire déclaré de Verde : Delta Consulting Ltd | Registre des sociétés CY | A1 |
 | Marina Constantinidou administratrice locale | Registre CY | A1 |
 | Cyprus Confidential mémo flux Delta → Verde | ICIJ leak | B2 |
-| Aucune sanction / PEP active | OpenSanctions | A1 |
-| Aucune déclaration française publiquement visible | Recherches FR | D3 |
+| Aucune sanction / PEP active | OpenSanctions | B2 |
+| Déclaration française de ces entités | Non vérifiable (secret fiscal) | — |
 
-**Conclusion.** **Probable** : Marc Delaunay détient et opère, depuis 2020, un dispositif de structures offshore (Delta Consulting et Verde Holdings) bénéficiant de flux dont l'origine plausible est TechnoVert SAS. **ACH résiduellement ouverte** sur l'hypothèse alternative « nominee pour tiers ». Hypothèse « pas de lien réel » réfutée par convergence des éléments.
+**Conclusion.** **Très probable** : Marc Delaunay contrôle depuis 2020 deux structures offshore (Delta Consulting et Verde Holdings). L'origine des fonds n'est pas établie. **ACH résiduellement ouverte** sur l'hypothèse alternative « nominee pour tiers ». L'hypothèse « aucun lien réel » est contredite par les registres.
 
-**Limites.** Registre UBO chypriote partiellement accessible. Comptes Verde non publiés. Flux financiers réels demandent expertise comptable judiciaire.
+**Limites.** Registres des bénéficiaires effectifs non consultés. Comptes Verde non publiés. Flux financiers réels demandent expertise comptable judiciaire.
 
 ## 93.5 Synthèse Volet 2 — Flux financiers visibles
 
@@ -65,13 +65,13 @@ L'enquête s'est articulée en **5 volets** correspondant aux 5 IR formulées au
 
 | Fait | Source | Cot. |
 |---|---|---|
-| Comptes TechnoVert publiés montrent ligne « prestations consulting externes » significative | Pappers / comptes consolidés | A1 |
-| Croissance de cette ligne 2020-2024 | Comptes consolidés | A1 |
-| Cohérence temporelle avec création Delta (03/2020) | Cross-référence | B2 |
+| Poste « autres achats et charges externes » en hausse chez TechnoVert | Comptes annuels déposés | A2 |
+| Part des prestations de conseil dans ce poste | Inconnue : les comptes déposés ne la détaillent pas | — |
+| Cohérence temporelle avec création Delta (03/2020) | Comparaison de dates | C3 |
 | Cyprus Confidential mentionne flux Delta → Verde | ICIJ leak | B2 |
-| Pas de bénéficiaire externe connu cohérent | Recherches | B2 |
+| Aucune trace publique d'une activité de conseil de Delta | Recherches | C3 |
 
-**Conclusion.** **Probable** : des flux financiers de TechnoVert vers Delta Consulting (cohérents avec la ligne « prestations consulting externes » dans les comptes consolidés) alimentent Delta puis Verde, dans un schéma compatible avec un détournement par double-fausse-facturation. **Démonstration formelle** demande accès aux factures Delta émises à TechnoVert (hors OSINT, requérable judiciairement).
+**Conclusion.** Le flux Delta → Verde est documenté. Un flux TechnoVert → Delta est **plausible, à peine plus probable que non** : le calendrier et l'absence d'activité connue de Delta vont dans ce sens, mais aucun document ne le montre. **Démonstration formelle** demande accès aux factures Delta émises à TechnoVert (hors OSINT, requérable judiciairement).
 
 ## 93.6 Synthèse Volet 3 — Patrimoine et cohérence
 
@@ -79,18 +79,18 @@ L'enquête s'est articulée en **5 volets** correspondant aux 5 IR formulées au
 
 | Fait | Source | Cot. |
 |---|---|---|
-| SCI La Provence Familiale, mas Goult (Vaucluse) | Pappers / cadastre | A1 |
-| Estimation mas : 1.5-2 M€ | Estimations locales | B2 |
+| SCI La Provence Familiale, mas Goult (Vaucluse) | Fichier DGFiP des parcelles, statuts de la SCI | A1 |
+| Estimation mas : 1,5-2,1 M€ | Ventes comparables (DVF) | B2 |
 | Villa Marrakech | Cyprus Confidential mention | B2 |
 | Appartements parisiens (SCI nominee) | Indices Pappers | C3 |
-| Compte Binance personnel | Stealer log Hudson Rock | B2 |
+| Compte Binance personnel | Hudson Rock | C3 |
 | Revenus DAF TechnoVert estimés 180-250 k€/an | Standards sectoriels | B2 |
 | Cumul revenus 2019-2025 (avant fiscalité) ~1.3-1.8 M€ | Estimation | B3 |
 | Patrimoine visible estimé 3-4 M€ | Cumul | B3 |
 
-**Conclusion.** **Probable** : le patrimoine visible de Delaunay (estimation 3-4 M€) est en **incohérence apparente** avec son cumul de revenus déclarés (1.3-1.8 M€ brut sur 7 ans, ramené après fiscalité et charges courantes à ~600-900 k€ disponibles à l'épargne). L'écart suggère soit (a) revenus complémentaires non déclarés, soit (b) acquisitions partiellement financées par des moyens non identifiés. Une expertise patrimoniale judiciaire serait nécessaire pour conclure.
+**Conclusion.** **Probable** : le patrimoine visible de Delaunay (estimation 3-4 M€) est en **incohérence apparente** avec l'épargne que permettent ses revenus estimés (environ 400 à 700 k€ sur 7 ans). L'écart peut venir d'emprunts, d'un héritage, des revenus du conjoint ou de moyens non identifiés. Une expertise patrimoniale judiciaire serait nécessaire pour conclure.
 
-**Hypothèses concurrentes.** Héritage familial substantiel, mariage favorable, gains exceptionnels (gain crypto, héritage récent) — toutes plausibles, aucune documentée par sources ouvertes.
+**Hypothèses concurrentes.** Emprunt, héritage, patrimoine du conjoint, gains exceptionnels : toutes plausibles, aucune vérifiable en source ouverte.
 
 ## 93.7 Synthèse Volet 4 — Désinformation contre Berthier
 
@@ -98,17 +98,17 @@ L'enquête s'est articulée en **5 volets** correspondant aux 5 IR formulées au
 
 | Fait | Source | Cot. |
 |---|---|---|
-| Cluster X : 8 comptes coordonnés | Analyse graphe + temporelle | A1 |
+| Cluster X : 8 comptes coordonnés | Analyse graphe + temporelle | B2 |
 | Cluster Telegram : 9 canaux amplifiant | Observation passive | A1 |
-| Domaine `verites-technovert.com` créé 12/10/2025 | WHOIS historique | A1 |
-| Domaine `info-finance-eu.com` créé 18/10/2025 | WHOIS historique | A1 |
-| GA partagé entre les deux domaines | DNSlytics | A1 |
+| Domaine `verites-technovert.com` créé 12/10/2025 | RDAP | A1 |
+| Domaine `info-finance-eu.com` créé 18/10/2025 | RDAP | A1 |
+| GA partagé entre les deux domaines | Code source des deux pages | A1 |
 | Création concentrée après licenciement Berthier (15/09/2025) | Cross-références | A1 |
 | Cohérence narrative entre les supports | Lecture humaine | B2 |
-| Existence de prestataire potentiel (canal Telegram « social media boost ») | Observation passive | B2 |
+| Existence de prestataire potentiel (canal Telegram « social media boost ») | Observation passive | C3 |
 | Lien direct avec Delaunay non démontré | (négatif) | — |
 
-**Conclusion.** **Très probable** : une **campagne de désinformation coordonnée** vise Antoine Berthier, articulée sur 8 comptes X, 9 canaux Telegram, 2 faux médias, contenus IA, avec démarrage chronologiquement consécutif à son licenciement et pic d'amplification avant l'audience prud'homale. **Probable** : cohérence d'intérêt avec Delaunay (cible de l'alerte Berthier), suggérant attribution à Delaunay ou son entourage comme commanditaire le plus plausible. **Démonstration directe** non disponible en OSINT.
+**Conclusion.** **Très probable** : une **campagne de désinformation coordonnée** vise Antoine Berthier, articulée sur 8 comptes X, 9 canaux Telegram, 2 faux médias, contenus IA, avec démarrage chronologiquement consécutif à son licenciement et pic d'amplification avant l'audience prud'homale. **Non déterminable** : l'identité du commanditaire. L'intérêt de Delaunay est réel, mais il ne suffit pas à désigner Delaunay ou son entourage comme commanditaire le plus plausible. **Démonstration directe** non disponible en OSINT.
 
 ## 93.8 Synthèse Volet 5 — Contenus IA
 
@@ -117,14 +117,14 @@ L'enquête s'est articulée en **5 volets** correspondant aux 5 IR formulées au
 | Fait | Source | Cot. |
 |---|---|---|
 | 3 fausses photographies « Berthier en soirée privée » | Captures + recherche inversée | A1 |
-| Faces swappés sur backgrounds Unsplash / Pexels | Recherche inversée + ELA | A1 |
+| Faces swappés sur backgrounds Unsplash / Pexels | Originaux retrouvés | A1 |
 | Vidéo deepfake « Berthier confessant » | yt-dlp capture | A1 |
-| Detection IA convergente Sensity 89 %, FakeCatcher 92 % | Outils techniques | A1 |
-| Voice cloning detecté Resemble 76 % | Audio analysis | A1 |
-| Incompatibilité avec déclarations publiques Berthier | Presse régionale | A1 |
+| Vidéo d'origine de 2024 retrouvée, même image, autre discours | Chaîne YouTube de TechnoVert | A1 |
+| Voice cloning probable | Écoute comparée, détecteur en appoint | C3 |
+| Incompatibilité avec déclarations publiques Berthier | Presse régionale | B1 |
 | Pic publication avant audience prud'homale | Chronologie | A1 |
 
-**Conclusion.** **Très probable** : les trois fausses photographies et la vidéo deepfake de Berthier sont des **contenus synthétiques fabriqués**, dans le cadre d'une campagne de discrédit. La cohérence avec le calendrier procédural (avant audience) renforce l'intentionnalité.
+**Conclusion.** **Presque certain** : les trois fausses photographies et la vidéo deepfake de Berthier sont des **contenus synthétiques fabriqués**, dans le cadre d'une campagne de discrédit. La cohérence avec le calendrier procédural (avant audience) suggère une intention, sans désigner d'auteur.
 
 **Recommandation.** Expertise judiciaire complémentaire (expert numérique inscrit) pour validation officielle. Le rapport OSINT fournit le substrat technique.
 
@@ -132,29 +132,29 @@ L'enquête s'est articulée en **5 volets** correspondant aux 5 IR formulées au
 
 Les **cinq volets convergent** :
 
-- **Architecture économique** : montage offshore Delta-Verde sous contrôle Delaunay, vraisemblablement alimenté par TechnoVert via fausses factures de consulting.
-- **Manifestation patrimoniale** : patrimoine visible de Delaunay en incohérence avec revenus déclarés, cohérent avec bénéfice du montage.
-- **Réaction au signalement** : Berthier a déclenché audit interne en avril 2025, signalé en mai, licencié en septembre 2025.
+- **Architecture économique** : montage offshore Delta-Verde sous contrôle Delaunay, dont l'alimentation par TechnoVert reste une hypothèse.
+- **Manifestation patrimoniale** : patrimoine visible supérieur à l'épargne estimée, explications licites non exclues.
+- **Réaction au signalement** : audit interne en avril 2025, signalement de Berthier en mai, licenciement en septembre.
 - **Campagne défensive** : à partir d'octobre 2025, déploiement coordonné d'une campagne de désinformation et de discrédit contre Berthier, intensifiée avant l'audience prud'homale.
 - **Sophistication** : usage d'IA générative (deepfakes, faces swap, voice cloning), infrastructure technique mature, possible prestataire externe.
 
-**Cohérence d'ensemble : élevée.** Tous les éléments forment un **dispositif** cohérent ayant pour finalité (a) détournement, (b) protection du dispositif via discrédit du lanceur d'alerte.
+**Lecture d'ensemble.** Les éléments sont compatibles avec un dispositif de sortie de fonds et une campagne destinée à discréditer celui qui l'a signalé. **Une histoire cohérente n'est pas une histoire vraie** : chaque maillon garde sa propre probabilité, et la chaîne entière est moins probable que son maillon le plus faible.
 
-**Niveau de confiance global : probable** sur l'architecture d'ensemble, **élevé** sur les éléments factuels individuels, **modéré** sur l'attribution explicite de la campagne de désinformation à Delaunay comme commanditaire direct.
+**Probabilités.** Contrôle de Delta et de Verde : très probable. Alimentation par TechnoVert : à peine plus probable que non. Fabrication des images et de la vidéo : presque certaine. Commanditaire de la campagne : non déterminable. **Confiance globale dans le dossier : modérée.**
 
 ## 93.10 Recommandations actionnables
 
 **Immédiat (sous 7 jours).**
 
 - Préservation des pièces (intégrité maintenue, archive 3-2-1 chiffrée).
-- Transmission de la note courte au PNF pour suite procédure pénale.
-- Transmission au conseil de Berthier pour soutien à la procédure prud'homale.
+- Remise au cabinet, qui décide avec son client d'une plainte auprès du PNF.
+- **Pas** de transmission à Berthier ni à son avocat par l'analyste. Si le client veut l'aider, c'est son avocat qui organise l'échange.
 
 **Court terme (1 mois).**
 
-- Mandater expertise comptable forensique sur les comptes consolidés TechnoVert (2020-2025).
+- Demander en justice une expertise de gestion ou une mesure d'instruction (art. 145 du code de procédure civile) : un actionnaire minoritaire y a accès, et elle seule ouvrira les factures.
 - Mandater expertise numérique sur les contenus IA identifiés (vidéo deepfake, fausses photos).
-- Sollicitation par le PNF d'entraide judiciaire avec autorités maltaises et chypriotes.
+- Si une enquête est ouverte, demande d'entraide par le parquet avec autorités maltaises et chypriotes.
 
 **Moyen terme (3 mois).**
 
@@ -174,9 +174,9 @@ Les **cinq volets convergent** :
 
 **Crypto.** Triage limité, expertise dédiée requise.
 
-**Sources opaques.** Stealer logs et leaks ICIJ utilisés comme orientations, non comme preuves directes pour usage judiciaire (l'expertise certifie).
+**Sources opaques.** La fuite publiée par l'ICIJ et le signalement de Hudson Rock orientent la recherche. Ils ne sont pas présentés comme preuves.
 
-**Temporalité.** Enquête conduite en 4 semaines. Approfondissement à 3-6 mois pourrait révéler éléments supplémentaires.
+**Temporalité.** Enquête conduite en 6 semaines. Approfondissement à 3-6 mois pourrait révéler éléments supplémentaires.
 
 ## 93.12 Le rapport délivré
 
@@ -188,11 +188,11 @@ Le **rapport MIRAGE** finalisé fait :
 - Signature électronique PAdES-LT, horodatage qualifié.
 - Classification TLP:AMBER+STRICT.
 
-Transmis au cabinet Legrand & Associés et, en copie, au PNF dans le cadre de la dénonciation art. 40.
+Transmis au seul cabinet Legrand & Associés, qui le joindra ou non à une plainte.
 
 > **MIRAGE — Épisode 20 : Rapport final intégré**
 >
-> Le rapport MIRAGE clôt formellement l'enquête de 4 semaines. Il documente un dispositif probable de détournement via structures offshore, accompagné d'une campagne de désinformation sophistiquée contre le lanceur d'alerte. Il fournit le substrat factuel et méthodologique au cabinet et au PNF pour les actions ultérieures (audits forensiques, expertise numérique, entraide judiciaire internationale).
+> Le rapport MIRAGE clôt formellement l'enquête de 6 semaines. Il documente deux structures offshore contrôlées par Delaunay, une origine des fonds non établie, et une campagne de désinformation contre le lanceur d'alerte dont le commanditaire reste inconnu. Il fournit le substrat factuel et méthodologique au cabinet pour les actions ultérieures (audits forensiques, expertise numérique, entraide judiciaire internationale).
 >
 > Le rapport ne « prouve » pas un délit ; il **documente** un faisceau cohérent que la procédure judiciaire confirmera ou non. C'est exactement le rôle de l'OSINT : produire le matériau structuré sur lequel les autorités compétentes prennent des décisions qualifiantes.
 

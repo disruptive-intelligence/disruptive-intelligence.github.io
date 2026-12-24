@@ -57,9 +57,9 @@ Parcours :
 Formation : X-Ponts, promo 1999
 
 == Identifiants numériques ==
-Email pro : m.delaunay@technovert.fr [confirmé, A1]
+Email pro : m.delaunay@technovert.fr [fourni par le client, format confirmé, B1]
 Email perso suspecté : marc.delaunay76@gmail.com [hypothèse, à confirmer]
-LinkedIn : /in/marc-delaunay-08394 [confirmé, A1]
+LinkedIn : /in/marc-delaunay-08394 [profil confirmé ; contenu auto-déclaré, B2]
 Twitter : @mdelaunay76 [hypothèse forte, B2]
 Instagram : mdelaunay76 [hypothèse forte, B2]
 
@@ -67,7 +67,7 @@ Instagram : mdelaunay76 [hypothèse forte, B2]
 - Société TechnoVert SAS [employeur]
 - Société Delta Consulting Ltd (Malte) [administrateur déclaré]
 - Société Verde Holdings (Chypre) [à confirmer]
-- SCI La Provence Familiale [administrateur via épouse]
+- SCI La Provence Familiale [cogérant avec son épouse]
 
 == Indicateurs financiers visibles ==
 - Salaire estimé TechnoVert : 180-250 k€/an
@@ -123,17 +123,17 @@ Tableau maître à maintenir en continu.
 La timeline est **chronologique**. Elle peut être tenue en :
 
 - Tableau (date / événement / source / cotation).
-- Outil dédié : **Timeline Explorer** (gratuit Eric Zimmerman), **Aeon Timeline** (payant, puissant), **Timegraphics**.
+- Outil dédié : **TimelineJS** (gratuit, publication web), un tableur trié par date, **Aeon Timeline** (payant, puissant), **Timegraphics**.
 - Graphe temporel (avec Maltego, Linkurious).
 
 **Exemple MIRAGE — timeline partielle.**
 
 | Date | Événement | Source | Cot. |
 |---|---|---|---|
-| 2002 | Diplôme X-Ponts | LinkedIn | A1 |
+| 1999 | Diplôme X-Ponts | LinkedIn (auto-déclaré) | B2 |
 | 2019-06 | Embauche TechnoVert comme DAF | Communiqué TechnoVert | A1 |
 | 2020-03 | Création Delta Consulting Ltd (Malte) | Companies Registry MT | A1 |
-| 2021-09 | Premier contrat consulting TechnoVert→Delta | BODACC indirect | C3 |
+| 2021-09 | Premier contrat consulting TechnoVert→Delta | Déduit d'une fuite publiée | C3 |
 | 2022-01 | Création Verde Holdings (Chypre) | Companies Registry CY | A1 |
 | 2025-04 | Audit interne TechnoVert signal écritures | Antoine Berthier interview | B2 |
 | 2025-09-15 | Licenciement Antoine Berthier | Source RH (presse) | B2 |
@@ -156,7 +156,7 @@ Le graphe représente visuellement les **entités** (nœuds) et les **relations*
 - **Gephi** : open source, puissant pour analyses statistiques de réseau.
 - **Neo4j** + interface (Bloom) : pour analystes techniques, base graph robuste.
 - **draw.io / yEd / Lucidchart** : pour graphes manuels, simples.
-- **Maltego Casefile** : version offline, pas de transforms automatiques mais OK pour usage souverain.
+- **Maltego** (offre gratuite limitée) : utile pour apprendre les transformations. L'ancien Casefile, purement manuel, n'est plus un produit séparé.
 
 **Niveaux de graphe.**
 
@@ -187,15 +187,17 @@ Cœur de la méthode ACH (Ch.79). Tableau qui croise **hypothèses concurrentes*
 
 **Exemple sur MIRAGE IR1 (Delaunay détient-il des sociétés offshore non déclarées ?).**
 
-| Élément | H1 : Detient personnellement | H2 : Nominee contrôlé par tiers | H3 : Aucun lien |
+| Élément | H1 : Détient personnellement | H2 : Nominee contrôlé par tiers | H3 : Aucun lien |
 |---|---|---|---|
 | Admin déclaré Delta Consulting | C | C | I |
-| Email pro dans WHOIS verites-technovert.com | C | I | I |
-| Pas de mention Delta dans déclaration fiscale FR | C (non-déclaration) | C (s'il est nominee, peut ne pas déclarer) | C (rien à déclarer) |
+| Email pro dans le WHOIS historique de delta-consulting.eu | C | C | I |
+| Prestations de Delta Consulting introuvables publiquement | C | C | N |
 | Flux TechnoVert → Delta Consulting | C | C | I |
 | Délivrance pouvoir signature Verde Holdings | C | C | I |
 
 L'hypothèse **la moins infirmée** est retenue. H3 (« aucun lien ») est multiplement incompatible → réfutée. H1 et H2 restent ouvertes. La distinction H1 vs H2 demande approfondissement (Delaunay est-il bénéficiaire effectif réel, ou intermédiaire ?).
+
+**Un élément à ne pas mettre dans la matrice : « rien dans sa déclaration fiscale française ».** Les déclarations de revenus sont couvertes par le secret fiscal. Vous ne pouvez pas les consulter, donc vous ne pouvez rien déduire de leur contenu. Inscrivez-le plutôt en **question à faire vérifier** par l'autorité compétente.
 
 ## 17.9 Vault Obsidian comme intégrateur
 

@@ -62,9 +62,9 @@ Ce chapitre présente les bases. Pour approfondir (attribution étatique, threat
 
 - **MITRE ATT&CK Groups**.
 - **MISP Galaxy**.
-- **ThaiCERT APT groups**.
+- **Threat Group Cards** (ETDA, Thaïlande) et **Malpedia** (Fraunhofer).
 - **CrowdStrike adversary list**.
-- **Mandiant APT reports**.
+- **Rapports de Google Threat Intelligence** (ex-Mandiant).
 
 **Précaution attribution.** Attribution à un groupe nommé suppose éléments solides. OSINT permet hypothèse, pas attribution définitive sans corroboration.
 
@@ -78,12 +78,12 @@ Ce chapitre présente les bases. Pour approfondir (attribution étatique, threat
 
 **Commercial.**
 
-- Recorded Future, Mandiant Advantage, CrowdStrike Falcon X, Flashpoint.
+- Recorded Future, Google Threat Intelligence, CrowdStrike Counter Adversary Operations, Flashpoint.
 - Coûts élevés (50 k€-500 k€/an).
 
 ## 74.7 Sources publiques CTI
 
-- **abuse.ch** : malware tracker (URLhaus, MalwareBazaar, ThreatFox, FeodoTracker, SSLBL).
+- **abuse.ch** : suivi de malwares (URLhaus, MalwareBazaar, ThreatFox, YARAify), gratuit avec un compte.
 - **AlienVault OTX**.
 - **MISP communities**.
 - **CISA alerts** (US).
@@ -152,24 +152,25 @@ Pour caractériser une campagne d'attaque observée :
 
 **Iran.**
 
-- **APT35 (Charming Kitten)** : journalistes, dissidents.
+- **APT35 / APT42 (Charming Kitten)** : journalistes, dissidents.
 - **APT34 (OilRig)** : industrie pétrolière.
 - **MuddyWater** : opérations diversifiées.
 
 **Corée du Nord.**
 
-- **Lazarus Group** : monétaire, ransomware, hacks crypto.
-- **APT38** : finance.
+- **Lazarus Group** : nom générique, vols de crypto-actifs et espionnage.
+- **APT38 / TraderTraitor** : banques puis plateformes crypto (Bybit, 2025).
 - **Kimsuky** : espionnage.
 
 **Cybercriminels.**
 
-- **LockBit** (ransomware, opération en cours après tentative démantèlement 2024).
-- **BlackCat / ALPHV** (ransomware).
-- **Conti** (dissous 2022, mais successeurs : Royal, Akira, etc.).
+- **Qilin, Akira, Play** : rançongiciels parmi les plus actifs en 2026.
+- **LockBit** : démantelé en février 2024, revenu avec une version 5.0 en 2025.
+- **Lignée Conti** : dissous en 2022 ; Royal, devenu BlackSuit, a été démantelé en juillet 2025. ALPHV/BlackCat a disparu en mars 2024.
+- **Scattered LAPSUS$ Hunters** : collectif anglophone, ingénierie sociale par téléphone et vol de données dans le cloud.
 - **FIN groups** : cybercrime financier.
 
-**Sources de référence.** MITRE ATT&CK Groups, MISP Galaxy, ThaiCERT APT, CrowdStrike adversary list, Mandiant APT reports, Microsoft Threat Intelligence reports.
+**Sources de référence.** MITRE ATT&CK Groups, MISP Galaxy, Threat Group Cards (ETDA), CrowdStrike, Google Threat Intelligence, Microsoft Threat Intelligence reports.
 
 ## 74.14 Frameworks d'analyse
 
@@ -179,7 +180,7 @@ Pour caractériser une campagne d'attaque observée :
 
 **MITRE ATT&CK.** Le plus utilisé en 2026. Catalogue exhaustif TTPs adverses, par technique, par groupe, par plateforme. Mises à jour régulières.
 
-**Unified Kill Chain (Pols, 2017).** Synthèse Diamond + Kill Chain + MITRE.
+**Unified Kill Chain (Pols, 2017).** Dix-huit phases, qui prolongent la Kill Chain avec les tactiques d'ATT&CK. Pour l'usage détaillé, voir [CTI — les fondamentaux](../../../cti/cti-les-fondamentaux/index.md).
 
 **Pyramid of Pain (Bianco, 2013).** Hiérarchie des IOCs par difficulté pour l'adversaire (hashs faciles à changer, TTPs très difficiles).
 

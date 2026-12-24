@@ -18,33 +18,34 @@ up:
 
 **Sociétés.**
 
-- **Pappers** (pappers.fr) : standard, agrège tout (RNE, RBE, BODACC, INPI). Freemium.
-- **Infogreffe** : registre officiel des greffes.
-- **RNE** (Registre National des Entreprises, post-2023, unifiant RCS, RM, etc.).
-- **RBE** (Registre Bénéficiaires Effectifs) via INPI (accès partiel).
+- **Annuaire des entreprises** (annuaire-entreprises.data.gouv.fr) : service de l'État, gratuit, sans compte. Le premier réflexe.
+- **Pappers** (pappers.fr) : standard, agrège RNE, BODACC, comptes et actes. Freemium.
+- **Infogreffe** : service des greffes des tribunaux de commerce (actes payants).
+- **RNE** (data.inpi.fr) : statuts, actes et comptes gratuits. Depuis août 2025, un dirigeant peut faire masquer son adresse personnelle.
+- **RBE** (Registre Bénéficiaires Effectifs) : fermé au public depuis juillet 2024, sur demande avec intérêt légitime.
 - **BODACC** (bodacc.fr) : annonces légales.
 - **societe.com**, **manageo.fr**, **verif.com** : agrégateurs gratuits.
 
 **Patrimoine immobilier.**
 
-- **Cadastre.gouv.fr** : visualisation parcelles (pas accès direct propriétaire).
-- **DVF (Demandes de Valeurs Foncières)** sur data.gouv.fr : transactions immobilières historiques 2014+.
+- **Cadastre.gouv.fr** : visualisation parcelles, sans le nom du propriétaire. Fichier DGFiP des **personnes morales** en données ouvertes. Pour une personne physique : relevé de propriété en mairie, au cas par cas.
+- **DVF (Demandes de Valeurs Foncières)** sur data.gouv.fr : transactions immobilières historiques sur cinq ans glissants.
 - **Géoportail** (IGN) : cartographie complète France.
-- SCI propriétaires : via Pappers (dirigeants + UBO révèlent).
+- SCI propriétaires : par les mandats du dirigeant, puis le fichier des personnes morales.
 - Notaires : annonces ventes immobilières publiques.
 
 **Justice et contentieux.**
 
 - **Légifrance** (legifrance.gouv.fr) : jurisprudence officielle, lois, codes.
 - **Doctrine.fr** : jurisprudence enrichie (payant institutionnel).
-- **JuriCA** : Cour de cassation.
-- **Conseil d'État** : décisions administratives.
+- **Judilibre** (courdecassation.fr) : décisions judiciaires pseudonymisées, dont les cours d'appel et, peu à peu, les tribunaux.
+- **Conseil d'État** et **opendata.justice-administrative.fr** : décisions administratives.
 
 **PEP et transparence.**
 
-- **HATVP** (declaration.hatvp.fr) : Haute Autorité Transparence Vie Publique. Déclarations d'intérêts élus, hauts fonctionnaires.
-- **declaration.deputes.fr** : déclarations députés.
-- **Quintetto** : agrégateur transparence parlementaire (associatif).
+- **HATVP** (hatvp.fr) : Haute Autorité Transparence Vie Publique. Déclarations d'intérêts et de patrimoine, et **répertoire des représentants d'intérêts** (lobbying).
+- **Déclarations de patrimoine des parlementaires** : consultables en préfecture, sans copie ni publication permise.
+- **data.assemblee-nationale.fr** et **data.senat.fr** : votes, amendements, questions. NosDéputés.fr sert surtout pour les législatures passées.
 
 **Marchés publics.**
 
@@ -83,7 +84,7 @@ up:
 
 **Sociétés.**
 
-- **Companies House** (gov.uk/government/organisations/companies-house) : standard mondial, **gratuit**, complet. UBO public depuis 2016 (PSC register).
+- **Companies House** (gov.uk/government/organisations/companies-house) : **gratuit** et complet, bénéficiaires effectifs compris (PSC). Identité des dirigeants vérifiée progressivement depuis novembre 2025.
 - **GOV.UK companies search**.
 - API gratuite mature.
 
@@ -95,7 +96,7 @@ up:
 
 **Sanctions.**
 
-- **OFSI** (HM Treasury) : sanctions consolidées UK post-Brexit.
+- **UK Sanctions List** (FCDO) : liste unique depuis le 28 janvier 2026. L'ancienne liste consolidée de l'OFSI n'est plus tenue.
 
 **Patrimoine.**
 
@@ -122,7 +123,7 @@ up:
 
 - **Delaware Department of State** : juridiction préférée pour incorporation (corp.delaware.gov).
 - **California Secretary of State**, **New York Department of State**, **Texas, Nevada, Florida** : portails dédiés par état.
-- **Corporate Transparency Act** (2024) : registre UBO fédéral en cours de déploiement (ralenti par contentieux, statut évolutif 2025-2026).
+- **Corporate Transparency Act** : depuis mars 2025, les sociétés américaines en sont exemptées. Aucun registre fédéral utile des bénéficiaires effectifs.
 
 **Sociétés cotées.**
 
@@ -138,7 +139,7 @@ up:
 **Sanctions.**
 
 - **OFAC SDN List** (sanctionssearch.ofac.treas.gov).
-- **BIS Entity List** (Bureau of Industry and Security).
+- **BIS Entity List** (contrôle des exportations, Ch.71).
 
 **Patrimoine immobilier.**
 

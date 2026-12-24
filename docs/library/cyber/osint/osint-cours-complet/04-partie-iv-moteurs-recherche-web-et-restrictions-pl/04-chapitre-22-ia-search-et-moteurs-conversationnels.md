@@ -35,17 +35,17 @@ Pour l'analyste OSINT, ils sont à la fois utiles et dangereux. Utiles parce qu'
 
 ## 22.3 Phind
 
-**Phind** (phind.com) est orienté développeurs (code, doc technique) mais utile pour OSINT technique.
+**Phind** a fermé en janvier 2026. Pour la documentation technique, les assistants généralistes avec recherche web (22.5) ont pris le relais.
 
 **Cas d'usage OSINT.**
 
-- Comprendre une technologie inconnue.
-- Trouver de la documentation sur un outil.
+- Comprendre une technologie inconnue rencontrée sur un site.
+- Trouver la documentation **officielle** d'un outil, puis la lire.
 - Synthèse d'articles techniques.
 
 ## 22.4 You.com et Brave AI
 
-**You.com** propose plusieurs modes (default, smart, research). Intégration multimodale (image, code).
+**You.com** s'est tourné vers les entreprises et les développeurs (API de recherche pour agents).
 
 **Brave AI Summaries** intègre des résumés AI dans les résultats Brave Search.
 
@@ -53,7 +53,7 @@ Pour l'analyste OSINT, ils sont à la fois utiles et dangereux. Utiles parce qu'
 
 Les grands LLMs proposent désormais des modes search intégrés.
 
-**ChatGPT (OpenAI).** Browse with Bing intégré, mode search dédié.
+**ChatGPT (OpenAI).** Recherche web intégrée et mode de recherche approfondie.
 
 **Claude (Anthropic).** Web search intégré dans claude.ai (selon plan).
 

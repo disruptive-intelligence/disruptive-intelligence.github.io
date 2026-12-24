@@ -9,15 +9,15 @@ up:
   - index.md
 ---
 
-## 54.1 La grammaire des défauts
+## 54.1 Des défauts qui s'effacent
 
-Au-delà des outils techniques, l'analyste expérimenté apprend à reconnaître les **signaux faibles de manipulation** : petites incohérences que les générateurs IA produisent encore en 2026, faute de modèles parfaits.
+Au-delà des outils techniques, l'analyste expérimenté apprend à reconnaître les **signaux faibles de manipulation** : petites incohérences laissées par les générateurs. **Lisez ce chapitre comme un historique autant que comme une méthode** : la plupart des défauts classiques (mains, dents, texte) ont disparu des meilleurs générateurs de 2026. En trouver un est utile. Ne pas en trouver ne dit rien.
 
 Ces signaux ne sont pas définitifs (un faux haut de gamme peut être propre, une vraie photo peut avoir des artefacts), mais ils orientent.
 
 ## 54.2 Mains et doigts
 
-**Le piège classique des modèles d'image IA**. Mains avec 4 ou 6 doigts, doigts fusionnés, articulations impossibles, longueurs incohérentes. Diffusion models progressent (DALL-E 3, Midjourney v6, Flux), mais les défauts subsistent fréquemment.
+**Le piège classique de 2022-2024.** Mains à 4 ou 6 doigts, doigts fusionnés, articulations impossibles. Les générateurs récents l'ont presque corrigé ; il subsiste dans les foules et les gestes complexes.
 
 **Réflexe.** Toujours examiner les mains attentivement.
 
@@ -61,9 +61,9 @@ Ces signaux ne sont pas définitifs (un faux haut de gamme peut être propre, un
 
 ## 54.9 Texte dans l'image
 
-**Texte illisible ou défectueux.** Les diffusion models ont longtemps eu du mal avec le texte. Même en 2026, du texte fin (étiquettes, panneaux) reste souvent défectueux.
+**Texte illisible ou défectueux.** Longtemps un signe sûr. Les générateurs de 2025-2026 écrivent désormais des affiches, des factures et des captures d'écran impeccables.
 
-**Réflexe.** Zoomer sur tout texte visible. Lisible et correct = signal de vrai. Défectueux = signal de faux.
+**Réflexe.** Zoomez sur tout texte visible, et vérifiez son **contenu** plutôt que sa netteté : l'enseigne existe-t-elle à cet endroit, la plaque a-t-elle le bon format, la langue est-elle la bonne ? Un texte lisible n'est **pas** un signe d'authenticité.
 
 ## 54.10 Compression et artefacts
 
@@ -82,7 +82,7 @@ Ces signaux ne sont pas définitifs (un faux haut de gamme peut être propre, un
 
 **Synchronisation labiale.** Pas parfaite (lèvres et son décalés).
 
-**Micro-mouvements physiologiques.** Intel FakeCatcher analyse rougissement, pulsations qui sont mal reproduites par face swap.
+**Signaux physiologiques.** Des travaux cherchaient le pouls dans la couleur de la peau. En 2025, une équipe allemande a montré que des deepfakes récents reproduisent le rythme cardiaque de la vidéo source : ce signal n'est plus discriminant.
 
 ## 54.12 Signaux dans voix synthétiques
 
@@ -115,11 +115,12 @@ Ces signaux ne sont pas définitifs (un faux haut de gamme peut être propre, un
 Pour tout contenu suspect :
 
 1. **Vue d'ensemble** : impression globale.
-2. **Zoom sur visages** : mains, yeux, dents, oreilles, cheveux.
+2. **Zoom sur les personnes** : visage, cheveux, mains, bijoux.
 3. **Zoom sur arrière-plan** : géométrie, textes.
 4. **Zoom sur ombres et reflets**.
 5. **Examen frame par frame** (vidéo).
-6. **Outils techniques** (ELA, AI detection).
+6. **Question de fond** : la scène est-elle possible ? Lieu, date, météo, vêtements, personnes présentes.
+7. **Outils** en dernier (provenance, filigrane, classifieurs).
 
 ## 54.15 Limites
 

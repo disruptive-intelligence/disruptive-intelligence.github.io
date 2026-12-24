@@ -23,13 +23,13 @@ up:
 - Date de naissance : [date / "déduit, à confirmer"]
 - Email perso : [...] (cotation)
 - Téléphone : [...] (cotation)
-- Identifiants officiels : [SIREN dirigeant, etc.]
+- Identifiants officiels : [numéro de dossier au registre, mandats]
 
 ## Identité civile
 - Citoyenneté : [...]
 - État civil : [...]
-- Adresse résidentielle : [...] (cotation)
-- Famille proche : [conjoint, enfants — avec déontologie]
+- Adresse résidentielle : [commune seulement, sauf nécessité du mandat]
+- Famille proche : [seulement si le mandat l'exige ; jamais les enfants]
 
 ## Parcours professionnel
 - [Année] : [poste/société] — [source, cotation]

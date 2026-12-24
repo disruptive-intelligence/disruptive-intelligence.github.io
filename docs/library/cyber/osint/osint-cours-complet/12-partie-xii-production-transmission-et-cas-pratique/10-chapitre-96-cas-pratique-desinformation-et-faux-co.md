@@ -31,7 +31,7 @@ Un acteur économique majeur subit une vague d'allégations soudaines sur les r�
 
 **Heatmap d'activité.** Les 47 comptes X publient leur premier message dans une fenêtre de 8 heures, sur 3 jours consécutifs.
 
-**Pattern remarquable.** Création de 23 comptes parmi les 47 dans la même semaine (4-10 mai 2026), tous il y a 6-8 mois avant le pic d'activité.
+**Pattern remarquable.** Création de 23 comptes parmi les 47 dans la même semaine (4-10 mai 2025), restés dormants environ neuf mois avant le pic d'activité de février 2026.
 
 **Conclusion.** Coordination temporelle très forte. Probabilité d'organique : quasi-nulle.
 
@@ -39,7 +39,7 @@ Un acteur économique majeur subit une vague d'allégations soudaines sur les r�
 
 **Photos profil.** Pour les 47 comptes :
 
-- 38 photos identifiées comme **IA-generated** (Hive Moderation > 70 %).
+- 38 photos identifiées comme **générées par IA** (géométrie du visage identique d'une photo à l'autre).
 - 6 photos volées de banques d'images.
 - 3 photos non analysables (résolution basse).
 
@@ -61,7 +61,7 @@ Un acteur économique majeur subit une vague d'allégations soudaines sur les r�
 
 **Stylométrie comparative.** Plusieurs comptes partagent des tournures spécifiques suggérant rédaction commune ou LLM.
 
-**Test LLM-generated.** GPTZero sur 30 posts longs : 24/30 « likely AI-generated ». Originality : équivalent.
+**Détecteurs de texte IA.** Non utilisés : ils ne sont pas fiables sur des messages courts. La preuve est ailleurs : phrases identiques, et trois messages où subsiste un reste de consigne (« Voici une version plus percutante : »).
 
 **Conclusion.** Contenu probablement généré par LLM, distribué entre comptes.
 
@@ -83,7 +83,7 @@ Un acteur économique majeur subit une vague d'allégations soudaines sur les r�
 
 ## 96.7 Étape 6 — Infrastructure technique
 
-**Domaines.** WHOIS sur les 3 blogs :
+**Domaines.** RDAP sur les 3 blogs :
 
 - `exposing-X.com` : créé 8 février 2026, registrar Namecheap, masqué RGPD.
 - `X-truth.eu` : créé 11 février 2026, registrar OVH, contact email Proton.
@@ -91,7 +91,7 @@ Un acteur économique majeur subit une vague d'allégations soudaines sur les r�
 
 **Cohérence temporelle.** Créations sur 6 jours.
 
-**Hébergement.** Tous derrière Cloudflare.
+**Hébergement.** Tous derrière Cloudflare, ce qui ne prouve rien : une grande partie du web y est.
 
 **Trackers.** Recherche Google Analytics commun entre les 3 sites : oui, GA Property partagé. Pivot critique.
 
@@ -104,16 +104,16 @@ Un acteur économique majeur subit une vague d'allégations soudaines sur les r�
 | H | Description | Soutien |
 |---|---|---|
 | H1 | Concurrent commanditant campagne | Cohérent intérêt commercial |
-| H2 | Activisme authentique avec amplification artificielle | Inco. avec IA-generated content |
-| H3 | Acteur étatique étranger | Cohérence avec patterns Doppelgänger |
+| H2 | Activisme authentique avec amplification artificielle | Affaibli par les comptes fabriqués, pas exclu |
+| H3 | Acteur étatique étranger | Aucun indice propre, à garder ouverte |
 | H4 | Officine privée (mercenaires désinformation) | Compatible |
 
 **Indicateurs supplémentaires.**
 
-- Aucun élément linguistique typique d'opération étatique (pas de signature russe/chinoise typique).
+- Pas d'infrastructure ni de narratif déjà rattachés publiquement à un État.
 - Cohérence avec opération orientée business (concurrent ou officine).
 
-**Conclusion ACH.** **Probable** : opération coordonnée par acteur commercial ou officine de désinformation à louer (H1 ou H4). H3 résiduellement possible mais moins soutenue. H2 réfutée.
+**Conclusion ACH.** **Probable** : opération coordonnée par acteur commercial ou officine de désinformation à louer (H1 ou H4). H3 résiduellement possible mais moins soutenue. H2 affaiblie : un groupe militant peut aussi acheter de l'amplification. La demande de fond (qui a payé ?) reste **non déterminable**.
 
 ## 96.9 Étape 8 — Production
 
@@ -132,7 +132,7 @@ Un acteur économique majeur subit une vague d'allégations soudaines sur les r�
 **Actions moyen terme.**
 
 - Si campagne persiste : action judiciaire (atteinte à l'honneur, diffamation, parfois denigrement commercial).
-- Plainte VIGINUM si caractère étatique étranger se confirmait.
+- Signalement à VIGINUM si caractère étatique étranger se confirmait.
 - Communication ciblée pour démentir les allégations spécifiques.
 
 ## 96.11 Pédagogie

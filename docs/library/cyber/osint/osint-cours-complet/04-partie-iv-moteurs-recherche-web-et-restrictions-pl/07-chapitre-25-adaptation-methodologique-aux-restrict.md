@@ -21,7 +21,7 @@ Le **réflexe d'archivage en début d'enquête** est devenu fondamental.
 
 **Pratique.**
 
-- À l'identification de toute entité d'intérêt, archiver immédiatement (Wayback + archive.today) les pages clés.
+- À l'identification de toute entité d'intérêt, archiver immédiatement (Wayback et capture locale) les pages clés.
 - Captures vidéo en yt-dlp.
 - Storage local horodaté et hashé.
 - Ne pas attendre la phase de rédaction.
@@ -50,7 +50,7 @@ Quand une source primaire est inaccessible, mobiliser les **sources secondaires*
 
 - Un tweet supprimé peut survivre dans des articles de presse qui l'ont cité.
 - Un post Facebook restreint peut être visible dans une capture journalistique.
-- Une page LinkedIn invisible peut apparaître dans le cache Google (parfois).
+- Une page de profil invisible peut encore apparaître dans la Wayback Machine ou dans l'extrait affiché par un moteur. Le cache de Google, lui, n'existe plus.
 - Un communiqué retiré peut être archivé sur Wayback.
 
 **Cartographie.** Pour chaque entité, lister non seulement les sources primaires mais aussi les sources secondaires probables (presse, blogs spécialisés, archives, fact-checkers).
@@ -106,15 +106,15 @@ Pour les besoins de volume, le scraping reste possible mais demande robustesse.
 - **Scrapy** : framework Python pour scraping structuré.
 - **Splash / Browserless** : services managés.
 
-**Anti-anti-scraping.**
+**Quand le site se défend.**
 
-- Rotation de User-Agents.
-- Proxies résidentiels (BrightData, Smartproxy) : coûteux mais efficaces.
-- Rate limiting auto-imposé (humaniser le comportement).
-- Cloudscraper / FlareSolverr pour Cloudflare.
-- CAPTCHA solvers (2Captcha, anti-captcha) — usage déontologique strict.
+- Un blocage est une information : le site ne veut pas d'une collecte automatique. Notez-le.
+- Les **proxys résidentiels** font passer vos requêtes par la connexion de particuliers, souvent sans leur accord réel. À écarter d'une enquête qui doit pouvoir être exposée devant un juge.
+- Ralentir : une requête toutes les quelques secondes suffit presque toujours pour un volume d'enquête.
+- Contourner une protection (CAPTCHA, défi Cloudflare, connexion) n'est pas de la source ouverte : c'est forcer un accès que l'éditeur a fermé.
+- Solution propre : collecte **manuelle** ciblée, API officielle, jeu de données existant, ou demande écrite à l'éditeur.
 
-**Précaution juridique.** Le scraping massif peut violer les CGU (responsabilité contractuelle) voire entrer dans les frottements pénaux (selon juridiction). Toujours :
+**Précaution juridique.** L'aspiration massive peut violer les conditions d'utilisation, le droit du producteur de base de données (art. L.342-1 du code de la propriété intellectuelle), le RGPD, et l'art. 323-3 si l'accès était protégé. Toujours :
 
 - Respecter robots.txt.
 - Limiter le rate.
@@ -128,7 +128,7 @@ Quand une source devrait exister mais est inaccessible, **documenter la lacune**
 
 **Formulation.**
 
-> « Le profil LinkedIn de M. Delaunay a été consulté le 20 mai 2026 (capture Hunchly référencée). Le contenu publié sur X par les comptes coordonnés `@xyz1` à `@xyz8` n'a pas pu être collecté de manière exhaustive en raison des restrictions de l'API X (mars 2023+). Une couverture partielle a été obtenue via archive.today (références jointes) et capture manuelle. Le compte `@xyz3` a été suspendu le 12 mai 2026, suite à un signalement non identifié. »
+> « Le profil LinkedIn de M. Delaunay a été consulté le 20 mai 2026 (capture Hunchly référencée). Le contenu publié sur X par les comptes coordonnés `@xyz1` à `@xyz8` n'a pas pu être collecté de manière exhaustive en raison des restrictions d'accès de la plateforme (consultation réservée aux comptes connectés, API payante). Une couverture partielle a été obtenue par capture manuelle et par la Wayback Machine (références jointes). Le compte `@xyz3` a été suspendu le 12 mai 2026, suite à un signalement non identifié. »
 
 Cette honnêteté sur les lacunes est un signal de professionnalisme. Le commanditaire comprend ce qui a été fait, ce qui n'a pas pu l'être, et pourquoi.
 

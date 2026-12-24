@@ -95,8 +95,8 @@ Le **protocole Retrieve-Store-Cite** est la formalisation de l'usage rigoureux d
 **Outils RAG OSINT.**
 
 - **Perplexity** : moteur conversationnel avec sources.
-- **OpenAI assistants avec retrieval**.
-- **Notebook LM** (Google) : on fournit les sources, le LLM répond avec citations.
+- **API avec recherche dans vos fichiers** (OpenAI, Anthropic, Google, Mistral).
+- **NotebookLM** (Google) : on fournit les sources, le LLM répond avec citations.
 - **Self-hosted RAG** : LangChain, LlamaIndex avec vector DB locale.
 
 ## 63.7 Limites du protocole

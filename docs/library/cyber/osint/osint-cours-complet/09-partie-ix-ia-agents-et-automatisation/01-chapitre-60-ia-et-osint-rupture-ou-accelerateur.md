@@ -86,7 +86,7 @@ L'expression « augmented analyst » désigne la posture 2026 : analyste **augme
 
 **Détection 100 % IA-pilotée.** Pas de jugement humain = pas de cotation fiable.
 
-**Publication directe de sortie IA.** Risque juridique et éditorial.
+**Publication directe de sortie IA.** Risque juridique et éditorial. Une étude menée par l'UER et la BBC a trouvé un problème significatif dans 45 % des réponses d'assistants sur l'actualité, et un défaut de source dans 31 %.[^ebu]
 
 ## 60.5 Les bonnes questions à poser à l'IA en OSINT
 
@@ -130,7 +130,9 @@ L'expression « augmented analyst » désigne la posture 2026 : analyste **augme
 
 **Biais d'entraînement.** Données surreprésentent certaines régions, langues, perspectives.
 
-**Pas d'accès direct au monde.** L'IA infère, ne perçoit pas.
+**Pas d'accès direct au monde.** Le modèle infère à partir de ce qu'on lui donne, y compris quand il « cherche sur le web ».
+
+**Obéissance au texte lu.** Une page web, un PDF ou un message peuvent contenir des consignes cachées adressées au modèle (Ch.67).
 
 **Coût.** Tokens consommés, abonnements.
 
@@ -138,19 +140,19 @@ L'expression « augmented analyst » désigne la posture 2026 : analyste **augme
 
 ## 60.8 LLMs comparés en 2026
 
-**Claude (Anthropic).** Forces : raisonnement structuré, instructions précises, sécurité.
+**Claude (Anthropic).** Analyse de longs documents, agents, géolocalisation d'images.
 
-**ChatGPT (OpenAI).** Forces : multimodal mature, écosystème, code.
+**ChatGPT (OpenAI).** Multimodal, recherche approfondie, large écosystème.
 
-**Gemini (Google).** Forces : multimodal, intégration Google search, contexte long.
+**Gemini (Google).** Contexte très long, vidéo, lien avec la recherche Google.
 
-**Mistral.** Forces : européen (souveraineté), open source partial, performance.
+**Mistral.** Éditeur européen, plusieurs modèles ouverts, hébergement dans l'UE.
 
-**Llama (Meta).** Forces : open source, déployable localement.
+**gpt-oss (OpenAI), Gemma (Google), Llama (Meta).** Modèles à poids ouverts, utilisables hors ligne.
 
-**Qwen (Alibaba).** Forces : multilingue chinois fort, open source.
+**Qwen (Alibaba).** Famille ouverte la plus utilisée en local fin 2026, forte en chinois et en langues asiatiques.
 
-**Choix selon usage.** Pas de modèle universel optimal. Pour OPSEC, LLMs locaux (Ch.65). Pour multimodal complexe, GPT, Claude ou Gemini. Pour souveraineté EU, Mistral.
+**Choix selon l'usage.** Aucun modèle n'est le meilleur partout, et le classement change tous les trois mois. Constituez-vous un petit **jeu d'essai** (10 tâches réelles dont vous connaissez la réponse) et rejouez-le à chaque nouveau modèle. Pour la confidentialité, modèle local (Ch.65).
 
 ## 60.9 Évolution rapide
 
@@ -169,5 +171,7 @@ L'écosystème LLM évolue mensuellement. Toute affirmation sur les capacités e
 | Responsabilité | Humain | Humain (inchangé) |
 
 L'IA augmente la vitesse et le volume. Elle ne change pas la responsabilité méthodologique.
+
+[^ebu]: UER, [News Integrity in AI Assistants](https://www.ebu.ch/research/open/report/news-integrity-in-ai-assistants), octobre 2025.
 
 -----

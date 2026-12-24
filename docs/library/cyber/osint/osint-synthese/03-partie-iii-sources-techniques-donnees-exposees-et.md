@@ -16,45 +16,85 @@ up:
 
 ### 9.1 Les registres d'entreprises par juridiction
 
-**France** : Pappers (gratuit — RCS, statuts, comptes, dirigeants, bénéficiaires effectifs), Infogreffe (payant pour certains documents), BODACC, INPI. **UK** : Companies House (gratuit — comptes, dirigeants, PSC). **US** : SEC EDGAR (cotées), State registries. **Luxembourg** : LBR. **Suisse** : Zefix. **Multi-pays** : OpenCorporates, Orbis/BvD (commercial — le plus complet en international). Les **juridictions opaques** (BVI, Seychelles, Panama — registres inaccessibles → utiliser les leaks ICIJ, OCCRP, et les registres des juridictions de transit).
+- **France** : Annuaire des entreprises et INPI (gratuits), Pappers, Infogreffe (actes payants), BODACC. Le registre des bénéficiaires effectifs est **fermé au public** depuis juillet 2024 : il faut un intérêt légitime.[^rbefr]
+- **Royaume-Uni** : Companies House, gratuit, bénéficiaires effectifs compris. L'identité des dirigeants y est vérifiée depuis novembre 2025.[^chouse]
+- **États-Unis** : SEC EDGAR pour les sociétés cotées, registres de chaque État.
+- **Luxembourg** : LBR. **Suisse** : Zefix. **Malte** : Malta Business Registry.
+- **Plusieurs pays** : OpenCorporates, Orbis (payant).
+- **Juridictions opaques** : base Offshore Leaks de l'ICIJ, Aleph Pro (gratuit sur demande pour le journalisme non lucratif),[^aleph] et registres des pays de transit.
 
 ### 9.2 Le workflow d'investigation corporate
 
-Registre → dirigeants/actionnaires → UBO → screening PEP/sanctions → liens entre sociétés (mêmes dirigeants, même adresse, même expert-comptable) → analyse financière (comptes publiés) → OSINT technique (domaines, infrastructure) → cartographie réseau (Maltego). Les red flags : société récente avec CA élevé, adresse de domiciliation, pas de site web, pas d'employés visibles, dirigeants avec multiples mandats non liés, sociétés en cascade multi-juridictions.
+1. Registre, dirigeants, actionnaires, bénéficiaire effectif.
+2. Sanctions et personnes politiquement exposées.
+3. Liens entre sociétés : dirigeants, actes, adresse.
+4. Comptes déposés.
+5. Domaines et infrastructure.
+6. Graphe.
+
+**Signaux d'alerte.** Société récente à gros chiffre d'affaires, simple domiciliation, ni site ni salarié visible, dirigeant aux mandats sans rapport, cascade de juridictions.
 
 ### 9.3 Les montages opaques
 
 Sociétés écrans, trusts, nominees, layering, round-tripping. Pour chaque : principe, red flags, sources d'investigation. L'articulation : ce cours identifie les structures et les red flags ; le cours FININT analyse les flux financiers en profondeur.
 
-**Faux positifs fréquents :** une société dans une juridiction offshore n'est pas intrinsèquement suspecte (de nombreuses structures légitimes utilisent des holdings luxembourgeoises ou irlandaises pour des raisons fiscales légales). Un nominee director n'est pas nécessairement un prête-nom criminel (c'est une pratique courante dans certaines juridictions). **Ce qui constitue un signal vs un élément corroboré :** une société au Panama = signal (à investiguer davantage). Une société au Panama + même adresse que 45 autres sociétés + nominee connu des leaks ICIJ + flux incohérents avec l'activité déclarée = faisceau d'indices fortement corroboré.
+**Faux positifs fréquents :** une société dans une juridiction offshore n'est pas intrinsèquement suspecte (de nombreuses structures légitimes utilisent des holdings luxembourgeoises ou irlandaises pour des raisons fiscales légales). Un nominee director n'est pas nécessairement un prête-nom criminel (c'est une pratique courante dans certaines juridictions). **Ce qui constitue un signal vs un élément corroboré :** une société au Panama = signal (à investiguer davantage). Une société au Panama + même adresse que 45 autres sociétés + prête-nom cité dans une fuite publiée par l'ICIJ + flux incohérents avec l'activité déclarée = faisceau sérieux. L'adresse partagée, seule, ne relie pas les clients d'un domiciliataire.
 
-> **🎯 MIRAGE — Épisode 5 :** Pappers → TechnoVert SAS, Delaunay DAF. Recherche des mandats → SCI Delaunay Patrimoine + Delta Consulting Ltd (Malte, nominee maltais, centre de domiciliation avec 45 sociétés). ICIJ Offshore Leaks → pas de résultat direct mais adresse email deltaconsulting.mt liée à un prestataire chypriote des Pandora Papers. Le réseau se dessine.
+> **🎯 MIRAGE — Épisode 5 :** Delta Consulting Ltd (Malte, mars 2020) : Delaunay administrateur et actionnaire unique déclaré, siège chez un domiciliataire (47 autres entités). Verde Holdings (Chypre, janvier 2022) : actionnaire déclaré, Delta. Une fuite publiée par l'ICIJ mentionne un flux de Delta vers Verde (B2). Le lien TechnoVert → Delta reste **supposé** (C3).
+
+[^rbefr]: Lefebvre Dalloz, [Registre des bénéficiaires effectifs : nouvelles règles d'accès depuis le 26 avril 2026](https://formation.lefebvre-dalloz.fr/actualite/registre-des-beneficiaires-effectifs-nouvelles-regles-dacces-et-procedure-renforcee-depuis-le-26-avril-2026) (décret n° 2026-310 du 24 avril 2026) ; Transparency International, [Countdown to New EU Beneficial Ownership Rules](https://www.transparency.org/en/news/countdown-to-new-eu-beneficial-ownership-rules).
+[^chouse]: GOV.UK, [Identity verification is making the UK's company register more trustworthy](https://www.gov.uk/government/news/identity-verification-is-making-the-uks-company-register-more-trustworthy), 2026.
+[^aleph]: GIJN, [Aleph Pro : tutoriel](https://gijn.org/stories/aleph-pro-tutorial-occrp-updated-investigative-data-platform/) ; OCCRP, [annonce d'Aleph Pro](https://occrp.org/en/announcement/occrp-announces-a-new-chapter-for-its-investigative-data-platform-aleph-pro).
 
 ---
 
 
 ## Chapitre 10 — Investigation sur les domaines, DNS et infrastructure
 
-Le **Whois** (propriétaire, dates, registrar — beaucoup anonymisés RGPD ; les Whois historiques révèlent les anciens propriétaires — DomainTools, SecurityTrails). Le **DNS** : enregistrements A (IP), MX (serveur mail → fournisseur email), TXT (SPF, DKIM — révèlent les services utilisés), NS, CNAME, CAA. Les changements DNS dans le temps (SecurityTrails — historique complet). Les **certificats SSL/TLS** : crt.sh (Certificate Transparency — TOUS les certificats sont publics). Les SAN révèlent les domaines liés (*.technovert.fr et *.deltaconsulting.mt dans le même certificat = lien d'infrastructure).
+- **RDAP**, successeur du WHOIS : dates, bureau d'enregistrement. Le titulaire est presque toujours masqué.[^rdap]
+- **WHOIS historique** (DomainTools, WhoisXML) : utile surtout avant 2018.
+- **DNS** : A (IP), MX (messagerie), TXT (SPF, services utilisés), NS, CNAME, CAA. SecurityTrails garde l'historique.
+- **Certificats** : crt.sh liste les certificats publics. Plusieurs domaines dans un même certificat (SAN) sont un indice, sauf si c'est un hébergeur qui les regroupe.
+- **Traceurs partagés** (Google Analytics, AdSense) : souvent le lien le plus parlant entre deux sites.
 
-Le **reverse DNS** et les sous-domaines (Sublist3r, Amass, SecurityTrails → cartographie de la surface). Le fingerprinting technologique (Wappalyzer, BuiltWith). L'analyse d'**adresses IP** (géolocalisation, ASN, Whois IP — RIPE/ARIN/APNIC). Les moteurs d'infrastructure : **Shodan** (services exposés), **Censys** (cartographie Internet). Le reverse IP (domaines co-hébergés → lien d'infrastructure).
+- **Sous-domaines** : subfinder, Amass, crt.sh.
+- **Technologies** : Wappalyzer, BuiltWith.
+- **Adresse IP** : pays, ASN, propriétaire du bloc (RIPE, ARIN, APNIC).
+- **Services exposés** : Shodan, Censys (nouvelle plateforme, langage CenQL). Consulter leur base est passif, scanner soi-même ne l'est pas.
+- **Reverse IP** : sites sur le même serveur.
 
 **Limites :** les Whois anonymisés (RGPD) réduisent considérablement la valeur du Whois actuel — les Whois historiques (avant anonymisation) sont la source la plus riche. Les résultats Shodan/Censys ne sont pas en temps réel (scans périodiques) — un service exposé hier peut être fermé aujourd'hui. Le reverse IP sur un hébergeur mutualisé (OVH, AWS) peut montrer des milliers de domaines co-hébergés sans lien entre eux — le co-hébergement n'est un signal que sur un serveur dédié ou un petit hébergeur.
+
+[^rdap]: ICANN, [Launching RDAP, sunsetting WHOIS](https://icann.org/en/announcements/details/icann-update-launching-rdap-sunsetting-whois-27-01-2025-en), 27 janvier 2025.
 
 ---
 
 
 ## Chapitre 11 — Breaches, leaks et exploitation de données fuitées
 
-*Les données fuitées sont parmi les sources OSINT les plus puissantes — et les plus sensibles juridiquement.*
+*Les données fuitées sont très parlantes, et ce sont celles qui exposent le plus l'enquêteur.*
 
-Les sources : Have I Been Pwned (vérification gratuite, 14 Mrd de comptes), DeHashed (recherche par email, username, nom, IP, téléphone), Snusbase, Intelligence X (archives de pastes et leaks). L'exploitation comme pivot : un email dans un dump avec un mot de passe révèle les habitudes (mots de passe réutilisés), un numéro dans le dump Facebook 2021 lie un numéro à un profil, le dump Ledger 2020 révèle les détenteurs de crypto-hardware.
+- **Have I Been Pwned** : dit dans quelles fuites une adresse figure, sans montrer les données. Couvre aussi des journaux d'infostealers.[^hibpstealer]
+- **Hudson Rock** : outils gratuits sur les infostealers, mots de passe masqués.
+- **DeHashed, Snusbase, Intelligence X** : affichent des données volées, mots de passe parfois compris.
 
-**Cadre légal :** la consultation de données fuitées accessibles en sources ouvertes est une zone grise — les données sont techniquement accessibles mais leur collecte initiale est illicite. Les LEA et CRF les exploitent ; les investigateurs privés doivent documenter la source et la méthode, et ne pas les utiliser comme preuve unique mais comme piste à corroborer par des sources indépendantes. La sécurisation : VM dédiée, stockage chiffré, suppression après usage, ne JAMAIS télécharger de dumps massifs sur une machine non sécurisée.
+**Ce que la présence dans une fuite apprend.** L'adresse existait à cette date et servait sur ce service. Rien de plus.
 
-**Ce qui constitue une piste vs un élément corroboré :** un email trouvé dans un dump = piste (l'email existait au moment de la fuite). Un email dans un dump Ledger + un compte Binance identifié via Holehe + une adresse Bitcoin publiée sur Telegram = faisceau convergent fortement corroboré (le suspect détient des crypto-actifs).
+**Cadre légal.** Ce n'est pas une simple zone grise : télécharger ou détenir des données volées relève du **recel** (5 ans, 375 000 €). Des parquets se montrent tolérants, et une proposition de loi voulait créer un « motif légitime » ; aucune des deux ne protège l'enquêteur.[^leaksfr]
 
-> **🎯 MIRAGE — Épisode 6 :** DeHashed → marcdelaunay75@gmail.com présent dans les dumps LinkedIn 2021, Adobe 2013, Ledger 2020. Le dump Ledger confirme la détention d'un hardware wallet crypto. Le mot de passe Adobe (« Marco75Paris! ») est cohérent avec le pattern marc_del75 / Marco D.
+**Règle pratique.**
+
+- S'arrêter à « cette adresse figure dans telle fuite ».
+- Ne jamais télécharger un fichier, ni essayer un mot de passe (accès frauduleux).
+- Ne jamais recopier un mot de passe dans un rapport.
+- Laisser le reste à l'autorité judiciaire.
+
+**Piste ou élément corroboré.** Une adresse dans une fuite est une piste. Si elle apparaît aussi, publiquement, dans un registre et dans un code signé, son rattachement à la personne devient solide. Pas la conclusion que l'on aimerait en tirer.
+
+> **🎯 MIRAGE — Épisode 6 :** HIBP : l'adresse personnelle de Delaunay figure dans six anciennes fuites, donc elle est utilisée depuis longtemps. Hudson Rock : poste infecté par StealC en septembre 2025, avec un compte Binance parmi 47 identifiants masqués (C3). Avoir un compte crypto n'est pas un indice de blanchiment. Et depuis l'infection, un tiers a pu agir à sa place.
+
+[^hibpstealer]: Have I Been Pwned, [June 2026 Stealer Logs](https://haveibeenpwned.com/Breach/June2026StealerLogs) ; Troy Hunt, [Experimenting with Stealer Logs in Have I Been Pwned](https://www.troyhunt.com/experimenting-with-stealer-logs-in-have-i-been-pwned/).
+[^leaksfr]: Journal du Net, [Intelligence économique : quand les pouvoirs publics ferment les yeux](https://www.journaldunet.com/cybersecurite/1548233-intelligence-economique-quand-les-pouvoirs-publics-ferment-les-yeux-sur-les-pratiques-illegales-des-agences-cyber/) et [OSINT : autoriser la récupération de leaks](https://www.journaldunet.com/cybersecurite/1541623-osint-des-professionnels-et-deputes-veulent-autoriser-la-recuperation-de-leaks/), 2025.
 
 ---
 
@@ -65,19 +105,31 @@ Les sources : Have I Been Pwned (vérification gratuite, 14 Mrd de comptes), DeH
 
 ### 12.1 Accès et navigation
 
-Le dark web est un ensemble de réseaux accessibles via des protocoles spécifiques : **Tor** (sites .onion — le plus courant), **I2P** (services .i2p — plus niche). Accès obligatoirement depuis une VM dédiée avec OPSEC maximale (Tails ou Whonix). Les erreurs courantes : accéder sans VM, cliquer sur des liens non vérifiés, interagir avec des vendeurs (ligne rouge pour un privé).
+- **Tor** (`.onion`) est le plus courant, **I2P** plus confidentiel.
+- **Accès** : machine dédiée, Tails ou Whonix, Tor Browser à jour en mode *Safest*.
+- **Erreurs** : ouvrir un fichier téléchargé, suivre un lien non vérifié (les copies pièges sont nombreuses), écrire à un vendeur.
 
 ### 12.2 Les sources principales
 
-Les **forums cybercriminels** : vente d'accès (RDP, VPN, credentials — Initial Access Brokers), vente de données volées, outils (malware, exploits, kits de phishing), et services (blanchiment, cashout, faux documents). Les **marketplaces** (drogues, armes, services). Les **paste sites** (fuites de données, dox, revendications). Le **Telegram comme extension du dark web** : en 2024-2025, une grande partie de l'activité clandestine a migré de Tor vers Telegram — vente de données, carding, distribution de malware. Cette migration est motivée par la facilité d'accès (pas besoin de Tor), la rapidité, et le volume d'utilisateurs (Ch.8).
+- **Forums cybercriminels** : vente d'accès (RDP, VPN, *Initial Access Brokers*), de données, d'outils et de services.
+- **Places de marché** : drogues, fraude, faux documents.
+- **Sites de rançongiciels** : listes de victimes, suivies sans Tor par ransomware.live ou RansomLook.
+- **Sites de collage** : fuites, revendications.
+- **Telegram** : a pris une grande part de la vente de données et de la fraude, puis en a perdu avec les suppressions de canaux depuis 2025 (Ch.8).
 
 ### 12.3 L'OSINT sur le dark web
 
-Les erreurs OPSEC des criminels sont la principale source d'investigation : un vendeur qui réutilise un username entre le dark web et un réseau social clearnet, un PGP key avec un email identifiable (le fingerprint PGP est un pivot vers l'identité), une adresse Bitcoin réutilisée entre le dark web et un exchange KYC (Ch.16), des métadonnées dans des fichiers partagés (PDF avec auteur, images avec EXIF), et des patterns stylistiques (même style d'écriture entre un profil dark web et un profil clearnet).
+Les erreurs des criminels sont la principale source :
+
+- pseudonyme repris ailleurs ;
+- clé PGP réutilisée ou contenant une adresse (l'empreinte est un pivot) ;
+- adresse Bitcoin partagée avec un service identifié (Ch.16) ;
+- métadonnées de fichiers ;
+- style d'écriture, indice faible seul.
 
 Le **monitoring dark web** : outils commerciaux (Flare, Recorded Future, DarkOwl — alertes quand des données de l'organisation apparaissent), outils open source (Ahmia — moteur de recherche .onion, Torch). Les moteurs indexent une fraction du contenu — la majorité des forums nécessite un compte et une « réputation ».
 
-**Limites pour l'investigateur privé :** la consultation est légale (observer un forum n'est pas un crime). L'interaction (acheter, vendre, participer) est très risquée juridiquement et opérationnellement. L'investigateur privé **observe et documente** — il ne participe PAS. Les LEA ont un cadre différent (opérations sous couverture, achat contrôlé). Le cours Dark Web de la bibliothèque traite ces opérations en profondeur.
+**Limites pour l'investigateur privé :** lire un forum n'est pas un délit en soi. Font exception les contenus pédocriminels, dont la seule consultation est punie, et tout fichier volé que l'on téléchargerait. L'interaction (acheter, vendre, participer) est très risquée juridiquement et opérationnellement. L'investigateur privé **observe et documente** — il ne participe PAS. Les LEA ont un cadre différent (opérations sous couverture, achat contrôlé). Voir [Dark Web](../../cti/dark-web/index.md).
 
 **Faux positifs :** les vendeurs dark web utilisent des noms et des marques pour attirer (un forum « FrenchHackers » n'est pas nécessairement français). Les données vendues sont souvent recyclées ou fausses (un vendeur qui prétend vendre 10 millions de comptes peut vendre un vieux dump déjà public). La vérification est indispensable avant de traiter une information dark web comme fiable.
 

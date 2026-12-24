@@ -81,11 +81,11 @@ La collecte va chercher des éléments **pour ET contre** chaque hypothèse. C'e
 
 | IR | Hypothèse | Sources prioritaires |
 |---|---|---|
-| IR1 (offshores) | H1, H2, H3 | OpenCorporates, ICIJ Offshore Leaks, Pappers (volet français), Companies House (UK), Companies Registry (Malte, Chypre), BORIS |
-| IR2 (flux) | (idem) | BODACC, annonces légales, presse économique, comptes consolidés AMF, Cyprus Confidential si applicable |
-| IR3 (actifs) | (idem) | Cadastre, Pages Jaunes, presse locale, réseaux sociaux, registres maritime/aérien selon indices |
-| IR4 (désinfo) | (idem) | X, Telegram, archive.today, WHOIS du domaine `verites-technovert.com`, hostnames cluster, EU DisinfoLab méthodologie |
-| IR5 (deepfakes) | (idem) | Hive Moderation, Sensity AI, C2PA inspector, analyses image classiques (FotoForensics, ELA) |
+| IR1 (offshores) | H1, H2, H3 | OpenCorporates, ICIJ Offshore Leaks, Pappers (volet français), Companies House (UK), registres maltais (MBR) et chypriote (DRCIP), registre des bénéficiaires effectifs sur demande motivée |
+| IR2 (flux) | (idem) | Comptes annuels déposés (INPI), annonces légales, presse économique, fuites déjà publiées par l'ICIJ ou l'OCCRP |
+| IR3 (actifs) | (idem) | Fichier des parcelles des personnes morales (SCI), DVF, presse locale, réseaux sociaux, registres maritime/aérien selon indices |
+| IR4 (désinfo) | (idem) | X, Telegram, Wayback Machine, RDAP/WHOIS du domaine `verites-technovert.com`, hostnames cluster, EU DisinfoLab méthodologie |
+| IR5 (deepfakes) | (idem) | Vérification C2PA et SynthID, recherche de l'original, analyse visuelle et audio, détecteurs en appoint |
 
 Ce tableau est l'embryon du **plan de collecte**.
 
@@ -131,7 +131,7 @@ L'analyste qui ne sait pas s'arrêter dérive vers la collecte infinie. La disci
 
 > **MIRAGE — Épisode 1 : Questions de renseignement**
 >
-> Lundi 19 mai 2026. L'analyste tient une séance de cadrage IR avec Me Legrand. Cinq IR principales sont formalisées (supra), avec 18 IR secondaires. Pour chaque IR, deux à trois hypothèses concurrentes sont posées. Le plan de collecte est calé sur 6 semaines avec jalons à J+15 (revue avec Me Legrand) et J+30 (point d'étape).
+> Mardi 19 mai 2026. L'analyste tient une séance de cadrage IR avec Me Legrand. Cinq IR principales sont formalisées (supra), avec 18 IR secondaires. Pour chaque IR, deux à trois hypothèses concurrentes sont posées. Le plan de collecte est calé sur 6 semaines avec jalons à J+15 (revue avec Me Legrand) et J+30 (point d'étape).
 >
 > L'analyste insiste sur un point : la décision est un dépôt de plainte. Le seuil de preuve attendu est donc « faisceau d'indices convergents suffisant pour saisir le PNF », pas une « preuve au sens pénal ». Cette clarification calibre l'effort : on ne cherche pas l'irréfutable, on cherche un dossier soutenable.
 

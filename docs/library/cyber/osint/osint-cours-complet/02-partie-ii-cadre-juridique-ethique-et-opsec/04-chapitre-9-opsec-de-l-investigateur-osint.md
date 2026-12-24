@@ -38,7 +38,7 @@ Un threat model rigoureux fait la différence entre une OPSEC adaptée et une OP
 
 Quatre catégories types, à adapter à chaque cas.
 
-**Cibles ordinaires.** Personne physique sans compétences techniques particulières, sans moyens financiers extraordinaires, sans réseau de complices. OPSEC légère suffit : navigateur dédié, VPN, comptes d'investigation. Délaunay du fil rouge MIRAGE rentre en partie dans cette catégorie initiale — mais sa compétence technique de DAF le rend plus sensible que la moyenne.
+**Cibles ordinaires.** Personne physique sans compétences techniques particulières, sans moyens financiers extraordinaires, sans réseau de complices. OPSEC légère suffit : navigateur dédié, VPN, comptes d'investigation. Delaunay du fil rouge MIRAGE rentre en partie dans cette catégorie initiale — mais sa compétence technique de DAF le rend plus sensible que la moyenne.
 
 **Cibles sensibles.** Personnes avec ressources techniques (RSSI, ingénieurs sécurité), financières (chefs d'entreprise, fortunés), ou en position de pouvoir (élus, magistrats). OPSEC renforcée : VM dédiée, séparation stricte, OPSEC plateforme par plateforme.
 
@@ -52,7 +52,7 @@ Quatre catégories types, à adapter à chaque cas.
 
 Avantages : isolation complète, possibilité de snapshot avant action sensible, destruction propre après mission, séparation entre identité d'investigateur et identité personnelle.
 
-Outils : **VirtualBox** (gratuit, robuste), **VMware Workstation** (payant, plus performant), **QEMU/KVM** (Linux natif). Configuration recommandée : 4-8 Go RAM, 50-100 Go disque chiffré, snapshots à chaque étape clé.
+Outils : **VirtualBox** (gratuit, robuste), **VMware Workstation Pro** (gratuit depuis novembre 2024, y compris en usage professionnel), **QEMU/KVM** (natif sous Linux). Configuration recommandée : 4-8 Go de RAM, 50-100 Go de disque chiffré, snapshots à chaque étape clé.
 
 **Systèmes d'exploitation.**
 
@@ -60,6 +60,7 @@ Outils : **VirtualBox** (gratuit, robuste), **VMware Workstation** (payant, plus
 - **Tails** : Linux live amnésique sur clé USB, à utiliser pour les missions ponctuelles sensibles. Routage Tor par défaut.
 - **Whonix** : architecture deux VM (Gateway Tor + Workstation), isolation forte. Pour les enquêtes nécessitant Tor de manière soutenue.
 - **Qubes OS** : isolation par compartiments (qubes). Très robuste mais courbe d'apprentissage. Pour analystes avancés.
+- **Machine virtuelle ou navigateur distant ?** Une VM sépare les données, pas l'adresse IP ni les habitudes. Pour une cible capable de vous observer, le point de sortie réseau compte plus que l'hyperviseur.
 
 **VPN.**
 
@@ -79,13 +80,13 @@ Outils : **VirtualBox** (gratuit, robuste), **VMware Workstation** (payant, plus
 
 **Profil navigateur dédié.** Firefox ou Chromium avec profil isolé, jamais le profil personnel.
 
-**Extensions sécurité.**
+**Choisir le navigateur avant les extensions.** Chaque extension ajoutée vous rend plus reconnaissable. En 2026, le bon ordre est :
 
-- **uBlock Origin** (blocage tracking).
-- **NoScript** (contrôle JavaScript, à manier avec discernement).
-- **Cookie AutoDelete** (purge des cookies à chaque session).
-- **Privacy Badger** (anti-tracking heuristique).
-- **CanvasBlocker** (lutte fingerprinting canvas).
+- **Mullvad Browser** (ou Tor Browser) quand il faut se fondre dans la masse : mêmes réglages pour tous les utilisateurs, à ne pas modifier.
+- **Firefox**, profil dédié, avec **uBlock Origin** seul, pour le travail courant.
+- Un navigateur **Chromium** dédié quand un site l'exige ou pour Hunchly. uBlock Origin n'y fonctionne plus que dans sa version Lite, moins complète.
+- **NoScript** ponctuellement, pour ouvrir une page suspecte.
+- À éviter : empiler Privacy Badger, Cookie AutoDelete et CanvasBlocker. Firefox cloisonne déjà les cookies par site, et ces ajouts singularisent votre empreinte.
 
 **Empreinte navigateur (browser fingerprinting).** Au-delà des cookies, les sites identifient les visiteurs par la combinaison de paramètres (résolution, fonts, plugins, GPU, configuration audio). Tests : **AmIUnique**, **Cover Your Tracks** (EFF). En 2026, la déanonymisation par fingerprinting est mature — un profil unique vous identifie même sans cookie.
 
@@ -93,17 +94,17 @@ Outils : **VirtualBox** (gratuit, robuste), **VMware Workstation** (payant, plus
 
 - Profil minimaliste (peu d'extensions, configuration standard).
 - Désactivation du WebRTC (peut révéler l'IP réelle même sous VPN).
-- DNS chiffré (DoH ou DoT).
+- Résolution DNS : celle du VPN quand il est actif (voir 9.6).
 - Désactivation du géolocalisation, microphone, caméra par défaut.
 
 ## 9.6 DNS chiffré et fuites
 
 Les requêtes DNS classiques sont visibles par votre FAI ou par un attaquant sur le réseau. Le DNS chiffré (**DoH** — DNS over HTTPS, ou **DoT** — DNS over TLS) le prévient.
 
-**Configurations recommandées.**
+**La règle qui évite l'erreur classique.** Sous VPN, gardez le résolveur **du VPN**. Un DNS chiffré tiers réglé dans le navigateur sort du lot commun et donne à un second acteur la liste de vos recherches. Hors VPN, choisissez un résolveur chiffré :
 
-- Cloudflare 1.1.1.1 (rapide, audit-friendly).
-- Quad9 9.9.9.9 (filtrage malware par défaut).
+- **Quad9** (9.9.9.9) : filtre les domaines malveillants. Attention, il a quitté la France le 24 novembre 2026 après une décision de blocage : prévoyez un autre résolveur.
+- **Cloudflare** 1.1.1.1 : rapide, politique de conservation auditée.
 - NextDNS (configurable, payant raisonnable).
 - DNS auto-hébergé pour analystes avancés.
 
@@ -116,15 +117,17 @@ Les données d'investigation doivent être chiffrées **au repos** et **en trans
 **Au repos.**
 
 - Disque chiffré complet : **LUKS** (Linux), **BitLocker** (Windows Pro), **FileVault** (macOS).
+- **BitLocker** : vérifiez où se trouve la clé de récupération. Liée à un compte Microsoft, elle peut être remise aux autorités. Ajoutez un code PIN au démarrage.
 - Conteneurs chiffrés pour archives sensibles : **VeraCrypt** (multi-OS).
-- Cloud chiffré côté client : **Cryptomator**, **Boxcryptor** (avant import dans cloud).
+- Cloud chiffré côté client : **Cryptomator** (avant l'envoi). Boxcryptor n'est plus proposé depuis son rachat par Dropbox.
 - Pas de stockage en clair, jamais.
 
 **En transit.**
 
-- Email chiffré : **PGP** via Thunderbird+Enigmail ou via **ProtonMail**.
+- Email chiffré : **OpenPGP**, intégré à Thunderbird depuis la version 78 (l'extension Enigmail n'existe plus), ou **Proton Mail** entre comptes Proton.
 - Messagerie chiffrée pour collaboration : **Signal** (à privilégier), **Wire**, **Element/Matrix**.
-- Pas de transmission par WhatsApp pour sujets sensibles (chiffrement E2E mais propriété Meta).
+- Pas de WhatsApp pour les sujets sensibles : le contenu est chiffré, mais les métadonnées (qui parle à qui, quand) restent chez Meta.
+- Sur **Signal**, masquez le contenu des notifications : elles peuvent survivre dans le système après suppression des messages. Le détail est dans [OPSEC & privacy](../../../cti/opsec-privacy/index.md).
 
 **Gestion des clés.**
 
@@ -157,7 +160,7 @@ Pour les investigations qui nécessitent une présence mobile (vérification com
 - Mode avion entre missions.
 - Reset complet entre enquêtes critiques.
 
-Légalité de la SIM prépayée : variable selon pays. En France, la SIM prépayée est désormais soumise à identification (loi sur les communications). Vérifier la conformité locale.
+Légalité de la SIM prépayée : en France, l'opérateur doit relever l'identité de l'acheteur (art. L.34-1 et R.10-13 du code des postes et des communications électroniques). Une ligne d'enquête se prend donc au nom de l'entreprise, et la séparation protège vis-à-vis de la **cible**, pas vis-à-vis des autorités.
 
 ## 9.10 Gestion des mots de passe et 2FA
 
@@ -173,7 +176,7 @@ Les comptes utilisés pour observer les plateformes (LinkedIn, X, Telegram) sont
 
 **Règles minimales.**
 
-- Email d'investigation (ProtonMail, Tutanota, ou domaine dédié).
+- Email d'investigation (Proton Mail, Tuta, ou domaine dédié).
 - Téléphone d'investigation pour confirmation SMS si demandée.
 - Pas d'informations personnelles dans la bio.
 - Activité de maturation (quelques posts neutres, abonnements neutres) avant utilisation pour investigation.

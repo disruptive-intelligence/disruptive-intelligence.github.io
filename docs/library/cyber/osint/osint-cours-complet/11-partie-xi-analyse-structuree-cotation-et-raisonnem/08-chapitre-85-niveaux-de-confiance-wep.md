@@ -11,22 +11,33 @@ up:
 
 ## 85.1 Words of Estimative Probability
 
-Les **WEP** (Words of Estimative Probability) sont les expressions standardisées pour communiquer **niveaux de confiance** dans les conclusions analytiques.
+Les **WEP** (Words of Estimative Probability) sont des expressions standardisées pour dire la **probabilité** qu'une conclusion soit vraie.
 
-Inspirées de **Sherman Kent** (CIA, années 1960), formalisées dans **ICD-203** (Intelligence Community Directive 203, US IC, 2007 et révisions).
+Inspirées de **Sherman Kent** (CIA, 1964), formalisées dans la directive **ICD 203** du renseignement américain (2007, révisée en 2015).[^icd203]
 
 **Pour OSINT, c'est le vocabulaire référence.**
 
+**Deux notions à ne jamais confondre.**
+
+| | Probabilité | Confiance |
+|---|---|---|
+| Question | Quelle chance que ce soit vrai ? | Mon dossier est-il solide ? |
+| Échelle | De « très improbable » à « presque certain » | Faible, modérée, élevée |
+| Dépend de | La conclusion | Des sources, de leur nombre, des lacunes |
+| Exemple | « Il est probable que… » | « Confiance faible : une seule source » |
+
+On peut juger une chose **probable** avec une confiance **faible**. La directive demande de ne pas mêler les deux dans la même phrase, car le lecteur les additionne. Écrivez deux phrases.
+
 ## 85.2 Échelle WEP standard
 
-- **Quasi-certain** (almost certainly) : >95 %.
+- **Presque certain** (*almost certain*) : 95 à 99 %.
 - **Très probable** (very likely) : 80-95 %.
 - **Probable** (likely) : 55-80 %.
-- **Possible / environ moitié-moitié** (about even chance) : 45-55 %.
+- **Environ une chance sur deux** (*roughly even chance*) : 45 à 55 %. Évitez « possible », qui ne dit rien : tout est possible.
 - **Peu probable** (unlikely) : 20-45 %.
 - **Très peu probable** (very unlikely) : 5-20 %.
-- **Hautement improbable** (almost no chance) : <5 %.
-- **Indéterminable** : insuffisance d'évidence.
+- **Presque aucune chance** (*almost no chance*) : 1 à 5 %.
+- **Non déterminable** : pas assez d'éléments. Ce n'est pas un degré de probabilité, c'est un refus d'estimer.
 
 ## 85.3 Cotation à appliquer aux conclusions
 
@@ -51,9 +62,9 @@ Une enquête mature produit des conclusions à **divers niveaux**, pas toutes au
 
 **Pattern type.**
 
-- Quelques conclusions « quasi-certain » (faits multi-corroborés).
+- Quelques conclusions « quasi-certain » (plusieurs sources solides, aucune hypothèse rivale crédible).
 - Plusieurs « probable » (faisceaux d'indices).
-- Plusieurs « possible » (hypothèses non infirmées).
+- Quelques « une chance sur deux » (éléments partagés).
 - Quelques « indéterminable » (questions ouvertes).
 
 **Si tout est « quasi-certain », méfiance.** Probable sur-affirmation.
@@ -63,22 +74,22 @@ Une enquête mature produit des conclusions à **divers niveaux**, pas toutes au
 **Bonne pratique.**
 
 ```
-Conclusion : Marc Delaunay contrôle effectivement Delta Consulting Ltd 
-et Verde Holdings, dans le cadre d'une organisation offshore destinée 
-à détourner des fonds de TechnoVert SAS.
+Conclusion : il est très probable que Marc Delaunay contrôle
+effectivement Delta Consulting Ltd et Verde Holdings.
 
-Niveau de confiance : probable.
+Confiance dans cette analyse : modérée (registres solides, bénéficiaires
+effectifs non consultés).
 
 Faisceau soutenant :
 - Administrateur déclaré (A1).
-- UBO déclaré (A1).
-- Flux documentés dans Cyprus Confidential (B2).
-- Patrimoine incohérent avec revenus (A1).
+- Actionnaire unique déclaré de Delta au registre des sociétés (A1).
+- Flux Delta → Verde dans une fuite publiée par l'ICIJ (B2).
+- Second administrateur de Verde au profil de prête-nom (C3).
 
 Réserves :
 - Possible structure nominee (résiduelle, H2 ACH).
-- Démonstration directe « détournement » non disponible (limite OSINT, 
-  procédure judiciaire requise).
+- Aucun élément ne permet de dire d'où vient l'argent ni si ces
+  sociétés ont été déclarées (vérification judiciaire requise).
 ```
 
 
@@ -115,7 +126,7 @@ Réserves :
 
 ## 85.8 ICD-203 et standards
 
-**ICD-203** (US IC, 2007 révisé) impose vocabulaire calibré dans tous les produits IC US.
+**ICD-203** (renseignement américain) impose vocabulaire calibré dans tous les produits IC US.
 
 **NATO** : standards similaires.
 
@@ -131,6 +142,8 @@ Réserves :
 
 ## 85.10 Synthèse — discipline WEP
 
-> **Règle d'or.** Chaque conclusion porte son niveau de confiance WEP. Pas de verdict. Pas de surenchère. Pas de sous-affirmation. Calibrage à l'évidence disponible.
+> **Règle d'or.** Chaque conclusion porte sa probabilité, et le dossier son niveau de confiance. Pas de verdict. Pas de surenchère. Pas de sous-affirmation. Calibrage à l'évidence disponible.
+
+[^icd203]: ODNI, [ICD 203, Analytic Standards](https://www.dni.gov/files/documents/ICD/ICD-203.pdf).
 
 -----

@@ -22,12 +22,14 @@ Elle cote deux dimensions :
 
 ## 84.2 Échelle A-F : fiabilité de la source
 
-- **A** — **Complètement fiable**. Source dont la fiabilité est démontrée sans réserve. Ex : registre officiel, communiqué officiel d'une institution réputée.
+- **A** — **Complètement fiable**. Source dont la fiabilité est démontrée sans réserve. Ex. : registre officiel, **sur ce qu'il enregistre**. Un registre prouve qu'une personne est déclarée administrateur, pas qu'elle dirige vraiment.
 - **B** — **Habituellement fiable**. Source avec historique de fiabilité élevé. Ex : grande presse établie, ICIJ leaks vérifiés.
 - **C** — **Plutôt fiable**. Source généralement fiable mais avec quelques erreurs documentées. Ex : presse spécialisée correcte, blog d'expert reconnu.
 - **D** — **Plutôt non fiable**. Source avec historique mixte ou faible. Ex : blogs anonymes, certains réseaux sociaux.
 - **E** — **Non fiable**. Source historiquement peu fiable.
 - **F** — **Non évaluable**. Source sans historique ou inconnue.
+
+**F ne veut pas dire « mauvais ».** F et 6 signifient « je ne sais pas ». Une source nouvelle est F, et peut dire vrai.
 
 ## 84.3 Échelle 1-6 : crédibilité de l'information
 
@@ -44,10 +46,10 @@ Chaque fait porte une cotation **lettre + chiffre** : **A1**, **B2**, **C3**, et
 
 **Exemples MIRAGE.**
 
-- Marc Delaunay est DAF TechnoVert : **A1** (multi-sources A indépendantes confirmant).
+- Marc Delaunay est DAF de TechnoVert : **B1** (communiqué de l'entreprise, recoupé par la presse).
 - Email perso `marc.delaunay76@gmail.com` : **B2** (faisceau indices convergents).
-- Cluster désinformation orchestré par Delaunay : **B3** (cohérence forte mais pas démonstration directe).
-- Allégations vidéo deepfake du contenu : **A1** (analyses techniques convergentes).
+- « Delaunay a commandité la campagne » : **pas de cotation**. C'est une conclusion, pas une information reçue d'une source ; elle s'exprime en probabilité (Ch.85).
+- Vidéo de 2024 dont est tirée la vidéo truquée : **A1** (publiée par l'entreprise, vérifiable par tous).
 
 ## 84.5 Indépendance des sources
 
@@ -56,6 +58,8 @@ Chaque fait porte une cotation **lettre + chiffre** : **A1**, **B2**, **C3**, et
 **Non indépendant.** Articles qui se citent. Multiple agences reprenant même dépêche.
 
 **Indépendant.** Sources avec accès propre, perspectives différentes.
+
+**Les deux notes sont indépendantes l'une de l'autre.** Une source A peut transmettre une information 4, une source E une information 1. Si toutes vos cotations sont A1, B2 ou C3, vous notez deux fois la même impression.
 
 ## 84.6 Corroboration vs corrélation
 

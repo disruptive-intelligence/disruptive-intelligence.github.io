@@ -13,7 +13,7 @@ up:
 
 Un dirigeant d'organisation reçoit, via Telegram, des messages anonymes le menaçant et révélant des informations personnelles sur sa famille. L'analyste OSINT est mandaté pour :
 
-- Identifier la source des messages.
+- Documenter le compte et les messages pour les enquêteurs.
 - Évaluer la menace.
 - Renforcer l'OPSEC de la cible.
 - Documenter pour suite judiciaire.
@@ -34,7 +34,9 @@ Un dirigeant d'organisation reçoit, via Telegram, des messages anonymes le mena
 
 **Numéro.** Masqué (mode anonyme).
 
-**Date de création.** 2 jours avant le premier message.
+**Date de création.** Non affichée. L'identifiant numérique du compte (`user ID`) permet seulement de l'estimer : quelques jours avant le premier message.
+
+**L'élément à relever en premier.** L'**identifiant numérique**, pas le `@pseudo` : l'expéditeur peut changer de pseudonyme à tout moment, ou supprimer la conversation des deux côtés. Exportez-la aussitôt depuis Telegram Desktop.
 
 **Conclusion.** Compte burner créé pour l'opération.
 
@@ -66,7 +68,7 @@ Un dirigeant d'organisation reçoit, via Telegram, des messages anonymes le mena
 - École : identifiable via géolocalisation des photos.
 - Emploi du temps : posts réguliers permettant déduction.
 
-**Conclusion.** Toutes les informations révélées par l'expéditeur peuvent être obtenues via OSINT sans observation physique. La source est plausiblement un OSINT-savvy adversaire.
+**Conclusion.** Toutes les informations révélées par l'expéditeur peuvent être obtenues via OSINT sans observation physique. Cela n'écarte pas un proche : vérifiez s'il existe un détail **impossible** à trouver en ligne.
 
 ## 99.7 Étape 6 — Évaluation de la menace
 
@@ -76,16 +78,24 @@ Un dirigeant d'organisation reçoit, via Telegram, des messages anonymes le mena
 
 **Pattern.** Comparable à pattern d'extorsion classique.
 
-**Conclusion.** Menace réelle mais probablement opérée par acteur isolé ou petit groupe. Pas signature crime organisé.
+**Conclusion.** Menace à prendre au sérieux. Rien ne permet de dire si l'auteur est seul. Une demande d'argent assortie de détails sur des enfants justifie une plainte immédiate.
 
 ## 99.8 Étape 7 — Identification de la source
 
 **Limites OSINT.**
 
-- Telegram coopère pour LEA mais pas pour OSINT privé.
+- Telegram répond à certaines demandes judiciaires, jamais à un enquêteur privé.
 - Réquisition judiciaire nécessaire pour obtenir IP et numéro de téléphone derrière le compte burner.
 
-**Action.** Dépôt de plainte (extorsion, harcèlement). Le PNAT ou parquet local peut requérir Telegram (depuis l'arrestation Durov 2024, coopération renforcée).
+**Action.** Dépôt de plainte au commissariat, à la gendarmerie ou par courrier au **procureur**. Le parquet local est compétent ; la section cyber du parquet de Paris (J3) prend les affaires les plus lourdes. Telegram dit transmettre, sur demande judiciaire valable, l'adresse IP et le numéro.
+
+**Qualifications possibles.**
+
+- Extorsion (art. 312-1) ou chantage (art. 312-10).
+- Menaces (art. 222-17), harcèlement en ligne (art. 222-33-2-2).
+- Divulgation d'informations mettant une personne en danger (art. 223-1-1), aggravée si la victime est mineure.
+
+**Aide aux familles.** Le **3018** pour les mineurs victimes de violences numériques, le 17 en cas de danger.
 
 ## 99.9 Étape 8 — Mesures défensives OPSEC
 
@@ -93,7 +103,8 @@ Un dirigeant d'organisation reçoit, via Telegram, des messages anonymes le mena
 
 - Renforcement OPSEC familial : revue des comptes réseaux sociaux du conjoint et enfants, restrictions visibilité.
 - Suppression des photos d'enfants identifiables.
-- Géolocalisation strippée.
+- Géolocalisation retirée des photos, et noms de lieux aussi : une façade ou un maillot de club suffisent.
+- École et club prévenus, avec un mot de passe pour toute personne qui viendrait chercher l'enfant.
 - Communication d'évitement avec l'expéditeur (pas répondre, conserver les messages).
 - Plainte pénale.
 - Vigilance physique renforcée si menaces persistent.
@@ -102,7 +113,7 @@ Un dirigeant d'organisation reçoit, via Telegram, des messages anonymes le mena
 
 **Note au dirigeant.**
 
-> **BLUF.** Les messages anonymes proviennent d'un compte Telegram burner créé pour l'opération. Les informations révélées sont compatibles avec une collecte OSINT exclusive (pas nécessairement observation physique). Le pattern correspond à une extorsion par individu / petit groupe, sans signature crime organisé. **Recommandations : plainte pénale immédiate (réquisitions Telegram), renforcement OPSEC familial, vigilance physique, accompagnement juridique.**
+> **BLUF.** Les messages anonymes proviennent d'un compte Telegram burner créé pour l'opération. Les informations révélées sont compatibles avec une collecte OSINT exclusive (pas nécessairement observation physique). Les faits évoquent une tentative d'extorsion. L'auteur n'est pas identifiable en source ouverte. **Recommandations : plainte pénale immédiate (réquisitions Telegram), renforcement OPSEC familial, vigilance physique, accompagnement juridique.**
 
 ## 99.11 Pédagogie
 

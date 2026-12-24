@@ -66,7 +66,7 @@ Le **entity resolution** (résolution d'entités) consiste à fusionner les réf
 **Outils.**
 
 - **RapidFuzz** : fuzzy matching strings.
-- **dedupe.io** (Python library) : entity resolution structurée.
+- **dedupe** (bibliothèque Python) : entity resolution structurée.
 - **Splink** : pour grands volumes.
 
 ## 69.5 Pipeline exemple : monitoring de domaines
@@ -130,7 +130,7 @@ Pour MIRAGE, plusieurs pipelines :
 **Pipeline 1 : Enrichissement entités.**
 
 - Input : liste d'entités identifiées.
-- Pour chaque entité : recherches automatisées (WHOIS, Sherlock, Hunter, Pappers).
+- Pour chaque entité : recherches automatisées (RDAP, registres, sanctions).
 - Output : fiches entités structurées.
 
 **Pipeline 2 : Monitoring cluster désinformation.**

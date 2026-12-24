@@ -11,7 +11,7 @@ up:
 >
 > **Ce qu'elle ne couvre pas.** La détection des deepfakes et contenus synthétiques (Partie VIII), la production du rapport (Partie XII).
 >
-> **Ce que vous saurez faire après cette partie.** Conduire une investigation IMINT complète, géolocaliser une photo ou vidéo, exploiter Sentinel/Google Earth/Maxar en sources ouvertes, intégrer les agents IA de géolocalisation avec discernement, investiguer un navire/avion/véhicule.
+> **Ce que vous saurez faire après cette partie.** Conduire une investigation IMINT complète, géolocaliser une photo ou vidéo, exploiter Sentinel/Google Earth/Vantor en sources ouvertes, intégrer les agents IA de géolocalisation avec discernement, investiguer un navire/avion/véhicule.
 
 -----
 

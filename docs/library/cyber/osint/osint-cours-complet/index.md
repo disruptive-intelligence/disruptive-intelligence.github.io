@@ -2,7 +2,7 @@
 title: OSINT — cours complet
 source: Cyber/02 OSINT/Méthode & enquête/OSINT — cours complet.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-24'
 ---
 
 *Investigation en sources ouvertes : doctrine, méthode, collecte, vérification, IA et production de renseignement*
@@ -21,7 +21,7 @@ revue: '2026-12-22'
 
 Le cours adopte une posture **professionnelle, méthodologique et défensive**. Il enseigne comment investiguer rigoureusement à partir de sources ouvertes ; il n'enseigne ni à commettre une infraction, ni à échapper à la traçabilité, ni à contourner des protections légitimes. Cette posture est constante : chaque fois qu'une typologie criminelle ou un usage adverse de l'OSINT est exposé, c'est sous l'angle de la compréhension, de la détection et de la défense.
 
-L'OSINT en 2026 n'est plus la même discipline qu'en 2020. Trois ruptures majeures ont reconfiguré le métier : (1) la **professionnalisation institutionnelle** — l'IC OSINT Strategy 2024-2026 de l'ODNI américaine formalise l'OSINT comme INT à part entière, la France crée le **Bataillon de Réserve en Renseignement Spécialisé (B2RS)** et le **service VIGINUM**, l'OTAN intègre l'OSINT à sa doctrine ; (2) l'**irruption de l'intelligence artificielle** — LLMs comme assistants, agents autonomes, deepfakes industriels, géolocalisation multi-agent ; (3) la **fermeture progressive des plateformes** — X payant, API LinkedIn restreinte, Meta verrouillée, Reddit fermé, Google dégradé. Le cours intègre ces ruptures comme structurantes, pas comme annexes.
+L'OSINT en 2026 n'est plus la même discipline qu'en 2020. Trois ruptures majeures ont reconfiguré le métier : (1) la **professionnalisation institutionnelle** — l'IC OSINT Strategy 2024-2026 de l'ODNI américaine formalise l'OSINT comme INT à part entière, la France crée le **Bataillon de Réserve en Renseignement Spécialisé (B2RS)** et le service **VIGINUM** (2021), l'OTAN intègre l'OSINT à sa doctrine ; (2) l'**irruption de l'intelligence artificielle** — LLMs comme assistants, agents autonomes, deepfakes industriels, géolocalisation multi-agent ; (3) la **fermeture progressive des plateformes** — X payant, API LinkedIn restreinte, Meta verrouillée, Reddit fermé, Google dégradé. Le cours intègre ces ruptures comme structurantes, pas comme annexes.
 
 ### Public cible et prérequis
 
@@ -39,7 +39,7 @@ Le cours s'adresse également à des **citoyens formés** qui souhaitent compren
 - Il enseigne l'**IA et l'automatisation** : LLMs comme assistants, prompting, hallucinations, agents autonomes, knowledge graphs locaux, pipelines Python.
 - Il enseigne la **production** : note courte, rapport complet, fiche entité, rapport judiciaire, TLP, diffusion, veille.
 - Il fournit un **fil rouge complet** (Opération MIRAGE 2026) traversant tous les chapitres jusqu'au cas de synthèse.
-- Il fournit **17 cas pratiques** et un exercice final non guidé avec son corrigé.
+- Il fournit des **cas pratiques corrigés** (fil rouge MIRAGE et études de cas de la Partie XII) et un exercice final non guidé avec son corrigé.
 
 ### Ce que ce cours ne fait pas
 
@@ -200,13 +200,23 @@ Le cours utilise les conventions suivantes.
 
 ### Mise à jour du cours
 
-L'écosystème OSINT évolue mensuellement. Les outils nommés sont des exemples opérationnels à date avril-mai 2026. Une révision annuelle est recommandée. Les principes méthodologiques (Parties I-III, XI) ont une durée de vie longue ; les chapitres techniques (Parties IV, V, VI, IX) doivent être révisés régulièrement.
+L'écosystème OSINT évolue mensuellement. Les principaux outils ont été revérifiés en décembre 2026, et l'annexe E donne la date pour chacun. Une révision annuelle est recommandée. Les principes méthodologiques (Parties I-III, XI) ont une durée de vie longue ; les chapitres techniques (Parties IV, V, VI, IX) doivent être révisés régulièrement.
 
 ### Convention temporelle (à retenir pendant toute la lecture)
 
-> **État des connaissances : mai 2026.**
+> **État des connaissances : décembre 2026.**
 >
-> Ce cours décrit l'état de l'écosystème OSINT à mai 2026. Les éléments suivants évoluent rapidement et doivent être **revérifiés contre la documentation officielle** avant tout usage opérationnel :
+> Ce cours décrit l'état de l'écosystème OSINT à la fin de décembre 2026. Les éléments suivants évoluent rapidement et doivent être **revérifiés contre la documentation officielle** avant tout usage opérationnel :
+
+> **Ce qui a changé en 2026 et qui casse des procédures écrites en début d'année** :
+>
+> - **X** : plus de lecteur anonyme (Nitter et XCancel fermés après les mises en demeure d'août 2026) et une API payée à la requête.[^cimetiere]
+> - **Reddit** : flux RSS coupés le 13 novembre 2026, API publique qui ferme en mars 2027.
+> - **Pseudonymes** : WhatsMyName est archivé depuis le 9 novembre 2026. Les outils qui réutilisent ses données vieillissent avec lui.
+> - **Recherche** : la recherche programmable de Google sur tout le web s'arrête le 1er janvier 2027. Les moteurs personnalisés du type Telegago en dépendent.
+> - **Satellite** : EO Browser est fermé depuis le 20 mars 2026, remplacé par Copernicus Browser. Planet retient ses images du Moyen-Orient.[^planet]
+> - **Archivage** : archive.today n'est plus fiable comme preuve, après la découverte de captures modifiées par son exploitant.[^archivetoday]
+> - **Registres** : les bénéficiaires effectifs ne se consultent plus que sur justification d'un intérêt légitime, en France comme dans le reste de l'Union.[^rbefr]
 >
 > - **Outils** : disponibilité, accès gratuit / payant, fonctionnalités, intégrations.
 > - **APIs plateformes** : conditions d'accès (X, Reddit, Telegram, Meta, TikTok, etc.), tarifs, limitations, suppressions.
@@ -222,12 +232,18 @@ L'écosystème OSINT évolue mensuellement. Les outils nommés sont des exemples
 > **Règle d'or.** Toute mention d'outil ou de politique dans ce cours doit être considérée comme **datée**. Vérifier la documentation officielle au moment de l'usage. Les principes méthodologiques (cycle, cotation, ACH, déontologie) restent valides ; les détails techniques doivent être actualisés.
 >
 > **Risques typiques d'obsolescence** :
+>
 > - **Très élevé** (< 6 mois) : APIs payantes, restrictions plateformes, IOCs CTI.
 > - **Élevé** (< 1 an) : outils tiers gratuits, scrapers, agrégateurs.
 > - **Modéré** (1-2 ans) : registres officiels, leaks ICIJ, frameworks.
 > - **Faible** (long terme) : principes méthodologiques, cadres légaux fondamentaux.
 >
 > L'analyste mature **assume** ce caractère vivant de la discipline et le **documente** dans ses livrables (« outils utilisés à date X, vérifiés Y »).
+
+[^cimetiere]: Max Intel, [OSINT Tool Graveyard 2026](https://maxintel.org/osint-tool-graveyard-2026.html), inventaire vérifié en octobre et novembre 2026.
+[^planet]: The Defense Post, [US Restricts Mideast Satellite Imagery](https://thedefensepost.com/2026/11/30/us-restricts-mideast-satellite-imagery/), 30 novembre 2026 ; Columbia Journalism Review, [Blind Spots](https://cjr.org/feature/blind-spots-satellite-osint-open-source-middle-east-iran-blackout-planet-labs-vantor-maxar.php), 2026.
+[^archivetoday]: Wikimedia, [Archive.today incident](https://meta.wikimedia.org/wiki/Archive.today_incident), 2026.
+[^rbefr]: Lefebvre Dalloz, [Registre des bénéficiaires effectifs : nouvelles règles d'accès depuis le 26 avril 2026](https://formation.lefebvre-dalloz.fr/actualite/registre-des-beneficiaires-effectifs-nouvelles-regles-dacces-et-procedure-renforcee-depuis-le-26-avril-2026) (décret n° 2026-310 du 24 avril 2026) ; Transparency International, [Countdown to New EU Beneficial Ownership Rules](https://www.transparency.org/en/news/countdown-to-new-eu-beneficial-ownership-rules).
 
 -----
 
@@ -247,7 +263,7 @@ Qui demande ? Pourquoi ? Quel est l'événement déclencheur ? Quelle est la dé
 
 ### Étape 3 — Formuler les questions de renseignement (5 minutes)
 
-Une question OSINT est **fermée, vérifiable, et reformulable en hypothèse**. « Que sais-tu sur Delaunay ? » n'est pas une question OSINT. « Delaunay contrôle-t-il une société à Malte ? » en est une. « Quelle est l'adresse personnelle de Delaunay ? » en est une autre. Listez 3 à 5 questions principales et 5 à 10 questions secondaires.
+Une question OSINT est **fermée, vérifiable, et reformulable en hypothèse**. « Que sais-tu sur Delaunay ? » n'est pas une question OSINT. « Delaunay contrôle-t-il une société à Malte ? » en est une. « Delaunay détient-il, directement ou par une SCI, un bien immobilier dans le Vaucluse ? » en est une autre. Listez 3 à 5 questions principales et 5 à 10 questions secondaires.
 
 ### Étape 4 — Identifier les sélecteurs initiaux (2 minutes)
 
@@ -283,7 +299,7 @@ Reportez les événements datés sur une ligne temporelle. Les incohérences chr
 
 ### Étape 12 — Distinguer piste, indice, fait, hypothèse et preuve (en continu)
 
-C'est la discipline du chapitre 4. Une **piste** est une direction à explorer. Un **indice** est un élément factuel qui oriente une hypothèse. Un **fait** est un indice établi par au moins deux sources indépendantes et cotées. Une **hypothèse** est une explication candidate des faits. Une **preuve** est un fait qui établit la véracité d'une hypothèse au-delà du raisonnable. Confondre ces niveaux est l'erreur la plus fréquente de l'analyste débutant.
+C'est la discipline du chapitre 4. Une **piste** est une direction à explorer. Un **indice** est un élément factuel qui oriente une hypothèse. Un **fait** est un élément établi soit par une source primaire qui fait autorité sur ce point précis (un registre légal pour l'identité d'un mandataire), soit par au moins deux sources indépendantes et cotées. Une **hypothèse** est une explication candidate des faits. Une **preuve** est un fait qui établit la véracité d'une hypothèse au-delà du raisonnable. Confondre ces niveaux est l'erreur la plus fréquente de l'analyste débutant.
 
 ### Étape 13 — Utiliser l'IA uniquement comme assistant vérifiable (en continu)
 
@@ -291,7 +307,7 @@ Un LLM peut traduire, résumer, extraire des entités, générer des dorks. Il n
 
 ### Étape 14 — Produire une mini-note (3 minutes)
 
-Une mini-note OSINT tient en une page. **BLUF** (Bottom Line Up Front) : la conclusion en deux phrases, avec son niveau de confiance. Puis : trois à cinq faits clés cotés, une timeline, les sources, les limites. Pas de verdict, vocabulaire calibré.
+Une mini-note OSINT tient en une page. **BLUF** (Bottom Line Up Front) : la conclusion en deux phrases, avec sa probabilité et, séparément, la confiance que vous accordez au dossier. Puis : trois à cinq faits clés cotés, une timeline, les sources, les limites. Pas de verdict, vocabulaire calibré.
 
 ### Étape 15 — Identifier les limites et les suites possibles (1 minute)
 
@@ -305,7 +321,7 @@ Quelles questions restent ouvertes ? Quelles sources n'avez-vous pas pu consulte
 
 ### Contexte du mandat
 
-Un cabinet d'avocats parisien, **Legrand & Associés**, mandate une investigation OSINT sur **Marc Delaunay**, 48 ans, directeur administratif et financier de **TechnoVert SAS** — ETI française spécialisée dans les technologies de recyclage industriel, 450 collaborateurs, CA 85 M€, deux sites de production (Lyon, Lille). Le cabinet représente un actionnaire minoritaire (12 % du capital) qui formule cinq soupçons :
+Un cabinet d'avocats parisien, **Legrand & Associés**, mandate une investigation OSINT sur **Marc Delaunay**, une cinquantaine d'années, directeur administratif et financier de **TechnoVert SAS** — ETI française spécialisée dans les technologies de recyclage industriel, 450 collaborateurs, CA 85 M€, deux sites de production (Lyon, Lille). Le cabinet représente un actionnaire minoritaire (12 % du capital) qui formule cinq soupçons :
 
 1. **Détournement de fonds** vers des structures offshore via des contrats de « consulting » fictifs ou surfacturés.
 2. **Blanchiment partiel** de ces fonds en crypto-actifs.
@@ -316,7 +332,7 @@ Un cabinet d'avocats parisien, **Legrand & Associés**, mandate une investigatio
 ### Sélecteurs initiaux fournis par le client
 
 - Nom complet : Marc Delaunay.
-- Date de naissance approximative : 1976-1977.
+- Année de naissance : 1976.
 - Poste : DAF TechnoVert SAS.
 - Email professionnel : `m.delaunay@technovert.fr`.
 - Lanceur d'alerte concerné par la campagne diffamatoire : Antoine Berthier, contrôleur de gestion remercié en septembre 2025.
@@ -331,13 +347,13 @@ Produire un rapport OSINT complet, exploitable judiciairement, identifiant :
 - la campagne de désinformation : architecture, faux comptes, faux média, contenus IA, attribution probable ;
 - les éléments crypto traçables en source ouverte.
 
-Le cabinet envisage un dépôt de plainte au **Parquet National Financier** et une saisine du **C3N** (Centre de lutte contre les criminalités numériques) pour le volet désinformation et deepfake.
+Le cabinet envisage une **plainte auprès du Parquet national financier** pour le volet financier, et une plainte pour le volet désinformation et deepfake, dont l'enquête peut être confiée à l'**Office anti-cybercriminalité** de la police (OFAC) ou à l'**Unité nationale cyber** de la gendarmerie (UNC).
 
 ### Contraintes
 
 - **Délai** : 6 semaines.
 - **Budget** : raisonnable (cabinet d'avocats privé), sans accès à des bases payantes lourdes — pas de Chainalysis, pas de WorldCheck Pro, pas de Maltego Pro.
-- **Aucune interaction** avec la cible Delaunay (techniquement compétent, susceptible de détecter une approche).
+- **Aucune interaction** avec la cible Delaunay (financier expérimenté et méfiant, susceptible de détecter une approche).
 - **Aucun accès illégal** sous aucun prétexte. Pas d'accès à des données protégées, pas d'usurpation d'identité agressive, pas de phishing.
 - **OPSEC stricte** : Delaunay et ses éventuels prestataires de désinformation sont susceptibles d'observer la surface d'investigation.
 - **Rapport versable au dossier judiciaire** : chaîne de custody, capture horodatée et hashée, vocabulaire calibré, cotation explicite, limites documentées.
@@ -346,11 +362,11 @@ Le cabinet envisage un dépôt de plainte au **Parquet National Financier** et u
 
 Au fil des 103 chapitres, l'investigateur va passer du nom de Delaunay à un schéma articulé :
 
-- Un réseau de **quatre sociétés écrans** (Malte, Chypre, BVI, Luxembourg) reliées par adresse de domiciliation, nominees et flux croisés.
-- Des **flux bancaires opaques** convertis partiellement en Bitcoin via un compte particulier sur Binance, avec cashout via P2P et stablecoins USDT-TRC20 *(le détail blockchain est renvoyé au cours [OSINT & cryptoactifs](../osint-cryptoactifs/index.md))*.
-- Un **patrimoine immobilier** en SCI familiale incohérent avec les revenus déclarés (un mas en Provence à 1,8 M€, une villa à Marrakech, deux appartements parisiens dans une SCI nominee).
+- **Deux sociétés offshore** (Delta Consulting à Malte, Verde Holdings à Chypre), reliées par leur actionnariat et par un flux que mentionne une fuite publiée. L'origine de l'argent, elle, reste à établir.
+- Un **compte Binance personnel**, connu par une seule source indirecte. Aucune adresse, aucun montant : la piste crypto s'arrête là *(le traçage est renvoyé au cours [OSINT & cryptoactifs](../osint-cryptoactifs/index.md))*.
+- Un **patrimoine immobilier** en SCI familiale difficile à concilier avec les revenus estimés (un mas en Provence à 1,8 M€, une villa à Marrakech, deux appartements parisiens détenus par une SCI, à confirmer).
 - Une **campagne de désinformation** orchestrée via un blog `verites-technovert.com`, huit faux comptes coordonnés sur X (et neuf sur Telegram), un faux média `info-finance-eu.com` publiant articles diffamatoires, une **courte vidéo deepfake** d'Antoine Berthier tenant des propos compromettants fictifs, et trois fausses photographies de soirées professionnelles destinées à fabriquer un narratif d'inconduite.
-- Une **trace dans des stealer logs** : les identifiants Gmail personnels de Delaunay apparaissent dans un dump récent vendu sur un canal Telegram, fournissant un point de pivot inattendu.
+- Une **trace dans des stealer logs** : l'adresse Gmail personnelle de Delaunay est signalée par un service spécialisé, ce qui date une infection de son poste.
 
 ### Les 21 épisodes du fil rouge
 

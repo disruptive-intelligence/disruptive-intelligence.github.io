@@ -22,11 +22,11 @@ Quatorze sélecteurs sont opérationnels en OSINT moderne. Les six premiers sont
 **Sélecteurs primaires.**
 
 1. **Nom complet.** Sélecteur évident, mais imprécis en raison des homonymies. À enrichir systématiquement (date de naissance, lieu, profession).
-2. **Email.** Sélecteur puissant : utilisé partout, peu réutilisé, traçable à travers leaks, registres WHOIS, plateformes.
+2. **Email.** Sélecteur puissant : utilisé partout, peu réutilisé, traçable à travers les fuites, les plateformes et le WHOIS **historique** (le WHOIS courant est presque toujours masqué).
 3. **Username (pseudonyme).** Très puissant car les utilisateurs réutilisent souvent le même username sur plusieurs plateformes.
 4. **Téléphone.** Sélecteur d'identification fort (lié à SIM, opérateur). Utilisé sur Telegram, WhatsApp, Signal pour le découvrir.
 5. **Photo (visage, image).** Recherche inversée (Yandex, Google Lens, TinEye), reconnaissance faciale (PimEyes, FaceCheck).
-6. **Adresse postale.** Cadastre, annuaires, registres fonciers, sociétés domiciliées.
+6. **Adresse postale.** Annuaires, sociétés domiciliées, DVF pour les prix de vente. Le cadastre donne la parcelle, **pas** le nom du propriétaire (Ch.50).
 
 **Sélecteurs avancés.**
 
@@ -43,9 +43,11 @@ Quatorze sélecteurs sont opérationnels en OSINT moderne. Les six premiers sont
 
 Tous les sélecteurs n'ont pas la même puissance discriminante.
 
-**Sélecteurs forts.** Identification quasi-unique. Email (sauf en cas de partage rare), téléphone, IP avec timestamp précis, wallet crypto.
+**Sélecteurs forts.** Identification quasi-unique. Email (sauf en cas de partage rare), téléphone, wallet crypto, empreinte de certificat ou d'identifiant de mesure.
 
 **Sélecteurs faibles.** Polysémie possible. Nom commun (Jean Dupont), photo de visage standard (jumeau), prénom seul.
+
+**Sélecteurs trompeurs.** Une **IP avec horodatage** paraît forte, mais elle peut désigner des centaines d'abonnés (CGNAT mobile), un VPN ou un hébergement mutualisé : seul l'opérateur, sur réquisition et avec le **port source**, remonte à un abonné. Un **numéro de téléphone** peut avoir été réattribué. Un **pseudonyme** court est souvent pris par plusieurs personnes.
 
 **Implication.** Un pivot sur sélecteur fort = grande confiance. Un pivot sur sélecteur faible = à corroborer immédiatement.
 
@@ -56,7 +58,7 @@ Le pivot est l'opération centrale de l'OSINT.
 **Schéma.**
 
 1. Sélecteur initial S1 (ex : email `m.delaunay@technovert.fr`).
-2. Interrogation source X1 (ex : WHOIS lookups).
+2. Interrogation source X1 (ex : WHOIS historique, moteurs de recherche, services de fuites).
 3. Résultat contenant nouveau sélecteur S2 (ex : domaine `delta-consulting.eu` enregistré avec cet email).
 4. Interrogation source X2 sur S2 (ex : registre maltais).
 5. Résultat → S3 (ex : nom de société Delta Consulting Ltd, numéro d'enregistrement, administrateur).
@@ -72,7 +74,7 @@ Quelques pivots emblématiques.
 - **Email → WHOIS** : un domaine peut être enregistré avec un email personnel.
 - **Email → leaks (HIBP, DeHashed)** : exposition dans des fuites.
 - **Email → Hunter / Epieos** : confirmation d'existence, plateformes liées.
-- **Username → Sherlock / WhatsMyName / Maigret** : présence cross-plateforme.
+- **Username → Sherlock / Maigret** : présence cross-plateforme.
 - **Photo → Yandex Images / PimEyes** : autres apparitions en ligne.
 - **Photo → métadonnées EXIF** : géolocalisation GPS, appareil utilisé.
 - **Domaine → DNS / passive DNS / sous-domaines** : infrastructure complète.
@@ -94,11 +96,11 @@ L'erreur classique du débutant : pivoter au hasard, explorer toutes les directi
 
 > **MIRAGE — Épisode 2 : Sélecteurs initiaux**
 >
-> L'analyste recense les sélecteurs disponibles au démarrage : nom Marc Delaunay (sélecteur faible — au moins 23 homonymes identifiables en France), date de naissance approximative (1976-1977), poste (DAF TechnoVert SAS), email professionnel (`m.delaunay@technovert.fr`, sélecteur fort). C'est mince.
+> L'analyste recense les sélecteurs disponibles au démarrage : nom Marc Delaunay (sélecteur faible — au moins 23 homonymes identifiables en France), date de naissance approximative (1976), poste (DAF TechnoVert SAS), email professionnel (`m.delaunay@technovert.fr`, sélecteur fort). C'est mince.
 >
 > Premier pivot : recherche Google sur `"Marc Delaunay" "TechnoVert"`. Résultat : trois communiqués de presse mentionnant le poste, un profil LinkedIn ouvert (Sales Navigator inutile, profil partiel), une interview vidéo sur YouTube datée de 2023. Pivot vers LinkedIn : confirmation du parcours (X-Ponts 1999, parcours en cabinet d'audit puis ETI), photo de profil, 4 abonnements à des comptes professionnels.
 >
-> Pivot sur l'email : Hunter.io confirme existence et déliverabilité. Pivot Holehe : présence détectée sur LinkedIn, WordPress, Adobe, Spotify, Apple. Pas de présence Telegram/Signal détectable depuis l'email pro (qui ne signifie pas absence — usage probable d'email perso pour ces plateformes).
+> Pivot sur l'email : Hunter.io indique que le format d'adresse est cohérent et la boîte probablement active. Pivot Holehe : réponses positives pour Adobe et Spotify, à vérifier une par une (faux positifs fréquents). Rien sur Telegram ou Signal : ces services se rattachent à un numéro, pas à une adresse.
 >
 > Recherche WHOIS large : l'email pro n'apparaît dans aucun WHOIS public en lookup direct (les registrars masquent par défaut). Bascule vers l'hypothèse : Delaunay utilise un email personnel pour ses opérations offshore, non encore identifié. Première recherche : username dérivé du nom (`mdelaunay`, `m.delaunay`, `marcdelaunay`, `delaunaymarc`) testé sur Sherlock. Hit sur Twitter sous `@mdelaunay76` (compte verrouillé), Instagram `mdelaunay76` (compte privé), GitHub `mdelaunay` (compte sans activité 2017-2019).
 >

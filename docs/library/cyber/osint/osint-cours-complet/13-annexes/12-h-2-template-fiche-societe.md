@@ -197,7 +197,7 @@ up:
 
 ## Captures et historique
 - Wayback snapshots : [URL]
-- archive.today : [URL]
+- SingleFile / Auto Archiver : [URL]
 - Hunchly : [...]
 ```
 
@@ -229,8 +229,9 @@ up:
 - Autres : [IPTC, XMP, etc.]
 
 ## Authenticité technique
-- Détection IA (multi-outils) : [Hive, Optic, Sensity scores]
-- ELA : [analyse]
+- SynthID / C2PA : [présent / absent]
+- Détecteurs (appoint) : [outil, version, score]
+- ELA : [piste éventuelle]
 - Signaux visuels : [...]
 - Cotation : [...]
 
@@ -257,7 +258,7 @@ up:
 ## Préservation
 - Fichier archivé : [chemin local chiffré]
 - Hash : [SHA-256]
-- Horodatage qualifié : [OpenTimestamps, eIDAS]
+- Horodatage : [eIDAS qualifié / OpenTimestamps]
 ```
 
 
@@ -369,19 +370,19 @@ Cette annexe formalise la **gradation** des éléments collectés dans une enqu�
 
 *Exemple.* « Marc Delaunay est administrateur unique de Delta Consulting Ltd selon le Companies Registry Malta (capture Hunchly horodatée, hash SHA-256). »
 
-**Preuve.** Fait qui satisfait également aux exigences d'usage judiciaire : chain of custody, horodatage qualifié, signature électronique, conservation forensique, accessibilité au magistrat. Peut être ré-examinée par expertise judiciaire.
+**Preuve.** Au sens de cette grille : fait documenté de façon à satisfaire aux exigences d'usage judiciaire : chain of custody, horodatage qualifié, signature électronique, conservation forensique, accessibilité au magistrat. Le juge reste seul à dire ce qu'elle prouve. Peut être ré-examinée par expertise judiciaire.
 
-*Exemple.* « Document archivé sous référence MIRAGE/P-014, signé électroniquement PAdES-LT, horodatage eIDAS qualifié, hash SHA-256 publié, intégrité vérifiée 2 fois entre collecte et présentation. »
+*Exemple.* « Document archivé sous référence MIRAGE/P-014, signé électroniquement PAdES-LT, horodatage eIDAS qualifié, hash SHA-256 consigné, intégrité vérifiée 2 fois entre collecte et présentation. »
 
 
 ### I.2 — Tableau de gradation
 
-| Niveau | Source typique | Cotation min Admiralty | Cotation min WEP | Usage |
+| Niveau | Source typique | Cotation min Admiralty | Probabilité que cela soutient | Usage |
 |---|---|---|---|---|
 | Piste | Rumeur, forum, leak non-vérifié | C-F / 3-6 | Possible | Orientation |
 | Indice | Source secondaire, faisceau partiel | B-C / 2-3 | Possible / Probable | Soutien partiel |
-| Fait | Source primaire ou multi-corroboré | A-B / 1-2 | Probable / Très probable | Conclusion documentée |
-| Preuve | Fait + chain custody | A1 + standards judiciaires | Quasi-certain | Usage judiciaire |
+| Fait | Source primaire ou multi-corroboré | A-B / 1-2 | Jusqu'à très probable | Conclusion documentée |
+| Preuve | Fait + chain custody | A1-A2, conservation tracée | Celle du fait : la procédure ne la change pas | Usage judiciaire |
 
 
 ### I.3 — Implications méthodologiques
@@ -408,7 +409,7 @@ Un élément peut **évoluer** dans la gradation au fil de l'enquête :
 
 **Jour 1 (piste).** « Rumeur sur forum X : un cadre TechnoVert aurait des structures offshore. »
 
-**Jour 5 (indice).** « Un cadre nommé Delaunay est mentionné en relation avec une société à Malte (mention pressereg régionale anonyme). »
+**Jour 5 (indice).** « Un cadre nommé Delaunay est mentionné en relation avec une société à Malte (presse régionale, source anonyme). »
 
 **Jour 10 (fait).** « Marc Delaunay est administrateur de Delta Consulting Ltd Malte (Companies Registry Malta + OpenCorporates, A1). »
 
@@ -417,14 +418,14 @@ Un élément peut **évoluer** dans la gradation au fil de l'enquête :
 
 ### I.5 — Cas particulier — stealer logs et leaks
 
-**Stealer logs / leaks ICIJ** : statut **indice** par défaut, car la chain of custody amont est compromise (origine criminelle / journalistique). Ne peut typiquement pas accéder à statut « preuve judiciaire » sans validation par expertise indépendante ou réquisition.
+**Stealer logs / leaks ICIJ** : statut **indice** par défaut, car on ne sait pas ce qui a pu être modifié avant la publication. Ne peut typiquement pas accéder à statut « preuve judiciaire » sans validation par expertise indépendante ou réquisition.
 
-**Implication.** Citation pour orientation, pas pour conclusion. Expertise complémentaire requise pour usage judiciaire.
+**Implication.** Une fuite publiée par un consortium de presse se cite, avec sa cotation. Un journal d'infostealer oriente seulement, et ne se détient pas. Expertise complémentaire requise pour usage judiciaire.
 
 
 ### I.6 — Cas particulier — contenus IA
 
-**Contenus IA-generated** (deepfake, fausses photos, voice cloning) : leur authenticité a été niée — c'est un **fait technique** (B2 typiquement, multi-outils convergents).
+**Contenus IA-generated** (deepfake, fausses photos, voice cloning) : la fabrication devient un **fait** quand on retrouve l'original détourné, une marque SynthID ou une incohérence matérielle. Des scores de détecteurs qui convergent restent un **indice**.
 
 Mais leur attribution au commanditaire est typiquement **indice** (cohérence motivationnelle, temporelle, sans lien démonstrable en source ouverte).
 
@@ -482,14 +483,16 @@ Annexe de référence rapide pour la cotation. Détails en Ch.84 et Ch.85.
 
 | Expression | Probabilité approximative |
 |---|---|
-| Quasi-certain (almost certainly) | >95 % |
+| Quasi-certain (almost certainly) | 95-99 % |
 | Très probable (very likely) | 80-95 % |
 | Probable (likely) | 55-80 % |
-| Possible (about even chance) | 45-55 % |
+| Chances à peu près égales (roughly even chance) | 45-55 % |
 | Peu probable (unlikely) | 20-45 % |
 | Très peu probable (very unlikely) | 5-20 % |
-| Hautement improbable (almost no chance) | <5 % |
-| Indéterminable | Insuffisance d'évidence |
+| Hautement improbable (almost no chance) | 1-5 % |
+| Indéterminable | Hors échelle : information insuffisante |
+
+**« Possible » n'est pas dans l'échelle.** Le mot dit seulement que ce n'est pas exclu. Évitez-le, ou dites pourquoi vous ne pouvez pas chiffrer.
 
 **Usage.**
 
@@ -499,16 +502,16 @@ Annexe de référence rapide pour la cotation. Détails en Ch.84 et Ch.85.
 
 **Exemple combiné MIRAGE.**
 
-> « Faits : Delaunay est administrateur de Delta Consulting (A1). Delaunay est UBO de Verde Holdings (A1). Cyprus Confidential mémo documente flux Delta → Verde (B2). Conclusion : il est probable que Delaunay opère un dispositif de structures offshore. »
+> « Faits : Delaunay est administrateur de Delta Consulting (A1). Delta est l'actionnaire de Verde Holdings (A1). Cyprus Confidential mémo documente flux Delta → Verde (B2). Conclusion : il est très probable que Delaunay contrôle les deux sociétés ; l'origine des fonds n'est pas établie. »
 
-Les faits sont en A1/B2 ; la conclusion est « probable » (probabilité estimée 55-80 %).
+Les faits sont en A1/B2 ; la conclusion est « très probable » (80-95 %), et ne dit rien des flux venus de TechnoVert.
 
 
 ### J.3 — Pièges fréquents
 
 **Confondre cotation fait et cotation conclusion.** Un fait A1 ne donne pas une conclusion « quasi-certaine » automatiquement. Il faut **plusieurs faits convergents et indépendants** pour atteindre quasi-certitude.
 
-**Cotation par défaut.** Coter F6 par défaut quand on ne sait pas. Ne pas inventer.
+**Cotation par défaut.** F6 veut dire « impossible à évaluer », pas « mauvais ». C'est la bonne cote d'un compte inconnu, pas celle d'un travail que l'on n'a pas fait.
 
 **Sur-cotation.** Tentation de coter A1 ce qui est en réalité B2. Garder discipline.
 
@@ -522,25 +525,26 @@ Les faits sont en A1/B2 ; la conclusion est « probable » (probabilité estimé
 | Forme à utiliser | Sens |
 |---|---|
 | « Fait : ... (A1) » | Fait coté |
-| « Niveau de confiance : probable » | Conclusion WEP |
+| « Il est probable que... » | Probabilité d'un fait |
+| « Confiance dans l'analyse : modérée, car... » | Solidité des sources et du raisonnement |
 | « Faisceau d'indices (B2, B2, C3) convergeant vers... » | Faisceau coté |
-| « Il est probable que... (probable, niveau de confiance) » | Conclusion explicite |
+| Jamais les deux dans la même phrase | Règle de l'ICD 203 |
 
 
 ### J.5 — Tableau de référence rapide
 
 | Situation | Cotation typique |
 |---|---|
-| Registre officiel français | A1 |
-| Communiqué officiel d'entreprise | A1 |
+| Registre officiel français | A1 sur ce qui est contrôlé, A2-A3 sur ce qui est déclaré |
+| Communiqué officiel d'entreprise | A1 sur son existence, C3 sur ses affirmations |
 | Article presse établie (Le Monde, FT, etc.) | B1-B2 |
 | Blog d'expert reconnu | C2-C3 |
 | Tweet d'un journaliste réputé | B2-B3 |
 | Tweet d'un compte anonyme | D3-D4 |
 | Leak ICIJ vérifié | B2 |
-| Stealer log | C3 |
+| Stealer log | C3 (et non détenu) |
 | Rumeur de forum | E5 |
-| Détection IA Hive 78 % | B2 sur le score |
+| Détection IA Hive 78 % | C3, jamais une preuve |
 | LLM cloud sans vérification | F6 (jamais cotable) |
 
 
@@ -560,7 +564,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 
 **Action.** Définir mandat, périmètre, IR, bornes, OPSEC, livrables, durée.
 
-**Livrable.** Statement of Request (SOR) écrit et validé.
+**Livrable.** Statement of Requirements (SOR) écrit et validé.
 
 **Référence cours.** Ch.12.
 
@@ -621,7 +625,7 @@ Workflow synthétique en 10 étapes pour conduire une enquête OSINT. Référenc
 
 ### K.8 — Étape 8 : Cotation finale et formulation
 
-**Action.** Pour chaque conclusion, niveau de confiance WEP. Formulation calibrée.
+**Action.** Pour chaque conclusion, probabilité (WEP), puis confiance dans l'analyse. Formulation calibrée.
 
 **Livrable.** Brouillon de conclusions calibrées.
 
@@ -691,13 +695,13 @@ Sujet : [...]
 Auteur : [Cellule, Cabinet]
 Date : [YYYY-MM-DD]
 Classification / TLP : [TLP:AMBER+STRICT]
-Niveau de confiance global : [Quasi-certain / Très probable / 
-Probable / Possible / Indéterminable]
+Confiance dans l'analyse : [élevée / modérée / faible]
+et pourquoi]
 
 ═══════════════════════════════════════════════════════════════
 
 BLUF
-[Conclusion principale en 3-5 lignes. Calibrée WEP. Recommandation 
+[Conclusion principale en 3-5 lignes. Calibrée WEP. Recommandation
 principale en une phrase.]
 
 CONTEXTE
@@ -727,7 +731,7 @@ ANNEXES (sur demande)
 ═══════════════════════════════════════════════════════════════
 
 Signature électronique : [PAdES-LT]
-Hash SHA-256 de cette note : [...]
+Hash SHA-256 : [dans un fichier séparé]
 Horodatage : [YYYY-MM-DD HH:MM, eIDAS qualifié]
 ```
 
@@ -742,12 +746,12 @@ Référence interne : [MANDAT/RAPPORT-XXX vY.Z]
 Auteur : [Cabinet]
 Date : [YYYY-MM-DD]
 Classification : [TLP:AMBER+STRICT]
-Niveau de confiance global : [Probable]
+Confiance dans l'analyse : [modérée]
 
 CONCLUSION PRINCIPALE (BLUF)
 
-[Paragraphe de 5-8 lignes formulant la conclusion principale 
-de l'enquête, calibrée WEP, intégrant la recommandation 
+[Paragraphe de 5-8 lignes formulant la conclusion principale
+de l'enquête, calibrée WEP, intégrant la recommandation
 principale.]
 
 POINTS CLÉS
@@ -780,7 +784,7 @@ RECOMMANDATIONS PRINCIPALES
 
 [Page break]
 
-Le rapport complet (corps + annexes) est joint pour 
+Le rapport complet (corps + annexes) est joint pour
 approfondissement.
 ```
 
@@ -843,7 +847,7 @@ Type de menace : [malware / phishing / intrusion / exfil / autre]
 Acteur supposé : [identifié / non identifié]
 Cible : [client / sector / général]
 Sévérité : [Faible / Modérée / Élevée / Critique]
-Action recommandée : [Information / Vigilance / Mitigation / 
+Action recommandée : [Information / Vigilance / Mitigation /
 Incident response]
 
 ═══════════════════════════════════════════════════════════════
@@ -923,7 +927,7 @@ Classification : [TLP:AMBER+STRICT]
 
 SYNTHÈSE
 
-[Synthèse des évolutions significatives sur la période en 3-5 
+[Synthèse des évolutions significatives sur la période en 3-5
 lignes.]
 
 ÉVOLUTIONS DÉTECTÉES
@@ -1002,7 +1006,7 @@ Modèles de représentation visuelle pour graphes d'enquête et timelines. Cohé
 **Sémantique force du lien.**
 
 - Trait plein épais : lien démontré (A1).
-- Trait plein moyen : lien établi (B2).
+- Trait plein moyen : lien solide (B2).
 - Trait plein fin : lien probable (C3).
 - Trait pointillé : lien suggéré (D-E).
 
@@ -1022,18 +1026,18 @@ Structure :
 
 Arêtes principales :
 
-- Delaunay → TechnoVert (employer, trait plein épais).
+- Delaunay → TechnoVert (emploi, trait plein épais).
 - Delaunay → Delta Consulting (director, A1).
-- Delaunay → Verde Holdings (UBO, A1).
+- Delta Consulting → Verde Holdings (actionnaire, A1).
 - Delta → Verde (flux financiers, B2).
-- TechnoVert → Delta (flux probables, C3 pointillé épais).
+- TechnoVert → Delta (flux supposé, C3, pointillé).
 - Faux médias ↔ comptes X (amplification).
 - Berthier ← (cible) ← cluster désinformation.
 
 
 ### M.3 — Outils de production graphes
 
-**Maltego (commercial / Casefile gratuit).** Le standard professionnel. Pivots intégrés, exports propres.
+**Maltego (commercial, version gratuite limitée).** Le standard professionnel. Pivots intégrés, exports propres.
 
 **Gephi (open source).** Standard académique. Algorithmes communautés (Louvain), modularité.
 
@@ -1096,34 +1100,34 @@ Arêtes principales :
 ```
 2019-06  TechnoVert : embauche Delaunay DAF
          ●
-         
+
 2020-03  Création Delta Consulting (Malte)
          ●
-         
-2020-Q3  Premiers flux supposés TechnoVert→Delta
+
+2021-09  Premiers flux supposés TechnoVert→Delta
          ○ (indice)
-         
+
 2022-01  Création Verde Holdings (Chypre)
          ●
-         
+
 2025-04  Audit interne TechnoVert
          ●
-         
+
 2025-05  Berthier signale en interne
          ○
-         
+
 2025-09-15  Licenciement Berthier
          ●●● (événement majeur)
-         
+
 2025-10-12  Création verites-technovert.com
          ●
-         
+
 2025-10-18  Création info-finance-eu.com
          ●
-         
+
 2026-03-03  Vidéo deepfake publiée
          ●●● (événement majeur)
-         
+
 2026-05-16  Mandat MIRAGE
          ●
 ```
@@ -1163,24 +1167,26 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 
 **ChatGPT (OpenAI).** Multimodal très mature, écosystème riche. Usages OSINT : tous standards + génération de code. API mature.
 
-**Gemini (Google).** Multimodal natif, intégration Google Search, contexte long (jusqu'à 1M tokens). Usages OSINT : analyse de très longs corpus.
+**Gemini (Google).** Multimodal natif, intégration Google Search, contexte long (un million de jetons et plus). Usages OSINT : analyse de très longs corpus.
 
 **Mistral.** Européen. Open source partial. Mistral Large compétitif. Standard pour souveraineté EU.
 
 
 ### N.2 — LLMs locaux open source
 
-**Llama 3.3 / Llama 4 (Meta).** Référence open source 2026. Performances ~Claude 2023.
+**Llama (Meta).** Longtemps la référence en local, moins en avance aujourd'hui.
 
-**Mistral Large.** Européen, déployable local.
+**Mistral.** Européen, plusieurs modèles à poids ouverts, du petit au très grand.
 
-**Qwen 2.5 / Qwen 3 (Alibaba).** Multilingue chinois fort, open source.
+**Qwen (Alibaba).** Très bon en multilingue, nombreuses tailles, poids ouverts.
 
-**DeepSeek R1.** Raisonnement avancé, open source.
+**DeepSeek, gpt-oss (OpenAI).** Raisonnement, poids ouverts, machines puissantes.
 
-**Gemma 2 / 3 (Google).** Compact, multilingue.
+**Gemma (Google).** Compact, multilingue.
 
-**Phi-4 (Microsoft).** Compact mais performant.
+**Phi (Microsoft).** Compact mais performant.
+
+**Les versions changent tous les deux ou trois mois.** Choisissez selon la mémoire de votre machine, puis testez sur dix documents de vos propres enquêtes, en français.
 
 **Outils déploiement.**
 
@@ -1198,7 +1204,7 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 
 **Gemini.** Multimodal natif.
 
-**LLaVA (open source local).** Pour OPSEC stricte.
+**Gemma, Mistral (vision).** En local, pour une image confidentielle.
 
 **Qwen-VL (open source).** Alternative multilingue.
 
@@ -1209,11 +1215,11 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 
 **CrewAI.** Multi-agents orchestrés, simple.
 
-**AutoGen (Microsoft).** Multi-agents conversationnels.
+**AutoGen (Microsoft).** En maintenance ; Microsoft oriente vers *Agent Framework*.
 
-**OpenAI Assistants API.** Agents managés par OpenAI.
+**OpenAI Responses API et Agents SDK.** Remplacent l'Assistants API, arrêtée le 26 août 2026.
 
-**Claude tool use.** Capacités d'orchestration d'outils par Claude.
+**Claude (utilisation d'outils, Agent SDK).** Agents qui appellent vos outils, y compris par MCP.
 
 **LlamaIndex.** RAG et knowledge graphs avec LLMs.
 
@@ -1222,22 +1228,22 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 
 **Géolocalisation.**
 
-- **GeoSpy** (geospy.ai) : géolocalisation par photo.
-- **GeoSeer, PicArta** : alternatives.
+- **Modèles généralistes** : bons pour proposer des pistes, jamais pour conclure.
+- **Raven** (ex-GeoSpy) : réservé aux forces de l'ordre.
 
 **Détection contenus IA.**
 
-- **Hive Moderation** : multi-modèles, standard.
-- **Optic AI or Not** : interface simple.
+- **Hive Moderation** : multi-modèles, score à prendre comme un indice.
+- **AI or Not** : interface simple.
 - **Sensity AI** : deepfakes (institutionnel).
-- **Intel FakeCatcher** : physiologique.
+- **Intel FakeCatcher** : visages seulement, démonstrateur.
 - **Reality Defender** : enterprise.
 - **Resemble Detect** : voix.
 - **GPTZero, Originality** : texte (faible fiabilité).
 
 **Watermarking.**
 
-- **SynthID** (Google) : détecteur intégré progressivement.
+- **SynthID** (Google) : détecteur public depuis octobre 2026.
 
 **Provenance.**
 
@@ -1259,9 +1265,9 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 
 ### N.6 — Outils ASM agentic
 
-**Bitsight, RiskIQ, SecurityScorecard.** Standards enterprise.
+**Bitsight, Microsoft Defender EASM, SecurityScorecard.** Standards enterprise.
 
-**Censys Continuous, Shodan Monitor.** ASM continu.
+**Censys ASM, Shodan Monitor.** ASM continu.
 
 **Palo Alto Cortex Xpanse.** Enterprise ASM.
 
@@ -1270,11 +1276,11 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 
 **Recorded Future.** Référence standard CTI institutionnelle. AI-augmented.
 
-**Mandiant Advantage.** Google / Mandiant.
+**Google Threat Intelligence.** Réunit Mandiant et VirusTotal.
 
-**CrowdStrike Falcon X.** Enterprise.
+**CrowdStrike Falcon Intelligence.** Enterprise.
 
-**Flashpoint, KELA, Cybersixgill.** Dark web focused.
+**Flashpoint, KELA, Bitsight (ex-Cybersixgill).** Dark web focused.
 
 **Searchlight Cyber, DarkOwl, Flare.** Deep web monitoring.
 
@@ -1316,27 +1322,27 @@ Catalogue détaillé des outils IA et agentic spécifiquement utiles à l'OSINT 
 
 **Pour comparer LLMs.**
 
-- **Open LLM Leaderboard** (Hugging Face).
-- **Chatbot Arena**.
-- **MMLU, HumanEval** : benchmarks classiques.
+- **Artificial Analysis** : comparaisons à jour, prix compris (l'Open LLM Leaderboard de Hugging Face est arrêté).
+- **LMArena** (ex-Chatbot Arena) : votes d'utilisateurs, donc préférences plus que justesse.
+- **MMLU, HumanEval** : saturés, peu utiles aujourd'hui.
 
-**Pour évaluation spécifique OSINT.** Pas de benchmark standardisé en 2026. Évaluation au cas par cas.
+**Pour évaluation spécifique OSINT.** Pas de référence générale. Bellingcat publie des tests de géolocalisation répétés ; pour le reste, faites le vôtre.
 
 
 ### N.12 — Stratégie de choix d'outils
 
 **Pour budget limité (analyste indépendant).**
 
-- LLMs locaux Ollama + Llama 3.3 70B.
+- LLM local avec Ollama, modèle de 8 à 30 milliards de paramètres (un 70B demande plus de 40 Go de mémoire).
 - Outils OSINT classiques gratuits.
-- Hive Moderation freemium.
-- Investissements ciblés (Hunchly, Hudson Rock si nécessaire).
+- SynthID et C2PA, gratuits, avant tout détecteur payant.
+- Investissements ciblés (Pappers, Hunchly).
 
 **Pour cabinet moyen.**
 
 - Mix LLMs locaux + abonnements Claude / ChatGPT.
 - Outils standards payants (Pappers Pro, OpenCorporates, DomainTools).
-- Détection IA payante (Sensity si volume).
+- Détection IA : seulement si le volume le justifie.
 - Maltego.
 
 **Pour institution.**

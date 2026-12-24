@@ -9,43 +9,51 @@ up:
   - index.md
 ---
 
-## 95.1 Présentation du cas
+## 95.1 Le mandat que l'on refuse
 
-Un compte X pseudonyme `@whistleblower_fr` publie depuis 6 mois des allégations détaillées de fraude contre une grande entreprise française, en revendiquant être un ancien employé. Le cabinet d'avocats de l'entreprise mandate l'analyste pour identifier qui se cache derrière, dans le but d'une procédure en diffamation potentielle.
+Un compte X pseudonyme `@whistleblower_fr` publie depuis 6 mois des allégations détaillées de fraude contre une grande entreprise française, en se présentant comme un ancien employé. Le cabinet d'avocats de l'entreprise demande à l'analyste **d'identifier l'auteur**, en vue d'une action en diffamation.
 
-**Cadrage éthique préalable.** L'identification d'un lanceur d'alerte présumé soulève des enjeux. Le mandat est documenté. L'analyste s'engage à :
+**Décision : non, pas cette question-là.** L'auteur a toutes les apparences d'un **lanceur d'alerte**, et le demandeur est l'entreprise mise en cause.
 
-- Vérifier d'abord si les allégations sont publiquement étayées.
-- Documenter prudemment.
-- Ne pas exploiter pour intimidation.
-- Limiter la diffusion au mandat (avocats de l'entreprise, pas publication, pas réseau social).
-- Refuser si glissements vers harcèlement.
+- **Confidentialité** : divulguer l'identité d'un lanceur d'alerte dont on a eu connaissance dans le circuit d'un signalement est puni de 2 ans et 30 000 € (loi du 9 décembre 2016, art. 9).[^lanceur]
+- **Entrave et procédure abusive** : faire obstacle à un signalement est puni d'un an et 15 000 € (art. 13), et une action abusive expose à une amende civile qui peut atteindre 60 000 €.
+- **Représailles** : interdites, et votre rapport en serait l'instrument.
+- **Procédures-bâillons** : depuis le décret du 30 avril 2026, le juge civil peut rejeter rapidement une action destinée à faire taire, et faire avancer les frais par le demandeur.[^slapp]
+- **Limite de cette protection** : elle suppose une personne physique de bonne foi, et des conditions pour une divulgation **publique**. Ce n'est pas à l'analyste d'en juger.
 
-## 95.2 Étape 1 — Analyse du compte
+**Ce que l'on propose à la place.** Vérifier si les **allégations** sont étayées par des sources publiques. C'est utile au client, à ses avocats, et sans danger pour l'auteur. Le refus et la contre-proposition sont écrits.
+
+## 95.2 Le mandat que l'on accepte
+
+**Le cas retenu.** Une chercheuse est harcelée depuis 6 mois par un compte X pseudonyme, `@verite_labo`, qui a publié son adresse et la photo de son immeuble. Son avocat mandate l'analyste. La question n'est pas « qui est-ce ? » mais : **« quels éléments rendront la plainte exploitable, et le compte peut-il être rattaché à d'autres comptes ? »**
+
+**Pourquoi c'est légitime.** La demandeuse est la victime, les faits sont des délits (harcèlement en ligne, art. 222-33-2-2 ; divulgation d'informations mettant en danger, art. 223-1-1), et le résultat va à son avocat puis à l'enquêteur.
+
+**Règles fixées d'avance.**
+
+- Aucun contact avec le compte, aucun lien piégé.
+- Un nom éventuel reste une **hypothèse**, dans une annexe remise à l'avocat seul.
+- Rien n'est publié, même « pour aider ».
 
 **Profil.**
 
-- @whistleblower_fr, créé en juillet 2025.
-- Photo profil : avatar génériquement « business-like » (à tester pour origine IA).
-- Bio : « Ancien employé. Je dis ce que vous taisez. »
-- 1842 followers, 12 followings.
-- 287 posts.
+- `@verite_labo`, créé en juillet 2025, 287 messages en 6 mois.
+- Avatar : visage généré par IA (yeux alignés, aucun double en recherche inversée).
+- « À propos de ce compte » : basé en France, un changement de pseudonyme.
 
-**Analyse photo profil.** Hive Moderation : 78 % « AI-generated ». Optic AI or Not : « AI ». **Conclusion : photo IA, pas un visage réel.**
-
-**Cohérence linguistique.** Style soigné, vocabulaire de cadre supérieur, références à des processus internes (RH, comité de direction, audit) avec terminologie professionnelle.
+**Premier geste : préserver.** Export des messages, captures avec adresse et heure, hash, et constat de commissaire de justice pour les trois messages les plus graves. Le signalement à la plateforme vient **après** : une suspension efface l'accès aux preuves.
 
 ## 95.3 Étape 2 — Analyse des posts
 
 **Patterns.**
 
-- 287 posts en 6 mois ≈ 1.6 / jour.
-- Horaires : majoritaire 19h-23h français.
-- Jours : très peu le weekend, suggérant pratique professionnelle structurée.
-- Allégations factuelles spécifiques (noms de dirigeants, processus internes, chiffres).
-- Pas de réponse aux mentions techniques pointues (suggère prudence opérationnelle).
+- 287 messages en 6 mois, environ 1,6 par jour.
+- Horaires : surtout 19 h-23 h, heure française.
+- Jours : très peu le week-end.
+- Détails précis sur le laboratoire (réunions, calendrier d'un appel à projets).
+- Ancien pseudonyme retrouvé dans des réponses archivées : `labo_verites`.
 
-**Conclusion préliminaire.** Probablement un humain, vraisemblablement avec expérience effective dans l'entreprise (cohérence des détails internes). Pseudo prudent (avatar IA).
+**Conclusion préliminaire.** Une personne, probablement proche du milieu professionnel de la victime. Rien de plus.
 
 ## 95.4 Étape 3 — Stylométrie légère
 
@@ -59,75 +67,77 @@ Un compte X pseudonyme `@whistleblower_fr` publie depuis 6 mois des allégations
 - Capitalisations : sobre.
 - Vocabulaire : « gouvernance », « processus », « conformité », « éthique ».
 
-**Hypothèse.** Profil cadre supérieur, formation universitaire ou ingénieur, sensibilité gouvernance / conformité (possiblement audit ou contrôle).
+**Hypothèse.** Auteur diplômé, à l'aise avec le vocabulaire administratif. Cela décrit des milliers de personnes : utile pour écarter, pas pour désigner.
 
 ## 95.5 Étape 4 — Recherche cross-plateformes
 
-**Sherlock sur `whistleblower_fr`.** Pas d'autres comptes ce username.
+**Recherche des deux pseudonymes.** Rien pour `verite_labo`. `labo_verites` existe sur un forum universitaire, avec des messages de 2023.
 
-**Recherche dans documents internes (sites entreprise publics).** Recherche de tournures stylométriques spécifiques détectées sur les sites publics de l'entreprise (communiqués, blog interne consulté).
+**Comparaison.** Même sujet, mêmes griefs, mêmes tournures, et une phrase reprise mot pour mot.
 
-**Hit faible.** Aucune correspondance directe.
+**Portée.** Le lien entre les deux comptes est **probable** : le pseudonyme est peu courant et le contenu concorde.
 
-**Approche alternative.** Recherche par sujets abordés. Les allégations concernent un processus spécifique : « audit interne 2022 » d'une filiale.
+**Arrêt volontaire.** Le profil du forum affiche une ville et un domaine d'activité. L'analyste les note, sans chercher de nom.
 
-## 95.6 Étape 5 — Recherches LinkedIn
+## 95.6 Étape 5 — Le piège du groupe de suspects
 
-**Compte d'investigation LinkedIn (compte invest mature).**
+**La tentation.** Chercher sur LinkedIn les collègues et anciens collègues de la victime dans ce domaine, et comparer.
 
-**Recherche.** Anciens employés de l'entreprise sur la période (audit interne, finance, conformité, RH supérieures).
+**Ce que cela donnerait.** Vingt-trois profils correspondants, dont un « qui colle bien ».
 
-**Filtres.** Postes « audit », « contrôle », « risque », « gouvernance », « conformité », chez l'entreprise cible entre 2020 et 2024 (a quitté entre 2024 et 2025).
+**Pourquoi c'est un mauvais raisonnement.** On a construit soi-même la liste, à partir de critères larges. Dans un groupe de vingt-trois personnes, il y en aura **toujours** une qui colle mieux que les autres, y compris si le coupable n'y figure pas.
 
-**Résultats.** 23 profils correspondants.
+**Ce que cela coûterait.** Vingt-deux innocents profilés, et peut-être un vingt-troisième désigné à tort.
 
-## 95.7 Étape 6 — Triangulation
+## 95.7 Étape 6 — Ce qui permettrait vraiment d'identifier
 
-**Croisement.**
+**Par la justice, avec des données que l'OSINT n'a pas.**
 
-- Profil 1 : a quitté l'entreprise en juillet 2024 (timing aligné avec création @whistleblower_fr en juillet 2025).
-- Profil 1 : poste senior en audit interne 2020-2024, exposition au processus mentionné dans les posts.
-- Profil 1 : signatures de mémos publics avec mêmes tournures stylométriques (« il faut savoir », « rappelons »).
-- Profil 1 : photo correspondant à description vague que le compte donne accidentellement de lui-même.
+- Adresses IP de connexion et numéro ou adresse d'inscription, demandés à X et au forum sur réquisition.
+- Identité de l'abonné chez l'opérateur, avec date, heure et port source.
+- Exploitation du téléphone et de l'ordinateur en cas de perquisition.
 
-**Hypothèse forte.** Profil 1 est probablement @whistleblower_fr. Cotation B2.
+**Le temps presse.** Ces données ne sont gardées que pour une durée limitée, souvent un an. La plainte doit donc partir vite, avec les identifiants numériques des comptes et l'adresse exacte de chaque message.
 
 ## 95.8 Étape 7 — Vérifications complémentaires
 
 **Avant conclusion, vérifications.**
 
-**Aliase numérique.** GitHub / autres comptes de Profil 1 ? Recherche Holehe / Sherlock sur email LinkedIn présumé : aucun lien direct.
+**Explication rivale.** Deux personnes peuvent partager un pseudonyme et des griefs, ou l'une copier l'autre. La phrase identique peut venir d'un texte commun : recherche faite, aucun texte source trouvé.
 
-**Cohérence temporelle.** Profil 1 a-t-il signalé en interne d'abord, est-il en procès, a-t-il témoigné ailleurs ? Recherche presse : oui, mentionné dans une enquête presse 2024 comme « source anonyme proche du dossier ».
+**Chronologie.** Le premier message agressif suit de quatre jours la publication d'un résultat contesté. Élément de contexte pour l'enquêteur.
 
-**Cohérence motivationnelle.** Profil 1 aurait pu créer @whistleblower_fr pour continuer à dénoncer publiquement après son départ. Cohérent.
+**Sécurité de la victime.** Son adresse circule : demande de retrait à la plateforme, déréférencement, alerte aux proches, et conseils du cours [OPSEC & privacy](../../../cti/opsec-privacy/index.md).
 
 ## 95.9 Étape 8 — Cotation finale et formulation
 
-**Cotation.** B2 forte (faisceau d'indices convergents : timing, expertise, stylométrie, photo, presse anonyme). Pas A1 (pas d'aveu direct, pas de lien email/IP démontré).
+**Conclusion.** Lien entre les deux comptes : probable. Confiance dans l'analyse : modérée. Identité de l'auteur : **non déterminable** en source ouverte.
 
 **Formulation pour rapport.**
 
-> Plusieurs éléments convergents suggèrent fortement que le compte @whistleblower_fr est probablement opéré par [Nom], ancien auditeur interne ayant quitté l'entreprise en juillet 2024. Ces éléments sont : (a) cohérence temporelle entre départ et création du compte, (b) cohérence des sujets abordés avec son périmètre d'intervention en interne, (c) cohérence stylométrique avec mémos publics signés, (d) source anonyme mentionnée dans la presse 2024 dans des termes compatibles. Niveau de confiance : probable. **Démonstration directe par lien email / IP / aveu nécessiterait approche complémentaire (réquisition judiciaire si procédure engagée).**
+> Le compte `@verite_labo` a publié, entre juillet et décembre 2025, 41 messages visant la plaignante, dont 3 divulguent son adresse (pièces 1 à 41). Il a porté auparavant le pseudonyme `labo_verites`, également utilisé sur un forum universitaire en 2023 (pièces 42 à 47). Il est probable que les deux comptes aient le même auteur. L'identification de celui-ci relève de réquisitions, dont la liste est proposée en annexe.
 
 ## 95.10 Étape 9 — Discussion éthique
 
-**Pour le rapport.**
+**Pour tout mandat d'identification, trois questions.**
 
-- L'analyste rappelle au cabinet que [Nom] a probablement le statut de **lanceur d'alerte** au sens des dispositifs européens (directive 2019/1937) et français (loi Sapin 2 modifiée).
-- Procédure abusive en diffamation peut constituer une **infraction nouvelle** (procédure-bâillon, art. 712-1 et suivants du CPP modifié).
-- Recommandation : avant action en justice, audit des allégations factuelles ; si certaines sont fondées, gestion par dialogue ou enquête interne, pas action judiciaire.
+- Qui demande, et que fera-t-il du nom ?
+- La personne recherchée a-t-elle un droit à l'anonymat (alerte, source, victime, opposant) ?
+- Si je me trompe de personne, que lui arrive-t-il ?
 
-L'analyste a fait son travail technique ; il assume aussi sa responsabilité morale en alertant.
+Une réponse gênante à l'une des trois suffit pour refuser ou réorienter.
 
 ## 95.11 Pédagogie
 
 Ce cas illustre :
 
-- Maturité OPSEC d'une cible (avatar IA, pseudonyme).
-- Triangulation par stylométrie + cohérence temporelle + cohérence thématique.
-- Cotation prudente (B2 plutôt que A1 sans aveu direct).
-- Responsabilité éthique de l'analyste qui peut alerter sur les conséquences possibles.
-- Limite OSINT : démonstration directe demande réquisition judiciaire.
+- Refus argumenté, avec une contre-proposition utile.
+- Préservation avant signalement.
+- Rattachement de comptes entre eux, plutôt que d'un compte à une personne.
+- Piège du groupe de suspects que l'on a soi-même constitué.
+- Passage de relais à la justice, avec des identifiants exploitables.
+
+[^lanceur]: Le Club des juristes, [Lanceurs d'alerte : qui protège ceux qui nous alertent ?](https://www.leclubdesjuristes.com/droit/lanceurs-dalerte-qui-protege-ceux-qui-nous-alertent-17842/).
+[^slapp]: Banque des Territoires, [Liberté d'expression : un décret transpose la directive sur les procédures-bâillons](https://www.banquedesterritoires.fr/liberte-dexpression-un-decret-transpose-la-directive-sur-les-procedures-baillons), mai 2026.
 
 -----

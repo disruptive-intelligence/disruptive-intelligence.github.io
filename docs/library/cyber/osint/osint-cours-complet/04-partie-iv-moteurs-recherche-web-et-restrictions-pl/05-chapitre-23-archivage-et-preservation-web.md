@@ -34,30 +34,33 @@ L'**archivage anticipé** est devenu une stratégie défensive et offensive : ca
 
 **Limites.**
 
-- Pas tout est archivé (sites bloquant les crawlers, contenu derrière login).
+- Tout n'est pas archivé : contenu derrière connexion, sites qui refusent le robot. En 2026, les blocages se sont multipliés, par crainte de l'aspiration par des IA : le New York Times et le Guardian ont restreint l'accès, et plus de 340 médias locaux américains ont suivi.[^waybackblock] **L'absence d'archive ne prouve donc plus rien** sur l'ancienneté ou l'existence d'une page.
 - Snapshots irréguliers pour sites mineurs.
 - Délais avant indexation.
-- Risque de suppression sur demande (rare mais possible).
+- Retrait possible à la demande du site ou de la personne, y compris pour des captures anciennes : gardez toujours une copie locale.
+- Une capture peut **mélanger des dates** : la page est d'un jour, ses images d'un autre. Vérifiez l'horodatage de chaque élément avant de conclure.
 
 ## 23.3 archive.today
 
-**archive.today** (ou archive.ph, archive.is) est complémentaire à Wayback.
+**archive.today** (archive.ph, archive.is) a longtemps été le complément naturel de Wayback. **Ce n'est plus un outil de preuve.**
 
-**Forces.**
+- **Janvier 2026** : son exploitant a inséré dans la page de CAPTCHA un code qui utilisait le navigateur des visiteurs pour attaquer le site d'un blogueur.
+- **Captures modifiées** : des contributeurs de Wikipédia ont montré que certaines pages archivées avaient été altérées après coup.
+- **20 février 2026** : la Wikipédia anglophone bannit le service, suivie par d'autres versions, dont la française.[^archivetoday-2]
+- **Exploitant inconnu**, que le FBI cherche à identifier.
 
-- Archive sur demande (snapshot immédiat).
-- Capture meilleure du JavaScript-rendered content.
-- Captures les pages Twitter/X mieux que Wayback.
-- Pas affecté par les protections anti-crawler de certains sites.
-- Snapshots persistants.
+**Ce qu'il sait encore faire.**
 
-**Limites.**
+- Montrer une page derrière un mur payant ou mal rendue ailleurs, comme **piste**.
+- Retrouver d'anciennes captures de X qui n'existent nulle part ailleurs.
 
-- Pas de recherche full-text.
-- Modèle économique opaque.
-- Disponibilité variable.
+**Règles d'emploi en 2026.**
 
-**Combinaison.** Pour chaque archive critique : sauvegarder sur **Wayback Machine** ET **archive.today**. Redondance défensive.
+- Consulter depuis un navigateur isolé, jamais depuis le poste d'enquête principal.
+- Ne jamais y déposer une page : l'exploitant voit ce qui vous intéresse.
+- Ne jamais le citer comme seule source : il faut une seconde archive ou la page d'origine.
+
+**Combinaison recommandée.** Pour chaque page décisive : **capture locale** rejouable (WACZ ou SingleFile), hash et horodatage, **plus** une sauvegarde sur la **Wayback Machine**. **Ghostarchive** et **Perma.cc** (partenariats académiques et juridiques) peuvent servir de seconde archive publique.
 
 ## 23.4 Conifer et Webrecorder
 
@@ -152,10 +155,10 @@ Pour les événements en direct (X Spaces, Twitter Spaces, YouTube Live, Twitch 
 | Sensibilité du contenu | Stratégie d'archivage |
 |---|---|
 | Public stable | Wayback + lien dans journal |
-| Public éphémère | Wayback + archive.today + capture locale |
-| Critique pour enquête | Wayback + archive.today + Hunchly + SingleFile + hash |
+| Public éphémère | Wayback + capture locale |
+| Critique pour enquête | Wayback + Hunchly + SingleFile + hash |
 | Judiciaire | Tout ci-dessus + horodatage qualifié + FAW si dispo |
-| Vidéo importante | yt-dlp + capture page + hash + métadonnées EXIF |
+| Vidéo importante | yt-dlp + capture page + hash + métadonnées du conteneur (ExifTool, MediaInfo) |
 | Live éphémère | OBS dual-stream + hash final |
 
 ## 23.13 Outils en évolution rapide
@@ -165,6 +168,9 @@ L'écosystème change. En 2026, surveiller :
 - L'évolution de Wayback Machine (financement, politique de retrait).
 - Les nouvelles solutions de capture mobile.
 - Les outils dédiés au capture des contenus AI-generated (provenance C2PA).
-- Les outils d'archivage de **dark web** spécifiques (Onionland, OnionScan).
+- L'archivage des services **.onion**, qui demande des outils et des précautions propres (voir [Dark Web](../../../cti/dark-web/index.md)).
+
+[^waybackblock]: Nieman Lab, [More than 340 local news outlets are limiting the Internet Archive's access](https://www.niemanlab.org/2026/05/more-than-340-local-news-outlets-are-limiting-the-internet-archives-access-to-their-journalism/), mai 2026 ; Internet Archive, [FAQ : Publishers blocking the Wayback Machine](https://help.archive.org/help/faq-publishers-blocking-the-wayback-machine/).
+[^archivetoday-2]: Wikimedia, [Archive.today incident](https://meta.wikimedia.org/wiki/Archive.today_incident), 2026.
 
 -----

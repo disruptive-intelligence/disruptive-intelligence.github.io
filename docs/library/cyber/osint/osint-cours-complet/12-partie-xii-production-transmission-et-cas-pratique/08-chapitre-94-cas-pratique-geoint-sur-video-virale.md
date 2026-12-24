@@ -49,13 +49,13 @@ yt-dlp https://x.com/[user]/status/[id]
 
 **Détection IA.**
 
-- Sensity AI : 12 % « likely real ».
-- FakeCatcher : signal physiologique cohérent.
+- Classifieurs : aucun signal particulier (cité, sans en tirer de conclusion).
+- SynthID et C2PA : rien, ce qui n'exclut rien.
 - Pas de signaux visuels d'IA générative (cohérence frame par frame).
 
 **Recherche inversée des frames clés.** Yandex + Google Lens : aucune occurrence antérieure à la date de publication. Pas de recyclage d'ancienne vidéo identifié.
 
-**Conclusion préliminaire.** Probable authenticité. Cotation B2 (cohérence technique, sans certificat C2PA).
+**Conclusion préliminaire.** Probable authenticité. À confirmer par la géolocalisation : un lieu réel, retrouvé dans tous ses détails, est l'argument le plus fort contre une fabrication.
 
 ## 94.5 Étape 4 — Identification des véhicules
 
@@ -66,13 +66,13 @@ yt-dlp https://x.com/[user]/status/[id]
 - T-72B3 (Russie / soviétique).
 - T-90 (Russie moderne).
 
-**Affinement par détails.** Système de protection KMT-5/8 visible : compatible T-72B3 modernisé.
+**Affinement par détails.** Disposition des projecteurs et des tuiles de blindage réactif (Kontakt-5 ou Relikt) sur la tourelle : compatible T-72B3 modernisé. L'engin fixé à l'avant d'un char est un équipement de **déminage** (famille KMT), pas une protection de la tourelle.
 
 **Outils.**
 
-- Janes Defense Equipment.
-- Oryx Spioenkop (suivi pertes équipement Ukraine).
-- ARES Database.
+- Janes (payant), Oryx (pertes documentées par photo).
+- WarSpotting (pertes russes en Ukraine, avec lieu et date).
+- Open Source Munitions Portal (munitions et restes d'armes), rapports ARES.
 
 ## 94.6 Étape 5 — Géolocalisation
 
@@ -91,22 +91,22 @@ yt-dlp https://x.com/[user]/status/[id]
 
 **Hit.** Identification de la station-service abandonnée sur Google Earth (image satellite 2024) le long d'une route en Ukraine sud (région Kherson). Vérification : pylône électrique correspondant.
 
-**Conclusion.** Géolocalisation : route P-58, Ukraine, oblast Kherson, secteur précis identifié (coordonnées GPS X,Y). Cotation : A1.
+**Conclusion.** Géolocalisation : une route de l'oblast de Kherson, tronçon identifié (coordonnées dans l'annexe). Lieu établi : quatre éléments fixes concordent, chacun vérifiable sur l'image satellite.
 
 ## 94.7 Étape 6 — Chronolocation
 
 **Indices.**
 
 - Saison : végétation sèche, vêtements légers visibles → été ou début automne.
-- Ombres : modérées, soleil bas à droite → matin ou fin d'après-midi.
+- Ombres : à peu près aussi longues que les objets sont hauts, donc soleil vers 45° ; leur direction indique un soleil au sud-est, donc le matin.
 
-**Shadow analysis.** SunCalc sur coordonnées identifiées : ombres compatibles avec **10h30-11h30 heure locale**, période **juillet-août**.
+**Shadow analysis.** SunCalc sur coordonnées identifiées : ombres compatibles avec **10h30-11h30 heure locale**. Deux périodes possibles : fin avril ou mi-août. La végétation sèche retient la seconde.
 
-**Cross-météo.** Wolfram Alpha sur région et période : pas de précipitation, ciel dégagé. Cohérent avec vidéo.
+**Cross-météo.** Archives Open-Meteo sur région et période : pas de précipitation, ciel dégagé. Cohérent avec vidéo.
 
 **Affinement.** Le compte X publie la vidéo le 18 août 2024. Cohérence : prise probable la veille ou jour même.
 
-**Conclusion.** Date probable : entre le 15 et 18 août 2024, plage horaire 10h30-11h30. Cotation : B2.
+**Conclusion.** Date probable : entre le 15 et 18 août 2024, plage horaire 10h30-11h30. Très probable, sous réserve de la météo locale.
 
 ## 94.8 Étape 7 — Cohérence avec narratif
 
@@ -122,9 +122,11 @@ yt-dlp https://x.com/[user]/status/[id]
 
 ## 94.9 Synthèse cas
 
-**Conclusion globale.** La vidéo est probablement authentique (B2-A1 selon dimensions), géolocalisée en Ukraine sud (A1), datée août 2024 (B2). Le narratif d'accompagnement (convoi russe en région) est compatible avec les éléments observés, sans qu'une identification précise du régiment russe ou de la mission opérationnelle puisse être conduite en OSINT pur.
+**Conclusion globale.** La vidéo est très probablement authentique ; le lieu est établi (sud de l'Ukraine), la date très probable (mi-août 2024). Le narratif d'accompagnement (convoi russe en région) est compatible avec les éléments observés, sans qu'une identification précise du régiment russe ou de la mission opérationnelle puisse être conduite en OSINT pur.
 
 **Production.** Note courte (Ch.87) au commanditaire avec captures référencées, coordonnées GPS, hypothèses identifiées, limites mentionnées.
+
+**Avant de publier ou de transmettre des coordonnées** : une position militaire récente peut mettre des personnes en danger, et aider une frappe. Décalez, floutez ou réservez au commanditaire.
 
 ## 94.10 Pédagogie
 
@@ -140,17 +142,17 @@ Ce cas illustre :
 
 **Variante 1 — Vidéo recyclée d'un autre conflit.** L'analyse de recherche inversée révèle que la vidéo a déjà été publiée antérieurement dans un autre contexte. Manipulation : recyclage avec narratif trompeur. Cas fréquent sur réseaux sociaux après chaque crise.
 
-**Variante 2 — Vidéo générée par IA.** Veo, Sora, Runway peuvent produire vidéos militaires plausibles. Détection : Sensity, Intel FakeCatcher, signaux visuels (cohérence physique des objets, fumée, mouvements).
+**Variante 2 — Vidéo générée par IA.** Les générateurs récents produisent des scènes militaires plausibles. Meilleur test : le lieu existe-t-il ? Ensuite SynthID, C2PA et les incohérences physiques (fumée, chenilles, marquages).
 
 **Variante 3 — Vidéo authentique mais hors contexte.** Vidéo réelle prise il y a 2 ans, présentée comme récente. Détection : chronolocation par shadow analysis + cross-référence événements.
 
-**Variante 4 — Vidéo composite (morceaux assemblés).** Plusieurs vidéos authentiques montées pour créer narratif faux. Détection : analyse frame par frame, ruptures de continuité, EXIF résiduels.
+**Variante 4 — Vidéo composite (morceaux assemblés).** Plusieurs vidéos authentiques montées pour créer narratif faux. Détection : analyse frame par frame, ruptures de continuité, changements de son et de lumière.
 
 ## 94.12 Workflow GEOINT vidéo type
 
 1. **Préservation** : yt-dlp, hash, capture page partage.
 2. **Lecture méthodique** : inventaire visuels et audio.
-3. **Authenticité technique** : EXIF, ELA frames clés, détection IA (Sensity, FakeCatcher).
+3. **Authenticité technique** : SynthID, C2PA, cohérence physique, détecteurs en appoint.
 4. **Recherche inversée** : frames clés sur Yandex / Google Lens / TinEye.
 5. **Identification éléments** : véhicules, uniformes, signalétique.
 6. **Géolocalisation** : triangulation Google Earth / OSM / Mapillary.
@@ -162,9 +164,9 @@ Ce cas illustre :
 
 **MH17 (2014-2018).** Géolocalisation par Bellingcat de chaque étape du convoi BUK russe à travers Ukraine. Méthode reproductible documentée.
 
-**Skripal (2018).** Identification des deux agents GRU par cross-recherche photos, voyages, identité.
+**Skripal (2018).** Identification des agents du GRU (deux, puis un troisième) par cross-recherche photos, voyages, identité.
 
-**Khashoggi (2018-2019).** Reconstitution des mouvements de l'équipe saoudienne à Istanbul.
+**Khashoggi (2018-2019).** Reconstitution, par plusieurs rédactions, des vols et des mouvements de l'équipe saoudienne à Istanbul.
 
 **Ukraine (2022-2026).** Volume massif de géolocalisations, suivi des conflits avec rigueur.
 

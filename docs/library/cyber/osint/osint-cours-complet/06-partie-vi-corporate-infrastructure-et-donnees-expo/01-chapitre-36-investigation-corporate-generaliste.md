@@ -88,15 +88,15 @@ L'**UBO** (Ultimate Beneficial Owner — Bénéficiaire Effectif) est la **perso
 
 **Définition standard (FATF, UE).**
 
-- Détention directe ou indirecte ≥ 25 % du capital ou droits de vote (seuil indicatif).
+- Détention directe ou indirecte de **plus de 25 %** du capital ou des droits de vote. Le règlement européen anti-blanchiment, applicable en juillet 2027, passera à « 25 % ou plus ».
 - Ou exercice du contrôle par tout autre moyen.
 
 **Pourquoi central.** Une investigation corporate qui ne remonte pas à l'UBO est incomplète. Les structures écrans (nominees, fiducies, fondations) existent précisément pour masquer l'UBO.
 
 **Sources UBO.**
 
-- **France** : RBE (Registre des Bénéficiaires Effectifs), accessible via Pappers ou Infogreffe (gratuit base, payant détaillé).
-- **UE** : registres UBO nationaux (issus de la 5e AMLD). Accessibilité variable depuis arrêt CJUE 2022 (limitation accès public).
+- **France** : registre des bénéficiaires effectifs (RBE), tenu par l'INPI. **Fermé au grand public** depuis le 31 juillet 2024 : il faut justifier d'un intérêt légitime, selon la procédure fixée en avril 2026.[^rbefr-2]
+- **UE** : même logique partout depuis l'arrêt de la Cour de justice du 22 novembre 2022. Les journalistes et ONG qui travaillent sur le blanchiment ont un accès facilité ; un cabinet privé doit argumenter dossier par dossier.
 - **UK** : Companies House (registre UBO public depuis 2016).
 - **OpenCorporates, ICIJ leaks** : sources complémentaires.
 
@@ -104,17 +104,17 @@ L'**UBO** (Ultimate Beneficial Owner — Bénéficiaire Effectif) est la **perso
 
 **Registres officiels FR.** Pappers (interface), Infogreffe, RNE (Registre National des Entreprises), RBE (UBO), BODACC (annonces).
 
-**Registres officiels EU.** OpenCorporates (méta-agrégateur), Companies House (UK), BORIS (registres UBO européens), Handelsregister (DE), Companies Registry (IE), etc.
+**Registres officiels en Europe.** Companies House (Royaume-Uni), Handelsregister (Allemagne), CRO (Irlande), et le portail européen **e-Justice (BRIS)**, qui interroge les registres des sociétés de tous les États membres. OpenCorporates les agrège, avec un décalage.
 
 **Registres officiels internationaux.** SEC EDGAR (US), Companies Bureau (CA), ASIC (AU), MCA (IN), Companies Registry (HK, SG, MT, CY).
 
-**Bases agrégées.** OpenCorporates, Sayari, Bureau van Dijk Orbis, Dun & Bradstreet, Bisnode.
+**Bases agrégées.** OpenCorporates, Sayari, Bureau van Dijk Orbis, Dun & Bradstreet (qui a absorbé Bisnode en 2021).
 
-**Sources journalistiques.** OCCRP Aleph, ICIJ Offshore Leaks Database (Panama, Paradise, Pandora, Cyprus Confidential).
+**Sources journalistiques.** Aleph Pro (OCCRP), ICIJ Offshore Leaks Database (Panama, Paradise, Pandora, Cyprus Confidential).
 
-**Sanctions et risque.** OpenSanctions (gratuit), OFAC SDN List, EU Sanctions Map, OFSI Consolidated List UK, ONU.
+**Sanctions et risque.** OpenSanctions (gratuit hors usage commercial), liste SDN de l'OFAC, EU Sanctions Map, UK Sanctions List, ONU, registre français des gels des avoirs.
 
-**Adverse media et PEP.** OpenSanctions inclut, WorldCheck (Refinitiv), Dow Jones Risk & Compliance, Sayari.
+**Adverse media et PEP.** OpenSanctions inclut, World-Check (LSEG), Dow Jones Risk & Compliance, Sayari.
 
 ## 36.6 Méthodologie de désambiguation
 
@@ -179,5 +179,7 @@ Pour les cas complexes, consulter les sections spécialisées suivantes.
 - Forensic comptable → cours dédié.
 
 Le master OSINT donne les bases. La spécialisation FININT prend le relais.
+
+[^rbefr-2]: Lefebvre Dalloz, [Registre des bénéficiaires effectifs : nouvelles règles d'accès depuis le 26 avril 2026](https://formation.lefebvre-dalloz.fr/actualite/registre-des-beneficiaires-effectifs-nouvelles-regles-dacces-et-procedure-renforcee-depuis-le-26-avril-2026) (décret n° 2026-310 du 24 avril 2026) ; Transparency International, [Countdown to New EU Beneficial Ownership Rules](https://www.transparency.org/en/news/countdown-to-new-eu-beneficial-ownership-rules).
 
 -----

@@ -20,10 +20,12 @@ up:
 - `filetype:pdf` — type de fichier.
 - `before:2024-12-31` / `after:2020-01-01` — date.
 - `OR` ou `|` — alternative.
-- `AND` ou `+` — conjonction (implicite).
+- `AND` — implicite entre deux mots, donc inutile.
 - `*` — wildcard.
+- `mot1 AROUND(5) mot2` — les deux mots à cinq mots d'écart au plus. Non documenté, irrégulier.
+- `&udm=14` à la fin de l'adresse — résultats web seuls, sans réponse de l'IA.
 
-**Opérateurs dépréciés ou instables 2026.** `cache:`, `link:`, `info:` ne fonctionnent plus de manière fiable. `+` strict est partiellement réintroduit.
+**Opérateurs dépréciés ou instables 2026.** `cache:` (retiré en 2024), `link:`, `info:` et `+` ne fonctionnent plus : pour imposer un mot, mettez-le entre guillemets. Le paramètre `num=100` a disparu en septembre 2025.
 
 **Documents internes accidentellement exposés.**
 
@@ -91,8 +93,8 @@ DuckDuckGo accepte la plupart des opérateurs Google avec quelques spécificité
 
 - `!bang` redirige vers autres moteurs : `!g technovert` → Google, `!yt` → YouTube, `!w` → Wikipedia, `!gh` → GitHub.
 - Plus respectueux privacy.
-- Index propre + sources Bing.
-- `region:fr-fr` — restriction régionale.
+- Résultats issus surtout de Bing.
+- `!g`, `!yt` : une fois redirigé, vous êtes chez Google, sans protection.
 
 **Utile pour OSINT.** DuckDuckGo n'a pas la personnalisation Google. Résultats plus uniformes, sans bulle de filtre. Utile pour comparaison.
 
@@ -106,8 +108,8 @@ Opérateurs proches de Google avec spécificités :
 - `hasfeed:` — pages avec flux RSS.
 - `language:fr` — langue.
 - `loc:FR` — localisation.
-- `ip:192.168.x.x` — pages servies par cette IP (utile OSINT infrastructure).
-- `linkfromdomain:domaine.com` — pages liées depuis ce domaine.
+- `ip:203.0.113.10` — pages servies par cette IP (utile OSINT infrastructure).
+- `linkfromdomain:` — abandonné, ne renvoie plus rien de fiable.
 
 **Bing est souvent meilleur pour :** indexation profonde sites US, contenu Microsoft, archives OneDrive / SharePoint.
 
@@ -118,11 +120,11 @@ Yandex utilise des opérateurs proches mais avec syntaxe propre :
 
 - `mime:pdf` au lieu de `filetype:pdf`.
 - `lang:fr` (codes ISO).
-- `domain:technovert.fr`.
+- `site:technovert.fr` (site et sous-domaines), `host:` (cet hôte seul), `domain:fr` (extension).
 - `url:"path"` — recherche dans URL.
-- `title:"phrase"` — dans titre.
-- `<<` / `>>` — proximité (deux mots à N positions).
-- `& & &` — opérateurs de proximité (mots dans même phrase, paragraphe, document).
+- `date:20251001`, `date:202510*`, `date:>20251001` — date de publication.
+- `!mot` — forme exacte du mot ; `"phrase"` — expression exacte.
+- `mot1 | mot2` — l'un ou l'autre ; `-mot` — exclusion. Les opérateurs de proximité ne sont plus pris en charge.
 
 **Très utile pour.** Requêtes en russe / CEI, recherches d'images, indexation différente.
 
@@ -144,9 +146,9 @@ Spécifique à infrastructure exposée.
 - `version:"2.4"` — version.
 - `os:Linux` — OS.
 - `before:2024-01-01`, `after:2023-01-01` — date.
-- `tag:vpn` / `tag:webcam` / `tag:ics` — tags Shodan.
+- `tag:vpn` / `tag:webcam` / `tag:ics` — tags Shodan (offres payantes supérieures).
 - `has_screenshot:true` — captures disponibles.
-- `vuln:CVE-2021-44228` — vulnérabilité spécifique.
+- `vuln:CVE-2021-44228` — vulnérabilité supposée d'après la version (offre payante). Déduction, pas test : beaucoup de faux positifs.
 
 **Exemples.**
 
@@ -162,23 +164,25 @@ vuln:CVE-2021-44228             # Log4Shell exposés
 ```
 
 
+**Filtrez toujours sur votre périmètre.** Sans `org:` ou `hostname:`, ces requêtes listent les machines d'inconnus. Regarder est permis, s'y connecter ne l'est pas.
+
 
 ## B.6 — Dorks Censys
 
-Syntaxe différente mais capacités similaires.
+L'ancienne interface *Search* a fermé en septembre 2026. La plateforme actuelle utilise le langage **CenQL**, et l'offre gratuite donne 100 crédits par mois.
 
 ```
-services.tls.certificates.leaf_data.subject.common_name:technovert
-services.banner:"server: apache"
-services.port:443
-location.country_code:FR
-autonomous_system.organization:"OVH SAS"
-labels:`expired-cert`
-last_updated_at:[2024-01-01 TO 2024-12-31]
+host.services.cert.parsed.subject.common_name: "technovert.fr"
+host.services.software.product: "nginx"
+host.services.port: 443
+host.location.country_code: "FR"
+host.autonomous_system.name: "OVH"
+host.dns.names: "technovert.fr"
+cert.names: "technovert.fr"
 ```
 
 
-Censys propose **Censys Search** (web) et **Censys ASM** (continu).
+Censys propose **Censys Platform** (web et API) et **Censys ASM** (continu).
 
 
 ## B.7 — Dorks GitHub
@@ -190,11 +194,13 @@ Recherche de code et de secrets.
 - `user:username` — utilisateur.
 - `org:org-name` — organisation.
 - `repo:user/repo` — dépôt spécifique.
-- `filename:.env` — nom de fichier.
-- `extension:py` — extension.
+- `path:.env` — nom de fichier ou chemin (remplace `filename:`).
+- `path:*.py` — extension (remplace `extension:`).
 - `language:python`.
 - `path:src/` — chemin.
-- `created:>2024-01-01` — créé après.
+- `symbol:connect` — nom de fonction ou de classe.
+- `/expression/` — expression régulière.
+- `created:>2024-01-01` — créé après (recherche de **dépôts**, pas de code).
 - `pushed:>2024-01-01` — pushed après.
 - `stars:>100` — étoiles.
 
@@ -202,12 +208,12 @@ Recherche de code et de secrets.
 
 ```
 "technovert" "password"
-"@technovert.fr" extension:env
-filename:.env "technovert"
+"@technovert.fr" path:*.env
+path:.env "technovert"
 "DB_PASSWORD" "technovert"
 "api_key" "technovert"
 "AWS_SECRET_ACCESS_KEY" "technovert"
-filename:credentials "technovert"
+path:credentials "technovert"
 "BEGIN RSA PRIVATE KEY" "technovert"
 ```
 
@@ -215,33 +221,33 @@ filename:credentials "technovert"
 **Détection d'employés.**
 
 ```
-"@technovert.fr" extension:py
-user:* email:@technovert.fr
+"@technovert.fr" path:*.py
+author-email:prenom.nom@technovert.fr   # onglet Commits
 ```
 
 
 
 ## B.8 — Dorks Telegram (via Telegago, Lyzem)
 
-Telegram n'a pas d'opérateurs natifs riches en search public. Mais Telegago / Lyzem indexent canaux publics.
+Telegram cherche dans tous les canaux publics depuis 2025, avec un nombre de recherches limité sans abonnement. Des index externes complètent, chacun partiel.
 
-**Telegago.fr.**
+**Telegago**, moteur fondé sur Google Programmable Search (service annoncé fermé au 1er janvier 2027).
 
 - Recherche par mots-clés simples.
-- Filtres par type de canal, taille.
-- Tri par activité.
+- Couverture très partielle : seulement ce que Google a indexé.
+- À remplacer par `site:t.me "mot"` dans Google.
 
-**Lyzem.com.**
+**Telemetrio, TGStat, TelegramDB.**
 
-- Recherche dans messages historiques.
-- Filtres date, canal.
-- Indexation plus large.
+- Recherche de canaux, historique d'abonnés, citations entre canaux.
+- Filtres par langue et par pays.
+- TGStat et ses équivalents russes voient vos recherches.
 
 **Recherches typiques.**
 
 - Nom de cible + secteur.
 - Domaines suspects.
-- Stealer logs (« cloud accounts », « combo list », etc.).
+- Marque de l'organisation associée à « logs » ou « access », pour une veille défensive.
 - Vente de données.
 
 
@@ -274,7 +280,7 @@ site:linkedin.com/company "technovert"
 
 ## B.10 — Dorks Twitter / X
 
-**X search avancée.** twitter.com/search-advanced (encore actif partiellement en 2026 selon évolutions).
+**X search avancée.** x.com/search-advanced, sur ordinateur et connecté.
 
 **Opérateurs.**
 
@@ -285,9 +291,11 @@ site:linkedin.com/company "technovert"
 - `near:"Paris" within:10km` (souvent désactivé).
 - `lang:fr`.
 - `filter:images`, `filter:videos`, `filter:links`.
-- `min_retweets:50`.
-- `min_likes:100`.
+- `min_retweets:50`, `min_replies:10`.
+- `min_faves:100` (et non `min_likes`).
 - `-filter:replies` — exclure réponses.
+- `url:technovert` — messages contenant un lien vers ce domaine.
+- `quoted_tweet_id:` et `conversation_id:` — citations d'un message, fil entier.
 
 **Exemples.**
 
@@ -307,8 +315,9 @@ from:mdelaunay76 since:2024-01-01
 - `web.archive.org/web/*/technovert.fr` — toutes les versions.
 - `web.archive.org/web/2020*/technovert.fr` — versions 2020.
 - `archive.org/wayback/available?url=technovert.fr&timestamp=20200101` — API.
+- `web.archive.org/web/*/technovert.fr/*` — toutes les adresses connues du site.
 
-**Astuce.** Wayback indexe parfois des pages depuis longtemps supprimées de l'original. Très utile pour archives.
+**Astuce.** Wayback indexe parfois des pages depuis longtemps supprimées de l'original. Mais plusieurs centaines de médias bloquent désormais ses robots : l'absence d'archive ne prouve pas l'absence de page.
 
 
 ## B.12 — Dorks WHOIS / DomainTools
@@ -316,7 +325,7 @@ from:mdelaunay76 since:2024-01-01
 Via DomainTools (payant) :
 
 - Recherche WHOIS historique par email.
-- Recherche par nom du registrant (pre-RGPD).
+- Recherche par nom du registrant (données antérieures à 2018).
 - Recherche par adresse postale.
 - Recherche par téléphone.
 - Reverse IP, reverse NS.
@@ -334,11 +343,11 @@ Via DomainTools (payant) :
 - `author:"X. Smith"` — auteur.
 - `intitle:"climate"` — dans titre.
 - `source:"Nature"` — journal source.
-- `year:2024..2026` — plage années.
+- Années : filtre latéral, ou `&as_ylo=2024&as_yhi=2026` dans l'adresse.
 
 **Semantic Scholar.** Recherche par auteur, sujet, citations.
 
-**Sci-Hub** (controversé, copyright) : archive massive d'articles.
+**Accès libre légal.** Unpaywall, CORE, HAL et arXiv donnent souvent le texte. Sci-Hub contrefait des articles et est bloqué en France par décision de justice.
 
 
 ## B.14 — Discipline d'usage
@@ -352,8 +361,8 @@ Via DomainTools (payant) :
 
 **Limites éthiques et légales.**
 
-- Dorks de recherche de credentials = zone grise (passage à exploitation = pénal).
-- Reverse engineering de configurations privées = passage à zone Bluetouff.
+- Dorks de recherche de credentials = à limiter à son propre périmètre. Utiliser un secret trouvé est un délit, le conserver peut l'être.
+- Une page indexée par erreur n'est pas forcément libre : si vous **comprenez** qu'elle devait être protégée, y rester est un maintien frauduleux (affaire Bluetouff).
 - Respect CGU des moteurs (généralement larges pour recherche).
 
 **Ressources.**

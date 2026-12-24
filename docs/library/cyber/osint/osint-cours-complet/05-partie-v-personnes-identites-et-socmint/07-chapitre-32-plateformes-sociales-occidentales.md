@@ -58,7 +58,7 @@ Ce chapitre couvre les **plateformes occidentales majeures** en 2026. Telegram, 
 
 - Recherche directe (compte invest, attention restrictions).
 - Recherche par nom + ville / employeur.
-- **Sowsearch** (sowsearch.info, en évolution) : Facebook search avec UI dédiée.
+- **Facebook Graph Searcher / sowsearch.info** : construit des adresses de recherche par date, lieu ou type. Marche par intermittence, à tester.
 - **Meta Content Library** (DSA art. 40) si statut chercheur.
 - Search graph (recherche par interactions).
 
@@ -87,7 +87,7 @@ Ce chapitre couvre les **plateformes occidentales majeures** en 2026. Telegram, 
 - Recherche par hashtag, lieu, mention.
 - Suivi de cercles (followings, followers).
 - Captures Hunchly pour préserver.
-- **InstaLoader** (open source, Python) pour download conforme.
+- **Instaloader** (open source, Python) : télécharge publications et métadonnées. Contraire aux conditions d'utilisation d'Instagram, et le compte connecté risque la suspension : à réserver à un volume faible, avec un compte d'enquête.
 
 **Limites.**
 
@@ -109,9 +109,9 @@ Ce chapitre couvre les **plateformes occidentales majeures** en 2026. Telegram, 
 **Méthode 2026.**
 
 - Compte d'investigation pour consultation directe.
-- **X API Basic** ($100/mois) pour besoins ciblés.
-- **X API Pro** ($5000/mois) pour gros usage.
-- Archivage anticipé (Wayback + archive.today).
+- **X API** : paiement à la requête depuis 2026, avec un budget plafonné par projet.
+- **Panneau « À propos de ce compte »** : pays, date de création, nombre de changements de pseudonyme (Ch.24).
+- Archivage immédiat (capture locale, puis Wayback Machine).
 - Recherche via Google `site:twitter.com` ou `site:x.com`.
 
 **Limites massives.** Voir Ch.24.
@@ -129,7 +129,7 @@ Ce chapitre couvre les **plateformes occidentales majeures** en 2026. Telegram, 
 **Méthode.**
 
 - Compte invest.
-- **TikTok Research API** (chercheurs académiques EU/US agréés).
+- **TikTok Research API** : chercheurs agréés. Dans l'UE, l'accès aux données publiques peut aussi se demander au titre de l'article 40-12 du DSA.
 - Outils tiers payants (Brandwatch).
 - yt-dlp pour téléchargement.
 
@@ -148,7 +148,7 @@ Ce chapitre couvre les **plateformes occidentales majeures** en 2026. Telegram, 
 - Archive vidéo massive.
 - Transcripts automatiques (utilisables pour recherche full-text).
 - Commentaires (sources d'expression).
-- YouTube Data Viewer (Amnesty) pour extraction métadonnées.
+- **YouTube DataViewer** (Amnesty) et **InVID-WeVerify** : heure exacte de mise en ligne et miniatures à passer en recherche inversée.
 
 **Méthode.**
 
@@ -175,7 +175,7 @@ Ce chapitre couvre les **plateformes occidentales majeures** en 2026. Telegram, 
 
 **Méthode 2026.**
 
-- **Reddit API officielle** (payante depuis 2023).
+- **Reddit** : flux RSS coupés, API publique qui ferme en mars 2027. Consultation avec un compte, et archives tierces (Arctic Shift).
 - **undelete.pullpush** (mirror partiel).
 - Recherche Google `site:reddit.com`.
 - **PRAW** (Python Reddit API Wrapper) avec API officielle.
@@ -198,18 +198,18 @@ Ce chapitre couvre les **plateformes occidentales majeures** en 2026. Telegram, 
 **Méthode.**
 
 - Compte invest (lié Instagram).
-- Pas d'API publique au lancement, en évolution.
+- API ouverte depuis 2024, avec recherche par mot-clé sous conditions.
 - Captures manuelles.
 
 ## 32.10 Bluesky et Mastodon
 
 **Bluesky.** Protocole AT, plus ouvert que X. API publique. Cible des analystes en quête d'alternative à X.
 
-**Mastodon.** Fédéré, protocole ActivityPub. Très ouvert. Outils OSINT en émergence (Magnifying.glass, Garlic.io).
+**Mastodon.** Fédéré, protocole ActivityPub. Chaque serveur a ses règles et sa propre recherche : cherchez le compte sur son serveur d'origine, pas seulement sur le vôtre.
 
 **Méthode.**
 
-- API ouvertes : automatisation possible.
+- API ouvertes : automatisation possible. Bluesky publie même un flux public de tous les messages (Jetstream).
 - Captures simples.
 - Mais volume encore limité (vs X).
 
@@ -232,13 +232,13 @@ Ce chapitre couvre les **plateformes occidentales majeures** en 2026. Telegram, 
 >
 > L'analyste mène la cartographie SOCMINT autour de Delaunay.
 >
-> **LinkedIn** : profil professionnel accessible via Camille Roux (avatar du cabinet). Parcours confirmé, 487 contacts, 23 recommandations, 4 posts publiés sur 5 ans (sobre, surtout repartages presse industrielle). Pas d'élément critique. Capture Hunchly.
+> **LinkedIn** : profil professionnel accessible via Camille Roux (avatar du cabinet). Parcours confirmé, « plus de 500 relations », 4 posts publiés sur 5 ans (sobre, surtout repartages presse industrielle). Pas d'élément critique. Capture Hunchly.
 >
 > **Facebook** : un compte au nom de Marc Delaunay, photo de profil correspondante, mode privé. Aucun contenu public visible. Liste d'amis non accessible. Note dans la fiche.
 >
 > **Instagram** (sous username `mdelaunay76`) : compte privé, photo silhouette. Aucune story / post public. Pas exploitable directement.
 >
-> **X / Twitter** (`@mdelaunay76`) : compte verrouillé. Quelques retweets publics datant de 2014-2017 (sport, finance). Aucun contenu récent visible. Faible.
+> **X / Twitter** (`@mdelaunay76`) : compte verrouillé, donc aucun message visible. La Wayback Machine conserve deux captures de 2016, quand il était encore public : partages de sport et de finance. Intérêt faible.
 >
 > **TikTok** : aucun compte identifié.
 >
@@ -248,7 +248,7 @@ Ce chapitre couvre les **plateformes occidentales majeures** en 2026. Telegram, 
 >
 > **Bluesky, Mastodon** : absence.
 >
-> **Conclusion SOCMINT** : Delaunay a une faible empreinte volontaire sur les réseaux sociaux. Stratégie OPSEC personnelle robuste. Les pivots SOCMINT sont limités pour Delaunay personnellement.
+> **Conclusion SOCMINT** : Delaunay a une faible empreinte volontaire sur les réseaux sociaux. Cela n'indique pas une dissimulation : beaucoup de cadres de cet âge publient peu. Les pivots SOCMINT sont limités pour Delaunay personnellement.
 >
 > **Bascule sur le volet désinformation** : le cluster des faux comptes amplifiant la diffamation contre Berthier sera l'objet du gros du SOCMINT. La recherche s'oriente vers l'identification de ces comptes, leur activité, leurs liens — sujet qui sera développé en MIRAGE 17 (Ch.76 désinformation).
 

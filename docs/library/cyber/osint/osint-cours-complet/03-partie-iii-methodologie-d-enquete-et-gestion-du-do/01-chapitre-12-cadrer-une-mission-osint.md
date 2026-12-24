@@ -140,7 +140,7 @@ Un SOR signé est la pierre angulaire d'une mission propre.
 
 > **MIRAGE — Épisode 0 : Cadrage du mandat**
 >
-> Vendredi 16 mai 2026, 14h. Réunion dans les bureaux du cabinet Legrand & Associés, 6e arrondissement de Paris. Me Patricia Legrand expose le mandat : son client, actionnaire minoritaire (12 %) de TechnoVert SAS, soupçonne Marc Delaunay, DAF, de cinq agissements (détournement, blanchiment crypto, désinformation contre lanceur d'alerte, faux comptes coordonnés, deepfakes). Le client envisage un dépôt de plainte au PNF.
+> 16 mai 2026, 14 h. Réunion dans les bureaux du cabinet Legrand & Associés, 6e arrondissement de Paris. Me Patricia Legrand expose le mandat : son client, actionnaire minoritaire (12 %) de TechnoVert SAS, soupçonne Marc Delaunay, DAF, de cinq agissements (détournement, blanchiment crypto, désinformation contre lanceur d'alerte, faux comptes coordonnés, deepfakes). Le client envisage un dépôt de plainte au PNF.
 >
 > L'analyste pose les questions de cadrage : qui est le commanditaire réel (Me Legrand, mandatée par l'actionnaire qui ne sera pas directement en contact) ; quelle décision (dépôt de plainte) ; quel périmètre (Delaunay, ses sociétés, ses flux visibles, son écosystème ; pas la famille, pas les mineurs ; France et juridictions où il opère manifestement, soit Malte, Chypre, BVI, Luxembourg, Maroc selon premières indications) ; quel livrable (rapport complet versable au dossier judiciaire, 30-50 pages) ; quel délai (6 semaines) ; quel budget (raisonnable, sans bases premium).
 >

@@ -50,7 +50,7 @@ Format : tableau structuré.
 Pour chacun des 200 résultats suivants, indique :
 - Pertinent (oui/non) pour la question : [question]
 - Catégorie (presse / réseau social / blog / officiel / autre)
-- Cotation préliminaire Admiralty (A-F / 1-6)
+- Type de source (registre, presse, réseau social, inconnu). **Pas de cotation** : la fiabilité d'une source se juge en la connaissant, pas à partir d'un extrait
 - Justification (1 phrase)
 
 Résultats : [...]

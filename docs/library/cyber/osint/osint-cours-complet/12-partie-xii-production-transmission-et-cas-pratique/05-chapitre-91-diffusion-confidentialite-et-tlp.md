@@ -19,10 +19,10 @@ Le **TLP** (Traffic Light Protocol) est le standard international de classificat
 
 **Quatre niveaux.**
 
-- **TLP:RED.** Information personnelle, individuelle. Pas de diffusion au-delà du destinataire direct.
-- **TLP:AMBER.** Information limitée. Diffusion restreinte à organisation du destinataire et à ses partenaires directs nécessaires.
-- **TLP:AMBER+STRICT.** Limité à l'organisation du destinataire, pas de partage avec partenaires.
-- **TLP:GREEN.** Information communautaire. Partage avec partenaires et homologues, mais pas publication ouverte.
+- **TLP:RED.** Destinataires nommés uniquement. Aucune rediffusion, même en interne.
+- **TLP:AMBER.** Organisation du destinataire **et ses clients**, selon le besoin d'en connaître.
+- **TLP:AMBER+STRICT.** Organisation du destinataire seulement, sans ses clients.
+- **TLP:GREEN.** Communauté du destinataire, sans publication ouverte.
 - **TLP:CLEAR** (anciennement WHITE). Publication libre.
 
 ## 91.3 Application TLP en OSINT
@@ -32,6 +32,8 @@ Le **TLP** (Traffic Light Protocol) est le standard international de classificat
 - Rapport d'enquête sensible : **TLP:AMBER+STRICT** ou **TLP:RED**.
 - IOCs CTI pour communauté : **TLP:GREEN** ou **AMBER**.
 - Étude publique pour client : **TLP:CLEAR**.
+
+**Le TLP n'est pas une protection juridique.** C'est une consigne de partage. Le secret professionnel, le contrat de confidentialité ou une classification officielle s'y ajoutent et l'emportent.
 
 **Marquage.** Chaque page du rapport porte la mention TLP. Email d'envoi mentionne TLP. Le destinataire est responsable du respect.
 
@@ -63,12 +65,12 @@ L'analyste **respecte** ces engagements même après la fin du mandat.
 **Pour transmission au commanditaire.**
 
 - Email : **PGP/GPG** (mature mais peu utilisé), **S/MIME** (plus enterprise).
-- Plateforme dédiée : **SecureDrop**, **OnionShare**, **Tresorit Send**, **ProtonMail Drive**.
+- Plateforme dédiée : **Proton Drive** ou **Tresorit** avec lien protégé et expiration ; **OnionShare** pour un transfert direct. SecureDrop sert aux rédactions pour recevoir des sources, pas à livrer un rapport.
 - Remise physique avec support chiffré (très sensible).
 
 **Pour transmission au magistrat.**
 
-- Canal officiel (greffe, e-Barreau).
+- Par l'avocat du client, sur les canaux de la justice (greffe, PLEX, RPVA).
 - Chiffrement complémentaire si pertinent.
 
 ## 91.7 Marquage et watermarking
@@ -96,7 +98,8 @@ Après diffusion :
 
 **Exceptions.**
 
-- **Obligation légale** (signalement d'infractions graves : terrorisme, CSAM, etc.).
+- **Obligation légale** : dénoncer un crime que l'on peut encore empêcher ou limiter (art. 434-1 du code pénal), ou des mauvais traitements sur une personne vulnérable (art. 434-3). L'article 40, alinéa 2, ne vise que les agents publics.
+- **Contenus pédocriminels** : ne rien enregistrer, signaler aussitôt à PHAROS.
 - **Consentement** explicite du commanditaire.
 
 **Pratique.** Documentation rigoureuse. Si signalement légal nécessaire, mention dans le rapport au commanditaire.

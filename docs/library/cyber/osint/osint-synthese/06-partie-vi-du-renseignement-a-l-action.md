@@ -14,27 +14,48 @@ up:
 
 ## Chapitre 21 — Rédaction du rapport d'investigation OSINT
 
-La structure du rapport professionnel : **sommaire exécutif** (1 page pour le décideur — conclusions, confiance, recommandations critiques), **mandat et périmètre**, **méthodologie et sources** (transparence totale), **constatations** (chaque fait avec source, date, cotation A-F/1-6, capture horodatée en annexe), **analyse** (ACH, timeline, inférences), **conclusions** (réponse aux questions d'investigation avec niveau de confiance — « les éléments sont compatibles avec... » pas « il est coupable de... »), **recommandations** (pistes, réquisitions), **annexes** (captures hashées, graphes, timelines).
+La structure du rapport professionnel : **sommaire exécutif** (1 page pour le décideur — conclusions, confiance, recommandations critiques), **mandat et périmètre**, **méthodologie et sources** (transparence totale), **constatations** (chaque fait avec source, date, cotation A-F/1-6, capture horodatée en annexe), **analyse** (ACH, timeline, inférences), **conclusions** (probabilité, puis confiance ; « il est probable que Delaunay contrôle Delta », jamais « il est coupable »), **recommandations** (pistes, réquisitions), **annexes** (captures hashées, graphes, timelines).
 
 Le **graphe relationnel** (la visualisation la plus impactante pour le client). La **timeline** (le « quand » de chaque événement). Le **vocabulaire calibré** (renseignement ≠ verdict — le rapport fournit du renseignement, le tribunal établit la culpabilité).
+
+**« Compatible avec » ne suffit pas** : presque tout est compatible avec presque tout. Dites ce qui est probable, et ce qui vous ferait changer d'avis.
 
 ---
 
 
 ## Chapitre 22 — OSINT et investigation judiciaire
 
-Investigateur privé vs LEA : le privé fait l'OSINT en sources ouvertes, les LEA font les réquisitions (opérateurs télécom, plateformes, banques), interceptions, perquisitions, auditions, gel d'actifs. Le rapport OSINT fournit la trame investigative, les autorités complètent avec les moyens légaux.
+- **Le privé** travaille en sources ouvertes, sans réquisition ni contrainte.
+- **Les enquêteurs** ont les réquisitions (opérateurs, plateformes, banques), interceptions, perquisitions, auditions, saisies.
 
-La transmission : format exploitable par les enquêteurs, preuves préservées (hash, horodatage, chaîne de custody), pistes de réquisitions identifiées (quelles données, à quel opérateur, pour quel motif). Le dépôt de plainte (procureur, services spécialisés — C3N cyber, OCLCTIC criminalité financière, JUNALCO crime organisé). L'expertise judiciaire OSINT (expert mandaté par un magistrat, cadre contradictoire, rapport à valeur probante).
+Le rapport donne une trame. Les autorités la vérifient avec leurs moyens.
+
+**Transmettre.** Pièces hachées, datées, avec leur historique, et la liste des demandes utiles : quelles données, chez qui, pour quel fait.
+
+**À qui.**
+
+- **Procureur** : plainte du client, par son avocat.
+- **PNF** : fraude fiscale complexe, corruption, grande délinquance financière.
+- **Police** : OFAC (cyber), OCRGDF (finance). **Gendarmerie** : Unité nationale cyber. **Paris** : section J3, JUNALCO.
+- **Article 40** : il oblige les agents publics, pas un enquêteur privé.
+
+**Expertise judiciaire.** Un expert désigné par un juge travaille contradictoirement. Un rapport privé est une pièce, que le juge apprécie librement.
 
 ---
 
 
 ## Chapitre 23 — Veille opérationnelle et monitoring continu
 
-La veille post-rapport : le suspect tente de supprimer des preuves (dissolution de sociétés, passage en privé, suppression de contenus) → l'archivage anticipé protège. Les outils de monitoring : alertes Google (noms, sociétés), monitoring DNS/Whois (SecurityTrails), monitoring réseaux sociaux (Mention, Brand24 — exemples à date), monitoring dark web/Telegram. La collecte en temps réel (surveillance d'événement en cours — agrégation X, Telegram, médias, webcams). Le geofencing (publications géolocalisées dans une zone). La coordination d'équipe (répartition, fusion, déconfliction).
+**Pourquoi continuer.** Une société est dissoute, un profil passe en privé, un site disparaît : l'archivage précoce protège.
 
-> **🎯 MIRAGE — Épisode 9 :** Semaine 3 post-rapport. Alerte Google : dissolution volontaire de Delta Consulting Ltd (Malte). Le suspect tente de faire disparaître la structure avant les autorités. Capture immédiate (Hunchly). Le profil Instagram marc_del75 passe en privé — captures déjà réalisées. Le blog antiwhistleblower.com est mis hors ligne — Wayback Machine conserve le contenu.
+- **Alertes** : Google Alertes, BODACC et suivi de société (Pappers, Companies House).
+- **Technique** : certificats (crt.sh), DNS.
+- **Réseaux** : Mention, Brand24, canaux Telegram publics.
+- **Événement en direct** : agrégation de messages, médias, webcams.
+
+**Limite.** Surveiller une personne en continu est un traitement lourd au regard du RGPD. Il faut un mandat qui le prévoit et une date de fin.
+
+> **🎯 MIRAGE — Épisode 9 :** trois semaines après le rapport, une alerte signale la dissolution volontaire de Delta Consulting. Le fait est capturé et transmis au cabinet. Il est **compatible** avec une volonté d'effacer, et avec une fermeture ordinaire : le rapport ne choisit pas.
 
 ---
 
@@ -43,13 +64,17 @@ La veille post-rapport : le suspect tente de supprimer des preuves (dissolution 
 
 *Ce chapitre enseigne la détection et l'investigation de la désinformation comme compétence OSINT opérationnelle — pas comme un résumé académique.*
 
-La **détection de faux comptes** : signaux (création récente, nom générique ou généré, photo AI-generated ou volée — recherche inversée, peu de publications originales, activité coordonnée, ratio followers/following anormal). L'**analyse de réseau coordonné** : les faux comptes interagissent entre eux et partagent les mêmes contenus dans les mêmes fenêtres temporelles (±5 minutes) → le réseau est identifiable par les patterns d'interaction et de timing. L'**analyse d'infrastructure** : les liens partagés pointent vers des domaines enregistrés récemment, souvent le même jour, hébergés sur la même infrastructure → DNS/Whois révèle les liens.
+- **Faux comptes** : création récente ou groupée, nom générique, avatar généré ou volé, peu de contenus propres. Aucun signe ne suffit seul.
+- **Coordination** : mêmes textes, mêmes fenêtres de quelques minutes, de façon **répétée**. Des militants sincères se coordonnent aussi.
+- **Infrastructure** : domaines créés le même jour, et surtout traceurs partagés. Un même hébergeur ne prouve rien.
 
-L'**attribution** : relier les faux comptes à leur opérateur (infrastructure — les domaines sont enregistrés avec un email identifiable, patterns linguistiques, fuseaux horaires). Le **fact-checking** : vérification de l'image originale (TinEye — recyclage), vérification géographique (Street View), vérification temporelle (archives météo), vérification de source (le média cité existe-t-il ? l'expert a-t-il dit ce qu'on lui attribue ?).
+**Attribuer** se fait par étages : même opérateur, puis profil de l'opérateur, puis commanditaire. Le dernier est rarement atteint en source ouverte.
+
+**Vérifier une affirmation.** Image d'origine, lieu, date, source : le média existe-t-il, la personne a-t-elle dit cela ?
 
 **Limites :** l'attribution de campagnes de désinformation est intrinsèquement incertaine — les opérateurs utilisent des VPN, des domaines jetables, et des identités multiples. Un réseau de faux comptes coordonnés est un signal fort, mais l'attribution au commanditaire final nécessite souvent des preuves que seules les LEA peuvent obtenir (réquisitions aux plateformes, aux registrars). **Risque :** accuser publiquement un acteur de désinformation sans preuves solides = diffamation potentielle.
 
-> **🎯 MIRAGE — Épisode 10 :** Blog antiwhistleblower.com — Whois historique → email de création marc.consulting@proton.me, même email dans le SPF de deltaconsulting.mt. Lien Delaunay → blog établi. 8 faux comptes Twitter amplifient le blog — création le même jour, photos AI-generated, patterns de publication identiques. Campagne documentée.
+> **🎯 MIRAGE — Épisode 10 :** `verites-technovert.com` (12 octobre 2025) et `info-finance-eu.com` (18 octobre) partagent le même identifiant Google Analytics : même opérateur, très probablement. Huit comptes X et neuf canaux Telegram relaient. Berthier avait été licencié quatre à cinq semaines plus tôt. L'implication de Delaunay est possible, **non démontrée**.
 
 ---
 
@@ -68,7 +93,7 @@ L'**investigation financière/compliance** (KYC/AML, due diligence) : les source
 
 L'**investigation criminelle** (personnes disparues, traite, extrémisme) : les sources prioritaires sont les réseaux sociaux (SOCMINT intensive), les messageries (Telegram, WhatsApp), les archives de données (Wayback Machine pour les profils supprimés). Le sélecteur prioritaire est la personne (dernier lieu connu, dernières connexions, réseau social). La spécificité est la dimension humanitaire (Trace Labs pour les personnes disparues) ou la dimension sécuritaire (surveillance de la radicalisation). L'erreur courante est de confondre un individu radicalisé en ligne avec un individu qui passe à l'acte — le discours n'est pas l'action.
 
-L'**investigation conflits/géopolitique** (méthodologie Bellingcat) : les sources prioritaires sont l'imagerie satellite (Sentinel-2, Google Earth historique), les vidéos géolocalisées (GEOINT), et les bases de données de mouvements (FlightRadar24, MarineTraffic). Le sélecteur prioritaire est le lieu et le temps (pas la personne). La spécificité est la chronolocation et la vérification d'authenticité (Ch.13-14). L'erreur courante est de prendre une vidéo virale pour argent comptant sans vérifier le lieu, la date et l'authenticité.
+L'**investigation conflits/géopolitique** (méthodologie Bellingcat) : les sources prioritaires sont l'imagerie satellite (Sentinel-2, Google Earth historique), les vidéos géolocalisées (GEOINT), et les bases de données de mouvements (ADS-B Exchange, MarineTraffic, Global Fishing Watch). Le sélecteur prioritaire est le lieu et le temps (pas la personne). La spécificité est la chronolocation et la vérification d'authenticité (Ch.13-14). L'erreur courante est de prendre une vidéo virale pour argent comptant sans vérifier le lieu, la date et l'authenticité.
 
 L'**investigation réputationnelle** (e-réputation, défense) : les sources prioritaires sont les moteurs de recherche (Google — ce que les gens voient en premier), les réseaux sociaux (mentions, tags), et les avis en ligne. Le sélecteur prioritaire est le nom de la personne/marque. La spécificité est le volet défensif (droit à l'oubli RGPD, suppression de données personnelles, nettoyage de résultats).
 

@@ -38,9 +38,10 @@ Mais l'automatisation soulève des **questions** :
 - `rapidfuzz` : matching de strings.
 - `Playwright`, `Selenium` : scraping navigateur.
 - `Scrapy` : framework scraping.
-- `Telethon`, `Pyrogram` : Telegram API.
-- `praw` : Reddit API.
-- `tweepy` : Twitter API.
+- `Telethon` : API Telegram. `Pyrogram` n'est plus maintenu.
+- `praw` : API Reddit, tant qu'elle existe (fermeture en mars 2027).
+- API X : bibliothèque officielle `xdk` ou simple `httpx`. `tweepy` reste utilisable.
+- `atproto` : Bluesky.
 
 ## 68.3 API officielles
 
@@ -52,10 +53,10 @@ Mais l'automatisation soulève des **questions** :
 - **HIBP** : breaches.
 - **VirusTotal** : malware, IOCs.
 - **GitHub** : code search.
-- **Twitter (X) v2** : payante.
-- **Reddit** : payante.
+- **Twitter (X) v2** : payante à la requête.
+- **Reddit** : fermeture de l'API publique en mars 2027.
 - **Telegram (Telethon)** : conditions strictes.
-- **OpenSanctions** : gratuit.
+- **OpenSanctions** : gratuit hors usage commercial.
 
 **Authentification** : tokens API personnels, jamais hardcoded dans code.
 
@@ -78,21 +79,19 @@ Quand pas d'API, **scraping** mais avec rigueur.
 - **Pas de charge sur serveur** (modération du parallélisme).
 - **Conservation traçabilité** (logs des requêtes).
 
-## 68.5 Anti-anti-scraping
+## 68.5 Face aux protections anti-robots
 
-Plateformes déploient des anti-bot. Contournements technologiques :
+Les plateformes déploient des protections : quota par adresse, défi JavaScript, CAPTCHA, analyse du comportement. Vous devez les **reconnaître**, pour comprendre pourquoi une collecte est incomplète.
 
-**Rotation User-Agents.** Sélection aléatoire dans liste réaliste.
+**Ce qui reste acceptable.** Ralentir, reprendre plus tard, garder un agent utilisateur honnête, utiliser un vrai navigateur parce que la page a besoin de JavaScript.
 
-**Proxies résidentiels.** BrightData, Smartproxy. Coûteux mais efficaces.
+**Ce qui fait basculer.** Changer d'identité à chaque requête, passer par des connexions de particuliers, faire résoudre des CAPTCHA, imiter un humain pour tromper un filtre. Vous ne lisez plus une page publique, vous contournez une mesure de protection.
 
-**CAPTCHA solvers.** 2Captcha, anti-captcha (déontologie variable).
+**Conséquences.** Contrat violé, preuve attaquable, et selon les cas articles 323-1 et 323-3 du code pénal, ou collecte déloyale (226-18).
 
-**Cloudflare bypass.** FlareSolverr, Cloudscraper (durée de vie limitée).
+**Que faire à la place.** Collecte manuelle documentée, API officielle, accès chercheur au titre du DSA, jeu de données déjà constitué, demande à l'éditeur, constat de commissaire de justice.
 
-**Behavioral fingerprinting.** Émuler comportement humain (pauses aléatoires, scroll, mouse).
-
-**Précautions juridiques.** Tous ces contournements peuvent enfreindre CGU. Selon juridiction, frottements pénaux potentiels. À documenter et limiter.
+**Écrire la lacune.** « La plateforme limite la collecte automatique ; 214 messages relevés manuellement sur la période » vaut mieux qu'un jeu complet obtenu par ruse.
 
 ## 68.6 Conformité légale
 
@@ -104,7 +103,7 @@ Plateformes déploient des anti-bot. Contournements technologiques :
 
 **Données personnelles** : RGPD compliance, finalité, minimisation.
 
-**Juridiction** : législations variables. Allemagne plus stricte, US plus permissif (hiQ v. LinkedIn 2022 SCOTUS).
+**Juridiction** : législations variables. Aux États-Unis, la justice est plutôt permissive pour les données publiques (hiQ v. LinkedIn, cour d'appel du 9e circuit, 2022). En Europe, le RGPD s'applique même à une donnée publique.
 
 ## 68.7 Reproductibilité
 

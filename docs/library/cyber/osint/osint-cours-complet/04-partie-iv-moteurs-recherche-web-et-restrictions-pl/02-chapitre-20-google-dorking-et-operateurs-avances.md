@@ -110,6 +110,8 @@ filetype:sql "INSERT INTO users"
 ```
 
 
+> **Limite légale.** Ces requêtes servent à auditer **votre** surface ou celle d'un client qui l'a autorisé par écrit. Ouvrir le fichier trouvé chez un tiers, c'est la situation de l'affaire Bluetouff (Ch.6). Le constat « un fichier de configuration semble exposé » se signale, il ne se télécharge pas.
+
 **Recherche d'organisations.**
 
 ```
@@ -165,7 +167,7 @@ linkfromdomain:technovert.fr -site:technovert.fr
 **`ip:`** — Sites hébergés sur une IP.
 
 ```
-ip:192.168.1.1
+ip:203.0.113.10
 ```
 
 
@@ -220,21 +222,21 @@ Voir **Annexe B** pour le catalogue complet par objectif (personne, email, usern
 **Recherche faux compte coordonné.**
 
 ```
-site:twitter.com "Antoine Berthier" ("escroc" OR "menteur" OR "manipulateur") since:2025-10
+(site:x.com OR site:twitter.com) "Antoine Berthier" ("escroc" OR "menteur" OR "manipulateur") after:2025-10-01
 ```
 
 
 **Recherche structure offshore.**
 
 ```
-"Delta Consulting" Malta filetype:pdf OR site:openml.gov.mt
+"Delta Consulting" Malta filetype:pdf OR site:mbr.mt
 ```
 
 
 **Recherche Berthier (lanceur d'alerte, pour contextualiser le narratif diffamatoire).**
 
 ```
-"Antoine Berthier" "TechnoVert" OR "contrôleur de gestion" 
+"Antoine Berthier" "TechnoVert" OR "contrôleur de gestion"
 ```
 
 

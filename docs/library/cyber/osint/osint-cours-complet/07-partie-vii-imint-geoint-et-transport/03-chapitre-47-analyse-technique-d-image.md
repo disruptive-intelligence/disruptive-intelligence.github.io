@@ -27,10 +27,11 @@ L'analyse technique ne remplace pas la lecture méthodique — elle la complète
 
 **Indicateurs suspects.**
 
-- Champ `Software` indiquant Photoshop : retouche probable.
-- Date `Modify` ≠ date `Create` : modification.
-- Géolocation absente alors qu'on attendrait : strippée.
+- Champ `Software` indiquant un logiciel de retouche : l'image est passée par ce logiciel, ce qui peut se limiter à un recadrage.
+- Date de modification différente de la date de prise de vue : à expliquer, pas à condamner (un simple transfert peut suffire).
+- Absence de géolocalisation : normale sur une image passée par un réseau social.
 - Profil ICC ou paramètres inhabituels pour le device déclaré.
+- Tous ces champs se **modifient en une commande**. Des métadonnées cohérentes ne prouvent donc rien à elles seules.
 
 ## 47.3 ELA — Error Level Analysis
 
@@ -50,9 +51,9 @@ L'**ELA** (Analyse de niveau d'erreur) compare la compression locale d'une image
 
 **Limites.**
 
-- ELA est **indicatif**, pas définitif.
-- Images très compressées (réseaux sociaux multiples uploads) : ELA bruité, peu lisible.
-- Sophistication des manipulations modernes peut tromper ELA.
+- ELA est l'outil le plus **mal interprété** de l'OSINT. Il montre des écarts de compression, pas des retouches : un bord net, un texte ou une zone unie ressortent aussi sur une photo intacte.
+- Après un passage par un réseau social, toute l'image est recompressée : le résultat n'a plus de sens.
+- **Règle** : ELA peut vous donner envie de regarder une zone. Il ne figure jamais seul comme preuve dans un rapport.
 
 ## 47.4 Clone detection
 
@@ -61,7 +62,7 @@ La **détection de clone** identifie les zones d'une image qui sont des copies i
 **Outils.**
 
 - **Forensically** (clone detection).
-- **JPEGsnoop**.
+- **JPEGsnoop** : autre usage, il compare la signature de compression à celle d'appareils et de logiciels connus.
 
 **Cas d'usage.** Une photo de foule où des manifestants ont été dupliqués pour amplifier l'apparence de masse.
 
@@ -92,10 +93,10 @@ L'**analyse spectrale** examine les fréquences de l'image (transformée de Four
 
 Outils spécifiques :
 
-- **Hive Moderation**.
-- **Optic AI or Not**.
-- **Sensity AI**.
-- **Intel FakeCatcher**.
+- **SynthID Detector** et métadonnées **C2PA** : à consulter en premier, car une réponse positive y est solide.
+- **InVID-WeVerify** : extension gratuite, réunit recherche inversée, images clés, filtres et détecteurs.
+- **Hive, AI or Not, Sensity** : classifieurs, en appoint.
+- La limite de tous ces outils est détaillée au Ch.56.
 
 À utiliser systématiquement sur images suspectes en 2026.
 
@@ -109,7 +110,7 @@ Pour vidéos suspectes :
 4. Détection deepfake spécifique (Ch.56).
 
 ```bash
-ffmpeg -i video.mp4 -vf "select=eq(pict_type\,I)" -vsync vfr frame_%04d.png
+ffmpeg -i video.mp4 -vf "select=eq(pict_type\,I)" -fps_mode vfr frame_%04d.png
 ```
 
 
@@ -132,7 +133,7 @@ Pour une image suspecte :
 3. ELA (Forensically / FotoForensics).
 4. Clone detection.
 5. Analyse spectrale si nécessaire.
-6. Détection IA (Hive, Optic).
+6. Détection IA (SynthID d'abord, un détecteur en appoint).
 7. Recherche inversée (Ch.46).
 8. Synthèse cotée.
 
@@ -146,15 +147,15 @@ Pour une image suspecte :
 >
 > **EXIF.** Strippé (capture web). Pas d'information directe.
 >
-> **Recherche inversée Yandex.** Hit critique : l'image principale (sans le visage de Berthier visiblement remplacé) apparaît sur **Unsplash**, photo stock libre, photographe Mark Adriane, datée 2021, intitulée « party scene ». La photo originale est une image stock générique.
+> **Recherche inversée Yandex.** Hit critique : l'image principale (sans le visage de Berthier visiblement remplacé) apparaît sur **Unsplash**, banque de photos libres, mise en ligne en 2021. L'analyste capture la page d'origine et télécharge l'original en pleine résolution.
 >
 > **Analyse comparative.** Vérification visuelle du visage de Berthier : superposé sur la photo stock. Comparaison avec photo profil LinkedIn de Berthier : ressemblance forte mais avec léger lissage caractéristique d'une opération de face swap.
 >
-> **Hive Moderation** sur la zone du visage : score « likely manipulated 67 % ». Cohérent.
+> **Hive Moderation** sur la zone du visage : score de manipulation de 67 %. Peu concluant à lui seul, noté comme indice.
 >
-> **ELA Forensically.** Zone du visage de Berthier ressort différemment du reste : compression locale incohérente. Forte présomption de manipulation.
+> **ELA Forensically.** Zone du visage de Berthier ressort différemment du reste. Un visage net sur fond flou produit le même effet : élément non retenu dans la démonstration.
 >
-> **Conclusion image 1.** Photo composite : fond Unsplash 2021 + face swap du visage de Berthier. Cotation A1 (sources techniques convergentes + source originale identifiée). **Élément majeur du dossier** : démonstration formelle qu'au moins une « photo Berthier » est entièrement fabriquée.
+> **Conclusion image 1.** Photo composite : fond Unsplash 2021 + face swap du visage de Berthier. La démonstration repose sur **l'original retrouvé** : même scène, mêmes figurants, même lumière, seul le visage change. Deux fichiers comparés côte à côte suffisent à le montrer à n'importe quel lecteur. **Élément majeur du dossier.**
 >
 > **Images 2 et 3.** Analyses similaires révèlent même pattern (deux autres fonds Unsplash / Pexels + face swaps). Cluster de fabrication.
 >

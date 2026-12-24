@@ -22,6 +22,7 @@ L'analyste maître les pivots fait des progrès **exponentiels** sur une cible. 
 **Validation de l'email.**
 
 **Hunter.io.** Outil standard. Trouve les emails associés à un domaine. Vérifie la validité.
+**Attention au silence.** Les outils comme Holehe testent la présence d'une adresse par les formulaires d'inscription ou de mot de passe oublié. La plupart des tests sont discrets, mais un site peut changer sa procédure et **prévenir la personne**. Holehe n'a plus été mis à jour depuis septembre 2024 : ses réponses sont à vérifier une par une.
 
 **Snov.io.** Alternative.
 
@@ -50,7 +51,7 @@ holehe marc.delaunay76@gmail.com
 
 **Forums et code public.** Recherche GitHub avec email, forums archivés.
 
-**Cas MIRAGE.** L'email `marc.delaunay76@gmail.com` (déduit MIRAGE 4) ouvre énormément de pivots : Holehe → confirmation présence sur Twitter, Instagram, Pinterest, Spotify, Apple. HIBP → 6 breaches. Hudson Rock → stealer log avec credentials Binance. **Email = sélecteur pivot majeur.**
+**Cas MIRAGE.** L'email `marc.delaunay76@gmail.com` (déduit MIRAGE 4) ouvre énormément de pivots : Holehe → confirmation présence sur Twitter, Instagram, Pinterest, Spotify, Apple. HIBP → 6 fuites. Hudson Rock → une machine infectée, avec un compte Binance dans la liste des services. **Email = sélecteur pivot majeur.**
 
 ## 27.3 Pivot téléphone
 
@@ -58,7 +59,7 @@ holehe marc.delaunay76@gmail.com
 
 **Outils.**
 
-**Truecaller.** Identification d'un numéro inconnu. Crowdsourcé.
+**Truecaller.** Identifie un numéro à partir des **carnets d'adresses** de ses utilisateurs. Le nom affiché est donc celui qu'un tiers a saisi (C3), et en installant l'application vous risquez de lui livrer votre propre carnet : utilisez le site avec un compte d'enquête.
 
 **WhatsApp Web / Telegram.** Vérification de présence (déontologie attentive).
 
@@ -73,20 +74,22 @@ holehe marc.delaunay76@gmail.com
 - Téléphone → identité (Truecaller).
 - Téléphone → adresse (recherche inverse limitée FR).
 
-**Limites France.** Recherche directe numéro → identité **strictement limitée légalement** hors LEA.
+**Limites France.** L'annuaire inversé ne couvre que les abonnés qui ont accepté d'y figurer. Pour le reste, seule une réquisition judiciaire à l'opérateur donne le titulaire.
 
 ## 27.4 Pivot username
 
-**Sherlock** (open source, GitHub). Standard pour recherche d'username cross-plateformes (300+ sites).
+**Sherlock** (open source, GitHub). Standard pour recherche d'username cross-plateformes (400 sites environ).
 
 ```bash
 sherlock mdelaunay76
 ```
 
 
-**WhatsMyName** (whatsmyname.app). Alternative web.
+**Maigret** (open source). Reprend l'idée de Sherlock sur un nombre de sites bien plus grand, extrait les informations des profils trouvés et en tire de nouveaux pseudonymes. Maintenu en 2026.
 
-**NameCheckup, Knowem.** Alternatives commerciales.
+**WhatsMyName.** Projet de référence, **archivé le 9 novembre 2026**. Sa liste de sites fonctionne encore mais se périmera, y compris dans les outils qui la réutilisent.[^cimetiere-3] KnowEm a fermé.
+
+**Lire un résultat.** « Trouvé » veut dire : une page a répondu à cette adresse. Le site peut répondre positivement à tout, ou le compte appartenir à quelqu'un d'autre. Ouvrez chaque lien et cherchez un **second** point commun (photo, ville, date, contact).
 
 **Méthode.**
 
@@ -151,11 +154,11 @@ L'enquête peut produire des centaines d'entités si l'analyste laisse les pivot
 
 Chaque pivot produit des éléments à coter.
 
-**Pivot par sélecteur fort + corroboration multi-sources.** Cotation A1-B2.
+**Pivot par sélecteur fort, confirmé par plusieurs sources.** Crédibilité 1 ou 2 ; la lettre dépend de chaque source.
 
-**Pivot par sélecteur faible.** Cotation D3-F6 par défaut.
+**Pivot par sélecteur faible.** Crédibilité 3 au mieux, tant qu'un second élément ne confirme pas.
 
-**Pivot par déduction sans confirmation.** Hypothèse, F6 jusqu'à validation.
+**Pivot par déduction sans confirmation.** Hypothèse, crédibilité 6 (« ne peut être jugée ») jusqu'à vérification.
 
 ## 27.10 Outils synthèse
 
@@ -166,10 +169,12 @@ Chaque pivot produit des éléments à coter.
 | Email → breaches | HIBP, DeHashed, IntelX |
 | Email → stealer logs | Hudson Rock |
 | Téléphone | Truecaller, WhatsApp Web (déontologie) |
-| Username | Sherlock, WhatsMyName |
+| Username | Sherlock, Maigret |
 | Photo | Yandex, Google Lens, PimEyes |
 | Document | ExifTool |
 
 > **Principe.** Le pivot mature transforme une enquête. Mais le pivot non discipliné égare. Maîtriser les pivots = compétence d'analyste senior.
+
+[^cimetiere-3]: Max Intel, [OSINT Tool Graveyard 2026](https://maxintel.org/osint-tool-graveyard-2026.html), inventaire vérifié en octobre et novembre 2026.
 
 -----

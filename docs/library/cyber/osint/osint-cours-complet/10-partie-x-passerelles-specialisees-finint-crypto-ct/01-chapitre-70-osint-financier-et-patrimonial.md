@@ -19,9 +19,12 @@ Ce chapitre présente les bases. Pour approfondir (UBO complexes, schémas de bl
 
 **Patrimoine immobilier.**
 
-- **Cadastre.gouv.fr** (France) : visualisation parcelles, références.
-- **Pages Jaunes / annuaires** : adresses identifiables.
-- **SCI** : dirigeants et bénéficiaires partiellement accessibles.
+- **Cadastre.gouv.fr** : plan et références de parcelle, **sans** le nom du propriétaire.
+- **Fichier des parcelles des personnes morales** (DGFiP, données ouvertes) : propriétaires sociétés, SCI comprises.
+- **DVF** (demandes de valeurs foncières) : prix de vente, sans noms.
+- **Relevé de propriété** : communicable au propriétaire, ou à un tiers de façon ponctuelle et limitée à une parcelle ou à une commune, auprès de la mairie ou du service des impôts fonciers.[^cadastre]
+- **Service de la publicité foncière** : copie d'actes sur demande payante. C'est la seule source qui prouve la propriété d'un particulier.
+- **SCI** : statuts et cession de parts téléchargeables sur data.inpi.fr, avec les associés et leurs parts.
 - **Registres fonciers internationaux** (Land Registry UK, etc.).
 
 **Patrimoine corporate.**
@@ -58,10 +61,10 @@ Ce chapitre présente les bases. Pour approfondir (UBO complexes, schémas de bl
 
 - Patrimoine très supérieur à revenus accumulés théoriques.
 - Acquisitions massives sur court délai.
-- Train de vie incompatible avec revenus déclarés.
+- Train de vie incompatible avec revenus plausibles (les revenus déclarés, couverts par le secret fiscal, vous sont inconnus).
 - Structures écrans massives.
 
-**Pour MIRAGE.** Le patrimoine Delaunay identifié (mas Provence 1.8 M€, villa Marrakech 800 k€, deux appartements parisiens, SCI) cumule ~3-4 M€. Revenus DAF TechnoVert ~180-250 k€/an sur 7 ans → accumulation difficile, surtout après imposition et charges familiales. **Cohérence faible** entre patrimoine visible et revenus déclarés → indicateur d'alerte.
+**Pour MIRAGE.** Le patrimoine Delaunay identifié (mas Provence 1.8 M€, villa Marrakech 800 k€, deux appartements parisiens, SCI) cumule ~3-4 M€. Avec un salaire estimé de 180 à 250 k€ brut par an sur 7 ans, l'épargne possible tourne autour de 400 à 700 k€ (calcul au 70.10). **Cohérence faible** entre patrimoine visible et revenus déclarés → indicateur d'alerte.
 
 ## 70.5 ICIJ leaks et FININT
 
@@ -74,20 +77,19 @@ Les **leaks ICIJ** (Panama, Paradise, Pandora, Cyprus Confidential) sont la sour
 - Pappers, OpenCorporates.
 - OpenSanctions.
 - ICIJ Offshore Leaks Database.
-- OCCRP Aleph.
+- Aleph Pro (OCCRP).
 - HATVP (PEP France).
 
 **Payant accessible.**
 
 - Pappers Pro.
-- DueDil (UK).
+- FullCircl (Royaume-Uni, ex-DueDil).
 - Sayari.
 
 **Institutionnel.**
 
 - Orbis (Bureau van Dijk).
-- WorldCheck.
-- Refinitiv (LSEG).
+- World-Check (LSEG).
 - Dow Jones Risk.
 
 ## 70.7 Approfondir l’investigation financière
@@ -95,7 +97,7 @@ Les **leaks ICIJ** (Panama, Paradise, Pandora, Cyprus Confidential) sont la sour
 Pour la profondeur opérationnelle :
 
 - UBO complexes (nominees imbriqués, fondations, fiducies).
-- Schémas de blanchiment (intégration, empilement, placement).
+- Schémas de blanchiment (placement, empilement, intégration).
 - AML/CFT (méthodologie, indicateurs).
 - Asset recovery (méthodologie internationale).
 - Comptabilité forensique.
@@ -155,7 +157,7 @@ L'analyste OSINT doit savoir reconnaître, dans les sources publiques, les **sig
 - Changements de domiciliation fiscale en série.
 - Investissements crypto significatifs sans expertise sectorielle documentée.
 
-**Indicateurs FATF 2026.** Le **GAFI/FATF** maintient une liste évolutive d'indicateurs de risque blanchiment. Catégories : **A** (opacité corporate), **B** (transactions inhabituelles), **C** (crypto et nouvelles technologies), **D** (comportements suspects), **E** (juridictions à risque).
+**Où trouver des indicateurs reconnus.** Le GAFI publie des rapports de typologies par secteur (immobilier, crypto-actifs, bénéficiaires effectifs, commerce international). Tracfin publie chaque année ses tendances et des cas types. Citez le rapport précis dont vient votre indicateur : il n'existe pas de liste unique ni de barème officiel.
 
 ## 70.10 Investigation patrimoniale méthodologique
 
@@ -163,24 +165,26 @@ L'analyste OSINT doit savoir reconnaître, dans les sources publiques, les **sig
 
 | Type de patrimoine | Source OSINT |
 |---|---|
-| Immobilier identifié | Cadastre.gouv.fr (visualisation, pas propriétaire direct) |
-| SCI propriétaires | Pappers (dirigeants + UBO de la SCI révèlent) |
+| Immobilier d'une société | Fichier DGFiP des parcelles des personnes morales |
+| Associés d'une SCI | Statuts et actes déposés (data.inpi.fr) |
+| Immobilier d'un particulier | Publicité foncière, sur demande payante |
+| Prix d'un bien comparable | DVF |
 | Sociétés détenues | Pappers + OpenCorporates |
 | Comptes-titres / OPCVM | AMF déclarations seuils + presse |
 | Œuvres d'art | Catalogues ventes (Christie's, Sotheby's archives publiques) |
-| Yachts | MarineTraffic + Equasis (propriété déclarée pavillon) |
+| Yachts | MarineTraffic, registres de pavillon (Equasis ne couvre que les navires de commerce) |
 | Jets privés | ADS-B Exchange + registres FAA/DGAC |
 | Voitures de luxe | Très limité OSINT (photos publiques, presse) |
 | Crypto-actifs | Pivots Etherscan, Walletexplorer (limité, voir crypto cours) |
-| Actifs déclarés HATVP (PEP) | declaration.hatvp.fr |
+| Actifs déclarés HATVP (PEP) | hatvp.fr, consultation des déclarations |
 
 **Méthodologie estimation cohérence revenus / patrimoine.**
 
-1. **Estimation revenus accumulés.** Standards sectoriels par poste et secteur (baromètres APEC, cabinet RH). Pour un DAF d'ETI : 180-250 k€ brut. Pour 7 ans : 1.3-1.8 M€ brut.
-2. **Soustraction fiscale.** Tranche marginale ~45 % au-delà de 175 k€. Estimation 35-40 % moyenne. Revenu net : ~0.8-1.2 M€.
+1. **Estimation revenus accumulés.** Standards sectoriels par poste et secteur (baromètres APEC, cabinet RH). Pour un DAF d'ETI : 180 à 250 k€ brut par an, soit 1,3 à 1,8 M€ brut sur 7 ans.
+2. **Passage au net.** Cotisations salariales, puis impôt sur le revenu selon le nombre de parts. Pour un couple avec un seul salaire, il reste environ 0,8 à 1,1 M€ sur la période.
 3. **Soustraction charges courantes.** Train de vie cohérent avec poste (60-70 k€/an pour cadre supérieur). Sur 7 ans : 420-490 k€.
-4. **Reste disponible épargne.** ~400-700 k€ sur 7 ans pour un DAF français standard.
-5. **Comparaison patrimoine visible.** Si > 1 M€, incohérence à investiguer.
+4. **Reste disponible épargne.** environ 400 à 700 k€ sur 7 ans.
+5. **Comparaison avec l'apport, pas avec la valeur du bien.** Un mas de 1,8 M€ payé à 80 % par emprunt ne demande que 360 k€ d'apport. Sans connaître les crédits, vous comparez des choses différentes.
 
 **Hypothèses alternatives à tester systématiquement.**
 
@@ -189,12 +193,16 @@ L'analyste OSINT doit savoir reconnaître, dans les sources publiques, les **sig
 - Gains crypto exceptionnels (rare mais possible).
 - Activité parallèle déclarée (auteur, formateur, etc.).
 - Stock-options exercées (si société cotée — déclarations AMF).
+- **Emprunts** : le premier facteur à examiner, et le moins visible. Une hypothèque figure à la publicité foncière.
+- **Épargne et patrimoine antérieurs** à la période étudiée.
+
+**Ce que vous pouvez écrire.** « Le patrimoine visible dépasse ce que les revenus professionnels estimés permettraient d'épargner. Un héritage, un emprunt ou les revenus du conjoint pourraient l'expliquer ; ces éléments ne sont pas vérifiables en source ouverte. »
 
 ## 70.11 Investigation du dispositif offshore
 
-Le **dispositif offshore typique** détourne via trois mécanismes principaux observables en OSINT.
+Un **dispositif offshore** repose souvent sur l'un de ces trois mécanismes. Aucun n'est illégal en soi : c'est l'absence de prestation réelle, ou la dissimulation, qui pose problème.
 
-**Mécanisme 1 — Double fausse facturation.** Société française paye sa propre filiale offshore pour « services de conseil » non rendus. La filiale offshore reçoit les fonds, déductibles fiscalement. L'UBO bénéficie via dividendes ou structures suivantes.
+**Mécanisme 1 — Fausse facturation.** Une société française paie une entité offshore, contrôlée par l'un de ses cadres, pour « services de conseil » non rendus. La dépense est déduite du résultat. L'UBO bénéficie via dividendes ou structures suivantes.
 
 *Indicateurs OSINT.* Ligne comptable « services consulting » disproportionnée. Filiale offshore avec activité non démontrable. Cohérence temporelle entre création offshore et augmentation de la ligne.
 
@@ -208,11 +216,11 @@ Le **dispositif offshore typique** détourne via trois mécanismes principaux ob
 
 ## 70.12 Outils OSINT financier 2026 spécialisés
 
-**Gratuit avancé.** OpenSanctions (sanctions, PEP, adverse media), OCCRP Aleph (documents leakés), ICIJ Offshore Leaks Database, Pappers freemium France, Companies House UK gratuit complet, OpenCorporates freemium cross-juridictions.
+**Gratuit avancé.** OpenSanctions (sanctions, PEP), Aleph Pro (registres et documents), ICIJ Offshore Leaks Database, Pappers freemium France, Companies House UK gratuit complet, OpenCorporates freemium cross-juridictions.
 
-**Freemium ou bas coût.** DueDil (UK), Sayari (OSINT corporate moderne), Pappers Pro abonnement France.
+**Freemium ou bas coût.** FullCircl (Royaume-Uni), Sayari (OSINT corporate moderne), Pappers Pro abonnement France.
 
-**Institutionnel haut coût.** Bureau van Dijk Orbis (Moody's, 400M+ sociétés mondial), WorldCheck (Refinitiv/LSEG, screening institutionnel), Dow Jones Risk & Compliance, Refinitiv Eikon (marché financier intégré), Bloomberg Terminal (référence).
+**Institutionnel haut coût.** Bureau van Dijk Orbis (Moody's, 400M+ sociétés mondial), World-Check (LSEG, filtrage), Dow Jones Risk & Compliance, LSEG Workspace (données de marché, ex-Eikon), Bloomberg Terminal (référence).
 
 ## 70.13 Limites OSINT financier
 
@@ -224,22 +232,25 @@ Le **dispositif offshore typique** détourne via trois mécanismes principaux ob
 - Qualification fiscale ou comptable des opérations.
 - Évaluation forensique des écritures.
 
-**Pour ces dimensions.** Réquisitions judiciaires (PNF, juge d'instruction), TRACFIN (signalement de soupçons), expertise comptable judiciaire, coopération internationale (entraide pénale, FATF, Egmont Group).
+**Pour ces dimensions.** Réquisitions judiciaires (PNF, juge d'instruction), Tracfin (déclarations de soupçon, réservées aux professions assujetties : votre client banquier ou notaire peut en faire une, pas vous), expertise comptable judiciaire, coopération internationale (entraide pénale, FATF, Egmont Group).
 
 L'analyste OSINT identifie les **faisceaux d'indices** justifiant ces démarches. Il ne s'y substitue pas.
 
 > **MIRAGE — Épisode 13 : Signaux financiers ouverts**
 >
 > Le triage OSINT financier sur Delaunay identifie :
-> - Patrimoine immobilier visible : ~3-4 M€ (SCI La Provence Familiale + villa Marrakech + 2 appartements parisiens SCI nominee).
+>
+> - Patrimoine immobilier visible : ~3-4 M€ (SCI La Provence Familiale + villa Marrakech + 2 appartements parisiens détenus par une SCI).
 > - Patrimoine corporate offshore : Delta Consulting (Malte) + Verde Holdings (Chypre).
 > - Revenus DAF TechnoVert : ~180-250 k€/an, cumul 7 ans = 1.3-1.8 M€ brut.
-> - Incohérence : patrimoine total supérieur à revenus accumulés bruts, alors qu'il faut soustraire imposition + charges + train de vie.
-> - Indicateurs ICIJ Cyprus Confidential : confirmation flux TechnoVert → Delta → Verde (B2).
+> - Incohérence : patrimoine visible de 3 à 4 M€, pour une épargne possible de 400 à 700 k€. Emprunts, héritage et revenus du conjoint inconnus.
+> - Indicateurs ICIJ Cyprus Confidential : un flux entrant de Delta vers Verde (B2). Le maillon TechnoVert → Delta reste une hypothèse.
 > - Aucune sanction / PEP active sur les entités identifiées.
 >
-> **Synthèse triage.** Faisceau d'indices cohérents avec hypothèse H1 (détournement vers structures offshore). **Recommandation : escalade vers [FININT — investigation financière](../../finint-investigation-financiere/index.md)** pour approfondir (schéma de blanchiment précis, asset recovery potentiel, analyse comptable forensique des comptes consolidés TechnoVert pour identification écritures suspectes).
+> **Synthèse triage.** Faisceau d'indices compatible avec l'hypothèse H1 (fonds sortis vers des structures offshore), sans exclure une explication patrimoniale légitime. **Recommandation : escalade vers [FININT — investigation financière](../../finint-investigation-financiere/index.md)** pour approfondir (schéma de blanchiment précis, asset recovery potentiel, analyse comptable forensique des comptes consolidés TechnoVert pour identification écritures suspectes).
 >
 > Cette enquête MIRAGE produit un rapport OSINT avec ce niveau de triage. Le PNF saisi pourra mandater expertise comptable judiciaire pour profondeur.
+
+[^cadastre]: Direction générale des finances publiques, [Comment puis-je accéder à la documentation cadastrale ?](https://www.impots.gouv.fr/particulier/questions/comment-puis-je-acceder-la-documentation-cadastrale) ; CEDEF, [Plans et parcelles du cadastre : qui peut les consulter ?](https://www.economie.gouv.fr/cedef/fiches-pratiques/plans-parcelles-du-cadastre-qui-peut-les-consulter).
 
 -----

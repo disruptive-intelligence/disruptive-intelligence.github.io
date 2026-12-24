@@ -13,7 +13,7 @@ up:
 
 Un **sock puppet** (ou avatar, ou identité d'enquête) est un compte créé et opéré par l'analyste qui n'est pas son identité personnelle. Son usage est central dans l'OSINT moderne : sans avatar, l'accès à de nombreuses plateformes (LinkedIn, Telegram, X, Discord, forums) est impossible ou révèle immédiatement l'identité réelle de l'investigateur.
 
-L'avatar est un outil **professionnel**, pas une fausse identité criminelle. Sa création et son usage respectent un cadre éthique et juridique strict. Mal manié, il bascule en infraction d'usurpation d'identité (art. 433-19 CP en France) ou en pratique HUMINT non-déclarée potentiellement frauduleuse.
+L'avatar est un outil **professionnel**, pas une fausse identité criminelle. Sa création et son usage respectent un cadre éthique et juridique strict. Mal manié, il bascule en infraction d'usurpation d'identité (art. 226-4-1 du code pénal) ou en pratique HUMINT non-déclarée potentiellement frauduleuse.
 
 ## 11.2 Typologies d'avatars
 
@@ -34,7 +34,13 @@ L'usage d'un avatar reste légitime tant que :
 - Il **n'usurpe pas une identité réelle existante** (pas de copie d'une personne réelle).
 - Il **n'usurpe pas une qualité protégée** (pas de prétention à être avocat, médecin, policier, journaliste accrédité si on ne l'est pas).
 - Il **ne sert pas à commettre une infraction** (escroquerie, harcèlement, atteinte à la vie privée caractérisée).
-- Il **respecte les CGU** de la plateforme, ou les violations restent mineures et déontologiquement justifiées.
+- Il **ne sert pas à franchir un accès réservé** : consulter ce qui est public, oui ; se faire accepter dans un cercle privé par un mensonge, non sans cadre légal.
+
+**Trois points que les guides américains passent sous silence.**
+
+- **Les conditions d'utilisation** de Meta et de LinkedIn interdisent les faux comptes à tout le monde, police comprise. Le risque est surtout la fermeture du compte et la contestation de la preuve.
+- **L'enquête sous pseudonyme** des policiers et gendarmes a son propre régime (art. 230-46 du code de procédure pénale). Un privé n'en bénéficie pas.
+- **La collecte déloyale** (art. 226-18) : un faux profil qui obtient des informations par ruse sur une personne réelle est l'exemple type du moyen déloyal.
 
 Sortir de ces limites, c'est entrer en zone pénale ou déontologique fragile. La jurisprudence française reste en évolution sur ces sujets.
 
@@ -44,15 +50,15 @@ Construire un avatar crédible est un travail. Six éléments doivent être coh�
 
 **Identité fictive.** Un nom plausible mais non-existant (vérifier qu'il ne correspond pas à une personne réelle identifiable). Générateurs comme **Fake Name Generator** peuvent aider mais il faut vérifier l'unicité. Idéalement, créer un nom plausible pour la juridiction de l'enquête.
 
-**Email dédié.** Adresse créée sur un service privacy-friendly (ProtonMail, Tutanota) ou sur un domaine que vous contrôlez. **Jamais lié au téléphone personnel**.
+**Email dédié.** Adresse créée sur un service privacy-friendly (ProtonMail, Tuta) ou sur un domaine que vous contrôlez. **Jamais lié au téléphone personnel**.
 
 **Téléphone d'investigation.** Pour les plateformes qui exigent SMS de confirmation. Voir Ch.9 sur la séparation physique.
 
 **Photo de profil.** Trois options :
 
-- **Photo générée par IA** (ThisPersonDoesNotExist et successeurs). Avantage : aucune personne réelle. Inconvénient : les outils de détection IA s'améliorent et certaines plateformes flaguent les photos GAN-classiques.
+- **Image sans visage** (paysage, objet, dessin). Le choix le plus sûr en 2026 : rien à analyser, rien à retrouver par recherche inversée, et beaucoup de vrais comptes procèdent ainsi.
 - **Photo achetée banque image** (Adobe Stock, modèles consentants). Légalité OK si licence respectée, mais risque qu'elle apparaisse ailleurs (recherche inversée par la cible).
-- **Photo générée par IA récente** (Midjourney, Flux) avec personnage stylisé. Compromis raisonnable, attention à la détection.
+- **Visage généré par IA**. Aucune personne réelle, mais détectable : les anciens générateurs (GAN) alignent toujours les yeux au même endroit, les récents laissent un filigrane (SynthID chez Google et OpenAI). Une photo détectée grille l'avatar et tous ceux créés de la même façon.
 
 **Bio et histoire.** Cohérence avec l'identité (ville, parcours, profession, intérêts). Pas de vérité personnelle dedans (pas de vraie école, pas de vrai employeur). Suffisamment générique pour ne pas alerter, suffisamment spécifique pour être crédible.
 
@@ -129,7 +135,7 @@ Un avatar n'est pas éternel.
 - **Fin d'enquête** : avatar dédié à une affaire, fermé à la conclusion.
 - **Obsolescence** : photo, bio devenue trop vintage.
 
-**Cycle.** Maintenir un parc d'avatars en pipeline : 30 % en maturation, 50 % opérationnels, 20 % en fin de vie / archivage.
+**Cycle.** Maintenir un parc d'avatars à différents stades : en maturation, opérationnels, en fin de vie. Un avatar grillé n'est jamais réutilisé.
 
 ## 11.10 Avatars en équipe et partage
 
@@ -158,7 +164,7 @@ Les outils de génération IA permettent désormais de créer des avatars avec :
 | Élément | Bonne pratique |
 |---|---|
 | Identité | Plausible, non-existante vérifiée, jamais usurpation |
-| Email | ProtonMail/Tutanota dédié, jamais lié au personnel |
+| Email | ProtonMail/Tuta dédié, jamais lié au personnel |
 | Téléphone | Téléphone d'investigation séparé |
 | Photo | Génération IA récente OU stock licencié, jamais personne réelle |
 | Bio | Cohérente, générique, pas de vérité personnelle |

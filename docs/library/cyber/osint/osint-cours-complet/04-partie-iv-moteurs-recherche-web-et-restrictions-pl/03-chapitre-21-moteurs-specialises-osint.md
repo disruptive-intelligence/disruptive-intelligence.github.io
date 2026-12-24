@@ -68,8 +68,9 @@ port:22 country:FR org:"TechnoVert"
 **Usage OSINT.**
 
 - Tester si un email est dans une fuite (et lesquelles).
-- API gratuite pour vérification simple.
-- API payante (~$3/mois) pour usage professionnel.
+- Recherche d'une adresse gratuite sur le site ; pour un domaine que vous contrôlez, vue d'ensemble de toutes les adresses touchées.
+- API payante sur abonnement pour interroger des adresses en série. L'API des mots de passe (par préfixe de hash) reste gratuite.
+- **Journaux d'infostealers** : depuis 2025, HIBP signale aussi les adresses trouvées dans des journaux de vol. Le lot de juin 2026 couvrait 56 millions d'adresses.[^hibpstealer] Une telle présence indique qu'une **machine** a été infectée, pas qu'un site a été piraté.
 
 **Limites.**
 
@@ -94,7 +95,7 @@ port:22 country:FR org:"TechnoVert"
 
 **PublicWWW** (publicwww.com) indexe le **code source** des pages web — utile pour trouver toutes les pages partageant un même tracker, une même API key exposée, un même framework custom.
 
-**SearchCode** (searchcode.com) indexe le code dans les dépôts publics (GitHub, GitLab, Bitbucket, autres).
+**SearchCode** (searchcode.com) indexe le code dans les dépôts publics (GitHub, GitLab, Bitbucket, autres). **grep.app** fait la même chose, sans compte, sur un très grand nombre de dépôts GitHub.
 
 **Cas d'usage.**
 
@@ -110,7 +111,7 @@ port:22 country:FR org:"TechnoVert"
 
 ```
 "technovert" "password"
-"@technovert.fr" extension:env
+"@technovert.fr" path:*.env
 "DB_PASSWORD" "delaunay"
 filename:.env "technovert"
 ```
@@ -132,7 +133,7 @@ filename:.env "technovert"
 
 **Wayback Machine API** (web.archive.org). Pour rechercher dans les archives.
 
-**Aleph (OCCRP).** Base journalistique de millions de documents publics.
+**Aleph Pro (OCCRP).** Registres, fuites et sanctions croisés. Réécrit fin 2025 ; compte sur demande pour les données non publiques, gratuit pour le journalisme non lucratif.
 
 **Pacer / RECAP** (US). Documents judiciaires américains.
 
@@ -150,7 +151,9 @@ filename:.env "technovert"
 | Leaks deep web | Intelligence X | Snusbase |
 | Code et secrets | GitHub search | PublicWWW, SearchCode |
 | Académique | Google Scholar | Semantic Scholar |
-| Documents OCCRP | Aleph |  |
-| Archives web | Wayback Machine | archive.today |
+| Documents OCCRP | Aleph Pro |  |
+| Archives web | Wayback Machine | Archives nationales du web |
+
+[^hibpstealer]: Have I Been Pwned, [June 2026 Stealer Logs](https://haveibeenpwned.com/Breach/June2026StealerLogs) ; Troy Hunt, [Experimenting with Stealer Logs in Have I Been Pwned](https://www.troyhunt.com/experimenting-with-stealer-logs-in-have-i-been-pwned/).
 
 -----

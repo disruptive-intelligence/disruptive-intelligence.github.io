@@ -33,7 +33,7 @@ Le cycle SOCMINT spécifique :
 
 L'identification des comptes appartenant à une cible mobilise :
 
-- Username search (Sherlock, WhatsMyName) — Ch.27.
+- Username search (Sherlock, Maigret) — Ch.27.
 - Email pivot (Holehe, Epieos) — Ch.27.
 - Téléphone pivot (Telegram, WhatsApp).
 - Photo pivot (recherche inversée) — Ch.30.
@@ -88,7 +88,7 @@ Une fois les comptes identifiés, l'analyse de réseau révèle structures et dy
 **Outils.**
 
 - LLMs (Claude, GPT) pour analyse rapide de corpus (avec vérification).
-- **VADER**, **TextBlob** pour analyse de sentiment.
+- Analyse de sentiment : **VADER** et **TextBlob** sont conçus pour l'anglais. Pour le français, un modèle de langue multilingue ou un codage manuel d'échantillon est plus fiable.
 - **BERTopic** pour topic modeling.
 
 ## 31.7 Behavioral fingerprinting
@@ -123,7 +123,7 @@ L'**analyse d'influence** mesure :
 **Outils.**
 
 - **Brandwatch**, **Talkwalker**, **Meltwater** (commerciaux haut de gamme).
-- **NodeXL** (Excel, gratuit).
+- **NodeXL** (Excel, version de base gratuite).
 - Calculs manuels via API ou scraping.
 
 ## 31.9 Détection d'inauthenticité

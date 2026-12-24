@@ -43,11 +43,14 @@ Le **WHOIS** historique exposait publiquement :
 
 - WHOIS reste utile pour les domaines anciens (avant 2018).
 - WHOIS historique conserve les enregistrements antérieurs.
-- WHOIS de certaines juridictions reste partiellement ouvert.
+- WHOIS de certaines juridictions reste partiellement ouvert, notamment pour certains domaines nationaux.
+- En `.fr`, les données des particuliers sont masquées par l'Afnic depuis bien avant 2018, historique compris.
 
 ## 39.4 RDAP : le successeur
 
-Le **RDAP** (Registration Data Access Protocol) standardise l'accès aux données d'enregistrement. Fonctionnellement, le contenu est similaire au WHOIS (avec mêmes restrictions RGPD), mais format JSON, query HTTPS.
+Le **RDAP** (Registration Data Access Protocol) a **officiellement remplacé** le WHOIS pour les domaines génériques le 28 janvier 2025.[^rdap] Mêmes données et mêmes masquages, mais réponse en JSON par HTTPS, donc exploitable par script. Beaucoup de registres nationaux gardent le WHOIS.
+
+**Demander les données masquées.** L'ICANN propose un guichet (RDRS) et l'article 28 de la directive NIS2 oblige les bureaux d'enregistrement à répondre aux demandeurs légitimes. En pratique, les réponses positives restent rares pour un privé : c'est une voie pour un avocat ou une victime.
 
 **Outils.**
 
@@ -59,9 +62,9 @@ Le **RDAP** (Registration Data Access Protocol) standardise l'accès aux donnée
 
 **Sites publics.**
 
-- **whois.icann.org** : standard.
+- **lookup.icann.org** : référence, interroge le RDAP.
 - **DomainTools** (domaintools.com) : extensions payantes puissantes.
-- **WhoIsHistory** : historique.
+- **Whoxy, WhoisXML API** : historique et recherche inversée par adresse ou nom.
 - **ViewDNS.info** : ensemble d'outils gratuits.
 - **CentralOps**.
 
@@ -75,14 +78,14 @@ rdap technovert.fr
 
 ## 39.6 WHOIS historique : pépite OSINT
 
-Le **WHOIS historique** (DomainTools, WhoIsHistory) conserve les enregistrements WHOIS **antérieurs à 2018**. Pour les domaines créés avant cette date, on peut souvent retrouver le propriétaire originel.
+Le **WHOIS historique** (DomainTools, WhoisXML API, Whoxy) conserve les enregistrements WHOIS **antérieurs à 2018**. Pour les domaines créés avant cette date, on peut souvent retrouver le propriétaire originel.
 
-**Cas d'usage.** Un domaine `delaunay-patrimoine.fr` créé en 2017 (avant RGPD) → WHOIS historique peut révéler email et coordonnées du propriétaire à cette époque.
+**Cas d'usage.** Un domaine `delaunay-patrimoine.com` créé en 2017 (avant le RGPD) → WHOIS historique peut révéler email et coordonnées du propriétaire à cette époque.
 
 **Outils.**
 
-- **DomainTools Historical WHOIS** (payant, ~$95/mois).
-- **WhoIsHistory** (alternative moins riche).
+- **DomainTools** (payant, offre professionnelle).
+- **Whoxy** (à la requête, peu coûteux ; historique moins profond).
 - **WHOISology** (commercial).
 
 C'est l'un des cas où l'investissement dans un outil payant se justifie.
@@ -110,7 +113,7 @@ Le **DNS** (Domain Name System) résout les noms en IPs et fournit d'autres info
 - **ViewDNS.info**.
 
 ```bash
-dig technovert.fr ANY
+dig technovert.fr A
 dig technovert.fr MX
 dig _dmarc.technovert.fr TXT
 ```
@@ -151,14 +154,14 @@ Le **passive DNS** archive l'historique des résolutions DNS observées. Permet 
 **Outils.**
 
 - **SecurityTrails** : historique passive DNS riche.
-- **PassiveTotal / RiskIQ** (Microsoft).
-- **Farsight DNSDB** (industrie référence).
+- **Microsoft Defender Threat Intelligence** (ex-RiskIQ PassiveTotal) : portail autonome fermé le 1er août 2026. Les données sont passées dans Microsoft Defender, avec une licence.[^mdti]
+- **DNSDB** (Farsight, propriété de DomainTools) : référence du secteur.
 - **DNSDumpster** (limité gratuit).
-- **CIRCL Passive DNS** (CERT.lu, accès gratuit chercheurs).
+- **CIRCL Passive DNS** (Luxembourg, accès gratuit sur demande pour les équipes de réponse et la recherche).
 
 ## 39.10 Certificats TLS : pépite moderne
 
-Les **certificats TLS/SSL** sont émis pour authentifier les sites HTTPS. Leur **transparence (Certificate Transparency, CT)** depuis 2018 a créé une mine OSINT majeure.
+Les **certificats TLS/SSL** sont émis pour authentifier les sites HTTPS. Leur **transparence (Certificate Transparency, CT)**, lancée en 2013 et exigée par Chrome depuis avril 2018, a créé une mine OSINT majeure.
 
 **Principe CT.** Chaque émission de certificat est loguée publiquement dans des logs CT (Google, Cloudflare, Let's Encrypt, etc.). Ces logs sont consultables.
 
@@ -168,6 +171,8 @@ Les **certificats TLS/SSL** sont émis pour authentifier les sites HTTPS. Leur *
 - Les **Subject Alternative Names (SAN)** — domaines alternatifs couverts par le même certificat. Peut révéler des dizaines de domaines liés.
 - Date d'émission, expiration, autorité émettrice.
 - Empreinte du certificat (peut être utilisée pour corrélations cross-domaines).
+- **Limite** : un certificat générique (`*.technovert.fr`) ne révèle aucun nom de sous-domaine.
+- **Évolution** : la durée maximale est passée à 200 jours en mars 2026 et descendra à 47 jours en 2029. Il y a donc de plus en plus de traces par domaine, et une date d'émission récente ne dit rien de l'âge du site.
 
 **Outils.**
 
@@ -217,7 +222,7 @@ Pour investiguer un domaine cible :
 5. **Certificats TLS** : crt.sh pour SAN et sous-domaines.
 6. **Trackers analytics** : DNSlytics pour cross-références.
 7. **Sous-domaines** : voir Ch.40.
-8. **Capture web** : archive.org + archive.today pour contenu historique.
+8. **Capture web** : Wayback Machine et SingleFile pour contenu historique.
 9. **Technologies** : Wappalyzer, BuiltWith.
 10. **Pivot** : domaines liés via mêmes traits.
 
@@ -229,16 +234,19 @@ Pour investiguer un domaine cible :
 >
 > **Certificat TLS** (crt.sh). Recherche : un certificat Let's Encrypt émis le 12 octobre 2025 couvre `verites-technovert.com` + `www.verites-technovert.com`. Pas de SAN révélateur d'autres domaines liés.
 >
-> **Trackers analytics.** Le site utilise Google Analytics avec un Property ID identifié. DNSlytics : reverse search sur ce GA ID → un autre site utilise le même : `info-finance-eu.com`. **Pivot critique** : les deux sites de désinformation sont liés par la même Property GA, donc opérés très probablement par le même opérateur.
+> **Trackers analytics.** Le site utilise Google Analytics avec un Property ID identifié. DNSlytics : reverse search sur ce GA ID → un autre site utilise le même : `info-finance-eu.com`. **Pivot critique** : les deux sites de désinformation sont liés par la même Property GA, donc très probablement par le même opérateur.
 >
 > **Domaine `info-finance-eu.com`.** WHOIS historique : créé 18 octobre 2025 (6 jours après verites-technovert.com). Registrar Namecheap (identique). Email contact masqué. Trackers identiques. NS et hébergement Cloudflare.
 >
-> **Hypothèse confortée.** Les deux domaines sont opérés par le même opérateur, créés à 6 jours d'intervalle, utilisant la même stack technique. Cluster de désinformation confirmé.
+> **Hypothèse renforcée.** Même identifiant de mesure, même bureau d'enregistrement, 6 jours d'écart, même socle technique. L'identifiant partagé est l'indice fort. Namecheap et Cloudflare sont si répandus qu'ils n'apportent presque rien.
 >
 > **Recherche complémentaire** : `crt.sh?q=verites-technovert.com` et `crt.sh?q=info-finance-eu.com` ne révèlent pas d'autres certificats liés (l'opérateur a évité de mutualiser).
 >
 > **Pivot suivant** : analyser le contenu publié sur les deux sites, archiver immédiatement (anticipation de retrait), identifier qui contribue (auteurs déclarés ? métadonnées documents ?), identifier les autres canaux d'amplification (cluster X de 8 comptes, canaux Telegram).
 >
-> **Cotation cluster désinformation.** Existence confirmée A1 (sites observables). Lien entre les deux sites : B1 (GA partagé + cohérences temporelles et techniques). Lien au commanditaire (Delaunay ou son entourage) : à confirmer (pas encore de pivot direct vers Delaunay).
+> **Cotation cluster désinformation.** Existence confirmée A1 (sites observables). Lien entre les deux sites : très probable (identifiant de mesure partagé, observé directement dans le code des deux pages, et dates voisines). À vérifier : l'identifiant ne vient pas d'un modèle de site ou d'un prestataire commun. Lien au commanditaire (Delaunay ou son entourage) : à confirmer (pas encore de pivot direct vers Delaunay).
+
+[^rdap]: ICANN, [Launching RDAP, sunsetting WHOIS](https://icann.org/en/announcements/details/icann-update-launching-rdap-sunsetting-whois-27-01-2025-en), 27 janvier 2025.
+[^mdti]: TechRepublic, [Microsoft Threat Intelligence Portal Retires August 1](https://www.techrepublic.com/article/news-microsoft-threat-intelligence-retirement/), 2026.
 
 -----

@@ -42,7 +42,7 @@ Plusieurs formats sont possibles. Le choix dépend du volume et de la complexit�
 
 **Format A — Markdown structuré (Obsidian).** Un fichier `journal.md` ou un fichier par jour. Tags Obsidian pour entités, IRs, hypothèses. Lié au vault d'enquête.
 
-**Format B — Tableau (Google Sheets chiffré, ou Excel local).** Colonnes structurées. Idéal pour grosses enquêtes avec beaucoup d'actions. Filtrable.
+**Format B — Tableau (Excel ou LibreOffice, en local dans le conteneur chiffré).** Colonnes structurées, filtrable. Adapté aux grosses enquêtes. Évitez un tableur en ligne : il expose la cible, les hypothèses et l'équipe au fournisseur.
 
 **Format C — Outil dédié (Hunchly).** Hunchly capture automatiquement la navigation web avec horodatage et hash. Génère un rapport. Largement utilisé en OSINT professionnel.
 
@@ -58,8 +58,14 @@ Plusieurs formats sont possibles. Le choix dépend du volume et de la complexit�
 - Surlignage de sélecteurs (notations).
 - Export en rapport PDF avec captures, hashes, métadonnées.
 - Annotations personnelles.
-- Compatible Chrome/Firefox via extension.
+- Fonctionne par une extension pour navigateurs Chromium (Chrome, Edge, Brave), pas pour Firefox. Racheté par **Maltego** en mai 2025, il est désormais vendu avec les offres de cet éditeur.[^hunchly]
 - Local-first (les données restent chez vous).
+
+**Alternatives libres.**
+
+- **SingleFile** : une page complète dans un seul fichier HTML, en un clic.
+- **ArchiveWeb.page / Browsertrix** (Webrecorder) : capture au format **WACZ**, rejouable et signable, y compris pour les pages dynamiques.
+- **Auto Archiver** (Bellingcat) : archive en série des liens issus d'un tableur, avec hash et horodatage. Toujours maintenu en décembre 2026.[^autoarchiver]
 
 **Coût.** Abonnement payant, mais investissement rentable pour usage professionnel.
 
@@ -129,5 +135,8 @@ La reproductibilité est l'idéal. La réalité de l'OSINT en 2026 (plateformes 
 5. **Toujours** chiffrer le journal (VeraCrypt, LUKS, FileVault).
 
 Un journal négligé est une enquête fragile. Un journal rigoureux est une enquête défendable.
+
+[^hunchly]: Maltego, [Maltego Welcomes Hunchly to Expand OSINT Capabilities](https://www.maltego.com/blog/maltego-welcomes-hunchly-to-expand-osint-capabilities/), 2025.
+[^autoarchiver]: Bellingcat, [Auto Archiver](https://github.com/bellingcat/auto-archiver).
 
 -----

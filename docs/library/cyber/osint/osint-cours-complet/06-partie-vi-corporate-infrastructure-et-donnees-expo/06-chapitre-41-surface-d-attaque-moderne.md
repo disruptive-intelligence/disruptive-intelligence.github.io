@@ -32,7 +32,7 @@ Cette analyse intéresse l'OSINT pour :
 
 **Cas d'usage.** Vérifier si TechnoVert a des buckets S3 publics potentiellement exposant des données.
 
-**Précaution juridique.** Identifier un bucket ouvert ≠ y accéder. Consulter peut basculer en Bluetouff. En cas de découverte, signaler à l'organisation.
+**Précaution juridique.** Identifier un bucket ouvert ≠ y accéder. En parcourir ou en copier le contenu ramène à l'affaire Bluetouff (Ch.6). En cas de découverte, signaler à l'organisation.
 
 ## 41.3 GitHub leaks et secrets exposés
 
@@ -49,7 +49,7 @@ Cette analyse intéresse l'OSINT pour :
 
 ```
 "technovert" "password"
-"@technovert.fr" extension:env
+"@technovert.fr" path:*.env
 "DB_PASSWORD" "technovert"
 filename:.env "technovert"
 ```
@@ -76,7 +76,7 @@ Identifier les **technologies utilisées** par un site révèle :
 
 **Outils.**
 
-- **Wappalyzer** (extension navigateur, gratuit).
+- **Wappalyzer** (extension de navigateur gratuite, base devenue propriétaire en 2023).
 - **BuiltWith** (builtwith.com) : profile complet, payant pour fonctions avancées.
 - **WhatRuns** : alternative.
 
@@ -110,8 +110,8 @@ Voir Ch.42 et Ch.43 pour le détail. L'exposition d'emails dans des breaches est
 
 - **Bitsight**.
 - **SecurityScorecard**.
-- **RiskIQ** (Microsoft).
-- **Censys Continuous**.
+- **Microsoft Defender External Attack Surface Management** (ex-RiskIQ).
+- **Censys Attack Surface Management**.
 - **Shodan Monitor**.
 
 **Pour OSINT.** Souvent réservé aux usages CTI / cybersécurité, mais certains éléments accessibles en consultation ponctuelle.

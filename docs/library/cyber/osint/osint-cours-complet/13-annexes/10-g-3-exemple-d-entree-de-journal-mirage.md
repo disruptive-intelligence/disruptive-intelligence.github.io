@@ -19,14 +19,14 @@ de la fiche entité Delta Consulting Ltd identifiée en MIRAGE 8.
 ## Action conduite
 1. Consultation Companies Registry Malta directement.
 2. Recherche cross-juridictions via OpenCorporates.
-3. Vérification adresse domiciliation (Athinon Street, Valletta).
+3. Vérification adresse domiciliation (La Valette).
 
 ## Sources consultées
-- https://registry.mfsa.com.mt/ (capture Hunchly 2026-05-17 14:32)
+- https://mbr.mt/ (capture Hunchly 2026-05-17 14:32)
   Hash : 7a3f2b8c...
 - https://opencorporates.com/companies/mt/[id] (capture Hunchly 2026-05-17 14:38)
   Hash : 9e1d4f5a...
-- Cross-search adresse : 47 sociétés à la même adresse de domiciliation
+- Cross-search adresse : 47 autres sociétés à la même adresse de domiciliation
   identifiées (typique registered agent).
 
 ## Résultats
@@ -34,23 +34,25 @@ de la fiche entité Delta Consulting Ltd identifiée en MIRAGE 8.
 - Capital 1200 €.
 - Director unique : Marc Delaunay.
 - Activité déclarée : "consulting services".
-- Adresse : 24 Athinon Street, Valletta (registered agent commun).
-- UBO déclaré : Marc Delaunay 100 %.
+- Adresse : celle d'un domiciliataire de La Valette.
+- Actionnaire unique déclaré : Marc Delaunay (le registre des bénéficiaires
+  effectifs maltais n'est pas accessible).
 
 ## Cotation préliminaire
-- Source (Companies Registry Malta) : A1 — registre officiel
-- Information : 1 — confirmée par capture officielle
+- Source : A (registre officiel maltais)
+- Information : 2 — une seule source ; 1 après recoupement avec les actes
 
 ## Pivots possibles identifiés
 - Cross-recherche adresse domiciliation : 47 autres sociétés.
-- 12 d'entre elles ont directors avec prénoms français — cluster
+- 12 d'entre elles ont un administrateur français — groupe
   potentiel à explorer.
 - Investigation Cyprus Confidential pour mention Delta.
 
 ## Limites / questions ouvertes
 - Capital social symbolique (1200 €) : cohérent avec usage offshore mais
   pas démonstration de fonction.
-- Comptes Delta non publiés sur Malta (pas obligation pour micro-entité).
+- Comptes de Delta : à demander au registre (le dépôt est obligatoire,
+  même sous forme abrégée).
 - Activité réelle non observable directement.
 
 ## Liens dossier
@@ -64,7 +66,7 @@ de la fiche entité Delta Consulting Ltd identifiée en MIRAGE 8.
   économique direct.
 
 ---
-Hash de cette entrée : 4b8c3e2a91d5f6c7...
+Hash : inscrit dans `hashes.txt`, hors de cette entrée
 ```
 
 
@@ -110,7 +112,7 @@ mirage-investigation/
 ```
 
 
-**Commits Git réguliers.** À chaque session d'enquête.
+**Commits Git réguliers.** À chaque session d'enquête. Git montre l'ordre des versions, mais son historique se réécrit : horodatez l'empreinte du dernier commit.
 
 **Backups chiffrés.** Quotidiens. 3-2-1.
 
@@ -136,7 +138,7 @@ Un fichier dédié `pieces.json` (ou table dans Obsidian) catalogue **chaque pi�
   "title": "Companies Registry Malta - Delta Consulting Ltd",
   "type": "capture_hunchly",
   "date_collected": "2026-05-17T14:32:00+02:00",
-  "source_url": "https://registry.mfsa.com.mt/[...]",
+  "source_url": "https://mbr.mt/[...]",
   "hash_sha256": "7a3f2b8c...",
   "filepath": "4-pieces/archived/mirage-014.html",
   "captured_by": "AnalysteX",

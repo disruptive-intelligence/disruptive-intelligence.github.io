@@ -21,11 +21,11 @@ Le **domaine principal** (`technovert.fr`) n'est que la pointe de l'iceberg. Les
 - **Passive DNS** (SecurityTrails, DNSDumpster).
 - **Search engines** : Google `site:technovert.fr -www`.
 - **Wayback Machine** : URL historiques crawled.
-- **DNS bruteforce list publics** (subdomains.txt sur GitHub).
+- **Journaux de certificats et DNS passif** (Ch.39).
 
 **Sources actives (interaction modérée).**
 
-- Bruteforce DNS (Amass, subfinder).
+- Essai de noms par dictionnaire (Amass en mode actif, puredns). Les requêtes atteignent les serveurs DNS de la cible.
 - ZoneTransfer (très rare, si serveur mal configuré).
 
 **Outils combinés.**
@@ -97,6 +97,8 @@ L'**ASN** identifie l'organisation propriétaire d'un bloc IP. Exemples :
 
 **Cas d'usage.** Toutes les IPs de TechnoVert sont en AS16276 (OVH) → TechnoVert héberge chez OVH. Sauf si une IP est en AS13335 (Cloudflare) → utilisation Cloudflare devant.
 
+**Ne pas confondre.** L'ASN désigne le propriétaire du **réseau**, pas celui du serveur ni du site. Des milliers de clients partagent le même.
+
 ## 40.6 BGP : routage Internet
 
 Le **BGP** (Border Gateway Protocol) est le protocole de routage entre ASNs. Pour OSINT, peu d'usage direct (sauf cas avancés CTI), mais l'observation BGP peut révéler :
@@ -153,7 +155,7 @@ Pour investiguer l'infrastructure technique d'une entité :
 
 ## 40.11 Limites légales
 
-**Scan actif (nmap, masscan).** Légalité variable selon juridiction. En France, scan modéré sans tentative d'exploitation est généralement toléré. **Scan agressif** = zone pénale (art. 323-1).
+**Scan actif (nmap, masscan).** Aucun texte français n'autorise ni n'interdit nommément le balayage de ports. Le risque tient à ce qu'il peut révéler d'une préparation d'accès frauduleux (art. 323-1) ou d'une entrave (art. 323-2). Pour une enquête OSINT, la règle est simple : pas de scan sans autorisation écrite du propriétaire.
 
 **Recommandation.** Privilégier outils passifs (Shodan, Censys agrègent des scans tiers). Scans actifs uniquement avec autorisation explicite.
 

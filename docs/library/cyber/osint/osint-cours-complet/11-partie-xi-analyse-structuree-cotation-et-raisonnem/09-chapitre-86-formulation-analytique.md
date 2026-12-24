@@ -61,7 +61,7 @@ Une bonne formulation : **claire**, **précise**, **calibrée**, **prudente sans
 
 > **Conclusion** (niveau de confiance : élevé).
 >
-> Marc Delaunay opère depuis 2020 un dispositif de structures offshore (Delta Consulting Ltd à Malte, Verde Holdings à Chypre) bénéficiant de flux de TechnoVert SAS, qu'il ne déclare pas en France. Une campagne de désinformation coordonnée contre le lanceur d'alerte Antoine Berthier a été identifiée, dont le commanditaire le plus probable est Delaunay (sans démonstration directe en sources ouvertes).
+> Marc Delaunay contrôle très probablement deux sociétés offshore (Delta Consulting Ltd à Malte, Verde Holdings à Chypre). Leur alimentation par TechnoVert SAS est à peine plus probable que non : aucun document public ne la montre. Une campagne de désinformation coordonnée vise Antoine Berthier ; son commanditaire n'est pas déterminable en sources ouvertes.
 
 Le lecteur sait immédiatement ce qui est conclu. Le reste du rapport documente.
 
@@ -70,7 +70,7 @@ Le lecteur sait immédiatement ce qui est conclu. Le reste du rapport documente.
 **Pour chaque conclusion.**
 
 1. **Affirmation calibrée.**
-2. **Niveau de confiance WEP.**
+2. **Probabilité, puis confiance**, en deux phrases.
 3. **Faisceau soutenant** (avec cotations).
 4. **Réserves / hypothèses concurrentes** (ACH).
 5. **Limites.**
@@ -111,7 +111,7 @@ Le lecteur sait immédiatement ce qui est conclu. Le reste du rapport documente.
 
 | Niveau d'évidence | Formulation recommandée |
 |---|---|
-| Multi-corroboré | « Il est établi que… » |
+| Registre officiel ou plusieurs sources solides | « Il est établi que… » |
 | Faisceau fort | « Il est très probable que… » |
 | Faisceau modéré | « Il est probable que… » |
 | Indices convergents | « Plusieurs éléments suggèrent que… » |

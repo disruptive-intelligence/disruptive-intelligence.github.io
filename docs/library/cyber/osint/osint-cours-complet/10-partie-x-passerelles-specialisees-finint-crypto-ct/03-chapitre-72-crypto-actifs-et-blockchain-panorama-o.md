@@ -47,7 +47,7 @@ Ce chapitre présente les bases. Pour approfondir (clustering, attribution, mixe
 **Ethereum.**
 
 - **Etherscan.io** : référence.
-- **Phalcon, Tenderly** : alternatives techniques.
+- **Arkham** (étiquettes d'entités, offre gratuite), **MetaSleuth** (graphe de flux, offre gratuite), **Phalcon**, **Tenderly** (lecture technique).
 
 **TRON.**
 
@@ -100,13 +100,13 @@ Une adresse n'est jamais directement liée à une personne physique en source ou
 - **Chainalysis Sanctions Screening**.
 - **TRM Labs**.
 
-**Travel Rule** (FATF) : impose aux VASPs d'échanger info émetteur/destinataire au-dessus de seuils.
+**Travel Rule** (GAFI) : impose aux prestataires de se transmettre l'identité de l'émetteur et du destinataire. Dans l'UE, elle s'applique sans seuil depuis le 30 décembre 2024.
 
 ## 72.7 Wallets et exchanges labellisés
 
 **Bases de données labellisation publiques (partielles).**
 
-- **OXT.me** : Bitcoin clustering ouvert.
+- **Arkham Intelligence** : étiquettes d'entités sur plusieurs blockchains. OXT.me, longtemps cité pour Bitcoin, a disparu avec la saisie de Samourai en 2024.
 - **Bitquery, Dune** : data on-chain analytique.
 - **Walletexplorer.com** : labellisation Bitcoin partielle.
 
@@ -143,7 +143,7 @@ Toute investigation crypto au-delà du triage nécessite les méthodes détaill�
 
 **Catégories majeures (compréhension, pas exploitation).**
 
-**Ransomware et extorsion.** Les rançonneurs (LockBit, BlackCat / ALPHV, Royal, Play, etc.) demandent paiement en Bitcoin ou Monero. Patterns observables : adresses publiées par groupes ransomware sur leur leak site, suivi flux sur Bitcoin (Monero non-traçable par design).
+**Ransomware et extorsion.** Les rançonneurs (Qilin, Akira, Play, LockBit, etc.) demandent paiement en Bitcoin ou Monero. Patterns observables : adresses publiées par groupes ransomware sur leur leak site, suivi flux sur Bitcoin (Monero masque émetteur, destinataire et montant : le suivi y est rarement concluant).
 
 **Marchés darkweb.** Drogues (anciennement Silk Road, Hydra, AlphaBay, et successeurs en émergence-fermeture). Bitcoin et Monero principaux. Cashout via mixers et P2P.
 
@@ -155,7 +155,7 @@ Toute investigation crypto au-delà du triage nécessite les méthodes détaill�
 
 **Money laundering / mules crypto.** Conversion stealer logs / cartes volées en crypto, puis cashout via P2P, exchanges low-KYC, ou bridges.
 
-**Sanctions evasion.** Russie, Iran, Corée du Nord utilisent crypto pour contourner sanctions occidentales. North Korea (Lazarus Group) particulièrement actif sur DeFi, hacks d'exchanges, ransomware.
+**Sanctions evasion.** Russie, Iran, Corée du Nord utilisent crypto pour contourner sanctions occidentales. North Korea (Lazarus Group) particulièrement actif : le vol de Bybit, environ 1,5 milliard de dollars en février 2025, est le plus gros jamais enregistré.
 
 **Terrorist financing.** Volume limité mais existant. FATF documente cas.
 
@@ -171,7 +171,7 @@ Toute investigation crypto au-delà du triage nécessite les méthodes détaill�
 
 **Bridges (passerelles cross-chain).** Permettent conversion entre blockchains. Utilisés pour obfuscation.
 
-- **Wormhole, Ronin, Multichain, Across, Stargate, Synapse** : bridges majeurs.
+- **Protocoles** : THORChain, Across, Stargate, Wormhole. THORChain a servi à convertir une grande partie des fonds de Bybit. Multichain a cessé son activité en 2023.
 - **Hacks de bridges** : massive perte crypto 2022-2023 (Ronin 600 M$, Wormhole 320 M$, etc.).
 
 **P2P et OTC.** Conversion fiat-crypto sans KYC ou avec KYC faible. LocalBitcoins (fermé 2023), Bisq, plateformes émergentes. Marchés Telegram massifs.
@@ -185,7 +185,7 @@ Toute investigation crypto au-delà du triage nécessite les méthodes détaill�
 **Triage en 6 étapes (voir aussi le cours sur les cryptoactifs).**
 
 1. **Pivots vers crypto.** Identifier dans l'enquête classique (Sherlock, breaches, presse) toute mention crypto (adresses, exchanges, projets).
-2. **Validation des adresses.** Format correct (Bitcoin commence par 1, 3, bc1 ; Ethereum 0x...). Lookup sur explorateur (Etherscan, Blockstream).
+2. **Validation des adresses.** Format correct (Bitcoin commence par 1, 3, bc1 ; Ethereum 0x… ; TRON T…). Une même adresse 0x existe sur toutes les blockchains compatibles Ethereum : vérifiez-les toutes. Lookup sur explorateur (Etherscan, Blockstream).
 3. **Labellisation.** Recherche labels publics (Walletexplorer.com pour BTC, Etherscan « public tags »).
 4. **Volumes et flux.** Quelle activité, vers quels acteurs labellisés ? Exchanges connus ? Mixers connus ?
 5. **Sanctions.** Cross-check OFAC SDN crypto addresses list, Chainalysis Sanctions Screening.
@@ -195,7 +195,7 @@ Toute investigation crypto au-delà du triage nécessite les méthodes détaill�
 
 **Pattern fraudeur typique.**
 
-1. Détournement fonds vers crypto via exchange KYC modéré (Binance, Kraken).
+1. Détournement fonds vers crypto via une plateforme d'échange, parfois avec un compte ouvert au nom d'un tiers.
 2. Transfert vers wallet personnel.
 3. Conversion en stablecoin (USDT TRC-20 souvent, ou USDC).
 4. Mixer ou bridge cross-chain pour obfuscation.
@@ -205,6 +205,8 @@ Toute investigation crypto au-delà du triage nécessite les méthodes détaill�
 
 **Pour OSINT.** Les étapes 2-6 sont **partiellement observables** on-chain (avec expertise). Le cashout final (étape 7) demande réquisitions exchanges. L'OSINT identifie le pattern, l'expertise judiciaire conclut.
 
+**Le point de levier.** Les émetteurs de stablecoins (Tether, Circle) peuvent **geler** des jetons à une adresse, à la demande des autorités. Quand des fonds volés sont encore en USDT, signaler vite compte plus qu'analyser finement.
+
 ## 72.16 Lien crypto ↔ identité réelle
 
 Le lien entre adresse crypto et personne physique se construit via :
@@ -213,7 +215,7 @@ Le lien entre adresse crypto et personne physique se construit via :
 
 - Adresse publiée par la personne (réseaux sociaux, blog, donation publique).
 - ENS (Ethereum Name Service) ou Solana names : `marc.eth` lié à compte X public.
-- Mention dans leak (Cyprus Confidential mentionne wallet associé à entité).
+- Mention dans un document judiciaire, une plainte, un rapport d'incident ou une fuite publiée.
 - NFT publics liés à compte vérifié.
 - Activité sur DeFi avec patterns reliés à activité publique.
 
@@ -227,18 +229,20 @@ Le lien entre adresse crypto et personne physique se construit via :
 
 > **MIRAGE — Épisode 14 : Piste crypto, renvoi OSINT Crypto**
 >
-> L'investigation a identifié un compte Binance personnel utilisé par Delaunay (MIRAGE 10, via stealer logs). L'email Binance étant `marc.delaunay76@gmail.com`, plusieurs pivots OSINT crypto se présentent.
+> L'investigation a identifié un compte Binance personnel utilisé par Delaunay (MIRAGE 10, via Hudson Rock). L'email Binance étant `marc.delaunay76@gmail.com`, plusieurs pivots OSINT crypto se présentent.
 >
 > **Triage en surface (master OSINT).**
+>
 > - Recherche d'adresses publiques liées à `marc.delaunay76@gmail.com` ou aux usernames associés : aucun lien direct identifié sur les bases publiques (Etherscan, Walletexplorer.com).
 > - Vérification sanctions : email non lié à entité OFAC.
-> - L'email est dans stealer logs avec compte Binance, mais sans adresse publique exposée.
+> - L'email est associée à un compte Binance dans un journal d'infostealer, mais sans adresse publique exposée.
 >
 > **Limite du triage.** L'analyse on-chain réelle (clustering, identification d'adresses Binance retrait, attribution probable) fait appel aux méthodes présentées dans [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md).
 >
 > **Recommandation rapport MIRAGE.** Mentionner :
-> - Existence d'un compte Binance personnel de Delaunay (cotation B2 via stealer logs).
-> - Hypothèse : retraits Binance vers wallet personnel → cashout en stablecoins TRC-20 ou via P2P (pattern courant).
+>
+> - Existence d'un compte Binance personnel de Delaunay (probable ; cotation C3, source unique indirecte).
+> - Aucune transaction observée : ni montant, ni date, ni adresse. Avoir un compte crypto n'est pas un indice de blanchiment.
 > - **Recommandation expertise crypto forensique** dans le cadre judiciaire pour analyse on-chain approfondie. Le PNF peut mandater cabinet spécialisé pour clustering Chainalysis-grade.
 >
 > Ce niveau de triage est suffisant pour MIRAGE comme rapport OSINT orienteur. La profondeur attend la procédure judiciaire avec expertise dédiée.

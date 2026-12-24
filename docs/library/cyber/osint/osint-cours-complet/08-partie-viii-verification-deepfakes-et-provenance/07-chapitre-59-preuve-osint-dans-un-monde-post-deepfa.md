@@ -47,7 +47,7 @@ La chaîne de conservation (Ch.16) prend une importance accrue.
 
 ## 59.4 Outils non déterministes
 
-Les outils de détection IA (Hive, Sensity, Optic, etc.) sont **probabilistes**, pas déterministes. Leur sortie est un score, pas une certitude.
+Les outils de détection IA (Hive, Sensity, AI or Not, etc.) sont **probabilistes**, pas déterministes. Leur sortie est un score, pas une certitude.
 
 **Implication.**
 
@@ -83,13 +83,13 @@ Pour une pièce centrale d'enquête, **rapport de vérification dédié** :
 
 ## 59.7 Admissibilité variable selon juridictions
 
-**France.** Pas de cadre spécifique deepfakes en 2026. Évaluation au cas par cas par magistrat, souvent avec expertise.
+**France.** Preuve libre au pénal, appréciée par le juge. Pas de régime de preuve propre aux hypertrucages, mais des **infractions** : diffuser le montage ou l'hypertrucage d'une personne sans son accord et sans mention est puni par l'article 226-8 du code pénal, jusqu'à 2 ans et 45 000 € en ligne. L'article 226-8-1 vise les hypertrucages sexuels.[^sren]
 
-**UE.** AI Act impose étiquetage des contenus IA. Évolution jurisprudentielle en cours.
+**UE.** L'article 50 de l'AI Act impose la transparence sur les contenus générés depuis le 2 août 2026. Il ne règle pas la question de la preuve.
 
-**US.** Cadre fédéral en débat. Variabilité étatique.
+**États-Unis.** Loi fédérale *Take It Down* (mai 2025) contre la diffusion d'images intimes, hypertrucages compris. Une règle fédérale de preuve sur les contenus produits par IA est en discussion ; les États varient.
 
-**UK.** Cadre en évolution. Voice cloning fraud criminalisée 2024.
+**Royaume-Uni.** Pas d'infraction propre au clonage de voix : l'escroquerie relève du *Fraud Act*. La création et le partage d'hypertrucages intimes sont réprimés.
 
 ## 59.8 Formulations recommandées
 
@@ -97,15 +97,15 @@ Pour une pièce centrale d'enquête, **rapport de vérification dédié** :
 |---|---|
 | « C'est un deepfake » | « Présente des signaux techniques compatibles avec un contenu synthétique » |
 | « La photo est authentique » | « Les vérifications techniques et contextuelles n'ont pas identifié d'éléments suggérant manipulation » |
-| « Prouvé par IA detection » | « Score Hive Moderation 78 % en faveur de l'hypothèse IA-generated » |
-| « Source fiable » | « Source [X], cotation Admiralty A1 (média établi, fiabilité historique élevée) » |
+| « Prouvé par IA detection » | « Un classifieur donne un score élevé ; il est cité pour information et ne fonde pas la conclusion » |
+| « Source fiable » | « Source [X], fiabilité B (média établi) ; information 2 (recoupée par Y) » |
 
 ## 59.9 Cas particulier : enregistrements audio
 
 L'audio est particulièrement sensible :
 
-- Voice cloning indiscernable en 2026.
-- Pas de standard C2PA équivalent pour l'audio (en cours).
+- Une voix clonée peut être indiscernable à l'oreille, surtout au téléphone.
+- C2PA sait signer un fichier audio, mais presque aucun enregistreur ne le fait.
 - Expertise audio judiciaire pas toujours équipée pour deepfakes.
 
 **Pour rapport.** Toute pièce audio centrale → recommandation expertise.
@@ -114,8 +114,8 @@ L'audio est particulièrement sensible :
 
 | Type de preuve | Solidité 2026 |
 |---|---|
-| Document officiel avec C2PA | Forte |
-| Photo avec C2PA + métadonnées | Forte |
+| Document officiel signé électroniquement (signature vérifiée) | Forte |
+| Photo avec C2PA valide et auteur identifié | Forte sur la provenance, pas sur la scène |
 | Photo sans C2PA, source identifiée | Moyenne |
 | Photo orpheline | Faible |
 | Vidéo avec C2PA + provenance | Moyenne-forte |
@@ -129,39 +129,47 @@ L'audio est particulièrement sensible :
 >
 > L'analyste examine la vidéo deepfake d'Antoine Berthier (mentionnée dans le mandat MIRAGE).
 >
-> **Description.** Vidéo MP4 de 47 secondes, qualité moyenne (720p), publiée sur YouTube le 3 mars 2026 par un compte créé le 1er mars 2026 (durée de vie : 4 heures avant suppression par YouTube après signalement). Préservée par yt-dlp avant suppression. Hash SHA-256 enregistré.
+> **Description.** Vidéo MP4 de 47 secondes, qualité moyenne (720p), publiée sur YouTube le 3 mars 2026 par un compte créé le 1er mars 2026 (supprimée par YouTube 4 heures plus tard, après signalement). Préservée par yt-dlp avant suppression. Hash SHA-256 enregistré.
 >
 > **Contenu.** Visage identifié comme Berthier, propos prononcés : « j'ai trafiqué les comptes pour servir mes intérêts personnels, je voulais nuire à mon employeur... ». Background : décor de bureau générique.
 >
 > **Authenticité technique.**
 >
-> **Provenance.** Aucun manifest C2PA. Métadonnées EXIF vidéo strippées (upload YouTube).
+> **Provenance.** Aucun manifeste C2PA. SynthID : non détecté. Aucune métadonnée utile, YouTube réencodant les vidéos. Ces trois résultats ne prouvent rien, dans un sens ou dans l'autre.
 >
-> **Détection IA.**
-> - Sensity AI : score 89 % « very likely deepfake ».
-> - Intel FakeCatcher : analyse physiologique → 92 % « non-physiological », alerte forte.
-> - Deepware Scanner : « deepfake detected ».
-> - Score combiné : très forte présomption de deepfake.
+> **Recherche de l'original.** Les images clés, passées en recherche inversée, mènent à une vidéo de présentation publiée en 2024 sur la chaîne YouTube de TechnoVert : même cadrage, même chemise, mêmes gestes, mais un autre discours. **C'est l'élément décisif.**
+>
+> **Détecteurs, en appoint.**
+>
+> - Sensity : score élevé.
+> - Hive : score élevé sur la zone du visage.
+> - Deepware Scanner : positif.
+> - Trois avis concordants, cités sans être additionnés.
 >
 > **Signaux visuels (lecture frame par frame).**
+>
 > - Boundary artifacts visibles autour du visage de Berthier (légère oscillation des contours).
 > - Synchronisation labiale imparfaite (lèvres en retard de 1-2 frames).
 > - Texture peau anormalement lisse sur certaines zones.
 >
-> **Source audio.** Voix très ressemblante à celle de Berthier (cross-comparée avec une vidéo de présentation interne TechnoVert 2024, capturée avant licenciement). Signaux de voice cloning :
-> - Resemble Detect : « 76 % AI-generated voice ».
+> **Source audio.** Voix très ressemblante à celle de Berthier (comparée avec la vidéo publique de 2024). Signaux de clonage :
+>
+> - Resemble Detect : résultat positif, peu concluant sur un son compressé.
 > - Légères pauses inhabituelles.
 > - Absence de respiration naturelle.
 >
 > **Cohérence contextuelle.**
+>
 > - Berthier a publiquement (interview presse régionale, novembre 2025) démenti tout détournement, attribuant les soupçons à une vengeance après son signalement interne.
 > - La vidéo prétend Berthier admettant ce qu'il a publiquement nié.
-> - Timing : publication 4 mois après le licenciement, en pleine phase de procédure prud'homale Berthier vs TechnoVert.
+> - Timing : publication près de 6 mois après le licenciement, en pleine phase de procédure prud'homale Berthier vs TechnoVert.
 >
 > **Conclusion (formulation calibrée).** « Les analyses techniques (multi-outils de détection deepfake, analyse physiologique, signaux visuels frame par frame, détection voice cloning) et la cohérence contextuelle (incompatibilité avec déclarations publiques antérieures de Berthier, timing suspect) **convergent fortement vers l'hypothèse que cette vidéo est un deepfake audio-vidéo composite**, fabriqué pour discréditer Antoine Berthier. **Niveau de confiance : élevé.** **Recommandation : expertise judiciaire complémentaire** pour validation indépendante avant usage en procédure pénale. »
 >
-> **Cotation.** A1 sur les analyses techniques (sources multiples convergentes). B1 sur la conclusion globale. A1 sur l'incompatibilité contextuelle (déclarations publiques documentées).
+> **Cotation.** L'existence de la vidéo d'origine est vérifiable par tous (A1). Le caractère fabriqué de la vidéo de mars 2026 est **presque certain**, par comparaison des deux. L'auteur de la fabrication, lui, reste inconnu.
 >
 > Cette pièce devient l'un des éléments majeurs du rapport MIRAGE : démonstration formelle de l'usage de l'IA générative dans la campagne de diffamation. Combinée aux trois fausses photographies (MIRAGE 11) et au cluster de désinformation (MIRAGE 9, 17), elle dessine une campagne sophistiquée et délibérée.
+
+[^sren]: Ministère de la Justice, [circulaire sur la loi du 21 mai 2024 (SREN)](https://justice.gouv.fr/sites/default/files/2024-12/JUSD2434603C.pdf), décembre 2024.
 
 -----

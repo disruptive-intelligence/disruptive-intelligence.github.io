@@ -22,7 +22,7 @@ up:
 
 **Allemagne.**
 
-- **Handelsregister** (handelsregister.de) — gratuit base, payant pour comptes détaillés.
+- **Handelsregister** (handelsregister.de) — gratuit depuis 2022, documents compris.
 - **Bundesanzeiger** : annonces officielles.
 - **Unternehmensregister**.
 
@@ -47,11 +47,11 @@ up:
 
 **Malte.**
 
-- **Companies Registry** (mfsa.com.mt) — gratuit recherche.
+- **Malta Business Registry** (mbr.mt) — recherche gratuite sur inscription, actes payants. Indépendant de la MFSA, le régulateur financier.
 
 **Chypre.**
 
-- **Department of Registrar of Companies** (efiling.drcor.mcit.gov.cy) — gratuit base. Registre UBO partiellement accessible post-CJUE 2022.
+- **Department of Registrar of Companies** (efiling.drcor.mcit.gov.cy) — gratuit base. Bénéficiaires effectifs : non ouvert au public.
 
 **Autriche.**
 
@@ -67,10 +67,10 @@ up:
 
 **Sanctions UE.**
 
-- **Liste consolidée UE** (eeas.europa.eu).
+- **Liste consolidée UE** (data.europa.eu, téléchargeable).
 - **Sanctions Map** (sanctionsmap.eu).
 
-**Registres UBO.** Issus de la 5e AMLD. Accessibilité variable depuis arrêt CJUE 2022 (limitation accès public dans plusieurs États membres).
+**Registres UBO.** Fermés au grand public dans la plupart des États depuis l'arrêt de la CJUE de 2022. La directive 2024/1640 impose, depuis juillet 2026, un accès pour les personnes ayant un **intérêt légitime**, journalistes et ONG compris. L'application varie : portail ouvert en Irlande en novembre 2026, refus fréquents à Malte.
 
 
 ### C.5 — Suisse
@@ -94,19 +94,19 @@ up:
 
 **Plus accessibles.**
 
-- **Malte** (UE). Companies Registry gratuit recherche.
+- **Malte** (UE). Malta Business Registry.
 - **Chypre** (UE). Department of Registrar.
 - **Luxembourg** (UE). RCS.
 - **Pays-Bas** (UE). KvK.
 
 **Difficiles.**
 
-- **British Virgin Islands (BVI)**. Registre existant, accès très restreint.
-- **Cayman Islands**. Idem.
-- **Bermuda**. Idem.
-- **Liechtenstein**. Idem.
+- **British Virgin Islands (BVI)**. Dirigeants en exercice sur demande payante ; bénéficiaires effectifs sur intérêt légitime depuis avril 2026.
+- **Cayman Islands**. Bénéficiaires effectifs sur intérêt légitime, à la demande.
+- **Bermuda**. Recherche en ligne payante, peu de détails.
+- **Liechtenstein**. Registre du commerce en ligne, extraits payants ; fondations peu visibles.
 - **Hong Kong**. Companies Registry HK : gratuit base, payant pour détails.
-- **Singapour**. ACRA : payant.
+- **Singapour**. ACRA : recherche de base gratuite, extraits payants. Registre fiable.
 
 **Très difficiles.**
 
@@ -118,7 +118,7 @@ up:
 **Pour ces juridictions opaques.**
 
 - **ICIJ Offshore Leaks Database** (offshoreleaks.icij.org) : principale source publique.
-- **OCCRP Aleph** : agrégation journalistique.
+- **Aleph Pro** (OCCRP) : gratuit sur demande pour le journalisme non lucratif.
 - **Sayari** (commercial) : couverture étendue.
 - Documents internes leakés (à manier avec déontologie et expertise).
 
@@ -131,7 +131,7 @@ up:
 - **Kontur.Focus** (focus.kontur.ru) : payant.
 - **rusprofile.ru** : freemium.
 - **list-org.com** : gratuit basique.
-- **EGRUL** (egrul.nalog.ru) : registre officiel des personnes morales.
+- **EGRUL** (egrul.nalog.ru) : registre officiel. Des noms de dirigeants et d'associés y sont masqués depuis 2022-2023 ; comparez avec d'anciennes copies.
 
 **Personnes.**
 
@@ -145,7 +145,7 @@ up:
 
 **Sanctions russes.** Liste des « pays hostiles » et autres. Restrictions d'accès à plusieurs ressources russes depuis 2022 selon localisation analyste.
 
-**Accès depuis Europe.** Souvent restreint depuis 2022 (sanctions réciproques, blocage IP). VPN parfois nécessaire.
+**Accès depuis Europe.** Souvent restreint depuis 2022 (sanctions réciproques, blocage IP). Beaucoup de sites officiels n'acceptent que des IP russes : préférez des copies (OpenSanctions, agrégateurs) à un VPN russe, qui vous expose.
 
 
 ### C.8 — Chine
@@ -163,9 +163,9 @@ up:
 
 **Justice.**
 
-- **Chinese Court Documents** (wenshu.court.gov.cn) : depuis 2014, recherche jurisprudence.
+- **Chinese Court Documents** (wenshu.court.gov.cn) : publication très réduite depuis 2021.
 
-**Restrictions.** Great Firewall. Accès souvent restreint, VPN nécessaire. Langue (mandarin) : LLMs multilingues utiles (Qwen, Claude, GPT). Censure progressive.
+**Restrictions.** Great Firewall. Plusieurs registres refusent les IP étrangères ou exigent un numéro chinois. Langue (mandarin) : LLMs multilingues utiles (Qwen, Claude, GPT). Censure progressive.
 
 
 ### C.9 — Inde
@@ -202,7 +202,7 @@ up:
 
 **Sociétés.**
 
-- **Corporations Canada** (ic.gc.ca) : fédéral.
+- **Corporations Canada** (ised-isde.canada.ca) : registre fédéral, bénéficiaires effectifs en partie publics depuis 2024.
 - Registries provinciaux (Ontario, Quebec, etc.).
 
 **Justice.**
@@ -286,7 +286,7 @@ up:
 
 - **GAFI** (General Authority for Investment).
 
-**Pour la plupart des pays africains.** Recours à OpenCorporates et leaks (Pandora Papers, FinCEN Files ont révélé beaucoup d'Afrique).
+**Pour la plupart des pays africains.** Recours à OpenCorporates et leaks (Pandora Papers, Luanda Leaks, Congo Hold-up).
 
 
 ### C.18 — Médias internationaux à connaître
@@ -310,14 +310,14 @@ up:
 
 | Cas | Priorité |
 |---|---|
-| Société France | Pappers + BODACC + RBE |
+| Société France | Annuaire des entreprises + INPI + BODACC |
 | Société UK | Companies House (gratuit, complet) |
 | Société UE | Registre national + OpenCorporates |
 | Société US cotée | SEC EDGAR |
 | Société US non cotée | Registre étatique (Delaware en priorité) |
-| Paradis fiscal | OpenCorporates + ICIJ leaks + Aleph |
+| Paradis fiscal | OpenCorporates + ICIJ leaks + Aleph Pro |
 | Société russe | rusprofile + EGRUL + presse |
-| Société chinoise | Tianyancha + VPN |
+| Société chinoise | Tianyancha ou Qichacha, GSXT si accessible |
 | Société indienne | MCA21 + Tofler |
 | Société émirats | Registries free zone + ICIJ |
 | Multi-juridictions | OpenCorporates + Sayari (si dispo) |
@@ -339,7 +339,7 @@ up:
 
 ## ANNEXE D — Cheat sheets : sélecteur → outils
 
-> **État des connaissances : mai 2026.** Les outils mentionnés et leurs accès évoluent. Vérifier disponibilité et conditions avant usage opérationnel.
+> **État des connaissances : décembre 2026.** Les outils mentionnés et leurs accès évoluent. Vérifier disponibilité et conditions avant usage opérationnel.
 
 Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outils mobiliser.
 
@@ -350,13 +350,13 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 |---|---|---|
 | Désambiguïsation | Recherches presse, LinkedIn, Pappers (si dirigeant) | Faible |
 | Identification corporate | Pappers (dirigeants), Companies House, SEC EDGAR | Faible |
-| Patrimoine | Cadastre.gouv.fr, SCI Pappers, DVF | Faible |
+| Patrimoine | Mandats de SCI, fichier DGFiP des personnes morales, DVF (le cadastre ne donne pas le nom) | Faible |
 | Réseaux sociaux | Sherlock (si username probable), recherches multi-plateformes | Moyen (Sherlock updates fréquentes) |
 | Adverse media | Google + Wayback + presse spécialisée | Faible |
-| Sanctions / PEP | OpenSanctions, HATVP, WorldCheck (institutionnel) | Faible |
-| Photos | Recherche inversée Yandex / Google Lens / TinEye | Faible |
+| Sanctions / PEP | OpenSanctions, HATVP, World-Check (institutionnel) | Faible |
+| Photos | Recherche inversée Google Lens / Yandex / TinEye (jamais une photo confidentielle) | Faible |
 | Généalogie / famille | Geneanet, FamilySearch (déontologie) | Faible |
-| Justice | Légifrance, Doctrine.fr, PACER (US) | Faible |
+| Justice | Judilibre (noms masqués), Doctrine.fr, PACER (US) | Faible |
 | Académique | Google Scholar, ResearchGate (publications) | Faible |
 
 **Workflow type.**
@@ -373,12 +373,12 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 
 | Étape | Outils | Risque obsolescence |
 |---|---|---|
-| Validation format | Bibliothèques (libphonenumber pour téléphones, formats email standards) | Faible |
-| Validation existence | Hunter.io, Snov.io (SMTP check) | Moyen (anti-abuse plateformes) |
+| Validation format | Contrôle de la syntaxe et de l'enregistrement MX du domaine | Faible |
+| Validation existence | Hunter.io (test SMTP : souvent faussé par les domaines *catch-all*) | Moyen (anti-abuse plateformes) |
 | Format guessing | Hunter.io (patterns par domaine) | Faible |
-| Breaches | HIBP (gratuit lookup), DeHashed (payant), IntelX (payant deep web) | Moyen |
+| Breaches | HIBP (sans données affichées). DeHashed et IntelX montrent des données volées : risque de recel | Moyen |
 | Comptes liés (plateformes) | Holehe (open source), Epieos (freemium), GHunt (Google spécifique) | **Élevé** (plateformes bloquent régulièrement) |
-| Stealer logs | Hudson Rock (payant), SpyCloud (institutionnel) | Moyen |
+| Infostealers | Hudson Rock (outils gratuits, mots de passe masqués), SpyCloud (institutionnel) | Moyen |
 | Email → personne (Google) | GHunt | **Élevé** (Google restreint) |
 | WHOIS historique (pre-2018) | DomainTools (payant) | Faible |
 | Forums et code | GitHub search, recherches Google avec email | Faible |
@@ -387,8 +387,8 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 **Workflow type.**
 
 1. Validation existence (Hunter.io).
-2. Holehe pour cartographier comptes liés.
-3. HIBP / DeHashed pour breaches.
+2. Holehe pour les comptes liés, chaque résultat vérifié à la main.
+3. HIBP pour les fuites.
 4. Hudson Rock pour stealer logs.
 5. Cross-recherche WHOIS historique si email pro/perso.
 
@@ -400,10 +400,10 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 | Validation format | libphonenumber (Google open source) | Faible |
 | Opérateur / pays | Numverify, NumValidate | Faible |
 | Identification publique | Truecaller (crowdsourcé, controverse) | Moyen |
-| Présence WhatsApp / Telegram | Vérification compte invest (déontologie) | Moyen (plateformes évoluent) |
+| Présence WhatsApp / Telegram | Ajout au carnet d'un compte d'investigation (Telegram et WhatsApp permettent à la cible de se masquer) | Moyen (plateformes évoluent) |
 | Email lié | Epieos (recherche inverse) | Moyen |
 | Personne | Recherches presse / réseaux sociaux | Faible |
-| Adresse | Très limité légalement, variable par juridiction | Très élevé légal |
+| Adresse | Pas de voie légale générale en France | Très élevé légal |
 
 **Limites France.** Recherche directe numéro → identité **strictement limitée légalement** hors LEA. RGPD strict.
 
@@ -419,9 +419,9 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 
 | Étape | Outils | Risque obsolescence |
 |---|---|---|
-| Cross-plateformes (300+ sites) | Sherlock (open source, mises à jour communauté) | **Élevé** (plateformes bloquent) |
-| Cross-plateformes alternatif | WhatsMyName (whatsmyname.app) | **Élevé** |
-| Cross-plateformes commercial | NameCheckup, Knowem | Moyen |
+| Cross-plateformes (environ 400 sites) | Sherlock, Maigret | **Élevé** (plateformes bloquent) |
+| Données de sites | WhatsMyName, projet archivé en novembre 2026 (691 sites, figés) | **Élevé** |
+| Vérification de disponibilité | Namechk et équivalents (KnowEm a fermé) | Moyen |
 | Profils existants confirmation | Recherches directes plateforme + Hunchly | Faible |
 | GitHub | Recherche directe + Hunter pour email lié | Faible |
 | Reddit, X, Telegram | Recherche directe + observation | Moyen |
@@ -429,7 +429,7 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 
 **Workflow type.**
 
-1. Sherlock + WhatsMyName en complément.
+1. Maigret ou Sherlock.
 2. Examen manuel de chaque hit (homonymie possible).
 3. Cross-vérification par autres sélecteurs (photo, bio, date création).
 4. Cotation prudente.
@@ -439,20 +439,20 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 
 | Étape | Outils | Risque obsolescence |
 |---|---|---|
-| Reverse image search | Yandex (priorité 2026), Google Lens, TinEye, Bing Visual | Faible |
-| Reconnaissance faciale | PimEyes, FaceCheck.ID (cadre légal UE attentif) | **Élevé** légal (AI Act, RGPD) |
-| Analyse IA / synthétique | Hive Moderation, Optic AI or Not, AI or Not | Moyen (course armement) |
+| Reverse image search | Google Lens, Yandex, TinEye, Bing Visual | Faible |
+| Reconnaissance faciale | PimEyes, FaceCheck.ID (à écarter en France hors cadre légal) | **Élevé** légal (AI Act, RGPD) |
+| Analyse IA / synthétique | SynthID, C2PA, examen visuel ; Hive ou AI or Not en appoint | Élevé (peu fiable) |
 | EXIF | ExifTool (standard universel) | Faible |
 | Provenance | TinEye « first seen », recherche source originelle | Faible |
-| ELA | Forensically, FotoForensics | Faible |
+| ELA | Forensically, FotoForensics | Indice faible |
 | C2PA | contentcredentials.org/verify, extensions navigateur | Faible (standard émergent) |
 
 **Workflow type.**
 
-1. Multi-moteurs reverse search (Yandex en priorité).
-2. Détection IA (Hive + Optic + Sensity en combinaison).
+1. Multi-moteurs reverse search, en cherchant la **plus ancienne** occurrence.
+2. SynthID et C2PA, puis examen visuel ; un score de détecteur ne conclut pas.
 3. EXIF + C2PA si disponibles.
-4. ELA si suspect.
+4. ELA éventuellement, comme piste.
 5. Reconnaissance faciale **uniquement** avec base légale documentée.
 6. Cotation prudente.
 
@@ -462,27 +462,27 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 | Étape | Outils | Risque obsolescence |
 |---|---|---|
 | WHOIS / RDAP | `whois` CLI, RDAP query, ICANN Lookup | Faible (RGPD limite info) |
-| WHOIS historique (pre-2018) | DomainTools Historical WHOIS (payant ~$95/mois) | Faible |
+| WHOIS historique (pre-2018) | DomainTools Historical WHOIS ou WhoisXML (payants) | Faible |
 | DNS records | `dig`, DNSDumpster, ViewDNS.info | Faible |
 | Sous-domaines passifs | Amass, subfinder, crt.sh | Faible |
-| Sous-domaines actifs | Amass active mode (attention CGU) | Moyen |
+| Sous-domaines actifs | Amass active mode (interroge les serveurs de la cible : accord nécessaire) | Moyen |
 | Certificats TLS | crt.sh (référence), Censys | Faible |
-| Historique web | Wayback Machine, archive.today | Faible |
-| Passive DNS | SecurityTrails (payant), Farsight DNSDB (industriel) | Faible |
+| Historique web | Wayback Machine, archives nationales du web | Faible |
+| Passive DNS | SecurityTrails (payant), DNSDB de DomainTools (industriel) | Faible |
 | Technologies | Wappalyzer (extension), BuiltWith | Faible |
-| Trackers / analytics | DNSlytics (reverse GA, AdSense), SpyOnWeb | Moyen |
-| Capture | Hunchly (payant), SingleFile (gratuit), archive.today | Faible |
+| Trackers / analytics | DNSlytics (reverse GA, AdSense), code source de la page | Moyen |
+| Capture | Hunchly (payant), SingleFile (gratuit), Wayback Machine | Faible |
 | Typosquatting | DNSTwist, URLCrazy, dnstwister.report | Faible |
 | Services exposés | Shodan, Censys, FOFA, ZoomEye | Faible |
 
 **Workflow type.**
 
-1. WHOIS / RDAP actuel.
+1. RDAP actuel.
 2. WHOIS historique si pre-2018.
 3. DNS records complets.
 4. crt.sh pour sous-domaines via certificats.
 5. Amass + subfinder pour sous-domaines complets.
-6. Wayback + archive.today pour historique contenu.
+6. Wayback Machine pour historique contenu.
 7. Wappalyzer + BuiltWith pour stack technique.
 8. DNSlytics pour pivots GA / AdSense.
 9. Shodan + Censys pour services exposés.
@@ -498,7 +498,7 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 | Reverse hostname | DNSDumpster, ViewDNS |
 | Services exposés | Shodan, Censys, FOFA, ZoomEye |
 | Réputation | AbuseIPDB, GreyNoise, VirusTotal |
-| Reverse IP (autres sites hébergés) | DomainTools, ViewDNS, hackertarget.com |
+| Reverse IP (autres sites hébergés) | DomainTools, ViewDNS, hackertarget.com (hébergement partagé : ne prouve pas un lien) |
 | Historique | Passive DNS (SecurityTrails) |
 
 
@@ -506,15 +506,15 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 
 | Étape | Outils |
 |---|---|
-| Identification | Pappers (FR), Companies House (UK), OpenCorporates (cross) |
-| UBO | RBE FR, PSC UK, registres UBO nationaux, ICIJ leaks |
+| Identification | Annuaire des entreprises, Pappers (FR), Companies House (UK), OpenCorporates (cross) |
+| UBO | PSC (UK), registres UE sur intérêt légitime, ICIJ leaks |
 | Comptes annuels | Pappers, registres officiels |
 | Dirigeants | Pappers + LinkedIn cross-référence |
 | Groupe / filiales | Pappers graphe, Orbis (payant) |
 | Sanctions | OpenSanctions, WorldCheck |
 | Adverse media | Google, Brandwatch, LexisNexis |
 | Infrastructure web | (voir D.6 sur domaine principal) |
-| Contentieux | Légifrance, Doctrine.fr, PACER (US) |
+| Contentieux | Judilibre, Doctrine.fr, PACER (US) |
 
 
 ### D.9 — Sélecteur : document (PDF, Office)
@@ -525,8 +525,8 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 | OCR si scanné | Tesseract, Adobe Acrobat, ABBYY |
 | Recherche full-text | grep / ripgrep, indexation Recoll |
 | Provenance | C2PA viewer, recherche source originelle |
-| Chemins absolus révélateurs | Analyse manuelle métadonnées |
-| Auteur révélé | Champ Author EXIF / properties Office |
+| Chemins absolus révélateurs | Métadonnées XMP, `strings`, liens internes |
+| Auteur révélé | Champs `Author`, `Creator`, `LastModifiedBy` (modifiables) |
 
 
 ### D.10 — Sélecteur : image (à vérifier)
@@ -534,12 +534,12 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 | Étape | Outils |
 |---|---|
 | Métadonnées | ExifTool |
-| Provenance | crt.sh / C2PA viewer |
-| Reverse image | Yandex, Google Lens, TinEye, Bing |
-| Authentification IA | Hive Moderation, Optic AI or Not, Sensity |
+| Provenance | C2PA (contentcredentials.org), SynthID |
+| Reverse image | Google Lens, Yandex, TinEye, Bing |
+| Authentification IA | Examen visuel et source d'origine ; détecteurs en appoint |
 | ELA | Forensically, FotoForensics |
-| Géolocalisation | Manuelle Bellingcat + GeoSpy (assistance IA) |
-| Chronolocation | SunCalc (shadow analysis), Wolfram Alpha (météo) |
+| Géolocalisation | Manuelle, avec un modèle généraliste pour les premières pistes |
+| Chronolocation | SunCalc (shadow analysis), Open-Meteo (météo) |
 
 
 ### D.11 — Sélecteur : vidéo
@@ -550,10 +550,10 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 | Métadonnées | ExifTool, ffprobe |
 | Hash | sha256sum |
 | Extraction frames | ffmpeg |
-| Recherche inversée frames clés | Yandex, Google Lens |
-| Détection deepfake | Sensity AI, Intel FakeCatcher, Deepware |
+| Recherche inversée frames clés | Google Lens, Yandex, InVID-WeVerify |
+| Détection deepfake | Recherche de la vidéo d'origine d'abord ; Sensity en appoint |
 | Géolocalisation | Méthodes IMINT |
-| Voice cloning | Resemble Detect |
+| Voice cloning | Écoute comparée, Resemble Detect en appoint |
 
 
 ### D.12 — Sélecteur : wallet crypto
@@ -561,8 +561,8 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 | Étape | Outils |
 |---|---|
 | Lookup | Etherscan (ETH), Blockstream.info / Mempool (BTC), Tronscan (TRX) |
-| Labellisation | Walletexplorer.com, OXT |
-| Sanctions | OFAC SDN, Chainalysis Sanctions |
+| Labellisation | Arkham, étiquettes d'Etherscan, WalletExplorer (ancien) |
+| Sanctions | OFAC SDN, API gratuite de Chainalysis |
 | Multi-chain | DeBank, Zerion |
 | Approfondissement | Renvoi [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md) |
 
@@ -571,7 +571,7 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 
 | Étape | Outils |
 |---|---|
-| Position actuelle | MarineTraffic, VesselFinder |
+| Position actuelle | MarineTraffic, VesselFinder (position déclarée, falsifiable) |
 | Historique | MarineTraffic (premium), Lloyd's List |
 | Détails | Equasis (propriétaire, IMO, pavillon) |
 | Photos | shipspotting.com |
@@ -583,10 +583,10 @@ Tableau de correspondance rapide : à partir d'un sélecteur initial, quels outi
 
 | Étape | Outils |
 |---|---|
-| Position actuelle | Flightradar24 (filtre), ADS-B Exchange (non filtré) |
+| Position actuelle | ADS-B Exchange, adsb.lol (non filtrés), Flightradar24 |
 | Photos | planespotters.net, JetPhotos |
 | Registres | FAA (US), DGAC (FR), CAA (UK) |
-| Historique | Aviation Safety Network |
+| Historique de vols | ADS-B Exchange (tracés passés) ; accidents : Aviation Safety Network |
 
 
 ### D.15 — Synthèse — workflow type par sélecteur

@@ -75,13 +75,13 @@ Les **métadonnées EXIF** des photos sont l'un des sélecteurs OSINT les plus p
 - Paramètres techniques (ouverture, ISO, focale).
 - Logiciel de retouche.
 - Auteur si renseigné.
-- Hash de l'image.
+- Miniature intégrée : elle peut montrer l'image **avant** recadrage ou floutage.
 
 **Outils.**
 
 - **ExifTool** (universel).
 - **Jeffrey's Image Metadata Viewer** (en ligne).
-- **Metapicz**.
+- À éviter pour une image sensible : les lecteurs en ligne, qui reçoivent le fichier.
 
 **Pivot.** GPS → géolocalisation précise. Date/heure → chronolocation. Appareil → corrélation cross-photos.
 
@@ -94,13 +94,20 @@ Les **métadonnées EXIF** des photos sont l'un des sélecteurs OSINT les plus p
 
 ## 29.5 Stripping EXIF côté investigateur
 
-À l'inverse, l'investigateur doit **stripper systématiquement** les EXIF des captures qu'il transmet (sauf si pertinent pour preuve).
+À l'inverse, l'investigateur retire les métadonnées des images qu'il **publie**. Pour une preuve, c'est le contraire : l'original reste **intact**, avec son hash, et seule une copie est nettoyée.
 
 ```bash
 exiftool -all= image.jpg
 # supprime toutes les métadonnées
 ```
 
+
+**Ce que cette commande ne règle pas.**
+
+- **PDF** : ExifTool y ajoute une mise à jour sans effacer l'ancienne version, donc l'opération est réversible. Il faut réécrire le fichier avec un outil dédié (`qpdf --linearize` après ExifTool, ou un nouvel export).
+- **Contenu visible** : reflets, écran en arrière-plan, plaque, badge.
+- **Nom du fichier** : il contient souvent une date ou un pseudonyme.
+- **Bruit du capteur** : il peut relier deux photos au même appareil, même sans métadonnées.
 
 Une capture transmise à un client avec les EXIF de votre téléphone est une fuite OPSEC.
 

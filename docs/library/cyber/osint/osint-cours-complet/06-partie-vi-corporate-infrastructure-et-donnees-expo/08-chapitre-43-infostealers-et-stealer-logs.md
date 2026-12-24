@@ -11,9 +11,21 @@ up:
 
 ## 43.1 Le phénomène stealer logs
 
-Les **infostealers** (malwares voleurs d'informations : RedLine, Vidar, Raccoon, Lumma, Stealc, etc.) sont devenus une économie criminelle massive depuis 2020-2021. Ils infectent des PC personnels, exfiltrent les données stockées dans les navigateurs (cookies, mots de passe), wallets crypto, fichiers récents.
+Les **infostealers** (malwares voleurs d'informations : Vidar, Lumma, StealC, et hier RedLine ou Raccoon) sont devenus une économie criminelle massive depuis 2020-2021. Ils infectent des PC personnels, exfiltrent les données stockées dans les navigateurs (cookies, mots de passe), wallets crypto, fichiers récents.
 
 Les **stealer logs** (dumps de ces exfiltrations) sont vendus ou publiés sur Telegram, marketplaces dark web, forums. Volume astronomique : des millions de logs par mois.
+
+**Une scène qui se recompose sans cesse.**
+
+| Famille | Ce qui s'est passé |
+|---|---|
+| RedLine, META | Infrastructure saisie en octobre 2024 (opération Magnus) |
+| Lumma | Plus de 2 000 domaines saisis en mai 2025, retour en quelques semaines, puis déclin après l'exposition de ses opérateurs |
+| Rhadamanthys | Perturbé en novembre 2025 (opération Endgame) |
+| StealC | Infrastructure saisie le 24 juin 2026 |
+| Vidar | Passé en tête début 2026 |
+
+Pour le premier semestre 2026, Flashpoint compte 1,7 milliard d'identifiants volés, avec Vidar, StealC et Lumma en tête.[^infostealers] **Leçon** : la famille compte moins que la date d'infection et la liste des services exposés.
 
 ## 43.2 Anatomie d'un stealer log
 
@@ -40,13 +52,13 @@ Un log typique contient :
 
 ## 43.4 Outils OSINT pour stealer logs
 
-**Hudson Rock** (hudsonrock.com). Service commercial spécialisé. Permet de tester si un email est dans des logs récents.
+**Hudson Rock** (hudsonrock.com). Service commercial spécialisé. Un outil gratuit indique si une adresse ou un domaine apparaît dans des journaux d'infostealers, avec la date et des identifiants masqués.
 
 **SpyCloud** (spycloud.com). Standard institutionnel CTI. Très complet.
 
-**LeakIX** : alternative.
+**Have I Been Pwned** : signale l'adresse et, pour les domaines vérifiés, les sites concernés.
 
-**Telegram observation directe** : compte d'investigation observe les canaux publics.
+**Canaux Telegram.** On peut constater qu'un lot est annoncé. L'ouvrir ou le télécharger est une autre affaire (43.6).
 
 ## 43.5 Cas d'usage OSINT
 
@@ -58,7 +70,7 @@ Un log typique contient :
 
 ## 43.6 Cadre légal et déontologique
 
-**Consultation.** Légalement plus risqué que breaches publiques car les logs sont issus d'intrusions illégales. Toléré en cadre d'investigation documenté, à manier avec précaution.
+**Consultation.** Un journal d'infostealer est, sans ambiguïté, le produit d'une intrusion. Passez par un service qui répond « oui, telle date, tels services » sans livrer le contenu. Détenir le journal lui-même expose au recel et à l'article 323-3.
 
 **Pas d'exploitation** des credentials (CFAA, art. 323-1).
 
@@ -67,10 +79,10 @@ Un log typique contient :
 ## 43.7 Stealer logs sur Telegram : méthodologie
 
 1. Compte d'investigation Telegram dédié.
-2. Identification de canaux publics (Telegago).
+2. Identification de canaux publics (au moins deux moteurs, puis la recherche de Telegram).
 3. Observation passive (joindre, ne pas interagir).
-4. Recherche par email dans channels gratuits / search bots disponibles.
-5. Capture du résultat (sans télécharger le log entier).
+4. Relevé des annonces : canal, identifiant du message, date, volume revendiqué.
+5. Vérification de l'adresse par un service spécialisé, jamais dans le fichier ni par un robot de recherche.
 6. Documentation rigoureuse.
 
 ## 43.8 Limites
@@ -86,22 +98,26 @@ Un log typique contient :
 >
 > **HIBP sur `marc.delaunay76@gmail.com`** : 6 hits dans breaches (LinkedIn 2012, Adobe 2013, Dropbox 2012, MyFitnessPal 2018, Disqus 2017, Canva 2019). Confirmation que c'est un email actif depuis 2010+.
 >
-> **DeHashed sur même email** : confirme et ajoute Anti-Public Combo List, Collection #1. Pas de pivots majeurs au-delà de l'identification du compte.
+> **DeHashed et services équivalents** : non utilisés. Ils affichent des données volées, et n'apprendraient rien de plus sur l'identification du compte.
 >
-> **Hudson Rock** : test sur `marc.delaunay76@gmail.com`. **Hit positif** : machine compromise par RedLine Stealer en septembre 2025, IP française (Paris), 47 credentials capturés. Liste des URLs : LinkedIn, ProtonMail (compte perso), Binance, Apple ID, plusieurs e-commerces, et notamment **Binance** avec credentials.
+> **Hudson Rock** : test sur `marc.delaunay76@gmail.com`. **Hit positif** : machine infectée par StealC en septembre 2025, 47 identifiants capturés, affichés masqués. Liste des URLs : LinkedIn, ProtonMail (compte perso), Binance, Apple ID et plusieurs sites marchands.
 >
-> **Capture sur Telegram (compte invest)** : recherche du dump dans canal `@cloudsec_dumps` (visité au MIRAGE 7). Trouvé : un dump du 15 septembre 2025 incluant `marc.delaunay76@gmail.com`. Capture en lecture seule : 47 credentials, dont compte Binance (URL + email + password en clair partiellement masqué dans la capture).
+> **Recoupement avec Telegram.** L'annonce relevée au MIRAGE 7 (`@cloudsec_dumps`, 15 septembre 2025) correspond à la période de l'infection. L'analyste **n'ouvre pas** le fichier : il n'apprendrait rien d'utile, et le détenir serait un risque pour le dossier du client. Il note l'existence, la date et la source.
 >
 > **Implications majeures.**
-> 1. Delaunay utilise un compte Binance personnel. **Pivot crypto majeur** — à explorer dans MIRAGE 14 (voir [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md)).
-> 2. La compromission est récente (septembre 2025) → credentials probablement encore frais à la date du dump.
+>
+> 1. Delaunay utilise un compte Binance personnel. C'est un signal faible (C3), sans adresse exploitable, repris au MIRAGE 14 (voir [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md)).
+> 2. La compromission est récente (septembre 2025) → les identifiants étaient sans doute valides quand le lot a circulé, y compris pour un tiers malveillant : toute activité ultérieure sur ces comptes peut ne pas venir de Delaunay.
 > 3. Le compte ProtonMail perso révèle une infrastructure email plus complexe que l'email Gmail seul (Delaunay a un compte chiffré pour communications sensibles).
 > 4. La compromission étant due à un infostealer, ce n'est pas un signe de compétence de la part des attaquants ciblant Delaunay — c'est une infection opportuniste classique. Mais le **rapport offre des sélecteurs**.
 >
 > **Précautions OPSEC déontologiques.**
+>
 > - Aucun téléchargement du log (consultation visuelle uniquement).
 > - Aucune tentative d'usage des credentials.
 > - Documentation : capture horodatée + cotation B2 (source secondaire de qualité moyenne).
 > - Le rapport mentionnera l'existence du log pour orientation procédure (PNF peut réquisitionner le log s'il devient pertinent).
+
+[^infostealers]: Infosecurity Magazine, [Infostealers Harvest 1.7 Billion Credentials in Six Months](https://infosecurity-magazine.com/news/infostealers-17-billion), 2026 ; SpyCloud, [StealC malware takedown](https://spycloud.com/blog/stealc-malware-takedown-spycloud-data/), 2026 ; SecurityWeek, [Infostealers Turn Millions of Devices Into Credential Theft Machines](https://www.securityweek.com/infostealers-turn-millions-of-devices-into-credential-theft-machines/), 2026.
 
 -----

@@ -57,7 +57,7 @@ Le **doxxing** mérite un traitement spécifique tant l'incidence est forte.
 
 **Définition.** Publication d'informations personnelles d'une personne (adresse, téléphone, employeur, famille) dans le but de l'exposer, généralement à des fins d'intimidation, vengeance, ou mobilisation hostile.
 
-**Le doxxing est interdit éthiquement et souvent pénalement.**
+**Le doxxing est interdit éthiquement et pénalement** : en France, art. 223-1-1 du code pénal (Ch.6).
 
 **Distinction importante.** Un rapport OSINT remis à un commanditaire légitime n'est pas un doxxing — c'est un livrable confidentiel. Le doxxing commence à la **diffusion non maîtrisée à un public hostile**.
 
@@ -136,6 +136,12 @@ Refuser une mission est parfois la décision la plus professionnelle. La capacit
 
 ## 8.10 Vers une déontologie professionnelle structurée
 
-L'OSINT n'a pas encore d'ordre professionnel équivalent au Barreau ou à l'Ordre des médecins. Plusieurs associations posent des chartes (OSMOSIS, AFCOSINT, Bellingcat Code of Conduct). Le mouvement vers une professionnalisation déontologique structurée est en cours en 2026. À titre individuel, adopter une charte éthique écrite, la publier le cas échéant, s'y conformer est un signal de sérieux.
+L'OSINT n'a pas d'ordre professionnel équivalent au Barreau ou à l'Ordre des médecins. Des repères existent néanmoins, à adopter par écrit dans vos lettres de mission :
+
+- le **protocole de Berkeley** (Nations unies et université de Berkeley), référence pour les enquêtes numériques destinées à la justice : méthode, conservation, sécurité, bien-être des enquêteurs ;[^berkeley]
+- les **lignes directrices ObSINT** (EU DisinfoLab et partenaires), sur la transparence de la méthode et la protection des personnes citées ;
+- les chartes d'associations (OSMOSIS) et les politiques éditoriales publiées par Bellingcat.
+
+[^berkeley]: Human Rights Center, UC Berkeley, [Berkeley Protocol on Digital Open Source Investigations](https://humanrights.berkeley.edu/projects/developing-the-berkeley-protocol-on-digital-open-source-investigations/).
 
 -----

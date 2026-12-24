@@ -11,19 +11,27 @@ up:
 
 Liste des outils dont l'accès / l'existence est particulièrement volatile en 2026, à surveiller au moment de l'enquête :
 
-| Outil | Usage typique | Statut mai 2026 | Alternative |
+| Outil | Usage typique | Statut décembre 2026 | Alternative |
 |---|---|---|---|
-| **Nitter** | Miroir X/Twitter | Quasi tous instances down | yt-dlp pour vidéos, archive.today, X API payante |
-| **Pushshift** | Reddit archive | Restreint à modérateurs/chercheurs | API Reddit officielle (payante), undelete.pullpush (mirror partiel) |
+| **Nitter** | Miroir X/Twitter | Fermé, comme XCancel (mises en demeure de X, août 2026) | Compte d'investigation, API payante, yt-dlp pour les vidéos |
+| **Pushshift** | Reddit archive | Restreint à modérateurs/chercheurs | Arctic Shift (à jour) ; PullPush figé vers mai 2025. Fin de l'API publique de Reddit annoncée pour mars 2027 |
 | **Holehe** | Comptes liés email | Fonctionne partiellement, plateformes bloquent | Combinaisons manuelles, Epieos |
 | **GHunt** | Google account info | Restreint régulièrement par Google | Pivots indirects, recherche manuelle |
-| **InstaLoader** | Instagram download | Risque CGU Meta, blocages fréquents | Compte invest + Hunchly |
-| **Sherlock** | Username cross-plateformes | Mises à jour communauté nécessaires | WhatsMyName en complément |
+| **InstaLoader** | Instagram download | Blocages fréquents | Compte invest + Hunchly |
+| **Sherlock** | Username cross-plateformes | Mises à jour communauté nécessaires | Maigret |
 | **Diverses instances Searx, Whoogle** | Privacy search | Instances ouvrent/ferment | Self-host, multi-instances |
 | **CrowdTangle (Meta)** | Recherche réseau social | **Fermé août 2024** | Meta Content Library (chercheurs), Brandwatch |
-| **Plus de 50 % des outils crypto on-chain gratuits 2021-2023** | Clustering, attribution | Payants ou abandonnés | Etherscan, Walletexplorer, services payants |
+| **Outils on-chain gratuits de 2018-2022** (OXT, par exemple) | Regroupement d'adresses | Fermés ou abandonnés | Arkham, MetaSleuth, Etherscan |
+| **EO Browser** | Imagerie Sentinel | Fermé en mars 2026 | Copernicus Browser |
+| **Censys Legacy Search** | Infrastructure | Fermé en septembre 2026 | Censys Platform (CenQL) |
+| **BinaryEdge** | Infrastructure | Fermé en mars 2025 | Shodan, Censys |
 
 **Discipline.** Tester tout outil sensible **avant** d'en dépendre dans une enquête critique. Documenter l'état au moment de l'usage. Identifier au moins une alternative pour chaque outil critique du parc.
+
+**Repère utile.** Des listes d'outils disparus sont tenues à jour, comme le « cimetière » de MaxIntel.[^cimetiere-4] L'OSINT Navigator d'Indicator aide à trouver un remplaçant.[^navigator-2]
+
+[^cimetiere-4]: Max Intel, [OSINT Tool Graveyard 2026](https://maxintel.org/osint-tool-graveyard-2026.html), inventaire vérifié en octobre et novembre 2026.
+[^navigator-2]: Indicator, [Announcing the beta of OSINT Navigator](https://indicator.media/p/announcing-the-beta-of-osint-navigator-tools-directory), mars 2026.
 
 
 ### E.15 — Politique de mise à jour
@@ -50,31 +58,31 @@ Checklist opérationnelle d'OPSEC à appliquer pour toute enquête OSINT. À ada
 **Matériel.**
 
 - [ ] Machine d'investigation dédiée (physique ou VM cloisonnée).
-- [ ] Disque dur chiffré (VeraCrypt ou équivalent).
+- [ ] Disque dur chiffré (BitLocker avec code PIN, FileVault, LUKS ou VeraCrypt).
 - [ ] Sauvegarde chiffrée 3-2-1.
 - [ ] Câble réseau ou Wi-Fi dédié (pas Wi-Fi personnel).
 
 **Réseau.**
 
-- [ ] VPN no-log auditésuite, payé via moyens non-traçants si menace élevée.
+- [ ] VPN de confiance, audité ; il voit votre trafic à la place de votre opérateur.
 - [ ] Tor Browser installé sur VM dédiée.
 - [ ] Killswitch VPN activé (déconnexion auto si VPN tombe).
-- [ ] DNS over HTTPS / DNS chiffrés (NextDNS, Cloudflare 1.1.1.1).
+- [ ] DNS du VPN (un autre résolveur verrait vos recherches).
 
 **Navigateurs.**
 
 - [ ] Profils navigateur séparés (Firefox profils, Brave profils).
-- [ ] Extensions privacy (uBlock, Privacy Badger, Cookie AutoDelete).
-- [ ] Mode privé activé par défaut.
+- [ ] Extensions privacy : uBlock Origin suffit, chaque ajout rend le navigateur plus reconnaissable.
+- [ ] Un profil ou une VM par enquête (la navigation privée n'isole pas et n'anonymise pas).
 - [ ] Pas d'extension non vérifiée (risque exfiltration).
 - [ ] User-Agent réaliste (pas custom révélateur).
 
 **Comptes d'investigation.**
 
 - [ ] Comptes matures (créés 6-12 mois avant usage critique).
-- [ ] Email burner dédié (ProtonMail / Tutanota).
-- [ ] Numéros virtuels pour SMS confirmation (TextNow, etc.).
-- [ ] Photos avatars cohérentes (pas IA détectable au premier coup).
+- [ ] Email burner dédié (Proton Mail, Tuta).
+- [ ] SIM dédiée pour les SMS de confirmation (numéros virtuels souvent refusés).
+- [ ] Avatar neutre (paysage, objet), jamais le visage d'une vraie personne.
 - [ ] Cohérence biographique entre plateformes.
 
 
@@ -84,15 +92,15 @@ Checklist opérationnelle d'OPSEC à appliquer pour toute enquête OSINT. À ada
 
 - [ ] Hunchly activé (toutes pages d'enquête capturées).
 - [ ] Hashes calculés sur chaque pièce critique.
-- [ ] Horodatage qualifié (OpenTimestamps) sur pièces sensibles.
+- [ ] Horodatage des pièces sensibles : qualifié (eIDAS) pour un juge, OpenTimestamps en complément.
 - [ ] Pas d'usage d'outils en SaaS pour pièces sensibles (préférer locaux).
 
 **Requêtes.**
 
-- [ ] Pas d'usage de Google / Bing direct pour cibles sensibles (privilégier Yandex, DuckDuckGo, ou via Tor).
-- [ ] Pas d'usage de WHOIS via service sans VPN.
+- [ ] Cible sensible : Tor ou machine d'enquête, quel que soit le moteur. Yandex transmet à des serveurs russes.
+- [ ] Pas de recherche d'un domaine sensible chez un vendeur de noms : utiliser RDAP.
 - [ ] Pas d'usage de Shodan / Censys directement depuis IP traçable à l'analyste.
-- [ ] LLMs cloud (Claude, GPT) uniquement pour tâches non-sensibles ; sensibles → LLM local.
+- [ ] LLM en ligne uniquement pour tâches non-sensibles ; sensibles → LLM local.
 
 **Interactions.**
 
@@ -102,7 +110,7 @@ Checklist opérationnelle d'OPSEC à appliquer pour toute enquête OSINT. À ada
 
 **Fichiers.**
 
-- [ ] EXIF strippés sur tout fichier transmis hors workspace chiffré.
+- [ ] Métadonnées retirées des **copies** transmises ; l'original archivé reste intact, avec son hash.
 - [ ] Aucun fichier non chiffré sur cloud public.
 - [ ] Hashage avant transmission, vérification à réception.
 
@@ -113,7 +121,7 @@ Checklist opérationnelle d'OPSEC à appliquer pour toute enquête OSINT. À ada
 
 - [ ] Email chiffré (PGP/GPG ou S/MIME).
 - [ ] Signal (chiffrement bout en bout).
-- [ ] Plateforme dédiée (Tresorit Send, OnionShare).
+- [ ] Plateforme dédiée (Proton Drive, Tresorit, OnionShare).
 - [ ] Pas de SMS pour information sensible.
 - [ ] Confirmation à réception.
 
@@ -128,18 +136,18 @@ Checklist opérationnelle d'OPSEC à appliquer pour toute enquête OSINT. À ada
 
 **Niveau 1 (cible peu équipée).** OPSEC standard suffisante.
 
-**Niveau 2 (cible compétente).** Renforcer : LLMs locaux, VPN multi-saut, Tor pour requêtes sensibles, durcissement comptes invest.
+**Niveau 2 (cible compétente).** Renforcer : LLMs locaux, Tor pour requêtes sensibles, durcissement comptes invest.
 
-**Niveau 3 (cible étatique).** OPSEC maximale : Tails sur USB, Whonix VM, jamais de cloud, communications PGP, devices air-gapped pour stockage, possibilité d'analyste itinérant.
+**Niveau 3 (cible étatique).** OPSEC maximale : Tails sur USB ou Whonix, jamais de cloud, communications PGP, stockage hors ligne.
 
-**Niveau 4 (urgence vie).** Coopération avec services compétents (DGSI, gendarmerie). L'OSINT privée seule est inadéquate.
+**Niveau 4 (urgence vie).** Coopération avec services compétents (17, police, gendarmerie, DGSI). L'OSINT privée seule est inadéquate.
 
 
 ### F.5 — Après l'enquête : clôture
 
 **Diffusion.**
 
-- [ ] Rapport chiffré (PAdES, AES).
+- [ ] Rapport signé (PAdES) **et** chiffré (AES-256).
 - [ ] Watermark destinataire si pertinent.
 - [ ] TLP marqué.
 - [ ] Confirmation à destinataire.
@@ -154,7 +162,7 @@ Checklist opérationnelle d'OPSEC à appliquer pour toute enquête OSINT. À ada
 
 - [ ] Données personnelles purgées à fin de période (RGPD).
 - [ ] Comptes d'investigation maintenus ou archivés selon usage.
-- [ ] LLMs locaux : modèles téléchargés peuvent être conservés (pas de risque).
+- [ ] LLM locaux : historique des conversations et bases vectorielles purgés, ils contiennent des données de l'enquête.
 - [ ] Logs d'enquête conservés ou purgés selon mandat.
 
 
@@ -167,7 +175,7 @@ Checklist opérationnelle d'OPSEC à appliquer pour toute enquête OSINT. À ada
 - Cloud sync (Dropbox, OneDrive, iCloud) sur fichiers d'enquête.
 - Mention du nom du commanditaire dans recherches Google.
 - Photos perso accidentellement uploadées avec EXIF.
-- Captures contenant URL de l'analyste dans la barre d'adresse.
+- Captures contenant onglets, nom de compte ou favoris de l'analyste.
 - Métadonnées de fichiers (auteur Word, chemin) révélant identité analyste.
 
 
@@ -246,5 +254,5 @@ Chaque entrée de journal contient :
 [Bonnes pratiques, leçons, biais détectés]
 
 ---
-Hash de cette entrée (post-rédaction) : [SHA-256]
+Hash : inscrit dans `hashes.txt`, hors de cette entrée
 ```

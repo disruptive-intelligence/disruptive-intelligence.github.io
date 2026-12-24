@@ -37,10 +37,12 @@ Le **fact-checking** est issu du journalisme. L'**OSINT** est issu du renseignem
 - **Les Décodeurs** (Le Monde).
 - **CheckNews** (Libération).
 - **AFP Factuel**.
-- **Désintox** (Libération).
+- **Désintox** (Arte et l'agence 2P2L).
 - **20Minutes Fake Off**.
 
 **Réseau international.** **IFCN** (International Fact-Checking Network, Poynter). Code de déontologie partagé.
+
+**Un paysage qui rétrécit.** Meta a mis fin à son programme de vérification par des tiers aux États-Unis en janvier 2025, au profit de notes rédigées par les utilisateurs. Google a cessé d'afficher les encarts de vérification dans ses résultats en juin 2025. La base **Fact Check Explorer** reste consultable.
 
 ## 58.3 Méthodologie Verification Handbook
 
@@ -59,15 +61,15 @@ Le **Verification Handbook** (European Journalism Centre, première édition 201
 
 **EU DisinfoLab** a structuré la méthodologie d'investigation des opérations d'influence (Coordinated Inauthentic Behavior).
 
-**Cas de référence : Indian Chronicles** (2019-2020). 750+ faux médias dans 116 pays orchestrés depuis un seul opérateur indien. Investigation modèle.
+**Cas de référence : Indian Chronicles** (2019-2020). Plus de 750 faux médias, dans plus d'une centaine de pays, reliés à un même groupe indien. Investigation modèle.
 
-## 58.5 Information Laundromat (Stanford)
+## 58.5 Information Laundromat
 
 **Information Laundromat** propose des outils cross-référencement narratifs et identification campagnes coordonnées.
 
 ## 58.6 Bellingcat Online Investigation Toolkit
 
-**Bellingcat Online Investigation Toolkit** (bellingcat.com/resources). Catalogue ouvert d'outils, méthodologies, formations. Référence du domaine.
+**Bellingcat Online Investigation Toolkit** (bellingcat.gitbook.io/toolkit). Catalogue ouvert d'outils, méthodologies, formations. Référence du domaine.
 
 ## 58.7 Convergence sur opérations d'influence
 
@@ -76,7 +78,7 @@ Les opérations Russie (Doppelgänger, IRA), Chine (Spamouflage), Iran sont docu
 - Fact-checkers (AFP, Reuters).
 - OSINT investigateurs (Bellingcat, EU DisinfoLab).
 - Agences spécialisées (VIGINUM, Graphika).
-- Académiques (Stanford SIO).
+- Académiques (DFRLab, universités ; l'observatoire de Stanford a été démantelé en 2024).
 
 La discipline tend à un standard commun.
 
@@ -104,7 +106,7 @@ En 2026, beaucoup d'investigations majeures sont **collaboratives**.
 - EU DisinfoLab pour cross-pays.
 - Bellingcat pour cas d'usage.
 - AFP Factuel pour pédagogie public.
-- Stanford SIO pour analyse académique.
+- DFRLab et universités pour l'analyse académique.
 
 ## 58.10 Synthèse
 

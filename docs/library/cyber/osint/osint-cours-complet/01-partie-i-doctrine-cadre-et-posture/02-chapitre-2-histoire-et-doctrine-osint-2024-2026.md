@@ -23,25 +23,29 @@ Cette guerre a aussi montré les **limites** : surconsommation d'informations pa
 
 L'**ODNI** (Office of the Director of National Intelligence) et la **CIA** ont publié en mars 2024 la première stratégie OSINT formelle de la communauté du renseignement américaine. Elle structure quatre piliers.
 
-**Innovation et adoption technologique.** Investir massivement dans l'IA, le ML, l'automatisation, les knowledge graphs. Réduire le temps entre collecte et exploitation. Intégrer l'OSINT avec les autres INTs.
+**Coordonner l'acquisition et le partage des données.** Éviter que chaque agence achète le même jeu de données, et partager ce qui est acquis.
 
-**Workforce et compétences.** Former et retenir une force de travail OSINT spécialisée. Reconnaître l'OSINT comme discipline professionnelle à part entière. Développer des parcours de carrière.
+**Établir une gestion intégrée de la collecte.** Répartir l'effort de collecte ouverte entre les agences au lieu de le dupliquer.
 
-**Data sharing et collection management.** Standardiser les pratiques. Partager les ressources entre agences. Coordonner les acquisitions de données commerciales (CAI — Commercially Available Information).
+**Accélérer l'innovation.** Doter les analystes de nouvelles capacités, notamment en apprentissage automatique, avec le secteur privé, l'université et les partenaires étrangers.
 
-**Allies and partners.** Renforcer la coopération avec les alliés (Five Eyes, OTAN, partenaires européens). Partager les méthodologies, les données et les leçons apprises.
+**Développer la main-d'œuvre et le métier.** Actualiser et standardiser les méthodes de travail, former et retenir des spécialistes.[^icosint]
 
 Cette stratégie reconnaît officiellement l'OSINT comme INT structurante et lui donne un statut institutionnel comparable au HUMINT, SIGINT, IMINT historiques. Elle est citée comme document de référence par les services alliés.
+
+**Le complément technique : l'ICS 206-01.** Signée le 2 décembre 2024, cette norme fixe la manière de **citer** une information publique (PAI), une information achetée (CAI) et un produit OSINT.[^ics206] Elle demande de pouvoir remonter à la source d'origine, et de dire si un contenu a été produit par une IA. C'est un bon modèle pour vos propres notes de bas de page.
+
+**L'horizon.** La stratégie couvre 2024-2026. Au 24 décembre 2026, aucune stratégie publique ne lui a succédé.
 
 ## 2.3 La doctrine française émergente
 
 La France a longtemps été en retard sur l'OSINT institutionnelle. Cette situation a basculé entre 2023 et 2026.
 
-**Création du B2RS** (Bataillon de Réserve en Renseignement Spécialisé) — annoncée en 2024, opérationnel en 2025. Unité de réservistes spécialisée dans la collecte et l'analyse OSINT au profit du **Centre de Renseignement Terre** (CRT). Compagnies à Strasbourg, Paris, Toulouse selon les sources publiques. Symboliquement majeure : la France assume publiquement l'utilité opérationnelle de l'OSINT citoyenne formée, intégrée dans la défense nationale.
+**Création du B2RS** (bataillon de réserve de renseignement spécialisé). L'idée naît à l'été 2023 ; la première compagnie, à Strasbourg, livre ses premières fiches en juin 2024. L'unité rassemble des réservistes experts en sources ouvertes, dont les productions rejoignent le **Centre du renseignement Terre** (CRT) pour y être croisées avec les autres capteurs.[^b2rs]
 
-**Intégration au Commandement de l'Action dans la Profondeur et du Renseignement (CAPR)**. Le B2RS est rattaché à cette structure qui centralise drones, renseignement humain, et OSINT. L'OSINT n'est plus marginale, elle est un capteur parmi les autres.
+**Intégration au Commandement des actions dans la profondeur et du renseignement (CAPR)**. Le B2RS est rattaché à cette structure qui centralise drones, renseignement humain, et OSINT. L'OSINT n'est plus marginale, elle est un capteur parmi les autres.
 
-**Services d'État.** DGSE, DRM, DGSI, DRSD ont structuré des cellules OSINT. La **DNRED** (douanes) mobilise l'OSINT pour les enquêtes de trafic. Le **C3N** (Centre de lutte contre les criminalités numériques de la gendarmerie) intègre l'OSINT dans ses méthodes.
+**Services d'État.** DGSE, DRM, DGSI, DRSD ont structuré des cellules OSINT. La **DNRED** (douanes) mobilise l'OSINT pour les enquêtes de trafic. L'**Unité nationale cyber** de la gendarmerie (UNC, héritière du C3N) et l'**Office anti-cybercriminalité** de la police (OFAC, héritier de l'OCLCTIC) intègrent l'OSINT dans leurs méthodes.
 
 **Création de VIGINUM** (Service de vigilance et protection contre les ingérences numériques étrangères) — rattaché au SGDSN, opérationnel depuis 2021, monté en puissance 2022-2026. Mission officielle : détecter et caractériser les phénomènes inauthentiques, comportements anormaux ou coordonnés affectant le débat public numérique. VIGINUM publie des rapports techniques (notamment sur l'opération **Doppelgänger** russe) qui sont devenus une référence.
 
@@ -49,11 +53,14 @@ La France a longtemps été en retard sur l'OSINT institutionnelle. Cette situat
 
 ## 2.4 La doctrine alliée et OTAN
 
-**Royaume-Uni.** Le **RUSI** (Royal United Services Institute) a publié en 2023 « The Future of Open Source Intelligence for UK National Security », un papier de référence sur l'intégration PAI/OSINT au renseignement national britannique. Le **GCHQ**, **MI5**, **MI6**, **NCA** mobilisent largement l'OSINT.
+**Royaume-Uni.** Le **RUSI** (Royal United Services Institute) a publié en 2022 « The Future of Open Source Intelligence for UK National Security », un papier de référence sur l'intégration PAI/OSINT au renseignement national britannique. Le **GCHQ**, **MI5**, **MI6**, **NCA** mobilisent largement l'OSINT.
 
 **OTAN.** L'OSINT est désormais intégrée dans la doctrine de renseignement de l'Alliance, avec des manuels dédiés (NATO OSINT Handbook, NATO OSINT Reader). L'OTAN organise des exercices d'OSINT inter-alliés.
 
-**ICRC** (Croix-Rouge internationale). A publié en 2023 le papier « Deploying OSINT in Armed Conflict Settings: Law, Ethics, and the Need for a New Theory of Harm » qui pose les questions juridiques et éthiques de l'usage de l'OSINT en conflit armé.
+- **La future plateforme de l'OTAN.** Le 23 octobre 2026, l'agence d'achat de l'Alliance (NCIA) a consulté le marché pour une capacité OSINT commune, avec un appel d'offres prévu au premier trimestre 2027 et une mise à disposition à partir de 2028.
+- **Ce que le besoin révèle.** Il porte d'abord sur l'achat de données (publiques et commerciales) et sur l'**attribution gérée**, c'est-à-dire la capacité de naviguer sans révéler qui l'on est. L'IA vient ensuite. L'analyse détaillée est dans [OTAN : la future plateforme OSINT](https://disruptive-intelligence.github.io/analyses/otan-la-future-plateforme-osint-un-achat-de-donnees-et-d-anonymat-plus-qu-un-projet-d-ia/).
+
+**ICRC** (Croix-Rouge internationale). Son blog a publié en décembre 2023 l'article « Deploying OSINT in Armed Conflict Settings: Law, Ethics, and the Need for a New Theory of Harm » qui pose les questions juridiques et éthiques de l'usage de l'OSINT en conflit armé.
 
 **Australie.** L'**ONI** (Office of National Intelligence) et l'**ASIO** intègrent l'OSINT. Le **chef de l'ASIO Mike Burgess** a publiquement averti en 2024-2025 sur l'usage de l'IA et des données ouvertes par les services étrangers contre le personnel de défense australien.
 
@@ -61,23 +68,23 @@ La France a longtemps été en retard sur l'OSINT institutionnelle. Cette situat
 
 ## 2.5 Acteurs civils et journalistiques de référence
 
-**Bellingcat.** Fondée par Eliot Higgins en 2014. Référence mondiale du journalisme d'investigation OSINT. Méthodologie publique, formations, communauté Discord, archives de cas. Investigations majeures : MH17, Skripal, Navalny, Soleimani.
+**Bellingcat.** Fondée par Eliot Higgins en 2014. Référence mondiale du journalisme d'investigation OSINT. Méthodologie publique, formations, communauté Discord, archives de cas. Investigations majeures : MH17, Skripal, Navalny, vol PS752.
 
-**ICIJ** (International Consortium of Investigative Journalists). Coordination des grandes enquêtes mondiales : Offshore Leaks, Panama Papers (2016), Paradise (2017), Pandora (2021), Pandora Papers, FinCEN Files (2020), Cyprus Confidential (2023), Pandora Papers continuations.
+**ICIJ** (International Consortium of Investigative Journalists). Coordination des grandes enquêtes mondiales : Offshore Leaks, Panama Papers (2016), Paradise (2017), FinCEN Files (2020), Pandora (2021), Cyprus Confidential (2023).
 
-**OCCRP** (Organized Crime and Corruption Reporting Project). Centré sur la criminalité organisée transnationale et la corruption. Plateforme **Aleph** d'accès journalistique à des données publiques agrégées.
+**OCCRP** (Organized Crime and Corruption Reporting Project). Centré sur la criminalité organisée transnationale et la corruption. Plateforme **Aleph Pro**, réécrite et lancée en décembre 2025 : les données publiques sont ouvertes à tous, l'accès élargi se demande et reste gratuit pour le journalisme non lucratif.[^aleph]
 
-**EU DisinfoLab.** ONG bruxelloise spécialisée dans la détection et l'analyse des opérations d'influence. Référence sur l'opération **Indian Chronicles** (2019-2020, 750 faux médias en 116 pays).
+**EU DisinfoLab.** ONG bruxelloise spécialisée dans la détection et l'analyse des opérations d'influence. Référence sur l'opération **Indian Chronicles** (2019-2020, plus de 750 faux médias).
 
-**Stanford Internet Observatory.** Recherche académique sur les opérations d'influence numérique. Référence sur Spamouflage (Chine), IRA (Russie), opérations diverses.
+**Stanford Internet Observatory.** Référence historique sur les opérations d'influence (Spamouflage, IRA). L'équipe a été démantelée en 2024 : ses rapports restent utiles, mais la veille se fait aujourd'hui auprès de VIGINUM, du DFRLab, de Graphika, d'EU DisinfoLab et d'Alliance4Europe.
 
 **Graphika.** Société américaine d'analyse de réseaux sociaux et d'opérations d'influence. Rapports publics réguliers.
 
 ## 2.6 La communauté OSINT francophone
 
-**OSINT-FR.** Communauté en ligne (Discord, Twitter/X, conférences). Hébergement de **OSINT-CON** annuel.
+**OSINT-FR.** Communauté en ligne (Discord, réseaux sociaux, conférences et exercices).
 
-**Forum InCyber** (ex-FIC). Lille, janvier. Journée OSINT dédiée.
+**Forum InCyber** (ex-FIC). Lille, au printemps (fin mars ou avril). Journée OSINT dédiée.
 
 **OSMOSIS Association.** Communauté professionnelle internationale (présence francophone). Conférences annuelles.
 
@@ -100,5 +107,10 @@ Quelques tendances structurantes pour les années à venir.
 **Tension entre fragmentation et concentration.** Les plateformes se ferment (X, Meta, LinkedIn). Mais simultanément, de nouvelles plateformes émergent (Bluesky, Mastodon, Threads). L'écosystème se fragmente, augmentant la complexité de la collecte.
 
 **Course IA défensive vs offensive.** L'IA permet à la fois de mieux investiguer et de mieux mentir. L'analyste doit maîtriser les deux faces.
+
+[^icosint]: ODNI et CIA, [The IC OSINT Strategy 2024-2026](https://www.dni.gov/index.php/newsroom/reports-publications/reports-publications-2024/3785-the-ic-osint-strategy-2024-2026), mars 2024 ; lecture du CSIS, [The IC's New OSINT Strategy Gets the Basics Right](https://www.csis.org/analysis/ics-new-osint-strategy-gets-basics-right).
+[^ics206]: ODNI, [ICS 206-01, Citation and Reference for Publicly Available Information, Commercially Available Information, and Open Source Intelligence](https://www.dni.gov/files/documents/ICD/ICS-206-01.pdf), 2 décembre 2024.
+[^b2rs]: FMES, [Le B2RS](https://fmes-france.org/wp-content/uploads/2026/03/b2rs.pdf), mars 2026 ; Defence Network, [Frankreich implementiert OSINT als All-Source-Intelligence](https://defence-network.com/frankreich-osint-all-source-intelligence/).
+[^aleph]: GIJN, [Aleph Pro : tutoriel](https://gijn.org/stories/aleph-pro-tutorial-occrp-updated-investigative-data-platform/) ; OCCRP, [annonce d'Aleph Pro](https://occrp.org/en/announcement/occrp-announces-a-new-chapter-for-its-investigative-data-platform-aleph-pro).
 
 -----

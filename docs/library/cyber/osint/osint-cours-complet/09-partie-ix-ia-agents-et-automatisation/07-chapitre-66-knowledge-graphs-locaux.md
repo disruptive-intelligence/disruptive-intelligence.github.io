@@ -33,7 +33,7 @@ Un **knowledge graph** structure ces données en graphe interrogeable. C'est l'�
 
 ```
 ex:MarcDelaunay  rdf:type      foaf:Person .
-ex:MarcDelaunay  foaf:worksFor ex:TechnoVert .
+ex:MarcDelaunay  ex:works_for  ex:TechnoVert .
 ex:TechnoVert    rdf:type      ex:Company .
 ex:MarcDelaunay  ex:director_of ex:DeltaConsulting .
 ```
@@ -51,7 +51,7 @@ Pour OSINT, ontologie type comprend : Person, Company, Domain, Account, Document
 
 **Stardog** (commercial, freemium).
 
-**Blazegraph**.
+**Blazegraph** : n'est plus maintenu. Pour un gros volume, préférer **QLever** ou **Oxigraph**.
 
 **Pour graphes property graph (Neo4j-style).**
 
@@ -61,7 +61,7 @@ Pour OSINT, ontologie type comprend : Person, Company, Domain, Account, Document
 
 **Pour OSINT simplifié.**
 
-- **Maltego Casefile** (offline).
+- **Maltego** (offre gratuite).
 - **Obsidian** avec plugin graphe.
 
 ## 66.5 SPARQL : langage de requête
@@ -72,9 +72,9 @@ Pour OSINT, ontologie type comprend : Person, Company, Domain, Account, Document
 PREFIX ex: <http://mirage-investigation.local/>
 PREFIX foaf: <http://xmlns.com/foaf/0.1/>
 
-SELECT ?person ?company
+SELECT ?person ?offshore_company ?juridiction
 WHERE {
-  ?person foaf:worksFor ex:TechnoVert .
+  ?person ex:works_for ex:TechnoVert .
   ?person ex:director_of ?offshore_company .
   ?offshore_company ex:juridiction ?juridiction .
   FILTER(?juridiction IN ("Malta", "Cyprus", "BVI"))
@@ -135,7 +135,7 @@ Cette requête retourne toutes les personnes qui travaillent à TechnoVert ET di
 
 Pour MIRAGE, knowledge graph résumant :
 
-- 4 sociétés (TechnoVert, Delta Consulting, Verde Holdings, SCI La Provence Familiale).
+- Les sociétés (TechnoVert, la SCI et les deux entités offshore).
 - ~50 personnes (employés, dirigeants, contacts, journalistes mentionnés, etc.).
 - ~30 domaines et comptes.
 - ~100 événements datés.

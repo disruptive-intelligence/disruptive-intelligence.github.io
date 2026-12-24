@@ -147,50 +147,50 @@ FICHE PERSONNE — Marc Delaunay
 Identifiant interne : MIRAGE/P-001
 Statut : en cours
 Dernière mise à jour : 2026-05-XX
-Cotation globale : élevée (identification multi-corroborée)
+Cotation globale : identification établie (registre + communiqué + presse)
 
 Sélecteurs forts
 - Nom complet : Marc Henri Delaunay (cohérent multi-sources)
-- Date de naissance : 1976-XX-XX (déduite, à confirmer)
-- SIREN administrateur Delta Consulting Ltd
-- UBO Verde Holdings 100 %
+- Date de naissance : 1976-XX (mois et année au registre, A1)
+- Mandats : Delta Consulting Ltd (numéro au registre maltais), Verde Holdings
+- Actionnaire unique déclaré de Delta Consulting Ltd
 - Email perso présumé : marc.delaunay76@gmail.com (B2)
 
 Identité civile vérifiée
-- Citoyenneté : française (présomption forte)
-- Adresse résidentielle : Paris 17e (confirmée, via Pappers SCI)
-- État civil : marié, deux enfants (déduit photos LinkedIn)
+- Nationalité : française (registre, A1)
+- Adresse personnelle : connue, non reproduite (inutile au mandat)
+- Famille : hors périmètre, non documentée
 
 Identités numériques
 - LinkedIn : marc-delaunay-XX (vérifié)
 - Twitter/X : @mdelaunay76 (verrouillé, faible activité)
 - Instagram : mdelaunay76 (privé)
 - GitHub : mdelaunay (inactif depuis 2019)
-- Email perso : marc.delaunay76@gmail.com (HIBP, Holehe confirment)
-- ProtonMail : ********** (existe selon stealer log, non confirmé)
+- Email perso : marc.delaunay76@gmail.com (GitHub + WHOIS historique, B2)
+- Autres services : présence signalée par un journal d'infostealer (C3)
 
 Parcours
-- 2002 : X-Ponts (LinkedIn, A1)
-- 2007 : audit Big 4 (LinkedIn, A1)
-- 2014 : DAF société industrielle (LinkedIn, A1)
-- 2019-06 : DAF TechnoVert SAS (LinkedIn + communiqué TechnoVert, A1)
+- 1999 : X-Ponts (LinkedIn, B2)
+- 1999-2015 : audit, BDO, Deloitte puis KPMG (LinkedIn, B2)
+- 2015-2019 : DAF société industrielle (LinkedIn, B2)
+- 2019-06 : DAF TechnoVert SAS (LinkedIn + communiqué TechnoVert, B1)
 
 Patrimoine visible
 - SCI La Provence Familiale (Goult, Vaucluse) : mas estimé 1.8 M€
-- Villa Marrakech : 800 k€ (Cyprus Confidential mention)
-- Appartements parisiens : SCI nominee, à confirmer
-- Compte Binance perso (stealer log)
+- Villa Marrakech : 800 k€ (mention dans une fuite publiée par l'ICIJ, B2)
+- Appartements parisiens : détention par une SCI, à confirmer (C3)
+- Compte Binance perso (signalé par Hudson Rock, C3)
 
 Indicateurs de risque
-- Sanctions : aucune (OpenSanctions A1)
+- Sanctions : aucune (OpenSanctions, vérifié le 2026-05-XX)
 - PEP : non
 - Adverse media : aucun public identifié
 - Liens offshore : Delta Consulting (Malte), Verde Holdings (Chypre)
 - Patrimoine vs revenus : incohérence apparente (élément d'alerte)
 
 Réseau professionnel et personnel
-- TechnoVert (DAF) : Pierre Dubois (DG), Sophie Martin (DRH)
-- Réseau LinkedIn : 487 contacts, dont 12 PDG/DG identifiés
+- TechnoVert (DAF) : Pierre Dubois (président), Sophie Martin (DRH)
+- Réseau LinkedIn : plus de 500 relations, liste non accessible
 - Cabinet conseil : non identifié à ce stade
 
 Liens vers autres fiches

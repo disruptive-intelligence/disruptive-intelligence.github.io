@@ -37,8 +37,8 @@ Renseignement par l'**imagerie**.
 
 **Sous-types.**
 
-- IMINT classifié : imagerie satellite haute résolution militaire (KH-11, Pléiades militaires). Réservé aux services.
-- IMINT en sources ouvertes : imagerie satellite Sentinel (Copernicus européen), Google Earth, Maxar (commercial, partiellement public), Planet Labs, photos publiées en ligne. Accessible à l'OSINT.
+- IMINT classifié : imagerie satellite haute résolution militaire (KH-11, CSO et IRIS français). Réservé aux services.
+- IMINT en sources ouvertes : imagerie satellite Sentinel (Copernicus européen), Google Earth, Vantor (ex-Maxar, commercial), Planet Labs, photos publiées en ligne. Accessible à l'OSINT.
 
 **Articulation.** L'IMINT en sources ouvertes est une composante de l'OSINT (couverte en Partie VII). Les Bellingcat, GeoConfirmed et autres font massivement de l'IMINT-OSINT.
 
@@ -48,7 +48,7 @@ Combine **imagerie, cartographie, et données géolocalisées** pour produire du
 
 **Méthodes.** Géolocalisation (où ?), chronolocation (quand ?), analyse temporelle d'imagerie satellite, analyse de signature spatiale. La méthode Bellingcat est un GEOINT en sources ouvertes pur.
 
-**Articulation.** L'un des sous-domaines les plus matures de l'OSINT contemporaine. Couvert en Partie VII (Ch.48-52). L'arrivée des agents IA spécialisés en géolocalisation (GeoSpy, GeoSeer) en 2025-2026 transforme la pratique.
+**Articulation.** L'un des sous-domaines les plus matures de l'OSINT contemporaine. Couvert en Partie VII (Ch.48-52). L'arrivée des agents IA spécialisés en géolocalisation puis des grands modèles généralistes transforme la pratique.
 
 ## 3.6 SOCMINT — Social Media Intelligence
 

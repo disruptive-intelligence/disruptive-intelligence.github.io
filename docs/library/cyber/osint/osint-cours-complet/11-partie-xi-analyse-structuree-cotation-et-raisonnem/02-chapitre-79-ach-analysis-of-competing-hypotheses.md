@@ -15,7 +15,7 @@ L'**ACH** (Analysis of Competing Hypotheses) a été développée par **Richards
 
 **Idée centrale.** L'esprit humain cherche naturellement à **confirmer** une hypothèse plutôt qu'à la **réfuter** (biais de confirmation). L'ACH inverse cette tendance : on cherche à **infirmer** les hypothèses.
 
-**Méthode.** Lister hypothèses concurrentes, lister évidences, marquer pour chaque évidence si elle est compatible / incompatible / neutre avec chaque hypothèse. **L'hypothèse la moins infirmée** est retenue, pas l'hypothèse la plus confirmée.
+**Méthode.** Lister hypothèses concurrentes, lister évidences, marquer pour chaque élément s'il est compatible, incompatible ou neutre avec chaque hypothèse. **L'hypothèse la moins infirmée** est retenue, pas l'hypothèse la plus confirmée.
 
 ## 79.2 Étapes ACH
 
@@ -33,9 +33,13 @@ L'**ACH** (Analysis of Competing Hypotheses) a été développée par **Richards
 
 **Étape 5.** Refine. Identifier évidences les plus discriminantes.
 
+**Le test qui compte : le pouvoir discriminant.** Un élément compatible avec **toutes** les hypothèses ne sert à rien, même s'il est spectaculaire. Demandez-vous pour chaque ligne : « si l'hypothèse était fausse, verrais-je quand même cet élément ? » Si oui, retirez-le de votre conclusion.
+
 **Étape 6.** Sélectionner l'hypothèse **la moins infirmée**.
 
 **Étape 7.** Identifier les évidences qui pourraient changer la conclusion.
+
+**Test de sensibilité.** Retirez l'élément le plus important et refaites la lecture. Si la conclusion tombe, elle repose sur une seule source : dites-le.
 
 **Étape 8.** Rapport et suivi.
 
@@ -45,28 +49,29 @@ L'**ACH** (Analysis of Competing Hypotheses) a été développée par **Richards
 
 **Hypothèses.**
 
-- H1 : Detient personnellement plusieurs sociétés offshore avec bénéfice personnel.
+- H1 : Détient personnellement ces sociétés et en tire bénéfice.
 - H2 : Administrateur nominee, contrôlé par tiers (vrai bénéficiaire ailleurs).
-- H3 : Aucun lien réel avec sociétés offshore non déclarées (soupçon infondé).
+- H3 : Aucun lien réel avec ces sociétés (homonyme, usurpation d'identité).
+- H4 : Détient ces sociétés pour un motif licite (activité de conseil déclarée, projet familial).
 
 **Évidences.**
 
-| Évidence | H1 | H2 | H3 |
-|---|---|---|---|
-| Admin déclaré Delta Consulting (Malte) | C | C | I |
-| Admin déclaré Verde Holdings (Chypre) | C | C | I |
-| Email personnel dans WHOIS de domaine perso 2017 | N | N | N |
-| Cyprus Confidential : flux TechnoVert → Delta → Verde | C | C | I |
-| Patrimoine immobilier incohérent avec revenus | C | C | I |
-| Aucun déclaration française des entités offshore | C | C | I |
-| Pas de partenaire offshore identifié (autre UBO suggéré) | C | I | C |
-| Activité offshore réelle pour bénéfice perso | (à vérifier) | (à vérifier) | (à vérifier) |
+| Élément | H1 | H2 | H3 | H4 |
+|---|---|---|---|---|
+| Administrateur déclaré de Delta Consulting (Malte) | C | C | I | C |
+| Administrateur déclaré de Verde Holdings (Chypre) | C | C | I | C |
+| Email personnel dans le WHOIS d'un domaine de 2017 | N | N | N | N |
+| Fuite publiée : flux Delta → Verde | C | C | I | C |
+| Patrimoine visible supérieur à l'épargne estimée | C | N | N | N |
+| Second administrateur au profil de prête-nom (Verde) | C | C | N | I |
+| Aucun autre bénéficiaire identifié | C | I | N | C |
+| Activité de conseil publique et vérifiable de Delta : aucune | C | C | N | I |
 
-**Analyse.** H3 est **multiplement incompatible** → réfutée. H1 et H2 restent ouvertes. **H1 mieux soutenue** par absence de partenaire offshore identifiable (qui serait attendu si H2). Mais H2 reste possible avec partenaires bien dissimulés.
+**Analyse.** Lisez la matrice par ses **I**. H3 est contredite par des registres officiels : elle tombe. H2 et H4 ont chacune des éléments contre elles, mais fragiles : une absence d'information (« aucun autre bénéficiaire identifié ») n'est pas une preuve d'absence. H1 est la moins contredite.
 
-**Conclusion préliminaire.** « Faisceau d'indices convergents vers une **détention personnelle effective** par Delaunay de structures offshore non déclarées (H1 fortement soutenue, H2 résiduellement possible, H3 réfutée). »
+**Conclusion préliminaire.** « Il est très probable que Marc Delaunay contrôle personnellement Delta Consulting et Verde Holdings. L'hypothèse d'un tiers dissimulé et celle d'une activité licite ne sont pas exclues. Le caractère non déclaré de ces structures n'est **pas vérifiable** en source ouverte. »
 
-**Niveau de confiance.** **Élevé** sur l'existence de structures offshore liées à Delaunay (H3 réfuté). **Probable** sur la nature « bénéfice personnel direct » (H1 vs H2).
+**Confiance dans cette analyse : modérée.** Les registres sont solides, mais les informations décisives (bénéficiaires effectifs, contrats, déclarations) sont hors d'accès. Probabilité et confiance sont deux choses distinctes (Ch.85).
 
 ## 79.4 Avantages ACH
 
@@ -78,9 +83,11 @@ L'**ACH** (Analysis of Competing Hypotheses) a été développée par **Richards
 
 **Identification points faibles.** Met en évidence ce qui reste à investiguer.
 
-## 79.5 Limites ACH
+## 79.5 Limites de l'ACH
 
-**Incompletes.** Toujours possible qu'une hypothèse non listée soit la vraie.
+**Efficacité discutée.** Les études contrôlées ne montrent pas de gain net de justesse : dans une expérience menée avec des analystes du renseignement, l'ACH n'a pas clairement réduit le biais de confirmation, et a parfois rendu les jugements moins cohérents.[^achdhami] Son intérêt le mieux établi est de **rendre le raisonnement visible** et discutable par un tiers.
+
+**Incomplétude.** Toujours possible qu'une hypothèse non listée soit la vraie.
 
 **Subjectivité.** L'attribution C/I/N reste un jugement.
 
@@ -88,7 +95,7 @@ L'**ACH** (Analysis of Competing Hypotheses) a été développée par **Richards
 
 ## 79.6 Variantes
 
-**ACH-CD** (ACH with Cluster Deception). Intègre possibilité que sources soient manipulées.
+**ACH-CD** (*Counter-Deception*). Pour chaque élément, on ajoute la question : « qui aurait pu le fabriquer pour que je le trouve ? »
 
 **SATs** (Structured Analytic Techniques, IC US). Catalogue de techniques dont ACH.
 
@@ -98,7 +105,7 @@ L'**ACH** (Analysis of Competing Hypotheses) a été développée par **Richards
 
 **Hand-rolled.** Tableau Excel / Markdown / Obsidian.
 
-**ACH software.** Palo Alto Research Center (PARC), CIA legacy.
+**Logiciel dédié.** PARC ACH, ancien mais encore téléchargeable. Un tableur suffit.
 
 **Pour OSINT pratique.** Tableau structuré dans vault d'enquête.
 
@@ -129,12 +136,15 @@ L'ACH est **l'outil méthodologique central** pour analyse OSINT mature. Tout an
 > **MIRAGE — Épisode 19 : Hypothèses concurrentes**
 >
 > L'analyste construit la matrice ACH pour les 5 IR principales. Conclusion :
-> - IR1 (offshores) : H1 fortement soutenue, H2 résiduelle, H3 réfutée.
-> - IR2 (flux) : flux TechnoVert→Delta confirmés (Cyprus Confidential + BODACC indices). H1 fortement.
-> - IR3 (patrimoine incohérent) : incohérence visible. Hypothèse alternative (héritage, mariage favorable) à investiguer.
+>
+> - IR1 (offshores) : H1 la moins contredite, H2 et H4 ouvertes, H3 écartée.
+> - IR2 (flux) : le flux Delta → Verde est documenté (B2). Le flux TechnoVert → Delta est supposé : seuls les comptes de TechnoVert ou une réquisition le confirmeraient.
+> - IR3 (patrimoine incohérent) : incohérence visible. Hypothèse alternative (héritage, emprunt, revenus du conjoint) à investiguer.
 > - IR4 (désinfo coordonnée) : H1 (campagne coordonnée existe) fortement soutenue (cohérence technique et temporelle).
-> - IR5 (contenus IA) : H1 (deepfakes et fausses photos fabriqués) fortement soutenue (analyses techniques convergentes).
+> - IR5 (contenus IA) : H1 (deepfakes et fausses photos fabriqués) fortement soutenue (originaux retrouvés).
 >
 > Le rapport inclura les matrices ACH résumées en annexe.
+
+[^achdhami]: Dhami, Belton et Mandel, [The "analysis of competing hypotheses" in intelligence analysis](https://doi.org/10.1002/acp.3550), *Applied Cognitive Psychology*, 2019.
 
 -----
