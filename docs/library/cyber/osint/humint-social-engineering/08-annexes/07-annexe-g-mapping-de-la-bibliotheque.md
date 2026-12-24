@@ -24,4 +24,4 @@ up:
 ---
 
 *Fin du cours — HUMINT et Social Engineering — Élicitation, manipulation et contre-ingénierie sociale*
-*Version 2025-2026*
+*Version de décembre 2026*

@@ -15,7 +15,7 @@ La reconnaissance physique complète la reconnaissance OSINT et fournit les info
 
 **Le périmètre.** Identifier toutes les entrées (accueil principal, livraisons, parking souterrain, accès technique, sortie de secours), leur niveau de contrôle (gardien, badge, interphone, portique, tourniquet), et les zones de transition (fumoir, parking, accès cantine externe). Les sorties de secours, souvent équipées d'alarme mais pas toujours surveillées, sont des points d'intérêt fréquents pour les red teamers.
 
-**Les systèmes de contrôle d'accès.** Observer le type de lecteur (RFID basse fréquence 125 kHz — HID ProxCard, facile à cloner ; RFID haute fréquence 13.56 MHz — MIFARE, iCLASS, plus résistant ; NFC mobile), la présence de biométrie (empreintes, iris — rare en entreprise standard), les sas anti-piggyback (tourniquets, portiques à verrouillage unitaire). Les caméras : identifier leur emplacement, leur angle de couverture, la présence de zones d'ombre, et déterminer si elles sont en monitoring live (opérateur présent) ou en enregistrement passif (consultation a posteriori uniquement).
+**Les systèmes de contrôle d'accès.** Observer le modèle de lecteur (basse fréquence 125 kHz, haute fréquence 13,56 MHz, mobile ; la solidité dépend de la puce et des clés, voir 13.4), la présence de biométrie (empreintes, iris — rare en entreprise standard), les sas anti-piggyback (tourniquets, portiques à verrouillage unitaire). Les caméras : identifier leur emplacement, leur angle de couverture, la présence de zones d'ombre, et déterminer si elles sont en monitoring live (opérateur présent) ou en enregistrement passif (consultation a posteriori uniquement).
 
 **Les horaires et les flux.** Les heures d'arrivée (8h-9h30 — flux maximum, contrôles relâchés) et de départ (17h-18h30), les pauses (12h-14h — mouvements entre bâtiments, accès cantine), les livraisons (généralement matin, accès souvent moins contrôlé). Le créneau idéal pour une intrusion physique est souvent 10h-11h ou 14h-15h : assez de monde dans les locaux pour ne pas être remarqué, mais assez calme pour éviter les flux où un inconnu serait plus visible.
 
@@ -33,19 +33,24 @@ Au-delà de l'infrastructure physique, le red teamer observe les comportements d
 
 ## 12.3 Le dumpster diving
 
-La fouille des poubelles (dumpster diving) reste une technique de reconnaissance basique mais efficace. Les poubelles extérieures (sur le trottoir ou dans la zone de collecte) ne sont généralement pas protégées juridiquement (la jurisprudence varie selon les pays — en France, la fouille de poubelles sur la voie publique n'est pas constitutive d'une infraction ; en revanche, pénétrer dans une propriété privée pour accéder aux poubelles constitue une violation de domicile).
+La fouille des poubelles (dumpster diving) reste une technique de reconnaissance basique mais efficace. Son cadre en France :
+
+- **Sac déposé sur la voie publique** : l'objet est en principe considéré comme abandonné, donc pas de vol.
+- **Contenu encore protégé** : la Cour de cassation a jugé en 2022 qu'un sac poubelle peut relever de la vie privée. Prendre et exploiter des documents nominatifs pose aussi une question de RGPD.
+- **Arrêté municipal** : certaines communes interdisent la fouille, sous peine d'amende.
+- **Bennes dans l'enceinte de l'entreprise** : l'accès n'est pas libre. Il faut que la lettre de mission le prévoie, et l'accord du syndic ou du bailleur si le local est partagé.[^poubelles]
 
 Les trouvailles typiques incluent : documents imprimés non déchiquetés (organigrammes, listes de diffusion, procès-verbaux de réunion, rapports intermédiaires), badges expirés (qui peuvent servir de modèle pour la fabrication d'un faux badge visuellement crédible), post-its avec des mots de passe ou des codes, matériel informatique mis au rebut (disques durs non effacés, clés USB, téléphones), et emballages de matériel révélant les technologies utilisées (cartons de serveurs, de switches, d'équipements de sécurité).
 
-**Défense** : politique de destruction documentaire (déchiqueteuse cross-cut minimum — les déchiqueteuses en bandes sont reconstructibles), bennes fermées et cadenassées, sensibilisation au risque des documents jetés sans précaution.
+**Défense** : politique de destruction documentaire (norme DIN 66399 : niveau P-4 ou plus pour le confidentiel, les coupes en bandes P-1 et P-2 se reconstituent), effacement ou destruction des supports numériques avec attestation, bennes fermées et cadenassées, sensibilisation au risque des documents jetés sans précaution.
 
 ## 12.4 Le matériel du red teamer
 
-La préparation matérielle est critique pour la crédibilité du pretexte et le succès de l'opération.
+La préparation matérielle est critique pour la crédibilité du prétexte et le succès de l'opération.
 
-**La tenue.** Adaptée au pretexte : costume et cravate pour un « auditeur » ou un « consultant », polo logotypé et jean pour un « technicien IT », bleu de travail et gilet haute visibilité pour un « prestataire de maintenance ». Le gilet haute visibilité est l'un des outils les plus puissants du social engineering physique : il confère une légitimité quasi automatique et réduit les questions.
+**La tenue.** Adaptée au prétexte : costume et cravate pour un « auditeur » ou un « consultant », polo logotypé et jean pour un « technicien IT », bleu de travail et gilet haute visibilité pour un « prestataire de maintenance ». Le gilet haute visibilité est l'un des outils les plus puissants du social engineering physique : il confère une légitimité quasi automatique et réduit les questions.
 
-**Le faux badge.** Les badges d'entreprise sont rarement vérifiés visuellement en détail au-delà de la couleur et de la présence d'un logo. Un badge imprimé sur un support similaire (même taille, même orientation, couleur cohérente, logo de l'entreprise récupéré en OSINT) suffit dans la majorité des cas pour l'examen visuel. Le badge ne passera pas un contrôle RFID si la technologie n'est pas clonée (Ch.27), mais dans les environnements où le badge est présenté visuellement (à un gardien) plutôt qu'électroniquement (sur un lecteur), la version imprimée est suffisante.
+**Le faux badge.** Les badges d'entreprise sont rarement vérifiés visuellement en détail au-delà de la couleur et de la présence d'un logo. Un badge imprimé sur un support similaire (même taille, même orientation, couleur cohérente, logo de l'entreprise récupéré en OSINT) passe souvent l'examen visuel. Le modèle exact du badge et son usage doivent être autorisés par écrit : c'est un faux si l'on sort du cadre prévu. Le badge ne passera pas un contrôle RFID si la technologie n'est pas clonée (Ch.27), mais dans les environnements où le badge est présenté visuellement (à un gardien) plutôt qu'électroniquement (sur un lecteur), la version imprimée est suffisante.
 
 **Le clipboard.** Le « bouclier social » par excellence. Une personne qui se déplace dans des locaux avec un clipboard (ou un ordinateur portable et une mine concentrée) n'est presque jamais questionnée. Le clipboard projette l'image de quelqu'un en mission, qui a quelque chose à faire et qui sait où il va.
 
@@ -53,8 +58,10 @@ La préparation matérielle est critique pour la crédibilité du pretexte et le
 
 ## 12.5 Le plan d'intrusion
 
-Le plan d'intrusion est un document opérationnel qui couvre : les objectifs (accès à une zone spécifique, connexion d'un implant réseau, accès à un poste de travail, vol simulé d'un document classifié), le timing (jour, heure, durée maximale de présence), les pretextes (principal + au moins un pretexte de secours en cas d'échec du premier), le matériel nécessaire, le plan d'exfiltration (comment quitter les lieux proprement), et le protocole d'urgence.
+Le plan d'intrusion est un document opérationnel qui couvre : les objectifs (accès à une zone spécifique, connexion d'un implant réseau, accès à un poste de travail, photographie d'un document témoin déposé par le commanditaire ; jamais un document classifié, dont la détention est un délit même pendant un test), le timing (jour, heure, durée maximale de présence), les prétextes (principal + au moins un prétexte de secours en cas d'échec du premier), le matériel nécessaire, le plan d'exfiltration (comment quitter les lieux proprement), et le protocole d'urgence.
 
-Le **protocole d'urgence** est indispensable. Si le red teamer est intercepté, confronté ou arrêté par la sécurité, il doit pouvoir s'identifier immédiatement comme testeur autorisé. Le « safe word » est un mot ou une phrase convenu avec le commanditaire qui, prononcé au téléphone avec le contact de référence, confirme instantanément la légitimité de la mission. Le contact de référence (RSSI, DG, ou personne désignée) doit être joignable 24/7 pendant la durée du test.
+Le **protocole d'urgence** est indispensable. Si le red teamer est intercepté, confronté ou arrêté par la sécurité, il doit pouvoir s'identifier immédiatement comme testeur autorisé. Le « safe word » est un mot convenu avec le commanditaire, qui permet au contact de référence de confirmer la mission au téléphone. Il ne vaut rien face à la police ou à un vigile qui n'a jamais entendu parler du test : il faut une lettre papier, une pièce d'identité et un numéro vérifiable. Le contact de référence (RSSI, DG, ou personne désignée) doit être joignable 24/7 pendant la durée du test.
+
+[^poubelles]: Squire Patton Boggs, [Faire les poubelles, est-il voler ?](https://larevue.squirepattonboggs.com/faire-les-poubelles-est-il-voler_a2821.html) (Crim., 15 décembre 2015) ; Le Monde du droit, [Sac poubelle et vie privée](https://www.lemondedudroit.fr/judiciaire/326-droit-penal/81848-sac-poubelle-et-vie-privee.html) (Crim., 6 avril 2022) ; [CE, 15 novembre 2017, n° 403275](https://www.conseil-etat.fr/fr/arianeweb/CE/analyse/2017-11-15/403275).
 
 ---

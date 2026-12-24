@@ -13,17 +13,17 @@ up:
 
 Les groupes APT (Advanced Persistent Threat) utilisent le social engineering comme vecteur d'accès initial avec un niveau de sophistication et de patience sans commune mesure avec la cybercriminalité opportuniste.
 
-**Le spear-phishing sur mesure.** APT28 (Fancy Bear / GRU russe) est connu pour ses campagnes de spear-phishing ciblant les institutions gouvernementales, les organisations militaires et les médias, avec des leurres construits à partir d'une reconnaissance approfondie du contexte politique et institutionnel de la cible. APT35 (Charming Kitten / MOIS iranien) cible les chercheurs, les diplomates et les journalistes spécialisés Moyen-Orient avec des approches par email se faisant passer pour des pairs académiques ou des organisateurs de conférences.
+**Le spear-phishing sur mesure.** APT28 (Fancy Bear / GRU russe) est connu pour ses campagnes de spear-phishing ciblant les institutions gouvernementales, les organisations militaires et les médias, avec des leurres construits à partir d'une reconnaissance approfondie du contexte politique et institutionnel de la cible. APT42 (Charming Kitten, souvent confondu avec APT35), rattaché par les chercheurs au renseignement des Gardiens de la révolution iraniens (IRGC) et non au ministère du renseignement (MOIS), cible les chercheurs, les diplomates et les journalistes spécialisés Moyen-Orient avec des approches par email se faisant passer pour des pairs académiques ou des organisateurs de conférences.[^apt42]
 
-**Les faux profils professionnels.** Le groupe Lazarus (DPRK / Corée du Nord) a industrialisé l'utilisation de faux profils LinkedIn dans son opération « Dream Job » : des recruteurs fictifs de grandes entreprises technologiques (Google, Meta, défense) contactent des développeurs et des ingénieurs pour leur proposer des opportunités d'emploi fictives. La conversation se déplace vers WhatsApp ou email, et le candidat reçoit un « test technique » ou un « document de description de poste » qui est en réalité un malware. Cette technique est redoutablement efficace parce qu'elle exploite un comportement professionnel normal (répondre à un recruteur) et que le pretexte (offre d'emploi attractive) est un puissant levier motivationnel.
+**Les faux profils professionnels.** Le groupe Lazarus (DPRK / Corée du Nord) a industrialisé l'utilisation de faux profils LinkedIn dans son opération « Dream Job » : des recruteurs fictifs de grandes entreprises technologiques (Google, Meta, défense) contactent des développeurs et des ingénieurs pour leur proposer des opportunités d'emploi fictives. La conversation se déplace vers WhatsApp ou email, et le candidat reçoit un « test technique » ou un « document de description de poste » qui est en réalité un malware. Cette technique est redoutablement efficace parce qu'elle exploite un comportement professionnel normal (répondre à un recruteur) et que le prétexte (offre d'emploi attractive) est un puissant levier motivationnel.
 
-**L'impersonation de journalistes et chercheurs.** APT35 se fait régulièrement passer pour des journalistes de médias crédibles (Wall Street Journal, CNN) ou des chercheurs d'universités prestigieuses pour approcher des cibles. L'approche initiale est une demande d'interview ou une invitation à contribuer à une publication — activités normales et flatteuses pour la cible. La conversation s'étend sur des jours ou des semaines avant l'envoi du payload.
+**L'impersonation de journalistes et chercheurs.** APT42 se fait régulièrement passer pour des journalistes de médias crédibles (Wall Street Journal, CNN) ou des chercheurs d'universités prestigieuses pour approcher des cibles. L'approche initiale est une demande d'interview ou une invitation à contribuer à une publication — activités normales et flatteuses pour la cible. La conversation s'étend sur des jours ou des semaines avant l'envoi du payload.
 
 ## 17.2 Le social engineering de longue durée
 
 La patience est la signature des opérations APT de social engineering. Là où le cybercriminel opportuniste veut des résultats en heures, l'acteur APT investit des semaines ou des mois dans la construction d'une relation de confiance.
 
-Le modèle APT35 est illustratif : le faux journaliste contacte sa cible, échange des emails polis sur plusieurs semaines, partage des articles intéressants (vrais articles, pas de malware — la phase de cultivation ne contient aucun élément malveillant), demande un premier entretien téléphonique (élicitation — collecte d'information sur les projets, les contacts, l'environnement de travail), puis finalement propose l'envoi d'un « document de travail » ou d'un « lien vers la plateforme d'interview » qui est le véritable vecteur d'attaque.
+Le modèle APT42 est illustratif : le faux journaliste contacte sa cible, échange des emails polis sur plusieurs semaines, partage des articles intéressants (vrais articles, pas de malware — la phase de cultivation ne contient aucun élément malveillant), demande un premier entretien téléphonique (élicitation — collecte d'information sur les projets, les contacts, l'environnement de travail), puis finalement propose l'envoi d'un « document de travail » ou d'un « lien vers la plateforme d'interview » qui est le véritable vecteur d'attaque.
 
 Cette approche contourne les défenses techniques (le premier email n'est pas malveillant, donc il passe les filtres) et psychologiques (la relation de confiance est établie avant la demande risquée). Elle est également très difficile à détecter par les équipes de sécurité : les emails sont légitimes dans leur contenu, la relation est construite progressivement, et la cible ne signale pas un échange professionnel qui lui semble normal.
 
@@ -31,7 +31,14 @@ Cette approche contourne les défenses techniques (le premier email n'est pas ma
 
 Le ciblage des prestataires et des partenaires est une technique APT en expansion. Plutôt que d'attaquer directement une cible hautement sécurisée (entreprise de défense, agence gouvernementale), l'attaquant cible un maillon faible de la chaîne humaine : le prestataire IT (qui a accès VPN aux systèmes de la cible), le fournisseur de services cloud (qui gère les environnements de production), le cabinet de conseil (qui a accès à des documents confidentiels), ou l'assistant personnel d'un dirigeant (qui a accès à l'agenda, aux emails, aux contacts).
 
-Les cas de DPRK IT workers représentent une évolution radicale : des agents nord-coréens utilisent des identités fictives complètes (CV fabriqués, profils LinkedIn artificiels, photos deepfake) pour se faire embaucher comme développeurs freelances dans des entreprises technologiques occidentales. Une fois en poste, ils ont un accès légitime aux systèmes internes et au code source. Le rapport Unit 42 2025 documente la construction d'identités synthétiques multi-couches incluant faux CV et profils sociaux pour soutenir ces infiltrations.
+**Les informaticiens nord-coréens.** Des travailleurs de Corée du Nord se font embaucher à distance sous une fausse identité, avec CV fabriqué, photo retouchée ou générée, et parfois un visage truqué en entretien.
+
+- **But premier** : le salaire, reversé au régime. S'y ajoutent le vol de code et, une fois démasqués, le chantage.
+- **Relais locaux** : des complices reçoivent les ordinateurs d'entreprise et les gardent allumés dans des « fermes » pour que la connexion paraisse locale. Le FBI en avait repéré plus de 40 en octobre 2026.
+- **Déplacement vers l'Europe** : la pression américaine les pousse vers d'autres pays. L'Union européenne et onze autres pays ont pris des sanctions en octobre 2026.[^rpdc]
+- **Poids réel** : ils expliquent l'essentiel des dossiers de « menace interne » traités par Mandiant en 2025 (6 % des enquêtes).[^mtrends-3]
+
+Les vérifications à l'embauche sont détaillées en 10.3.
 
 ## 17.4 L'insider recruitment par les services de renseignement
 
@@ -41,12 +48,24 @@ Les phases sont identifiables : repérage (identification d'individus ayant acc�
 
 Les signaux d'alerte pour l'employeur incluent : un employé qui développe des contacts inhabituels avec des interlocuteurs étrangers non identifiés, des changements de comportement (accès à des documents hors de son périmètre, horaires de travail inhabituels, utilisation de dispositifs de stockage personnels), et des signes de vie au-dessus de ses moyens. Les dispositifs de détection et de signalement sont traités au Ch.22 et Ch.24.
 
+**Le recrutement criminel d'internes.** Il ne concerne plus seulement les services de renseignement. Des groupes d'extorsion cherchent ouvertement, sur Telegram ou par message direct, des salariés prêts à vendre un accès, à exécuter un fichier ou à réinitialiser un compte, contre une somme fixe ou une part de la rançon.[^internes] Opérateurs télécoms, support externalisé et banques sont les premiers visés. Rendre le signalement facile et sans risque pour le salarié approché compte autant que la surveillance technique.
+
 ## 17.5 Cas documentés
 
-**Lazarus « Dream Job » (2020-2025).** Ciblage systématique d'ingénieurs et développeurs dans les secteurs défense, aérospatial et crypto-monnaie via de faux recruteurs LinkedIn. Des centaines de victimes dans le monde. L'opération a évolué : en 2023-2025, les faux recruteurs utilisent des deepfakes vidéo en entretien d'embauche.
+**Lazarus, « Dream Job » (depuis 2020).** Ciblage d'ingénieurs et de développeurs de la défense, de l'aérospatial et des cryptomonnaies par de faux recruteurs. Le piège a évolué : document de poste piégé au début, puis exercice de code à exécuter, et aujourd'hui faux entretien vidéo où une « panne de caméra » se règle en collant une commande (ClickFix, Ch.6).
 
-**DPRK IT Workers (2022-2025).** Des milliers de travailleurs nord-coréens opérant sous des identités fictives sont employés comme freelances dans des entreprises américaines et européennes. Revenu estimé : des centaines de millions de dollars reversés au régime nord-coréen.
+**Informaticiens nord-coréens (depuis 2018 au moins).** Des milliers de personnes employées sous de fausses identités, d'abord aux États-Unis, de plus en plus en Europe, y compris dans des entreprises liées à la défense et au secteur public. Revenus estimés à plusieurs centaines de millions de dollars par an.
 
-**APT35 — Faux journalistes (2019-2025).** Campagnes récurrentes ciblant des chercheurs, diplomates et journalistes spécialisés. Pretextes d'interview et de collaboration académique. Durée de cultivation : 2 à 8 semaines avant l'envoi du payload.
+**APT42, faux journalistes et faux chercheurs (depuis 2019).** Approches par email et WhatsApp, rédigées avec l'aide de l'IA, sans lien au début. En 2025, Check Point a compté plus de 130 domaines, un ou deux par personne visée.[^apt42]
+
+**Dirigeants et militaires sur Signal (2025-2026).** Faux support et QR codes de liaison pour lire les conversations sans casser le chiffrement (8.2).
+
+**Repère ATT&CK.** Depuis la version 19 (avril 2026), l'ingénierie sociale a sa propre technique, T1684, avec l'usurpation d'identité (T1684.001, qui remplace T1656) et la falsification d'expéditeur (T1684.002). L'hameçonnage reste en T1566, l'appel vocal en T1566.004 et la commande copiée-collée en T1204.004.[^attack]
+
+[^apt42]: KELA, [Iran's APTs and the US enterprise in 2026: APT42](https://www.kelacyber.com/blog/irans-apts-and-the-us-enterprise-in-2026-apt42/), juillet 2026 ; Check Point, [Educated Manticore Reemerges](https://blog.checkpoint.com/security/educated-manticore-reemerges-iranian-spear-phishing-campaign-targeting-high-profile-figures/), juin 2025.
+[^rpdc]: Help Net Security, [North Korean IT workers, laptop farms and arrests](https://www.helpnetsecurity.com/2026/10/14/north-korean-it-workers-laptop-farms-arrests/), octobre 2026 ; CSIS, [Responding to the evolution and global expansion of the DPRK IT worker threat](https://www.csis.org/analysis/responding-evolution-and-global-expansion-dprk-it-worker-threat).
+[^mtrends-3]: Mandiant, [M-Trends 2026](https://cloud.google.com/security/resources/m-trends), rapport sur les enquêtes de 2025.
+[^internes]: NCC Group, [Monthly Threat Pulse, December 2025](https://nccgroup.com/newsroom/ncc-group-monthly-threat-pulse-review-of-december-2025/).
+[^attack]: MITRE ATT&CK, [T1684, Social Engineering](https://attack.mitre.org/techniques/T1684/001) (version 19, avril 2026).
 
 ---

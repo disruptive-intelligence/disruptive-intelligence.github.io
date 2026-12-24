@@ -25,13 +25,25 @@ La détection d'une élicitation en cours est difficile précisément parce que 
 
 ## 22.2 Les techniques de contre-élicitation
 
-**Le pont.** Répondre à une question par une question. « Et vous, dans quel domaine travaillez-vous exactement ? » Le pont renverse la dynamique de l'élicitation et permet d'évaluer l'interlocuteur.
+**Le pont.** Répondre à une question par une question. « Et vous, dans quel domaine travaillez-vous exactement ? » Cette relance renverse la dynamique de l'élicitation et permet d'évaluer l'interlocuteur.
 
 **La déviation.** Changer de sujet naturellement. « C'est intéressant. Au fait, vous avez vu la keynote de ce matin ? » La déviation n'éveille pas de soupçon si elle est exécutée avec fluidité.
 
-**La réponse vague.** Donner l'impression de répondre sans rien dire d'exploitable. « On travaille sur des sujets similaires à ce qui se fait dans le secteur, avec les contraintes que vous pouvez imaginer. » La cible a l'impression d'avoir répondu, l'éliciteur n'a rien obtenu de spécifique.
+**La réponse vague.** Donner l'impression de répondre sans rien dire d'exploitable. « On travaille sur des sujets similaires à ce qui se fait dans le secteur, avec les contraintes que vous pouvez imaginer. » La conversation reste courtoise, et l'éliciteur n'a rien obtenu de spécifique.
 
-**Le signalement discret.** Si l'interlocuteur est identifié comme une menace potentielle (signaux forts d'élicitation, profil incohérent, insistance), le signalement doit être fait au retour : briefing au RSSI ou au responsable sécurité, avec autant de détails que possible (nom, entreprise, carte de visite, sujets abordés, questions posées).
+**Les autres réponses conseillées par le FBI**[^fbielic-2] : renvoyer vers une source publique (« tout est sur notre site »), demander « pourquoi cette question ? », dire que l'on ne sait pas, ou qu'il faut l'accord du service sécurité, ou simplement que l'on ne peut pas en parler. Un refus poli est normal dans un milieu professionnel, et l'interlocuteur honnête ne s'en offusque pas.
+
+**Ne pas corriger.** Le réflexe le plus difficile : laisser passer une affirmation fausse sur son entreprise, sans confirmer ni rectifier.
+
+**Le signalement discret.** Si l'interlocuteur est identifié comme une menace potentielle (signaux forts d'élicitation, profil incohérent, insistance), le signalement doit être fait au retour : briefing au RSSI ou au responsable sécurité, avec autant de détails que possible (nom, entreprise, carte de visite, sujets abordés, questions posées, et ce que l'interlocuteur semblait déjà savoir).
+
+**Sur un réseau professionnel**, les conseils de la DGSI :[^dgsi116-2]
+
+- vérifier l'ancienneté du profil, ses relations, la cohérence du parcours, et l'image par recherche inversée ;
+- contrôler auprès de l'employeur annoncé, ou dans l'annuaire interne pour un « collègue » ;
+- n'ouvrir aucun fichier tant que l'identité n'est pas confirmée ;
+- **ignorer** une invitation douteuse plutôt que la refuser : cela empêche une nouvelle demande depuis le même profil ;
+- signaler au responsable sûreté, qui pourra alerter les autres salariés visés, et à securite-economique@interieur.gouv.fr si le secteur est sensible.
 
 ## 22.3 Protection en salon et en conférence
 
@@ -39,10 +51,23 @@ La protection des informations en contexte de salon professionnel repose sur un 
 
 ## 22.4 Protection en voyage professionnel
 
-Certains pays présentent des risques d'ingérence particulièrement élevés. Sans nommer de pays spécifiques (les listes évoluent et sont publiées par les services compétents — DGSI, ANSSI, services homologues), les risques incluent : la surveillance des communications (chambres d'hôtel, réseaux WiFi), les approches physiques (contacts « spontanés » dans les hôtels, les bars, les événements), et le ciblage des dispositifs numériques (inspection aux frontières, clonage de téléphone). Les règles de protection incluent : ne jamais laisser de dispositifs sans surveillance, utiliser un téléphone dédié (sans données sensibles), chiffrer les communications, ne pas discuter de sujets sensibles en public, et signaler toute approche suspecte au retour.
+Le risque dépend du pays, mais aussi du poste occupé. La liste des destinations sensibles évolue : la demander au service sûreté avant chaque départ. La DGSI a décrit en février 2026 des cas récents :[^dgsi118-2]
+
+- À l'aéroport, un chercheur doit laisser son **téléphone déverrouillé** hors de la pièce où on l'interroge. À son retour, la double authentification est désactivée, des appareils Bluetooth inconnus sont associés et un téléphone inconnu est relié à l'une de ses messageries.
+- Un dirigeant de start-up voit sa chambre et ses valises fouillées et son téléphone manipulé lors d'une soirée. Rien n'est perdu : prévenu avant le départ, il voyageait avec un téléphone vierge et sans document.
+
+**Avant :** matériel dédié, données limitées au strict nécessaire, sauvegarde, messageries personnelles absentes de l'appareil.
+
+**Pendant :** appareils avec soi (le coffre de l'hôtel n'est pas une protection), éteints aux contrôles et avant de les laisser, pas de sujet sensible en public ni de prêt de téléphone.
+
+**Au retour :** ne pas reconnecter l'appareil au réseau avant contrôle, changer les mots de passe utilisés, vérifier les appareils liés aux messageries et les facteurs d'authentification, raconter toute approche même anodine. Le cours OPSEC détaille le passage de frontière.
 
 ## 22.5 Protection des VIP et des cibles à haute valeur
 
-Les dirigeants, les responsables R&D, les cadres travaillant sur des programmes sensibles, et les personnels ayant des habilitations de sécurité nécessitent un dispositif de protection adapté sans être transformés en paranoïaques. Le dispositif inclut : une évaluation de la surface d'exposition personnelle (OSINT sur eux-mêmes — que trouverait un attaquant ?), des recommandations de sécurité des réseaux sociaux (paramètres de confidentialité, gestion du contenu professionnel et personnel), un protocole de communication sécurisé pour les sujets sensibles, et une sensibilisation spécifique aux techniques d'élicitation et de ciblage qui visent leur profil.
+Les dirigeants, les responsables R&D, les cadres travaillant sur des programmes sensibles, et les personnels ayant des habilitations de sécurité ont besoin d'un dispositif adapté et vivable. Le dispositif inclut : une évaluation de la surface d'exposition personnelle (OSINT sur eux-mêmes — que trouverait un attaquant ?), des recommandations de sécurité des réseaux sociaux (paramètres de confidentialité, gestion du contenu professionnel et personnel), un protocole de communication sécurisé pour les sujets sensibles, une sensibilisation aux techniques qui visent leur profil, et l'extension des protections à leur entourage : téléphone personnel, assistant, famille.
+
+[^fbielic-2]: FBI, [Elicitation Techniques](https://www.fbi.gov/file-repository/elicitation-brochure.pdf) ; [copie consultable](https://blog.cyberwar.nl/2015/06/fbi-web-page-on-elicitation-techniques-copied-from-fbi-gov/) de la page d'origine.
+[^dgsi116-2]: DGSI, [Flash ingérence n° 116, Approches malveillantes sur les réseaux sociaux professionnels](https://iccf.uca.fr/medias/fichier/flash-ingerence-116-3_1765188591816-pdf), novembre 2025.
+[^dgsi118-2]: DGSI, [Flash ingérence n° 118, Les séjours à l'étranger, propices aux manœuvres de captation étrangères](https://communication.centralelille.fr/wp-content/uploads/sites/8/Flash_118-sejours-a-letranger-et-captation.pdf), février 2026.
 
 ---

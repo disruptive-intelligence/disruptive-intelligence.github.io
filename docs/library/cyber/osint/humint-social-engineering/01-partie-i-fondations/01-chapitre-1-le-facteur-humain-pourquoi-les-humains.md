@@ -21,9 +21,17 @@ Cette constante ne signifie pas que la défense est impossible. Elle signifie qu
 
 Le social engineering n'est pas synonyme de phishing. Le phishing est un vecteur — le plus visible, le plus documenté, le plus mesuré — mais il ne représente qu'une fraction du spectre. Le social engineering est un corpus structuré de techniques qui couvre l'ensemble des interactions humaines exploitables : communication numérique (email, téléphone, messagerie), interaction physique (intrusion, tailgating, impersonation), relation interpersonnelle (élicitation, cultivation, recrutement).
 
-Les chiffres sont sans ambiguïté. Selon le Verizon Data Breach Investigations Report (DBIR), le facteur humain est impliqué dans environ 62 % des violations de données confirmées (édition 2026 ; 68 % dans l'édition 2024). Le rapport Unit 42 2025 de Palo Alto Networks confirme que plus d'un tiers des cas de réponse à incident traités au cours de l'année écoulée ont débuté par une tactique de social engineering — sans zero-day, sans malware sophistiqué, mais par l'exploitation de la confiance. Les pertes financières liées au seul BEC (Business Email Compromise) dépassent les 3 milliards de dollars en 2025 selon l'IC3/FBI, ce qui en fait la deuxième catégorie la plus coûteuse derrière la fraude à l'investissement (environ 8,6 milliards), loin devant les ransomwares en termes de pertes directes.
+Ce que disent les mesures disponibles :
 
-L'évolution de la menace est marquée par deux tendances convergentes. D'une part, l'industrialisation : les campagnes de phishing sont automatisées, les kits de phishing-as-a-service sont accessibles à des acteurs peu qualifiés, les techniques de contournement MFA (Evilginx, reverse proxy) se démocratisent. D'autre part, la sophistication ciblée : les groupes APT investissent des semaines dans la construction de relations de confiance avant l'envoi du premier payload, les deepfakes vocaux permettent des fraudes au président d'un réalisme inédit, et l'IA générative permet de produire des leurres personnalisés à l'échelle.
+- **Facteur humain** : présent dans 62 % des violations de données du DBIR 2026 (60 % un an plus tôt). La catégorie « Social Engineering » proprement dite n'en représente que 16 %, au troisième rang. Les deux chiffres ne mesurent pas la même chose : le premier compte aussi les erreurs et les identifiants volés.[^dbir]
+- **Canal** : 41 % des violations par ingénierie sociale passent par autre chose que l'email seul (téléphone, SMS, réseaux sociaux, messageries).[^dbir]
+- **Réponse à incident, Unit 42** : 36 % des dossiers traités entre mai 2024 et mai 2025 ont commencé par une tactique d'ingénierie sociale, dont plus d'un tiers sans phishing (appels au support, fausses alertes système, référencement piégé).[^unit42se]
+- **Réponse à incident, Mandiant** : en 2025, l'appel vocal devient le deuxième vecteur initial (11 %), derrière l'exploitation de failles (32 %) et loin devant l'email (6 %).[^mtrends]
+- **Pertes déclarées au FBI en 2025** : environ 3 milliards de dollars pour le BEC, deuxième poste derrière la fraude à l'investissement.[^ic3]
+
+> **Un chiffre à ne pas reprendre.** « 98 % des cyberattaques reposent sur l'ingénierie sociale » circule dans beaucoup de supports de formation, sans étude identifiable derrière. Les pourcentages ci-dessus varient du simple au quadruple parce que chaque source compte autre chose (violations, incidents, vecteur initial). Toujours citer la source, l'année et ce qui est compté.
+
+L'évolution de la menace est marquée par deux tendances convergentes. D'une part, l'industrialisation : les campagnes de phishing sont automatisées, les kits de phishing-as-a-service sont accessibles à des acteurs peu qualifiés, les techniques de contournement MFA (Evilginx, reverse proxy) se démocratisent. D'autre part, la sophistication ciblée : les groupes APT investissent des semaines dans la construction de relations de confiance avant l'envoi du premier payload, le clonage vocal sert déjà dans des fraudes au président, et l'IA générative produit des leurres personnalisés à l'échelle. Entre les deux s'est installée une troisième voie : des groupes criminels qui recrutent des appelants et téléphonent au support informatique ou directement aux salariés (Ch.7 et Ch.10).
 
 ## 1.3 Le spectre du social engineering : matrice de positionnement
 
@@ -47,11 +55,16 @@ la ligne entre test autorisé et manipulation
 
 Le social engineering opère dans un espace éthique et juridique sous tension permanente. Les mêmes techniques qui permettent à un red teamer de tester les défenses d'une organisation sont celles qu'utilise un attaquant réel pour compromettre cette même organisation. La différence ne réside pas dans la technique, mais dans le cadre.
 
-**Le cadre du test autorisé.** Un test de social engineering légitime repose sur quatre piliers indissociables. Premièrement, une autorisation écrite explicite signée par un représentant habilité de l'organisation (généralement le dirigeant ou le RSSI, avec validation juridique). Cette lettre de mission doit définir le scope (quels sites, quels employés, quels vecteurs sont autorisés), la durée, les objectifs et les limites. Deuxièmement, un scope clairement borné : les techniques autorisées sont listées, les lignes rouges sont explicites. Troisièmement, un protocole d'urgence : un « safe word » ou un contact de référence permettant au red teamer de s'identifier immédiatement s'il est intercepté ou si une situation dégénère. Quatrièmement, une clause de confidentialité des résultats individuels : les résultats du test évaluent les processus et la culture, pas les individus.
+**Le cadre du test autorisé.** Un test légitime repose sur quatre piliers :
+
+- **Une autorisation écrite** signée par une personne qui peut engager l'organisation : dirigeant ou titulaire d'une délégation. La signature du RSSI seul ne suffit que s'il a reçu cette délégation. Elle fixe les sites, les personnes, les vecteurs, la durée, les objectifs et les limites.
+- **Un périmètre borné** : techniques autorisées listées, lignes rouges explicites, et accord séparé des tiers concernés (bailleur, hébergeur, prestataire dont le nom sera utilisé).
+- **Un protocole d'urgence** : contact de référence joignable en permanence, moyen de vérifier la lettre de mission, conduite à tenir si la police intervient.
+- **La confidentialité des résultats individuels** : le test évalue les processus et la culture, pas les personnes.
 
 **Les limites absolues.** Même dans un cadre autorisé, certaines techniques sont proscrites. Le red teamer ne doit jamais exploiter des vulnérabilités personnelles réelles (problèmes de santé, difficultés financières, addictions, situations familiales). Il ne doit jamais recourir au chantage, à l'intimidation réelle, ni créer de détresse psychologique durable. Il ne doit jamais établir de relation intime ou affective avec une cible dans le cadre d'un test. Ces limites ne sont pas des recommandations : ce sont des lignes rouges non négociables qui distinguent le professionnel éthique du manipulateur.
 
-**Le cadre juridique.** En droit français, le social engineering malveillant relève de plusieurs infractions : escroquerie (art. 313-1 du Code pénal), usurpation d'identité (art. 226-4-1), accès frauduleux à un système de traitement automatisé de données (art. 323-1 et suivants), atteinte au secret des correspondances. Le RGPD encadre strictement le traitement des données personnelles collectées, y compris dans un contexte de test autorisé. Le droit du travail impose des limites sur la surveillance des employés et les sanctions disciplinaires pouvant résulter d'un test (le cadre juridique complet est détaillé au Ch.19 et à l'Annexe F).
+**Le cadre juridique.** En droit français, le social engineering malveillant relève de plusieurs infractions : escroquerie (art. 313-1 du Code pénal), usurpation d'identité (art. 226-4-1), accès frauduleux à un système de traitement automatisé de données (art. 323-1 et suivants), atteinte au secret des correspondances (art. 226-15), captation de paroles sans consentement (art. 226-1). Le RGPD encadre strictement le traitement des données personnelles collectées, y compris dans un contexte de test autorisé. Le droit du travail impose des limites sur la surveillance des employés et les sanctions disciplinaires pouvant résulter d'un test (le cadre juridique complet est détaillé au Ch.19 et à l'Annexe F).
 
 ## 1.5 Articulation avec la bibliothèque
 
@@ -63,7 +76,7 @@ Le cours *Intelligence économique* traite l'HUMINT d'entreprise légal : collec
 
 Le cours *APT* traite le social engineering comme vecteur d'accès initial dans les campagnes de menaces avancées. Le présent cours détaille les techniques elles-mêmes, leur construction et leur défense.
 
-Le cours *OSINT Mastery* fournit les méthodes de reconnaissance en sources ouvertes. Le présent cours montre comment cette reconnaissance alimente directement la crédibilité des pretextes de social engineering (voir Ch.5).
+Le cours *OSINT Mastery* fournit les méthodes de reconnaissance en sources ouvertes. Le présent cours montre comment cette reconnaissance alimente directement la crédibilité des prétextes de social engineering (voir Ch.5).
 
 ---
 
@@ -74,5 +87,10 @@ Le cours *OSINT Mastery* fournit les méthodes de reconnaissance en sources ouve
 > **Le mandat.** Helios vient de remporter un contrat de sous-traitance pour un programme de défense européen. Le comité de direction, alerté par les retours de la DGSI sur les risques d'ingérence économique dans le secteur aéronautique, décide de mandater un test d'intrusion physique et social engineering complet. La lettre de mission est signée par le DG (Marc Tessier) et la RSSI. Le scope couvre les trois sites, tous les employés (y compris le comité de direction), et toutes les techniques de social engineering sauf le chantage et l'exploitation de vulnérabilités personnelles (santé, finance, vie privée). Durée : 6 semaines. Budget : 45 000 € HT.
 >
 > Nathan constitue son équipe : lui-même (lead, élicitation, intrusion physique), Yasmine Berrada (phishing, vishing, OSINT) et Thomas Schaeffer (infrastructure technique, implants). Première étape : la reconnaissance.
+
+[^dbir]: Verizon, [2026 Data Breach Investigations Report](https://www.verizon.com/business/resources/reports/dbir/), sections « Social Engineering » et « Results and analysis », mai 2026.
+[^unit42se]: Palo Alto Networks, Unit 42, [2025 Global Incident Response Report: Social Engineering Edition](https://unit42.paloaltonetworks.com/2025-unit-42-global-incident-response-report-social-engineering-edition/), juillet 2025 (dossiers traités de mai 2024 à mai 2025).
+[^mtrends]: Mandiant, [M-Trends 2026](https://cloud.google.com/security/resources/m-trends), rapport sur les enquêtes de 2025.
+[^ic3]: FBI, IC3 : [synthèse de l'American Bankers Association](https://bankingjournal.aba.com/2026/04/fbi-cybercrime-losses-increased-26-in-2025/) et [The Register](https://www.theregister.com/2026/04/07/cybercrime_losses_reach_alltime_high/), avril 2026, sur le rapport annuel 2025.
 
 ---
