@@ -15,7 +15,7 @@ Commençons par la démonstration chiffrée, parce que l'argument théorique ne 
 
 **Le point de départ.** Un parc de taille intermédiaire produit, lors d'un premier scan authentifié complet, de l'ordre de plusieurs milliers de constats. Reprenons les chiffres du fil rouge : 4 312 constats, dont 1 176 de gravité supérieure ou égale à 7.
 
-**Le calcul de capacité.** Comptez vingt minutes par constat — qualification, recherche du correctif, planification, suivi, vérification. C'est une estimation basse pour un constat non trivial.
+**Le calcul de capacité.** Comptez vingt minutes par constat pour le seul triage : lire l'avis, vérifier que la machine est concernée, trouver le correctif, décider. C'est une estimation basse pour un constat non trivial.
 
 ```
 1 176 constats × 20 min            = 392 heures
@@ -75,7 +75,7 @@ Voici un arbre utilisable tel quel, à calibrer sur vos classes de service (§7.
    │          └─ NON ─→ ③ L'actif est-il de niveau 0 ou critique métier ?
    │                     ├─ OUI ─→ ███ TRAITER EN PRIORITÉ  (7 j)
    │                     └─ NON ─→ ██ TRAITER  (30 j)
-   └─ NON ─→ ④ Probabilité d'exploitation élevée OU gravité critique ?
+   └─ NON ─→ ④ Probabilité d'exploitation élevée OU gravité élevée (≥ 7) ?
               ├─ OUI ─→ ⑤ Exposé ou actif critique ?
               │          ├─ OUI ─→ ██ TRAITER  (30 j)
               │          └─ NON ─→ █ PLANIFIER  (prochaine campagne)
@@ -144,9 +144,9 @@ Décider de ne pas traiter maintenant est une décision normale et fréquente. C
 | Effort disproportionné au risque | La comparaison chiffrée | Jugement contestable |
 
 ⚠️ **PIÈGE — la dépriorisation qui devient un oubli**
-Un constat déprioritisé sans **date de revue** disparaît. La règle est simple : toute dépriorisation porte une date de réexamen, et le réexamen est automatique — pas dépendant de la mémoire de quelqu'un. Les trois premiers motifs ci-dessus reposent sur un état du monde qui peut changer ; ils sont valables jusqu'à réexamen, pas définitivement.
+Un constat dépriorisé sans **date de revue** disparaît. La règle est simple : toute dépriorisation porte une date de réexamen, et le réexamen est automatique — pas dépendant de la mémoire de quelqu'un. Les trois premiers motifs ci-dessus reposent sur un état du monde qui peut changer ; ils sont valables jusqu'à réexamen, pas définitivement.
 
-**Dépriorisation ≠ clôture.** Un constat déprioritisé reste **ouvert** dans la file, avec une échéance repoussée. Un constat clos n'existe plus. Confondre les deux fait disparaître de votre pilotage la dette que vous venez d'accepter — et c'est ce que le chapitre 17 formalise.
+**Dépriorisation ≠ clôture.** Un constat dépriorisé reste **ouvert** dans la file, avec une échéance repoussée. Un constat clos n'existe plus. Confondre les deux fait disparaître de votre pilotage la dette que vous venez d'accepter — et c'est ce que le chapitre 17 formalise.
 
 ## 16.7 Traiter la volumétrie : penser en campagnes
 
@@ -164,7 +164,7 @@ Le triage réduit la file ; il ne la vide pas. Le second levier consiste à chan
 
 ## 16.8 ⏱ Reconstruire ce que l'on recevait gratuitement
 
-*Bloc périssable, vérifié le 30/07/2026.*
+*Bloc périssable, vérifié le 24/12/2026.*
 
 La fragmentation de l'écosystème (§4.9) a une conséquence directe et concrète sur le triage : une part croissante des constats arrive **sans enrichissement** — sans score, sans correspondance produit fiable, parfois sans description exploitable.
 
@@ -182,7 +182,7 @@ La fragmentation de l'écosystème (§4.9) a une conséquence directe et concrè
 
 - **Le triage ne crée aucune capacité de remédiation.** Il permet de dépenser au bon endroit une capacité qui reste constante. Si votre capacité est structurellement insuffisante, le triage la rend visible, il ne la résout pas.
 - **Le risque de sur-ingénierie est réel.** Un dispositif de triage sophistiqué peut consommer plus de temps que la correction elle-même. Si votre arbre nécessite plus de cinq minutes par constat, il est trop complexe.
-- **Les entrées externes sont volatiles.** Un constat déprioritisé aujourd'hui peut devenir urgent demain, sans qu'aucune information interne ne change. D'où l'obligation de rejeu périodique (§16.6).
+- **Les entrées externes sont volatiles.** Un constat dépriorisé aujourd'hui peut devenir urgent demain, sans qu'aucune information interne ne change. D'où l'obligation de rejeu périodique (§16.6).
 - **Le triage ne remplace pas la correction de fond.** Un parc dont les images de référence sont anciennes reproduira les mêmes constats indéfiniment. Le triage traite le symptôme.
 
 ## 16.10 🔬 Mini-lab 4 — Construire une matrice de triage
@@ -218,7 +218,7 @@ La fragmentation de l'écosystème (§4.9) a une conséquence directe et concrè
 | 2 | **5** | Exploitée → non exposée → actif critique (C4) | **TRAITER EN PRIORITÉ — mais régime C4 : compensation** |
 | 3 | **8** | Non exploitée → probabilité élevée → exposé | **TRAITER — 30 j** |
 | 4 | **10** | Non exploitée → gravité critique → actif de niveau 0 | **TRAITER — 30 j** |
-| 5 | **4** | Non exploitée → gravité critique → niveau 0 | **TRAITER — 30 j** |
+| 5 | **4** | Non exploitée → gravité élevée → niveau 0 | **TRAITER — 30 j** |
 | 6 | **9** | Non exploitée → gravité élevée → niveau 0 | TRAITER — 30 j |
 | 7 | **3** | Non exploitée → gravité élevée → non exposé, C3 | PLANIFIER — campagne, mais volume : 340 postes |
 | 8 | **1** | Non exploitée → gravité critique → non exposé, C3 | PLANIFIER |
@@ -240,7 +240,7 @@ Deux constats seulement sont communs. Surtout : le tri par gravité place en **p
 
 **(e) Le constat n° 5.** Vulnérabilité exploitée sur un automate en classe C4. Le régime applicable n'est pas la correction mais la **compensation sous 72 h** (§7.2) : vérifier l'isolation du réseau industriel, restreindre les accès, renforcer la surveillance, et planifier le correctif validé par le constructeur pour le prochain arrêt de production. La décision est écrite et signée par le propriétaire métier. C'est le chapitre 29.
 
-**Les trois erreurs attendues.** Traiter le n° 5 comme un constat C1 et exiger une correction immédiate, ce qui est irréaliste et détruira la relation avec l'exploitant industriel. **Clore** le n° 6 au lieu de le dépriorer. Et sous-estimer le n° 3 en le voyant comme un constat unique alors qu'il représente 340 actifs, donc une campagne à part entière.
+**Les trois erreurs attendues.** Traiter le n° 5 comme un constat C1 et exiger une correction immédiate, ce qui est irréaliste et détruira la relation avec l'exploitant industriel. **Clore** le n° 6 au lieu de le déprioriser. Et sous-estimer le n° 3 en le voyant comme un constat unique alors qu'il représente 340 actifs, donc une campagne à part entière.
 
 ## 16.11 🔴 FIL ROUGE — février 2027 : la refonte du triage, un an après
 
@@ -255,7 +255,7 @@ Un an après la première tentative (§4.11), Claire Nadeau et Malik Ferhaoui fo
 | Traiter — 30 j | 143 | 3 semaines |
 | Planifier — campagne | 1 890 | **21 campagnes groupées**, dont 6 montées de version |
 | Surveiller | 1 604 | Revue semestrielle |
-| Déprioritisé avec justification | 140 | Réexamen trimestriel automatique |
+| Dépriorisé avec justification | 140 | Réexamen trimestriel automatique |
 
 **Ce qui change réellement.** Ce ne sont pas les 4 constats urgents — ils auraient été traités de toute façon. C'est la ligne « Planifier » : 1 890 constats deviennent **21 campagnes**, parce que le regroupement par correctif et par actif (§16.7) transforme des milliers de traitements individuels en quelques dizaines d'interventions. Six de ces campagnes sont des montées de version qui supprimeront aussi les constats à venir.
 

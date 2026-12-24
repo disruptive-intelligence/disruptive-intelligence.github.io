@@ -239,7 +239,7 @@ Claire l'attendait. La réponse tient en un tableau de quatre lignes, projeté e
 
 | Population | Effectif | Conformes | Taux |
 |---|---|---|---|
-| Serveurs et postes gérés par la console interne | 176 | 158 | 90 % |
+| Serveurs gérés par la console interne | 176 | 148 | 84 % |
 | Actifs de classe C4 — usine, régime de compensation | 14 | *sans objet* | *compensation vérifiée : 12/14* |
 | Postes gérés par l'infogérant | 620 | **non mesuré** | **—** |
 | Actifs orphelins en cours d'extinction | 10 | 0 | 0 % |

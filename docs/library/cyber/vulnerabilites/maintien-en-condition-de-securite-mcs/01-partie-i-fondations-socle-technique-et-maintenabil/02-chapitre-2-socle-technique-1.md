@@ -144,10 +144,14 @@ Trois dates différentes coexistent dans une matrice de cycle de vie, et les con
 ⚠️ **PIÈGE — l'éligibilité au support étendu**
 Une offre de support étendu n'est jamais universelle. Elle est conditionnée : édition du produit, version précise, mode de gestion de la machine, type de licence, parfois zone géographique. Budgéter une prolongation sans avoir vérifié **ligne à ligne** l'éligibilité de son propre parc est une erreur fréquente et coûteuse : elle se découvre au moment où l'échéance est déjà là, sans plan B.
 
-⏱ **ÉTAT DE L'ART — le cas d'école (vérifié le 30/07/2026)**
-Windows 10 est en fin de support depuis le 14 octobre 2025. Microsoft a prolongé fin juin 2026 son programme de support étendu **grand public** jusqu'au 12 octobre 2027 — mais ce programme est réservé aux **appareils personnels** et exclut explicitement les machines jointes à un annuaire d'entreprise ou gérées par une solution de gestion de flotte. Un parc professionnel géré n'est donc **pas** couvert par cette prolongation et relève d'une offre commerciale distincte, payante, dont la tarification augmente à chaque année reconduite. Deux autres échéances sont à distinguer soigneusement : Windows 10 Entreprise LTSB 2016 (13 octobre 2026) et Windows Server 2016 (12 janvier 2027).
+⏱ **ÉTAT DE L'ART — le cas d'école (vérifié le 24/12/2026)**
+Windows 10 est en fin de support depuis le 14 octobre 2025. Microsoft a prolongé fin juin 2026 son programme de support étendu **grand public** jusqu'au 12 octobre 2027 — mais ce programme est réservé aux **appareils personnels** et exclut explicitement les machines jointes à un annuaire d'entreprise ou gérées par une solution de gestion de flotte. Un parc professionnel géré n'est donc **pas** couvert par cette prolongation et relève d'une offre commerciale distincte, payante, dont le prix double chaque année : 61 dollars par poste la première, avec obligation de payer les années précédentes si l'on souscrit en retard[^esu10]. Deux autres échéances sont à distinguer soigneusement : Windows 10 Entreprise LTSB 2016, hors support depuis le 13 octobre 2026, et **Windows Server 2016, dont le support s'arrête le 12 janvier 2027**. Une prolongation payante de trois ans au plus existe pour les deux ; pour Server 2016, le tarif n'était toujours pas publié début décembre[^esu16].
 La leçon dépasse le cas Microsoft : **une option de support ne se budgète jamais avant d'avoir vérifié précisément son périmètre et ses conditions d'éligibilité.**
-📎 [S-24] — pages officielles de cycle de vie et de support étendu, consultées le 30/07/2026.
+![Windows Update affiche : votre version de Windows a atteint la fin du support](../../../../assets/maintien-en-condition-de-securite-mcs-windows-10-fin-support.webp)
+
+*Ce que voit l’utilisateur d’un Windows 10 sans support étendu. La machine, elle, continue de fonctionner comme avant : c’est tout le problème. Image : Voiturem, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Capture_d%27%C3%A9cran_de_Windows_Update_indiquant_la_fin_de_support_de_Windows_10.jpg), domaine public.*
+
+📎 [S-24] — pages officielles de cycle de vie et de support étendu, consultées le 24/12/2026.
 
 ## 2.5 Le monde Windows : ce qu'il faut comprendre du mécanisme
 
@@ -183,13 +187,14 @@ Le couple **build + révision (UBR)** est l'indicateur principal du niveau de mi
 
 **Le mécanisme durable : la correction à chaud.** Certaines corrections peuvent être appliquées directement au code en cours d'exécution en mémoire, sans redémarrer. Le principe général est toujours le même : une mise à jour cumulative de référence, avec redémarrage, est installée périodiquement ; entre deux références, les correctifs de sécurité sont appliqués à chaud. Le bénéfice porte sur la disponibilité, pas sur la couverture : certaines catégories de mises à jour restent hors périmètre et continuent d'exiger un redémarrage.
 
-⏱ **ÉTAT DE L'ART — la correction à chaud Windows Server (vérifié le 30/07/2026)**
+⏱ **ÉTAT DE L'ART — la correction à chaud Windows (vérifié le 24/12/2026)**
 Pour Windows Server 2025 (éditions Standard et Datacenter), la correction à chaud est disponible sur les machines rattachées à Azure Arc, y compris hors Azure — sur site, en périphérie ou chez un autre fournisseur cloud. **Depuis le 19 mai 2026, ce service est fourni sans coût additionnel** : la facturation par cœur qui s'appliquait auparavant a été supprimée, y compris pour les machines déjà inscrites. Les éditions *Datacenter: Azure Edition* en bénéficient nativement.
 Cadence : les mois de référence (janvier, avril, juillet, octobre) installent une mise à jour cumulative complète **avec redémarrage** ; les deux mois suivants reçoivent des correctifs à chaud sans redémarrage — soit environ quatre redémarrages planifiés par an au lieu de douze.
 Prérequis notables : version minimale du système, sécurité basée sur la virtualisation activée, et démarrage sécurisé — ce qui relie directement ce dispositif au §3.8.
+**Côté postes**, le même mécanisme existe pour Windows 11 Entreprise. Depuis la mise à jour de sécurité de mai 2026, Windows Autopatch l'active par défaut pour les postes qui ne sont rattachés à aucune stratégie de mise à jour qualité[^hotclient] : vérifiez ce réglage, car il change ce que « installé sans redémarrage » veut dire dans vos preuves.
 📌 Hors périmètre de la correction à chaud : plusieurs catégories de mises à jour, notamment les pilotes, les micrologiciels et certains composants applicatifs. La correction à chaud réduit le nombre de redémarrages ; elle ne les supprime pas et ne couvre pas tout le système.
 ⚠️ Ce bloc illustre pourquoi les offres commerciales ne doivent pas figurer dans le corps du cours : la même fonctionnalité était facturée par cœur onze mois plus tôt. Le **mécanisme** est stable, le **modèle économique** ne l'est pas.
-📎 [S-26] — documentation officielle, consultée le 30/07/2026.
+📎 [S-26] — documentation officielle, consultée le 24/12/2026.
 
 ## 2.6 Le monde Linux : paquets, redémarrages et correction à chaud
 
@@ -378,5 +383,9 @@ Un système est un empilement de couches mises à jour par des mécanismes diff�
 1. Un scanner signale une bibliothèque en version 3.0.11 alors que la faille est corrigée en 3.0.15 amont. Quelles vérifications faites-vous, dans quel ordre, et quelle source fait finalement foi ?
 2. Vous venez d'appliquer un correctif de bibliothèque sur cinquante serveurs Linux. Le travail est-il terminé ? Que vérifiez-vous, et avec quelle commande ?
 3. Votre plan de retour arrière pour une campagne de correctifs Windows repose sur la désinstallation du paquet. Pourquoi est-ce fragile, et par quoi le remplacez-vous ?
+
+[^esu10]: Microsoft Learn, [Extended Security Updates program for Windows 10](https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates), page mise à jour le 12 novembre 2026.
+[^esu16]: Microsoft, [Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support](https://techcommunity.microsoft.com/t5/windows-it-pro-blog/plan-for-windows-server-2016-and-windows-10-2016-ltsb-end-of/ba-p/4496136), billet du 20 février 2026, mis à jour le 22 octobre 2026.
+[^hotclient]: Microsoft Learn, [Hotpatch updates (Windows Autopatch)](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-hotpatch-updates).
 
 ---

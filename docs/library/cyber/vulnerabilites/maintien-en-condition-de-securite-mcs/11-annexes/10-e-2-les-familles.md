@@ -13,7 +13,7 @@ up:
 |---|---|---|---|
 | **Scan de vulnérabilités** | Solutions commerciales de scan authentifié (Tenable, Qualys, Rapid7) · alternative libre : OpenVAS/Greenbone | Par actif · libre | Faux positifs de rétroportage · historique rarement portable · systèmes industriels et services en ligne hors champ |
 | **Découverte externe** | Modules EASM des mêmes éditeurs · services spécialisés | Par domaine · sur devis | Peut attribuer à tort des actifs · ne voit rien de l'interne |
-| **Déploiement Windows** | Configuration Manager · Intune · Windows Update for Business · WSUS (en fin de cycle) | Inclus dans des offres groupées · par poste | Applications tierces non couvertes nativement · reporting difficilement exportable |
+| **Déploiement Windows** | Configuration Manager · Intune · Windows Autopatch · WSUS (déprécié, retiré de Windows Server 2028) | Inclus dans des offres groupées · par poste | Applications tierces non couvertes nativement · reporting difficilement exportable |
 | **Déploiement Linux** | Ansible · Red Hat Satellite · Landscape · SUSE Manager · dépôts internes | Libre · par nœud · abonnement | Orchestration des redémarrages à construire |
 | **Applications tierces** | Gestionnaires de paquets Windows (winget, Chocolatey) · modules tiers des outils de déploiement | Libre · option payante | Couverture du catalogue variable sur les applications métier |
 | **Gestion de flotte** | Intune · Jamf · solutions équivalentes | Par appareil | Ne couvre que les appareils enrôlés |

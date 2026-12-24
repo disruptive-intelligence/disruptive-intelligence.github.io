@@ -144,7 +144,7 @@ C'est l'annexe d'une page ajoutée à la politique v1 en mai 2026 (§7.7) — ce
 3. **Échantillon de preuve d'état** rendu obligatoire pour toute campagne de plus de 20 actifs, avec le point de contrôle du §15.13.
 4. **Registre des exclusions** rattaché au workflow : aucune exclusion ne peut être ajoutée sans ticket (§34.4).
 
-**Le résultat externe.** L'assureur accepte de ramener la surprime de 34 % à 6 %, sur la base du dossier de preuves et de la trajectoire sur huit trimestres. Le gain annuel dépasse le coût cumulé de l'outillage acquis depuis 2026.
+**Le résultat externe.** L'assureur accepte de ramener la surprime de 34 % à 6 %, sur la base du dossier de preuves et de la trajectoire suivie depuis fin 2025. Le gain annuel dépasse le coût cumulé de l'outillage acquis depuis 2026.
 
 **Ce que Pierre Vasseur dit en clôture du comité**, et qui referme le fil rouge ouvert au §1.9 : *« En octobre 2025, on nous a reproché de ne pas pouvoir démontrer un processus qui existait. Aujourd'hui, on nous reproche quatre écarts dans un processus que nous démontrons. C'est exactement la différence que je voulais. »*
 

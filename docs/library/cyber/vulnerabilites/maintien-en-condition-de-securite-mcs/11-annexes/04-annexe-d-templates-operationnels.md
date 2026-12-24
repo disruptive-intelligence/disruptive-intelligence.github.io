@@ -78,7 +78,7 @@ up:
 | Planifier et exécuter | `[I]` | `[R/A]` | `[C]` | `[I]` | `[R]` |
 | **Décider d'une interruption** | `[C]` | `[C]` | `[A]` | `[I]` | `[I]` |
 | **Accorder une dérogation** | `[R]` | `[C]` | `[A]` | `[C]` | `[I]` |
-| Produire la preuve | `[C]` | `[R]` | `[I]` | `[I]` | `[R]` |
+| Produire la preuve | `[C]` | `[R/A]` | `[I]` | `[I]` | `[R]` |
 | Escalader une impossibilité | `[C]` | `[R]` | `[C]` | `[A]` | `[R]` |
 | Contrôler l'application | `[R/A]` | `[C]` | `[I]` | `[I]` | `[I]` |
 

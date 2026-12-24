@@ -49,23 +49,11 @@ Trois éléments de cette définition méritent qu'on s'y arrête.
 
 Un seul schéma suffit à décrire le métier. Chaque partie de ce cours travaille un segment de cette boucle, et chaque chapitre indique lequel.
 
-```
-                 ┌──────────────────────────────────────────┐
-                 │                                          │
-                 ▼                                          │
-        ①  CONNAÎTRE ────► ②  OBSERVER ────► ③  DÉCIDER     │
-        inventaire         veille,            triage,        │
-        exposition         détection          priorisation   │
-        propriété                                            │
-                                     │                       │
-                                     ▼                       │
-        ⑥  PROUVER ◄──── ⑤  VÉRIFIER ◄──── ④  CORRIGER      │
-        preuve,          état constaté,     ou compenser,    │
-        indicateurs,     traîne longue      ou déroger       │
-        audit                                                │
-             │                                               │
-             └───────────────────────────────────────────────┘
-                        amélioration continue
+```mermaid
+flowchart LR
+    A["① Connaître"] --> B["② Observer"] --> C["③ Décider"]
+    C --> D["④ Corriger"] --> E["⑤ Vérifier"] --> F["⑥ Prouver"]
+    F -- "amélioration continue" --> A
 ```
 
 
@@ -206,8 +194,8 @@ Deux observations sur ce tableau, qui structureront toute votre approche.
 
 L'ironie du domaine est que la catégorie la plus prévisible — l'expiration cryptographique — reste l'une des premières causes d'interruption de service. La raison est presque toujours la même : personne ne tient l'inventaire de ce qui expire.
 
-⏱ **ÉTAT DE L'ART — l'illustration de l'année 2026 (vérifié le 30/07/2026)**
-Les certificats Microsoft utilisés par le démarrage sécurisé (*Secure Boot*), émis en 2011 pour quinze ans, sont arrivés à échéance en juin 2026, une troisième suivant en octobre 2026. Les machines concernées continuent de démarrer et de recevoir leurs mises à jour habituelles ; elles perdent en revanche, silencieusement, la capacité de recevoir de futures protections de la chaîne de démarrage. Le mécanisme complet, les trois certificats et les cinq enseignements de MCS que ce cas contient sont traités au **§3.8**.
+⏱ **ÉTAT DE L'ART — l'illustration de l'année 2026 (vérifié le 24/12/2026)**
+Les certificats Microsoft utilisés par le démarrage sécurisé (*Secure Boot*), émis en 2011 pour quinze ans, ont tous expiré : deux en juin 2026, le dernier le 19 octobre 2026[^sb-fin]. Les machines restées sur les anciens certificats continuent de démarrer et de recevoir leurs mises à jour habituelles ; elles ne reçoivent plus, sans le signaler, les nouvelles protections de la chaîne de démarrage. Le mécanisme complet, les trois certificats et les cinq enseignements de MCS que ce cas contient sont traités au **§3.8**.
 📎 [S-25]
 
 **Seconde observation : aucun outil ne couvre les dix lignes.** Ne cherchez pas la plateforme unique. Elle n'existe pas, et les fournisseurs qui la promettent couvrent en réalité trois ou quatre lignes correctement, les autres superficiellement. Votre travail consiste à savoir *quelle ligne est couverte par quoi*, et surtout **quelle ligne n'est couverte par rien**.
@@ -282,15 +270,27 @@ Le MCS se positionne donc comme **une couche parmi d'autres** : il réduit la pr
 | « C'est du cloud / du SaaS, c'est maintenu par le fournisseur » | Le fournisseur maintient sa couche. La vôtre — configuration, identités, extensions, intégrations — reste entièrement à votre charge. Chapitres 30 et 31 |
 | « Le scanner ne remonte rien sur cette machine » | Peut-être qu'elle n'est pas vulnérable. Peut-être qu'elle n'a pas été scannée. Ce n'est pas la même information, et la distinction est traitée au §15.8 |
 
-## 1.8 ⏱ État de l'art du domaine au 30 juillet 2026
+## 1.8 ⏱ État de l'art du domaine au 24 décembre 2026
 
-*Bloc périssable. Vérifié le 30/07/2026. À réviser en priorité lors de la prochaine revue du cours.*
+*Bloc périssable. Vérifié le 24/12/2026. À réviser en priorité lors de la prochaine revue du cours.*
+
+**Les cinq chiffres à connaître**
+
+| Mesure | Valeur | Ce que ça dit au MCS |
+|---|---|---|
+| CVE publiées en 2026 | Plus de 100 000 dès le 13 novembre, plus du double de 2025 | Traiter constat par constat n'est plus tenable ; il faut regrouper (§16.7) |
+| Vulnérabilités ajoutées au catalogue KEV en 2026 | 383 au 23 décembre, contre 245 en 2025 | Moins de 1 % du volume : c'est là que se joue l'urgence |
+| Intrusions commençant par une vulnérabilité | 31 % dans l'étude Verizon 2026 : première porte d'entrée, devant les identifiants volés (13 %) | Le correctif redevient une mesure de premier rang, pas d'hygiène |
+| Délai médian pour corriger complètement | 43 jours, contre 32 un an plus tôt | Les organisations ralentissent pendant que les attaquants accélèrent |
+| Exploitation avant ou le jour de la publication | 23 % des vulnérabilités exploitées recensées au premier semestre 2026 | Le correctif seul ne suffit pas : il faut réduire l'exposition et savoir chercher une compromission |
+
+Sources, dans l'ordre : décompte VulnCheck repris par la presse[^cve100k], catalogue de la CISA[^kev], étude Verizon[^dbir], rapport semestriel de VulnCheck[^vulncheck]. Ces chiffres ne se comparent pas entre eux : chacun a son périmètre.
 
 **Ce qui a changé récemment**
 
 - **La priorisation par la seule gravité technique n'est plus défendable.** Le raisonnement « je corrige tout ce dont le score de gravité dépasse 7 » conduit à traiter plus de la moitié des vulnérabilités publiées, dont l'écrasante majorité ne sera jamais exploitée. Les approches par exploitation observée et par exposition réelle se sont imposées. Chapitre 16.
-- **L'écosystème public de données de vulnérabilités s'est fragmenté.** Le NIST a annoncé qu'à compter du 15 avril 2026, l'enrichissement des fiches du NVD serait priorisé (vulnérabilités connues comme exploitées, logiciels utilisés par l'administration fédérale américaine, logiciels critiques), les autres pouvant porter la mention *Not Scheduled*. Attention à la formulation exacte : **toutes les vulnérabilités continuent d'être enregistrées** ; c'est l'enrichissement, c'est-à-dire l'analyse complémentaire, qui devient sélectif. En parallèle, la base européenne EUVD de l'ENISA est montée en charge et d'autres initiatives d'identification sont apparues. Chapitre 4. 📎 [S-16] [S-22]
-- **La réglementation est passée du système d'information au produit.** Le Cyber Resilience Act européen impose des obligations aux fabricants de produits comportant des éléments numériques, y compris en matière de notification de vulnérabilités activement exploitées. Chapitres 8 et 33. 📎 [S-04] [S-05]
+- **L'écosystème public de données de vulnérabilités s'est fragmenté.** Depuis le 15 avril 2026, le NIST n'enrichit plus en priorité que trois groupes de fiches du NVD : vulnérabilités connues comme exploitées, logiciels utilisés par l'administration fédérale américaine, logiciels critiques[^nvd]. Attention à la formulation exacte : **toutes les vulnérabilités continuent d'être enregistrées** ; c'est l'enrichissement, c'est-à-dire l'analyse complémentaire, qui devient sélectif. En parallèle, la base européenne EUVD de l'ENISA est montée en charge et d'autres initiatives d'identification sont apparues. Chapitre 4. 📎 [S-16] [S-22]
+- **La réglementation est passée du système d'information au produit.** Le Cyber Resilience Act européen impose des obligations aux fabricants de produits comportant des éléments numériques, y compris la déclaration des vulnérabilités activement exploitées, obligatoire depuis le 11 septembre 2026. En France, la loi Résilience, qui transpose NIS2, a été votée le 15 décembre 2026. Chapitres 8 et 33. 📎 [S-01] [S-04] [S-05]
 
 **Ce qui émerge**
 
@@ -345,12 +345,19 @@ Autrement dit : les cinq causes d'échec du §1.4, toutes présentes simultaném
 
 ## Synthèse mentale du chapitre 1
 
-La sécurité d'un système se dégrade sans qu'on y touche, parce que c'est le monde qui change autour de lui. Le MCS est l'ensemble des activités — techniques **et** organisationnelles — qui compensent cette dégradation sur tout le cycle de vie, décommissionnement compris, et qui en apportent la preuve. Il est plus large que la gestion des correctifs : dix objets se dégradent, dont les configurations, les identités, les certificats, les micrologiciels et le contenu de détection. Il est en tension permanente avec le maintien en condition opérationnelle, et cette tension se négocie, elle ne se tranche pas par autorité. Cinq causes expliquent la plupart des échecs — inventaire, propriété, fenêtres, preuve, financement — et aucune n'est technique. Enfin, le MCS ne protège ni contre une faille inconnue, ni contre l'hameçonnage, ni contre un défaut d'architecture : c'est une couche parmi d'autres.
+La sécurité d'un système se dégrade sans qu'on y touche, parce que c'est le monde qui change autour de lui. Le MCS est l'ensemble des activités — techniques **et** organisationnelles — qui compensent cette dégradation sur tout le cycle de vie, décommissionnement compris, et qui en apportent la preuve. Il est plus large que la gestion des correctifs : dix objets se dégradent, dont les configurations, les identités, les certificats, les micrologiciels et le contenu de détection. Il est en tension permanente avec le maintien en condition opérationnelle, et cette tension se négocie, elle ne se tranche pas par autorité. Cinq causes expliquent la plupart des échecs — inventaire, propriété, fenêtres, preuve, financement — et aucune ne se règle en achetant un outil. Enfin, le MCS ne protège ni contre une faille inconnue, ni contre l'hameçonnage, ni contre un défaut d'architecture : c'est une couche parmi d'autres.
 
 **Trois questions de vérification**
 
 1. Un serveur installé et parfaitement à jour, auquel personne ne touche pendant six mois, est-il toujours au même niveau de sécurité ? Justifiez en citant au moins trois des dix objets du §1.3.
 2. Une organisation affiche 98 % de conformité aux correctifs. Quelles trois questions posez-vous avant d'accorder la moindre valeur à ce chiffre ?
 3. Parmi les cinq causes d'échec du §1.4, laquelle doit être traitée en premier, et pourquoi investir dans l'outillage avant elle est-il une erreur de séquencement ?
+
+[^sb-fin]: Microsoft, [Windows Production CA 2011 expiration and bootloader updates](https://support.microsoft.com/help/5132953) (KB5132953), 22 octobre 2026.
+[^cve100k]: The Register, [This year's bug count just passed 100K](https://www.theregister.com/security/2026/11/13/this-years-bug-count-just-passed-100k/5309882), 13 novembre 2026, d'après le décompte de VulnCheck. Les compteurs diffèrent selon la méthode.
+[^kev]: CISA, [Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), version du 23 décembre 2026 ; décompte fait sur le fichier public.
+[^dbir]: Verizon, *Data Breach Investigations Report 2026*, chiffres repris par [SecurityWeek](https://www.securityweek.com/verizon-dbir-2026-vulnerability-exploitation-overtakes-credential-theft-as-top-breach-vector/) et [Help Net Security](https://helpnetsecurity.com/2026/05/20/verizon-2026-dbir-findings), mai 2026.
+[^vulncheck]: VulnCheck, [State of Exploitation 1H 2026](https://www.vulncheck.com/blog/state-of-exploitation-1h-2026), 28 juillet 2026 (495 vulnérabilités exploitées ajoutées à son catalogue sur le semestre).
+[^nvd]: NIST, [NIST Updates NVD Operations to Address Record CVE Growth](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth), 15 avril 2026.
 
 ---

@@ -158,7 +158,7 @@ Un cycle de vie en sept états, avec des transitions contrôlées. C'est le **li
 | Planifié | Fenêtre ou campagne de rattachement, plan de retour arrière |
 | À vérifier | Date d'action, méthode de vérification prévue |
 | Clos | **Preuve** conforme au §2.9 |
-| Déprioritisé | Motif parmi les quatre du §16.6, **date de revue** |
+| Dépriorisé | Motif parmi les quatre du §16.6, **date de revue** |
 | Dérogation | Les sept champs du §7.4 |
 
 ## 17.7 Les issues possibles, et la preuve attendue pour chacune
@@ -273,13 +273,13 @@ Les 3 800 constats du scan de janvier, triés en février (§16.11), doivent mai
 | Après regroupement par correctif | 244 |
 | Après extraction des campagnes | **187 tickets + 21 campagnes** |
 
-Les 187 tickets se répartissent en 23 en traitement unitaire, 140 déprioritisés avec date de revue, et 24 en attente d'un correctif éditeur — compteur suspendu, relance mensuelle.
+Les 187 tickets se répartissent en 23 en traitement unitaire, 140 dépriorisés avec date de revue, et 24 en attente d'un correctif éditeur — compteur suspendu, relance mensuelle.
 
 **Le vieillissement révèle ce que le triage ne montrait pas.** Onze tickets dépassent 180 jours : ils datent des premiers scans de février 2026 et n'ont jamais été traités ni qualifiés. Ils concernent tous le même progiciel métier, dont l'éditeur exige une montée de version majeure facturée. Personne n'avait pris la décision — le sujet flottait entre l'exploitation, le métier et les achats.
 
 Claire applique la règle du §17.10 : ce ne sont pas des constats en retard, ce sont des **dérogations non formalisées**. Elle les transforme en une dérogation unique, motivée, compensée par une restriction d'accès réseau, signée par le propriétaire métier, avec une date d'expiration alignée sur le budget 2028. Le *backlog* perd onze lignes ; l'organisation gagne une décision.
 
-**Une découverte inattendue.** Le taux de récurrence sur les postes de travail atteint 18 % : près d'un constat clos sur cinq réapparaît dans les trois mois. L'analyse des cinq causes du §17.9 en identifie une seule : le modèle de machine virtuelle de mars 2024 (§3.9), jamais mis à jour. Chaque nouveau serveur créé depuis reproduit mécaniquement les mêmes constats. Corriger le modèle prend une demi-journée et supprime une source permanente de travail — ce que trois campagnes successives n'avaient pas réussi à faire.
+**Une découverte inattendue.** Le taux de récurrence sur les serveurs atteint 18 % : près d'un constat clos sur cinq réapparaît dans les trois mois. L'analyse des cinq causes du §17.9 en identifie une seule : le modèle de machine virtuelle de mars 2024 (§3.9), jamais mis à jour. Chaque nouveau serveur créé depuis reproduit mécaniquement les mêmes constats. Corriger le modèle prend une demi-journée et supprime une source permanente de travail — ce que trois campagnes successives n'avaient pas réussi à faire.
 
 **Ce que le comité retient.** Le nombre de « vulnérabilités ouvertes » a cessé d'être l'indicateur de référence. Il est remplacé par trois mesures : campagnes en cours et leur avancement, tickets dépassant leur échéance, et âge du plus ancien constat non qualifié. Ce dernier chiffre, en particulier, ne peut pas être embelli.
 
@@ -291,12 +291,12 @@ Claire applique la règle du §17.10 : ce ne sont pas des constats en retard, ce
 
 ## Synthèse mentale du chapitre 17
 
-Entre la décision de triage et la correction effective, le constat doit exister comme objet de gestion, avec un propriétaire, une échéance et un état — faute de quoi le travail se perd, se duplique et ne se démontre pas. Le modèle parent/enfants et quatre règles de déduplication transforment des milliers de constats en dizaines de tickets, à condition de regrouper par action de correction et non par ressemblance. Mesurez deux délais séparément : depuis la publication du correctif, qui donne votre exposition réelle, et depuis la détection, qui donne votre réactivité — leur écart mesure gratuitement la fraîcheur de votre détection. Chaque issue exige sa preuve, et le faux positif déclaré sans démonstration est la fuite la plus commune d'un processus de remédiation. Une réapparition rouvre le ticket d'origine, sinon la récurrence reste invisible et sa cause racine — presque toujours une image de référence — n'est jamais traitée. Enfin, un constat ouvert depuis plus de six mois sans décision formelle est une acceptation de risque prise par personne : la bonne action est de le qualifier, pas de le corriger en urgence.
+Entre la décision de triage et la correction effective, le constat doit exister comme objet de gestion, avec un propriétaire, une échéance et un état — faute de quoi le travail se perd, se duplique et ne se démontre pas. Le modèle parent/enfants et quatre règles de déduplication transforment des milliers de constats en dizaines de tickets, à condition de regrouper par action de correction et non par ressemblance. Mesurez deux délais séparément : depuis la publication du correctif, qui mesure le temps laissé à un attaquant, et depuis la détection, qui donne votre réactivité — leur écart mesure gratuitement la fraîcheur de votre détection. Chaque issue exige sa preuve, et le faux positif déclaré sans démonstration est la fuite la plus commune d'un processus de remédiation. Une réapparition rouvre le ticket d'origine, sinon la récurrence reste invisible et sa cause racine — presque toujours une image de référence — n'est jamais traitée. Enfin, un constat ouvert depuis plus de six mois sans décision formelle est une acceptation de risque prise par personne : la bonne action est de le qualifier, pas de le corriger en urgence.
 
 **Trois questions de vérification**
 
 1. Votre file contient 3 800 constats. Décrivez les quatre étapes qui la ramènent à un nombre de tickets gérable, et le critère qui doit gouverner tout regroupement.
 2. Un constat est clos comme faux positif. Que devez-vous exiger avant d'accepter cette clôture, et quel contrôle périodique mettez-vous en place ?
-3. 18 % des constats clos sur les postes réapparaissent dans les trois mois. Quelles causes racines examinez-vous, dans quel ordre, et pourquoi corriger l'instance est-il ici une perte de temps ?
+3. 18 % des constats clos sur les serveurs réapparaissent dans les trois mois. Quelles causes racines examinez-vous, dans quel ordre, et pourquoi corriger l'instance est-il ici une perte de temps ?
 
 ---

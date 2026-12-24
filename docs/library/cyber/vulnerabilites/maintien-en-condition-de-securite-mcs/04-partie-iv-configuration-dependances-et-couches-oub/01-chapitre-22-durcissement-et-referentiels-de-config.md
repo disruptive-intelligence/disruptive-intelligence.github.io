@@ -29,10 +29,10 @@ Un correctif supprime un défaut de code. Il ne touche pas à la façon dont vou
 
 | Type de référentiel | Origine | Caractéristique |
 |---|---|---|
-| Guides d'agences nationales | Autorités publiques | Contexte réglementaire proche, souvent en français, exigences justifiées |
-| Référentiels communautaires | Consortiums | Très détaillés, couverture large, niveaux de sévérité gradués |
-| Guides de durcissement gouvernementaux | Administrations | Les plus stricts, parfois inapplicables en entreprise |
-| Guides constructeurs | Éditeurs | Fiables sur le produit, silencieux sur ce qui gêne le produit |
+| Guides d'agences nationales | ANSSI, BSI allemand | Contexte réglementaire proche, souvent en français, exigences justifiées |
+| Référentiels communautaires | [CIS Benchmarks](https://www.cisecurity.org/cis-benchmarks) | Très détaillés, couverture large, deux niveaux d'exigence |
+| Guides de durcissement gouvernementaux | [STIG](https://public.cyber.mil/stigs/) du ministère américain de la défense | Les plus stricts, parfois inapplicables en entreprise |
+| Guides constructeurs | [Lignes de base de sécurité Microsoft](https://learn.microsoft.com/en-us/windows/security/operating-system-security/device-management/windows-security-configuration-framework/windows-security-baselines), guides VMware, Cisco… | Fiables sur le produit, silencieux sur ce qui gêne le produit |
 
 **La méthode d'adoption, en quatre étapes :**
 
@@ -67,6 +67,8 @@ Trois familles de mécanismes, complémentaires :
 | **Contrôle par script ou format standardisé** | Vérification périodique de chaque point de la *baseline* | Hebdomadaire à mensuelle |
 | **Politiques centralisées natives** | La plateforme applique et vérifie en continu | Continu |
 | **Contrôle dans la chaîne de construction** | L'image est vérifiée avant d'être publiée | À chaque construction |
+
+Le format standardisé le plus répandu est **SCAP**, que lit l'outil libre [OpenSCAP](https://www.open-scap.org/) sous Linux.
 
 **Le troisième est le plus efficace** : contrôler à la construction empêche la non-conformité d'exister, plutôt que de la constater après coup. C'est la traduction du principe du §10.7 — traiter à la source plutôt que rattraper.
 

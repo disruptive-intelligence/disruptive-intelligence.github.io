@@ -103,6 +103,13 @@ Sans rôle dédié, personne ne tient le journal : tout le monde agit. Trois jou
 | Journaux d'accès | Connexions depuis des origines inhabituelles, horaires atypiques |
 | Trafic sortant | Communications vers des destinations inhabituelles |
 
+⏱ **Pourquoi le correctif ne suffit pas : deux cas suivis par le CERT-FR**
+
+- **Pare-feu Fortinet, avril 2025.** Des attaquants entrés par des failles de 2022 à 2024 avaient déposé un lien symbolique dans le système de fichiers. Les équipements avaient été corrigés depuis ; l'accès en lecture, lui, avait survécu. Le CERT-FR décrit une campagne massive, avec de nombreux équipements compromis en France, certains dès début 2023, et précise que supprimer ces fichiers et mettre à jour « n'est pas suffisant » en cas de compromission[^forti].
+- **Pare-feu Cisco ASA et FTD, septembre 2025.** Deux failles enchaînées donnaient la main sur l'équipement sans compte. L'alerte ne se limitait pas au correctif : elle demandait d'exécuter des commandes de vérification et d'en conserver le résultat sur un système tiers[^asa].
+
+Le CERT-FR publie une fiche réflexe pour ce cas précis, l'équipement de bordure compromis[^rfx]. Imprimez-la **avant** la crise.
+
 **Quand basculer en gestion d'incident** : dès qu'une de ces vérifications produit un résultat non explicable. La bascule est une décision du pilote de cellule, et elle change la nature des opérations — l'objectif devient la préservation des traces et la reconstruction, ce qui peut **contredire** l'urgence de correction. Ce point doit être compris à l'avance : sur un équipement compromis, appliquer le correctif peut détruire les preuves.
 
 ## 21.8 Le correctif d'urgence
@@ -130,7 +137,11 @@ Sans rôle dédié, personne ne tient le journal : tout le monde agit. Trois jou
 | Utilisateurs | Si effet visible | Fait, durée, contournement |
 | Clients | Si leur service est affecté, ou si contractuellement prévu | Factuel, sans spéculation |
 | Assureur | Selon contrat, souvent sous 48-72 h | Déclaration conservatoire |
-| Autorités | Selon obligations applicables (ch. 8, ch. 33) | Délais réglementaires, à connaître **avant** |
+| Police, gendarmerie ou procureur | **Plainte sous 72 h** après avoir eu connaissance de l'atteinte | Condition légale pour être indemnisé par une assurance cyber |
+| CNIL | 72 h si des données personnelles sont touchées | Notification, complétable ensuite |
+| Autres autorités | Selon obligations applicables (ch. 8, ch. 33) | Délais réglementaires, à connaître **avant** |
+
+L'obligation de plainte vient du code des assurances, depuis avril 2023[^lopmi]. Elle vise les professionnels, et le délai court à partir du moment où vous savez : d'où l'intérêt d'horodater la découverte dans le journal de crise.
 
 ⚠️ **PIÈGE — annoncer trop tôt une conclusion**
 « Nous n'avons pas été compromis » prononcé à H+6 est presque toujours prématuré, et devient très difficile à corriger si l'investigation dit l'inverse. Formulation à privilégier : *« à ce stade, les vérifications réalisées n'ont pas mis en évidence de compromission ; l'investigation se poursuit »*.
@@ -151,17 +162,17 @@ Sans rôle dédié, personne ne tient le journal : tout le monde agit. Trois jou
 
 Le 9 juillet 2027, un avis constructeur publie une vulnérabilité critique sur la passerelle d'accès distant d'HELIOMED. Exploitation active confirmée dans les heures qui suivent.
 
-**H+0 — la qualification.** Malik Ferhaoui vérifie à la source. La version installée est affectée. Un correctif existe depuis six heures.
+**H+0 — la qualification.** Malik Ferhaoui vérifie à la source. La version installée est affectée. Un correctif existe depuis cinq heures.
 
 **H+1 — l'exposition.** L'interface d'administration a été fermée en septembre 2026 (§11.12). Le service d'accès distant lui-même, lui, reste nécessairement publié : c'est sa fonction. 210 collaborateurs l'utilisent quotidiennement.
 
-**H+2 — la décision.** Fermer l'exposition signifierait couper l'accès distant de 210 personnes un mercredi matin. Claire Nadeau applique le pré-arbitrage du §9.4 : le seuil d'urgence autorise l'interruption sur décision du propriétaire technique. Elle ne coupe pas — elle **restreint** : accès limité aux plages d'adresses des sites HELIOMED et aux connexions déjà établies, le temps du correctif. Sept collaborateurs en déplacement sont impactés et prévenus individuellement.
+**H+2 — la décision.** La faille porte sur l'interface d'administration, fermée à Internet depuis dix mois : couper tout le service priverait 210 personnes d'accès distant sans traiter le défaut. Claire Nadeau applique le pré-arbitrage du §9.4 : le seuil d'urgence autorise l'interruption sur décision du propriétaire technique. Elle ne coupe pas — elle **restreint** : l'interface d'administration n'est plus joignable que depuis les postes d'administration, et par précaution, au cas où l'avis s'élargirait, le service lui-même n'accepte plus que les adresses des sites HELIOMED le temps du correctif. Ce jour-là, le télétravail est suspendu pour l'inventaire de mi-année : seuls les sept collaborateurs en déplacement sont touchés, et prévenus individuellement.
 
 **H+3 — la question qui change tout.** Le greffier note une remarque de Malik : *« depuis quand cette version est-elle installée ? »* Réponse : mars 2022. Et l'interface d'administration, celle qui porte la fonction vulnérable, a été publiée sur Internet de mars 2022 à septembre 2026 — **quatre ans et demi**.
 
 La vulnérabilité publiée aujourd'hui existait dans le code depuis la version de 2021.
 
-**H+4 — le niveau 5.** Claire pose les trois questions du §21.3. Les journaux de la passerelle sont conservés 30 jours. Il n'existe **aucune donnée** sur la période 2022-2026. La question « avons-nous été compromis pendant ces quatre ans et demi ? » n'a pas de réponse possible.
+**H+4 — le niveau 5.** Claire pose les trois questions du §21.3. Les journaux de la passerelle sont conservés 30 jours, et l'exposition a pris fin il y a dix mois. Ils ne couvrent donc **pas un seul jour** de la période 2022-2026 ; le pare-feu amont, conservé douze mois, n'en voit que les dernières semaines, sous forme de flux. La question « avons-nous été compromis pendant ces quatre ans et demi ? » n'a pas de réponse possible.
 
 Elle informe Pierre Vasseur dans ces termes exacts : *nous ne pouvons pas établir que nous n'avons pas été compromis.* C'est la phrase la plus difficile de tout le fil rouge, et c'est la seule honnête.
 
@@ -207,3 +218,8 @@ Une crise vulnérabilité se distingue d'un incident par son point de départ, m
 > - **conduire** une crise vulnérabilité, y compris quand la journalisation ne permet pas de conclure.
 >
 > **Ce que vous ne savez pas encore** : tout ce qui se dégrade en dehors des versions logicielles. C'est l'objet de la Partie IV.
+
+[^forti]: CERT-FR, [Activités de post-exploitation dans Fortinet FortiGate](https://www.cert.ssi.gouv.fr/alerte/CERTFR-2025-ALE-004/), CERTFR-2025-ALE-004.
+[^asa]: CERT-FR, [Multiples vulnérabilités dans Cisco ASA et FTD](https://www.cert.ssi.gouv.fr/alerte/CERTFR-2025-ALE-013/), CERTFR-2025-ALE-013.
+[^rfx]: CERT-FR, [fiche réflexe CERTFR-2025-RFX-002](https://cert.ssi.gouv.fr/uploads/CERTFR-2025-RFX-002-1.pdf).
+[^lopmi]: Code des assurances, [article L. 12-10-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047052970), issu de la loi du 24 janvier 2023 (LOPMI).

@@ -69,7 +69,7 @@ Voici le jeu minimal, formulé de manière directement réutilisable. Le modèle
 
 **Ce que ces référentiels encadrent**, indépendamment du schéma considéré : la sécurisation des postes et des accès d'administration du prestataire, la gestion et la traçabilité des comptes à privilèges, le cloisonnement entre les clients, la journalisation des actions d'administration, et les compétences et l'organisation du prestataire.
 
-⏱ **ÉTAT DE L'ART (à vérifier lors de chaque revue)** — En France, un référentiel dédié aux prestataires d'administration et de maintenance sécurisées a été élaboré par l'ANSSI. **Le statut exact du schéma de qualification et la liste des prestataires éventuellement qualifiés doivent être vérifiés directement sur le site de l'agence** : ce type de dispositif évolue, et une information périmée sur ce point peut orienter à tort un choix de prestataire. 📎 [S-15]
+⏱ **ÉTAT DE L'ART (vérifié le 24/12/2026)** — En France, l'ANSSI qualifie des **prestataires d'administration et de maintenance sécurisées (PAMS)** sur la base d'un référentiel dont la version applicable est la 1.1, d'octobre 2022[^pams]. **La liste des prestataires qualifiés, et le périmètre exact de chaque qualification, se vérifient sur le site de l'agence** : ce type de dispositif évolue, et une information périmée sur ce point peut orienter à tort un choix de prestataire. 📎 [S-15]
 
 **Ce que vous pouvez en faire même sans qualification formelle.** Le référentiel constitue une **grille d'exigences réutilisable** dans un appel d'offres ou un questionnaire fournisseur, indépendamment de tout schéma de certification. Cinq questions en tirent l'essentiel :
 
@@ -170,7 +170,7 @@ Munie de la note établissant que 620 postes n'ont reçu aucun correctif de séc
 
 → La suite en 🔴 §14.11, quand la chaîne de veille devra couvrir un périmètre devenu beaucoup plus large que le parc interne.
 
-→ **Chapitre 14 — Veille et sources de constats** : savoir qu'un problème existe — et distinguer les quinze origines de constats.
+→ **Chapitre 14 — Veille et sources de constats** : savoir qu'un problème existe — et distinguer les quatorze origines de constats.
 
 ## Synthèse mentale du chapitre 13
 
@@ -197,3 +197,5 @@ On délègue l'exécution, la détection et la production de preuve ; on ne dél
 > - **bâtir** un plan de sortie d'obsolescence financé, et exiger d'un prestataire les trois clauses qui rendent la mesure possible.
 >
 > **Ce que vous ne savez pas encore** : comment faire tourner la chaîne au quotidien. C'est l'objet de la Partie III.
+
+[^pams]: ANSSI, [Prestataires d'administration et de maintenance sécurisées (PAMS)](https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/pams/).

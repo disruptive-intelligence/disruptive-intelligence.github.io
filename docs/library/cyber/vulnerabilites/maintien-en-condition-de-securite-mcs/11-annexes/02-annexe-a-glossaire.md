@@ -50,7 +50,7 @@ up:
 **Délai d'observation** — Temps volontairement laissé entre publication et déploiement pour que les régressions apparaissent ailleurs. §18.3
 **Dénominateur** — Ensemble sur lequel un indicateur est rapporté ; l'attribut le plus important d'une mesure. §38.2
 **Dépendance transitive** — Dépendance d'une dépendance, non choisie directement. §3.6
-**Dépriorisation** — Décision documentée de ne pas traiter maintenant, avec date de revue. Un constat déprioritisé reste ouvert. §16.6
+**Dépriorisation** — Décision documentée de ne pas traiter maintenant, avec date de revue. Un constat dépriorisé reste ouvert. §16.6
 **Dérive de configuration** — Écart croissant entre l'état réel et la référence. §23.1
 **Dérogation** — Décision formalisée, datée, bornée et compensée de ne pas appliquer la règle. §7.4
 **Dette de sécurité** — Somme mesurable des corrections différées et de l'obsolescence. §1.6

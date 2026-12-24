@@ -158,7 +158,7 @@ Sans historique, aucun progrès n'est démontrable — et la démonstration de p
 
 **(b) Les deux versions**
 
-*Comité MCS* — les huit ci-dessus, avec les 41 actifs non scannés détaillés (14 exclus documentés, 27 à traiter) et les 9 tickets sans propriétaire accepté.
+*Comité MCS* — les lignes ci-dessus, soit six indicateurs, dont le premier (la conformité) se lit toujours avec ses quatre valeurs, avec les 41 actifs non scannés détaillés (14 exclus documentés, 27 à traiter) et les 9 tickets sans propriétaire accepté.
 
 *Direction générale* — quatre lignes seulement :
 
@@ -179,18 +179,18 @@ Sans historique, aucun progrès n'est démontrable — et la démonstration de p
 
 ## 38.9 🔴 FIL ROUGE — octobre 2028 : la question du directeur financier
 
-Claire Nadeau présente au comité de direction le tableau de bord trimestriel. Quatre indicateurs, une tendance sur huit trimestres.
+Claire Nadeau présente au comité de direction le tableau de bord trimestriel. Quatre indicateurs, une tendance sur onze trimestres.
 
-| Indicateur | T4 2026 | T4 2028 |
+| Indicateur | T4 2025 | T3 2028 |
 |---|---|---|
 | Conformité globale, périmètre de référence | 72 % | **94 %** |
-| Actifs hors support | 41 | **9** |
+| Serveurs et équipements hors support (postes suivis à part) | 41 | **9** |
 | Constats critiques échus | 61 | **7** |
 | Dérogations ouvertes | 3 | **19** |
 
 **La question de Karim Lebrun** porte sur la dernière ligne : *« Les trois premiers indicateurs s'améliorent nettement. Le quatrième a été multiplié par six. Comment interprétez-vous cela ? »*
 
-**La réponse de Claire**, et c'est le point de cet épisode : les 3 dérogations de 2026 ne signifiaient pas que l'organisation n'avait que trois exceptions. Elles signifiaient qu'elle n'en formalisait que trois. Les autres existaient — sous forme de constats jamais traités, de systèmes ignorés, de compensations informelles. Les 19 dérogations de 2028 sont la **partie enfin visible** d'une dette qui a en réalité diminué.
+**La réponse de Claire**, et c'est le point de cet épisode : les 3 dérogations de 2025 ne signifiaient pas que l'organisation n'avait que trois exceptions. Elles signifiaient qu'elle n'en formalisait que trois. Les autres existaient — sous forme de constats jamais traités, de systèmes ignorés, de compensations informelles. Les 19 dérogations de 2028 sont la **partie enfin visible** d'une dette qui a en réalité diminué.
 
 Elle le démontre par un chiffre complémentaire : les constats ouverts depuis plus de 180 jours et non qualifiés — les dérogations non formalisées du §17.10 — sont passés de **47 à 2**.
 

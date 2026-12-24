@@ -15,16 +15,18 @@ up:
 
 ## C.1 Le dossier initial
 
-**Nous sommes le vendredi 12 novembre 2027, 14 h 00.**
+**Nous sommes le vendredi 16 avril 2027, 14 h 00.**
+
+> Ce cas rejoue, avec le dossier complet, la nuit racontée au §18.14.
 
 ### Artefact 1 — l'avis reçu
 
-> **Avis de sécurité éditeur — moteur de base de données — 12/11/2027 08:00 UTC**
+> **Avis de sécurité éditeur — moteur de base de données — 16/04/2027 08:00 UTC**
 >
 > Une vulnérabilité affectant le traitement des connexions authentifiées permet à un utilisateur disposant de droits limités d'exécuter du code avec les privilèges du service.
 > Gravité : **élevée**. Exploitation observée : **aucune à ce jour**.
 > Versions affectées : `15.x` antérieures à `15.4.2`.
-> Correctif : `15.4.2`, publié le 12/11/2027 à 06:00 UTC.
+> Correctif : `15.4.2`, publié le 16/04/2027 à 06:00 UTC.
 >
 > *Notes de version — extrait, page 4, section « Modifications internes » :*
 > *« Le format de journal de réplication passe en version 3. Les instances en version 3 ne peuvent pas répliquer vers des instances en version 2. Une mise à jour simultanée de tous les membres d'un groupe de réplication est requise. »*
@@ -56,7 +58,7 @@ topologie: 1 nœud unique — PAS de réplication
 volumetrie: 2 % de la production
 integrations: 3 sur 7 simulées
 configuration: dérive non mesurée depuis 2026
-derniere_synchronisation_donnees: 2027-04-15
+derniere_synchronisation_donnees: 2026-10-15
 ```
 
 
@@ -68,7 +70,7 @@ derniere_synchronisation_donnees: 2027-04-15
 
 ### Artefact 5 — la proposition de l'équipe
 
-> *Courriel de M. Ferhaoui, 12/11/2027 14 h 12 :*
+> *Courriel de M. Ferhaoui, 16/04/2027 14 h 12 :*
 > « Vulnérabilité élevée sur le cluster HelioLink, correctif dispo. Je propose de l'appliquer demain soir dans la fenêtre habituelle, pour ne pas laisser traîner. C'est une version mineure, ça devrait bien se passer. »
 
 ### Artefact 6 — antécédents
@@ -84,7 +86,7 @@ derniere_synchronisation_donnees: 2027-04-15
 | # | Question | Livrable |
 |---|---|---|
 | 1 | Instruisez les deux risques **en parallèle**. | Tableau à deux colonnes |
-| 2 | Quelle décision prenez-vous le vendredi 12 à 17 h ? | Décision tracée |
+| 2 | Quelle décision prenez-vous le vendredi 16 à 17 h ? | Décision tracée |
 | 3 | Le scénario applique le correctif le samedi. Reconstituez ce qui se passe. | Chronologie |
 | 4 | Identifiez les causes racines, et ce qui a bien fonctionné. | Compte rendu |
 | 5 | Rédigez le plan d'amélioration. | Plan daté |
@@ -160,7 +162,7 @@ Le scénario applique le correctif malgré tout. Voici ce qui se produit.
 | 00:10 | Resynchronisation en cours. Le cluster fonctionne en mode dégradé — un seul réplica | — |
 | 01:20 | Resynchronisation terminée, cluster nominal, service rétabli | — |
 
-**Bilan** : **4 heures d'indisponibilité partielle** de la plateforme de télésuivi, un dimanche matin. **Aucune donnée perdue.** Deux établissements clients ont appelé le support.
+**Bilan** : **2 h 40 de service dégradé** (de 22 h 40 à 1 h 20) sur la plateforme de télésuivi, dans la nuit de samedi à dimanche. **Aucune donnée perdue.** Deux établissements clients ont appelé le support.
 
 ### Ce qui aurait pu être pire
 
@@ -265,10 +267,10 @@ C'est la question la plus importante du cas, et la plus mal traitée en pratique
 | 1 | Qualification en six questions rendue **champ obligatoire** du dossier de campagne C1, avec référence de la section des notes de version consultée | **P0** | Immédiat | RSSI |
 | 2 | Critères d'arrêt et décideur du retour arrière écrits **avant** toute intervention C1 (D.6) | **P0** | Immédiat | Exploitation |
 | 3 | **Écart recette/production mesuré sur les quatre axes** et déclaré dans chaque demande de changement | **P0** | 1 mois | Exploitation |
-| 4 | Cluster de recette à 3 nœuds pour HelioLink | P1 | T1 2028 | DSI — budget |
-| 5 | Retour arrière testé sur topologie représentative, **chronométré**, une fois par an et après tout changement d'architecture | P1 | T1 2028 | Exploitation |
+| 4 | Cluster de recette à 3 nœuds pour HelioLink | P1 | T4 2027 | DSI — budget |
+| 5 | Retour arrière testé sur topologie représentative, **chronométré**, une fois par an et après tout changement d'architecture | P1 | T4 2027 | Exploitation |
 | 6 | Point de non-retour identifié et écrit dans toute demande de changement touchant un composant à état | P1 | 1 mois | Exploitation |
-| 7 | Les deux indicateurs fonctionnels HelioLink intégrés aux critères d'arrêt par défaut | P2 | T1 2028 | Produit |
+| 7 | Les deux indicateurs fonctionnels HelioLink intégrés aux critères d'arrêt par défaut | P2 | T4 2027 | Produit |
 
 ---
 

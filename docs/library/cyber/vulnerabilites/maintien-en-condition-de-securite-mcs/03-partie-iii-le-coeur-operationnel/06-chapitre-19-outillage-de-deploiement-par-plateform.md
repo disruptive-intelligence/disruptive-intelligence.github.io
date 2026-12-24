@@ -46,6 +46,14 @@ Neuf critères suffisent à évaluer n'importe quel outil de déploiement, et à
 2. **Le redémarrage se pilote séparément** du déploiement. Un correctif installé et jamais redémarré n'est pas effectif — et les machines qui ne redémarrent jamais sont fréquentes.
 3. **La réversibilité ne se présume pas** (§2.5).
 
+⏱ **ÉTAT DE L'ART — WSUS (vérifié le 24/12/2026)**
+
+- **Déprécié, pas mort.** WSUS n'évolue plus depuis septembre 2024, mais reste pris en charge sur les versions de Windows Server qui l'incluent, 2025 compris[^wsusdep].
+- **Absent de la prochaine version.** Le rôle disparaît de Windows Server 2028, annoncé en novembre 2026[^wsus2028]. Un WSUS sur Server 2022 ou 2025 garde donc plusieurs années devant lui : c'est une dette à dater, pas une urgence.
+- **C'est une cible.** La faille CVE-2025-59287 (9,8) permettait d'exécuter du code à distance, sans compte, sur le serveur WSUS. Le premier correctif d'octobre 2025 était incomplet, un second a été publié hors cycle, et l'exploitation a suivi aussitôt[^wsuscve]. Un serveur qui distribue des mises à jour à tout le parc est un actif de niveau 0 : jamais joignable depuis Internet, corrigé en premier.
+
+Le fonctionnement pas à pas est dans le [Guide des mises à jour Windows et WSUS](../../guide-des-mises-a-jour-windows-et-wsus/index.md).
+
 ## 19.3 Écosystème Linux
 
 | Mécanisme | Principe | Point d'attention |
@@ -143,20 +151,20 @@ Avant tout achat, Claire Nadeau demande l'inventaire des mécanismes de déploie
 |---|---|---|
 | Console interne de l'exploitation | 176 serveurs Windows et Linux | Oui |
 | Console de l'infogérant | 620 postes | Oui, depuis janvier (§13.9) |
-| Mise à jour automatique native, non supervisée | 34 serveurs Linux découverts en 2026 | **Non** |
+| Mise à jour automatique native, non supervisée | 34 machines découvertes en 2026 : 19 serveurs de test, 13 appliances, 2 serveurs de la filiale | **Non** |
 | Consoles constructeurs | 6 équipements réseau | Non — relevé manuel |
 | Chaîne de construction de Nantes | Images de conteneurs | Oui, mais non rattachée au périmètre MCS |
 | Aucun | **11 postes de supervision, 3 automates, 38 services en ligne, tous les micrologiciels** | — |
 
-**Six mécanismes, aucune vue consolidée.** Le taux annoncé au comité provenait des deux premiers, soit 796 actifs sur un périmètre de référence en comptant nettement plus.
+**Cinq mécanismes, un angle mort, aucune vue consolidée.** Le taux annoncé au comité provenait des deux premiers, soit 796 actifs sur un périmètre de référence en comptant nettement plus.
 
 **Les trois décisions.**
 
 1. **Pas d'achat.** Les deux mécanismes principaux couvrent l'essentiel ; le problème n'est pas l'outillage, c'est la consolidation. Une extraction mensuelle rapprochée du périmètre de référence est mise en place — quelques jours de travail, aucun coût de licence.
-2. **Les 34 serveurs en mise à jour automatique non supervisée** sont rattachés à la console interne. Le contrôle révèle au passage que 12 d'entre eux appliquaient bien les correctifs mais n'avaient pas redémarré depuis plus de 400 jours — le piège exact du §19.3.
+2. **Les 34 machines en mise à jour automatique non supervisée** sont rattachées à la console interne. Le contrôle révèle au passage que 12 d'entre elles appliquaient bien les correctifs mais n'avaient pas redémarré depuis plus de 400 jours — le piège exact du §19.3.
 3. **Les applications tierces du poste de travail** deviennent le seul vrai sujet d'investissement. L'inventaire sur 30 postes remonte 47 applications distinctes, dont 9 hors support. C'est la ligne budgétaire retenue pour 2028.
 
-**Ce que Claire écrit dans sa note.** *Nous n'avions pas un problème d'outil, nous avions un problème de dénominateur. L'achat d'un outil supplémentaire aurait produit un septième rapport partiel.*
+**Ce que Claire écrit dans sa note.** *Nous n'avions pas un problème d'outil, nous avions un problème de dénominateur. L'achat d'un outil supplémentaire aurait produit un sixième rapport partiel.*
 
 **Livrable de l'épisode.** La consolidation par périmètre, et l'inventaire des applications tierces — première ligne du budget 2028.
 
@@ -173,5 +181,9 @@ Neuf critères évaluent n'importe quel outil de déploiement, et le plus décis
 1. Vous évaluez un outil de déploiement. Quel critère privilégiez-vous pour l'horizon à cinq ans, et quelles trois capacités perdez-vous s'il n'est pas rempli ?
 2. Votre parc Linux applique automatiquement les correctifs de sécurité. Quelle vérification faites-vous avant de le considérer comme à jour ?
 3. Cinq outils rapportent chacun plus de 95 % de conformité. Pourquoi ne pouvez-vous pas en déduire un taux global, et comment procédez-vous ?
+
+[^wsusdep]: Microsoft Learn, [Features removed or no longer developed in Windows Server](https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server).
+[^wsus2028]: BleepingComputer, [Microsoft removes WSUS server role in Windows Server 2028](https://www.bleepingcomputer.com/news/microsoft/microsoft-removes-wsus-server-role-in-windows-server-2028/), novembre 2026.
+[^wsuscve]: NVD, [CVE-2025-59287](https://nvd.nist.gov/vuln/detail/CVE-2025-59287) ; Microsoft, [mise à jour hors cycle du 24 octobre 2025](https://support.microsoft.com/help/5070893) (KB5070893).
 
 ---

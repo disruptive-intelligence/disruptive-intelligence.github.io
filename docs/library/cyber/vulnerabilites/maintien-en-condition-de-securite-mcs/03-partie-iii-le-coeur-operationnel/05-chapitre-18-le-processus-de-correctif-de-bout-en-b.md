@@ -72,6 +72,14 @@ Le §6.12 a posé le problème de la représentativité. Voici la mise en œuvre
 | 3 — Général | Le reste | 75 à 85 % | — |
 | 4 — Sensibles | Actifs critiques, cas particuliers | Quelques unités | Traitement unitaire |
 
+```mermaid
+flowchart LR
+    A0["Laboratoire"] --> A1["Pilote<br/>2 à 5 %"] --> A2["Représentatif<br/>10 à 20 %"] --> A3["Général<br/>75 à 85 %"] --> A4["Sensibles<br/>un par un"]
+```
+
+
+Chaque flèche est une décision : on ne la franchit que si le critère de passage est atteint. Sinon, on s'arrête et on revient en arrière.
+
 **Les deux erreurs de conception des anneaux :**
 
 1. **L'anneau pilote non représentatif.** Composé uniquement de machines de l'équipe informatique, il ne teste ni les applications métier, ni les configurations réelles, ni les usages. Il valide qu'un correctif s'installe, pas qu'il ne casse rien.
@@ -173,7 +181,7 @@ Les mises à jour défectueuses existent, y compris chez les éditeurs majeurs, 
 **Durée** 45 min · **Difficulté** 🟠 intermédiaire · **Prérequis** §18.4, §6.8 · **Livrable** tableau d'anneaux + grille de critères (D.6).
 **Compétences validées** — ✔ composer un anneau pilote représentatif ✔ écrire des critères de passage vérifiables ✔ traiter une population intermittente ✔ arbitrer une échéance intenable plutôt que la subir
 
-**Données fournies — parc de 340 postes**
+**Données fournies — 362 postes répartis en six populations**
 
 | Population | Nb | Particularités | Applications métier critiques | Connexion réseau interne |
 |---|---|---|---|---|
@@ -380,11 +388,11 @@ Le troisième contrôle est le plus important : un correctif installé sans red�
 **Les deux erreurs attendues**
 
 1. Publier 95 % sans mentionner les 5 serveurs hors console — le chiffre est exact et le périmètre est faux.
-2. Considérer la campagne close à 95 % : les 4,4 % non traités concentrent l'essentiel du risque résiduel (§18.10).
+2. Considérer la campagne close à 95 % : les 13 serveurs restants (7 % des serveurs éligibles), dont 8 non mesurés, concentrent l'essentiel du risque résiduel (§18.10).
 
 ## 18.14 🔴 FIL ROUGE — avril 2027 : la nuit du déploiement raté
 
-Campagne de montée de version mineure sur le cluster de bases de données d'HelioLink — trois nœuds, classe C1. Correctif de sécurité, vulnérabilité non exploitée mais gravité élevée, échéance à 30 jours.
+Campagne de montée de version mineure sur le cluster de bases de données d'HelioLink — trois nœuds, classe C1. Correctif de sécurité, vulnérabilité non exploitée mais de gravité élevée, échéance à 15 jours.
 
 **Ce qui était prévu.** Fenêtre samedi 22 h - 2 h. Test préalable en recette : concluant. Retour arrière annoncé par instantané des trois machines virtuelles. Malik Ferhaoui et un ingénieur d'astreinte.
 
@@ -392,7 +400,7 @@ Campagne de montée de version mineure sur le cluster de bases de données d'Hel
 
 À 23 h 10, décision de retour arrière. L'instantané est restauré : le nœud revient à sa version antérieure. Mais la réplication ne repart toujours pas — le nœud restauré est désormais en retard de quarante minutes de transactions, et le mécanisme de rattrapage automatique refuse de s'engager au-delà d'un certain écart.
 
-À 1 h 20, après une resynchronisation complète manuelle, le service est rétabli. Aucune donnée perdue. Quatre heures d'indisponibilité de la plateforme de télésuivi, un dimanche matin — période de faible usage, mais deux établissements clients ont appelé le support.
+À 1 h 20, après une resynchronisation complète manuelle, le service est rétabli. Aucune donnée perdue. Deux heures quarante de service dégradé sur la plateforme de télésuivi, dans la nuit de samedi à dimanche — période de faible usage, mais deux établissements clients ont appelé le support.
 
 **Les quatre causes racines identifiées au retour d'expérience :**
 

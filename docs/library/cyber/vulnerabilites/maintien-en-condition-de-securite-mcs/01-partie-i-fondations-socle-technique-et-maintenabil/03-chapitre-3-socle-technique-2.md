@@ -39,6 +39,10 @@ Une *appliance* virtuelle est une machine virtuelle préconstruite livrée par u
 
 Un conteneur est un processus isolé, exécuté à partir d'une **image** : une pile de couches en lecture seule contenant le système de fichiers minimal nécessaire à l'application.
 
+![Trois empilements : machines virtuelles, conteneurs sur serveur physique, conteneurs dans des machines virtuelles](../../../../assets/maintien-en-condition-de-securite-mcs-vm-conteneurs.webp)
+
+*Qui faut-il maintenir ? À gauche, chaque machine virtuelle a son propre système : autant de systèmes à corriger. Au centre, les conteneurs partagent celui de l’hôte. À droite, le cas le plus courant, les deux se cumulent. Figure : NIST, [SP 800-190](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf), figure 2 (recadrée).*
+
 Le changement de paradigme est total, et il faut le comprendre pour le reste du cours :
 
 > **On ne met pas à jour un conteneur. On reconstruit son image, et on remplace le conteneur.**
@@ -56,6 +60,10 @@ Correctif publié pour un composant
 ```
 
 
+![Des développeurs aux tests, puis au registre, à l’orchestrateur et aux hôtes](../../../../assets/maintien-en-condition-de-securite-mcs-chaine-conteneurs.webp)
+
+*La même chaîne vue par le NIST. Un correctif entre toujours par la gauche et ressort par la droite ; il ne s’applique jamais directement sur les hôtes en orange. Figure : NIST, [SP 800-190](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf), figure 3 (recadrée).*
+
 Cette chaîne est bien plus rapide et plus fiable qu'une correction classique — quand elle est automatisée. Elle est catastrophique quand elle ne l'est pas : une image construite il y a deux ans et jamais reconstruite accumule silencieusement toutes les vulnérabilités publiées depuis, et rien dans le système d'exploitation hôte ne le signalera.
 
 ⚠️ **PIÈGE — l'étiquette mouvante**
@@ -67,6 +75,10 @@ Une étiquette d'image comme `:latest` ne désigne pas un contenu figé : elle p
 ## 3.3 Kubernetes : la cadence vous est imposée
 
 Kubernetes orchestre des conteneurs sur un ensemble de machines. Trois particularités le rendent structurant pour le MCS.
+
+![Un nœud maître avec API Server, contrôleur, ordonnanceur et etcd ; deux nœuds avec Kubelet, Kube-Proxy et pods](../../../../assets/maintien-en-condition-de-securite-mcs-kubernetes-architecture.webp)
+
+*Autant d’objets à maintenir : le plan de contrôle en vert (aujourd’hui appelé « control plane »), les nœuds en bleu, et les images qui tournent dans les pods. Image : Khtan66, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kubernetes.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
 **Un rythme de publication soutenu et un support court.** Le projet publie environ trois versions mineures par an. Chaque version mineure reçoit **environ douze mois de support standard, suivis d'environ deux mois de maintenance limitée** — soit près de quatorze mois avant la fin de vie de la branche. Concrètement : **rester sur une version pendant deux ans n'est pas une option**, c'est une sortie de support. Le MCS d'un cluster n'est pas une activité occasionnelle, c'est un processus permanent, à inscrire au calendrier au même titre qu'une campagne de correctifs.
 Les offres managées appliquent leurs propres calendriers, parfois plus courts, parfois assortis d'un support étendu payant : ce point est traité au chapitre 30. 📎 [S-27]
@@ -156,6 +168,10 @@ Niveau 4/5 Systèmes d'information de gestion, bureautique
 
 L'enjeu de MCS est concentré sur les niveaux 1 à 3, et sur l'étanchéité du niveau 3,5.
 
+![Trois modèles côte à côte : Purdue avec DMZ, ISA/IEC 62443 et IIC](../../../../assets/maintien-en-condition-de-securite-mcs-purdue-iec62443.webp)
+
+*À gauche, le modèle Purdue avec ses zones démilitarisées. Au centre, l’approche ISA/IEC 62443 : des zones reliées par des conduits contrôlés, et le système de sûreté (SIS) isolé. Figure : NIST, [SP 800-82r3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf), figure 16 (recadrée).*
+
 **Ce qui change fondamentalement.**
 
 | Dimension | Informatique de gestion | Systèmes industriels |
@@ -189,8 +205,14 @@ C'est la couche la plus basse, la moins visible, et celle où le retard est le p
 - **La signature des mises à jour** empêche l'installation d'un micrologiciel non authentique.
 - **La protection contre le retour en arrière** empêche de réinstaller une version antérieure vulnérable — mécanisme indispensable, car sans lui un attaquant pourrait simplement « rétrograder » le composant pour retrouver une faille corrigée.
 
-⏱ **ÉTAT DE L'ART — un cas d'école en cours (vérifié le 30/07/2026)**
-Les certificats Microsoft de démarrage sécurisé émis en 2011 arrivent à expiration au terme de leurs quinze ans de validité : **KEK CA 2011** le 24 juin 2026, **UEFI CA 2011** le 27 juin 2026, **Windows Production PCA 2011** le 19 octobre 2026. Des certificats émis en 2023 les remplacent.
+⏱ **ÉTAT DE L'ART — un cas d'école désormais complet (vérifié le 24/12/2026)**
+Les certificats Microsoft de démarrage sécurisé émis en 2011 ont expiré au terme de leurs quinze ans de validité : **KEK CA 2011** le 24 juin 2026, **UEFI CA 2011** le 27 juin 2026, **Windows Production PCA 2011** le 19 octobre 2026. Des certificats émis en 2023 les remplacent.
+
+**Ce qui a changé le 19 octobre 2026**[^sb-kb] :
+
+- le gestionnaire de démarrage signé avec le certificat de 2011 est figé : il ne recevra plus aucun correctif ;
+- Microsoft ne signe plus rien avec ce certificat. Une politique de contrôle des applications (App Control, ex-WDAC) qui ne fait confiance qu'à lui peut donc bloquer des fichiers récents et légitimes ;
+- la mise à jour vers les certificats de 2023 reste possible après l'expiration : ce n'est pas trop tard, c'est en retard.
 
 Ce cas mérite d'être étudié parce qu'il contient à lui seul cinq enseignements de MCS :
 
@@ -200,7 +222,7 @@ Ce cas mérite d'être étudié parce qu'il contient à lui seul cinq enseigneme
 4. **Forcer la correction peut casser.** Contourner l'attente par une modification manuelle peut provoquer un échec de démarrage ou une demande de clé de récupération de chiffrement de disque. C'est l'illustration exacte du conflit MCO/MCS du §1.2.
 5. **L'impact déborde l'éditeur concerné.** Les systèmes non-Windows dont le chargeur de démarrage est signé par la même autorité sont également concernés — une dépendance que peu d'organisations avaient cartographiée.
 
-📎 [S-25] — documentation officielle et billet technique de l'éditeur, consultés le 30/07/2026.
+📎 [S-25] — documentation officielle et billet technique de l'éditeur, consultés le 24/12/2026.
 
 ✅ **BONNE PRATIQUE (P1)** — Créez une ligne d'inventaire dédiée aux micrologiciels, avec un propriétaire nommé, et traitez leur mise à jour par anneaux de déploiement comme n'importe quel correctif à risque (chapitre 18). Un parc dont aucun micrologiciel n'a jamais été mis à jour n'a pas « zéro vulnérabilité de micrologiciel » : il a **zéro visibilité**.
 
@@ -241,5 +263,7 @@ Chaque couche d'abstraction ajoute une frontière de responsabilité, et c'est s
 1. Votre organisation utilise une base de données managée chez un fournisseur cloud. Citez trois activités de MCS qui restent intégralement à votre charge.
 2. Une image de conteneur en production a été construite il y a quatorze mois et n'a jamais été reconstruite. Le système d'exploitation des nœuds est parfaitement à jour. Où est le problème, et quel indicateur unique l'aurait révélé ?
 3. Un responsable d'usine refuse tout scan de vulnérabilités sur son réseau industriel. A-t-il tort ? Que proposez-vous à la place, et quelle est la contrepartie de votre proposition ?
+
+[^sb-kb]: Microsoft, [Windows Production CA 2011 expiration and bootloader updates](https://support.microsoft.com/help/5132953) (KB5132953), 22 octobre 2026.
 
 ---

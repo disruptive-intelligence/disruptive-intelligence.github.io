@@ -93,6 +93,8 @@ Quatre questions à poser à votre parc : combien de clés autorisées existent 
 
 ✅ **BONNE PRATIQUE (P0)** — Constituez un inventaire des certificats avec leurs dates d'expiration et une alerte à 60, 30 et 7 jours. C'est l'une des mesures au meilleur rapport effort/incidents évités de tout le cours. Le renouvellement automatisé, là où il est possible, supprime le problème plutôt que de l'alerter.
 
+⏱ **ÉTAT DE L'ART (vérifié le 24/12/2026)** — Pour les certificats TLS publics, l'automatisation n'est plus une option. La durée maximale est passée à **200 jours** le 15 mars 2026 ; elle tombera à **100 jours** le 15 mars 2027, puis à **47 jours** le 15 mars 2029[^cab]. Un renouvellement manuel annuel deviendra huit renouvellements par an et par certificat. Une alerte à 60 jours n'aura alors plus de sens : elle se déclencherait dès l'émission. Voir le cours [Certificats numériques et PKI en entreprise](../../../cryptographie/certificats-numeriques-et-pki-en-entreprise/index.md).
+
 ## 24.7 Magasins de confiance
 
 Chaque système, chaque application, chaque environnement d'exécution embarque sa propre liste d'autorités de confiance. Trois sujets de MCS en découlent :
@@ -115,7 +117,9 @@ Chaque système, chaque application, chaque environnement d'exécution embarque 
 | Éviter les algorithmes codés en dur dans les applications | Moyen | Rend le changement futur possible |
 | Exiger l'agilité cryptographique dans les cahiers des charges | Nul | Structurant (§6.2) |
 
-**Ce qui relève de la trajectoire** : la transition vers des algorithmes résistants aux futurs calculateurs quantiques est engagée au niveau des standards, avec des calendriers pluriannuels. Pour la quasi-totalité des organisations, l'action actionnable aujourd'hui n'est pas de migrer, c'est de **savoir où l'on utilise quoi** — c'est-à-dire la première ligne du tableau. Sans inventaire cryptographique, aucune migration future ne sera pilotable.
+**Ce qui relève de la trajectoire** : la transition vers des algorithmes résistants aux futurs calculateurs quantiques est engagée au niveau des standards, avec des calendriers pluriannuels. Les premiers standards du NIST datent d'août 2024 (FIPS 203, 204 et 205), et la feuille de route européenne demande aux États d'avoir commencé fin 2026, d'avoir protégé les usages les plus sensibles fin 2030 et le reste, autant que possible, fin 2035[^pqc].
+
+Pour la plupart des organisations, la première action reste de **savoir où l'on utilise quoi** — c'est-à-dire la première ligne du tableau. Sans inventaire cryptographique, aucune migration ne sera pilotable. Une exception doit passer devant : les données qui devront rester secrètes encore dans dix ou quinze ans. Un attaquant peut les intercepter chiffrées aujourd'hui et les déchiffrer plus tard.
 
 ## 24.9 Accès distants et d'administration
 
@@ -185,5 +189,8 @@ Un annuaire accumule et aucune mise à jour ne réduit cette accumulation : comp
 1. Vous effectuez la rotation d'un secret et l'opération est déclarée réussie. Qu'est-ce qui n'est pas encore prouvé, et quel test le prouve ?
 2. Pourquoi les autorisations déléguées à des applications tierces constituent-elles un angle mort plus important qu'un compte utilisateur oublié ?
 3. Votre direction vous demande de préparer la transition cryptographique post-quantique. Quelle est la seule action réellement utile à engager cette année, et pourquoi les autres en dépendent-elles ?
+
+[^cab]: CA/Browser Forum, [Baseline Requirements](https://cabforum.org/working-groups/server/baseline-requirements/requirements/) pour les certificats TLS, section 6.3.2 (scrutin SC-081v3).
+[^pqc]: NIST, [FIPS 203](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.203.pdf), août 2024 ; Commission européenne, [feuille de route coordonnée pour la transition post-quantique](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography).
 
 ---

@@ -66,6 +66,11 @@ Pour chaque service que vous utilisez, une ligne : *qui maintient quoi, qui déc
 ⚠️ **PIÈGE — la version d'environnement d'exécution des fonctions**
 Une organisation peut avoir déployé plusieurs centaines de fonctions au fil des années, chacune avec sa version d'environnement d'exécution. Quand le fournisseur déprécie une version, toutes les fonctions concernées doivent être migrées — et l'inventaire n'existe généralement pas. Constituez-le **avant** l'annonce de dépréciation, pas après.
 
+⏱ **Deux calendriers réels (vérifiés le 24/12/2026)**
+
+- **AWS Lambda** publie trois dates par environnement : dépréciation, interdiction de créer, interdiction de modifier. Pour Node.js 22 : 30 mai, 29 juillet et 31 août 2027[^lambda]. Après la troisième, la fonction tourne encore, mais vous ne pouvez plus la corriger.
+- **Amazon EKS** couvre une version de Kubernetes quatorze mois, puis douze mois de support étendu **facturé en plus et activé par défaut**. Au terme, le cluster est mis à niveau d'office[^eks]. Ne pas décider, ici, c'est payer puis subir.
+
 ## 30.5 Ce que le fournisseur corrige, et le prix
 
 **Ce qu'il apporte** : les correctifs de l'infrastructure et, selon le service, du système et de l'environnement d'exécution, appliqués à une échelle et avec une rapidité qu'aucune organisation ne peut atteindre seule.
@@ -162,5 +167,8 @@ La responsabilité diminue avec le niveau de service mais ne disparaît jamais, 
 1. Votre fournisseur annonce la fin de support d'une version de service managé dans quatre mois. Qu'est-ce qui est négociable, qu'est-ce qui ne l'est pas, et quel processus aurait dû vous alerter onze mois plus tôt ?
 2. Un groupe d'instances à mise à l'échelle automatique porte une vulnérabilité. Pourquoi corriger les instances est-il une perte de temps, et quel indicateur unique aurait prévenu la situation ?
 3. Pourquoi un garde-fou préventif est-il structurellement supérieur à un contrôle de posture détectif, et dans quel cas le second reste-t-il indispensable ?
+
+[^lambda]: AWS, [Lambda runtimes](https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html).
+[^eks]: AWS, [Understanding the Kubernetes version lifecycle on Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html).
 
 ---

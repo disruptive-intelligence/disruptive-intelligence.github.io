@@ -87,7 +87,7 @@ C'est aussi le mécanisme qui rend possible une mesure compensatoire propre : d�
 
 Pour qu'un déploiement progressif fonctionne, deux versions doivent **coexister** — au moins quelques minutes, parfois plusieurs jours. Cela impose une discipline.
 
-**La compatibilité descendante** : la nouvelle version doit continuer à comprendre ce que produit l'ancienne. **La compatibilité ascendante**, plus rarement pensée : l'ancienne version ne doit pas se casser en recevant ce que produit la nouvelle.
+**La compatibilité descendante** (*backward compatibility*) : la nouvelle version doit continuer à comprendre ce que produit l'ancienne. **La compatibilité ascendante** (*forward compatibility*), plus rarement pensée : l'ancienne version ne doit pas se casser en recevant ce que produit la nouvelle.
 
 **Les règles pratiques qui suffisent dans 90 % des cas :**
 
@@ -152,11 +152,14 @@ Reprenons le §2.5 et généralisons.
 |---|---|---|
 | Application sans état | Élevée | Redéploiement de la version antérieure |
 | Conteneur | Très élevée | Redéploiement de l'image précédente |
-| Machine virtuelle | Élevée | Instantané pris avant l'intervention |
+| Machine virtuelle | Élevée, **sauf base de données et contrôleur de domaine** | Instantané pris avant l'intervention, supprimé une fois la vérification faite |
 | Correctif de système d'exploitation | **Variable, à vérifier** | Instantané ou redéploiement, jamais la désinstallation seule |
 | Micrologiciel | Faible à nulle | Double partition d'image quand elle existe (§2.7) |
 | Migration de schéma | **Nulle après contraction** | Découpage expansion/contraction (§6.7) |
 | Modification d'annuaire | Faible | Sauvegarde autorisée + procédure documentée |
+
+⚠️ **PIÈGE — l'instantané d'une machine à état**
+Revenir à un instantané efface aussi tout ce qui a été écrit depuis : commandes, dossiers, mots de passe changés. Sur une base de données, préférez la sauvegarde applicative et ses journaux. Sur un contrôleur de domaine, la réplication avec les autres rend l'opération délicate : la voie normale est de reconstruire le contrôleur ou de restaurer une sauvegarde prévue pour l'annuaire.
 
 **La règle unique** : un plan de retour arrière **non testé** n'est pas un plan, c'est une intention. Testez-le sur un environnement représentatif, chronométrez-le, et notez sa durée dans la demande de changement — parce que c'est cette durée, et non la probabilité de l'incident, qui déterminera si vous osez déployer.
 

@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-> ⏱ **Annexe versionnée — vérifiée le 30 juillet 2026.** Péremption recommandée : **12 mois**.
+> ⏱ **Annexe versionnée — vérifiée le 24 décembre 2026.** Péremption recommandée : **12 mois**.
 > Organisée par **famille**, avec deux à trois exemples représentatifs. **Aucun tarif détaillé** : les prix sont négociés, dépendants des offres groupées, régionaux et rapidement obsolètes. Seuls les *modèles* de facturation figurent ici, car eux seuls sont structurants pour un budget. Aucun outil n'est une solution universelle.
 
 

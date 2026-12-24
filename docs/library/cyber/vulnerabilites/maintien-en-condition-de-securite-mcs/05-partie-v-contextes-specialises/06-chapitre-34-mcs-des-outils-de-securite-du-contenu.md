@@ -25,6 +25,8 @@ Le constat est régulier, et contre-intuitif : les outils censés protéger le s
 
 **Le rappel qui tranche** : ces outils sont des **actifs de niveau 0**. La console de sauvegarde accède à toutes les données, l'outil de déploiement exécute du code partout, le scanner détient les identifiants privilégiés du parc (§15.3), le coffre-fort concentre les accès. Leur compromission n'est pas un incident de sécurité parmi d'autres : c'est la fin de la partie.
 
+⏱ **Exemple réel** : la faille CVE-2024-40711 de Veeam Backup & Replication (9,8) permettait d'exécuter du code à distance sans compte sur le serveur de sauvegarde. Corrigée en septembre 2024, elle figurait le mois suivant au catalogue KEV, avec la mention d'un usage par des groupes de rançongiciel[^veeam]. Le serveur qui devait permettre de se relever était devenu la porte d'entrée.
+
 ## 34.2 Deux objets distincts : le logiciel et le contenu
 
 C'est la distinction structurante du chapitre, et elle est presque toujours confondue.
@@ -92,7 +94,7 @@ Un agent installé n'est pas un agent qui fonctionne. Cinq états à distinguer,
 
 **Le dernier état est le plus dangereux** : une machine sans agent n'apparaît pas dans la console, donc pas dans le taux de conformité. C'est très exactement le problème du dénominateur (§10.11), appliqué aux outils de sécurité. La couverture se calcule **sur le périmètre de référence**, jamais sur ce que l'outil connaît.
 
-✅ **BONNE PRATIQUE (P1)** — Réalisez périodiquement un **test de fonctionnement contrôlé** : déposer sur un échantillon de machines un fichier de test standard prévu à cet effet, et vérifier que la détection remonte bien jusqu'à la console. Cela vérifie la chaîne complète — agent, communication, console, alerte — et non la seule présence du logiciel.
+✅ **BONNE PRATIQUE (P1)** — Réalisez périodiquement un **test de fonctionnement contrôlé** : déposer sur un échantillon de machines le fichier de test [EICAR](https://www.eicar.org/download-anti-malware-testfile/), inoffensif et reconnu par tous les antivirus, et vérifier que la détection remonte bien jusqu'à la console. Cela vérifie la chaîne complète — agent, communication, console, alerte — et non la seule présence du logiciel. EICAR ne teste que la détection par signature : pour un EDR, utilisez en plus le test de détection fourni par l'éditeur.
 
 ## 34.6 Sauvegardes : maintenir l'infrastructure qui vous sauvera
 
@@ -230,3 +232,5 @@ Les outils de sécurité figurent régulièrement parmi les composants les moins
 > - **maintenir** les outils de sécurité eux-mêmes, en distinguant le logiciel du contenu de détection.
 >
 > **Ce que vous ne savez pas encore** : comment faire tenir tout cela dans la durée. C'est l'objet de la Partie VI.
+
+[^veeam]: NVD, [CVE-2024-40711](https://nvd.nist.gov/vuln/detail/CVE-2024-40711) ; CISA, [catalogue KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), entrée du 17 octobre 2024.

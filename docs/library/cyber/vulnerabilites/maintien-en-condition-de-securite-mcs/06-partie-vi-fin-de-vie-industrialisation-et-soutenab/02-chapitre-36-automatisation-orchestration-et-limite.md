@@ -93,9 +93,14 @@ Indicateurs (ch. 38)
 
 ## 36.6 ⏱ Tendance : volumétrie et vitesse
 
-*Bloc daté, vérifié le 30/07/2026.*
+*Bloc daté, vérifié le 24/12/2026.*
 
-La découverte de vulnérabilités s'accélère, notamment sous l'effet de méthodes de recherche assistées. Trois conséquences pour le dimensionnement des processus, sans dramatisation :
+La découverte de vulnérabilités s'accélère, notamment sous l'effet de l'IA. Les chiffres de 2026 disent deux choses à la fois :
+
+- **le volume explose** : plus de 100 000 CVE publiées dès la mi-novembre, plus du double de 2025[^vol36] ;
+- **l'exploitation ne suit pas au même rythme** : au premier semestre, les CVE ont augmenté de 45 % et les vulnérabilités exploitées de 10 %. Sur 1 061 découvertes attribuées à une IA, 14 étaient exploitées[^vc36].
+
+Le risque d'accélération reste réel du côté de l'attaque : le C4 a consacré une note à ces outils en 2026[^c4], détaillée dans le cours [IA et sécurité](../../../ia/ia-et-securite/index.md). Trois conséquences pour le dimensionnement des processus, sans dramatisation :
 
 1. **La pression porte sur la vitesse de remédiation**, pas sur la qualité du triage. Une organisation capable de décider vite mais lente à déployer sera limitée par le déploiement.
 2. **Le regroupement devient plus rentable que le traitement unitaire** (§16.7) : la montée de version et la reconstruction d'image absorbent le volume, le traitement constat par constat ne le peut pas.
@@ -106,6 +111,12 @@ La découverte de vulnérabilités s'accélère, notamment sous l'effet de méth
 ## 36.7 ⚠️ Le risque systémique de l'automatisation
 
 Une mise à jour défectueuse, déployée manuellement, touche quelques machines avant qu'on ne l'arrête. Déployée automatiquement sans garde-fou, elle touche l'ensemble du parc en quelques minutes.
+
+⏱ **Le précédent : CrowdStrike, 19 juillet 2024.** Un fichier de contenu défectueux, poussé d'un coup à tous les clients, a mis en panne environ **8,5 millions de machines Windows**, soit moins de 1 % du total mondial, mais dans les hôpitaux, les aéroports et les banques[^cs]. Beaucoup de clients avaient pourtant réglé leurs agents en version N-1 : ce réglage portait sur le logiciel, pas sur ses fichiers de contenu. À vérifier chez vous : **qu'est-ce que vos anneaux ne ralentissent pas ?**
+
+![Panneaux d’affichage d’un aéroport figés sur l’écran bleu de Windows](../../../../assets/maintien-en-condition-de-securite-mcs-crowdstrike-laguardia.webp)
+
+*Aéroport LaGuardia, New York, juillet 2024 : même les panneaux publicitaires affichent l’écran bleu. Image : Smishra1, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CrowdStrike_BSOD_at_LGA.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
 **Les quatre garde-fous non négociables** :
 
@@ -139,5 +150,10 @@ L'ordre d'automatisation compte, et l'intuition conduit au mauvais : collecte, c
 1. Votre direction veut automatiser le déploiement des correctifs avant tout le reste. Quel est le problème, et par quoi proposez-vous de commencer ?
 2. Sur quel critère unique décidez-vous qu'un périmètre peut recevoir de l'auto-remédiation ?
 3. Pourquoi une chaîne d'automatisation non surveillée est-elle plus dangereuse qu'un processus manuel équivalent ?
+
+[^vol36]: The Register, [This year's bug count just passed 100K](https://www.theregister.com/security/2026/11/13/this-years-bug-count-just-passed-100k/5309882), 13 novembre 2026.
+[^vc36]: VulnCheck, [State of Exploitation 1H 2026](https://www.vulncheck.com/blog/state-of-exploitation-1h-2026), 28 juillet 2026.
+[^c4]: C4, [note CERTFR-2026-CTI-011](https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-011.pdf), 2026.
+[^cs]: Microsoft, [Helping our customers through the CrowdStrike outage](https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/), 20 juillet 2024.
 
 ---

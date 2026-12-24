@@ -9,7 +9,7 @@ up:
 
 ## Annexe M — Registre de sources
 
-> ⏱ **Annexe versionnée — dernière vérification : 1er août 2026.**
+> ⏱ **Annexe versionnée — dernière vérification : 24 décembre 2026.** Depuis la version 1.7, les faits datés portent aussi une note de bas de page avec lien, en fin de chapitre.
 > Chaque fait périssable du cours renvoie à une entrée de ce registre. Le **niveau de source** indique la force de la référence : `T` texte juridique · `D` documentation officielle de l'éditeur ou de l'organisme · `N` norme ou standard · `S` source secondaire (presse spécialisée, cabinet, analyse tierce).
 
 
@@ -27,19 +27,19 @@ up:
 ### M.2 Réglementation européenne et française
 
 **[S-01]** — Union européenne — *Directive (UE) 2022/2555 (NIS2)*
-Niveau `T` · Vérifié le 30/07/2026 · Utilisé au §8.1, annexe F.
+Niveau `T` · Vérifié le 24/12/2026 · Utilisé au §8.1, annexe F.
 *Point de vigilance* : pour une entreprise privée, les obligations opérationnelles résultent principalement du droit national de transposition. Le statut exact doit être vérifié dans chaque juridiction.
 
 **[S-02]** — République française — *Projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité* — dossier législatif public
-Niveau `T` · Vérifié le 22/12/2026 · **Adopté définitivement le 15/12/2026, promulgation non constatée à cette date** · Utilisé au §8.1, §8.10, annexe F.
-*À revérifier en priorité* : c'est le déclencheur de revue anticipée n° 1 du document.
+Niveau `T` · Vérifié le 24/12/2026 · **Adopté définitivement le 15/12/2026, promulgation non constatée à cette date** · Utilisé au §8.1, §8.10, annexe F.
+*À revérifier en priorité* : la promulgation est attendue pour fin décembre 2026 ; c'est le déclencheur de revue anticipée n° 1 du document.
 
 **[S-03]** — ANSSI — *Référentiel d'exigences de cybersécurité (ReCyF)*
-Version de travail du **17/03/2026** · Niveau `D` · Vérifié le 30/07/2026 · Utilisé au §8.2, §8.10, annexe F.
+Version de travail du **17/03/2026** · Niveau `D` · Vérifié le 24/12/2026 · Utilisé au §8.2, §8.10, annexe F.
 *Point de vigilance* : le document porte explicitement la mention « version de travail ». Il n'est pas opposable en l'état. Les numéros d'objectifs cités dans le cours doivent être revérifiés contre la version définitive.
 
 **[S-04]** — Union européenne — *Règlement (UE) 2024/2847 relatif à des exigences horizontales de cybersécurité pour les produits comportant des éléments numériques (Cyber Resilience Act)*
-Niveau `T` · Vérifié le 01/08/2026 · Articles utilisés :
+Niveau `T` · Vérifié le 24/12/2026 · Articles utilisés :
 
 - **art. 13** — exigences de gestion des vulnérabilités, applicable au 11/12/2027 → §33.7
 - **art. 14** — obligations de signalement, applicable au 11/09/2026 → §33.5, §8.3
@@ -48,7 +48,7 @@ Niveau `T` · Vérifié le 01/08/2026 · Articles utilisés :
 - annexes relatives à la documentation technique → §33.7
 
 **[S-05]** — Commission européenne — *Cyber Resilience Act — Reporting obligations*, page officielle « Shaping Europe's digital future »
-Niveau `D` · Vérifié le 01/08/2026 · Utilisé au §33.5, §33.9, annexe F.
+Niveau `D` · Vérifié le 24/12/2026 · Utilisé au §33.5, §33.9, annexe F.
 *Contenu retenu* : applicabilité au 11/09/2026 · alerte précoce sous 24 h · notification sous 72 h · rapport final sous 14 jours après disponibilité d'une mesure corrective pour une vulnérabilité activement exploitée, sous un mois pour un incident grave.
 
 **[S-06]** — Analyses juridiques concordantes sur la portée de l'article 14 et du régime transitoire de l'article 69
@@ -57,7 +57,7 @@ Niveau `S` · Vérifié le 01/08/2026 · Utilisé au §33.5, §33.6, §33.9.
 
 **[S-07]** — Union européenne — *Règlement (UE) 2016/679 (RGPD)*, article 32
 Niveau `T` · Vérifié le 30/07/2026 · Utilisé au §8.6, annexe F.
-*Point de vigilance* : les affirmations du cours sur la pratique des autorités de contrôle doivent être rattachées, dans votre contexte, aux **délibérations publiées** de l'autorité compétente. Le cours ne cite aucune décision particulière et présente une tendance, pas une règle.
+*Point de vigilance* : les affirmations du cours sur la pratique des autorités de contrôle doivent être rattachées, dans votre contexte, aux **délibérations publiées** de l'autorité compétente. Le cours cite une décision à titre d'exemple (CNIL, SAN-2025-015) : elle illustre une tendance, pas une règle.
 
 **[S-08]** — Union européenne — *Règlement (UE) 2022/2554 (DORA)* · **[S-09]** — *Règlement (UE) 2017/745 (MDR)* et *2017/746 (IVDR)*
 Niveau `T` · Vérifiés le 30/07/2026 · Utilisés au §8.5, §33.8, annexe F.
@@ -75,61 +75,61 @@ Niveau `N` · Vérifié le 30/07/2026 · Contrôles utilisés au §8.4 :
 
 **[S-11]** — Série IEC 62443 — sécurité des systèmes d'automatisation et de contrôle industriels
 Niveau `N` · Vérifié le 30/07/2026 · Utilisé au §29.2, annexe F.
-*Point de vigilance* : la série comporte plusieurs parties aux publics différents (exploitant, intégrateur, fabricant). Le cours en retient la logique de zones, conduits et répartition des rôles, sans citer de partie particulière.
+*Point de vigilance* : la série comporte plusieurs parties aux publics différents (exploitant, intégrateur, fabricant). Le cours en retient la logique de zones, conduits et répartition des rôles, et indique à qui s'adresse chaque partie.
 
 **[S-12]** — PCI DSS, version 4.x · **[S-13]** — Référentiel HDS · **[S-14]** — Référentiel SecNumCloud
 Niveau `N` · Vérifiés le 30/07/2026 · Utilisés au §8.5, annexe F.
-*Point de vigilance* : pour chacun, la **version applicable** et les exigences précises doivent être identifiées selon votre périmètre. Le cours ne cite aucun numéro d'exigence.
+*Point de vigilance* : pour chacun, la **version applicable** et les exigences précises doivent être identifiées selon votre périmètre. Pour PCI DSS, le cours cite les exigences 6.3.3 et 11.3 de la version 4.0.1.
 
 **[S-15]** — ANSSI — référentiel relatif aux **prestataires d'administration et de maintenance sécurisées (PAMS)**
-Niveau `D` · Vérifié le 30/07/2026 · Utilisé au §13.4.
+Niveau `D` · Vérifié le 24/12/2026 · Utilisé au §13.4.
 *Point de vigilance* : **le statut du schéma de qualification et la liste des prestataires éventuellement qualifiés doivent être vérifiés directement sur le site de l'agence.** Une information périmée sur ce point peut orienter à tort un choix de prestataire.
 
 
 ### M.4 Écosystème des vulnérabilités
 
 **[S-16]** — NIST — annonce relative à la **priorisation de l'enrichissement du NVD** à compter du **15/04/2026**
-Niveau `D` · Vérifié le 30/07/2026 · Utilisé au §1.8, §4.9, §16.8.
+Niveau `D` · Vérifié le 24/12/2026 · Utilisé au §1.8, §4.9, §16.8.
 *Formulation exacte à conserver* : toutes les vulnérabilités continuent d'être enregistrées ; c'est l'**enrichissement** — scores, correspondances produit, classification — qui devient sélectif, priorisé sur les vulnérabilités connues comme exploitées, les logiciels utilisés par l'administration fédérale américaine et les logiciels critiques. Les autres fiches peuvent porter la mention *Not Scheduled*.
 
 **[S-17]** — FIRST — **EPSS**, documentation du modèle et calendrier de versions
-Niveau `D` · Vérifié le 30/07/2026 · Utilisé au §4.5, §38.4, annexe H.
+Niveau `D` · Vérifié le 24/12/2026 · Utilisé au §4.5, §38.4, annexe H.
 *Fait retenu* : la version 5 du modèle a commencé à publier ses scores le **15/06/2026** — date de **rupture de série** pour tout indicateur fondé sur un seuil de score.
 
 **[S-18]** — FIRST — **CVSS v4.0**, spécification et guide d'utilisation
-Niveau `N` · Vérifié le 30/07/2026 · Utilisé au §4.4, annexe C.
+Niveau `N` · Vérifié le 24/12/2026 · Utilisé au §4.4, annexe C.
 *Fait retenu* : la documentation du standard indique explicitement que CVSS mesure une **sévérité**, non un risque.
 
 **[S-19]** — IETF — **RFC 9116**, *A File Format to Aid in Security Vulnerability Disclosure* (`security.txt`)
 Niveau `N` · Vérifié le 01/08/2026 · Utilisé au §33.3.
 
 **[S-20]** — CISA — **catalogue des vulnérabilités connues comme exploitées** · **[S-21]** — CISA — **BOD 26-04**, publiée le 10/06/2026
-Niveau `D` · Vérifiés le 30/07/2026 · Utilisés au §4.6, §8.7.
+Niveau `D` · Vérifiés le 24/12/2026 · Utilisés au §4.6, §8.7.
 *Point de vigilance majeur* : une directive opérationnelle contraignante de cette autorité s'impose **aux seules agences civiles fédérales américaines**. Elle constitue pour une organisation européenne un **modèle méthodologique**, jamais une obligation.
 
 **[S-22]** — ENISA — **base européenne de vulnérabilités (EUVD)**
-Niveau `D` · Vérifié le 30/07/2026 · Utilisé au §4.9, §14.4.
+Niveau `D` · Vérifié le 24/12/2026 · Utilisé au §4.9, §14.4.
 
 **[S-23]** — Formats d'inventaire et d'exploitabilité : **CycloneDX**, **SPDX**, **CSAF**, **VEX**
-Niveau `N` · Vérifiés le 30/07/2026 · Utilisés au §4.8, §25.11, §25.19.
+Niveau `N` · Vérifiés le 24/12/2026 · Utilisés au §4.8, §25.11, §25.19.
 
 
 ### M.5 Cycles de vie produits
 
 **[S-24]** — Microsoft — pages officielles de **cycle de vie** et de **support étendu Windows 10**
-Niveau `D` · Vérifiées le 30/07/2026 · Utilisées au §2.4, §12.4, §12.5, cas B, annexe H.
+Niveau `D` · Vérifiées le 24/12/2026 · Utilisées au §2.4, §12.4, §12.5, cas B, annexe H.
 *Faits retenus* : fin de support de Windows 10 le **14/10/2025** · programme de support étendu **grand public** prolongé jusqu'au **12/10/2027**, **excluant explicitement les appareils joints à un annuaire d'entreprise ou gérés par une solution de gestion de flotte** · programme **commercial** distinct, payant, à tarif croissant · Windows 10 Entreprise/IoT LTSB 2016 le **13/10/2026** · Windows Server 2016 le **12/01/2027**.
 
 **[S-25]** — Microsoft — documentation relative à l'**expiration des certificats de démarrage sécurisé** émis en 2011
-Niveau `D` · Vérifiée le 30/07/2026 · Utilisée au §1.3, §3.8, annexe H.
+Niveau `D` · Vérifiée le 24/12/2026 · Utilisée au §1.3, §3.8, annexe H.
 *Faits retenus* : KEK CA 2011 le **24/06/2026** · UEFI CA 2011 le **27/06/2026** · Windows Production PCA 2011 le **19/10/2026** · remplacement par les certificats émis en 2023 · les machines non mises à jour continuent de démarrer mais perdent la capacité de recevoir de futures révocations.
 
 **[S-26]** — Microsoft Learn — **correction à chaud (hotpatching) sur machines rattachées à Azure Arc**
-Niveau `D` · Vérifiée le 30/07/2026 · Utilisée au §2.5.
+Niveau `D` · Vérifiée le 24/12/2026 · Utilisée au §2.5.
 *Faits retenus* : disponible pour Windows Server 2025 éditions Standard et Datacenter · **sans coût additionnel depuis le 19/05/2026** (facturation par cœur supprimée) · cadence de mise à jour de référence trimestrielle avec redémarrage, suivie de deux mois de correctifs à chaud · prérequis dont la sécurité basée sur la virtualisation et le démarrage sécurisé · pilotes, micrologiciels et certains composants **hors périmètre**.
 
 **[S-27]** — Projet Kubernetes — **politique de support des versions**
-Niveau `D` · Vérifiée le 30/07/2026 · Utilisée au §3.3, §30.4, annexe H.
+Niveau `D` · Vérifiée le 24/12/2026 · Utilisée au §3.3, §30.4, annexe H.
 *Faits retenus* : environ trois versions mineures par an · environ **douze mois de support standard** suivis d'environ **deux mois de maintenance limitée** · les offres managées appliquent leurs propres calendriers.
 
 

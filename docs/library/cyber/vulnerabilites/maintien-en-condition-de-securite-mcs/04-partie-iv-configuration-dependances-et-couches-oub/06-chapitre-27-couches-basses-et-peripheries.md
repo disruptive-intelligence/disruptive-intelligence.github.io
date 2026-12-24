@@ -26,6 +26,8 @@ Le §3.8 a posé les mécanismes. Voici la mise en œuvre.
 
 ⚠️ **Le contrôleur de gestion à distance mérite un traitement particulier.** Il permet d'allumer, éteindre, réinstaller et prendre la main sur un serveur, indépendamment du système d'exploitation. Il dispose de sa propre pile réseau, de sa propre interface d'administration et de ses propres comptes — souvent les comptes par défaut du constructeur. C'est un **actif de niveau 0** au sens du §11.7, et il est presque systématiquement absent des inventaires.
 
+⏱ Ce n'est plus théorique : en juin 2025, une faille des contrôleurs AMI MegaRAC (CVE-2024-54085, note maximale de 10), présents chez plusieurs constructeurs de serveurs, est devenue la première de cette famille à entrer au catalogue KEV[^bmc].
+
 **Les trois vérifications prioritaires** sur ces contrôleurs : sont-ils sur un réseau d'administration séparé ? les comptes par défaut ont-ils été changés ? à quelle version sont-ils ?
 
 **Le déploiement**, quand il est décidé : il suit les anneaux du §18.4, avec deux précautions supplémentaires — un micrologiciel interrompu en cours d'écriture peut rendre le matériel inutilisable, et l'ordre entre composants importe (contrôleur de gestion avant carte mère, généralement).
@@ -59,6 +61,8 @@ Le §19.6 a traité le déploiement. Un point spécifique mérite d'être isolé
 La fin de support de sécurité est souvent **antérieure de plusieurs années** à la fin de support matériel. Un équipement sous contrat de maintenance actif, remplacé en cas de panne, peut ne plus recevoir aucun correctif depuis longtemps. L'organisation, elle, a le sentiment d'un équipement « sous contrat ».
 
 ✅ **BONNE PRATIQUE (P0)** — Suivez la date de fin de support **de sécurité** dans votre référentiel d'obsolescence (§12.2), distinctement des autres. C'est cette date qui déclenche le remplacement, pas la panne.
+
+⏱ **Un modèle à reprendre (vérifié le 24/12/2026)** — En février 2026, la CISA a imposé aux agences fédérales américaines un calendrier pour leurs équipements de bordure hors support : inventaire en **trois mois**, retrait des plus anciens en **douze mois**, puis suivi permanent[^bod2602]. Sans valeur obligatoire en Europe, ce rythme donne une cible défendable devant une direction.
 
 ## 27.4 Appliances et boîtiers fournisseur
 
@@ -166,5 +170,8 @@ Le contrôleur de gestion à distance des serveurs est un actif de niveau 0 : il
 1. Vos scans de vulnérabilités ne remontent rien d'anormal sur vos serveurs. Quel équipement, présent sur chacun d'eux, échappe pourtant entièrement à cette mesure, et pourquoi est-il critique ?
 2. Un équipement réseau est sous contrat de maintenance actif. Que devez-vous vérifier avant d'en conclure qu'il est maintenu en sécurité ?
 3. Une passerelle d'accès distant a été exposée avec une vulnérabilité exploitable. Le correctif est appliqué. Pourquoi n'est-ce pas suffisant ?
+
+[^bmc]: NVD, [CVE-2024-54085](https://nvd.nist.gov/vuln/detail/CVE-2024-54085) ; Eclypsium, [première faille de BMC au catalogue KEV](https://eclypsium.com/blog/bmc-vulnerability-cve-2024-05485-cisa-known-exploited-vulnerabilities/), juin 2025.
+[^bod2602]: CISA, [BOD 26-02: Mitigating Risk From End-of-Support Edge Devices](https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices), 5 février 2026.
 
 ---

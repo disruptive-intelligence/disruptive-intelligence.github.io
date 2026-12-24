@@ -9,23 +9,24 @@ up:
   - index.md
 ---
 
-> ⏱ **Annexe versionnée — vérifiée le 30 juillet 2026.** Les statuts évoluent ; revérifier à chaque revue.
+> ⏱ **Annexe versionnée — vérifiée le 24 décembre 2026.** Les statuts évoluent ; revérifier à chaque revue.
 
-| Texte | Qui est concerné | Exigence MCS principale | Preuve attendue | Statut au 30/07/2026 |
+| Texte | Qui est concerné | Exigence MCS principale | Preuve attendue | Statut au 24/12/2026 |
 |---|---|---|---|---|
-| **NIS2** (directive UE) | Entités essentielles et importantes, par secteur et taille | Gestion des risques, dont vulnérabilités et correctifs | Politique, inventaire, mesure, incidents | Loi Résilience **définitivement adoptée le 15/12/2026** ; promulgation et décrets à venir (vérifié le 22/12/2026) |
-| **ReCyF** (ANSSI) | Entités visées par la transposition | Une vingtaine d'objectifs, avec moyens acceptables de conformité et proportionnalité | Analyse d'écart, preuve par objectif | **Version de travail** du 17/03/2026 — non opposable |
+| **NIS2** (directive UE) | Entités essentielles et importantes, par secteur et taille | Gestion des risques, dont vulnérabilités et correctifs | Politique, inventaire, mesure, incidents | Loi Résilience **définitivement adoptée le 15/12/2026** ; promulgation et décrets à venir |
+| **Règlement d'exécution (UE) 2024/2690** (NIS2) | Fournisseurs de cloud, centres de données, services managés, DNS, places de marché… | **Point 6.6** : correctifs appliqués dans un délai raisonnable, testés, de source fiable ; exceptions documentées | Procédure écrite, preuves de test, registre des exceptions | **En vigueur**, directement applicable |
+| **ReCyF** (ANSSI) | Entités visées par la transposition | Une vingtaine d'objectifs, avec moyens acceptables de conformité et proportionnalité | Analyse d'écart, preuve par objectif | **Version de travail** v2.5 du 17/03/2026 — non obligatoire |
 | **Cyber Resilience Act** — règlement (UE) 2024/2847 | **Fabricants** de produits à éléments numériques (voir aussi importateurs, distributeurs, art. 19-20) | **Art. 13** : gestion des vulnérabilités, période de support, inventaire des composants · **Art. 14** : signalement · **Art. 16** : plateforme unique · **Art. 69** : régime transitoire | Documentation technique, avis publiés, notifications via la plateforme | En vigueur (10/12/2024) · chapitre relatif aux organismes d'évaluation depuis le 11/06/2026 · **art. 14 applicable depuis le 11/09/2026** · application générale au 11/12/2027 [S-04] [S-05] [S-06] |
 | **ISO/IEC 27001 / 27002** | Volontaire, souvent exigé par les clients | Gestion des vulnérabilités techniques, des configurations, des changements | Processus documenté + preuve d'application sur échantillon | Version 2022 en vigueur |
 | **IEC 62443** | Systèmes industriels : exploitants, intégrateurs, fabricants | Gestion des correctifs adaptée au contexte industriel, zones et conduits | Plan de MCS industriel, répartition des rôles | Série en vigueur |
 | **Hébergement de données de santé** | Hébergeurs, et clients par ricochet | Maintien et traçabilité, obligations contractuelles | Certification, rapports | En vigueur |
 | **SecNumCloud** | Fournisseurs cloud pour usages sensibles | Exigences détaillées de MCS et de transparence client | Qualification, rapports | En vigueur — vérifier la version applicable |
-| **PCI DSS** | Traitement de données de paiement | Le plus prescriptif : délais chiffrés, scans périodiques internes et externes | Rapports de scan, journaux de correction | Version 4.x en vigueur |
+| **PCI DSS** | Traitement de données de paiement | Le plus prescriptif : délais chiffrés, scans périodiques internes et externes | Rapports de scan, journaux de correction | Version 4.0.1 en vigueur, toutes exigences applicables depuis le 31/03/2025 |
 | **DORA** | Secteur financier européen | Gestion du risque informatique, tests, maîtrise des tiers critiques | Registre des prestataires, tests, incidents | En vigueur |
 | **RGPD art. 32** | Tout responsable de traitement | Mesures appropriées à l'état de l'art | Traçabilité des décisions et des écarts | En vigueur |
-| **BOD 26-04 (CISA)** | **Agences civiles fédérales américaines uniquement** | Priorisation par le risque, délais différenciés | — | Publiée le 10/06/2026. **Modèle méthodologique, aucune obligation en Europe** |
+| **BOD 26-04 (CISA)** | **Agences civiles fédérales américaines uniquement** | Priorisation par le risque, délais différenciés | — | Publiée le 10/06/2026, délais applicables depuis décembre 2026. **Modèle méthodologique, aucune obligation en Europe** |
 
-**Ce qui reste incertain au 22/12/2026** : la date de promulgation de la loi Résilience et le calendrier de ses décrets · la version définitive du ReCyF et l'éventuelle évolution de ses objectifs.
+**Ce qui reste incertain au 24/12/2026** : la date de promulgation de la loi Résilience et le calendrier de ses décrets · la version définitive du ReCyF et l'éventuelle évolution de ses objectifs.
 
 ---
 
@@ -134,14 +135,29 @@ up:
 
 ## Annexe H — Calendrier des échéances et ressources
 
-> ⏱ **Annexe versionnée — vérifiée le 30 juillet 2026.** C'est l'annexe la plus périssable du document.
+> ⏱ **Annexe versionnée — vérifiée le 24 décembre 2026.** C'est l'annexe la plus périssable du document.
 
 
 ### H.1 Échéances datées
 
+**À venir**
+
+| Date | Objet |
+|---|---|
+| **12/01/2027** | **Fin de support étendu de Windows Server 2016** |
+| 28/02/2027 | Fin de Kubernetes 1.35 |
+| 15/03/2027 | Certificats TLS publics : durée maximale ramenée à 100 jours |
+| 12/10/2027 | Windows 10 : fin du support étendu **grand public** (exclut les machines gérées) et de la deuxième année du programme commercial |
+| 11/12/2027 | Application générale du CRA |
+| 10/10/2028 | Windows 10 : fin de la troisième et dernière année du support étendu commercial |
+| 15/03/2029 | Certificats TLS publics : durée maximale ramenée à 47 jours |
+
+**Passées**
+
 | Date | Objet |
 |---|---|
 | 14/10/2025 | Fin de support de Windows 10 |
+| 15/03/2026 | Certificats TLS publics : durée maximale ramenée à 200 jours |
 | 15/04/2026 | Priorisation de l'enrichissement des fiches du NVD par le NIST |
 | 11/06/2026 | Applicabilité du chapitre du CRA relatif aux organismes d'évaluation de la conformité |
 | 15/06/2026 | Début de publication des scores EPSS v5 — **rupture de série** |
@@ -149,9 +165,7 @@ up:
 | 11/09/2026 | Applicabilité des obligations de signalement du CRA |
 | 13/10/2026 | Fin de support de Windows 10 Entreprise / IoT LTSB 2016 |
 | 19/10/2026 | Expiration du certificat Windows Production PCA 2011 |
-| 12/01/2027 | Fin de support étendu de Windows Server 2016 |
-| 12/10/2027 | Fin du programme de support étendu **grand public** de Windows 10 — **exclut les machines gérées** |
-| 11/12/2027 | Application générale du CRA |
+| 07/12/2026 | Délais de la directive américaine BOD 26-04 |
 
 
 ### H.2 Échéances récurrentes sans date fixe

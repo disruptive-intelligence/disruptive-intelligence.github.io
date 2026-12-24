@@ -68,14 +68,13 @@ Une vulnérabilité isolée est rarement l'histoire complète. Une compromission
 
 **L'exemple canonique**, qu'on retrouve dans une grande partie des compromissions documentées :
 
-```
-Poste bureautique compromis (hameçonnage — aucune vulnérabilité exploitée)
-    → un compte d'administration local partage son mot de passe avec 400 autres postes
-    → déplacement vers un serveur de fichiers
-    → un compte de service à privilèges élevés y a laissé une session ouverte
-    → récupération de ce compte
-    → accès à la console de sauvegarde
-    → accès à l'ensemble des données, y compris les sauvegardes
+```mermaid
+flowchart TB
+    A["Poste bureautique compromis<br/>hameçonnage, aucune vulnérabilité exploitée"] --> B["Mot de passe d'administrateur local<br/>partagé avec 400 postes"]
+    B --> C["Serveur de fichiers"]
+    C --> D["Session ouverte d'un compte<br/>de service à privilèges élevés"]
+    D --> F["Console de sauvegarde"]
+    F --> G["Toutes les données,<br/>sauvegardes comprises"]
 ```
 
 
@@ -208,9 +207,9 @@ Claire Nadeau fait réaliser un premier exercice de découverte externe sur les 
 | Deux sous-domaines pointant vers des ressources cloud désallouées | Reliquat d'un projet abandonné | Suppression des enregistrements de noms |
 | Trois noms d'environnements internes découverts via les journaux de certificats publics | Nommage explicite : recette, administration, sauvegarde | Aucune exposition réelle, mais information offerte à un attaquant. Politique de nommage revue |
 
-**Le chemin d'attaque qui change la priorisation.** L'interface d'administration de la passerelle porte la vulnérabilité de gravité 5,9 identifiée en février (§4.11) — celle que la méthode initiale, fondée sur la gravité, avait écartée. En croisant avec l'exposition, le constat change de nature : vulnérabilité **présente au catalogue d'exploitation avérée**, sur une interface **d'administration**, **publiée sur Internet**, sur un actif d'**entrée**. Trois des quatre critères de la classe C1 sont réunis.
+**Le chemin d'attaque qui change la priorisation.** L'interface d'administration de la passerelle porte la vulnérabilité de gravité 5,9 identifiée en février (§4.11) — celle que la méthode initiale, fondée sur la gravité, avait écartée. En croisant avec l'exposition, le constat change de nature : vulnérabilité **présente au catalogue d'exploitation avérée**, sur une interface **d'administration**, **publiée sur Internet**, sur un actif d'**entrée**. Chacun de ces éléments suffirait à placer l'actif en classe C1 : ils sont tous réunis.
 
-La fermeture de l'exposition est réalisée le jour même, en quarante minutes, sans fenêtre et sans risque de régression pour les utilisateurs — l'accès métier n'était pas concerné. La correction, elle, est planifiée sous 72 heures.
+La fermeture de l'exposition est réalisée le jour même, en quarante minutes, sans fenêtre et sans risque de régression pour les utilisateurs — l'accès métier n'était pas concerné. La correction, elle, impose de couper l'accès distant. L'interface n'étant plus joignable d'Internet, le comité la reporte à la prochaine mise à jour planifiée et retient la fermeture comme mesure compensatoire. La décision est défendable ; ce qui manque, c'est une date.
 
 **Ce que Claire présente au comité.** Non pas « nous avons corrigé une vulnérabilité », mais : *nous avons retiré du périmètre exposé quatre actifs, dont un portait une vulnérabilité activement exploitée, et cette fermeture nous protège également des vulnérabilités futures de ces mêmes services*. La distinction n'est pas rhétorique — c'est celle du §11.8, et c'est ce qui débloque le budget de l'exercice de découverte externe récurrent.
 

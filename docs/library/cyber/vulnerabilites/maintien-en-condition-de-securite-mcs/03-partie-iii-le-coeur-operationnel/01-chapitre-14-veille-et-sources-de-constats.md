@@ -69,6 +69,17 @@ Une source primaire est celle qui produit l'information d'origine. Elle fait foi
 | **Listes de diffusion sécurité des projets** | Information brute, souvent la plus rapide | Volume élevé, peu de mise en forme |
 | **Avis lisibles par machine** | Automatisation du rapprochement (§4.8) | Adoption inégale selon les éditeurs |
 
+⏱ **Les adresses utiles en France (vérifiées le 24/12/2026)**
+
+| Source | Ce qu'on y prend |
+|---|---|
+| [Alertes du CERT-FR](https://www.cert.ssi.gouv.fr/alerte/) | Peu nombreuses — 25 en 2026 au 24 décembre — et presque toujours à traiter le jour même |
+| [Avis du CERT-FR](https://www.cert.ssi.gouv.fr/avis/) | Le flux quotidien, à filtrer par votre matrice de couverture |
+| [Bulletins d'actualité du CERT-FR](https://www.cert.ssi.gouv.fr/actualite/) | La synthèse hebdomadaire des vulnérabilités significatives, avec leur statut d'exploitation |
+| [CSIRT territoriaux](https://www.cert.ssi.gouv.fr/csirt/csirt-territoriaux/) | L'interlocuteur de proximité des PME, ETI et collectivités |
+| [Catalogue KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) et [EUVD](https://euvd.enisa.europa.eu/) | Le signal d'exploitation, en fichier téléchargeable |
+| [endoflife.date](https://endoflife.date/) | Les dates de fin de support de centaines de produits, avec une API. Pratique pour alerter, à confirmer chez l'éditeur avant de décider |
+
 ✅ **BONNE PRATIQUE (P1)** — Pour chaque produit de classe C1 de votre parc, identifiez et **testez** le canal officiel de notification de l'éditeur. Beaucoup d'organisations découvrent au premier incident que l'adresse de contact enregistrée chez le fournisseur est celle d'un administrateur parti depuis trois ans. Vérifiez que vous recevez réellement, et faites-le figurer dans la matrice du §14.1.
 
 ## 14.4 Les sources agrégées, et pourquoi la redondance est devenue nécessaire

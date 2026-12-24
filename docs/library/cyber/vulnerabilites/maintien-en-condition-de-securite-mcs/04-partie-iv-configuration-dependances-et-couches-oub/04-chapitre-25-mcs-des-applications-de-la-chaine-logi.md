@@ -30,7 +30,7 @@ Elles n'ont pas d'identifiant, ne figurent dans aucune base, et aucun scanner du
 | **Point d'administration exposé** | Fonction technique accessible sans contrôle | Découverte externe (ch. 11) |
 | **Code historique non maintenu** | Fonctionnalité ancienne que plus personne ne comprend | Revue, incident |
 
-**Le défaut d'autorisation mérite une mention particulière** : il figure de façon constante en tête des classements de vulnérabilités applicatives établis par les référentiels du domaine, sa détection automatique est difficile — elle dépend entièrement des règles et des jeux de tests utilisés —, et il ne produit aucune anomalie technique — l'application fonctionne parfaitement, elle répond simplement à des demandes auxquelles elle ne devrait pas répondre.
+**Le défaut d'autorisation mérite une mention particulière** : il occupe la première place du classement OWASP Top 10 dans ses éditions 2021 et 2025[^owasp], sa détection automatique est difficile — elle dépend entièrement des règles et des jeux de tests utilisés —, et il ne produit aucune anomalie technique — l'application fonctionne parfaitement, elle répond simplement à des demandes auxquelles elle ne devrait pas répondre.
 
 ## 25.2 Les sources de constats applicatifs
 
@@ -215,7 +215,13 @@ Une dépendance saine aujourd'hui peut devenir un problème demain. Six signaux 
 | **Compromission de la chaîne de construction** | L'attaquant modifie l'artefact produit | Protection des agents (ch. 28), attestations de provenance |
 | **Dépendance abandonnée reprise** | Un tiers reprend un paquet inactif | Surveillance des changements de mainteneur (§25.14) |
 
-**La défense la plus efficace et la moins coûteuse** : un **délai avant adoption** des nouvelles versions de dépendances — quelques jours suffisent à ce que la communauté détecte la majorité des paquets malveillants. C'est le délai d'observation du §18.3, transposé aux dépendances.
+**La défense la plus efficace et la moins coûteuse** : un **délai avant adoption** des nouvelles versions de dépendances — quelques jours suffisent à ce que la communauté détecte la majorité des paquets malveillants. C'est le délai d'observation du §18.3, transposé aux dépendances. Les gestionnaires de paquets l'intègrent désormais : `minimumReleaseAge` dans pnpm, `min-release-age` dans npm[^cooldown]. Prévoyez l'exception pour les correctifs de sécurité urgents, sinon le délai retarde aussi ce qui vous protège.
+
+⏱ **ÉTAT DE L'ART — la famille Shai-Hulud (vérifié le 24/12/2026)**
+
+Ce ver, apparu dans l'écosystème npm en septembre 2025, vole les jetons des développeurs puis publie des versions piégées de leurs propres paquets. Il est revenu par vagues toute l'année 2026. Celle d'août est partie du mainteneur de *keyv* et a touché plus de 400 paquets[^shai].
+
+La leçon la plus dérangeante : dans la vague de mai 2026, qui a touché notamment les paquets TanStack, les versions piégées portaient une **attestation de provenance valide**, parce qu'elles sortaient de la vraie chaîne de construction, détournée par l'attaquant[^shaiprov]. La provenance prouve d'où vient un paquet, pas qu'il est sain.
 
 ## 25.16 Provenance et intégrité
 
@@ -245,7 +251,7 @@ Traité en profondeur au chapitre 28. Trois points à retenir ici : les agents d
 
 Le §4.8 a présenté les formats. Voici l'usage réel, dans les deux sens :
 
-**En consommation.** Un fournisseur vous déclare qu'un composant vulnérable présent dans son produit n'est pas exploitable. Cela vous permet de dépriorer sans analyser — à condition de conserver la déclaration comme justification, et de la réexaminer si le contexte change.
+**En consommation.** Un fournisseur vous déclare qu'un composant vulnérable présent dans son produit n'est pas exploitable. Cela vous permet de déprioriser sans analyser — à condition de conserver la déclaration comme justification, et de la réexaminer si le contexte change.
 
 **En production.** Si vous éditez un produit, ces déclarations vous évitent de recevoir cent fois la même question de vos clients à chaque vulnérabilité majeure d'une bibliothèque répandue. C'est un gain considérable pour le PSIRT (chapitre 33).
 
@@ -315,5 +321,10 @@ Une application peut être vulnérable sans qu'aucune de ses dépendances ne le 
 1. Votre analyse de composition est parfaite et votre parc de dépendances est à jour. Quelle catégorie de vulnérabilité reste entièrement invisible, et comment la découvre-t-on ?
 2. Pourquoi mettre à jour ses dépendances rarement est-il plus risqué que les mettre à jour souvent ?
 3. Un défaut d'autorisation est corrigé sur un point d'accès. Quelles deux actions restent indispensables avant de clore le constat ?
+
+[^owasp]: OWASP, [Top 10:2025](https://owasp.org/Top10/2025/).
+[^cooldown]: Documentation de [pnpm](https://pnpm.io/settings) et de [npm](https://docs.npmjs.com/cli/v11/using-npm/config).
+[^shai]: Elastic Security Labs, [Shai-Hulud strikes again: CHAINDROP worm hits 400+ npm packages](https://www.elastic.co/security-labs/threat-command/shai-hulud-chaindrop-npm-supply-chain), août 2026.
+[^shaiprov]: Cloud Security Alliance, [Mini Shai-Hulud: When Signed Provenance Certified a Supply Chain Worm](https://labs.cloudsecurityalliance.org/research/csa-research-note-mini-shai-hulud-supply-chain-sigstore-2026/), 2026.
 
 ---

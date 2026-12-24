@@ -13,6 +13,10 @@ up:
 
 Le §3.7 a posé les repères. Voici ce que cela implique concrètement pour un programme de MCS.
 
+![Automate Siemens SIMATIC S7-300 monté sur rail](../../../../assets/maintien-en-condition-de-securite-mcs-siemens-s7-300.webp)
+
+*Un automate Siemens S7-300. Ce type d’équipement reste en service bien au-delà de la durée de vie d’un poste de travail. Image : Ulli1105, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:S7300.JPG), [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/deed.fr).*
+
 | Dimension | Informatique de gestion | Industriel |
 |---|---|---|
 | Priorité | Confidentialité, intégrité | **Sûreté des personnes, puis disponibilité** |
@@ -30,7 +34,15 @@ Un responsable sécurité qui arrive dans un environnement industriel avec ses r
 
 ## 29.2 Le cadre normatif appliqué au maintien
 
-La série de normes de sécurité des systèmes d'automatisation industriels fournit une structure directement utilisable, indépendamment de toute certification.
+La série de normes **IEC 62443** fournit une structure directement utilisable, indépendamment de toute certification.
+
+| Partie | Pour qui | Ce qu'elle apporte au MCS |
+|---|---|---|
+| **62443-2-1** | Exploitant | Le programme de sécurité, dont la gestion des correctifs |
+| **62443-2-3** (rapport technique) | Exploitant et fabricant | La gestion des correctifs en milieu industriel, dont l'échange d'informations sur leur compatibilité |
+| **62443-2-4** | Intégrateur et mainteneur | Les exigences envers les prestataires |
+| **62443-3-2 et 3-3** | Concepteur du système | Le découpage en zones, les exigences par niveau de sécurité |
+| **62443-4-1 et 4-2** | Fabricant | Le développement sécurisé et les exigences des composants |
 
 | Concept | Définition | Usage en MCS |
 |---|---|---|
@@ -40,6 +52,15 @@ La série de normes de sécurité des systèmes d'automatisation industriels fou
 | **Répartition des rôles** | Exploitant / intégrateur / fabricant | Détermine **qui doit corriger** |
 
 **L'apport principal pour le MCS** : la répartition des responsabilités. Beaucoup de blocages industriels viennent de ce que personne n'a établi qui, de l'exploitant, de l'intégrateur ou du fabricant, doit produire, valider et appliquer un correctif. Poser la question dans ces termes débloque plus de situations qu'une discussion technique.
+
+⏱ **La référence française a été refondue.** Le guide de l'ANSSI *La cybersécurité des systèmes industriels – Mesures détaillées*, en version 2.0 depuis le 27 novembre 2025, classe les systèmes par niveau (C1 à C4, sans rapport avec les classes de service de ce cours) et gradue ses recommandations[^indus]. Quatre concernent directement le MCS :
+
+- **R39** : exiger du prestataire des procédures et des moyens pour le maintien en condition de sécurité ;
+- **R57** : contractualiser la diffusion des bulletins de vulnérabilités ;
+- **R58** : inscrire des clauses d'obsolescence dans les contrats, dès la première classe ;
+- **R59** : tenir un plan de gestion de l'obsolescence.
+
+Côté américain, le guide équivalent est le NIST SP 800-82, révision 3[^n80082].
 
 ## 29.3 L'inventaire industriel
 
@@ -220,5 +241,8 @@ En industriel, la sûreté des personnes et la disponibilité priment, les équi
 1. Un responsable de production refuse toute intervention sur ses automates. Qu'avez-vous probablement mal formulé, et comment reprenez-vous la discussion ?
 2. Décrivez les huit étapes de la chaîne de mise à jour hors ligne, et indiquez à quelles étapes le double contrôle s'applique.
 3. En deux ans, vous n'avez appliqué que quatre correctifs sur votre parc industriel. Comment démontrez-vous à votre direction que le risque a néanmoins fortement diminué ?
+
+[^indus]: ANSSI, [La cybersécurité des systèmes industriels – Mesures détaillées](https://messervices.cyber.gouv.fr/documents-guides/Guide_Systemes_industriels__Mesures_detaillees_v2.pdf), SSI-PA-108, version 2.0, 27 novembre 2025.
+[^n80082]: NIST, [SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security](https://csrc.nist.gov/pubs/sp/800/82/r3/final), septembre 2023.
 
 ---

@@ -75,15 +75,17 @@ Un plan de sortie d'obsolescence n'est pas une liste : c'est une **trajectoire f
 
 ## 12.4 ⏱ Panorama des échéances structurantes
 
-*Bloc périssable, vérifié le 30/07/2026. Le calendrier complet et actualisé figure en **Annexe H**.*
+*Bloc périssable, vérifié le 24/12/2026. Le calendrier complet et actualisé figure en **Annexe H**.*
 
 **Les échéances majeures du poste de travail et du serveur Windows :**
 
 | Objet | Date | Point d'attention |
 |---|---|---|
 | Windows 10 — fin de support | 14 octobre 2025 | Échéance **passée** |
-| Windows 10 Entreprise LTSB 2016 — fin de support | 13 octobre 2026 | À ne pas confondre avec le Windows 10 grand public |
-| Windows Server 2016 — fin de support étendu | 12 janvier 2027 | Souvent sous-estimée dans les parcs |
+| Windows 10 Entreprise LTSB 2016 — fin de support | 13 octobre 2026 | Échéance **passée** ; prolongation payante possible |
+| Windows Server 2022 — fin du support standard | 13 octobre 2026 | Échéance **passée**, mais les correctifs de sécurité continuent jusqu'au 14 octobre 2031 |
+| **Windows Server 2016 — fin de support étendu** | **12 janvier 2027** | Très présent dans les parcs, souvent sur des contrôleurs de domaine ou des serveurs applicatifs oubliés |
+| Windows 10 — fin de la deuxième année du support étendu commercial | 12 octobre 2027 | Une troisième année reste possible, au prix encore doublé |
 
 **Les échéances récurrentes à surveiller sans date fixe** — et c'est la partie la plus utile de cette section, parce qu'elle reste vraie quand les dates ci-dessus auront été franchies :
 
@@ -96,7 +98,7 @@ Un plan de sortie d'obsolescence n'est pas une liste : c'est une **trajectoire f
 
 ## 12.5 ⏱ L'économie du support étendu, et un cas d'école
 
-*Bloc périssable, vérifié le 30/07/2026.*
+*Bloc périssable, vérifié le 24/12/2026.*
 
 Le cas Windows 10 constitue actuellement l'illustration la plus complète des cinq pièges du §12.1, et il mérite d'être détaillé pour cette raison — le mécanisme vaut bien au-delà de cet éditeur.
 
@@ -105,11 +107,19 @@ Le cas Windows 10 constitue actuellement l'illustration la plus complète des ci
 | Programme | Public | Échéance | Coût |
 |---|---|---|---|
 | Support étendu **grand public** | Appareils **personnels** | Prolongé jusqu'au 12 octobre 2027 | Gratuit ou faible, selon modalité d'inscription |
-| Support étendu **commercial** | Organisations | Jusqu'à trois années après la fin de support | Payant, tarif croissant d'année en année |
+| Support étendu **commercial** | Organisations | Trois années au plus, jusqu'en octobre 2028 | 61 dollars par poste la première année, puis le double chaque année |
 
 ⚠️ **LE PIÈGE, et il est majeur.** Le programme grand public **exclut explicitement les machines jointes à un annuaire d'entreprise ou gérées par une solution de gestion de flotte**. Autrement dit : un parc professionnel géré n'est **pas** couvert par la prolongation à octobre 2027, quelle que soit l'édition installée. Une organisation qui lit l'annonce de prolongation et en conclut qu'elle dispose d'un an de plus se trompe de programme — et le découvrira au moment où il sera trop tard pour arbitrer.
 
 📎 [S-24]
+
+**Trois règles du programme commercial qui faussent les budgets**[^esu12] :
+
+- **les années se cumulent** : souscrire en deuxième année oblige à payer aussi la première. Attendre ne fait rien économiser ;
+- **le prix double** : sur trois ans, un poste coûte sept fois le tarif de départ (1 + 2 + 4), soit 427 dollars au tarif public ;
+- **le contenu est réduit** : correctifs critiques et importants seulement, sans assistance générale.
+
+Le même mécanisme vaut pour Windows 10 LTSB 2016 et pour Windows Server 2016[^esu2016].
 
 **La leçon généralisable, qui survivra à ce cas particulier :**
 
@@ -213,5 +223,8 @@ L'obsolescence est la seule menace dont la date est annoncée à l'avance, et po
 1. Un éditeur annonce la prolongation du support de votre système d'exploitation. Quelles vérifications faites-vous avant d'inscrire cette prolongation dans votre plan, et sur quel niveau de granularité ?
 2. Pourquoi trier un plan de sortie d'obsolescence par date de fin de support conduit-il à de mauvaises priorités ? Par quoi remplacez-vous ce critère ?
 3. Votre direction a reporté la même migration trois années de suite, chaque fois pour de bonnes raisons. Quels leviers activez-vous, et lequel ne dépend pas d'elle ?
+
+[^esu12]: Microsoft Learn, [Extended Security Updates program for Windows 10](https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates), page mise à jour le 12 novembre 2026.
+[^esu2016]: Microsoft, [Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support](https://techcommunity.microsoft.com/t5/windows-it-pro-blog/plan-for-windows-server-2016-and-windows-10-2016-ltsb-end-of/ba-p/4496136), mis à jour le 22 octobre 2026.
 
 ---

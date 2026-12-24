@@ -13,6 +13,8 @@ up:
 
 La plupart des organisations ont déjà une politique de sécurité qui mentionne les correctifs. La plupart de ces mentions ne sont pas appliquées. La différence entre les deux situations ne tient pas à la qualité rédactionnelle, mais à trois propriétés très concrètes.
 
+Deux guides publics peuvent servir de point de départ : le NIST SP 800-40, révision 4, qui traite la gestion des correctifs comme une maintenance préventive et demande un plan distinct par groupe d'actifs[^n80040], et le guide d'homologation de l'ANSSI d'avril 2025, qui attend un plan de maintien en condition de sécurité dans le dossier[^homol].
+
 **Une politique appliquée est décidable.** Chaque phrase doit permettre de trancher un cas réel. « Les correctifs de sécurité sont appliqués dans les meilleurs délais » ne permet de trancher aucun cas : quel délai, sur quel actif, décidé par qui. À l'inverse, « les correctifs concernant une vulnérabilité exploitée sur un actif exposé à Internet sont appliqués sous 72 heures, y compris hors fenêtre, sur décision du propriétaire technique » se vérifie et s'oppose.
 
 **Une politique appliquée est finançable.** Si elle impose un scan authentifié mensuel du parc alors qu'aucune licence ni aucun temps homme n'y sont affectés, elle organise sa propre violation. Une politique qui dépasse les moyens engagés génère une non-conformité permanente, ce qui est pire que l'absence de politique : cela habitue tout le monde à ce que la règle ne soit pas tenue.
@@ -159,5 +161,8 @@ Une politique MCS n'est utile que si chacune de ses phrases permet de trancher u
 1. Votre politique annonce un délai de correction de 48 heures que vous tenez trois fois par an. Pourquoi est-ce plus dangereux que d'annoncer 15 jours, et devant qui ?
 2. Aucune dérogation n'a été enregistrée dans votre organisation depuis douze mois. Quelle est l'interprétation optimiste, quelle est l'interprétation réaliste, et comment tranchez-vous ?
 3. Pourquoi une classe de service dédiée aux actifs non corrigeables améliore-t-elle la qualité de vos indicateurs plutôt que de la dégrader ?
+
+[^n80040]: NIST, [SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning](https://csrc.nist.gov/pubs/sp/800/40/r4/final), avril 2022.
+[^homol]: ANSSI, [guide d'homologation de sécurité](https://messervices.cyber.gouv.fr/documents-guides/guide-homologation-securite-web-04-2025.pdf), avril 2025, § 2.8.2.
 
 ---

@@ -29,10 +29,15 @@ Aucune connaissance préalable n'est supposée. Si vous n'avez jamais lu un bull
 Deux termes de calendrier viennent s'y ajouter, souvent employés à contresens :
 
 - **0-day** : vulnérabilité pour laquelle **aucun correctif n'existe** au moment où elle est connue ou exploitée. L'éditeur a eu « zéro jour » pour corriger. Ce n'est pas synonyme de « très grave ».
-- **n-day** : vulnérabilité pour laquelle un correctif existe depuis n jours. C'est **l'écrasante majorité des compromissions réelles** : les attaquants exploitent surtout ce qui est corrigé mais non appliqué. Retenez cette asymétrie, elle justifie à elle seule l'existence de ce cours.
+- **n-day** : vulnérabilité pour laquelle un correctif existe depuis n jours. C'est **la majorité des exploitations constatées** : les attaquants utilisent surtout ce qui est corrigé mais non appliqué. Retenez cette asymétrie, elle justifie à elle seule l'existence de ce cours.
 
 ⚠️ **PIÈGE — « c'est une 0-day » comme justification d'inaction**
-Beaucoup d'organisations se rassurent en se disant qu'elles ne peuvent rien contre les 0-day. C'est vrai — et hors sujet, parce que ce n'est pas par là qu'elles se font attaquer. Le MCS traite les n-day, c'est-à-dire le cas où **vous aviez le correctif et ne l'avez pas appliqué**.
+Beaucoup d'organisations se rassurent en se disant qu'elles ne peuvent rien contre les 0-day. C'est doublement faux.
+
+- **La plupart des attaques n'en ont pas besoin.** Sur les vulnérabilités exploitées recensées au premier semestre 2026, 23 % l'étaient le jour de leur publication ou avant ; les trois autres quarts l'ont été ensuite[^zd]. Le plus souvent, un correctif existait donc déjà : **vous aviez de quoi corriger et ne l'avez pas fait à temps**.
+- **Contre le quart restant, le MCS agit quand même**, mais avec d'autres leviers que le correctif : interface d'administration jamais publiée (ch. 11), journaux conservés ailleurs que sur l'équipement, recherche de compromission systématique (§21.7).
+
+Mandiant va dans le même sens : dans ses enquêtes, le délai moyen entre correctif et exploitation est devenu négatif, à environ −7 jours[^mtrends]. C'est une moyenne, tirée vers le bas par des attaques très précoces sur les équipements de bordure ; elle dit que l'horloge peut avoir démarré avant votre avis de sécurité.
 
 ## 4.2 CVE : comment un identifiant naît, et pourquoi sa qualité varie
 
@@ -93,7 +98,7 @@ Retenez la conséquence opérationnelle : **une part importante des faux positif
 | **Environnement** | Adaptation à **votre** contexte : criticité de l'actif, mesures déjà en place | **Vous** — et presque personne ne le fait |
 | **Complémentaire** | Informations qualitatives (sûreté, automatisabilité, récupérabilité) | Optionnel |
 
-La version 4 du standard a notamment clarifié la distinction entre l'impact sur le **système vulnérable** et l'impact sur les **systèmes en aval**, et introduit une notation explicite indiquant quels groupes ont été utilisés — un score « base seule » n'a pas le même statut qu'un score enrichi de la menace et de l'environnement.
+La version 4 du standard, publiée par le FIRST en novembre 2023[^cvss4], a notamment clarifié la distinction entre l'impact sur le **système vulnérable** et l'impact sur les **systèmes en aval**, et introduit une notation explicite indiquant quels groupes ont été utilisés : **CVSS-B** (base seule), **CVSS-BT** (avec la menace), **CVSS-BE** (avec l'environnement), **CVSS-BTE** (les trois). Presque tout ce que vous recevez est du CVSS-B, c'est-à-dire la note la moins informée. Autre piège de lecture : les versions 3.1 et 4.0 coexistent, et la même faille peut porter deux notes différentes. Notez toujours la version avec le score.
 
 ⚠️ **PIÈGE — les cinq erreurs d'interprétation les plus coûteuses**
 
@@ -132,7 +137,7 @@ Une vulnérabilité à 0,08 de probabilité et 96ᵉ percentile signifie : *il y
 ⚠️ **PIÈGE — la discontinuité entre versions de modèle**
 Le modèle évolue par versions successives, et un changement de version **déplace tous les scores en même temps**. Conséquence directe et sous-estimée : une série temporelle qui traverse un changement de version n'est pas comparable. Si votre indicateur « nombre de vulnérabilités à forte probabilité » chute de 30 % en une semaine sans qu'aucun correctif n'ait été appliqué, cherchez d'abord un changement de modèle avant de féliciter vos équipes.
 
-⏱ **ÉTAT DE L'ART (vérifié le 30/07/2026)** — La version 5 du modèle a commencé à publier ses scores le **15 juin 2026**. Toute série historique franchissant cette date doit être signalée comme discontinue dans vos tableaux de bord. 📎 [S-17]
+⏱ **ÉTAT DE L'ART (vérifié le 24/12/2026)** — La version 5 du modèle, annoncée en mai 2026[^epss5], publie ses scores depuis le **15 juin 2026**. Ses auteurs annoncent une performance supérieure de 23 % à la précédente ; c'est leur propre mesure. Toute série historique franchissant cette date doit être signalée comme discontinue dans vos tableaux de bord. 📎 [S-17]
 
 ## 4.6 Les catalogues d'exploitation avérée
 
@@ -151,11 +156,13 @@ L'agence américaine de cybersécurité maintient un catalogue de vulnérabilit�
 
 ⚠️ Ne construisez jamais une doctrine du type « nous ne traitons en urgence que ce qui figure au catalogue ». Vous obtiendriez un processus lisible, défendable — et systématiquement en retard sur les campagnes visant votre secteur.
 
+⏱ **ÉTAT DE L'ART (vérifié le 24/12/2026)** — Le catalogue de la CISA compte 1 867 entrées, dont 366 liées à des rançongiciels[^kev4]. D'autres catalogues existent et ne se recouvrent pas : celui de la société VulnCheck a ajouté 495 vulnérabilités au premier semestre 2026[^zd], et la base européenne EUVD signale aussi l'exploitation. Croiser deux catalogues coûte une heure de script et réduit l'angle mort.
+
 ## 4.7 Décider plutôt que scorer : les approches par arbre de décision
 
 Un score produit un nombre ; il faut ensuite décider quoi en faire. Les approches par **arbre de décision** franchissent directement l'étape suivante : elles produisent une **action**.
 
-Le principe est simple et transposable à n'importe quelle organisation. On pose quelques questions binaires ou ternaires, dans un ordre fixé, et chaque combinaison de réponses mène à une décision explicite.
+La méthode de référence s'appelle **SSVC** (*Stakeholder-Specific Vulnerability Categorization*), conçue par l'université Carnegie Mellon et reprise par la CISA[^ssvc]. Son principe est simple et transposable à n'importe quelle organisation. On pose quelques questions binaires ou ternaires, dans un ordre fixé, et chaque combinaison de réponses mène à une décision explicite.
 
 🧪 **EN PRATIQUE — la structure d'un arbre de décision de remédiation**
 
@@ -166,12 +173,19 @@ Le principe est simple et transposable à n'importe quelle organisation. On pose
 4. Effet sur les missions et les personnes ?  faible / … / critique
                        ↓
        Surveiller · Surveiller de près · Traiter · Agir en urgence
+       (Track)      (Track*)            (Attend)  (Act)
 ```
 
 
+![Arbre complet : exploitation, automatisable, impact technique, mission, puis la décision en couleur](../../../../assets/maintien-en-condition-de-securite-mcs-ssvc-arbre-cisa.webp)
+
+*L’arbre complet de la CISA. Il se lit de gauche à droite ; à chaque feuille, une action. La décision la plus urgente (« Act ») n’apparaît que si l’exploitation est active. Figure : CISA, [*Stakeholder-Specific Vulnerability Categorization Guide*](https://www.cisa.gov/sites/default/files/publications/cisa-ssvc-guide%20508c.pdf), figure 1.*
+
 L'intérêt majeur de cette forme est qu'elle est **auditable** : on ne discute plus d'un chiffre, on discute des réponses aux questions. Et le jour où vous devez justifier de ne pas avoir corrigé, vous produisez le chemin parcouru dans l'arbre plutôt qu'un seuil arbitraire.
 
-Une approche complémentaire, plus récente, consiste à estimer la probabilité qu'une vulnérabilité **ait déjà été exploitée par le passé**, en agrégeant l'historique des prédictions plutôt qu'en regardant leur valeur du jour. Elle répond à une limite réelle des catalogues d'exploitation avérée — leur incomplétude — sans prétendre la supprimer.
+Vous n'avez pas à répondre seul aux trois premières questions : la CISA publie ses propres réponses (exploitation, automatisable, impact technique) dans les fiches CVE, à travers son programme *Vulnrichment*. Il vous reste la quatrième, que personne ne connaît à votre place.
+
+Une approche complémentaire, proposée par le NIST en 2025 sous le nom de **LEV** (*Likely Exploited Vulnerabilities*)[^lev], consiste à estimer la probabilité qu'une vulnérabilité **ait déjà été exploitée par le passé**, en agrégeant l'historique des prédictions plutôt qu'en regardant leur valeur du jour. Elle répond à une limite réelle des catalogues d'exploitation avérée — leur incomplétude — sans prétendre la supprimer.
 
 ✅ **BONNE PRATIQUE (P0)** — Quelle que soit la méthode retenue, **écrivez-la**. Une règle de priorisation non écrite est une règle qui varie selon la personne, la fatigue et le mois. Le modèle complet est construit au chapitre 16 et formalisé en Annexe C.
 
@@ -187,26 +201,28 @@ Trois briques récentes, souvent confondues, qui répondent à trois questions d
 | **VEX** | *Ce composant vulnérable rend-il ce produit exploitable ?* | Le fournisseur du produit |
 | **CSAF** | *Comment publier un avis de sécurité lisible par une machine ?* | L'éditeur qui publie l'avis |
 
-**SBOM** — l'inventaire des composants d'un logiciel, avec leurs versions et leurs relations de dépendance. Deux formats principaux coexistent, tous deux largement outillés. L'enjeu n'est pas de choisir : c'est de savoir **quoi en faire**. Un inventaire de composants que personne ne rapproche d'une base de vulnérabilités est un document mort.
+**SBOM** — l'inventaire des composants d'un logiciel, avec leurs versions et leurs relations de dépendance. Deux formats principaux coexistent, tous deux largement outillés : **SPDX** (Linux Foundation, norme ISO/IEC 5962) et **CycloneDX** (OWASP, norme ECMA-424)[^sbom]. L'enjeu n'est pas de choisir : c'est de savoir **quoi en faire**. Un inventaire de composants que personne ne rapproche d'une base de vulnérabilités est un document mort.
 
-**VEX** — la réponse à un problème très concret. Votre outil détecte un composant vulnérable dans un produit ; le fournisseur sait, lui, que le code vulnérable n'est jamais appelé dans son produit. Un document VEX transporte cette information sous une forme exploitable, avec quatre états possibles : *non affecté*, *affecté*, *corrigé*, *en cours d'analyse* — et, pour l'état « non affecté », une justification normalisée.
+**VEX** — la réponse à un problème très concret. Votre outil détecte un composant vulnérable dans un produit ; le fournisseur sait, lui, que le code vulnérable n'est jamais appelé dans son produit. Un document VEX transporte cette information sous une forme exploitable, avec quatre états possibles : *non affecté*, *affecté*, *corrigé*, *en cours d'analyse* — et, pour l'état « non affecté », une justification normalisée. VEX n'est pas un format mais un contenu : on le trouve dans CSAF, dans CycloneDX ou dans un format dédié, OpenVEX[^vex].
 
-**CSAF** — le format d'avis de sécurité lisible par une machine. Il permet d'automatiser ce qui est aujourd'hui fait à la main : lire un bulletin, en extraire les produits et versions concernés, les rapprocher de l'inventaire.
+**CSAF** — la norme OASIS d'avis de sécurité lisible par une machine. Il permet d'automatiser ce qui est aujourd'hui fait à la main : lire un bulletin, en extraire les produits et versions concernés, les rapprocher de l'inventaire.
 
 📌 **LIMITES — l'écart entre la promesse et la réalité de terrain**
 La production de ces documents progresse plus vite que leur consommation. Beaucoup d'organisations reçoivent des inventaires de composants qu'elles archivent sans jamais les exploiter, faute d'outillage ou de processus. Un inventaire fourni n'est utile que s'il est **à jour**, **rapproché de l'inventaire d'actifs**, et **rejoué à chaque nouvelle vulnérabilité publiée** — trois conditions rarement réunies. Le chapitre 25 traite la mise en œuvre réelle.
 
-## 4.9 ⏱ L'écosystème des données de vulnérabilités au 30 juillet 2026
+## 4.9 ⏱ L'écosystème des données de vulnérabilités au 24 décembre 2026
 
-*Bloc périssable. Vérifié le 30/07/2026.*
+*Bloc périssable. Vérifié le 24/12/2026.*
 
 Le point à comprendre est structurel, et il survivra aux détails ci-dessous : **l'écosystème s'est fragmenté**, et la dépendance à une source unique est devenue un risque opérationnel.
 
 **Ce qui a changé.**
 
-- Le NIST a annoncé qu'à compter du **15 avril 2026**, l'enrichissement des fiches de sa base nationale serait **priorisé** : vulnérabilités connues comme exploitées, logiciels utilisés par l'administration fédérale américaine, logiciels critiques. Formulation exacte, importante : **toutes les vulnérabilités continuent d'être enregistrées** ; ce sont les analyses complémentaires — scores, correspondances produit, classification — qui deviennent sélectives, les autres fiches pouvant porter la mention *non programmé*.
-- L'agence européenne de cybersécurité a mis en service une **base européenne de vulnérabilités**, alimentée notamment par les CSIRT nationaux, qui constitue désormais une source alternative crédible.
-- D'autres initiatives d'attribution d'identifiants, indépendantes du programme historique, ont vu le jour et sont utilisables en complément.
+- **Le NVD américain trie.** Depuis le **15 avril 2026**, le NIST n'enrichit en priorité que trois groupes : les vulnérabilités du catalogue KEV (objectif : un jour ouvré), les logiciels utilisés par l'administration fédérale, les logiciels critiques. **Toutes les vulnérabilités restent enregistrées**, mais les autres fiches sont marquées « non programmées », l'arriéré antérieur à mars 2026 y a basculé, et le NIST ne calcule plus systématiquement son propre score. La cause : +263 % de CVE entre 2020 et 2025[^nvd4].
+- **Le volume a changé d'échelle.** Plus de 100 000 CVE publiées en 2026 dès la mi-novembre, plus du double de 2025[^vol]. La recherche assistée par IA y contribue, sans que l'exploitation suive au même rythme : 14 des 1 061 découvertes attribuées à une IA suivies par VulnCheck étaient exploitées à mi-2026[^zd].
+- **L'Europe a sa base.** L'EUVD de l'ENISA, ouverte en mai 2025, agrège CVE, avis des CSIRT nationaux et signaux d'exploitation[^euvd].
+- **L'attribution des identifiants se diversifie.** Le système **GCVE**, porté par le CIRCL luxembourgeois, permet à des autorités indépendantes de numéroter des vulnérabilités sans passer par le programme américain, tout en restant compatible avec les CVE[^gcve].
+- **Le programme CVE a tenu, sans être tiré d'affaire.** Sauvé in extremis en avril 2025, son financement par la CISA a été renégocié en mars 2026 ; ni la durée ni le montant n'ont été rendus publics[^cvefin]. Une fondation indépendante, la CVE Foundation, se tient prête en relais.
 
 📎 [S-16] pour l'évolution du NVD · [S-22] pour la base européenne.
 
@@ -273,7 +289,7 @@ Les autres — nomenclatures de produits, modèles de probabilité, formats d'in
 | 7 | Le service comptable a reçu une facture pour un abonnement à un service en ligne inconnu de la DSI |
 | 8 | Un chercheur signale par courriel une faille dans votre produit, avec une preuve de concept fonctionnelle et un délai de 90 jours |
 | 9 | La supervision remonte que 14 agents de sécurité n'ont pas mis à jour leur base de détection depuis 21 jours |
-| 10 | Une vulnérabilité de gravité 9,8 est publiée sur un composant présent dans votre parc, mais uniquement exploitable en accès physique local |
+| 10 | Une vulnérabilité de gravité 9,8 est publiée sur un composant présent dans votre parc, mais dans un module que vous n'avez pas activé : le service concerné n'écoute sur aucune machine |
 
 **Corrigé commenté**
 
@@ -288,13 +304,13 @@ Les autres — nomenclatures de produits, modèles de probabilité, formats d'in
 | 7 | **Actif orphelin** découvert par une source non technique | La facture, puis la confirmation métier | Quelles données ? Quel connecteur ? Quel propriétaire ? | Fait vérifié sur l'existence |
 | 8 | **Divulgation coordonnée** reçue en tant que fabricant | Le chercheur, puis la reproduction interne | Reproductible ? Quelles versions livrées ? Horloge des 90 jours (ch. 33) | Hypothèse jusqu'à reproduction |
 | 9 | **Dégradation du contenu de détection**, pas une vulnérabilité (§1.3, ch. 34) | La console de l'outil, recoupée sur les postes | Pourquoi 21 jours ? Agents muets ou machines éteintes ? | Fait vérifié |
-| 10 | Vulnérabilité grave mais **non atteignable à distance** | L'avis éditeur, lu jusqu'au vecteur d'accès | Existe-t-il des accès physiques non maîtrisés ? | Fait vérifié — priorité basse malgré le 9,8 |
+| 10 | Vulnérabilité grave mais **non atteignable dans votre configuration** | L'avis éditeur, lu jusqu'aux conditions d'exploitation | Le module est-il réellement inactif partout, et qui serait prévenu s'il était activé demain ? | Fait vérifié si le contrôle a été fait sur les machines — priorité basse malgré le 9,8, avec date de revue |
 
 **Les trois erreurs attendues.** Trier ces dix constats par gravité technique — cela placerait le n° 10 en tête et le n° 3 en queue, exactement à l'envers. Écarter les constats 6, 7 et 9 comme « hors sujet MCS » — ils en font pleinement partie. Traiter le n° 1 comme un fait avant vérification de la révision éditeur — et engager 42 interventions inutiles.
 
 🔴 **FIL ROUGE — février 2026 : la semaine des 4 300 constats**
 
-Le premier scan authentifié sur le périmètre réconcilié (§2.9) produit 4 312 constats. Malik Ferhaoui applique la règle qu'il connaît : gravité supérieure ou égale à 7. Il obtient 1 176 constats à traiter. À raison de vingt minutes par constat pour deux personnes, cela représente près de deux ans de travail.
+Le premier scan authentifié sur le périmètre réconcilié (§2.9) produit 4 312 constats. Malik Ferhaoui applique la règle qu'il connaît : gravité supérieure ou égale à 7. Il obtient 1 176 constats à traiter. À raison de vingt minutes par constat, il faut 392 heures rien que pour les examiner : plus de deux mois et demi à deux, compte tenu du temps réellement disponible, sans avoir encore planifié, déployé ni vérifié un seul correctif (calcul détaillé au §16.1).
 
 Claire Nadeau demande un autre découpage, en trois questions seulement : *est-ce observé en exploitation ? est-ce atteignable depuis l'extérieur ? l'actif est-il critique ?*
 
@@ -320,8 +336,23 @@ Un identifiant de vulnérabilité est une clé de dédoublonnage, pas un jugemen
 
 **Trois questions de vérification**
 
-1. Une vulnérabilité de gravité 5,3 vient d'entrer dans un catalogue d'exploitation avérée ; une autre est notée 9,8 mais n'exige aucun privilège et n'est exploitable qu'en accès physique. Laquelle traitez-vous en premier, et avec quel argument devant un comité ?
+1. Une vulnérabilité de gravité 5,3 vient d'entrer dans un catalogue d'exploitation avérée ; une autre est notée 9,8, sans authentification requise, mais touche un module désactivé sur tout votre parc. Laquelle traitez-vous en premier, et avec quel argument devant un comité ?
 2. Votre tableau de bord « vulnérabilités à forte probabilité d'exploitation » chute de 30 % en une semaine sans aucun déploiement. Quelles sont les deux causes à vérifier avant de communiquer ce résultat ?
 3. Un fournisseur vous transmet un inventaire des composants de son produit. Quelles trois conditions doivent être réunies pour que ce document ait une valeur opérationnelle chez vous ?
+
+[^zd]: VulnCheck, [State of Exploitation 1H 2026](https://www.vulncheck.com/blog/state-of-exploitation-1h-2026), 28 juillet 2026.
+[^mtrends]: Mandiant, [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026). L'exploitation de vulnérabilités y est le premier vecteur d'accès initial, avec 32 % des enquêtes.
+[^cvss4]: FIRST, [CVSS v4.0 User Guide](https://www.first.org/cvss/v4-0/user-guide).
+[^epss5]: Empirical Security, [EPSS V5 Is Here](https://research.empiricalsecurity.com/research/epss-v5-is-here), mai 2026 ; données et documentation sur le [site du FIRST](https://www.first.org/epss/).
+[^kev4]: CISA, [Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog), version du 23 décembre 2026.
+[^ssvc]: CISA, [Stakeholder-Specific Vulnerability Categorization](https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc) ; documentation complète de la méthode sur le [site du CERT/CC](https://certcc.github.io/SSVC/).
+[^lev]: NIST, [Likely Exploited Vulnerabilities: A Proposed Metric for Vulnerability Exploitation Probability](https://nvlpubs.nist.gov/nistpubs/CSWP/NIST.CSWP.41.pdf), CSWP 41, mai 2025.
+[^sbom]: [SPDX](https://spdx.dev/) et [CycloneDX](https://cyclonedx.org/).
+[^vex]: [OpenVEX](https://openvex.dev/) ; norme [CSAF 2.0](https://docs.oasis-open.org/csaf/csaf/v2.0/csaf-v2.0.html) de l'OASIS.
+[^nvd4]: NIST, [NIST Updates NVD Operations to Address Record CVE Growth](https://www.nist.gov/news-events/news/2026/04/nist-updates-nvd-operations-address-record-cve-growth), 15 avril 2026.
+[^vol]: The Register, [This year's bug count just passed 100K](https://www.theregister.com/security/2026/11/13/this-years-bug-count-just-passed-100k/5309882), 13 novembre 2026.
+[^euvd]: ENISA, [European Vulnerability Database](https://euvd.enisa.europa.eu/).
+[^gcve]: [GCVE](https://gcve.eu/), Global CVE Allocation System.
+[^cvefin]: Disclose.io, [Policy Pulse #8](https://blog.disclose.io/policy-pulse-issue-8-week-of-march-29-2026/), semaine du 29 mars 2026.
 
 ---

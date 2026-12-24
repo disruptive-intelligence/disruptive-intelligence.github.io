@@ -86,7 +86,9 @@ La surface que vous ajoutez vous-même, et la moins surveillée.
 
 ⚠️ **PIÈGE — l'autorisation accordée par un utilisateur**
 Dans la plupart des environnements, un utilisateur ordinaire peut autoriser une application tierce à accéder à sa messagerie et à ses fichiers, en un clic, sans validation. L'accès est **permanent**, survit au changement de mot de passe, et n'apparaît dans aucun inventaire d'application.
-**Les deux mesures** : restreindre le consentement utilisateur en imposant une validation administrative, et faire l'inventaire des autorisations déjà accordées (§24.4).
+**Les deux mesures** : restreindre le consentement utilisateur en imposant une validation administrative, et faire l'inventaire des autorisations déjà accordées (§24.4). Dans Microsoft Entra ID, le réglage recommandé limite le consentement aux applications d'éditeurs vérifiés ; vérifiez celui de votre environnement, car il dépend de son âge et de son historique[^consent].
+
+⏱ **Le cas d'école : Salesloft Drift, août 2025.** Des attaquants ont volé les jetons qui reliaient l'agent conversationnel Drift à Salesforce. Du 8 au 18 août, ils ont extrait les données de nombreuses entreprises clientes, puis cherché dans ces données d'autres secrets à réutiliser[^drift]. Aucune faille dans Salesforce, aucun mot de passe volé chez les victimes : seulement une intégration autorisée un jour, et oubliée.
 
 ## 31.6 Autorisations déléguées et jetons
 
@@ -201,5 +203,8 @@ Sur un service en ligne, la gestion des correctifs disparaît de votre périmèt
 1. Votre configuration d'un service collaboratif n'a pas été modifiée depuis six mois. Pourquoi votre exposition a-t-elle pu changer, et comment le détectez-vous ?
 2. Un collaborateur quitte l'entreprise. Son compte est désactivé et son mot de passe changé. Qu'est-ce qui reste potentiellement actif, et comment y met-on fin ?
 3. Un fournisseur vous transmet son rapport d'audit tiers. Quelle section lisez-vous en priorité, et pourquoi celle-là ?
+
+[^consent]: Microsoft Learn, [Configure how users consent to applications](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent).
+[^drift]: Google Threat Intelligence, [Widespread Data Theft Targets Salesforce Instances via Salesloft Drift](https://cloud.google.com/blog/topics/threat-intelligence/data-theft-salesforce-instances-via-salesloft-drift), août 2025.
 
 ---

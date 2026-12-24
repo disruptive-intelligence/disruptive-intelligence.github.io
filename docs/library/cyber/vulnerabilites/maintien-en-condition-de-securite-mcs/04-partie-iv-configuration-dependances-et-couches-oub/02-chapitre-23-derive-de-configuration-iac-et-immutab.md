@@ -87,7 +87,7 @@ Le premier contrôle de conformité automatisé d'HELIOMED, déployé sur les 17
 
 En novembre 2019, un incident bloque les impressions du siège pendant une demi-journée. Pour rétablir le service, l'administrateur de l'époque — parti depuis — élargit les droits d'un compte de service, désactive deux contrôles d'authentification, et ouvre l'accès depuis l'ensemble du réseau. Le service repart. L'incident est clos.
 
-Rien n'a été reversé. Huit ans plus tard, le compte de service dispose de droits d'administration sur 34 serveurs, l'authentification héritée est toujours active, et le serveur est joignable depuis n'importe quel poste du groupe.
+Rien n'a été remis en état. Près de huit ans plus tard, le compte de service dispose de droits d'administration sur 34 serveurs, l'authentification héritée est toujours active, et le serveur est joignable depuis n'importe quel poste du groupe.
 
 **Ce que révèle le croisement avec le chapitre 11.** SRV-PRINT-01 apparaît dans la matrice des chemins d'attaque comme **étape intermédiaire de trois chemins distincts** menant à des actifs de niveau 0. Il n'avait jamais été identifié comme critique : c'est un serveur d'impression.
 

@@ -21,7 +21,7 @@ up:
 
 | Population | Nb | Système | Statut | Contexte |
 |---|---|---|---|---|
-| Postes bureautiques siège | 340 | Windows 10 22H2 | Hors support depuis le 14/10/2025 | Joints au domaine, gérés par l'infogérant |
+| Postes bureautiques, siège et agences | 471 | Windows 10 22H2 | Hors support depuis le 14/10/2025 | Joints au domaine, gérés par l'infogérant |
 | Postes R&D Nantes | 90 | Windows 10 22H2 | Idem | Idem |
 | Postes commerciaux nomades | 40 | Windows 10 22H2 | Idem | Idem |
 | Postes site industriel (bureautique) | 19 | Windows 10 22H2 | Idem | Idem |
@@ -29,7 +29,7 @@ up:
 | Banc de test PX-40 | 1 | Windows 10 Entreprise LTSB 2016 | **Fin de support le 13/10/2026** | Validation réglementaire des pompes |
 | Serveurs | 11 | Windows Server 2016 | **Fin de support le 12/01/2027** | Dont 3 portant des applications métier |
 
-**Total postes hors support : 620** (340 + 90 + 40 + 19 + 11 + 1 arrondi au périmètre géré) · **11 serveurs**.
+**Postes déjà hors support : 620** (471 + 90 + 40 + 19) · **12 systèmes LTSB** encore corrigés pour huit jours (11 + 1) · **11 serveurs** à échéance de trois mois.
 
 ### Artefact 2 — courriel de l'infogérant, 12 juin 2026
 
@@ -44,7 +44,7 @@ up:
 | Application | Postes concernés | Validée sur Windows 11 | Remarque |
 |---|---|---|---|
 | Suite bureautique | 620 | Oui | — |
-| Gestion commerciale | 480 | Oui, depuis v9.2 | Migration applicative requise : v9.0 installée |
+| Progiciel de gestion (ERP) | 390 | Oui, depuis v9.2 | Migration applicative requise : v9.0 installée |
 | Outil de paie | 22 | **Non** | Éditeur : « validation prévue T2 2027 » |
 | Chaîne de développement | 90 | Oui | — |
 | Suivi de production (lecture) | 19 | Oui | — |
@@ -55,7 +55,7 @@ up:
 
 - Budget d'investissement 2026 : **engagé à 94 %**. Reste disponible : 38 k€.
 - Vote du budget 2027 : **mars 2027**.
-- Parc matériel : 210 postes de plus de 5 ans, **incompatibles** avec le nouveau système sans remplacement.
+- Parc matériel : 118 postes anciens, **incompatibles** avec le nouveau système sans remplacement (processeur non pris en charge ou absence de TPM 2.0).
 - Coût unitaire de remplacement d'un poste : ordre de grandeur `[à renseigner selon votre contexte]`.
 - Coût du support étendu commercial : facturation **par poste et par an**, avec un tarif **croissant chaque année** — le principe est stable, les montants doivent être obtenus par devis.
 
@@ -117,13 +117,13 @@ up:
 
 | | **Option 1 — support étendu 2 ans** | **Option 2 — migration en 3 lots** | **Option 3 — statu quo** |
 |---|---|---|---|
-| **Coûts directs** | 620 postes × tarif an 1 + 620 × tarif an 2 (**croissant**) | 210 postes à remplacer + migration applicative gestion commerciale + charge projet | 0 |
-| **Coûts indirects** | Coût de la migration, **qui reste dû** après les 2 ans | Tests, formation, support renforcé pendant 9 mois | Compensations · surveillance · urgences · astreinte |
-| **Couverture** | Correctifs **critiques uniquement**, selon les critères de l'éditeur | Complète et durable | **Nulle** |
+| **Coûts directs** | 620 postes × (tarif an 1 + tarif an 2, **doublé**). L'an 1 est dû même si l'on souscrit en cours de route | 118 postes à remplacer + migration applicative de l'ERP + charge projet | 0 |
+| **Coûts indirects** | Coût de la migration, **qui reste dû** après les 2 ans | Tests, formation, support renforcé pendant 12 mois | Compensations · surveillance · urgences · astreinte |
+| **Couverture** | Correctifs de sécurité **critiques et importants** seulement ; ni fonction, ni correctif ordinaire, ni assistance générale | Complète et durable | **Nulle** |
 | **Risque résiduel** | Vulnérabilités non critiques non corrigées | Élevé pendant la transition, nul ensuite | 620 postes sans correctif |
 | **Position en contrôle** | Défendable si daté et borné | Excellente | **Intenable** |
 | **Position en assurance** | Acceptable avec plan | Excellente | Risque de refus de garantie |
-| **Faisabilité** | Immédiate | 9 mois | Immédiate |
+| **Faisabilité** | Immédiate | 12 mois | Immédiate |
 
 ⚠️ **L'option 3 doit figurer au tableau, chiffrée.** Son absence est la première cause de non-décision (§12.6). Ici, elle est **techniquement disponible mais contractuellement indisponible** : l'audit client de T1 2027 et le renouvellement d'assurance de février la rendent inacceptable. Ce point s'écrit, il ne se sous-entend pas.
 
@@ -131,9 +131,10 @@ up:
 
 **Option 2, avec un pont ciblé** :
 
-- Migration en trois lots sur neuf mois.
-- Support étendu commercial limité à **140 postes** — ceux portant l'outil de paie (22) et une partie de la gestion commerciale en attente de validation (118).
+- Migration en trois lots, après un pilote, sur douze mois.
+- Support étendu commercial limité à **140 postes** — ceux portant l'outil de paie (22) et ceux dont le matériel est à remplacer (118).
 - Le pont est **daté, borné et chiffré** : il se termine au T4 2027, à la migration du lot 3.
+- ⚠️ **Le calendrier du programme n'est pas le vôtre.** Pour Windows 10, l'année 2 s'arrête le 12 octobre 2027. Un lot 3 achevé en novembre ou décembre exige donc de payer une troisième année, au tarif encore doublé, pour quelques semaines : soit on le chiffre, soit on avance le lot 3 à septembre.
 
 **Ce qui rend cette option supérieure** : sur deux ans, l'option 1 représente une fraction significative du coût de la migration **sans produire aucun bénéfice durable** — et la migration reste à financer ensuite. L'arbitrage se fait en quinze minutes une fois le tableau posé.
 
@@ -145,7 +146,7 @@ up:
 |---|---|---|---|---|---|
 | **0 — Pilote** | 15 postes, 4 profils représentés | 15 | Nov. 2026 | Aucun | Valide le processus et produit le chiffrage réel |
 | **1** | Postes bureautiques standards, matériel compatible | 200 | T1 2027 | Lot 0 concluant | Aucune |
-| **2** | Postes avec gestion commerciale, matériel compatible | 265 | T2 2027 | **Migration applicative v9.0 → v9.2** | Bloquant : à lancer **immédiatement** |
+| **2** | Postes utilisant l'ERP, matériel compatible | 265 | T2 2027 | **Migration applicative v9.0 → v9.2** | Bloquant : à lancer **immédiatement** |
 | **3** | Postes à remplacer + paie | 140 | T4 2027 | Budget 2027 voté · **validation éditeur paie (T2 2027)** | Sous pont de support étendu |
 | **Hors lots** | 11 supervision + 1 banc de test | 12 | — | — | Voir §B.6 |
 
@@ -206,9 +207,9 @@ La date de fin de support est **identique** pour les 620 postes. Le critère du 
 >
 > **3. Trois options.** *(tableau du §B.4)*
 >
-> **4. Recommandation.** Migration en trois lots sur neuf mois, avec un pont de support étendu commercial limité à 140 postes, daté et borné au quatrième trimestre 2027. Sur deux ans, l'option de support étendu seule représente une part significative du coût de la migration sans en produire aucun bénéfice durable, et la migration resterait à financer.
+> **4. Recommandation.** Migration en trois lots sur douze mois, avec un pont de support étendu commercial limité à 140 postes, daté et borné au quatrième trimestre 2027. Sur deux ans, l'option de support étendu seule représente une part significative du coût de la migration sans en produire aucun bénéfice durable, et la migration resterait à financer.
 >
-> **5. Ce que nous demandons.** L'inscription au budget 2027 du remplacement de 210 postes et du pont de support étendu · le lancement immédiat de la migration applicative de la gestion commerciale, prérequis bloquant du lot 2 · la signature de la dérogation relative au banc de test de validation.
+> **5. Ce que nous demandons.** L'inscription au budget 2027 du remplacement de 118 postes et du pont de support étendu · le lancement immédiat de la migration applicative de l'ERP, prérequis bloquant du lot 2 · la signature de la dérogation relative au banc de test de validation.
 >
 > **6. Ce qui reste non résolu.** La validation de l'outil de paie par son éditeur est annoncée pour le deuxième trimestre 2027 sans engagement contractuel. En cas de retard, 22 postes resteront sous pont au-delà du quatrième trimestre 2027. Ce risque est identifié, il n'est pas maîtrisé par nous.
 
@@ -272,12 +273,12 @@ Trois usages, dans cet ordre.
 | Serveurs hors support | 11 | **2** |
 | Ratio confirmé conforme, parc bureautique | 34 % | **89 %** |
 | Contrôle client T1 2027 | — | Passé, deux observations mineures |
-| Surprime d'assurance | 34 % | Renégociée |
+| Surprime d'assurance | 34 % | 34 % — renégociation à ouvrir, dossier de preuves en constitution (§38.9, §39.8) |
 
 **Ce qui n'a pas fonctionné**, et qui doit figurer au retour d'expérience :
 
-1. **Le lot 2 a glissé de six semaines.** La migration applicative de la gestion commerciale a démarré en novembre au lieu d'octobre : la commande a attendu une validation d'achat non anticipée. Le §26.10 aurait dû être appliqué six mois plus tôt.
+1. **Le lot 2 a glissé de six semaines.** La migration applicative de l'ERP a démarré en novembre au lieu d'octobre : la commande a attendu une validation d'achat non anticipée. Le §26.10 aurait dû être appliqué six mois plus tôt.
 2. **Deux postes du lot 1 ont dû être repris.** Du matériel incompatible n'avait pas été détecté à l'inventaire — les caractéristiques matérielles ne figuraient pas dans les attributs suivis (Annexe I.1).
-3. **Le pont a coûté plus que prévu.** Le tarif de la deuxième année n'avait pas été intégré au chiffrage initial, alors que le §12.1 le signale explicitement.
+3. **Le pont a coûté plus que prévu.** Deux règles du programme n'avaient pas été lues jusqu'au bout : la première année est due même quand on souscrit tard, et la deuxième s'arrête le 12 octobre 2027. Les 140 postes du lot 3 ont donc exigé une troisième année. Le §12.1 le signale pourtant : on lit les conditions avant de chiffrer.
 
 ---

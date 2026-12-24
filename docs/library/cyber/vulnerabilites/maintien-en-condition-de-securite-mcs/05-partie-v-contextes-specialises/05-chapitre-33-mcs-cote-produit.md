@@ -72,7 +72,7 @@ Beaucoup d'organisations découvrent, au premier signalement, qu'un chercheur a 
 
 ## 33.4 Attribuer des identifiants
 
-Deux voies : devenir vous-même autorité d'attribution pour vos produits, ou passer par un tiers.
+Deux voies : devenir vous-même autorité d'attribution (**CNA**, §4.2) pour vos produits, ou passer par un tiers — un CERT national, une plateforme de divulgation ou le programme CVE lui-même.
 
 | | Devenir autorité | Passer par un tiers |
 |---|---|---|

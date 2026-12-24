@@ -162,9 +162,9 @@ Lors de l'entretien annuel, Malik Ferhaoui expose à Sonia Weber une mesure qu'i
 | Escalade automatique à J+5 sans réponse du propriétaire, vers son responsable | Relances : 7 h → **1 h** |
 | Regroupement des campagnes de C3 en une seule fenêtre mensuelle | Planification : 14 h → 9 h |
 | Automatisation de la vérification et de l'export de preuve (§36.1, rang 3) | Vérification : 8 h → 3 h |
-| Recrutement d'un alternant en apprentissage sur le suivi et la preuve | Capacité ajoutée, et suppléance créée |
+| Recrutement d'un alternant en apprentissage sur le suivi et la preuve | 9 h reprises par l'alternant (suivi des campagnes, exécution standard, preuve), et suppléance créée |
 
-Total après trois mois : **62 h → 37 h**. Aucune de ces mesures n'a réduit le périmètre ni le niveau d'exigence.
+Total après trois mois pour Malik : **62 h → 37 h**, soit 16 heures supprimées et 9 heures transférées. Aucune de ces mesures n'a réduit le périmètre ni le niveau d'exigence.
 
 **Ce que Sonia Weber retient**, et qu'elle porte au comité stratégique : le poste de charge le plus lourd n'était ni la technique ni le volume, c'était **l'absence de mécanisme d'engagement**. Sept heures mensuelles de relance représentaient, sur deux ans, l'équivalent de plus de vingt jours de travail consacrés à demander à des gens de répondre.
 

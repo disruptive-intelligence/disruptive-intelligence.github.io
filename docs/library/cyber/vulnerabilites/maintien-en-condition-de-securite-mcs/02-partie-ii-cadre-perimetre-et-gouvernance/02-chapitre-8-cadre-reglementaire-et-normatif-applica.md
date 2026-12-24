@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-> ⏱ **Chapitre entièrement périssable.** Toutes les données de ce chapitre ont été vérifiées le **30 juillet 2026**. Le raisonnement, la méthode de lecture et la matrice du §8.8 restent valables ; les statuts, dates et échéances doivent être revérifiés à chaque revue du cours. Les déclencheurs de revue anticipée figurent en tête du document.
+> ⏱ **Chapitre entièrement périssable.** Toutes les données de ce chapitre ont été vérifiées le **24 décembre 2026**. Le raisonnement, la méthode de lecture et la matrice du §8.8 restent valables ; les statuts, dates et échéances doivent être revérifiés à chaque revue du cours. Les déclencheurs de revue anticipée figurent en tête du document.
 
 Ce chapitre n'a pas vocation à faire de vous un juriste. Il répond à trois questions pratiques : **qu'est-ce qui m'oblige, à quoi exactement, et quelle preuve devrai-je produire ?** La grille de lecture exigence / objectif / moyen du §5.4 s'applique de bout en bout.
 
@@ -19,15 +19,32 @@ Ce chapitre n'a pas vocation à faire de vous un juriste. Il répond à trois qu
 
 Pour une entreprise privée, les obligations opérationnelles sont principalement mises en œuvre par le droit national de transposition. Le statut exact et les effets d'une directive non transposée dans les délais doivent être vérifiés dans chaque juridiction concernée — ce cours retient la lecture pratique : tant que le texte national n'est pas en vigueur, les obligations opposables restent celles du droit existant.
 
-⏱ **ÉTAT DE L'ART — le statut en France au 22/12/2026**
+⏱ **ÉTAT DE L'ART — le statut en France au 24/12/2026**
 Le véhicule législatif français de transposition — le projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité, couramment appelé « loi Résilience » — a été **définitivement adopté le 15 décembre 2026** ([Sénat](https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-relatif-a-la-resilience-des-infrastructures-critiques-et-au-renforcement-de-la-cybersecurite.html)). À cette date de vérification, sa promulgation n'était pas constatée, et une trentaine de décrets d'application restent à paraître ([Dastra](https://www.dastra.eu/fr/blog/loi-resilience-nis2-adoptee/62234)). La directive devait être transposée pour le 17 octobre 2024.
-📎 [S-01] [S-02] — directive et dossier législatif public, consultés le 22/12/2026.
+
+Ce que le texte voté fixe déjà[^resil] :
+
+- une obligation de gestion des risques, avec responsabilité des dirigeants (article 14) ;
+- la notification des incidents importants à l'ANSSI en trois temps : **24 heures, 72 heures, un mois** (article 17) ;
+- des amendes allant jusqu'à **10 M€ ou 2 % du chiffre d'affaires mondial** pour les entités essentielles, **7 M€ ou 1,4 %** pour les importantes (article 37).
+
+Ce qu'il ne fixe pas : le détail des mesures et le calendrier des contrôles, renvoyés aux décrets. Le gouvernement vise une conformité complète à l'horizon fin 2028.
+📎 [S-01] [S-02] — directive et dossier législatif public, consultés le 24/12/2026.
 
 **Ce que cela change pour votre programme de MCS — et c'est le point important du chapitre.** L'attente de la promulgation et des décrets ne suspend rien, pour trois raisons :
 
 1. Les délais de mise en conformité, une fois les textes publiés, sont courts au regard du temps nécessaire pour construire un inventaire fiable et une propriété d'actif. Une organisation qui attend le texte pour commencer aura déjà perdu.
 2. Vos **clients** vous imposeront des exigences avant le régulateur. Une entité soumise doit maîtriser sa chaîne de sous-traitance : les questionnaires arrivent donc en amont de la loi, et ils arrivent déjà.
 3. Les mesures attendues sont, dans leur substance, celles que ce cours décrit — inventaire, gestion des vulnérabilités, gestion des correctifs, maîtrise de la chaîne d'approvisionnement, gestion des incidents. Elles sont utiles indépendamment du texte qui les rendra obligatoires.
+
+**Le texte européen le plus précis sur les correctifs est déjà en vigueur.** Le règlement d'exécution 2024/2690 s'applique directement à certains acteurs du numérique : fournisseurs de cloud, centres de données, services managés, places de marché, DNS. Son point 6.6 est consacré à la gestion des correctifs, et il tient en quatre exigences[^r2690] :
+
+1. appliquer les correctifs de sécurité « dans un délai raisonnable » ;
+2. les tester avant la production ;
+3. vérifier leur source et leur intégrité ;
+4. quand un correctif manque ou n'est pas appliqué, prendre des mesures supplémentaires et accepter formellement le risque restant.
+
+Il admet aussi qu'on **n'applique pas** un correctif lorsque ses inconvénients l'emportent sur son bénéfice de sécurité, à condition de documenter et de justifier ce choix. C'est, dans un texte de l'Union, exactement la dérogation du §7.4. Même si vous n'êtes pas dans son champ, c'est la meilleure référence publique pour défendre une politique qui prévoit des exceptions.
 
 ✅ **BONNE PRATIQUE (P0)** — Traitez l'incertitude réglementaire comme une **donnée de pilotage**, pas comme un motif d'attente. Concrètement : construisez le dispositif sur la base du projet de référentiel disponible (§8.2), documentez vos choix de calibrage, et prévoyez une revue d'écart à la publication du texte définitif. C'est exactement la position tenable devant un comité de direction qui demande « faut-il attendre ? ».
 
@@ -45,8 +62,8 @@ Cette structure est exactement la grille du §5.4, et elle vous laisse une liber
 
 **Ce qui touche directement le MCS.** Sans citer un découpage qui évoluera, les familles d'objectifs qui concernent ce cours sont : la connaissance et la maîtrise du patrimoine informationnel (inventaire, cartographie), la gestion des vulnérabilités et des mises à jour, la maîtrise des configurations, la gestion des accès et des comptes à privilèges, la maîtrise de la sous-traitance, la journalisation et la détection, la gestion des incidents, et la continuité.
 
-⏱ **ÉTAT DE L'ART (vérifié le 30/07/2026)** — Le ReCyF était diffusé en **version de travail**, la dernière datant du **17 mars 2026**. Un document portant explicitement cette mention n'a pas de valeur opposable : il indique la direction, pas l'obligation.
-📎 [S-03] — publication de l'agence, consultée le 30/07/2026. Les numéros d'objectifs cités dans ce cours devront être revérifiés contre la version définitive.
+⏱ **ÉTAT DE L'ART (vérifié le 24/12/2026)** — Le ReCyF reste diffusé en **version de travail** (v2.5 du **17 mars 2026**) ; la version définitive doit suivre les décrets, après consultation[^recyf]. En l'état, il n'oblige personne. Mais une entité qui choisit de l'appliquer pourra s'en prévaloir en cas de contrôle : c'est une raison concrète de s'en servir dès maintenant.
+📎 [S-03] — publication de l'agence, consultée le 24/12/2026. Les numéros d'objectifs cités dans ce cours devront être revérifiés contre la version définitive.
 
 ✅ **BONNE PRATIQUE (P1) — l'analyse d'écart anticipée**
 Menez dès maintenant une analyse d'écart objectif par objectif, avec trois colonnes : *ce que nous faisons* · *ce que l'objectif attend* · *effort estimé*. Deux bénéfices immédiats, indépendants du calendrier réglementaire : vous obtenez une feuille de route priorisée, et vous disposez d'un document à présenter à un client ou à un assureur qui demande où vous en êtes.
@@ -73,7 +90,7 @@ Menez dès maintenant une analyse d'écart objectif par objectif, avec trois col
 | **≤ 14 jours** | Rapport final, pour une **vulnérabilité activement exploitée** | **La mise à disposition d'une mesure corrective ou d'atténuation** — et non la découverte |
 | **≤ 1 mois** | Rapport final, pour un **incident grave** | La notification initiale |
 
-Le signalement s'effectue via une [plateforme unique de déclaration](https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched) gérée par l'ENISA, ouverte depuis le 11 septembre 2026, avec routage vers le CSIRT compétent.
+Le signalement s'effectue via une [plateforme unique de déclaration](https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched) gérée par l'ENISA, ouverte depuis le 11 septembre 2026, avec routage vers le CSIRT compétent. Inscrivez-vous **avant** d'en avoir besoin : il faut désigner un représentant et son suppléant, l'interface est en anglais et elle n'offre pas encore d'API[^srp].
 
 ⚠️ **PIÈGE — croire qu'il s'agit d'une obligation de paperasse**
 Un délai de 24 heures pour l'alerte précoce n'est pas un problème de formulaire : c'est une **exigence de capacité organisationnelle**. Pour le tenir, il faut être capable de détecter qu'une vulnérabilité de son produit est activement exploitée chez des clients, de qualifier le périmètre affecté rapidement, et de disposer d'une chaîne de décision pré-autorisée — y compris un week-end d'août. Cette capacité se construit en mois, pas en jours. Le chapitre 33 en fait un module complet.
@@ -110,8 +127,10 @@ Selon votre activité, d'autres textes s'ajoutent. Voici ce que chacun exige **s
 | **Série IEC 62443** | Systèmes d'automatisation industriels : exploitants, intégrateurs, fabricants | Une gestion des correctifs adaptée au contexte industriel, la définition de zones et de conduits, et — côté fabricant — un cycle de développement sécurisé incluant la gestion des mises à jour de sécurité. Chapitre 29 |
 | **Hébergement de données de santé** | Hébergeurs de données de santé à caractère personnel, et leurs clients par ricochet | Certification de l'hébergeur, exigences de maintien et de traçabilité, obligations contractuelles vers le client |
 | **Qualification SecNumCloud** | Fournisseurs de services cloud visant les usages sensibles | Exigences détaillées de maintien en condition de sécurité, de gestion des vulnérabilités et de transparence vers le client |
-| **PCI DSS** | Traitement de données de cartes de paiement | Le plus **prescriptif** de tous : délais chiffrés d'application des correctifs critiques, exigences de scan périodique interne et externe, exigences de gestion des changements |
-| **DORA** | Secteur financier européen | Gestion du risque informatique, dont l'identification et le traitement des vulnérabilités, les tests, et la maîtrise renforcée des prestataires tiers critiques |
+| **PCI DSS** (v4.0.1) | Traitement de données de cartes de paiement | Le plus **prescriptif** de tous : correctifs des vulnérabilités critiques installés **dans le mois** qui suit leur publication (6.3.3), scans internes authentifiés et scans externes par un prestataire agréé **au moins tous les trois mois** (11.3) |
+| **DORA** | Secteur financier européen | Le règlement délégué 2024/1774 (article 10) impose un scan automatisé des vulnérabilités **au moins hebdomadaire** sur les actifs qui portent des fonctions critiques, des délais de correction et une procédure d'escalade |
+
+Sources : précisions du PCI Council sur l'exigence 6.3.3[^pci] et texte du règlement délégué DORA[^dora].
 
 **L'enseignement transversal.** Ces cadres divergent sur la forme et convergent sur le fond : connaître son parc, détecter les vulnérabilités, les traiter selon des délais définis, tracer les exceptions, et prouver. Si vous construisez un dispositif solide, l'adaptation à un cadre supplémentaire relève surtout de la mise en forme documentaire. C'est le meilleur argument contre la construction d'un dispositif par référentiel.
 
@@ -119,14 +138,36 @@ Selon votre activité, d'autres textes s'ajoutent. Voici ce que chacun exige **s
 
 Souvent oublié dans les discussions de MCS, alors qu'il est le texte le plus universellement applicable.
 
-Son article relatif à la sécurité du traitement impose des mesures techniques et organisationnelles appropriées au risque, en tenant compte de l'état de l'art. Les autorités de contrôle ont retenu à plusieurs reprises, dans des décisions publiées, qu'un **défaut de mise à jour d'un composant présentant une vulnérabilité connue et corrigée** pouvait caractériser un manquement, dès lors que ce défaut avait contribué à une violation de données. Chaque décision s'apprécie au cas d'espèce ; il convient de se référer aux délibérations publiées de l'autorité compétente plutôt qu'à une règle générale.
+Son article relatif à la sécurité du traitement impose des mesures techniques et organisationnelles appropriées au risque, en tenant compte de l'état de l'art. Les autorités de contrôle ont retenu à plusieurs reprises, dans des décisions publiées, qu'un **défaut de mise à jour d'un composant présentant une vulnérabilité connue et corrigée** pouvait caractériser un manquement, dès lors que ce défaut avait contribué à une violation de données. Chaque décision s'apprécie au cas d'espèce.
+
+**Un exemple français récent.** Le 22 décembre 2025, la CNIL a sanctionné l'éditeur Nexpublica France de **1,7 million d'euros**. Le motif parle directement au MCS : les vulnérabilités de son logiciel étaient **connues**, plusieurs rapports d'audit les avaient identifiées, et elles n'ont été corrigées **qu'après** les violations de données[^nexpub]. Un rapport d'audit sans plan d'action daté n'est donc pas une protection : c'est la preuve que vous saviez.
 
 ⚖️ **CADRE — ce qu'il faut en retenir opérationnellement**
 Trois éléments sont regardés en cas de contrôle après incident : la vulnérabilité était-elle **connue et corrigée** au moment des faits ; l'organisation disposait-elle d'un **processus** permettant de la traiter ; et l'écart était-il **identifié et décidé**, ou simplement ignoré ? Une dérogation formalisée et compensée place l'organisation dans une position radicalement différente d'une absence totale de trace. C'est un argument de plus, et le plus concret, en faveur du §7.4.
 
 ## 8.7 Un modèle méthodologique utile — et ses limites d'applicabilité
 
-⏱ **ÉTAT DE L'ART (vérifié le 30/07/2026)** — L'agence américaine de cybersécurité a publié le **10 juin 2026** une directive opérationnelle contraignante (référencée BOD 26-04) organisant la priorisation des mises à jour de sécurité **par le risque** plutôt que par la seule gravité technique : prise en compte de l'exploitation observée, de l'exposition à Internet, et application d'une méthode par arbre de décision, avec des délais de remédiation différenciés.
+⏱ **ÉTAT DE L'ART (vérifié le 24/12/2026)** — L'agence américaine de cybersécurité a publié le **10 juin 2026** une directive opérationnelle contraignante (référencée BOD 26-04) organisant la priorisation des mises à jour de sécurité **par le risque** plutôt que par la seule gravité technique : prise en compte de l'exploitation observée, de l'exposition à Internet, et application d'une méthode par arbre de décision, avec des délais de remédiation différenciés. Elle remplace les directives 19-02 et 22-01, et ses délais s'appliquent depuis décembre 2026.
+
+**La grille réelle**[^bod2604] croise quatre réponses par oui ou non. Les délais sont en jours calendaires :
+
+| Exposé ? | KEV ? | Auto · total | Auto · partiel | Manuel · total | Manuel · partiel |
+|---|---|---|---|---|---|
+| **Oui** | **Oui** | **3 j** 🔎 | 3 j | **3 j** 🔎 | 14 j |
+| **Oui** | Non | 3 j | 14 j | 14 j | 60 j |
+| Non | **Oui** | **3 j** 🔎 | 14 j | 14 j | 14 j |
+| Non | Non | 60 j | 60 j | ⏭️ | ⏭️ |
+
+- **Exposé** : l'actif est joignable depuis Internet. **KEV** : la faille figure au catalogue des vulnérabilités exploitées.
+- **Auto / manuel** : l'attaque peut, ou non, être automatisée à grande échelle.
+- **Total / partiel** : l'attaquant prend le contrôle complet du composant, ou seulement une partie.
+- 🔎 : avec triage forensique obligatoire. ⏭️ : à la prochaine montée de version.
+
+Trois idées à reprendre chez vous :
+
+- **Le triage forensique est obligatoire** dans les cas les plus graves : corriger ne suffit pas, il faut chercher si l'attaquant est déjà passé (§21.7).
+- **Certaines vulnérabilités n'ont pas de délai propre.** Non exposées, non exploitées, non automatisables, elles attendent la prochaine montée de version, et c'est écrit. C'est la dépriorisation du §16.6, assumée par une autorité.
+- **Le délai suit l'exposition.** Retirer un actif d'Internet allonge le délai ; une entrée au KEV le raccourcit.
 
 ⚠️ **Portée juridique — à ne jamais confondre.** Ce type de directive est **contraignant uniquement pour les agences civiles fédérales américaines**. Elle ne crée **aucune obligation** pour une organisation française ou européenne, publique ou privée.
 
@@ -196,5 +237,14 @@ Une directive européenne doit être transposée pour s'appliquer, et l'attente 
 1. Votre direction demande s'il faut attendre la publication du texte national avant d'engager le programme. Donnez trois arguments qui ne reposent pas sur la crainte de la sanction.
 2. Un client vous oppose une directive publiée par une autorité étrangère et exige que vous vous y conformiez. Comment répondez-vous sans être ni fermé ni juridiquement imprudent ?
 3. Vous êtes certifié selon une norme de management de la sécurité et 40 % de votre parc est hors support. Est-ce compatible ? Qu'est-ce que cela vous apprend sur ce qu'une certification atteste ?
+
+[^resil]: IT for Business, [Loi Résilience : NIS 2 adopté, ce qui s'applique](https://www.itforbusiness.fr/loi-resilience-nis-2-adopte-ce-qui-sapplique-111195), 15 décembre 2026.
+[^r2690]: Règlement d'exécution (UE) 2024/2690 du 17 octobre 2024, annexe, point 6.6, sur [EUR-Lex](https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj?locale=fr).
+[^recyf]: ANSSI, [NIS 2 : l'ANSSI poursuit et renforce sa dynamique d'accompagnement](https://cyber.gouv.fr/actualites/nis-2-lanssi-poursuit-et-renforce-sa-dynamique-daccompagnement/).
+[^srp]: ENISA, [Single Reporting Platform](https://www.enisa.europa.eu/topics/product-security-and-certification/single-reporting-platform-srp) ; Help Net Security, [ENISA CRA Single Reporting Platform](https://www.helpnetsecurity.com/2026/09/14/enisa-cra-single-reporting-platform/), 14 septembre 2026.
+[^pci]: PCI Security Standards Council, [FAQ 1597](https://www.pcisecuritystandards.org/faqs/1597/).
+[^dora]: Règlement délégué (UE) 2024/1774, article 10, sur [EUR-Lex](https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj).
+[^nexpub]: CNIL, [Sécurité des données : sanction de 1 700 000 euros à l'encontre de la société Nexpublica France](https://www.cnil.fr/fr/securite-des-donnees-sanction-de-1-700-000-euros-lencontre-de-la-societe-nexpublica-france), délibération SAN-2025-015 du 22 décembre 2025.
+[^bod2604]: CISA, [BOD 26-04: Prioritizing Security Updates Based on Risk](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk), 10 juin 2026, tableau 1.
 
 ---

@@ -246,7 +246,7 @@ Les deux dernières lignes sont produites **par vous seul**.
    │         └─ NON → ③ Niveau 0 ou critique métier ?
    │                   ├─ OUI → TRAITER EN PRIORITÉ (7 j)
    │                   └─ NON → TRAITER (30 j)
-   └─ NON → ④ Probabilité élevée OU gravité critique ?
+   └─ NON → ④ Probabilité élevée OU gravité élevée (≥ 7) ?
              ├─ OUI → ⑤ Exposé ou critique ?
              │         ├─ OUI → TRAITER (30 j)
              │         └─ NON → PLANIFIER (campagne)
