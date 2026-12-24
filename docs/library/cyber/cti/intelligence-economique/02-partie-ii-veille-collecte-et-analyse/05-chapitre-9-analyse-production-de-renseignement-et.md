@@ -15,27 +15,84 @@ up:
 
 la valeur ajoutée de l'analyste
 
-L'information est une donnée brute (« GlobalComposites a déposé un brevet sur les composites haute température »). Le renseignement est une information traitée, analysée, contextualisée, et orientée vers la décision (« GlobalComposites développe un programme concurrent directement inspiré de notre savoir-faire, probablement acquis via une fuite au salon de Houston. Le brevet déposé chevauche nos revendications sur le procédé XR-7. Nous recommandons une opposition formelle au brevet via notre conseil PI et un signalement au SISSE. Niveau de confiance : modéré — la fuite est probable mais pas prouvée formellement »).
+L'information est une donnée brute (« GlobalComposites a déposé un brevet sur les composites haute température »). Le renseignement est une information traitée, analysée, contextualisée, et orientée vers la décision (« GlobalComposites mène un programme concurrent depuis plus de deux ans. Sa dernière demande de brevet reprend un paramètre divulgué par notre directeur R&D à Houston. Nous recommandons de saisir l'office américain avant la date limite et d'informer le SISSE. Confiance : élevée sur l'antériorité du programme, modérée sur la fuite »).
 
-La différence est le **traitement analytique** : contextualiser (cette information est-elle pertinente pour notre situation ?), corréler (est-elle cohérente avec les autres signaux que nous observons ?), évaluer (quelle confiance accorder à cette information et à cette source ?), interpréter (que signifie-t-elle pour nos intérêts ?), et recommander (que devons-nous faire ?).
+La différence est le **traitement analytique**, en cinq gestes :
+
+- **Contextualiser** : est-ce pertinent pour nous ?
+- **Corréler** : est-ce cohérent avec les autres signaux ?
+- **Évaluer** : quelle confiance dans la source et dans l'information ?
+- **Interpréter** : qu'est-ce que cela change pour nos intérêts ?
+- **Recommander** : que faire, et avant quand ?
 
 ## 9.2 L'échiquier : l'outil signature de l'IE française
 
-L'échiquier est l'outil d'analyse et de communication le plus puissant de l'IE française. Il structure un problème complexe en une visualisation unique qui permet au dirigeant de comprendre les rapports de force et de décider.
+L'échiquier résume un problème complexe en une seule image, que le dirigeant peut lire en une minute.
 
-La construction : pour un sujet stratégique donné, positionner les acteurs sur 3 niveaux (politique/institutionnel, économique/concurrentiel, sociétal/médiatique) et 3 colonnes (alliés — qui partage nos intérêts, neutres — qui peut basculer, adversaires — qui s'oppose à nos intérêts). Le résultat est une matrice 3×3 qui montre immédiatement : où sont les alliés à mobiliser, où sont les neutres à convaincre (c'est là que se joue la partie — un neutre qui bascule vers l'adversaire est perdu, un neutre qui bascule vers l'allié renforce la position), et où sont les adversaires à contenir.
+**La construction.** On place les acteurs dans une matrice 3 × 3 :
+
+- **3 lignes** : politique et institutionnel, économique et concurrentiel, sociétal et médiatique.
+- **3 colonnes** : alliés (intérêts communs), neutres (peuvent basculer), adversaires.
+
+L'échiquier SENTINELLE :
+
+| | **Alliés** | **Neutres** | **Adversaires** |
+|---|---|---|---|
+| **Politique** | SISSE, DGSI, DGA | Commission européenne, région | État derrière AVIC (hypothèse) |
+| **Économique** | Airbus, Safran, Bpifrance | Banques, petits actionnaires | GlobalComposites, Meridian et AVIC |
+| **Sociétal** | Pôle de compétitivité, syndicats | Presse sectorielle, université du « professeur » | Auteur de l'article, comptes qui l'amplifient |
+
+**Comment le lire :**
+
+- La partie se joue dans la colonne du milieu. Un neutre qui bascule compte double.
+- Deux adversaires dans la même case ne sont pas forcément alliés entre eux.
+- **La limite** : l'échiquier est une photo. Il ne dit ni l'intensité du conflit, ni le calendrier. Le dater et le refaire.
 
 ## 9.3 Méthodes d'analyse structurées
 
-**ACH (Analysis of Competing Hypotheses) :** la méthode Heuer appliquée à l'IE. Formuler les hypothèses concurrentes (H1 : les 4 signaux SENTINELLE sont une manœuvre coordonnée de captation ; H2 : les signaux sont des coïncidences dans un marché compétitif ; H3 : certains signaux sont liés mais d'autres sont indépendants ; H4 : les signaux sont une compétition agressive mais légale, sans captation). Lister les évidences. Construire la matrice ACH. Éliminer les hypothèses les plus incohérentes. Conclure avec un niveau de confiance. L'ACH est l'antidote au biais de confirmation — elle force à tester les alternatives.
+**ACH (*Analysis of Competing Hypotheses*).** La méthode de Richards Heuer (CIA). On cherche ce qui **contredit** chaque hypothèse, pas ce qui la confirme. C'est l'antidote au biais de confirmation.
 
-**Signaux faibles :** l'art de détecter un changement stratégique avant qu'il ne devienne évident. Un signal faible est un micro-indice qui, isolément, ne signifie rien mais qui, corrélé avec d'autres micro-indices, révèle une tendance ou une intention. Les 4 signaux SENTINELLE sont des signaux faibles : pris individuellement, chacun est banal. Corrélés, ils dessinent un pattern. La capacité à détecter et corréler les signaux faibles distingue l'analyste IE du veilleur.
+Les hypothèses SENTINELLE :
 
-**Analyse de scénarios :** projeter les évolutions possibles à 6/12/24 mois. Scénario favorable (NovaTech détecte la manœuvre, protège ses brevets, repousse le fonds, retient ses ingénieurs → position renforcée). Scénario défavorable (la manœuvre aboutit — prise de participation, fuite de savoir-faire, perte de compétitivité → NovaTech affaiblie). Scénario intermédiaire (certains signaux sont neutralisés mais d'autres aboutissent).
+- **H1** : une seule manœuvre coordonnée relie les 4 signaux.
+- **H2** : quatre coïncidences.
+- **H3** : deux signaux sont liés, les autres ont leur propre cause.
+- **H4** : concurrence agressive mais légale, sans captation.
+
+| Indice | H1 | H2 | H3 | H4 |
+|---|:---:|:---:|:---:|:---:|
+| Meridian remonte à AVIC, sans le dire | C | I | C | I |
+| Une filiale d'AVIC mandate les recruteurs | C | I | C | C |
+| Aucun lien trouvé entre GlobalComposites et AVIC | I | C | C | C |
+| Le programme de GlobalComposites précède Houston | I | C | C | C |
+| Le brevet contient un paramètre dit au « professeur » | C | I | C | I |
+| Comptes coordonnés autour de l'article | C | I | C | C |
+| **Incohérences** | **2** | **4** | **0** | **2** |
+
+*C : cohérent. I : incohérent.*
+
+**Le résultat surprend.** L'hypothèse la plus séduisante, la grande manœuvre unique, n'est **pas** la meilleure. Les données racontent deux affaires : une captation par le capital et par les talents, liée à AVIC, et une appropriation opportuniste par un concurrent américain. L'article reste sans auteur identifié.
+
+**Pourquoi c'est important :** les deux affaires n'appellent ni les mêmes interlocuteurs, ni les mêmes armes, ni le même calendrier. Un récit unique aurait envoyé le mauvais dossier au mauvais guichet.
+
+**Le garde-fou :** un total de zéro ne prouve pas H3. Se demander quel indice, s'il apparaissait demain, ferait tomber la conclusion. Ici, un contrat entre GlobalComposites et une société du groupe AVIC.
+
+**Signaux faibles.** Un micro-indice banal qui prend sens une fois relié à d'autres. Les 4 signaux de SENTINELLE en sont : chacun, seul, est ordinaire.
+
+- **Le bon usage** : noter les indices avant d'avoir une théorie, avec leur date.
+- **Le piège** : à force de relier, on trouve toujours un motif. Relier est une hypothèse, que l'ACH doit ensuite éprouver.
+
+**Analyse de scénarios.** Projeter à 6, 12 et 24 mois, avec pour chacun un **indicateur** qui dit qu'on y va.
+
+| Scénario | Ce qui se passe | L'indicateur à surveiller |
+|---|---|---|
+| **Favorable** | Le fonds renonce, les ingénieurs restent, le brevet adverse est réduit | Meridian refuse de nommer ses bénéficiaires et se retire |
+| **Intermédiaire** | Un signal neutralisé, un autre aboutit | Un des deux ingénieurs négocie son départ |
+| **Défavorable** | Entrée au capital, fuite de savoir-faire, brevet adverse délivré | Un actionnaire minoritaire est approché en direct |
 
 ## 9.4 Restituer au dirigeant : la compétence qui fait la différence
 
-La capacité à « parler dirigeant » est la compétence la plus sous-estimée et la plus déterminante de l'IE. Un renseignement brillant mais mal restitué est un renseignement inutile. Le dirigeant a 5 minutes, pas 50.
+« Parler dirigeant » est une compétence décisive de l'IE. Un renseignement brillant mais mal restitué ne sert à rien. Le dirigeant a 5 minutes, pas 50.
 
 **La note de renseignement — format 1 page :**
 
@@ -49,9 +106,21 @@ La capacité à « parler dirigeant » est la compétence la plus sous-estimée 
 
 **Recommandation** : l'option que l'analyste recommande, avec sa justification. Le dirigeant peut la suivre ou choisir une autre option — mais il décide avec un éclairage structuré.
 
-**Niveau de confiance global** : élevé (évidences convergentes, sources fiables, hypothèses alternatives réfutées), modéré (évidences partielles, certaines hypothèses alternatives restent plausibles), ou faible (évidences fragmentaires, haute incertitude).
+**Niveau de confiance** : à donner **par conclusion**, pas pour toute la note.
 
-**Les pièges de la restitution :** le jargon (le CEO ne sait pas ce qu'est un « signal faible » ou un « échiquier Harbulot » — il faut le langage business), le rapport de 30 pages (personne ne le lit — la note fait 1 page, les annexes sont en dessous pour qui veut creuser), la certitude affichée (« il est certain que c'est une manœuvre chinoise » → non, le niveau de confiance est modéré — la rigueur protège la crédibilité), et l'absence de recommandation (le dirigeant attend une orientation, pas juste un diagnostic).
+- **Élevé** : indices convergents, sources fiables et indépendantes, alternatives écartées.
+- **Modéré** : indices partiels, des alternatives restent plausibles.
+- **Faible** : indices fragmentaires.
+
+La confiance (la solidité de l'analyse) n'est pas la probabilité (la chance que l'événement arrive). Le cours CTI détaille cette distinction.
+
+**Les pièges de la restitution :**
+
+- **Le jargon** : le CEO n'a pas à savoir ce qu'est un « signal faible » ou une « ACH ».
+- **Le rapport de 30 pages** : une page, et des annexes pour qui veut creuser.
+- **La certitude affichée** : « c'est une manœuvre chinoise » engage votre crédibilité ; « le fonds remonte à AVIC, confiance élevée » la protège.
+- **L'absence de recommandation** : le dirigeant attend une orientation, pas un diagnostic.
+- **La recommandation sans date** : dire ce qui est perdu si l'on attend.
 
 ## 9.5 Fil rouge — SENTINELLE : la note au CEO
 
@@ -61,12 +130,16 @@ La capacité à « parler dirigeant » est la compétence la plus sous-estimée 
 >
 > **Contexte :** 4 signaux convergents en 3 semaines ciblent les 4 dimensions de NovaTech — technologie (brevet), capital (fonds), compétences (débauchage), réputation (article).
 >
-> **Faits clés :** le brevet GlobalComposites chevauche nos revendications XR-7 (analyse PI en cours). Meridian Capital est lié à AVIC via Dragon Gate Holdings/HK (investigation capitalistique confirmée). AVIC mandate les chasseurs de tête ciblant nos ingénieurs (même filiale). L'article est signé par un « analyste » dont le profil n'est pas vérifiable (enquête OSINT — probable homme de paille).
+> **Faits clés :** le brevet GlobalComposites chevauche nos revendications XR-7 et contient un paramètre dit à Houston (analyse PI en cours). Meridian remonte à AVIC par Dragon Gate Investments (registres de Singapour et de Hong Kong) et ne l'a pas déclaré. Une filiale d'AVIC mandate le cabinet qui approche nos ingénieurs. Les comptes qui amplifient l'article sont coordonnés ; son « analyste » est introuvable.
 >
-> **Analyse :** les 4 signaux sont liés avec une confiance modérée à élevée (3 sur 4 remontent vers l'écosystème AVIC/Chine, le 4ème — l'article — pourrait être un concurrent opportuniste ou partie de la même manœuvre). L'hypothèse d'une manœuvre coordonnée de captation technologique est la plus cohérente avec les données. L'échiquier montre : alliés (Airbus, Safran, DGA, SISSE), neutres (actionnaires minoritaires, presse sectorielle), adversaires (GlobalComposites, Meridian/AVIC, média anglo-saxon).
+> **Analyse :** nous faisons face à **deux affaires**, pas à une. (a) AVIC cherche à entrer par le capital et par les talents : confiance **élevée**. (b) GlobalComposites a exploité une fuite de Houston pour étendre un programme déjà lancé : confiance **modérée**. (c) L'origine de l'article est inconnue : il sert objectivement un acheteur, rien ne prouve qu'il en vienne.
 >
-> **Options :** (1) Défense totale — opposition au brevet, signalement SISSE/DGSI sur Meridian, rétention des ingénieurs, contre-communication. Coût : 300 K€, calendrier : immédiat. Risque : escalade médiatique. (2) Défense sélective — opposition au brevet + signalement SISSE, pas de contre-communication. Coût : 150 K€. Risque : l'article reste sans réponse. (3) Attente vigilante — veille renforcée, pas d'action offensive. Risque : perte de temps si la manœuvre se poursuit.
+> **Options :**
 >
-> **Recommandation :** Option 1. Le coût de l'inaction (perte potentielle du brevet, prise de contrôle hostile, fuite de compétences) est supérieur au coût de la défense. Signalement SISSE prioritaire (critère entreprise stratégique rempli).
+> 1. **Défense complète.** Action américaine sur le brevet avant la date limite, refus de Meridian, information du SISSE et de la DGSI, fidélisation des ingénieurs, réponse factuelle à l'article. 300 K€, immédiat. Risque : donner de l'écho à l'article.
+> 2. **Défense sélective.** Brevet et SISSE seulement. 150 K€. Risque : les ingénieurs partent.
+> 3. **Attente vigilante.** Veille renforcée. Risque : le délai américain expire dans trois mois, sans retour possible.
+>
+> **Recommandation :** Option 1. Le coût de l'inaction (brevet, contrôle, compétences) dépasse largement celui de la défense, et une des échéances est irréversible. Contacter le SISSE **avant** de répondre à Meridian.
 
 ---

@@ -11,14 +11,45 @@ up:
 
 ## 6.1 Types de veille
 
-La veille **concurrentielle** cible les concurrents directs et indirects : stratégie, produits, brevets, recrutements, acquisitions, positionnement. Sources : registres (comptes annuels, brevets), presse sectorielle, offres d'emploi, communiqués, salons. La veille **technologique** cible les innovations, la R&D, les ruptures : brevets (Espacenet, USPTO, WIPO), publications scientifiques (Scholar, PubMed, HAL), thèses, conférences techniques. La veille **juridique et réglementaire** cible les lois, normes, jurisprudences, consultations publiques : Légifrance, EUR-Lex, consultations Commission européenne, normes ISO/CEN. La veille **sociétale** cible l'opinion, les médias, les ONG, les réseaux sociaux : presse généraliste, Twitter/X, forums spécialisés, pétitions, mouvements sociaux. La veille **réputationnelle** cible l'image de l'entreprise : mentions médiatiques, avis en ligne, Glassdoor, réseaux sociaux. La veille **géopolitique** cible les risques pays, les tensions, les sanctions, les évolutions politiques : think tanks, rapports diplomatiques, presse internationale.
+| Veille | Ce qu'elle suit | Sources types |
+|---|---|---|
+| **Concurrentielle** | Stratégie, produits, recrutements, acquisitions | Comptes annuels, brevets, offres d'emploi, salons |
+| **Technologique** | Innovations, ruptures | Espacenet, USPTO, WIPO, HAL, Google Scholar, thèses |
+| **Juridique et réglementaire** | Lois, normes, jurisprudence, consultations | Légifrance, EUR-Lex, portail « Donnez votre avis », ISO, CEN |
+| **Sociétale** | Opinion, ONG, mobilisations | Presse, réseaux sociaux, pétitions |
+| **Réputationnelle** | Image de l'entreprise | Mentions, avis en ligne, Glassdoor |
+| **Géopolitique** | Risque pays, sanctions, contrôles à l'exportation | Listes OFAC et UE, think tanks, presse internationale |
+
+Une septième veille manque souvent : la veille **capitalistique**. Qui entre au capital de nos fournisseurs, de nos clients, de nos sous-traitants uniques ?
 
 ## 6.2 Expression des besoins et organisation
 
-Traduire la stratégie de l'entreprise en axes de veille — la question clé est « de quoi ai-je besoin pour décider ? », pas « surveillons tout ». Identifier les facteurs critiques de succès et les facteurs de risque. Apporter une valeur prédictive à la veille (anticiper, pas seulement constater).
+**Partir du besoin.** La question clé est « de quoi ai-je besoin pour décider ? », pas « surveillons tout ».
 
-L'organisation du dispositif : qui veille (cellule IE + correspondants métiers — R&D, commercial, juridique, direction — + contributeurs occasionnels), le workflow de remontée (formulaire structuré, pas un email libre — qui, quoi, quand, d'où, fiabilité estimée), la fréquence (continue pour la veille réputationnelle, hebdomadaire pour la veille concurrentielle, mensuelle pour la veille géopolitique — selon les axes), et la diffusion (newsletter IE interne, briefings direction, alertes flash — par besoin d'en connaître).
+- Lister les facteurs critiques de succès et les facteurs de risque.
+- Limiter à **3 à 5 axes**. Un axe sans décideur identifié disparaît.
+- Chercher l'anticipation, pas seulement le constat.
 
-La gestion des connaissances : la veille sans capitalisation = information perdue. Circuits de diffusion internes, base de connaissances (fiches de renseignement archivées, cartographies mises à jour), mémoire organisationnelle (l'entreprise doit savoir ce qu'elle sait — et pouvoir le retrouver), et réseau d'experts externes (cartographié, entretenu, activé à la demande).
+**S'organiser.**
+
+- **Qui** : une cellule IE, des correspondants métiers (R&D, commercial, juridique, achats, direction), des contributeurs occasionnels.
+- **Comment remonter** : un formulaire court, pas un courriel libre. Qui, quoi, quand, d'où, fiabilité estimée.
+- **À quel rythme** : continu pour la réputation, hebdomadaire pour les concurrents, mensuel pour la géopolitique.
+- **À qui** : lettre interne, point de direction, alerte flash, selon le besoin d'en connaître.
+- **Répondre aux contributeurs** : un correspondant qui ne reçoit jamais de retour cesse d'écrire en trois mois.
+
+**Capitaliser.** Une veille sans mémoire est une information perdue.
+
+- Des fiches archivées et des cartographies tenues à jour.
+- Une recherche interne qui fonctionne : l'entreprise doit retrouver ce qu'elle sait déjà.
+- Un réseau d'experts externes, cartographié et entretenu.
+
+**L'IA dans la veille.** Elle résume, traduit et regroupe bien. Trois règles, tirées de cas décrits par la DGSI :[^ie-f117]
+
+- **Rien de confidentiel dans un outil grand public**, même pour une traduction. Des salariés d'une entreprise stratégique l'ont fait à l'insu de leur direction.
+- **Ne pas déléguer l'évaluation d'un partenaire** à un outil d'IA sans vérifier. Une société l'a fait, sans contrôle humain ni connaissance des biais de l'outil.
+- **Vos requêtes parlent de vous.** Une série de questions sur un concurrent ou une cible d'acquisition révèle votre projet au fournisseur de l'outil.
+
+[^ie-f117]: DGSI, [flash ingérence n° 117](https://www.dgsi.interieur.gouv.fr/sites/dgsi/files/medias/documents/2025-12/Flash_117_0.pdf), décembre 2025.
 
 ---

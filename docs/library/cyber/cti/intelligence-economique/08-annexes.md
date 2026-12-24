@@ -16,56 +16,65 @@ up:
 |-------|-----------|
 | **ACH** | Analysis of Competing Hypotheses — méthode analytique anti-biais |
 | **AEGE** | Association des Anciens de l'École de Guerre Économique |
+| **AFA** | Agence française anticorruption — contrôle l'application de la loi Sapin II |
+| **AMF** | Autorité des marchés financiers — régulateur boursier français |
 | **ANSSI** | Agence Nationale de la Sécurité des Systèmes d'Information |
 | **APT** | Advanced Persistent Threat — cyberattaque étatique ciblée et persistante |
 | **AVIC** | Aviation Industry Corporation of China — conglomérat aérospatial d'État chinois |
 | **BATX** | Baidu, Alibaba, Tencent, Xiaomi — géants tech chinois |
 | **BITD** | Base Industrielle et Technologique de Défense |
-| **BPI France** | Banque Publique d'Investissement — financement de l'innovation |
+| **Bpifrance** | Banque publique d'investissement — financement de l'innovation, prise de participation |
 | **CFIUS** | Committee on Foreign Investment in the United States |
-| **Cloud Act** | Loi US permettant l'accès aux données d'entreprises US hors territoire |
-| **D2IE** | Délégation Interministérielle à l'IE (2009-2016, remplacée par le SISSE) |
+| **CJIP** | Convention judiciaire d'intérêt public — accord entre une entreprise et le parquet, sans reconnaissance de culpabilité |
+| **Cloud Act** | Loi américaine de 2018 : un fournisseur soumis au droit américain doit livrer les données qu'il contrôle, où qu'elles soient, sur mandat |
+| **COLISE** | Comité de liaison en matière de sécurité économique — réunit les ministères autour du SISSE |
+| **D2IE** | Délégation interministérielle à l'IE (2009-2016), remplacée par le SISSE |
 | **DGA** | Direction Générale de l'Armement |
 | **DGSE** | Direction Générale de la Sécurité Extérieure — renseignement extérieur français |
 | **DGSI** | Direction Générale de la Sécurité Intérieure — contre-espionnage français |
 | **Discovery** | Procédure US de communication forcée de documents en justice |
 | **DLP** | Data Loss Prevention — prévention des fuites de données |
+| **DRSD** | Direction du renseignement et de la sécurité de la défense — protège les industriels de défense |
+| **Double usage** | Bien ou savoir civil à usage militaire possible ; son exportation est contrôlée (règlement UE 2021/821) |
 | **Due diligence** | Investigation structurée sur la fiabilité d'un acteur économique |
 | **Échiquier** | Outil d'analyse IE : 3 niveaux (politique/économique/sociétal) × 3 positions (alliés/neutres/adversaires) |
 | **EGE** | École de Guerre Économique |
-| **e-Soleau** | Enveloppe numérique INPI pour la preuve d'antériorité |
+| **e-Soleau** | Service en ligne de l'INPI qui date une création ; il prouve l'antériorité, il ne donne pas de monopole |
 | **FCPA** | Foreign Corrupt Practices Act — loi US anti-corruption extraterritoriale |
 | **GAFAM** | Google, Apple, Facebook (Meta), Amazon, Microsoft |
 | **Guerre économique** | Utilisation de moyens économiques, juridiques et informationnels pour dominer |
-| **HATVP** | Haute Autorité pour la Transparence de la Vie Publique — registre des lobbies |
+| **HATVP** | Haute Autorité pour la transparence de la vie publique — répertoires des représentants d'intérêts et de l'influence étrangère |
 | **HUMINT** | Human Intelligence — renseignement d'origine humaine |
 | **IDE** | Investissements Directs Étrangers |
 | **IE** | Intelligence Économique |
-| **IEF** | Investissements Étrangers en France — mécanisme de screening |
+| **IEF** | Investissements étrangers en France — autorisation préalable du ministre de l'Économie, instruite par la DG Trésor |
 | **INPI** | Institut National de la Propriété Industrielle |
-| **ITAR** | International Traffic in Arms Regulations — contrôle export défense US |
+| **ITAR / EAR** | Règles américaines d'exportation : matériel de défense (ITAR), double usage (EAR) |
 | **JV** | Joint Venture — coentreprise |
 | **Lawfare** | Instrumentalisation du droit comme arme économique |
 | **Lobbying** | Influence légale sur les décideurs publics |
 | **MSS** | Ministry of State Security — renseignement chinois |
 | **NDA** | Non-Disclosure Agreement — accord de confidentialité |
 | **OEB** | Office Européen des Brevets |
-| **OFAC** | Office of Foreign Assets Control — sanctions US |
+| **OFAC** | Office of Foreign Assets Control — administre les sanctions financières américaines |
 | **OPA** | Offre Publique d'Achat |
 | **OSINT** | Open Source Intelligence — renseignement en sources ouvertes |
 | **Patrimoine informationnel** | Ensemble des informations et savoirs ayant une valeur économique |
 | **PCT** | Patent Cooperation Treaty — procédure internationale de brevet |
 | **PPI** | Politique de Protection du Patrimoine Informationnel |
+| **PPST** | Protection du potentiel scientifique et technique de la nation — dispositif piloté par le SGDSN |
 | **Programme Mille Talents** | Programme chinois de recrutement de chercheurs étrangers |
+| **PNF** | Parquet national financier — signe la plupart des CJIP de corruption internationale |
 | **Secret des affaires** | Information protégée par la directive UE 2016/943 et la loi FR 2018 |
 | **SecNumCloud** | Qualification ANSSI pour les prestataires de cloud sécurisé |
-| **Sharp power** | Influence agressive exploitant les systèmes ouverts (désinformation) |
+| **Sharp power** | Influence qui perce un système ouvert par la pression, la censure ou la confusion |
 | **Signal faible** | Micro-indice qui, corrélé avec d'autres, révèle une tendance ou une intention |
-| **SISSE** | Service de l'Information Stratégique et de la Sécurité Économiques (Bercy) |
+| **SISSE** | Service de l'information stratégique et de la sécurité économiques (Bercy) — alerte, coordination, guichet unique de la loi de blocage |
 | **Soft power** | Influence par l'attractivité (culture, valeurs, modèle) |
 | **Smart power** | Combinaison intégrée de hard et soft power |
 | **UBO** | Ultimate Beneficial Owner — bénéficiaire effectif |
 | **Veille stratégique** | Surveillance structurée de l'environnement pour anticiper et décider |
+| **ZRR** | Zone à régime restrictif — local de recherche dont l'accès est soumis à autorisation (PPST) |
 
 ---
 
@@ -89,9 +98,10 @@ up:
 | E1 : _____ | C / I / N | C / I / N | C / I / N | C / I / N |
 | E2 : _____ | | | | |
 | **Total incohérences** | | | | |
-| **Conclusion** | Hypothèse avec le MOINS d'incohérences = la plus plausible |
 
-C = Cohérent, I = Incohérent, N = Non applicable
+**Conclusion** : retenir l'hypothèse qui a le **moins d'incohérences**, pas celle qui a le plus de confirmations. Puis dire quelle preuve la ferait tomber.
+
+C = Cohérent, I = Incohérent, N = Neutre ou non applicable. Une ligne cohérente avec toutes les hypothèses ne sert à rien : la retirer.
 
 ### Grille de cotation Admiralty
 
@@ -101,7 +111,7 @@ C = Cohérent, I = Incohérent, N = Non applicable
 
 ### Grille PESTEL
 
-| Facteur | Tendance | Impact NovaTech | Opportunité / Menace | Horizon |
+| Facteur | Tendance | Impact sur l'entreprise | Opportunité / Menace | Horizon |
 |---------|----------|-----------------|---------------------|---------|
 | **P**olitique | | | | |
 | **E**conomique | | | | |
@@ -203,19 +213,22 @@ OBJECTIFS DE COLLECTE (si pertinent) :
 • [Questions de renseignement ciblées, informations à observer]
 
 RÈGLES :
-• PC vierge fourni par l'IT — pas de données sensibles
-• Téléphone dédié ou mode avion + VPN pour les communications
-• Jamais de WiFi hôtel pour les accès sensibles
+• Ordinateur de voyage fourni par l'IT : seulement les fichiers utiles au déplacement
+• Téléphone de voyage ; accès à l'entreprise par le VPN fourni
+• Partage de connexion du téléphone plutôt que le Wi-Fi de l'hôtel
 • Jamais de clé USB offerte acceptée
-• Matériel jamais sans surveillance (coffre hôtel si disponible)
+• Matériel toujours avec soi : le coffre de l'hôtel n'est pas une protection
+• Éteindre (et non verrouiller) avant un contrôle ou une séparation
 
 ---
 
-DEBRIEF RETOUR (à compléter dans les 48h)
+DEBRIEF RETOUR (à compléter dans les 24 à 48 h)
 Personnes rencontrées : [noms, organisations, contexte]
 Informations collectées : [observations, signaux, impressions]
 Approches suspectes : [questions insistantes, intérêt inhabituel]
 Documents échangés : [ce qui a été donné, ce qui a été reçu]
+Matériel : [séparation, contrôle en douane, comportement anormal → remise à l'IT avant connexion]
+Signalement : [oui / non — à qui, quand]
 ```
 
 
@@ -228,13 +241,22 @@ Documents échangés : [ce qui a été donné, ce qui a été reçu]
 
 | Institution | Rattachement | Rôle IE |
 |------------|-------------|---------|
-| **SISSE** | DGE / Bercy | Sécurité économique, screening IEF, alertes, coordination |
-| **DGSI** | Min. Intérieur | Contre-espionnage économique, protection des entreprises |
+| **SISSE** | DGE / Bercy | Alerte, coordination de la sécurité économique, loi de blocage, avis sur les IEF |
+| **DG Trésor** | Min. Économie | Instruit les demandes d'investissement étranger (IEF), sanctions financières |
+| **DGSI** | Min. Intérieur | Contre-espionnage économique, conférences et conseils gratuits |
+| **DRSD** | Min. Armées | Protection des industriels de défense, habilitations |
+| **Gendarmerie, police** | Min. Intérieur | Sensibilisation des PME, référents dans chaque région |
 | **DGSE** | Min. Armées | Renseignement économique d'intérêt national |
-| **DGA** | Min. Armées | Protection de la BITD, contrôle export |
+| **DGA** | Min. Armées | Suivi de la base industrielle de défense, exportations d'armement |
+| **SGDSN** | Premier ministre | Secret de la défense nationale, PPST |
 | **ANSSI** | SGDSN | Cybersécurité des SI critiques, qualification SecNumCloud |
-| **INPI** | Min. Économie | Brevets, marques, secret des affaires (e-Soleau) |
-| **HATVP** | Indépendant | Registre des représentants d'intérêts (lobbying) |
+| **Tracfin** | Min. Économie | Renseignement financier |
+| **Douanes, SBDU** | Min. Économie | Contrefaçon, licences de double usage |
+| **INPI** | Min. Économie | Brevets, marques, dessins, e-Soleau |
+| **HATVP** | Indépendant | Répertoires des représentants d'intérêts et de l'influence étrangère |
+| **AFA** | Justice / Budget | Anticorruption, contrôle de la loi Sapin II |
+| **AMF** | Indépendant | Marchés cotés, offres publiques, manipulation de cours |
+| **Bpifrance** | Public | Financement, investisseur de substitution, diagnostics |
 
 ### Formation
 
@@ -242,9 +264,10 @@ Documents échangés : [ce qui a été donné, ce qui a été reçu]
 |-----------|------|--------|
 | **EGE** (École de Guerre Économique) | École spécialisée | Référence IE en France |
 | **AEGE** (Association des Anciens EGE) | Réseau professionnel | Communauté IE |
+| **SYNFIE** | Syndicat professionnel | Annuaire et charte des métiers de l'IE |
 | Sciences Po (Master affaires internationales) | Université | IE + géopolitique |
 | HEC / ESSEC (MBA, programmes exécutifs) | Grande école | IE + stratégie |
-| Universités (Poitiers, Angers, Strasbourg) | Université | Masters IE |
+| Universités (dont Poitiers, Bordeaux, Paris 1, Gustave Eiffel) | Université | Masters IE ; vérifier l'intitulé de l'année |
 
 ---
 
@@ -253,16 +276,19 @@ Documents échangés : [ce qui a été donné, ce qui a été reçu]
 
 | Instrument | Pays | Mécanisme | Cas d'usage | Défense |
 |-----------|------|-----------|------------|---------|
-| **FCPA** | US | Anti-corruption extraterritoriale | Alstom (772 M$), BNP (8,9 Mrd$), Airbus (3,6 Mrd€) | Compliance proactive, avocats US spécialisés |
-| **Cloud Act** | US | Accès aux données d'entreprises US hors territoire | Accès aux emails, fichiers, cloud | Chiffrement, cloud souverain (SecNumCloud) |
-| **OFAC SDN** | US | Sanctions, gel d'actifs, embargo | Interdiction de commerce avec entités listées | Compliance sanctions, screening |
-| **ITAR** | US | Contrôle export défense | Blocage de transferts technologiques | Qualification des produits, licences export |
+| **FCPA** | US | Anticorruption extraterritoriale | Alstom (772 M$), Technip, volet américain d'Airbus | Conformité réelle, avocats des deux pays, CJIP |
+| **Cloud Act** | US | Accès, sur mandat, aux données tenues par un fournisseur américain | Courriels, fichiers, cloud | Chiffrement dont on garde la clé, SecNumCloud |
+| **OFAC** | US | Sanctions, gel d'actifs, embargo | BNP Paribas (8,97 Mrd $) | Filtrage des tiers et des flux en dollars |
+| **ITAR / EAR** | US | Contrôle des exportations et réexportations | Composant américain dans un produit français | Qualification des produits, conception « ITAR-free » |
 | **Discovery** | US | Communication forcée de documents en justice | Accès aux secrets d'entreprise | Loi de blocage FR (1968), objections procédurales |
-| **IEF / SISSE** | FR | Screening des investissements étrangers | Blocage d'acquisitions contraires aux intérêts stratégiques | N/A (c'est un instrument défensif) |
+| **IEF** | FR | Autorisation préalable d'un investissement étranger | Photonis, Segault | Côté cible : pacte et agrément, car le seuil est de 25 % (10 % si cotée) |
 | **CFIUS** | US | Screening des investissements étrangers aux US | Blocage d'acquisitions (Huawei, etc.) | Structuration de l'acquisition hors périmètre CFIUS |
-| **Règlement UE IDE** | UE | Coordination du screening européen | Harmonisation des mécanismes nationaux | N/A |
-| **Loi de blocage** | FR | Interdiction de communiquer des documents à une autorité étrangère | Contre le discovery et les demandes extraterritoriales | Activation auprès du SISSE |
-| **Loi Sapin II** | FR | Anti-corruption + lobbying | Registre HATVP, AFA | Compliance, déclaration |
+| **Règlement (UE) 2026/1386** | UE | Filtrage obligatoire dans chaque État membre | Appliqué à partir de 2028 | — |
+| **Instrument anti-coercition** | UE | Contre-mesures si un pays tiers fait pression par le commerce | En vigueur depuis fin 2023 | — |
+| **Subventions étrangères** | UE | Contrôle des acheteurs et candidats subventionnés | Rachats, marchés publics | Signaler un concurrent à la Commission |
+| **Loi de blocage européenne** | UE | Neutralise certaines sanctions étrangères | Sanctions contre Cuba et l'Iran | Règlement 2271/96 |
+| **Loi de blocage** | FR | Interdit de livrer des informations sensibles à une autorité étrangère | *Discovery*, demandes directes | Saisir le SISSE, avis sous un mois |
+| **Loi Sapin II** | FR | Anticorruption et transparence du lobbying | CJIP d'Airbus, contrôles de l'AFA | Huit mesures de l'article 17, déclaration HATVP |
 
 ---
 
@@ -291,13 +317,15 @@ Documents échangés : [ce qui a été donné, ce qui a été reçu]
 
 | Titre | Auteur(s) | Sujet |
 |-------|-----------|-------|
-| *Techniques offensives et guerre économique* | C. Harbulot | Fondement de l'IE française |
-| *Manuel d'intelligence économique* | C. Harbulot (dir.) | Référence complète IE |
-| *Le secret des affaires* | O. de Maison Rouge | Droit du secret des affaires |
+| *Techniques offensives et guerre économique* (Aditech, 1990) | C. Harbulot | Fondement de l'IE française |
+| *Manuel d'intelligence économique* (PUF, 3e éd. 2019) | C. Harbulot (dir.) | Référence complète |
+| *Le droit de l'intelligence économique* (Lamy, 2012) | O. de Maison Rouge | Droit de l'IE et du secret |
+| *Gagner la guerre économique* (VA, 2022) | O. de Maison Rouge | Doctrine et propositions |
 | *Intelligence économique et stratégie des entreprises* | AEGE | Cas et méthodes |
-| *Le piège américain* | F. Pierucci | Cas Alstom / lawfare FCPA |
-| *La guerre économique* | A. Laïdi | Géopolitique et guerre économique |
-| *Géopolitique de l'intelligence artificielle* | P. Music, C. Music | IA et rapports de force |
+| *Le Piège américain* (JC Lattès, 2019) | F. Pierucci, M. Aron | Alstom vu de l'intérieur |
+| *Histoire mondiale de la guerre économique* (Perrin, 2016) | A. Laïdi | Le temps long |
+| *Le Droit, nouvelle arme de guerre économique* (Actes Sud, 2019) | A. Laïdi | Extraterritorialité |
+| *Géopolitique de l'intelligence artificielle* (Eyrolles, 2021, nouvelle éd. 2024) | P. Boniface | IA et rapports de force |
 
 ### Rapports de référence
 
@@ -305,19 +333,23 @@ Documents échangés : [ce qui a été donné, ce qui a été reçu]
 |---------|-------|---------|
 | Rapport Martre | 1994 | Première définition institutionnelle de l'IE |
 | Rapport Carayon | 2003 | Relance politique de l'IE |
-| Rapport Gauvain | 2019 | Extraterritorialité du droit US et protection des entreprises |
-| Rapports parlementaires IE | 2021-23 | État des lieux et recommandations |
-| Guide DGSI de sécurité économique | Annuel | Menaces et bonnes pratiques |
+| [Rapport Gauvain](https://www.vie-publique.fr/files/rapport/pdf/194000532.pdf) | 2019 | Extraterritorialité du droit américain |
+| [Sénat, rapport n° 872](https://www.senat.fr/rap/r22-872/r22-872_mono.html) | 2023 | Pour une stratégie nationale d'IE |
+| [Assemblée, rapport n° 1757](https://questions.assemblee-nationale.fr/dyn/docs/RINFANR5L17B1757.raw) | 2025 | Guerre économique et industrie de défense |
+| [Doctrine de sécurité économique du SISSE](https://www.entreprises.gouv.fr/files/files/Publications/2026/autres-publications/202609-doctrine-securite-economique.pdf) | 2026 | Doctrine et chiffres officiels |
+| [Assemblée, rapport n° 3389](https://www.assemblee-nationale.fr/dyn/docs/RAPPANR5L17B3389.raw) | 2026 | Contrôle des investissements étrangers |
+| Flashs ingérence de la DGSI | Plusieurs par an | Cas réels anonymisés, courts, à diffuser aux équipes |
 
 ### Conférences et communautés
 
 | Ressource | Type | Focus |
 |-----------|------|-------|
 | EGE / AEGE | École + association | Doctrine IE française, réseau |
-| FIC (Forum InCyber) | Conférence | Cybersécurité + IE |
+| Forum InCyber (ex-FIC) | Conférence, Lille | Cybersécurité et confiance numérique |
 | Assises de la sécurité | Conférence | Sécurité + IE |
 | IHEDN (sessions IE) | Formation | Défense + IE |
-| CEIS | Cabinet | Conseil IE + cyber |
+| CEIS | Cabinet | Racheté en 2020 par Avisa Partners, devenu Forward en 2023 |
+| SYNFIE | Syndicat | Professionnels français de l'IE |
 
 ---
 
@@ -325,8 +357,13 @@ Documents échangés : [ce qui a été donné, ce qui a été reçu]
 >
 > Pour être utile à la décision, la veille économique doit déboucher sur une analyse et des choix explicites.
 >
-> L'opération SENTINELLE illustre cette orientation : Camille ne se contente pas de « surveiller l'environnement » — elle détecte des signaux faibles, les corrèle par l'analyse structurée, formule des hypothèses, les teste contre les données, et produit un renseignement qui change une décision du CEO. L'IE sans la décision est de la documentation. L'IE avec la décision est une arme stratégique.
+> L'opération SENTINELLE l'illustre : Camille ne se contente pas de « surveiller l'environnement ». Elle détecte des signaux faibles, formule des hypothèses, abandonne celle que les faits contredisent, et produit une note qui change la décision du CEO. L'IE sans la décision est de la documentation.
 >
-> Le cours assume trois convictions. Première : la guerre économique existe, et la naïveté est une vulnérabilité. Deuxième : l'IE est légale et éthique — la ligne entre renseignement et espionnage est claire, absolue, et non négociable. Troisième : l'IE n'est pas un luxe de grand groupe — c'est une nécessité pour toute entreprise qui a de la valeur à protéger, de la PME deeptech à l'OIV.
+> Le cours assume quatre convictions :
+>
+> 1. La guerre économique existe, et la naïveté est une vulnérabilité.
+> 2. La limite entre renseignement et espionnage est claire et non négociable.
+> 3. L'IE n'est pas un luxe de grand groupe : une PME qui a un savoir-faire a quelque chose à protéger.
+> 4. Voir des manœuvres partout est aussi dangereux que n'en voir nulle part. Une bonne analyse sait dire « ce n'est pas lié » et « on ne sait pas ».
 >
 > *Veiller • Protéger • Influencer • Décider — avec rigueur et discernement.*
