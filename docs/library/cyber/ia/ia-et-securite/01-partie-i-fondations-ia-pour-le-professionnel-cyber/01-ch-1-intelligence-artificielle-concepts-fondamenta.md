@@ -13,7 +13,12 @@ up:
 
 L’intelligence artificielle désigne un ensemble de techniques permettant à des systèmes informatiques de reproduire — ou de simuler — des comportements associés à l’intelligence humaine : raisonnement, planification, apprentissage, perception, génération de contenu. Le terme est vaste et recouvre des réalités très différentes, du simple classifieur de spam au grand modèle de langage capable de rédiger un rapport ou de générer du code.
 
-Pour le professionnel de la cybersécurité, la première chose à comprendre est que le mot « intelligence » est trompeur. Un modèle d’IA ne comprend rien au sens humain du terme. Il manipule des distributions statistiques sur des données. Un LLM (Large Language Model) prédit le token suivant le plus probable dans une séquence, compte tenu de milliards de paramètres ajustés lors de l’entraînement. Il n’a pas de modèle interne du monde, pas de conscience, pas d’intention. Cela a des conséquences directes en sécurité : un modèle ne « sait » pas qu’il divulgue un secret — il produit la suite statistiquement la plus probable, qui peut très bien inclure un mot de passe vu à l’entraînement.
+Pour le professionnel de la cybersécurité, le mot « intelligence » est trompeur.
+
+- **Ce que fait un LLM** (*Large Language Model*) : il produit une suite de tokens, un par un, à partir de probabilités calculées par des milliards de paramètres ajustés à l’entraînement.
+- **Ce qu’on ne peut pas supposer** : ni intention, ni compréhension au sens humain, ni respect fiable d’une règle écrite dans une consigne. La question de savoir si les grands modèles construisent une représentation interne du monde reste débattue par les chercheurs ; elle ne change rien à la conduite à tenir en sécurité.
+- **Conséquence** : un modèle ne « sait » pas qu’il divulgue un secret. Il produit une suite probable, qui peut inclure un mot de passe vu à l’entraînement ou présent dans son contexte.
+- **Règle de conception** : une limite qui compte (droit d’accès, plafond, validation) se place dans le code et l’infrastructure, jamais dans la seule consigne donnée au modèle.
 
 Le règlement européen sur l’intelligence artificielle (AI Act, entré en vigueur le 1er août 2024) définit un système d’IA comme un système basé sur une machine, conçu pour fonctionner avec des niveaux d’autonomie variables et qui peut, pour des objectifs explicites ou implicites, générer des sorties telles que des prédictions, des recommandations ou des décisions qui influencent des environnements physiques ou virtuels. Cette définition large englobe aussi bien le ML classique que l’IA générative.[^ai-act]
 
@@ -39,17 +44,33 @@ Les **Transformers** constituent l’architecture dominante depuis 2017.[^transf
 
 ## 1.4 Les grands modèles de langage (LLM)
 
-Un LLM est un modèle de type Transformer pré-entraîné sur des quantités massives de texte (des centaines de milliards de tokens, soit une fraction significative du web indexé). Il encode les patterns statistiques du langage dans ses paramètres (les « poids » du réseau). Plusieurs concepts sont essentiels pour le professionnel cybersécurité.
+Un LLM est un modèle de type Transformer pré-entraîné sur des quantités massives de texte (plus de 15 000 milliards de tokens pour Llama 3, par exemple[^llama3]). Il encode les patterns statistiques du langage dans ses paramètres (les « poids » du réseau). Plusieurs concepts sont essentiels pour le professionnel cybersécurité.
 
 **Le token** est l’unité de base du traitement. Un token n’est pas un mot : c’est un fragment de texte (typiquement 3 à 4 caractères en anglais, parfois moins en français). « Cybersécurité » peut être décomposé en 3 ou 4 tokens. Les coûts d’utilisation, les limites de contexte et les métriques de performance se mesurent en tokens. Un prompt injection bien conçu exploite la tokenisation pour contourner les filtres (par exemple en encodant des instructions en base64 ou en utilisant des caractères Unicode spéciaux qui se tokenisent différemment).
 
-**La fenêtre de contexte** est la quantité maximale de tokens que le modèle peut traiter en une seule fois (entrée + sortie). En 2025-2026, les fenêtres courantes vont de 8 000 tokens (modèles légers) à 1 million de tokens et plus pour les modèles de pointe. Tout ce qui est dans la fenêtre de contexte influence la réponse — y compris les instructions système, les documents RAG injectés, et les messages précédents. C’est précisément ce qui rend l’injection indirecte possible : un document malveillant placé dans le contexte peut détourner le comportement du modèle.
+**La fenêtre de contexte** est la quantité maximale de tokens que le modèle peut traiter en une seule fois.
 
-**La température** est un paramètre qui contrôle l’aléatoire de la génération. À température 0, le modèle est quasi-déterministe (il choisit toujours le token le plus probable). À température élevée (0.8-1.0), les réponses sont plus variées et créatives mais aussi plus sujettes aux hallucinations. En production sécurisée, une température basse est généralement préférable pour la fiabilité et la reproductibilité des réponses.
+- Fin 2026, elle va de quelques milliers de tokens (petits modèles locaux) à un million et plus pour les modèles de pointe.
+- Tout ce qui s’y trouve influence la réponse : instructions système, documents RAG, résultats d’outils, messages précédents.
+- C’est ce qui rend l’injection indirecte possible : un document malveillant placé dans le contexte peut détourner le modèle.
+- Chez un agent, le contexte se remplit et doit être résumé ou déchargé dans une mémoire externe. Une consigne de sécurité peut disparaître au résumé ; une instruction piégée peut y survivre.
 
-**L’hallucination** est la production par le modèle de contenu factuellement faux mais formulé avec assurance. Le modèle ne « ment » pas — il produit la suite la plus probable selon ses paramètres, même quand ses paramètres ne contiennent pas l’information correcte. En contexte de sécurité, une hallucination peut être dangereuse : un assistant RAG juridique qui invente une jurisprudence, un outil de tri d’alertes qui corrèle avec un IOC inexistant. C’est l’une des raisons pour lesquelles la vérification humaine reste indispensable.
+**La température** règle la part de hasard dans le choix du token suivant.
 
-**La mémorisation (memorization)** est un phénomène où le modèle a retenu et peut régurgiter des fragments exacts de ses données d’entraînement. Ce n’est pas du « stockage » au sens classique — les données ne sont pas dans une base interrogeable — mais les poids du réseau encodent suffisamment d’information pour reconstruire certains passages textuels. Des chercheurs ont démontré que des modèles comme GPT-2 et GPT-3 pouvaient restituer des adresses email, des numéros de téléphone et des fragments de code source issus de leurs données d’entraînement. C’est un risque majeur pour la confidentialité, en particulier dans le cas de modèles fine-tunés sur des données d’entreprise (voir Ch.6).
+- **Proche de 0** : le modèle choisit presque toujours le token le plus probable. Les réponses se répètent mieux, sans garantie d’être identiques (calcul parallèle, regroupement des requêtes, mise à jour du modèle).
+- **Élevée (0,8 à 1)** : les réponses varient davantage.
+- **Idée fausse courante** : une température basse ne supprime pas les hallucinations. Si l’erreur est la suite la plus probable, elle sera simplement répétée avec constance.
+- Plusieurs modèles de raisonnement ne permettent pas de régler ce paramètre.
+
+**Le modèle de raisonnement** est entraîné, en grande partie par renforcement, à produire des étapes intermédiaires avant de répondre : décomposer, essayer, vérifier, revenir en arrière.[^r1]
+
+- **Apport** : il tient des tâches longues à plusieurs étapes, ce qui rend possibles les agents de code, et aussi les agents offensifs. Le C4 le cite comme premier composant des environnements agentiques offensifs (ch. 16).
+- **Coût** : les tokens de raisonnement sont facturés. Une entrée qui provoque une boucle de réflexion coûte cher et peut saturer le service (ch. 10).
+- **Limite d’audit** : le raisonnement affiché n’est pas un compte rendu fidèle de ce qui a déterminé la réponse. Des chercheurs d’Anthropic ont montré que les modèles taisent souvent l’indice qu’ils ont réellement utilisé.[^cot-fidele] La trace aide à enquêter ; elle ne prouve pas l’intention.
+
+**L’hallucination** est la production par le modèle de contenu factuellement faux mais formulé avec assurance. Le modèle ne « ment » pas — il produit la suite la plus probable selon ses paramètres, même quand ses paramètres ne contiennent pas l’information correcte. En contexte de sécurité, une hallucination peut être dangereuse : un agent qui affirme avoir corrigé une faille sans l’avoir fait, un assistant RAG juridique qui invente une jurisprudence, un outil de tri d’alertes qui corrèle avec un IOC inexistant. C’est l’une des raisons pour lesquelles la vérification humaine reste indispensable.
+
+**La mémorisation (memorization)** est un phénomène où le modèle a retenu et peut régurgiter des fragments exacts de ses données d’entraînement. Ce n’est pas du « stockage » au sens classique — les données ne sont pas dans une base interrogeable — mais les poids du réseau encodent suffisamment d’information pour reconstruire certains passages textuels. Des chercheurs ont démontré que des modèles comme GPT-2, puis ChatGPT, pouvaient restituer des adresses email, des numéros de téléphone et des fragments de code source issus de leurs données d’entraînement. C’est un risque majeur pour la confidentialité, en particulier dans le cas de modèles fine-tunés sur des données d’entreprise (voir Ch.6).
 
 **Les guardrails** sont des mécanismes de sécurité intégrés au modèle ou ajoutés en surcouche pour filtrer les entrées et les sorties. Ils comprennent l’alignement via RLHF, les instructions système (system prompts), les filtres de contenu, et les classificateurs de sécurité. Ils constituent une défense nécessaire mais insuffisante — l’ensemble de la communauté de red teaming IA démontre régulièrement que les guardrails peuvent être contournés par des techniques de jailbreak sophistiquées (voir Ch.14).
 
@@ -68,5 +89,8 @@ Les profils de risque sont sensiblement différents. Le ML classique est vulnér
 
 [^ai-act]: [Règlement (UE) 2024/1689](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689) sur l’intelligence artificielle, EUR-Lex.
 [^transformers]: A. Vaswani et al., [*Attention Is All You Need*](https://arxiv.org/abs/1706.03762), 2017.
+[^llama3]: Meta, [*The Llama 3 Herd of Models*](https://arxiv.org/abs/2407.21783), 2024.
+[^r1]: DeepSeek-AI, [*DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning*](https://arxiv.org/abs/2501.12948), janvier 2025.
+[^cot-fidele]: Y. Chen et al. (Anthropic), [*Reasoning Models Don’t Always Say What They Think*](https://arxiv.org/abs/2505.05410), 2025.
 
 -----

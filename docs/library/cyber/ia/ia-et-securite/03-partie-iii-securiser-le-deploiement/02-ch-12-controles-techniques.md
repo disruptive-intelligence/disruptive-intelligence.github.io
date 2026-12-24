@@ -19,7 +19,7 @@ L’erreur classique est le contrôle d’accès unique au niveau de l’applica
 
 ## 12.2 Segmentation réseau
 
-Le serveur d’inférence doit être dans un VLAN dédié avec des flux contrôlés par allow-list. La base vectorielle doit être dans un segment isolé, accessible uniquement par le backend applicatif. Les serveurs MCP doivent être dans des segments correspondant à la criticité de leurs fonctions (le serveur MCP AD dans le segment admin, le serveur MCP ServiceNow dans le segment applicatif). Les flux entre les composants doivent être chiffrés (TLS 1.3 minimum) et authentifiés (mTLS en production).
+Le serveur d’inférence doit être dans un VLAN dédié avec des flux contrôlés par allow-list. La base vectorielle doit être dans un segment isolé, accessible uniquement par le backend applicatif. Les serveurs MCP doivent être dans des segments correspondant à la criticité de leurs fonctions (le serveur MCP AD dans le segment admin, le serveur MCP ServiceNow dans le segment applicatif). La sortie vers Internet est fermée par défaut : un serveur d’inférence ou un agent n’atteint que les destinations nommées, par un mandataire qui journalise. Les flux entre les composants doivent être chiffrés (TLS 1.3 minimum) et authentifiés (mTLS en production).
 
 ## 12.3 Chiffrement
 
@@ -27,7 +27,7 @@ TLS 1.3 pour tous les flux en transit (utilisateur → frontend → backend → 
 
 ## 12.4 DLP adapté à l’IA
 
-Le proxy DLP IA se positionne entre l’utilisateur et le modèle (et entre le modèle et les outils de l’agent). Il filtre en entrée (détection de PII, secrets, données classifiées dans les prompts) et en sortie (détection de fuites dans les réponses). Les solutions existantes incluent les modules IA des DLP traditionnels (Symantec, Digital Guardian, Microsoft Purview avec les politiques IA), les solutions spécialisées (Nightfall, Protect AI), et les guardrails open source (LLM Guard, NeMo Guardrails).
+Le proxy DLP IA se positionne entre l’utilisateur et le modèle (et entre le modèle et les outils de l’agent). Il filtre en entrée (détection de PII, secrets, données classifiées dans les prompts) et en sortie (détection de fuites dans les réponses). Les solutions existantes incluent les modules IA des DLP traditionnels (Symantec, Digital Guardian, Microsoft Purview avec les politiques IA), les solutions spécialisées (Nightfall, et des éditeurs rachetés par de grands groupes : Protect AI par Palo Alto Networks, Lakera par Check Point, Prompt Security par SentinelOne, Robust Intelligence par Cisco), et les guardrails open source (LLM Guard, NeMo Guardrails). Avant d’acheter, vérifier que le produit existe encore sous ce nom et qu’il couvre les agents, pas seulement la messagerie instantanée.
 
 ## 12.5 Sécurité applicative classique de la stack IA
 
@@ -44,5 +44,18 @@ Un système IA reste une application exposée. Il hérite de toutes les vulnéra
 **Vulnérabilités dans les frameworks d’orchestration.** LangChain, LlamaIndex, et les frameworks similaires ont des historiques de CVE significatifs. Les modules qui exécutent du code arbitraire (Python REPL, shell), qui accèdent au système de fichiers, ou qui font des requêtes réseau sont des surfaces d’attaque directes. En production, n’activer que les modules strictement nécessaires et les maintenir à jour.
 
 Une application IA n’annule pas les vulnérabilités applicatives classiques ; elle les additionne.
+
+## 12.6 Réduire l’exposition des services d’IA
+
+Les attaquants cherchent activement ces services : selon AWS, les tentatives d’exploitation de failles d’outils d’IA ont été multipliées par plus de neuf entre le premier et le troisième trimestre 2026.[^aws-madpot-2]
+
+- **Recenser** serveurs d’inférence, interfaces de démonstration, notebooks, bases vectorielles, orchestrateurs et serveurs MCP, y compris sur les postes et dans le cloud.
+- **Retirer d’Internet** tout ce qui n’a pas à y être ; placer le reste derrière un accès authentifié.
+- **Ray** : plateforme de calcul distribué souvent laissée ouverte (CVE-2023-48022, contestée par l’éditeur, qui la destine à un réseau de confiance). Une authentification par jeton existe depuis la 2.52.0 : l’activer.[^cve-ray]
+- **Mettre à jour vite** : une passerelle comme LiteLLM concentre les clés de tous les fournisseurs. Sa compromission les expose toutes.
+- **Cloisonner les secrets** : une clé par application, pas une clé d’entreprise partagée.
+
+[^aws-madpot-2]: Relevés d’AWS présentés le 3 décembre 2026, rapportés par [Clubic](https://www.clubic.com/actualite-642679-un-agent-ia-a-tente-de-pirater-un-faux-serveur-d-aws-en-moins-de-13-minutes-presque-sans-aide-humaine.html).
+[^cve-ray]: CVE.org, [CVE-2023-48022](https://www.cve.org/CVERecord?id=CVE-2023-48022) ; Ray, [authentification par jeton](https://docs.ray.io/en/latest/ray-security/token-auth.html).
 
 -----

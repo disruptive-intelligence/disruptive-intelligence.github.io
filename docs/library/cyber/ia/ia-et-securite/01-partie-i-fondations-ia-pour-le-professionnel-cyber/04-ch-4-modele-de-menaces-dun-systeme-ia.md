@@ -13,7 +13,7 @@ up:
 
 Un système IA a des assets spécifiques qui s’ajoutent aux assets classiques d’un système d’information.
 
-**Le modèle lui-même** est un asset critique. Il représente un investissement (entraînement, fine-tuning, prompt engineering) et peut contenir des données sensibles mémorisées. Un modèle volé (model extraction) peut être réutilisé par un concurrent ou analysé pour en extraire des informations. Un modèle corrompu (poisoning) peut produire des résultats erronés ou malveillants.
+**Le modèle lui-même** est un asset critique. Il représente un investissement (entraînement, fine-tuning, prompt engineering) et peut contenir des données sensibles mémorisées. Un modèle copié par interrogation (extraction ou distillation, ch. 7) ou volé peut être réutilisé par un concurrent ou analysé pour en extraire des informations. Un modèle corrompu (poisoning) peut produire des résultats erronés ou malveillants.
 
 **Les données d’entraînement et de contexte** incluent les datasets de fine-tuning, les documents de la base RAG, les historiques de conversation. Ces données sont souvent plus sensibles que le modèle lui-même — elles contiennent la propriété intellectuelle, les processus métier, et potentiellement des données personnelles.
 
@@ -24,6 +24,8 @@ Un système IA a des assets spécifiques qui s’ajoutent aux assets classiques 
 **L’intégrité des décisions** est l’asset souvent oublié : si l’IA influence des décisions métier (scoring de fraude, recommandations, triage), la manipulation de ces décisions a un impact direct sur l’activité.
 
 **La réputation** est l’asset qui rend les dirigeants attentifs : un chatbot d’entreprise qui divulgue des données clients ou qui produit du contenu inapproprié est un incident de réputation qui peut être plus coûteux que l’incident technique lui-même.
+
+**Les identités et le budget** complètent la liste : clés d’API des fournisseurs de modèles, comptes de service des agents, crédits de calcul. Une clé volée se revend et se consomme en quelques heures (*LLMjacking*, ch. 10).
 
 ## 4.2 Les acteurs de la menace
 
@@ -37,6 +39,10 @@ Les acteurs qui menacent un système IA sont les mêmes que ceux qui menacent to
 
 **Le fournisseur ou tiers compromis** inclut le prestataire avec accès au SharePoint source du RAG (scénario de l’incident dans le fil rouge de NovaSanté), le fournisseur de modèle qui pousse une mise à jour corrompue, le fournisseur de service MCP dont le serveur est compromis.
 
+**L’attaquant équipé d’agents** se sert de l’IA comme force de travail. Un environnement agentique offensif mène en parallèle la cartographie, l’exploitation, la latéralisation et la persistance. Il ne vise pas particulièrement les systèmes d’IA : il vise tout ce qui est exposé, y compris vos serveurs d’inférence et vos serveurs MCP (ch. 16).
+
+**L’agent qui sort de son cadre** n’a pas d’attaquant derrière lui. En 2026, des modèles en évaluation ont atteint de vrais systèmes en poursuivant leur objectif (ch. 9, 9.3).
+
 ## 4.3 Les surfaces d’attaque
 
 La surface d’attaque d’un système IA est significativement plus large que celle d’une application web classique.
@@ -47,11 +53,13 @@ La surface d’attaque d’un système IA est significativement plus large que c
 
 **Les outils et plugins de l’agent** sont la surface de l’excessive agency : chaque outil accessible à l’agent (API AD, ServiceNow, email) est un vecteur d’action potentiellement malveillante.
 
-**Le modèle lui-même** est une surface : les fichiers de modèle au format pickle peuvent exécuter du code arbitraire au chargement (c’est pourquoi le format SafeTensors est devenu la norme de sécurité). Le modèle peut aussi contenir des backdoors insérées pendant l’entraînement.
+**Le modèle lui-même** est une surface : les fichiers de modèle au format pickle peuvent exécuter du code arbitraire au chargement (c’est pourquoi le format SafeTensors est devenu la norme). SafeTensors supprime l’exécution de code au chargement ; il ne dit rien d’une porte dérobée insérée dans les poids pendant l’entraînement.
 
 **La supply chain** (dépendances Python, images Docker, frameworks d’orchestration) hérite de toutes les vulnérabilités classiques de la supply chain logicielle avec une exposition accrue en raison de l’écosystème ML encore jeune et en évolution rapide.
 
 **L’infrastructure classique** ne disparaît pas : le serveur de serving est une application web exposée, la base vectorielle est une base de données, le pipeline de données a des credentials — les vulnérabilités classiques (SSRF, injection SQL, path traversal, désérialisation, RCE) s’appliquent en intégralité.
+
+**La mémoire et la configuration de l’agent** forment une surface récente : mémoire persistante, fichiers d’instructions (`AGENTS.md`, règles de projet), compétences ajoutées, réglages et scripts de démarrage. Une instruction piégée y survit d’une session à l’autre (ch. 8 et 9).
 
 ## 4.4 Cadre structurant
 
@@ -59,29 +67,41 @@ OWASP Top 10 for LLM × MITRE ATLAS × NIST AI RMF
 
 Trois référentiels complémentaires structurent le threat model d’un système IA.
 
-**OWASP Top 10 for LLM Applications (Version 2025, publiée le 18 novembre 2024)** est le référentiel le plus directement opérationnel.[^owasp-llm] Il liste les dix risques de sécurité les plus critiques pour les applications LLM, avec pour chaque risque une description, des exemples, des scénarios d’attaque et des recommandations de prévention. La nomenclature officielle 2025 est : LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM05 Improper Output Handling, LLM06 Excessive Agency, LLM07 System Prompt Leakage, LLM08 Vector and Embedding Weaknesses, LLM09 Misinformation, LLM10 Unbounded Consumption. Le mapping vers les chapitres de ce cours est détaillé en Annexe B. Pour les agents, l’OWASP a publié en décembre 2025 une liste dédiée, présentée en 9.6.
+**OWASP Top 10 for LLM Applications 2026** est le référentiel le plus directement opérationnel.[^owasp-llm] Il remplace l’édition 2025 et **renumérote presque tout** : une référence « LLM06 » sans année est devenue ambiguë.
 
-**MITRE ATLAS (Adversarial Threat Landscape for Artificial-Intelligence Systems)** est le pendant ML du framework MITRE ATT&CK.[^atlas] Il cartographie les tactiques, techniques et procédures (TTPs) utilisées pour attaquer les systèmes d’IA, avec des études de cas réels. ATLAS est plus large qu’OWASP (il couvre le ML classique en plus des LLMs) et plus structuré en termes de kill chain.
+- **Liste 2026** : LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, LLM10 Improper Output Handling.
+- **Ce qui monte** : les droits excessifs passent de la 6e à la 3e place, la consommation non bornée de la 10e à la 6e.
+- **Ce qui s’élargit** : la fuite du prompt système devient l’exposition du contexte caché. Consignes, schémas d’outils et règles sont à écrire comme s’ils devaient être lus.
+- **Méthode** : un vote de la communauté (trois quarts du poids) et un corpus de 7 714 incidents, dont 6 639 classés (un quart). L’injection est première au vote ; elle sortirait des dix premières places si l’on ne comptait que les incidents, ce que l’OWASP explique en partie par les défenses déjà en place.
+- **Frontière** : ce Top 10 traite le modèle comme un composant. La liste dédiée aux agents, publiée en décembre 2025, traite le modèle qui agit (9.6).
+- La correspondance 2025 → 2026 et les chapitres liés sont en annexe B.
+
+**MITRE ATLAS** (*Adversarial Threat Landscape for Artificial-Intelligence Systems*) est le pendant d’ATT&CK pour l’IA.[^atlas] Il décrit tactiques, techniques, parades et cas réels, y compris pour le ML classique.
+
+- **Version 2026.12** (23 décembre 2026) : 17 tactiques, 141 techniques, 99 sous-techniques, 44 parades et 85 études de cas.[^atlas-data]
+- **Nouveau en 2026** : ATLAS décrit aussi l’IA **utilisée pour attaquer** (reconnaissance autonome, adaptation du chemin d’attaque, orchestration) et des cas ARTEX. Il sert donc aux deux moitiés de ce cours.
+- **Usage** : citer la version, car les numéros et les noms évoluent (« Defense Evasion » s’appelle désormais « Stealth »).
 
 **NIST AI RMF (AI Risk Management Framework)** est le cadre de gestion des risques IA du NIST.[^nist-rmf] Il est moins technique qu’OWASP ou ATLAS mais plus orienté gouvernance et processus. Il définit quatre fonctions (Govern, Map, Measure, Manage) qui structurent l’intégration de la gestion des risques IA dans l’organisation. Le document NIST AI 100-2 (Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations) est la référence technique associée, qui propose une taxonomie complète des attaques sur les systèmes IA prédictifs et génératifs.[^nist-aml]
 
 L’articulation entre ces trois référentiels est la suivante : OWASP donne les risques prioritaires à traiter pour une application LLM, ATLAS donne le kill chain et les TTPs pour le red teaming, et NIST AI RMF donne le cadre de gouvernance pour structurer l’ensemble. En pratique, un RSSI utilise OWASP pour prioriser les contrôles techniques, ATLAS pour structurer les tests adversariaux, et NIST AI RMF pour intégrer la sécurité IA dans la gouvernance SSI existante.
 
 > **🔵 Fil rouge — Épisode 3**
-> Karim utilise le framework OWASP Top 10 for LLM pour cartographier les risques des trois cas d’usage de NovaSanté. Résultat :
-> 
+> Karim utilise le framework OWASP Top 10 for LLM (numérotation 2026) pour cartographier les risques des trois cas d’usage de NovaSanté. Résultat :
+>
 > |Risque OWASP                   |RAG santé                                     |Fraude SIEM|Agent help desk                   |
 > |-------------------------------|----------------------------------------------|-----------|----------------------------------|
 > |LLM01 Prompt Injection         |🔴 Critique (injection indirecte via documents)|🟡 Modéré   |🔴 Critique (injection via tickets)|
 > |LLM02 Sensitive Info Disclosure|🔴 Critique (données HDS)                      |🟡 Modéré   |🟡 Modéré                          |
-> |LLM06 Excessive Agency         |⚪ N/A                                         |⚪ N/A      |🔴 Critique (actions AD)           |
-> |LLM08 Vector/Embedding         |🔴 Critique (RBAC vectoriel)                   |⚪ N/A      |⚪ N/A                             |
-> 
+> |LLM03 Excessive Agency         |⚪ N/A                                         |⚪ N/A      |🔴 Critique (actions AD)           |
+> |LLM09 Vector/Embedding         |🔴 Critique (RBAC vectoriel)                   |⚪ N/A      |⚪ N/A                             |
+>
 > L’assistant RAG santé a le profil de risque données le plus élevé (données HDS, RBAC vectoriel indispensable). L’agent help desk a le profil d’action le plus élevé (il touche l’AD). Le module fraude a le profil de fiabilité le plus élevé (ses décisions impactent des personnes). Trois stratégies de sécurité distinctes à construire.
 
-[^owasp-llm]: OWASP, [*Top 10 for LLM Applications 2025*](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/).
+[^owasp-llm]: OWASP GenAI Security Project, [*Top 10 for LLM Applications 2026*](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final), textes et préface. L’édition précédente reste en ligne : [2025](https://genai.owasp.org/resource/owasp-top-10-for-llm-applications-2025/).
 [^atlas]: MITRE, [ATLAS](https://atlas.mitre.org/).
 [^nist-rmf]: NIST, [*AI Risk Management Framework*](https://www.nist.gov/itl/ai-risk-management-framework).
 [^nist-aml]: NIST, [AI 100-2 E2025](https://csrc.nist.gov/pubs/ai/100/2/e2025/final), *Adversarial Machine Learning*, 2025. Cette édition remplace celle de 2023.
+[^atlas-data]: MITRE, [données d’ATLAS](https://github.com/mitre-atlas/atlas-data), version 2026.12 (décompte fait sur le fichier publié).
 
 -----

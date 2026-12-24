@@ -37,6 +37,6 @@ Au-delà de la fonction métier, la classification la plus opérationnelle pour 
 
 ## 3.3 Erreurs courantes de déploiement
 
-Plusieurs erreurs reviennent systématiquement dans les déploiements IA en entreprise. La première est l’absence de threat model spécifique : « c’est juste un chatbot » sous-estime les risques de fuite de données, d’injection, et d’impact réputationnel. La deuxième est le défaut de RBAC : les droits d’accès du système source ne sont pas reproduits dans le système IA (un utilisateur voit via l’IA des données auxquelles il n’a pas accès directement). La troisième est la surconfiance dans les guardrails du fournisseur : les filtres de sécurité des APIs commerciales sont conçus pour le grand public, pas pour protéger des données sensibles d’entreprise. La quatrième est l’absence de monitoring en production : pas de suivi des requêtes, des réponses, des coûts, des anomalies — ce qui rend la détection d’abus ou de compromission impossible.
+Cinq erreurs reviennent dans les déploiements :
 
 -----

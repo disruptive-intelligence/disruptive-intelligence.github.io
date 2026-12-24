@@ -11,17 +11,23 @@ up:
 
 ## 15.1 Logging
 
-Chaque interaction avec le système IA doit être tracée. Le log minimal inclut le timestamp, l’identifiant de l’utilisateur, le prompt (ou un hash si la taille est prohibitive), la réponse (ou un résumé), le modèle utilisé, les sources RAG consultées (identifiants des chunks), les actions de l’agent (si applicable), la latence, le coût (tokens consommés), et le résultat des guardrails (requête filtrée ? réponse filtrée ? raison ?).
+Chaque interaction avec le système IA doit être tracée. Le log minimal inclut le timestamp, l’identifiant de l’utilisateur, le prompt et la réponse (tronqués si la taille est prohibitive ; un simple hash ne permet aucune enquête), le modèle utilisé, les sources RAG consultées (identifiants des chunks), les actions de l’agent (si applicable), la latence, le coût (tokens consommés), et le résultat des guardrails (requête filtrée ? réponse filtrée ? raison ?).
 
 Les logs eux-mêmes sont des données sensibles — ils contiennent en clair les questions et les réponses, qui peuvent inclure des données personnelles, des informations médicales, des données financières. Ils doivent être chiffrés at rest, avec un contrôle d’accès strict, et une durée de conservation définie (alignée avec la politique de rétention des données et les exigences RGPD).
 
 ## 15.2 Métriques opérationnelles
 
-Les métriques de monitoring IA couvrent la performance (latence par requête, throughput, taux d’erreur, disponibilité), la qualité (taux d’hallucination mesuré par spot-check, satisfaction utilisateur, taux de correction des réponses), la sécurité (nombre de tentatives d’injection détectées, nombre de fuites détectées, nombre d’actions agent bloquées), le coût (coût par requête, coût par cas d’usage, tendance du coût dans le temps), et l’usage (volume de requêtes par utilisateur/groupe, heures d’utilisation, requêtes les plus fréquentes).
+Ce qu’il faut mesurer :
+
+- **Performance** : latence, débit, taux d’erreur, disponibilité.
+- **Qualité** : erreurs relevées par échantillonnage, réponses corrigées, satisfaction.
+- **Sécurité** : injections détectées, fuites bloquées, actions d’agent refusées.
+- **Coût** : par requête, par cas d’usage, et vitesse de dépense.
+- **Usage** : volume par utilisateur ou groupe, horaires, types de demandes.
 
 ## 15.3 Détection d’abus
 
-Les patterns suspects à surveiller incluent le volume anormal d’un utilisateur (extraction de données potentielle), les requêtes de type extraction (« liste tous les… », « donne-moi toutes les informations sur… »), les tentatives de jailbreak répétées (l’utilisateur essaie différentes formulations pour contourner les guardrails), les requêtes hors périmètre (un gestionnaire de sinistres qui pose des questions sur la comptabilité ou les RH), et les patterns temporels anormaux (requêtes à 3h du matin, weekend, vacances).
+Les patterns suspects à surveiller incluent le volume anormal d’un utilisateur (extraction de données potentielle), les requêtes de type extraction (« liste tous les… », « donne-moi toutes les informations sur… », parcours méthodique d’identifiants), les tentatives de jailbreak répétées (l’utilisateur essaie différentes formulations pour contourner les guardrails), les requêtes hors périmètre (un gestionnaire de sinistres qui pose des questions sur la comptabilité ou les RH), et les patterns temporels anormaux (requêtes à 3h du matin, weekend, vacances).
 
 ## 15.4 Intégration SIEM/SOAR
 
@@ -30,5 +36,15 @@ Les événements du système IA doivent alimenter le SIEM existant pour permettr
 L’intégration se fait typiquement via syslog ou via une API de collecte (Splunk HEC, Elastic API). Les alertes SIEM spécifiques à l’IA doivent être définies : jailbreak détecté, fuite de données détectée, action agent bloquée par le kill switch, modification d’un document source du RAG, échec d’authentification sur l’API du modèle.
 
 Le monitoring des coûts mérite une attention particulière : un pic de consommation (tokens, GPU) peut être un signe d’abus (un utilisateur qui extrait massivement des données), d’attaque (DoS par prompts complexes), ou simplement d’un usage inattendu à investiguer.
+
+## 15.5 Suivre un agent, pas seulement une conversation
+
+- **Une trace par tâche** : demande initiale, étapes, outils appelés avec leurs paramètres, résultats, validations humaines, fin. Les conventions d’OpenTelemetry pour l’IA générative donnent un vocabulaire commun.[^otel]
+- **Deux identités** dans chaque événement : l’agent et la personne qui l’a sollicité.
+- **Des journaux ailleurs** : écrits par le harnais ou la passerelle, pas par l’agent, et stockés là où il n’a aucun droit.
+- **Écarts à alerter** : outil jamais utilisé, premier accès à une ressource sensible, refus répétés, boucle, lecture d’un contenu externe suivie d’un envoi, modification d’une consigne ou d’une mémoire.
+- **Limite** : le raisonnement affiché aide à comprendre, il ne fait pas foi (ch. 1). Seuls les appels d’outils réellement exécutés prouvent ce qui s’est passé.
+
+[^otel]: OpenTelemetry, [conventions sémantiques pour l’IA générative](https://opentelemetry.io/docs/specs/semconv/gen-ai/).
 
 -----

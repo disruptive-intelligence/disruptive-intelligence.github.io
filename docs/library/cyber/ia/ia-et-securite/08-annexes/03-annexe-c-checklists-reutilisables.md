@@ -18,13 +18,19 @@ up:
 - [ ] RBAC vectoriel implémenté et testé (si RAG)
 - [ ] Sanitization des sources activée (si RAG)
 - [ ] Guardrails en entrée et sortie configurés et testés
-- [ ] Red teaming IA réalisé avec rapport (Garak + tests manuels)
+- [ ] Red teaming IA réalisé avec rapport (Garak ou PyRIT + tests manuels adaptés aux défenses)
 - [ ] Seuils de fuite/hallucination mesurés et acceptables
 - [ ] Human-in-the-loop implémenté pour les actions critiques (si agent)
 - [ ] Allow-list d’actions configurée (si agent)
 - [ ] Kill switch testé (si agent)
+- [ ] Triade évitée : pas de contenu non fiable, données sensibles et sortie externe réunis sans validation (si agent)
+- [ ] Identité propre à l’agent, jetons courts, droits réels relevés et comparés au dossier (si agent)
+- [ ] Journaux écrits et stockés hors de portée de l’agent (si agent)
+- [ ] Serveurs MCP, compétences et connecteurs approuvés, version figée
+- [ ] Aucune interface d’administration, d’inférence ou de base vectorielle accessible depuis Internet
+- [ ] Plafonds de dépense, de tokens et d’étapes configurés
 - [ ] Monitoring et intégration SIEM opérationnels
-- [ ] DPA signé avec le fournisseur de modèle (si cloud)
+- [ ] DPA signé avec le fournisseur de modèle (si cloud), avec préavis en cas de changement de modèle
 - [ ] Politique d’usage IA rédigée et communiquée
 - [ ] Formation des utilisateurs réalisée
 - [ ] Plan de réponse à incident IA formalisé
@@ -42,18 +48,42 @@ up:
 - [ ] Monitoring du drift (si ML classique)
 - [ ] Mise à jour des dépendances (SCA)
 - [ ] Suivi de la politique d’usage (taux de shadow AI résiduel)
+- [ ] Agents sans propriétaire recherchés et arrêtés
+- [ ] Clés d’API et consentements OAuth inutilisés révoqués, y compris chez les prestataires
+- [ ] Tests rejoués après tout changement de modèle, d’outil, de droit ou de source
+
+## Checklist face aux environnements agentiques offensifs
+
+- [ ] Inventaire externe à jour, avec un responsable par service exposé
+- [ ] Équipements industriels, administration, accès distants et bases de données retirés d’Internet ou filtrés
+- [ ] Procédure de coupure d’Internet par zone, écrite et testée la nuit
+- [ ] Personnes habilitées à couper joignables à toute heure, avec suppléants
+- [ ] Protection provisoire possible en moins de 24 heures sur une faille critique exposée
+- [ ] MFA partout où c’est exposé, résistante à l’hameçonnage pour l’administration
+- [ ] Plafonds d’actions et de volume par session, compte et jeton
+- [ ] Limites d’horaires et de pays là où le métier le permet
+- [ ] Clés longues remplacées ou limitées par réseau et par usage
+- [ ] Journaux applicatifs, cloud et d’identité centralisés, 90 jours au moins
+- [ ] Alerte sur les rafales suivies de pauses, croisée avec un accès sensible
+- [ ] Leurres en place : faux identifiants, compte et point d’administration factices
+- [ ] Actions réversibles préautorisées pour le SOC, y compris externalisé (contrat vérifié)
+- [ ] Sauvegardes immuables, administrées séparément, restauration testée
+- [ ] Mode dégradé écrit pour chaque métier (PCA)
 
 ## Checklist en cas d’incident IA
 
-- [ ] Activation du kill switch si nécessaire
+- [ ] Activation du kill switch si nécessaire, puis révocation des identités de l’agent
 - [ ] Confinement du composant impacté (base vectorielle, modèle, agent)
 - [ ] Identification de l’incident (injection ? poisoning ? fuite ? abus ?)
 - [ ] Analyse des logs pour déterminer l’étendue (quelles requêtes/réponses impactées ?)
+- [ ] Copie des preuves avant purge (documents, versions, mémoire de l’agent, configuration, journaux)
+- [ ] Recherche des autres accès : comptes, jetons, tâches, consentements OAuth, prestataires
 - [ ] Identification des utilisateurs impactés
 - [ ] Purge des données malveillantes (base vectorielle, source documentaire)
 - [ ] Évaluation par le DPO (violation de données personnelles ? notification CNIL ?)
 - [ ] Communication aux utilisateurs impactés
 - [ ] Remédiation technique (correction des contrôles, re-indexation, mise à jour)
+- [ ] Confinement vérifié avant remise en service
 - [ ] Retex et mise à jour du threat model
 - [ ] Rapport d’incident formel
 

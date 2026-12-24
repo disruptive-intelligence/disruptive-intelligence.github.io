@@ -9,70 +9,33 @@ up:
   - index.md
 ---
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         UTILISATEUR                              │
-│                    (authentifié via SSO/LDAP)                     │
-└──────────────────────────┬──────────────────────────────────────┘
-                           │ HTTPS (mTLS)
-                           ▼
-┌──────────────────────────────────────────────────────────────────┐
-│                    REVERSE PROXY (Nginx)                          │
-│  - TLS 1.3 termination                                           │
-│  - Rate limiting par utilisateur                                 │
-│  - Authentification (JWT/mTLS)                                   │
-│  - WAF basique                                                   │
-└──────────────────────────┬──────────────────────────────────────┘
-                           │
-                           ▼
-┌──────────────────────────────────────────────────────────────────┐
-│                    BACKEND API (FastAPI)                          │
-│  ┌──────────────┐  ┌──────────────┐  ┌───────────────────────┐  │
-│  │ INPUT DLP    │→ │ GUARDRAIL IN │→ │ ORCHESTRATEUR RAG     │  │
-│  │ (PII, secrets│  │ (injection   │  │ - embedding requête    │  │
-│  │  detection)  │  │  detection)  │  │ - retrieval + RBAC     │  │
-│  └──────────────┘  └──────────────┘  │ - construction prompt  │  │
-│                                       │ - appel LLM            │  │
-│  ┌──────────────┐  ┌──────────────┐  │ - traçabilité sources  │  │
-│  │ OUTPUT DLP   │← │ GUARDRAIL OUT│← └───────────────────────┘  │
-│  │ (fuite, PII) │  │ (cohérence,  │                              │
-│  └──────────────┘  │  hallucin.)  │                              │
-│                     └──────────────┘                              │
-│  ┌──────────────────────────────────────────────────────────┐    │
-│  │ LOGGING → SIEM (Splunk)                                   │    │
-│  │ (timestamp, user, prompt_hash, response_hash, sources,    │    │
-│  │  guardrail_results, latency, cost)                        │    │
-│  └──────────────────────────────────────────────────────────┘    │
-└──────┬───────────────────────────┬──────────────────────────────┘
-       │                           │
-       ▼                           ▼
-┌──────────────┐          ┌──────────────────────────────────┐
-│ LLM SERVER   │          │ BASE VECTORIELLE (pgvector)       │
-│ (Ollama/vLLM)│          │ - Embeddings + métadonnées RBAC   │
-│ - Mistral/   │          │ - Filtrage par permissions AVANT   │
-│   Llama      │          │   recherche de similarité          │
-│ - GPU dédié  │          │ - Chiffrement at rest              │
-│ - Pas d'accès│          │ - Accès restreint au backend       │
-│   direct     │          └──────────────────────────────────┘
-└──────────────┘                       ▲
-                                       │ Réindexation périodique
-                          ┌────────────┴─────────────────────┐
-                          │ PIPELINE D'INDEXATION             │
-                          │ - Extraction (Apache Tika)         │
-                          │ - Sanitization (injection scan)    │
-                          │ - Chunking + embedding             │
-                          │ - Enrichissement métadonnées RBAC  │
-                          │ - Validation référent documentaire │
-                          └────────────┬─────────────────────┘
-                                       │
-                          ┌────────────┴─────────────────────┐
-                          │ SOURCES DOCUMENTAIRES              │
-                          │ (SharePoint, Confluence)            │
-                          │ - Contrôle d'accès en écriture     │
-                          │ - Monitoring des modifications      │
-                          │ - Workflow de validation             │
-                          └──────────────────────────────────┘
+```mermaid
+flowchart TD
+    U["Utilisateur<br/>authentifié par SSO"] -->|"HTTPS, mTLS"| P["Reverse proxy Nginx<br/>TLS 1.3, débit,<br/>JWT, WAF"]
+    P --> I["Contrôle d'entrée<br/>données, secrets,<br/>injections"]
+    I --> O["Orchestrateur RAG<br/>recherche, prompt,<br/>sources"]
+    O <--> V["Base pgvector<br/>droits filtrés,<br/>chiffrement"]
+    O <--> L["Serveur LLM<br/>GPU dédié,<br/>aucun accès sortant"]
+    O --> S["Contrôle de sortie<br/>fuites, cohérence,<br/>liens externes"]
+    S --> R["Réponse avec ses sources"]
+    O -.-> J["Journaux SIEM<br/>sources, filtres,<br/>latence, coût"]
 ```
 
+
+**Alimentation de la base**
+
+```mermaid
+flowchart LR
+    D["Sources<br/>SharePoint, Confluence<br/>écriture restreinte"] --> T["Extraction<br/>Apache Tika"]
+    T --> N["Nettoyage<br/>recherche d'injections"]
+    N --> A["Validation<br/>référent documentaire"]
+    A --> C["Découpage et embeddings<br/>métadonnées de droits"]
+    C --> B["Base vectorielle"]
+```
+
+
+- **Backend seul point de passage** : ni la base vectorielle ni le serveur LLM ne sont joignables par les utilisateurs. L’orchestrateur est une application FastAPI ; le modèle tourne sous Ollama ou vLLM.
+- **Droits** : filtrés dans la requête elle-même, puis revérifiés par la Row-Level Security.
+- **Journaux** : garder l’identité, les sources utilisées et le résultat des filtres. Tronquer ou pseudonymiser le texte des échanges, qui contient des données de santé.
 
 -----

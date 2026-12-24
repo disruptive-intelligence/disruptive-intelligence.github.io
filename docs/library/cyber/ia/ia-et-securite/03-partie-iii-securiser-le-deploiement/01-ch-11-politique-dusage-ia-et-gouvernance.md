@@ -13,18 +13,36 @@ up:
 
 La politique d’usage IA est le document fondateur de la gouvernance IA de l’entreprise. Elle n’est pas un document isolé — elle s’intègre dans la PSSI existante comme une extension couvrant les risques spécifiques de l’IA.
 
-Son contenu minimum inclut le périmètre (quels systèmes IA sont couverts — internes, externes, shadow AI), la classification des données par type de modèle (quelles données peuvent être envoyées à un LLM cloud vs un LLM on-premise vs aucun LLM), les interdictions explicites (jamais de données de santé dans un LLM cloud sans DPA et HDS, jamais de credentials dans un prompt, jamais d’exécution de code généré par IA sans revue), les responsabilités (qui valide un nouveau cas d’usage IA, qui est responsable de la sécurité, qui est responsable de la conformité, qui assure le monitoring), les procédures de validation (gate de sécurité avant déploiement — voir Ch.14), et les sanctions (alignées avec le règlement intérieur).
+Contenu minimal :
+
+- **Périmètre** : IA internes, services externes, agents, assistants de code, shadow AI.
+- **Données** : ce qui peut aller vers un modèle cloud, un modèle interne, ou aucun modèle.
+- **Interdictions explicites** : pas de données de santé dans un service sans contrat ni hébergement conformes ; pas d’identifiants dans un prompt ; pas de code généré exécuté sans revue.
+- **Agents** : qui peut en créer, quels outils leur brancher, quelles actions exigent une validation. Un agent personnel relié à la messagerie est un nouvel accès au SI.
+- **Responsabilités** : qui valide un cas d’usage, qui répond de la sécurité, de la conformité, du suivi.
+- **Validation** : passage obligatoire par une gate avant déploiement (ch. 14).
+- **Signalement** : où déclarer une erreur ou une fuite, sans crainte de sanction pour un signalement rapide.
+- **Sanctions** : alignées sur le règlement intérieur.
 
 La politique doit être pragmatique, pas prohibitive. Une politique qui interdit tout pousse au shadow AI. Une politique qui autorise sous conditions, avec des alternatives internes, est respectée.
 
 ## 11.2 La gouvernance IA
 
-La gouvernance IA définit les rôles et les processus de décision. Les rôles clés sont le comité IA / sponsor (valide les cas d’usage, arbitre les budgets, assume le risque résiduel), le RSSI (évalue les risques, définit les exigences de sécurité, valide les architectures, pilote le monitoring — c’est le rôle de Karim), le DPO (évalue la conformité RGPD, pilote les AIPD, gère les droits des personnes), le ML Engineer / architecte IA (conçoit et déploie les systèmes, implémente les contrôles techniques), le métier (définit le besoin, valide la pertinence des résultats, assume la responsabilité de l’usage), et les utilisateurs finaux (utilisent le système dans le cadre de la politique, remontent les anomalies).
+La gouvernance IA définit qui décide et qui répond :
+
+- **Comité IA ou sponsor** : valide les cas d’usage, arbitre les budgets, assume le risque résiduel.
+- **RSSI** : évalue les risques, fixe les exigences, valide les architectures, pilote le suivi. C’est le rôle de Karim.
+- **DPO** : conformité RGPD, AIPD, droits des personnes.
+- **Ingénieur ou architecte IA** : conçoit, déploie et met en œuvre les contrôles techniques.
+- **Métier** : définit le besoin, valide la pertinence, assume l’usage.
+- **Utilisateurs** : respectent la politique et signalent les anomalies.
 
 L’articulation avec la gouvernance SI existante est essentielle : le comité IA peut être un sous-comité du comité de sécurité existant, les revues de risques IA s’intègrent dans le processus de gestion des risques SSI, les incidents IA sont traités dans le processus de gestion des incidents existant.
 
+**Un inventaire vivant** soutient cette gouvernance : systèmes d’IA, modèles et versions, agents, outils branchés, identités utilisées, propriétaire et date de revue. Un agent sans propriétaire est arrêté. La norme **ISO/IEC 42001** fournit un cadre de management certifiable pour l’IA ; elle complète ISO 27001 sans la remplacer.
+
 ## 11.3 KPI de gouvernance IA
 
-Les indicateurs de pilotage incluent le nombre de cas d’usage IA déployés (vs demandés vs refusés), le taux de shadow AI résiduel, le nombre d’incidents IA (par type et par gravité), les coûts IA (par cas d’usage et au global), la satisfaction utilisateurs, la conformité (nombre d’AIPD réalisées vs requises, nombre de non-conformités identifiées), et la couverture de monitoring (pourcentage de systèmes IA avec un monitoring actif).
+Les indicateurs de pilotage incluent le nombre de cas d’usage IA déployés (vs demandés vs refusés), le taux de shadow AI résiduel, le nombre d’incidents IA (par type et par gravité), les coûts IA (par cas d’usage et au global), la satisfaction utilisateurs, la conformité (nombre d’AIPD réalisées vs requises, nombre de non-conformités identifiées), la couverture de monitoring (pourcentage de systèmes IA avec un monitoring actif), la part d’agents avec un propriétaire désigné, et le temps nécessaire pour couper un agent, mesuré en exercice.
 
 -----

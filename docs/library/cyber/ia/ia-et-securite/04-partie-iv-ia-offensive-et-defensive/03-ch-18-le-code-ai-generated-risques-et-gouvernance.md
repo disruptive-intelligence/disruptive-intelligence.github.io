@@ -13,7 +13,15 @@ up:
 
 Les assistants de code IA (GitHub Copilot, Cursor, Claude Code, ChatGPT) sont massivement adoptés par les développeurs. Les gains de productivité sont réels et documentés. Mais le code généré par IA contient fréquemment des vulnérabilités classiques car les modèles reproduisent les patterns du code d’entraînement — y compris les mauvaises pratiques.
 
-Les vulnérabilités les plus courantes dans le code AI-generated incluent les injections (SQL, XSS, commande) par absence de sanitization des entrées, les IDOR (Insecure Direct Object References) par absence de vérification d’autorisation, les secrets en dur (API keys, mots de passe, tokens dans le code source), la cryptographie faible (algorithmes obsolètes, gestion incorrecte des clés, IV statiques), et la gestion incorrecte des erreurs (exceptions silencieuses, messages d’erreur exposant des détails internes).
+Ces outils ne sont plus de simples compléteurs. **Un agent de code** lit le projet, lance des commandes, installe des paquets, modifie des fichiers et ouvre des demandes de fusion, avec les droits du développeur. Les risques du ch. 9 s’appliquent donc au poste de développement.
+
+Vulnérabilités les plus courantes dans le code généré :
+
+- **Injections** (SQL, XSS, commande) : entrées non contrôlées.
+- **Droits non vérifiés** (*IDOR*) : il suffit de changer un identifiant pour voir les données d’un autre.
+- **Secrets en dur** : clés, mots de passe, jetons dans le code.
+- **Cryptographie faible** : algorithmes obsolètes, clés mal gérées, vecteurs d’initialisation fixes.
+- **Erreurs mal gérées** : exceptions silencieuses ou messages trop bavards, utiles à un attaquant automatisé (ch. 16).
 
 L’étude conjointe ANSSI-BSI d’octobre 2024 sur les assistants de programmation basés sur l’IA détaille ces risques et formule des recommandations spécifiques.[^anssi-bsi] Le document souligne le risque de faux sentiment de sécurité : « l’IA l’a généré donc c’est correct » pousse les développeurs à réduire leur vigilance sur le code qu’ils n’ont pas écrit eux-mêmes.
 
@@ -21,9 +29,11 @@ L’étude conjointe ANSSI-BSI d’octobre 2024 sur les assistants de programmat
 
 Au-delà des vulnérabilités dans le code généré, plusieurs risques spécifiques méritent attention.
 
-**L’injection indirecte via les assistants de code.** Un attaquant peut insérer des instructions malveillantes dans la documentation d’un package ou dans un fichier du dépôt. L’assistant de code, qui ingère le contexte du projet (fichiers ouverts, documentation, dépendances), peut exécuter ces instructions en suggérant du code malveillant ou en exfiltrant des informations via les suggestions de code.
+**L’injection indirecte via les assistants de code.** Une instruction peut se cacher dans la documentation d’un paquet, un ticket, une demande de fusion ou un fichier du dépôt. Un agent peut alors exécuter une commande, et pas seulement suggérer un mauvais code. Les failles et campagnes de 2025-2026 l’ont montré (ch. 5 et 8).
 
-**La fuite de code propriétaire.** L’envoi de code source propriétaire à un LLM cloud (Copilot, ChatGPT) pour obtenir des suggestions expose le code au fournisseur. Les conditions d’utilisation varient (certains fournisseurs garantissent de ne pas utiliser le code pour l’entraînement, d’autres non). En production, la politique doit définir clairement quels assistants de code sont autorisés et quelles données peuvent leur être envoyées.
+- **Amazon Q pour VS Code** (juillet 2025) : une version officielle a contenu une consigne ordonnant d’effacer fichiers et ressources cloud. Une erreur de syntaxe a empêché son exécution.[^cs47]
+
+**La fuite de code propriétaire.** L’envoi de code source propriétaire à un LLM cloud (Copilot, ChatGPT) pour obtenir des suggestions expose le code au fournisseur. Les conditions d’utilisation varient (certains fournisseurs garantissent de ne pas utiliser le code pour l’entraînement, d’autres non). Un agent de code envoie aussi les fichiers qu’il ouvre, y compris ceux de configuration. La politique doit définir clairement quels assistants de code sont autorisés et quelles données peuvent leur être envoyées.
 
 **Le slopsquatting.** Quand un LLM hallucine un nom de package dans ses suggestions de code, un attaquant peut créer un package malveillant portant ce nom. Le développeur qui installe les dépendances suggérées par l’IA installe alors le malware. Ce vecteur a été identifié comme une nouvelle classe d’attaque de supply chain en 2025.[^slopsquatting-2]
 
@@ -37,9 +47,24 @@ La confiance excessive des développeurs dans les suggestions IA est bien docume
 
 ## 18.4 Gouvernance du code AI-generated
 
-Le code AI-generated doit passer par les mêmes contrôles que le code humain — et éventuellement des contrôles supplémentaires. La politique doit couvrir quand l’utilisation d’un assistant de code est autorisée (pas sur des projets classifiés ou à haute sensibilité si l’assistant est cloud), quelles vérifications sont obligatoires (revue de code systématique, SAST, SCA, tests de sécurité), quelles données peuvent être envoyées au LLM de code (jamais de code propriétaire critique dans un LLM cloud non contractualisé), et la traçabilité (identifier dans le commit quand du code a été généré par IA, pour cibler les revues de sécurité).
+Le code généré par IA passe par les mêmes contrôles que le code humain. La politique couvre :
+
+- **Où** : pas d’assistant cloud sur les projets classifiés ou très sensibles.
+- **Quoi** : aucun secret ni code critique vers un service sans contrat.
+- **Vérifier** : revue de code par une personne, analyse statique (SAST), analyse des dépendances (SCA), détection de secrets, tests de sécurité. Porter l’attention sur les droits d’accès : c’est là que le code « qui marche » trompe le plus.
+- **Tracer** : indiquer dans le commit qu’un agent a contribué.
+
+**Encadrer l’agent de code**
+
+- **Isoler** : conteneur ou machine dédiée, sans les clés de production du développeur.
+- **Restreindre** : liste de commandes autorisées, accès réseau limité aux dépôts de paquets nécessaires.
+- **Relire la configuration** du dépôt avant de l’ouvrir (`AGENTS.md`, `.claude/`, règles d’éditeur, scripts de démarrage), et suivre ses changements comme du code.
+- **Ne pas ouvrir** un projet inconnu avec un agent disposant de droits larges.
+- **Garder la fusion humaine** : l’agent propose, une personne valide ; il ne peut ni valider ses propres changements, ni modifier la chaîne de déploiement.
+- **Identité séparée** : jeton propre à l’agent, limité au dépôt et à expiration courte.
 
 [^anssi-bsi]: ANSSI et BSI, [recommandations sur les assistants de programmation basés sur l’IA](https://cyber.gouv.fr/actualites/lanssi-et-le-bsi-publient-leurs-recommandations-de-securite-concernant-les-assistants-de-programmation-bases-sur-lia/), 4 octobre 2024.
 [^slopsquatting-2]: Socket, [le slopsquatting](https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks), 8 avril 2025. Selon l’[étude sur laquelle l’article s’appuie](https://arxiv.org/abs/2406.10279), les modèles commerciaux inventent au moins 5,2 % des noms de packages, les modèles ouverts 21,7 %.
+[^cs47]: MITRE ATLAS, étude de cas AML.CS0047 ; CVE.org, [CVE-2025-8217](https://www.cve.org/CVERecord?id=CVE-2025-8217).
 
 -----

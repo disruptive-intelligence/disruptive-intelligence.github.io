@@ -2,21 +2,27 @@
 title: IA et sécurité
 source: Cyber/09 IA & sécurité/IA et sécurité.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-24'
 ---
 
 **Cours expert — 28 chapitres · 7 parties · 7 annexes**
-**Version 2025-2026 — État de l’art**
+**Version de décembre 2026 — État de l’art**
+
+> **À lire en priorité si le temps manque**
+>
+> - **Environnements agentiques offensifs** (Artex, Cairn, PentAGI, Cyberstrike) et note du C4 du 21 décembre 2026 : ch. 16, sections 16.6 à 16.15.
+> - **Agents IA et droits excessifs** : ch. 9, dont les évaluations sorties de leur cadre en 2026 (9.3).
+> - **OWASP Top 10 LLM 2026** : la numérotation a changé ; table de correspondance en annexe B.
 
 -----
 
 > **Fil rouge — Opération CORTEX**
 > NovaSanté, mutuelle régionale (1 200 collaborateurs, DSI de 35 personnes, SOC externalisé chez un MSSP). Le COMEX veut déployer l’IA « partout » après avoir vu les gains chez les concurrents. La DSI et le RSSI doivent cadrer, sécuriser et déployer trois cas d’usage IA en douze mois :
-> 
-> 1. **Assistant RAG interne** pour 80 gestionnaires de sinistres (recherche dans la base documentaire — règlements, jurisprudence, procédures, historique). Données de santé (HDS). On-premise obligatoire.
+>
+> 1. **Assistant RAG interne** pour 80 gestionnaires de sinistres (recherche dans la base documentaire — règlements, jurisprudence, procédures, historique). Données de santé (HDS). Hébergement interne retenu par la direction.
 > 1. **Module IA de détection de fraude** dans le SIEM (scoring des déclarations suspectes). ML classique + enrichissement LLM.
 > 1. **Agent IA help desk IT** (reset de mot de passe, création de tickets, FAQ interne). Premier cas où l’IA **agit** sur le SI.
-> 
+>
 > Le fil rouge suit **Karim** (38 ans, CISSP, passé par le SOC puis la GRC), RSSI de NovaSanté, qui doit évaluer les risques, définir la politique, sécuriser les déploiements, former les équipes, gérer un incident et arbitrer la montée en puissance de l’agent IA.
 
 -----
@@ -54,7 +60,10 @@ revue: '2026-12-22'
     - [Ch.23 — Cas complet : sécurisation d’un agent IA help desk](06-partie-vi-cas-de-synthese/02-ch-23-cas-complet-securisation-dun-agent-ia-help-d.md)
     - [Ch.24 — Cas complet : gestion du shadow AI et déploiement d’une alternative interne](06-partie-vi-cas-de-synthese/03-ch-24-cas-complet-gestion-du-shadow-ai-et-deploiem.md)
     - [Ch.25 — Cas complet : réponse à incident IA](06-partie-vi-cas-de-synthese/04-ch-25-cas-complet-reponse-a-incident-ia.md)
-- [Partie VII — Organisation, déploiement et perspectives](07-partie-vii-organisation-deploiement-et-perspective.md)
+- [Partie VII — Organisation, déploiement et perspectives](07-partie-vii-organisation-deploiement-et-perspective/index.md)
+    - [Ch.26 — Déployer l’IA en entreprise](07-partie-vii-organisation-deploiement-et-perspective/01-ch-26-deployer-lia-en-entreprise.md)
+    - [Ch.27 — Construire une capacité de sécurité IA dans l’organisation](07-partie-vii-organisation-deploiement-et-perspective/02-ch-27-construire-une-capacite-de-securite-ia-dans.md)
+    - [Ch.28 — Perspectives : évolution des menaces et de la défense](07-partie-vii-organisation-deploiement-et-perspective/03-ch-28-perspectives-evolution-des-menaces-et-de-la.md)
 - [Annexes](08-annexes/index.md)
     - [Annexe A — Glossaire IA & SSI (60+ termes)](08-annexes/01-annexe-a-glossaire-ia-ssi-60-termes.md)
     - [Annexe B — OWASP Top 10 for LLM Applications (Version 2025) et MITRE ATLAS : référence rapide](08-annexes/02-annexe-b-owasp-top-10-for-llm-applications-version.md)

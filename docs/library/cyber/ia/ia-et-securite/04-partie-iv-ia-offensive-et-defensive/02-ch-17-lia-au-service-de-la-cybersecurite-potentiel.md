@@ -15,7 +15,13 @@ L’IA est de plus en plus intégrée dans les opérations de cybersécurité, p
 
 L’IA de type PredAI (ML classique prédictif) est solidement installée dans les SOC pour quatre cas d’usage principaux : le UEBA (User and Entity Behavior Analytics), la détection d’anomalies réseau, la priorisation d’incidents, et la détection de malware. La GenAI (IA générative) s’ajoute comme couche de qualification et de contextualisation des alertes, avec l’émergence de l’Agentic AI (agents IA qui tentent d’automatiser la qualification et, à terme, la remédiation).
 
-L’étude ANSSI de février 2026 sur l’IA au service de la détection recense plus de 50 éditeurs de solutions de cybersécurité intégrant l’IA, et note que la maturité varie considérablement entre les solutions. Les éditeurs pionniers français (Sekoia, HarfangLab, Gatewatcher, Custocy, Sesame IT) développent des approches combinant ML/DL et LLMs.
+L’ANSSI a publié en février 2026 une étude de marché sur l’IA au service de la détection, réalisée avec Wavestone auprès de 48 entreprises.[^anssi-marche] La maturité varie beaucoup d’une solution à l’autre. Des éditeurs français (Sekoia, HarfangLab, Gatewatcher, Custocy, Sesame IT) combinent apprentissage classique et LLM.
+
+**Trois niveaux à distinguer** devant un produit « avec IA » :
+
+- **Il aide** : résumé d’alerte, traduction de requête, brouillon de rapport. Risque faible.
+- **Il qualifie** : il classe ou ferme des alertes. Mesurer les faux négatifs, pas seulement le temps gagné.
+- **Il agit** : il isole un poste, bloque un compte. Exiger périmètre, réversibilité, journal et arrêt, comme pour tout agent (ch. 9).
 
 ## 17.2 UEBA et détection d’anomalies
 
@@ -24,6 +30,8 @@ Le UEBA modélise le comportement normal des utilisateurs et des entités (serve
 ## 17.3 IA pour l’analyse de malware
 
 L’IA facilite la classification automatique des malwares (famille, variante, capacités), l’extraction automatique d’IOC (indicateurs de compromission), et l’analyse statique augmentée (identification de patterns suspects dans le code sans exécution). Les limites : les techniques d’évasion adversariale (modification du malware pour contourner le classifieur IA) sont efficaces, et la classification automatique ne remplace pas l’analyse manuelle pour les menaces nouvelles ou sophistiquées.
+
+**La découverte de failles côté défense.** Les mêmes modèles servent aux deux camps. NemesIIS a été trouvée par un chercheur, avec l’aide de modèles d’OpenAI, et signalée à Microsoft. L’INESIA (ANSSI, Inria, PEReN) a confirmé plus de cent vulnérabilités dans des projets open source comme le noyau Linux.[^inesia-2] La limite se déplace : il faut des humains pour vérifier, corriger et déployer au même rythme.
 
 ## 17.4 Automation bias et overreliance
 
@@ -36,5 +44,30 @@ Les défenses contre l’overreliance incluent la formation explicite des analys
 ## 17.5 Limites fondamentales de l’IA défensive
 
 L’IA ne comprend pas le contexte métier — elle détecte des patterns statistiques. Une alerte « anomalie de comportement sur le compte du CFO » peut être une compromission ou le CFO qui prépare une acquisition confidentielle. Seul l’humain avec le contexte métier peut discriminer. L’IA est vulnérable aux données adversariales — un attaquant qui connaît (ou devine) les features du modèle de détection peut ajuster son comportement pour rester sous le seuil. Un modèle de détection n’est jamais meilleur que ses données d’entraînement — si les données historiques ne contiennent pas de cas de l’attaque en question, le modèle ne la détectera pas. Et l’explicabilité et la reproductibilité des résultats restent des enjeux majeurs pour l’Agentic AI dans le SOC.
+
+**L’assistant du SOC est lui-même une cible.** Il lit des données écrites par l’attaquant : nom de fichier, ligne de commande, sujet de courriel, en-tête web. Une instruction cachée dans un journal peut lui faire classer une intrusion comme bénigne.
+
+- Traiter tout contenu de journal comme non fiable (ch. 5).
+- Lui donner la lecture seule par défaut, et aucun accès aux secrets.
+- Ne jamais le laisser fermer seul une alerte critique ni modifier une règle de détection.
+- Rejouer régulièrement des attaques connues pour vérifier qu’il ne les écarte pas.
+
+## 17.6 Répondre à la vitesse des attaques automatisées
+
+Face à un EAO, l’humain seul arrive trop tard (ch. 16). Le FBI et le C4 recommandent d’automatiser une partie de la réponse. Ce qui se délègue dépend de ce qu’on peut défaire :
+
+|Action|Mode conseillé|Pourquoi|
+|------|--------------|--------|
+|Enrichir, corréler, résumer|Automatique|Sans effet sur la production|
+|Isoler un poste, suspendre une session, limiter un débit|Automatique sur signal fort, avec notification|Réversible en quelques minutes|
+|Suspendre un compte à privilèges, couper un prestataire|Par l’analyste, sans comité|Impact limité, urgence élevée|
+|Couper une zone d’Internet|Personne habilitée, procédure préapprouvée|Impact métier fort|
+|Supprimer, réinstaller, restaurer|Humain, après collecte des preuves|Irréversible|
+
+- **Prévoir le détournement** : un attaquant peut provoquer des blocages pour paralyser l’entreprise. Plafonner le nombre d’actions automatiques et protéger une liste de comptes de secours.
+- **Mesurer** : délai entre le premier signal et le premier confinement, la nuit comme le jour.
+
+[^anssi-marche]: ANSSI, [étude de marché sur l’IA au service de la détection](https://cyber.gouv.fr/nous-connaitre/publications/etude-de-marche/etude-de-marche-ia/), février 2026.
+[^inesia-2]: Rapport de l’INESIA présenté par [Clubic](https://www.clubic.com/actualite-643321-l-anssi-a-confie-un-tunnel-routier-et-le-noyau-linux-a-des-ia-qui-s-attribuent-encore-des-reussites-imaginaires.html), décembre 2026.
 
 -----

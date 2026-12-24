@@ -25,7 +25,14 @@ Le RAG poisoning est plus immédiat et plus facile que le data poisoning classiq
 
 Le scénario type : un attaquant (interne ou prestataire avec accès) modifie un document dans le wiki interne de l’entreprise. Le pipeline RAG réindexe le document modifié. L’assistant commence à donner des réponses basées sur le contenu falsifié. Contrairement au data poisoning qui nécessite un ré-entraînement, le RAG poisoning peut être quasi-instantané (dépendant de la fréquence de réindexation).
 
-Les défenses incluent le contrôle d’accès strict en écriture sur les sources du RAG, un workflow de validation avant indexation (les modifications doivent être approuvées avant d’être accessibles au RAG), le monitoring des modifications sur les sources (alertes sur les changements de documents critiques), la traçabilité des sources dans les réponses (chaque réponse cite les documents utilisés — ce qui permet de vérifier la cohérence), et la vérification d’intégrité (hash des documents au moment de l’indexation, re-vérification périodique).
+Les défenses :
+
+- **Écriture restreinte** sur les sources du RAG.
+- **Validation avant indexation** : une modification est approuvée avant d’être visible par l’assistant.
+- **Alerte** sur tout changement d’un document critique.
+- **Sources citées** dans chaque réponse, pour vérifier la cohérence.
+- **Intégrité** : empreinte des documents à l’indexation, contrôlée périodiquement.
+- **Retour arrière** : pouvoir revenir à un index sain connu.
 
 ## 7.3 Attaques sur le ML classique
 
@@ -33,7 +40,14 @@ Les attaques spécifiques au ML classique (supervisé, non supervisé) sont trop
 
 **Les adversarial examples (attaques par évasion).** L’attaquant modifie subtilement ses données d’entrée pour tromper le classifieur sans changer la sémantique humaine. Dans le cas d’un détecteur de fraude, un fraudeur peut ajuster les paramètres de sa déclaration (montant, timing, formulation) de manière imperceptible pour un humain mais suffisante pour basculer le scoring en dessous du seuil d’alerte. Ces perturbations peuvent être calculées analytiquement (attaques white-box type FGSM, PGD) ou estimées par tâtonnement (attaques black-box). La défense inclut l’adversarial training (entraîner le modèle sur des exemples adversariaux), le randomized smoothing, et surtout la diversification des features — un modèle trop dépendant d’un petit nombre de features est plus vulnérable.
 
-**Le model stealing (extraction de modèle) — couvert par OWASP LLM10 Unbounded Consumption.** L’OWASP classe le vol de modèle comme risque LLM10, et il ne concerne pas uniquement le ML classique. Pour les LLMs déployés via API, un attaquant peut interroger le modèle de manière répétée avec des entrées soigneusement choisies et utiliser les réponses pour entraîner un modèle « élève » fonctionnellement équivalent (distillation adversariale). Au-delà de la propriété intellectuelle, le modèle volé peut être analysé offline pour concevoir des attaques optimales (adversarial examples calibrés, techniques de jailbreak spécifiques). Pour les modèles propriétaires exposés via API (cas de NovaSanté avec le modèle de scoring de fraude), le risque est double : perte d’avantage concurrentiel et exposition accrue aux attaques adversariales. La défense inclut le rate limiting strict, la limitation des informations dans les réponses (ne pas retourner les scores de confiance exacts, les logits, ou les probabilités par classe), la détection de patterns d’interrogation suspectes (requêtes structurées de type grid search), le watermarking du modèle (marquage traçable dans les prédictions), et la journalisation exhaustive des appels API pour investigation.
+**Le vol de modèle par interrogation (extraction, distillation) : OWASP LLM06:2026 Unbounded Consumption.** L’attaquant interroge le modèle en masse et entraîne un modèle « élève » avec les réponses. Le ML classique et les LLM sont concernés.
+
+- **Ampleur en 2026** : Anthropic a décrit environ 24 000 comptes et 16 millions d’échanges attribués à trois laboratoires chinois. Google et les agences américaines ont publié des constats comparables.[^distillation] Les comptes frauduleux et les relais répartissent les requêtes pour rester sous les seuils.
+- **Pour une entreprise** : perte d’avantage concurrentiel et copie locale sur laquelle mettre au point des attaques. Le modèle de fraude de NovaSanté est concerné s’il répond par une API.
+- **Limiter** : quotas par identité et non par adresse IP, authentification forte, plafonds de volume.
+- **Moins en dire** : ne pas renvoyer scores exacts, probabilités par classe ou logits.
+- **Détecter** : requêtes en grille, couverture systématique de l’espace d’entrée, comptes multiples au même comportement.
+- **Tracer** : journaliser les appels. Le tatouage des réponses aide à prouver, pas à empêcher.
 
 **L’inférence d’appartenance (membership inference).** L’attaquant détermine si un échantillon spécifique faisait partie des données d’entraînement du modèle. C’est une atteinte à la vie privée : prouver qu’un individu était dans le dataset d’entraînement d’un modèle médical révèle qu’il avait la pathologie étudiée. Les shadow models (modèles auxiliaires entraînés par l’attaquant pour calibrer la détection) sont la technique dominante. La défense principale est la differential privacy, qui ajoute du bruit calibré pendant l’entraînement pour limiter l’influence de chaque exemple individuel — au prix d’une perte de précision du modèle.
 
@@ -49,5 +63,6 @@ Les attaques spécifiques au ML classique (supervisé, non supervisé) sont trop
 [^carlini]: N. Carlini et al., [*Poisoning Web-Scale Training Datasets is Practical*](https://arxiv.org/abs/2302.10149), 2023.
 [^poison-medical]: *Nature Medicine*, [empoisonnement de LLM médicaux](https://www.nature.com/articles/s41591-024-03445-1), 2025.
 [^poison-250]: UK AI Security Institute, [empoisonnement de données à grande échelle](https://www.aisi.gov.uk/blog/examining-backdoor-data-poisoning-at-scale), 9 octobre 2025, et [présentation d’Anthropic](https://www.anthropic.com/research/small-samples-poison).
+[^distillation]: MITRE ATLAS, études de cas AML.CS0056 (Anthropic), AML.CS0075 (Google) et AML.CS0076 (avis NSA, CISA et FBI), dans les [données d’ATLAS](https://github.com/mitre-atlas/atlas-data).
 
 -----

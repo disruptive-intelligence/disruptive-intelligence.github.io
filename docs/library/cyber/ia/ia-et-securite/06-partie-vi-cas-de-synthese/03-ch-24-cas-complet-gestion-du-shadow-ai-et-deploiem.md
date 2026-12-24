@@ -21,4 +21,6 @@ L’audit shadow AI révèle que 85 % des gestionnaires utilisent ChatGPT pour r
 
 À 6 mois, le shadow AI passe de 85 % à 15 % (usage résiduel principalement sur des tâches sans données sensibles — rédaction de mails, recherche d’information générique). La satisfaction des gestionnaires sur l’assistant RAG interne est de 78 % (principal reproche : temps de réponse plus lent que ChatGPT, qualité de réponse parfois inférieure sur les questions complexes — compensé par la pertinence sur les données NovaSanté et l’absence de risque de fuite).
 
+**Ce qui reste à suivre** : un outil bloqué sur le poste peut être utilisé sur le téléphone personnel, et les fonctions d’IA apparaissent dans des logiciels déjà autorisés. L’audit est refait chaque semestre, avec les consentements OAuth et les extensions de navigateur.
+
 -----

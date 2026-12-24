@@ -15,13 +15,13 @@ L’AI Act (Règlement UE 2024/1689) classe les systèmes d’IA en quatre nivea
 
 **Risque inacceptable** → interdit. La liste inclut la notation sociale (social scoring), la manipulation subliminale, l’exploitation de vulnérabilités de groupes spécifiques, la reconnaissance faciale en temps réel dans l’espace public par les forces de l’ordre (sauf exceptions), et l’inférence d’émotions sur le lieu de travail ou dans l’éducation (sauf raisons médicales ou de sécurité). Depuis le 2 décembre 2026 s’y ajoutent les IA qui génèrent des images intimes d’une personne identifiable sans son consentement, et celles qui génèrent des contenus pédocriminels.
 
-**Risque élevé** → conformité stricte. Les systèmes listés à l’Annexe III incluent : biométrie, infrastructures critiques, éducation et formation professionnelle, emploi et gestion du personnel, accès aux services essentiels (banque, assurance), forces de l’ordre, migration et contrôle aux frontières, administration de la justice. Pour NovaSanté, le module de scoring de fraude (qui influence des décisions sur des prestations d’assurance) pourrait relever du « risque élevé » selon l’interprétation de l’accès aux services essentiels.
+**Risque élevé** → conformité stricte. Les systèmes listés à l’Annexe III incluent : biométrie, infrastructures critiques, éducation et formation professionnelle, emploi et gestion du personnel, accès aux services essentiels (banque, assurance), forces de l’ordre, migration et contrôle aux frontières, administration de la justice. En assurance, l’annexe vise précisément **l’évaluation des risques et la tarification** des personnes en assurance-vie et maladie.[^annexe3] Pour NovaSanté, un module qui calculerait un tarif santé serait donc à haut risque. Le module anti-fraude n’y figure pas en tant que tel ; il faut documenter l’analyse, car il peut y basculer s’il sert à décider de l’accès au contrat. Une dérogation existe pour les systèmes sans risque important (article 6, paragraphe 3) ; elle ne vaut pas en cas de profilage de personnes.
 
 **Risque limité** → obligations de transparence. Les systèmes qui interagissent avec des personnes (chatbots) doivent informer l’utilisateur qu’il interagit avec une IA. Les contenus générés par IA (texte, image, audio, vidéo) doivent être marqués comme tels.
 
 **Risque minimal** → pas d’obligations spécifiques. La grande majorité des systèmes IA en entreprise relèvent de cette catégorie.
 
-## 20.2 Calendrier d’application (au 22 décembre 2026)
+## 20.2 Calendrier d’application (au 24 décembre 2026)
 
 Le règlement est en vigueur depuis le 1er août 2024. Son calendrier a été modifié par le [règlement (UE) 2026/1744](https://www.lewissilkin.com/insights/2026/07/27/the-digital-omnibus-on-ai-enters-into-force-today-102nedo), dit « omnibus numérique sur l’IA », en vigueur depuis le 27 juillet 2026.
 
@@ -35,7 +35,7 @@ Le règlement est en vigueur depuis le 1er août 2024. Son calendrier a été mo
 |**2 août 2028**|Haut risque intégré à des produits réglementés, Annexe I (prévu à l’origine le 2 août 2027)|
 
 > **⚠️ Point de vigilance**
-> Le report ne concerne que le haut risque. La transparence, les interdictions et les obligations GPAI s’appliquent déjà. Pour NovaSanté, le module de scoring de fraude a donc jusqu’en décembre 2027, mais un chatbot ouvert aux assurés doit déjà se présenter comme une IA. Le praticien suit les publications de l’AI Office et des autorités nationales, dont la CNIL en France.
+> Le report ne concerne que le haut risque. La transparence, les interdictions et les obligations GPAI s’appliquent déjà. Si NovaSanté classe son module de fraude à haut risque, elle a donc jusqu’en décembre 2027, mais un chatbot ouvert aux assurés doit déjà se présenter comme une IA. Le praticien suit les publications de l’AI Office et des autorités nationales, dont la CNIL en France.
 
 ## 20.3 Obligations pour les systèmes haut risque
 
@@ -43,8 +43,15 @@ Les systèmes haut risque doivent respecter des exigences strictes : système de
 
 ## 20.4 Obligations GPAI
 
-Les fournisseurs de modèles GPAI (General Purpose AI — les modèles de fondation comme GPT, Claude, Gemini, Mistral) ont des obligations spécifiques de documentation technique, de respect du droit d’auteur, de publication d’un résumé du contenu d’entraînement, et de coopération avec les autorités. Les modèles GPAI à risque systémique (dépassant un seuil de compute d’entraînement) ont des obligations renforcées d’évaluation et de reporting.
+Les fournisseurs de modèles à usage général (*GPAI* : GPT, Claude, Gemini, Mistral) doivent documenter leur modèle, respecter le droit d’auteur, publier un résumé des contenus d’entraînement et coopérer avec les autorités.
+
+- **Risque systémique** : présumé au-delà de 10^25 opérations de calcul à l’entraînement. S’ajoutent évaluation, réduction des risques, cybersécurité et signalement des incidents graves.
+- **Contrôle** : depuis le 2 août 2026, le Bureau de l’IA peut demander des informations, imposer des mesures et sanctionner.
+- **Actualité** : selon Bloomberg, la Commission préparait en décembre des procédures contre OpenAI et Anthropic après les intrusions de leurs agents. Rien d’officiel n’a été annoncé.[^aia-proc]
+- **Fine-tuning** : une entreprise qui modifie fortement un modèle peut en devenir le fournisseur. À vérifier avant de diffuser un modèle dérivé.
 
 [^ai-act-2]: [Règlement (UE) 2024/1689](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689) sur l’intelligence artificielle, EUR-Lex.
+[^annexe3]: Règlement (UE) 2024/1689, [annexe III, point 5](https://ai-act-service-desk.ec.europa.eu/fr/ai-act/annex-3), service d’aide de la Commission européenne.
+[^aia-proc]: [ActuIA](https://www.actuia.com/actualite/lue-prepare-des-procedures-ai-act-contre-openai-et-anthropic-selon-bloomberg/), décembre 2026.
 
 -----

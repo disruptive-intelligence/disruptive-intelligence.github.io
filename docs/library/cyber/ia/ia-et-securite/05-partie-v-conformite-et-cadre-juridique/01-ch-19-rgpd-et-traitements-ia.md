@@ -31,9 +31,13 @@ L’AIPD peut s’articuler avec la documentation exigée par l’AI Act : la CN
 
 L’utilisation d’une API LLM cloud constitue un traitement de sous-traitance au sens du RGPD. Un DPA (Data Processing Agreement, article 28) est obligatoire entre le responsable de traitement (l’entreprise) et le sous-traitant (le fournisseur de l’API). Le DPA doit couvrir la finalité et la durée du traitement, les catégories de données traitées, les obligations du sous-traitant (sécurité, confidentialité, notification de violation), les droits d’audit, et les conditions de sous-sous-traitance.
 
-Si le fournisseur est américain (OpenAI, Anthropic, Google), le traitement implique un transfert hors UE. Depuis l’invalidation du Privacy Shield (arrêt Schrems II, 2020)[^schrems2] et l’adoption du EU-US Data Privacy Framework (DPF, 2023)[^dpf], les transferts vers les US reposent sur le DPF pour les entreprises certifiées, ou sur des SCC (Standard Contractual Clauses) avec évaluation d’impact du transfert. Le Tribunal de l’Union européenne a rejeté un premier recours contre le DPF le 3 septembre 2025.[^latombe] Sa pérennité n’est pas garantie pour autant : un « Schrems III » reste possible.
+Si le fournisseur est américain (OpenAI, Anthropic, Google), le traitement implique un transfert hors UE. Depuis l’invalidation du Privacy Shield (arrêt Schrems II, 2020)[^schrems2] et l’adoption du EU-US Data Privacy Framework (DPF, 2023)[^dpf], les transferts vers les US reposent sur le DPF pour les entreprises certifiées, ou sur des SCC (Standard Contractual Clauses) avec évaluation d’impact du transfert. Le Tribunal de l’Union européenne a rejeté un premier recours contre le DPF le 3 septembre 2025.[^latombe] Un pourvoi est pendant devant la Cour de justice (C-703/25 P).[^latombe-pourvoi] Prévoir une solution de repli : clauses types, hébergement européen ou modèle interne.
 
-Pour les données de santé (HDS), les contraintes sont renforcées : l’hébergeur doit être certifié HDS, ce qui exclut de fait la plupart des fournisseurs de LLM cloud pour un traitement on-premise obligatoire (c’est le cas de l’assistant RAG de NovaSanté).
+Pour les données de santé, les contraintes sont renforcées :
+
+- **La certification HDS** s’impose à celui qui héberge ces données **pour le compte d’un tiers** (article L.1111-8 du code de la santé publique).[^hds] Un organisme qui héberge lui-même ses propres données relève d’une autre situation, à faire qualifier par le DPO.
+- **Des offres cloud certifiées existent.** Vérifier que le certificat couvre bien le service d’IA utilisé, pas seulement l’hébergement de base, et qu’il suit la version 2 du référentiel, exigée depuis le 16 mai 2026.
+- **Choix de NovaSanté** : l’hébergement interne n’est pas imposé par le HDS. Il est retenu pour limiter les transferts et garder la maîtrise des journaux.
 
 ## 19.4 Droits des personnes et décisions automatisées
 
@@ -42,6 +46,12 @@ L’article 22 du RGPD donne aux personnes le droit de ne pas faire l’objet d�
 Les obligations incluent le droit d’obtenir une explication de la décision (ce qui suppose une forme d’explicabilité du modèle), le droit de contester la décision et d’obtenir une intervention humaine, et la nécessité d’une base légale spécifique (consentement explicite ou nécessité pour l’exécution du contrat).
 
 Le droit d’effacement dans un modèle fine-tuné est une question juridique ouverte : si des données personnelles sont mémorisées dans les poids du modèle, le droit d’effacement (article 17) implique-t-il un ré-entraînement du modèle ? La CNIL a indiqué en 2025 que selon les cas, elle pourrait exiger le ré-entraînement ou la suppression du modèle en cas de violation de données avérée.[^cnil-statut][^cnil-droits]
+
+**Quand un agent traite des données personnelles**, trois points s’ajoutent :
+
+- **Finalité** : un agent qui explore librement une messagerie dépasse vite ce qui était prévu. Borner sources et outils.
+- **Mémoire** : elle a une durée de conservation et doit pouvoir être consultée, corrigée et effacée.
+- **Information** : les personnes savent quelles actions l’agent peut prendre et à qui demander une intervention humaine.
 
 ## 19.5 Statut RGPD du modèle et vraisemblance de réidentification
 
@@ -59,5 +69,7 @@ Cette approche est directement cohérente avec les attaques de membership infere
 [^rgpd-droits]: RGPD, [chapitre III, droits de la personne concernée](https://www.cnil.fr/fr/reglement-europeen-protection-donnees/chapitre3) (articles 17 et 22), texte publié par la CNIL.
 [^cnil-statut]: CNIL, [analyser le statut d’un modèle d’IA au regard du RGPD](https://www.cnil.fr/fr/ia-analyser-le-statut-dun-modele-dia-au-regard-du-rgpd), 22 juillet 2025.
 [^cnil-droits]: CNIL, [respecter et faciliter l’exercice des droits des personnes](https://www.cnil.fr/fr/ia-respecter-lexercice-des-droits-des-personnes).
+[^latombe-pourvoi]: Pourvoi *Latombe / Commission*, C-703/25 P, déposé le 31 octobre 2025. Aucune audience annoncée au 30 octobre 2026.
+[^hds]: Agence du numérique en santé, [objectif du régime de l’hébergement de données de santé](https://esante.gouv.fr/faq/quel-est-lobjectif-du-regime-juridique-de-lhebergement-de-donnees-de-sante-fixe-larticle-l1111-8-du-code-de-la-sante-publique).
 
 -----

@@ -21,7 +21,13 @@ Le shadow AI est massif. Dans une enquête américaine de 2025, 59 % des salari�
 
 La stratégie la plus efficace combine cinq niveaux complémentaires.
 
-**Niveau 1 — Détection.** Identifier le shadow AI existant via les logs proxy/firewall (requêtes vers api.openai.com, claude.ai, gemini.google.com), le DLP réseau, et les enquêtes utilisateurs. L’objectif n’est pas de sanctionner mais de quantifier le phénomène et d’identifier les cas d’usage réels.
+**Niveau 1 — Détection.** Identifier le shadow AI existant, pour mesurer le phénomène et comprendre les besoins, pas pour sanctionner :
+
+- journaux du proxy et du pare-feu (domaines des fournisseurs d’IA) ;
+- inventaire des extensions de navigateur, des clients de bureau et des outils en ligne de commande ;
+- consentements OAuth accordés à des applications d’IA dans Microsoft 365 ou Google Workspace ;
+- transcription automatique de réunions, souvent oubliée ;
+- enquête auprès des utilisateurs.
 
 **Niveau 2 — Alternative interne.** Fournir une solution IA interne cadrée et sécurisée qui couvre les cas d’usage légitimes identifiés. C’est la mesure la plus efficace : si les collaborateurs ont un outil IA interne qui fonctionne bien, la motivation à utiliser des outils non autorisés diminue considérablement. L’assistant RAG de NovaSanté joue ce rôle pour les gestionnaires de sinistres.
 
@@ -35,18 +41,26 @@ La stratégie la plus efficace combine cinq niveaux complémentaires.
 
 Au-delà du shadow AI, les systèmes IA introduisent des risques de disponibilité spécifiques.
 
-**Le DoS par prompts complexes.** Un prompt particulièrement long ou complexe peut consommer une quantité disproportionnée de ressources GPU, dégradant le service pour les autres utilisateurs. Un attaquant peut exploiter ce vecteur pour rendre l’assistant indisponible. La défense : rate limiting par utilisateur, timeout sur les requêtes, limitation de la taille des prompts.
+**Le DoS par prompts complexes.** Un prompt particulièrement long ou complexe peut consommer une quantité disproportionnée de ressources GPU, dégradant le service pour les autres utilisateurs. Un attaquant peut exploiter ce vecteur pour rendre l’assistant indisponible. Les modèles de raisonnement et les agents aggravent le risque : une entrée peut provoquer une longue boucle de réflexion ou d’appels d’outils. La défense : quotas par utilisateur, délai maximal, plafond de tokens **et** d’étapes par tâche, limitation de la taille des prompts.
 
-**L’épuisement des crédits.** Pour les services IA cloud (API OpenAI, Anthropic, etc.), un usage excessif — légitime ou malveillant — peut épuiser le budget alloué. La défense : alertes sur les seuils de consommation, quotas par utilisateur ou par application, monitoring des coûts en temps réel.
+**L’épuisement des crédits (*Denial of Wallet*).** Un usage excessif, légitime ou malveillant, peut vider le budget d’une API cloud. La défense : plafond dur chez le fournisseur, quotas par application, alertes sur la vitesse de dépense et pas seulement sur le total mensuel.
+
+**Le LLMjacking.** L’attaquant vole une clé d’API ou un accès cloud et consomme des modèles aux frais de la victime, ou revend l’accès.
+
+- **Coût** : Google cite plus de 100 000 dollars de frais en un seul jour dans certains cas.[^gtig16-2]
+- **Usage** : ces accès volés alimentent aussi des attaques menées par agents.
+- **Signaux** : modèle ou région jamais utilisés, activation soudaine d’un service d’IA, pic nocturne, clé appelée depuis un nouvel hébergeur.
+- **Parades** : rôles temporaires plutôt que clés longues, clés limitées par modèle et par réseau, services d’IA désactivés dans les régions inutilisées, recherche des clés exposées dans les dépôts.
 
 **La dépendance cloud.** Si l’IA est fournie par un service cloud unique (API OpenAI, par exemple), une panne du fournisseur impacte tous les systèmes qui en dépendent. La défense : architecture de fallback (modèle on-premise de secours, dégradation gracieuse — l’application fonctionne sans l’IA, même de façon réduite), et diversification des fournisseurs quand c’est pertinent.
 
 > **🔵 Fil rouge — Épisode 8**
 > Avant même le déploiement des trois cas d’usage IA officiels, Karim fait réaliser un audit shadow AI chez NovaSanté. Résultat : 85 % des gestionnaires de sinistres utilisent ChatGPT (version gratuite) pour résumer des dossiers de sinistre — y compris des dossiers contenant des données de santé. Trois managers utilisent Claude pour rédiger des notes de synthèse à partir de rapports médicaux. Le service juridique utilise Perplexity pour la recherche jurisprudentielle sur des cas impliquant des assurés nommément cités.
-> 
+>
 > Karim présente les résultats au COMEX avec une analyse de risque : violation RGPD (transfert de données de santé vers les US sans DPA), violation potentielle de l’obligation HDS, et risque de notification à la CNIL si une fuite était avérée. Le COMEX valide immédiatement l’accélération du déploiement de l’assistant RAG interne comme alternative et la rédaction d’une politique d’usage IA.
 
 [^shadow-ai]: Enquête Cybernews, reprise par [TechRadar](https://www.techradar.com/pro/many-workers-are-using-unapproved-ai-tools-at-work-and-sharing-a-lot-of-private-data-they-really-shouldnt), 2025.
 [^shadow-ai-bf]: Enquête BlackFog, reprise par [SecurityWeek](https://www.securityweek.com/the-shadow-ai-surge-study-finds-50-of-workers-use-unapproved-ai-tools/).
+[^gtig16-2]: Google Threat Intelligence Group, [*Agentic Threat Activity Crosses a Significant Threshold*](https://cloud.google.com/blog/topics/threat-intelligence/agentic-threat-activity-crosses-a-significant-threshold), 16 novembre 2026.
 
 -----

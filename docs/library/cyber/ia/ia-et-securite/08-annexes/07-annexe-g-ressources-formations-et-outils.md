@@ -13,40 +13,49 @@ up:
 
 |Organisme|Publication                                                             |Lien / Référence                                                  |
 |---------|------------------------------------------------------------------------|------------------------------------------------------------------|
-|OWASP    |Top 10 for LLM Applications (v2025)                                     |owasp.org/www-project-top-10-for-large-language-model-applications|
-|OWASP    |Top 10 for Agentic Applications for 2026                                |genai.owasp.org                                                   |
-|MITRE    |ATLAS (Adversarial Threat Landscape for AI Systems)                     |atlas.mitre.org                                                   |
-|NIST     |AI Risk Management Framework (AI RMF)                                   |nist.gov/artificial-intelligence                                  |
-|NIST     |AI 100-2 — Adversarial Machine Learning                                 |nist.gov (NIST AI 100-2 E2025)                                    |
-|ANSSI    |Recommandations de sécurité pour un système d’IA générative (avril 2024)|cyber.gouv.fr                                                     |
-|ANSSI-BSI|Recommandations sur les assistants de programmation IA (octobre 2024)   |cyber.gouv.fr                                                     |
-|ANSSI    |Développer la confiance dans l’IA par les risques cyber (février 2025)  |cyber.gouv.fr                                                     |
-|ANSSI    |Synthèse CTI — IA et menaces (CERTFR-2026-CTI-001)                      |cert.ssi.gouv.fr                                                  |
-|CNIL     |Recommandations IA et RGPD (fiches pratiques, juillet 2025)             |cnil.fr                                                           |
-|ENISA    |Artificial Intelligence Cybersecurity Challenges                        |enisa.europa.eu                                                   |
-|NCSC UK  |Guidelines for secure AI system development                             |ncsc.gov.uk                                                       |
+|C4 (ANSSI, COMCYBER, DGA, DGSE, DGSI)|Environnements agentiques offensifs (CERTFR-2026-CTI-011, décembre 2026)|[cert.cyber.gouv.fr](https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-011.pdf)|
+|CERT-FR|Violations de données applicatives, retour d’expérience (CERTFR-2026-CTI-008, octobre 2026)|[cert.cyber.gouv.fr](https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-008.pdf)|
+|CERT-FR|IA générative et attaques informatiques (CERTFR-2026-CTI-001, février 2026)|[cert.cyber.gouv.fr](https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-001/)|
+|CISA|Usage malveillant des *agentic offensive frameworks* (novembre 2026)|[cisa.gov](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks)|
+|NCSC (Royaume-Uni)|Se défendre contre les attaques agentiques (novembre 2026)|[ncsc.gov.uk](https://www.ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks)|
+|Google et Mandiant|*ARTEX and Friends* (octobre 2026)|[cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks)|
+|Unit 42|*Breaking the Agentic Attack Lifecycle* (décembre 2026)|[unit42.paloaltonetworks.com](https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/)|
+|OWASP|Top 10 for LLM Applications 2026|[github.com](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final)|
+|OWASP|Top 10 for Agentic Applications|[genai.owasp.org](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)|
+|MITRE|ATLAS (version 2026.12)|[atlas.mitre.org](https://atlas.mitre.org/)|
+|NIST, NSA, CISA|Incidents d’agents en entraînement et évaluation (octobre 2026)|[nist.gov](https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training)|
+|NIST|AI RMF et AI 100-2 E2025 (attaques contre l’IA)|[csrc.nist.gov](https://csrc.nist.gov/pubs/ai/100/2/e2025/final)|
+|ANSSI|Sécurité d’un système d’IA générative (avril 2024)|[messervices.cyber.gouv.fr](https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-pour-un-systeme-dia-generative)|
+|ANSSI et BSI|Assistants de programmation (octobre 2024)|cyber.gouv.fr|
+|ANSSI|Développer la confiance dans l’IA par les risques cyber (février 2025)|cyber.gouv.fr|
+|CNIL|Recommandations IA et RGPD (juillet 2025)|[cnil.fr](https://www.cnil.fr/fr/developpement-des-systemes-dia-les-recommandations-de-la-cnil-pour-respecter-le-rgpd)|
+|NCSC (Royaume-Uni) et partenaires|Guidelines for secure AI system development (2023)|ncsc.gov.uk|
 
 ## Outils de sécurité IA
 
 |Outil                   |Type                         |Usage                                   |Licence    |
 |------------------------|-----------------------------|----------------------------------------|-----------|
-|Garak (NVIDIA)          |Scanner de vulnérabilités LLM|Red teaming automatisé                  |Open source|
-|Promptfoo               |Framework d’évaluation       |Tests systématiques des prompts/réponses|Open source|
+|Garak (NVIDIA)          |Scanner de vulnérabilités LLM|Dépistage automatisé                  |Open source|
+|PyRIT (Microsoft)       |Red teaming                  |Attaques en plusieurs tours, notation   |Open source|
+|Promptfoo               |Framework d’évaluation       |Tests systématiques des prompts/réponses|Open source (rachat par OpenAI annoncé)|
 |LLM Guard               |Guardrails                   |Filtrage entrées/sorties                |Open source|
 |NeMo Guardrails (NVIDIA)|Guardrails                   |Framework de rails conversationnels     |Open source|
 |Guardrails AI           |Validation de sorties        |Validation structurée des outputs LLM   |Open source|
-|Protect AI              |Plateforme                   |Sécurité ML/IA complète                 |Commercial |
+|Prisma AIRS (Palo Alto Networks, ex-Protect AI)|Plateforme|Sécurité des modèles et des agents|Commercial |
 |Nightfall               |DLP IA                       |Détection PII/secrets dans les flux IA  |Commercial |
-|Rebuff                  |Détection injection          |Détection de prompt injection           |Open source|
+|Rebuff                  |Détection injection          |Projet archivé, à ne plus déployer      |Open source|
 
 ## Formations et certifications
 
 |Formation                                                |Organisme|Contenu                                                             |
 |---------------------------------------------------------|---------|--------------------------------------------------------------------|
 |SEC595 — Applied Data Science and AI/ML for Cybersecurity|SANS     |ML/IA appliqués à la cybersécurité — détection, analyse, red teaming|
-|AI Security Fundamentals                                 |OWASP    |Sécurité des applications LLM                                       |
-|Gandalf CTF                                              |Lakera   |CTF spécialisé prompt injection (entraînement pratique)             |
-|HackAPrompt                                              |AICrowd  |Compétition de red teaming IA                                       |
+|SecAI+                                                   |CompTIA  |Sécuriser et utiliser l’IA, niveau généraliste                      |
+|AAISM                                                    |ISACA    |Management de la sécurité de l’IA                                   |
+|AIGP                                                     |IAPP     |Gouvernance de l’IA                                                 |
+|ISO/IEC 42001 Lead Implementer / Auditor                 |Organismes agréés|Système de management de l’IA                              |
+|Gandalf CTF                                              |Lakera (Check Point)|CTF spécialisé prompt injection (entraînement pratique)             |
+|HackAPrompt                                              |HackAPrompt|Compétition de red teaming IA                                       |
 
 ## Communautés et veille
 
@@ -60,8 +69,10 @@ up:
 |ArXiv — cs.CR + cs.AI              |Publications de recherche                 |
 |AI Incident Database               |Base de cas d’incidents IA documentés     |
 
+**Sur ce site** : les analyses [Google : ARTEX et les cadres offensifs agentiques](https://disruptive-intelligence.github.io/analyses/google-artex-et-les-cadres-offensifs-agentiques-quand-l-intrusion-passe-a-la-vitesse-machine/) et [FBI : ARTEX, l’outil de pentest autonome devenu arme d’intrusion](https://disruptive-intelligence.github.io/analyses/fbi-artex-l-outil-de-pentest-autonome-devenu-arme-d-intrusion-a-la-vitesse-machine/) complètent le ch. 16.
+
 -----
 
-*Les exemples reflètent les usages de l’IA en entreprise à la mi-2026. Vérifiez les évolutions des outils, des textes réglementaires et des techniques avant de réutiliser les recommandations.*
+*Les exemples reflètent les usages de l’IA en entreprise en décembre 2026. Vérifiez les évolutions des outils, des textes réglementaires et des techniques avant de réutiliser les recommandations.*
 
-*Les sources principales incluent les publications ANSSI (recommandations IA générative 2024, synthèse CTI 2026, étude IA pour le SOC 2026, guide ANSSI-BSI assistants de code 2024), les recommandations CNIL (fiches pratiques IA et RGPD 2025), le NIST AI 100-2 (Adversarial Machine Learning, édition 2025), l’OWASP Top 10 for LLM, MITRE ATLAS, et l’ENISA (AI Cybersecurity Challenges).*
+*Les sources principales incluent les publications ANSSI (recommandations IA générative 2024, synthèse CTI 2026, étude IA pour le SOC 2026, guide ANSSI-BSI assistants de code 2024), les recommandations CNIL (fiches pratiques IA et RGPD 2025), le NIST AI 100-2 (Adversarial Machine Learning, édition 2025), l’OWASP Top 10 for LLM (édition 2026), MITRE ATLAS (version 2026.12), la note du C4 du 21 décembre 2026, et les alertes et rapports de la CISA, du NCSC, du Centre canadien pour la cybersécurité, de Google, d’Unit 42 et de Kaspersky sur les environnements agentiques offensifs.*

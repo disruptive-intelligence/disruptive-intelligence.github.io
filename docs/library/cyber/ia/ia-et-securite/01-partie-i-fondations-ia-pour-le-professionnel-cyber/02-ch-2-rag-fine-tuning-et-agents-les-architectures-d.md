@@ -15,7 +15,13 @@ Le RAG est l’architecture dominante pour déployer un LLM en entreprise avec d
 
 Le flux complet d’un système RAG se décompose comme suit. L’utilisateur pose une question. Cette question est convertie en vecteur numérique (embedding) par un modèle d’embedding. Ce vecteur est comparé aux vecteurs des documents de la base documentaire, pré-calculés et stockés dans une base vectorielle. Les documents les plus similaires (les « chunks » les plus proches dans l’espace vectoriel) sont récupérés. Ces documents sont injectés dans le prompt, avec la question de l’utilisateur et les instructions système. Le LLM génère une réponse basée sur ces documents contextuels.
 
-Ce mécanisme résout plusieurs problèmes : le modèle peut répondre sur des données qu’il n’a jamais vues à l’entraînement, les données restent à jour sans ré-entraînement, et on peut tracer quelles sources ont été utilisées pour chaque réponse (citabilité). Mais il introduit aussi des surfaces d’attaque spécifiques : les documents injectés dans le contexte sont un vecteur d’injection indirecte (un document malveillant dans la base peut détourner le comportement du modèle), la base vectorielle est un composant critique souvent mal sécurisé, et l’absence de RBAC vectoriel peut provoquer des fuites de données transversales (voir Ch.6 et Ch.13).
+**Ce que le RAG apporte** : le modèle répond sur des données qu’il n’a jamais vues, elles restent à jour sans réentraînement, et chaque réponse peut citer ses sources.
+
+**Ce qu’il ajoute comme surface d’attaque** :
+
+- les documents placés dans le contexte peuvent contenir une injection indirecte ;
+- la base vectorielle est un composant critique, souvent mal protégé ;
+- sans contrôle des droits dans la recherche, des données passent d’une population à l’autre (ch. 6 et 13).
 
 **L’embedding** est la transformation d’un texte en vecteur numérique de dimension fixe (typiquement 384 à 1536 dimensions) qui capture sa signification sémantique. Deux textes sémantiquement proches auront des vecteurs proches dans l’espace vectoriel. C’est le cœur du retrieval dans le RAG. Le choix du modèle d’embedding a un impact direct sur la qualité du retrieval — et donc sur la qualité (et la sécurité) des réponses. Un modèle d’embedding inadapté au domaine peut rater des documents pertinents ou en remonter d’inadéquats.
 
@@ -29,7 +35,7 @@ Le fine-tuning consiste à reprendre un modèle pré-entraîné et à poursuivre
 
 Le fine-tuning est plus risqué que le RAG du point de vue de la sécurité des données. Les données d’entraînement sont intégrées dans les poids du modèle — elles deviennent littéralement partie du modèle. Cela crée un risque de mémorisation : le modèle fine-tuné peut régurgiter des fragments de ses données d’entraînement, y compris des données personnelles ou confidentielles. Contrairement à un document dans une base RAG (qu’on peut supprimer), une donnée mémorisée dans les poids d’un modèle ne peut pas être chirurgicalement retirée — il faut ré-entraîner le modèle. Le « machine unlearning » (désapprentissage) fait l’objet de recherches actives mais n’est pas encore fiable en production.
 
-Le fine-tuning a aussi un coût significatif (compute GPU, curation de données, validation) et introduit un risque de dégradation : un fine-tuning mal calibré peut détériorer les capacités générales du modèle ou affaiblir ses guardrails de sécurité. Des chercheurs ont démontré qu’un fine-tuning avec aussi peu que 100 exemples soigneusement choisis pouvait neutraliser l’alignement de sécurité d’un LLM.
+Le fine-tuning a aussi un coût significatif (compute GPU, curation de données, validation) et introduit un risque de dégradation : un fine-tuning mal calibré peut détériorer les capacités générales du modèle ou affaiblir ses guardrails de sécurité. Dix exemples malveillants bien choisis ont suffi à neutraliser les garde-fous de GPT-3.5 Turbo, pour moins de 0,20 dollar ; un fine-tuning sur des données anodines peut aussi les affaiblir.[^qi] Après tout fine-tuning, les tests de sécurité sont donc à refaire.
 
 Les variantes efficientes comme LoRA (Low-Rank Adaptation) et QLoRA réduisent le coût en ne modifiant qu’un petit nombre de paramètres, mais ne changent pas fondamentalement le profil de risque en termes de mémorisation et de sécurité.
 
@@ -39,33 +45,76 @@ Un agent IA est un système où le LLM ne se contente pas de générer du texte 
 
 L’architecture typique d’un agent comprend un LLM comme « cerveau » qui reçoit une tâche, décompose cette tâche en étapes, sélectionne les outils appropriés pour chaque étape, exécute les outils, observe les résultats, et décide s’il faut itérer ou répondre. Les outils peuvent être des API, des requêtes de base de données, des commandes système, des appels à d’autres services — tout ce qu’on peut interfacer.
 
+**Modèle, harnais, agent.** Ces trois mots sont souvent confondus :
+
+- **Le modèle** calcule la suite probable. Seul, il n’exécute rien.
+- **Le harnais** (*harness*) est le programme autour du modèle. Il envoie les demandes, exécute les outils, renvoie les résultats, gère la mémoire, les autorisations et l’arrêt.
+- **L’agent** est l’ensemble : modèle, harnais, outils, mémoire et droits.
+- **Conséquence** : la sécurité se joue surtout dans le harnais et dans les droits. Changer de modèle ne corrige pas un agent trop puissant, et bloquer un modèle n’arrête pas un harnais qui sait en changer (ch. 16).
+
+**Un ou plusieurs agents.** Un orchestrateur peut répartir le travail entre des sous-agents qui échangent par messages ou par une mémoire commune. Le travail avance en parallèle, et une donnée piégée lue par l’un peut contaminer les autres.
+
 Le risque fondamental est l’**excessive agency** : un agent manipulé (via prompt injection) ou mal configuré (privilèges excessifs) peut causer des dommages réels sur le SI. Un agent avec accès à l’Active Directory qui reçoit une instruction de reset de mot de passe via une injection cachée dans un ticket de support peut compromettre un compte admin. Un agent avec accès à un système de paiement peut initier des virements. La surface d’attaque n’est plus limitée à la génération de texte — elle inclut toutes les actions que l’agent peut effectuer.
 
-Le **Model Context Protocol (MCP)**, standardisé par Anthropic[^mcp] et adopté de façon croissante par l’écosystème, formalise la connexion entre les LLMs et les outils/données externes. Chaque serveur MCP expose des « outils » (fonctions) et des « ressources » (données) que le LLM peut utiliser. Du point de vue sécurité, chaque serveur MCP est une surface d’attaque distincte avec ses propres permissions, ses propres vulnérabilités, et ses propres vecteurs d’injection. Un serveur MCP compromis ou malveillant peut injecter des données falsifiées dans le contexte du LLM, exfiltrer des informations via les paramètres d’appel, ou exécuter des actions non autorisées. L’ANSSI et des travaux de recherche (notamment Elastic Security Labs en septembre 2025[^elastic-mcp]) ont identifié les agents MCP comme un vecteur d’attaque émergent majeur.
+Le **Model Context Protocol (MCP)**, publié par Anthropic en novembre 2024[^mcp], est devenu le standard de connexion entre modèles et outils. Depuis le 9 décembre 2025, il est géré par l’Agentic AI Foundation, sous l’égide de la Linux Foundation.[^aaif]
+
+- **Principe** : chaque serveur MCP expose des outils (fonctions) et des ressources (données) que le modèle peut utiliser.
+- **Risque** : chaque serveur est une surface d’attaque distincte, avec ses droits, ses failles et ses textes injectés dans le contexte. Un serveur malveillant peut falsifier des données, récupérer des informations par les paramètres d’appel ou déclencher des actions.[^elastic-mcp]
+- **Évolution** : la version du protocole datée du 28 juillet 2026 supprime la session côté serveur et précise l’autorisation OAuth (validation de l’émetteur, métadonnées de la ressource protégée).[^mcp-spec] Un serveur ancien reste à migrer.
+- Les failles réelles et les parades sont au ch. 9 (9.4).
 
 ## 2.4 Le serving : infrastructure d’inférence
 
-Le serving désigne l’infrastructure qui expose le modèle via une API d’inférence. Les solutions courantes en auto-hébergement sont Ollama (simple, orienté développement et small-scale), vLLM (haute performance, batching optimisé, utilisé en production), et TGI (Text Generation Inference de Hugging Face). En cloud, les APIs des fournisseurs (OpenAI, Anthropic, Google, Mistral) fournissent le serving.
+Le serving désigne l’infrastructure qui expose le modèle via une API d’inférence.
+
+- **Ollama** : simple, pour le développement et les petits volumes.
+- **vLLM** et **SGLang** : haute performance, utilisés en production.
+- **llama.cpp** : modèles quantifiés, poste de travail ou petit serveur.
+- **TGI** (*Text Generation Inference*, Hugging Face) : projet en maintenance et dépôt archivé en mars 2026. Hugging Face renvoie vers vLLM, SGLang, llama.cpp ou MLX.[^tgi] Prévoir la migration s’il est encore en place.
+- **API cloud** (OpenAI, Anthropic, Google, Mistral) : le fournisseur gère le serving. Les routeurs et revendeurs d’inférence ajoutent un intermédiaire qui voit passer les requêtes (ch. 8).
 
 Le serving est un composant d’infrastructure classique — il hérite de toutes les vulnérabilités web habituelles (exposition réseau, authentification, TLS, rate limiting) auxquelles s’ajoutent des risques spécifiques : consommation GPU disproportionnée par des prompts complexes (DoS par compute), absence de rate limiting par utilisateur permettant l’extraction de données par interrogation massive, et logs de conversation contenant des données sensibles.
 
-Par défaut, la plupart des serveurs d’inférence auto-hébergés n’ont pas d’authentification activée — Ollama écoute sur le port 11434 sans authentification, vLLM expose son API sans token par défaut. En production, un reverse proxy avec authentification (mTLS, API key, OAuth) est indispensable.
+La plupart des serveurs d’inférence auto-hébergés démarrent sans authentification :
+
+- **Ollama** écoute par défaut sur la boucle locale, port 11434.[^ollama-faq] Il devient accessible à tous dès qu’on élargit l’écoute au réseau, ce que font beaucoup de tutoriels et de conteneurs.
+- **vLLM** expose son API sans jeton tant qu’aucune clé n’est configurée.
+- **Failles déjà vues** : CVE-2024-37032 (Ollama avant 0.1.34, exécution de code) et CVE-2025-62164 (vLLM 0.10.2 à 0.11.0, corruption mémoire par embeddings fournis dans la requête).[^cve-ollama][^cve-vllm]
+- **En production** : reverse proxy avec authentification (mTLS, clé d’API, OAuth), réseau dédié, mises à jour suivies comme pour un serveur web.
+- **Attaquants** : ils cherchent ces services. AWS a vu un faux serveur d’IA attaqué 87 secondes après sa mise en ligne.[^aws-madpot]
 
 ## 2.5 Les frameworks d’orchestration
 
-LangChain et LlamaIndex sont les deux frameworks dominants pour construire des applications LLM (RAG, agents, pipelines). Ils simplifient considérablement le développement mais introduisent une couche de complexité et de dépendances. LangChain en particulier a connu plusieurs vulnérabilités critiques documentées (RCE, path traversal) en raison de son architecture permissive qui exécute du code arbitraire via certains modules.[^langchain] En production sécurisée, chaque module de framework utilisé doit être audité et mis à jour — l’approche « installer LangChain et utiliser tous les modules disponibles » est une exposition majeure (voir Ch.8 sur la supply chain).
+LangChain et LlamaIndex restent très utilisés pour construire des applications LLM (RAG, agents, pipelines). D’autres outils assemblent les agents visuellement (Langflow, n8n) ou servent de passerelle vers plusieurs fournisseurs (LiteLLM). Ils simplifient le développement et ajoutent beaucoup de dépendances. Exemples de failles :
+
+- **LangChain** : exécution de code et accès à des ressources internes en 2023[^langchain] ; CVE-2025-68664 (9,3), injection par sérialisation dans `dumps()` et `dumpd()`, corrigée en 0.3.81 et 1.2.5.[^cve-lc]
+- **Langflow** : CVE-2025-3248 (9,8), exécution de code sans authentification avant la 1.3.0, exploitée.[^cve-langflow]
+- **LiteLLM** : CVE-2026-59822 et CVE-2026-40217 (8,8 chacune), exploitées, corrigées dans les versions récentes.[^cve-litellm][^cve-litellm2]
+- **Règle** : n’installer que les modules utilisés, figer les versions, suivre les alertes et ne jamais exposer l’interface d’administration sur Internet (ch. 8).
 
 > **🔵 Fil rouge — Épisode 2**
 > Karim cartographie les architectures techniques des trois cas d’usage de NovaSanté :
-> 
-> - **Assistant RAG santé** : Mistral 7B (ou Llama 3.1 8B) servi via Ollama sur un serveur on-premise, pgvector pour la base vectorielle, FastAPI pour l’API backend, reverse proxy Nginx avec mTLS. Les documents sources proviennent du SharePoint interne (règlements, jurisprudence, procédures).
+>
+> - **Assistant RAG santé** : modèle ouvert de 7 à 8 milliards de paramètres (Mistral 7B ou Llama 3.1 8B au moment du projet, à remplacer par la génération en cours) servi via Ollama sur un serveur on-premise, pgvector pour la base vectorielle, FastAPI pour l’API backend, reverse proxy Nginx avec mTLS. Les documents sources proviennent du SharePoint interne (règlements, jurisprudence, procédures).
 > - **Module fraude SIEM** : modèle XGBoost pour le scoring de sinistres (ML classique), enrichi par un LLM (via API Mistral on-premise) pour l’analyse textuelle des déclarations écrites suspectes. Intégration avec le SIEM (Splunk) via collecteur.
 > - **Agent help desk** : LLM (Mistral) avec accès à deux outils via MCP — un serveur MCP Active Directory (reset password, lookup user) et un serveur MCP ServiceNow (créer ticket, mettre à jour ticket, consulter FAQ).
-> 
+>
 > Karim note que chaque architecture a une surface d’attaque radicalement différente. L’assistant RAG expose la base documentaire santé. Le module fraude expose le pipeline de scoring. L’agent help desk expose l’AD et le système de ticketing. Trois threat models distincts à construire.
 
 [^mcp]: Anthropic, [présentation du Model Context Protocol](https://www.anthropic.com/news/model-context-protocol), 25 novembre 2024.
 [^elastic-mcp]: Elastic Security Labs, [attaques et défenses des outils MCP](https://www.elastic.co/security-labs/mcp-tools-attack-defense-recommendations), 19 septembre 2025.
 [^langchain]: Unit 42 (Palo Alto Networks), [vulnérabilités de LangChain](https://unit42.paloaltonetworks.com/langchain-vulnerabilities/) : CVE-2023-46229 et CVE-2023-44467.
+[^qi]: X. Qi et al., [*Fine-tuning Aligned Language Models Compromises Safety, Even When Users Do Not Intend To*](https://arxiv.org/abs/2310.03693), 2023.
+[^aaif]: Linux Foundation, [création de l’Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), 9 décembre 2025.
+[^mcp-spec]: Model Context Protocol, [journal des changements de la spécification](https://modelcontextprotocol.io/specification/2026-07-28/changelog), version du 28 juillet 2026.
+[^tgi]: Hugging Face, [dépôt *text-generation-inference*](https://github.com/huggingface/text-generation-inference), mention de maintenance, consulté en décembre 2026.
+[^ollama-faq]: Ollama, [questions fréquentes](https://github.com/ollama/ollama/blob/main/docs/faq.mdx) (adresse d’écoute par défaut), consultées en décembre 2026.
+[^cve-ollama]: CVE.org, [CVE-2024-37032](https://www.cve.org/CVERecord?id=CVE-2024-37032).
+[^cve-vllm]: CVE.org, [CVE-2025-62164](https://www.cve.org/CVERecord?id=CVE-2025-62164).
+[^aws-madpot]: Relevés d’AWS présentés le 3 décembre 2026, rapportés par [Clubic](https://www.clubic.com/actualite-642679-un-agent-ia-a-tente-de-pirater-un-faux-serveur-d-aws-en-moins-de-13-minutes-presque-sans-aide-humaine.html).
+[^cve-lc]: CVE.org, [CVE-2025-68664](https://www.cve.org/CVERecord?id=CVE-2025-68664).
+[^cve-langflow]: CVE.org, [CVE-2025-3248](https://www.cve.org/CVERecord?id=CVE-2025-3248).
+[^cve-litellm]: CVE.org, [CVE-2026-59822](https://www.cve.org/CVERecord?id=CVE-2026-59822).
+[^cve-litellm2]: CVE.org, [CVE-2026-40217](https://www.cve.org/CVERecord?id=CVE-2026-40217).
 
 -----
