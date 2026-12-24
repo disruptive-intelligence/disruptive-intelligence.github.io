@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-Au-delà du dark web .onion, la **veille des data leaks publiques** est un aspect essentiel de la pratique défensive. Plusieurs services indexent les breaches publics et permettent à une organisation de vérifier son exposition. Ce chapitre couvre les outils, méthodes, et limites — strictement défensifs.
+Au-delà du dark web .onion, la **veille des data leaks publiques** est un aspect essentiel de la pratique défensive. Plusieurs services indexent les fuites publiques et permettent à une organisation de vérifier son exposition. Ce chapitre couvre les outils, méthodes, et limites — strictement défensifs.
 
 ## 48.1 Comprendre les bases de leaks publiques
 
@@ -17,19 +17,21 @@ Au-delà du dark web .onion, la **veille des data leaks publiques** est un aspec
 
 Caractéristiques :
 
-- ~13 milliards de comptes indexés (cumul historique).
-- ~700+ breaches répertoriés.
+- **18,1 milliards** de comptes, **1 064** fuites (24 décembre 2026). Un compte n'est pas une personne : la même adresse compte autant de fois qu'elle a fui.
+- Les fuites « sensibles » (sites de rencontre, par exemple) ne s'affichent qu'au **titulaire vérifié** de l'adresse.
 - Recherche email simple : entre l'email, voit les breaches où il apparaît.
-- Recherche password (« Pwned Passwords ») : vérifier si un mot de passe spécifique apparaît dans un breach.
-- **Domain search** : pour propriétaires de domaines vérifiés, voir tous les emails du domaine compromis.
+- Recherche password (« Pwned Passwords ») : vérifier si un mot de passe figure dans une fuite. À brancher sur la création des mots de passe (Active Directory, application).
+- **Domain search** : pour propriétaires de domaines vérifiés, voir toutes les adresses exposées. Gratuit jusqu'à 10 adresses exposées, payant au-delà ; les **stealer logs** sont réservés à l'offre Pro[^hibp-offres-3].
 
-**DeHashed** — dehashed.com. Plateforme commerciale qui va plus loin que HIBP — indexe données complètes (pas seulement emails), permet recherches par username, IP, téléphone, nom, etc. Inclut breaches qu'HIBP ne couvre pas. Coût : ~5-15 USD/mois individuel, plus pour entreprises.
+**DeHashed** — dehashed.com. Plateforme commerciale qui va plus loin que HIBP — vend l'accès aux **données elles-mêmes** : pseudonymes, IP, téléphones, parfois mots de passe.
 
 **LeakCheck.io** — leakcheck.io. Concurrent DeHashed, accès commercial.
 
 **Snusbase** — snusbase.com. Autre alternative payante.
 
 **IntelX** — intelx.io. Plateforme plus large : leaks, .onion archives, pastebin, deep web. Tier gratuit limité.
+
+**Différence de nature** : HIBP dit *si* une adresse a fui, sans montrer le contenu. Les autres montrent, contre paiement, des données volées, dont l'origine et le consentement sont inexistants. Avant tout abonnement : avis du juriste et du délégué à la protection des données, usage limité à son propre périmètre.
 
 **Limite importante** : ces services ne donnent pas une vision **exhaustive** de l'exposition réelle. Ils donnent une vision partielle, utile pour prioriser des actions défensives, mais ils ne remplacent ni une investigation complète ni un programme CTI structuré. Faux négatifs possibles : votre exposition réelle peut être plus large que ce qui apparaît.
 
@@ -50,8 +52,9 @@ Avant les walkthroughs avancés, cadrer le périmètre.
 **Cadre juridique français/européen** :
 
 - **RGPD** : traitement de données personnelles encadré, même si données déjà publiquement exposées.
-- **Code pénal article 226-18** : traitement de données à caractère personnel par moyens frauduleux.
+- **Code pénal article 226-18** : collecte de données personnelles par un moyen frauduleux, déloyal ou illicite (5 ans, 300 000 €).
 - **Articles 226-1 et suivants** : atteinte à la vie privée.
+- **Articles 323-3 et 321-1** : détention de données extraites frauduleusement, recel (Ch.22).
 
 Un analyste qui dériverait dans des usages offensifs (recherche sur tiers sans mandat, préparation cred stuffing, doxing) s'expose à sanctions disciplinaires, civiles, et pénales. Le cadre **professionnel défensif** est strict.
 
@@ -65,9 +68,10 @@ Un analyste qui dériverait dans des usages offensifs (recherche sur tiers sans 
 
 **Interprétation** :
 
-- Plusieurs breaches : statistique pour utilisateur internet actif (LinkedIn 2012, Adobe 2013, Collection #1 2019).
-- Breaches récents : préoccupant — réinitialiser mot de passe sur services concernés, activer MFA.
-- Breach mentionnant « passwords cracked » : votre mot de passe a été exposé en clair → ne plus le réutiliser, MFA prioritaire.
+- Plusieurs breaches : banal pour un utilisateur actif (LinkedIn 2012, Adobe 2013, Collection #1 2019).
+- Fuite récente : réinitialiser mot de passe sur services concernés, activer MFA.
+- Mention « Passwords » : lire la description. Un mot de passe bien haché n'est pas perdu d'office, mais il faut le changer partout où il servait.
+- Mention **« Stealer Logs »** : ce n'est pas un site qui a fui, c'est **un appareil** qui a été infecté. Changer un mot de passe depuis ce poste ne sert à rien : le nettoyer ou le réinstaller d'abord, puis fermer toutes les sessions ouvertes.
 
 L'objectif n'est pas de paniquer à chaque apparition d'un email dans un breach ancien. L'objectif est de **vérifier les réutilisations de mots de passe**, **activer le MFA** et **comprendre quels comptes restent exposés**.
 
@@ -84,11 +88,11 @@ Pour les propriétaires de domaines vérifiés, HIBP expose tous les emails comp
 1. Aller sur haveibeenpwned.com/DomainSearch.
 2. Entrer le domaine (ex : `vectris-aerospace.eu`).
 3. HIBP demande de prouver la propriété — plusieurs méthodes :
-    - Email à un compte privilégié du domaine (postmaster@, security@, etc.).
+    - Courriel à une adresse standard du domaine (security@, webmaster@…).
     - DNS TXT record.
     - Meta tag sur le site web.
     - Upload d'un fichier sur le site web.
-4. Une fois vérifié, accès aux résultats.
+4. Une fois vérifié, accès aux résultats, selon l'offre souscrite.
 
 **Résultats** : liste de tous les emails du domaine apparaissant dans des breaches, breaches concernés, dates, statistiques.
 
@@ -103,24 +107,23 @@ Pour les propriétaires de domaines vérifiés, HIBP expose tous les emails comp
 
 - **Reset mots de passe** des emails concernés (en supposant le mot de passe utilisé sur le service breach a été ou pourrait être réutilisé en interne).
 - **Vérifier réutilisation** : si l'email pro a été compromis dans LinkedIn 2012 avec un mot de passe, ce mot de passe est-il toujours utilisé en interne ?
-- **MFA partout** : breach + réutilisation = compromission ; MFA résistant phishing protège.
+- **Double authentification résistante au phishing** : une fuite plus une réutilisation suffisent à entrer sans elle.
 - **Sensibilisation** : informer les employés concernés, les inviter à vérifier leurs propres comptes personnels.
 
 ## 48.5 Recherche granulaire avec DeHashed / LeakCheck
 
-Pour aller au-delà de HIBP (qui ne donne que les breaches concernés, pas les données), les plateformes commerciales permettent recherches granulaires.
+Ces plateformes permettent d'aller plus loin que HIBP. **Préalable** : accord écrit du juriste (§48.2). La plupart des besoins défensifs sont couverts sans elles, par HIBP Pro ou une plateforme CTI qui **masque** les mots de passe.
 
-**DeHashed walkthrough** :
+**Ce que propose DeHashed** :
 
-1. Compte créé sur dehashed.com (vérification email).
-2. Souscription mensuel ($5-15 selon tier).
-3. Interface de recherche : champs email, username, IP, téléphone, nom, hash, password (pour reverse lookup d'un mot de passe vers comptes l'ayant utilisé).
+1. Compte et abonnement ou crédits.
+2. Interface de recherche : champs email, username, IP, téléphone, nom, hash, mot de passe.
 
 **Recherches utiles pour défense** :
 
-- **Email professionnel** : voir non seulement les breaches mais le contenu (mot de passe en clair, hash, infos additionnelles).
+- **Email professionnel** : savoir **quel type** de mot de passe a fui, pour décider d'un changement. Ne **jamais** l'essayer sur un compte.
 - **Username** : vérifier si un username utilisé en pro apparaît ailleurs (réutilisation = pivot pour attaquants).
-- **IP de l'organisation** : breaches de fournisseurs SaaS contenant log entries depuis IPs Vectris peuvent indiquer compromission de partenaire.
+- **IP de l'organisation** : sa présence dans les journaux fuités d'un prestataire signale un partenaire touché.
 
 Une recherche granulaire sur des personnes identifiables doit être limitée au **périmètre autorisé**. Même si l'outil permet techniquement de chercher n'importe qui, l'analyste ne doit rechercher que les identités, domaines ou actifs couverts par sa mission.
 
@@ -132,8 +135,8 @@ Une recherche granulaire sur des personnes identifiables doit être limitée au 
 
 **Outils de veille active** :
 
-- **HIBP** alerts automatiques (gratuit, par email).
-- **DeHashed** monitoring (commercial).
+- **HIBP** alertes automatiques par courriel (gratuites pour une adresse).
+- **Alertes stealer** : Hudson Rock propose une vérification gratuite et limitée par domaine.
 - **Plateformes CTI** intégrées (SOCRadar, Flare, Recorded Future) — incluent monitoring data leak avec attribution sectorielle.
 
 **Pour une organisation** : combinaison recommandée :
@@ -155,8 +158,8 @@ Cas pratique : votre plateforme CTI alerte qu'un email cadre Vectris apparaît d
 
 **Étape 2 — investigation profonde (1-2h)** :
 
-- Recherche complète sur DeHashed/HIBP : autres comptes du cadre exposés ?
-- Vérifier sur Russian Market / autres marchés logs : credentials récents disponibles ?
+- HIBP et plateforme CTI : autres expositions du compte professionnel ? Son adresse **personnelle** ne se cherche qu'avec son accord.
+- Alertes du fournisseur sur les marchés de logs : identifiants ou cookies récents ?
 - Vérifier le poste du cadre : signe de compromission via stealer ?
 - Vérifier les services associés au compte breach : mot de passe réutilisé en interne ?
 
@@ -166,15 +169,15 @@ Cas pratique : votre plateforme CTI alerte qu'un email cadre Vectris apparaît d
 |---|---|---|
 | Email pro dans breach ancien sans mot de passe clair | Faible | Information utilisateur, vérification MFA |
 | Email pro + mot de passe en clair | Élevée | Reset, révocation sessions, contrôle réutilisation |
-| Log infostealer récent | **Critique** | Isolation poste, reset global, révocation tokens, hunting |
+| Log infostealer récent | **Critique** | Isoler le poste, **révoquer sessions et jetons**, changer les mots de passe depuis un poste sain, rechercher l'usage des accès |
 | Accès VPN/RDP vendu par IAB | **Critique** | IR immédiat, vérification logs, notification RSSI/autorités |
 | Dump entreprise annoncé | **Critique** | Cellule de crise, authentification, juridique, communication |
 
 **Étapes complémentaires** (selon criticité) :
 
-- **Communication** : si impact business significatif → remontée RSSI puis direction. Si données personnelles compromises → évaluation notification CNIL (RGPD art. 33-34). Si OIV → remontée ANSSI selon procédure.
+- **Communication** : si impact business significatif → remontée RSSI puis direction. Si données personnelles compromises → évaluation notification CNIL (RGPD art. 33-34). Entité régulée → notification à l'ANSSI selon la procédure.
 - **Audit** : poste du cadre, autres cadres du même périmètre (effet de cluster).
-- **Documentation** : CRM CTI, IoC SIEM si pertinents.
+- **Documentation** : base CTI, IoC SIEM si pertinents.
 
 ## 48.8 Valeur des données et priorisation
 
@@ -183,9 +186,9 @@ Pour calibrer la valeur d'un leak observé sur dark web, ordres de grandeur indi
 | Type | Source primaire | Prix dark web (indicatif) | Valeur défensive |
 |---|---|---|---|
 | Combo lists générales | Breaches mass-cumulés | 5-50 USD pour millions | Vérifier reuse via HIBP |
-| Logs infostealer corporate | Russian Market | 50-500 USD/log | **Critique** — accès direct possible |
-| Fullz US | BriansClub | 10-70 USD/identité | Prévention fraude |
-| Dossier médical US | Marchés santé | 50-250 USD | Compliance HIPAA, fraude assurance |
+| Logs infostealer corporate | Russian Market | 5-50 USD par log, davantage pour un accès d'entreprise | **Critique** — accès direct possible |
+| Fullz US | Boutiques de fraude | 20-100 USD par identité | Prévention fraude |
+| Dossier médical US | Marchés santé | 250-310 USD (affiché, 2026) | Compliance HIPAA, fraude assurance |
 | Base données enterprise | Forums/IndustrialLeaks | 500-100 000 USD+ | Selon sensibilité |
 | Données R&D / IP | Niche | 1 000-100 000 USD+ | Compliance export, IP protection |
 
@@ -207,8 +210,8 @@ Un analyste qui manipule des leak data — même publiquement disponibles — op
 
 **Cas litigieux** :
 
-- Découverte d'un breach non publiquement annoncé : qu'en faire ? Notification responsible disclosure à la victime, signalement éventuel CNIL/ANSSI, pas de publication unilatérale.
-- Données contenant CSAM : **arrêt immédiat**, non-conservation, signalement Pharos / autorités compétentes.
+- Découverte d'un breach non publiquement annoncé : qu'en faire ? Prévenir la victime (contact sécurité, `security.txt`) ou passer par le CERT-FR. Décrire ce qui a été vu, sans joindre de données. Pas de publication unilatérale.
+- Contenu pédocriminel : **arrêt immédiat**, aucune copie, signalement à PHAROS.
 - Données politiquement sensibles : neutralité analytique, pas d'exploitation idéologique.
 
 Le cadre professionnel impose une discipline éthique que l'analyste maintient au-delà des règles strictes — c'est ce qui le distingue des acteurs malveillants partageant les mêmes accès techniques.
@@ -222,8 +225,8 @@ Le cadre professionnel impose une discipline éthique que l'analyste maintient a
 
 **Outils complémentaires commerciaux (selon budget)** :
 
-- DeHashed / LeakCheck : recherches granulaires.
-- IntelX : leaks plus larges incluant .onion archives.
+- HIBP Pro : stealer logs sur ses domaines.
+- DeHashed, IntelX : seulement après avis juridique.
 - Plateforme CTI complète (Recorded Future, Flare, SOCRadar) : monitoring continu sectoriel.
 
 **Procédures à formaliser** :
@@ -234,5 +237,7 @@ Le cadre professionnel impose une discipline éthique que l'analyste maintient a
 - Coordination IR + CTI + communication + juridique.
 
 Pour beaucoup d'organisations, **la surveillance des leaks publics et des logs d'infostealers est le premier niveau réaliste de CTI défensive** : peu coûteux, rapidement déployable, et directement relié à des actions de sécurité concrètes. Pour une organisation moyenne, c'est souvent le **premier programme** de veille à mettre en place — bénéfice/coût excellent.
+
+[^hibp-offres-3]: Have I Been Pwned, [offres](https://haveibeenpwned.com/Subscription), consulté le 24 décembre 2026.
 
 ---

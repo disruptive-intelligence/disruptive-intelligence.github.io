@@ -19,11 +19,11 @@ Synthèse des modèles économiques observés sur le dark web. Ce chapitre artic
 
 **Volumes** : dizaines à centaines de transactions par mois.
 
-**Revenus annuels** : 50 k - 500 k USD typiquement, jusqu'à quelques millions pour les meilleurs.
+**Revenus annuels** : mal connus. Les dossiers judiciaires, qui montrent surtout les plus gros, vont de quelques dizaines de milliers à plusieurs millions de dollars.
 
 **Risques** : identification via patterns (timing, OPSEC faible), erreurs opérationnelles (réutilisation pseudonyme, leaks personnels), dispute avec un gros acheteur qui dox.
 
-**Exemples publics** : les vendeurs condamnés sont légion dans la presse judiciaire US, UK, DE. Exemples emblématiques : « Xanax King » condamné pour vente de faux Xanax sur AlphaBay (2017-2019) ; multiples dealers saisis lors d'operations police.
+**Exemples publics** : les vendeurs condamnés sont nombreux aux États-Unis, au Royaume-Uni et en Allemagne. Les données d'un marché saisi servent des années : TorNado a conduit à 354 arrestations de vendeurs et d'acheteurs en 2026[^tor-nado-2].
 
 ## 21.2 Le modèle de l'opérateur de plateforme
 
@@ -35,7 +35,7 @@ Synthèse des modèles économiques observés sur le dark web. Ce chapitre artic
 
 **Risques** : saisie (multiple précédents), exit scam devenant la sortie rationnelle, conflits internes, DDoS concurrents.
 
-**Exemples** : Ulbricht (Silk Road), Cazes (AlphaBay), Khoroshev (LockBit). Plus récemment : Baphomet (BreachForums multiple).
+**Exemples** : Ulbricht (Silk Road), Cazes (AlphaBay), Rui-Siang Lin (Incognito), Conor Fitzpatrick (BreachForums).
 
 ## 21.3 Le modèle RaaS
 
@@ -43,11 +43,11 @@ Synthèse des modèles économiques observés sur le dark web. Ce chapitre artic
 
 **Produit** : ransomware + infrastructure + service aux affiliés.
 
-**Revenus** : 20-30% des paiements de rançon perçus par les affiliés. Dizaines de millions USD/an pour les groupes dominants.
+**Revenus** : 10 à 20 % des rançons sur les programmes récents, davantage sur les plus anciens.
 
-**Exemples** : LockBit (estimations 500 M+ USD cumulés 2020-2024 avant Cronos), Conti (estimé ~180 M USD dans la leak 2022), ALPHV (~22 M USD Change Healthcare avant disparition), Black Basta (estimations 100 M+ USD).
+**Exemples**, chiffres à ne pas additionner (périodes et méthodes différentes) : LockBit, au moins 500 M USD de rançons selon l'acte d'accusation américain ; Black Basta, au moins 107 M USD selon Elliptic (2023) ; ALPHV, plus de 300 M USD selon le FBI (2023), avant les 22 M USD de Change Healthcare.
 
-**Risques** : saisies d'infrastructure, inculpations nominales (LockBitSupp), conflits d'affiliés, érosion post-disruption (LockBit qui peine à rebondir).
+**Risques** : saisies d'infrastructure, inculpations nominales (LockBitSupp), conflits d'affiliés, érosion après une saisie (LockBit), **fuite des échanges internes** (Conti, Black Basta).
 
 ## 21.4 Le modèle de l'IAB
 
@@ -55,9 +55,9 @@ Synthèse des modèles économiques observés sur le dark web. Ce chapitre artic
 
 **Produit** : accès préqualifiés.
 
-**Volumes** : 10-50 accès vendus par an.
+**Volumes** : de quelques accès à plusieurs dizaines par an.
 
-**Revenus** : 500-50 000 USD par accès, selon qualité. Revenus annuels typiques 200 k - 2 M USD.
+**Revenus** : quelques centaines de dollars en médiane par accès, beaucoup plus pour une grande cible (§14.2). Certains préfèrent un pourcentage de la rançon.
 
 **Risques** : identification via l'accès lui-même (si l'acheteur est infiltré, les comms peuvent remonter à l'IAB), erreurs d'OPSEC dans la compromission initiale.
 
@@ -67,9 +67,9 @@ Synthèse des modèles économiques observés sur le dark web. Ce chapitre artic
 
 **Produit** : service récurrent avec abonnement.
 
-**Revenus** : abonnements (50-1 000 USD/mois par utilisateur), jusqu'à dizaines de milliers d'utilisateurs pour les plus grands. Revenus annuels de 100 k à 10 M USD selon scale.
+**Revenus** : abonnements (de quelques dizaines à plus d'un millier de dollars par mois).
 
-**Exemples** : Lumma Stealer (estimation sur plusieurs milliers d'abonnés × 250 USD/mois), LabHost avant démantèlement.
+**Exemples** : Lumma (abonnement à partir de 250 USD par mois avant son déclin), LabHost avant démantèlement (environ 10 000 utilisateurs dans le monde selon Europol).
 
 **Risques** : saisies (LabHost démantelé avril 2024), inculpations d'opérateurs.
 
@@ -79,9 +79,9 @@ Synthèse des modèles économiques observés sur le dark web. Ce chapitre artic
 
 **Produit** : conversion crypto → fiat utilisable.
 
-**Revenus** : commissions 10-30% du montant blanchi. Volumes considérables possible — plusieurs entités (Suex, Bitzlato, Garantex historiquement, Chipmixer) ont traité des milliards USD avant saisie/sanction.
+**Revenus** : commission selon le risque, le volume et la vitesse. Garantex et ChipMixer ont traité des milliards de dollars avant leur chute ; les réseaux sinophones, 16,1 milliards en 2025[^cmln-2].
 
-**Risques** : sanctions OFAC (Suex, Bitzlato, Garantex sanctionnés), saisies (Chipmixer mars 2023, Samourai avril 2024), inculpations (Larry Harmon condamné pour Helix, Alexey Pertsev pour Tornado Cash).
+**Risques** : sanctions OFAC (Suex, Garantex, Grinex), saisies (Chipmixer mars 2023, Samourai avril 2024), inculpations (Larry Harmon condamné pour Helix, Alexey Pertsev pour Tornado Cash).
 
 ## 21.7 Le modèle de l'hébergeur bulletproof
 
@@ -89,9 +89,9 @@ Synthèse des modèles économiques observés sur le dark web. Ce chapitre artic
 
 **Produit** : hosting résistant.
 
-**Revenus** : abonnements de hosting premium. Centaines à milliers de clients, 500-10 000 USD/mois chacun.
+**Revenus** : abonnements de hosting premium. Tarif plusieurs fois supérieur à celui d'un hébergeur ordinaire.
 
-**Risques** : saisies (Cyberbunker 2019, multiples avant), pression upstream (de-peering, blocages).
+**Risques** : saisies (Cyberbunker 2019, multiples avant), sanctions financières (Aeza, Media Land), pression des opérateurs de transit.
 
 ## 21.8 La convergence des modèles
 
@@ -103,12 +103,15 @@ Le dark web économique 2025-2026 est mieux décrit comme un **réseau de spéci
 
 Pour l'analyste, cette structure économique suggère plusieurs focus.
 
-**Suivre les flux financiers** : chaque modèle produit des patterns crypto distinctifs. Les IAB reçoivent des paiements moyens, les RaaS reçoivent de très gros paiements épisodiques, les stealer operators reçoivent des flux constants de petits paiements. Chainalysis et équivalents peuvent identifier le modèle économique par profil transactionnel.
+**Suivre les flux financiers** : chaque modèle produit des patterns crypto distinctifs. Les IAB reçoivent des paiements moyens, les RaaS reçoivent de très gros paiements épisodiques, les stealer operators reçoivent des flux constants de petits paiements. Ces profils orientent une hypothèse, ils ne désignent pas un métier à coup sûr.
 
-**Reconstruire les chaînes de valeur** : identifier le modèle économique d'un acteur aide à identifier ses partenaires amont/aval. Un IAB « accès manufacturing EU » est probablement lié à un groupe RaaS anglophone ; un opérateur de stealer logs alimente des IAB multiples.
+**Reconstruire les chaînes de valeur** : identifier le modèle économique d'un acteur aide à identifier ses partenaires amont/aval. Un IAB peut vendre à plusieurs groupes à la fois ; un opérateur de stealer logs alimente des IAB multiples.
 
 **Anticiper les transformations** : les modèles évoluent. Un vendeur individuel peut devenir IAB en montant en gamme, un IAB peut fonder son propre groupe RaaS, un opérateur RaaS peut se retirer en blanchisseur. L'analyste suit ces trajectoires pour anticiper les tendances.
 
 **Calibrer l'attribution** : chaque modèle a ses OPSEC typiques. Un vendeur individuel fait plus d'erreurs personnelles ; un opérateur RaaS opère avec plus de rigueur ; un service provider a des infrastructures plus visibles. L'attribution est plus facile sur certains profils que sur d'autres.
+
+[^tor-nado-2]: BleepingComputer, [354 vendeurs et acheteurs arrêtés](https://www.bleepingcomputer.com/news/security/police-arrest-354-vendors-buyers-in-global-cybercrime-crackdown/), 2026.
+[^cmln-2]: Chainalysis, [les réseaux de blanchiment sinophones](https://www.chainalysis.com/blog/2026-crypto-money-laundering/), 27 janvier 2026.
 
 ---

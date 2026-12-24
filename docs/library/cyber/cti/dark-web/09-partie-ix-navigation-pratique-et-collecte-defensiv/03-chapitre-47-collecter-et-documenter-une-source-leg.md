@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-Au-delà de la simple navigation, l'analyste documente. **Hunchly** est l'outil de référence pour la capture structurée d'investigation web (clearnet et .onion). Ce chapitre montre concrètement son usage sur une source légitime.
+Au-delà de la simple navigation, l'analyste documente. **Hunchly** est l'un des outils les plus utilisés pour la capture structurée d'investigation web. Ce chapitre montre concrètement son usage sur une source légitime.
 
 ## 47.1 Pourquoi documenter une session ?
 
@@ -25,7 +25,7 @@ Sans outil structuré, la capture d'une session de navigation produit :
 
 ## 47.2 Pourquoi Hunchly
 
-Outil commercial développé par Justin Seitz (auteur de Bellingcat, OSINT). Extension Chrome/Firefox + application desktop. Capture **automatiquement** et **systématiquement** chaque page visitée pendant la session.
+Outil commercial créé par Justin Seitz, racheté par Maltego en mai 2025[^hunchly-2]. Extension pour **Chrome et navigateurs dérivés**, avec application locale ou version hébergée. Capture **automatiquement** et **systématiquement** chaque page visitée pendant la session.
 
 **Fonctions clés** :
 
@@ -36,9 +36,9 @@ Outil commercial développé par Justin Seitz (auteur de Bellingcat, OSINT). Ext
 - Cases d'investigation avec organisation.
 - Export rapport structuré.
 
-**Coût** : ~130 USD/an pour licence individuelle, options enterprise.
+**Coût** : 99 € ou 109 USD par an pour la licence individuelle, essai de 30 jours[^hunchly-prix].
 
-**Alternatives gratuites** : OSINT Cloner (open source, moins riche), captures manuelles structurées (chronophage).
+**Alternatives gratuites** : **ArchiveWeb.page** (page rejouable, format WACZ), **SingleFile** (un fichier HTML complet), **Forensic OSINT** (captures avec condensats, Chrome et Firefox)[^foss-osint], captures manuelles.
 
 ## 47.3 Installation et configuration
 
@@ -46,16 +46,14 @@ Outil commercial développé par Justin Seitz (auteur de Bellingcat, OSINT). Ext
 
 **Installation** :
 
-1. Application desktop (Windows, macOS, Linux). Installation classique.
-2. Extension navigateur (Chrome, Firefox/Tor Browser). Activer.
-3. Authentification de l'extension avec compte Hunchly.
+1. Application (Windows, macOS, Linux), ou version hébergée dans le navigateur.
+2. Extension dans **Chrome, Edge ou Brave**.
+3. Authentification avec le compte Hunchly.
 
-**Configuration pour Tor Browser**.
+**Et les sites .onion ?** Il n'y a pas d'extension Hunchly pour Tor Browser, et le Tor Project déconseille d'y ajouter **quoi que ce soit** : l'empreinte change et l'extension peut contourner le réseau. Deux solutions :
 
-- Hunchly fonctionne dans Firefox (Tor Browser est basé sur Firefox ESR).
-- Installer l'extension Firefox dans Tor Browser.
-
-**Note OPSEC** : installer une extension dans Tor Browser modifie le fingerprint du navigateur. Pour les exercices sur sources légitimes, ce risque est acceptable. Pour une investigation sensible (cible paranoïaque, OPSEC critique), l'architecture de collecte doit être validée par l'équipe, et l'outil de capture ne doit pas être improvisé — éventuellement, scripts custom hors Tor Browser pour ne pas modifier le fingerprint.
+- **Sources légitimes** : un profil Chrome dédié, dans une VM, qui passe par le proxy de Tor (port 9150 quand Tor Browser est ouvert). Chrome n'a **aucune** des protections de Tor Browser : l'adresse IP est masquée, l'empreinte ne l'est pas.
+- **Sources sensibles** : rester dans Tor Browser, enregistrer la page et la capture à la main, hacher aussitôt. Moins confortable, bien plus sûr.
 
 **Premier test** :
 
@@ -64,7 +62,7 @@ Outil commercial développé par Justin Seitz (auteur de Bellingcat, OSINT). Ext
 3. Activer la capture (toggle on).
 4. Visiter quelques pages clearnet (n'importe quoi : Wikipedia, un blog).
 5. Observer : Hunchly capture chaque page automatiquement.
-6. Retour à l'application desktop : pages capturées listées avec horodatages, screenshots.
+6. Retour à l'application : pages capturées listées avec horodatages, screenshots.
 
 ## 47.4 Walkthrough : documenter SecureDrop NYT
 
@@ -72,10 +70,8 @@ Cas pratique : documenter le déploiement SecureDrop du New York Times pour une 
 
 **Setup**.
 
-1. Tor Browser ouvert, mode Safest.
-2. Hunchly extension activée.
-3. Hunchly desktop : nouveau case « SecureDrop_Ecosystem_2026 ».
-4. Activer la capture.
+1. Pages web ordinaires : Chrome dédié avec Hunchly, dossier « SecureDrop_Ecosystem_2026 », capture activée.
+2. Page .onion : **Tor Browser** en mode Safest, enregistrement manuel. Un site conçu pour protéger des sources n'est pas l'endroit où essayer un navigateur modifié.
 
 **Étape 1 — cadrage clearnet**.
 
@@ -88,16 +84,16 @@ Cas pratique : documenter le déploiement SecureDrop du New York Times pour une 
 **Étape 2 — vérification de l'adresse SecureDrop**.
 
 - Sur la page tips, identification de l'adresse .onion SecureDrop NYT.
-- Cross-check avec freedom.press/securedrop/directory.
-- Visite freedom.press, vérification que l'adresse matche.
+- Cross-check avec securedrop.org/directory.
+- Vérification que l'adresse matche.
 - Hunchly capture les deux pages.
-- Annotation : « Cross-check freedom.press confirme l'adresse SecureDrop NYT ».
+- Annotation : « L'annuaire SecureDrop confirme l'adresse SecureDrop NYT ».
 
 **Étape 3 — visite de l'adresse SecureDrop**.
 
 - Coller l'adresse .onion dans Tor Browser.
 - Page d'accueil SecureDrop : interface standard avec deux options (« Submit documents and messages » / « Check for replies »).
-- Hunchly capture.
+- Enregistrement de la page et capture d'écran, condensat SHA-256, ajout au dossier.
 - Annotation : « Page d'accueil SecureDrop NYT, interface standard. Pas de soumission test. ».
 - **NE PAS CLIQUER sur « Submit » ni interagir au-delà de la consultation passive**.
 
@@ -111,7 +107,7 @@ Cas pratique : documenter le déploiement SecureDrop du New York Times pour une 
 **Étape 5 — autres déploiements similaires**.
 
 - Visite Guardian SecureDrop (procédure identique).
-- Visite ProPublica, The Intercept.
+- Autres médias de l'annuaire.
 - Hunchly capture chaque session.
 
 **Étape 6 — finalisation**.
@@ -119,7 +115,7 @@ Cas pratique : documenter le déploiement SecureDrop du New York Times pour une 
 - Désactivation de la capture.
 - Dans Hunchly desktop : vérification que toutes les pages attendues sont capturées.
 - Annotations finales sur le case.
-- Export du case en PDF ou archive ZIP pour archivage long terme.
+- Export du dossier (rapport et données brutes) pour archivage long terme.
 
 **Livrable attendu** :
 
@@ -139,7 +135,7 @@ Variante : documenter le site officiel d'une institution avec son miroir .onion.
 - Visite torproject.org (clearnet).
 - Visite Tor Project .onion.
 - Comparaison des deux versions : contenu identique, structure identique.
-- Hunchly capture les deux versions de chaque page.
+- Capture des deux versions, avec l'en-tête Onion-Location relevé sur le site ordinaire.
 - Documentation de la cohérence : la version .onion est un miroir authentique, pas une version modifiée.
 
 Cet exercice est particulièrement utile en sensibilisation interne : il montre à des profils non techniques qu'un service .onion peut être institutionnel, légitime et défensif.
@@ -177,19 +173,23 @@ Cet exercice est particulièrement utile en sensibilisation interne : il montre 
 
 **Limites Hunchly** :
 
-- Coût (130 USD/an).
-- Tier modeste — pour entreprises grandes, options plus puissantes (commerciales).
-- Ne capture pas les flux dynamiques complexes (vidéos, APIs).
+- Coût, et dépendance à un éditeur.
+- Pas d'usage dans Tor Browser.
+- Ne capture pas les flux dynamiques complexes (vidéos, contenus chargés au défilement) : vérifier le rendu avant de fermer la page.
 - Ne fonctionne pas en CLI (pour automatisation lourde).
 
 **Alternatives partielles** :
 
-- **OSINT Cloner** : extension navigateur open source, moins riche.
-- **Wayback Machine** (archive.org) : pour clearnet uniquement, ne capture pas .onion.
-- **archive.today** : alternative avec différentes couvertures.
+- **ArchiveWeb.page, SingleFile, Forensic OSINT** : voir §47.2.
+- **Wayback Machine** (archive.org) : web ordinaire seulement, et la page devient **publique** : jamais pour une adresse d'enquête.
+- **archive.today** : même remarque ; opérateur inconnu, à éviter en contexte sensible.
 - **Scripts custom** : Python avec Selenium ou Playwright + capture HTML, screenshots, hashing. Pour automatisation de masse.
 - **Capture manuelle** : screenshots OS + sauvegarde HTML « Save Page As » + hash en CLI. Chronophage mais zéro coût.
 
 **Important** : Hunchly ne remplace pas une vraie chaîne de conservation de preuve lorsqu'un dossier doit être exploité judiciairement. Il facilite la documentation, mais le niveau probatoire dépend aussi du contexte, de la procédure interne, du stockage, de la signature et de l'horodatage qualifié (Ch.28).
+
+[^hunchly-2]: Maltego, [Hunchly rejoint Maltego](https://www.maltego.com/blog/maltego-welcomes-hunchly-to-expand-osint-capabilities/), 19 mai 2025.
+[^hunchly-prix]: Hunchly, [tarifs](https://hunch.ly/pricing), consulté en décembre 2026.
+[^foss-osint]: Mozilla Add-ons, [Forensic OSINT](https://addons.mozilla.org/firefox/addon/forensic-osint/), extension de capture avec condensats.
 
 ---

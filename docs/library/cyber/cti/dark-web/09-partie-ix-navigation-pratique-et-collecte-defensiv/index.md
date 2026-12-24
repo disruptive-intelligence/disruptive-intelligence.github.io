@@ -15,7 +15,7 @@ up:
 >
 > **Avertissement.** Les exemples de cette partie portent exclusivement sur des ressources légitimes, publiques, non criminelles. **Les adresses .onion citées peuvent évoluer** — l'opérateur peut les renouveler, les déplacer, voire fermer le service. Toute adresse mentionnée doit être **revérifiée** depuis le site officiel clearnet de l'organisation au moment de l'usage. Aucune adresse n'est une vérité permanente.
 >
-> **Cadre légal.** La consultation de ressources .onion légitimes est généralement licite dans les États démocratiques, sous réserve des lois locales applicables et des politiques internes de l'organisation de l'analyste. La simple consultation passive de certains espaces criminels peut ne pas constituer une infraction dans certaines juridictions, mais elle expose à des risques juridiques, techniques et déontologiques importants — elle ne doit être menée que dans un cadre professionnel autorisé, documenté et proportionné (Ch.22).
+> **Cadre légal.** La consultation de ressources .onion légitimes est généralement licite dans les États démocratiques, sous réserve des lois locales applicables et des politiques internes de l'organisation de l'analyste. La simple consultation passive de certains espaces criminels n'est pas en soi une infraction en France, sauf contenus pédocriminels, mais elle expose à des risques juridiques, techniques et déontologiques importants — elle ne doit être menée que dans un cadre professionnel autorisé, documenté et proportionné (Ch.22).
 
 ---
 

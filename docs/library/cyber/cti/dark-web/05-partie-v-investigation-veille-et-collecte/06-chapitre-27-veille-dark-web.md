@@ -31,9 +31,9 @@ Pour une organisation, plusieurs objectifs distincts peuvent justifier une veill
 
 ## 27.2 Les sources à surveiller
 
-**Leak sites ransomware**. Monitoring via Ransomwatch, Ransomfeed, plateformes commerciales. Alerting sur mentions de la marque ou du secteur.
+**Leak sites ransomware**. Suivi via ransomware.live, RansomLook, Ransomfeed, plateformes commerciales. Alerting sur mentions de la marque ou du secteur.
 
-**Forums majeurs**. XSS, Exploit, BreachForums — via crawling (si capacités) ou via plateformes qui le font.
+**Forums majeurs**. Exploit, DarkForums et leurs successeurs — de préférence via un fournisseur, qui supporte l'accès et le risque.
 
 **Marchés de logs**. Russian Market principalement. Monitoring par domaine.
 
@@ -41,9 +41,9 @@ Pour une organisation, plusieurs objectifs distincts peuvent justifier une veill
 
 **Canaux Telegram**. Canaux identifiés comme pertinents — cybercrime russophone, leaks, hacktivisme pro/anti-pays X.
 
-**Pastebins et assimilés**. Pastebin (partiellement désactivé pour usage criminel), Ghostbin, Rentry, Doxbin, etc.
+**Pastebins et assimilés**. Pastebin, Rentry et équivalents.
 
-**Feeds CTI**. VirusTotal, URLhaus, ThreatFox, etc. — indicateurs partagés communautairement.
+**Feeds CTI**. URLhaus, ThreatFox, VirusTotal en **consultation** (rien de confidentiel n'y est envoyé).
 
 **GitHub**. Fuites de credentials dans repos publics (GitHub dorking). Secrets committed par erreur, puis effacés mais toujours dans l'historique.
 
@@ -53,15 +53,15 @@ Pour une organisation, plusieurs objectifs distincts peuvent justifier une veill
 
 ## 27.3 Les outils de monitoring
 
-**Plateformes commerciales CTI** (budget 50 k - 500 k USD/an) :
+**Plateformes commerciales CTI** (tarifs sur devis) :
 
-- **Recorded Future** : leader du marché, intelligence mondiale, intégration étendue.
+- **Recorded Future** : couverture large, nombreuses intégrations ; propriété de Mastercard.
 - **Flashpoint** : forte expertise russophone et Telegram.
 - **Intel471** : focus acteurs et écosystème cybercriminel.
 - **SOCRadar** : plus abordable, bon rapport qualité/prix pour PME.
 - **Flare** : niche dark web et data leaks, prix compétitif.
 - **DarkOwl** : crawling .onion étendu.
-- **Cybersixgill** (Zenity) : profilage et attribution.
+- **Bitsight**, qui a racheté Cybersixgill fin 2024 : collecte automatisée, profilage.
 - **Hudson Rock** : spécialisé stealer logs.
 - **KELA** : forte couverture russophone.
 - **Group-IB** : vision Europe/Asie.
@@ -69,10 +69,10 @@ Pour une organisation, plusieurs objectifs distincts peuvent justifier une veill
 **Outils open source** :
 
 - **Ahmia** : moteur de recherche .onion, partiellement open source.
-- **TorBot, Dark-Scrape** : crawlers open source (maintenance variable).
-- **OnionScan** : audit de services .onion.
+- **AIL Framework** (CIRCL, Luxembourg) : collecte et analyse de pastes, canaux et sites .onion. **TorBot** : explorateur simple, maintenance variable.
+- **OnionScan** : abandonné, à connaître pour l'histoire.
 - **GitHub dorking** : outils pour détecter secrets dans repos.
-- **Ransomwatch** : agrégateur public de leak sites ransomware.
+- **RansomLook**, **ransomware.live** : suivi public des leak sites (Ransomwatch est archivé[^ransomwatch-2]).
 
 **Services sectoriels**. Certains ISAC (par secteur) partagent de la threat intel par abonnement ou gratuitement pour leurs membres.
 
@@ -98,11 +98,11 @@ La veille dark web produit **énormément de faux positifs**. Un programme mal c
 
 **Filtrage temporel**. Dépriorer les mentions anciennes, prioritiser les nouvelles.
 
-**Priorisation par criticité**. Mention sur forum XSS russophone > mention sur pastebin anonyme > mention éditoriale. Logs VPN corporate > logs consumer perso d'un employé.
+**Priorisation par criticité**. Mention sur un forum sélectif > mention sur pastebin anonyme > mention éditoriale. Logs VPN corporate > logs consumer perso d'un employé.
 
 **Machine learning**. Les plateformes commerciales appliquent du ML pour scorer la pertinence. Efficacité variable — complément de l'humain, pas remplaçant.
 
-**Triage humain**. En fin de chaîne, un analyste trie les alertes résiduelles. 80-90% classées en quelques secondes chacune, 10-20% méritent investigation plus poussée.
+**Triage humain**. En fin de chaîne, un analyste trie les alertes résiduelles. La plupart se classent vite ; mesurer son propre taux d'alertes utiles, au lieu d'en citer un.
 
 ## 27.5 Workflow de veille type
 
@@ -145,6 +145,8 @@ Au-delà de la détection d'incidents, un programme de veille bien structuré se
 
 **Préparation stratégique**. Les tendances observées (convergence crime-étatique, montée de tel groupe, décl in de tel autre) alimentent la planification pluriannuelle de sécurité.
 
-**Posture de négociation**. En cas de crise (ransomware subi, données exposées), une bonne veille préalable permet de connaître l'adversaire et de négocier en position informée.
+**Connaissance de l'adversaire**. En cas de crise (ransomware subi, données exposées), une bonne veille préalable permet de connaître l'adversaire et de décider en connaissance de cause (Ch.36).
+
+[^ransomwatch-2]: [Dépôt Ransomwatch](https://github.com/joshhighet/ransomwatch), archivé le 3 mars 2026.
 
 ---

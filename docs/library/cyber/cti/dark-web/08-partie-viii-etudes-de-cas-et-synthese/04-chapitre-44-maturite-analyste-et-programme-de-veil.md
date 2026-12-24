@@ -11,11 +11,11 @@ up:
 
 Pour conclure, ce chapitre articule la **construction et l'évolution** d'un programme de veille dark web durable. Pas seulement une investigation ponctuelle, mais une capacité organisationnelle continue.
 
-## 44.1 Les niveaux de maturité
+## 44.1 Les niveaux de maturité (échelle du cours)
 
 **Niveau 0 — Aucune veille**. L'organisation n'a pas de visibilité sur les menaces dark web la concernant. Découvre les compromissions par signaux externes (presse, autorités, victimes). Posture purement réactive.
 
-**Niveau 1 — Veille ponctuelle**. Quelques alertes par services tiers (Have I Been Pwned, alertes vendor lors de breaches). Pas de programme structuré. Réaction au cas par cas.
+**Niveau 1 — Veille ponctuelle**. Quelques alertes par services tiers (Have I Been Pwned, alertes d'un fournisseur). Pas de programme structuré. Réaction au cas par cas.
 
 **Niveau 2 — Veille basique**. Abonnement plateforme commerciale (SOCRadar, Flare). Triage hebdomadaire. Pas de personnel dédié — fonction adjointe d'un autre rôle.
 
@@ -25,7 +25,7 @@ Pour conclure, ce chapitre articule la **construction et l'évolution** d'un pro
 
 **Niveau 5 — Programme leader**. Équipe 5+ analystes spécialisés (CTI, OSINT, blockchain, malware). Recherche propre publiée. Contributions à standards (STIX, MITRE). Liens organiques avec FdO et services. Influence sur secteur.
 
-La plupart des grandes entreprises se situent entre niveaux 2 et 4. Niveau 5 réservé à acteurs majeurs (banques systémiques, GAFAM, certains États).
+Le niveau 5 n'est pas un but en soi : viser celui que justifient les risques. Pour une évaluation reconnue, voir le modèle **CTI-CMM** (cours CTI).
 
 ## 44.2 La construction d'un programme
 
@@ -92,7 +92,7 @@ La plupart des grandes entreprises se situent entre niveaux 2 et 4. Niveau 5 ré
 - **Rigueur** : OPSEC, documentation, neutralité analytique.
 - **Communication** : adapter le rapport à l'audience (technique, exécutive, juridique, autorités).
 - **Patience** : les investigations prennent semaines/mois.
-- **Résilience** : exposition à contenus difficiles (CSAM accidentel, violences, manipulation psychologique). Soutien psychologique nécessaire.
+- **Résilience** : exposition à contenus difficiles (contenus pédocriminels rencontrés par accident, violences, manipulation). Soutien psychologique nécessaire.
 - **Éthique** : maintenir distance professionnelle, refuser dérives.
 
 **Profils typiques** :
@@ -106,7 +106,7 @@ La plupart des grandes entreprises se situent entre niveaux 2 et 4. Niveau 5 ré
 
 ## 44.4 Les KPIs d'un programme
 
-**KPIs quantitatifs** :
+**Indicateurs quantitatifs** (volume, à ne pas confondre avec l'utilité : le nombre d'IoC produits ne protège personne) :
 
 - Nombre d'alertes traitées / mois.
 - Nombre d'investigations approfondies / mois.
@@ -114,6 +114,9 @@ La plupart des grandes entreprises se situent entre niveaux 2 et 4. Niveau 5 ré
 - Nombre d'IoC ajoutés au SOC.
 - Nombre de notes produites par catégorie.
 - Couverture des sources surveillées.
+- **Délai entre l'exposition d'un identifiant et sa révocation** : le plus parlant.
+- Part des alertes qui ont déclenché une action.
+- Compromissions apprises **par un tiers** alors que la source était couverte.
 
 **KPIs qualitatifs** :
 
@@ -151,17 +154,17 @@ La plupart des grandes entreprises se situent entre niveaux 2 et 4. Niveau 5 ré
 
 ## 44.6 L'évolution continue
 
-L'écosystème dark web change vite — un programme statique se déclassait. Évolutions à suivre.
+L'écosystème dark web change vite — un programme statique se déclasse. Évolutions à suivre.
 
 **Émergence de nouveaux acteurs**. Groupes ransomware, IAB, opérateurs de plateformes — à intégrer dans monitoring.
 
 **Disparition / migration**. Forums saisis, plateformes déménagées. Mise à jour des sources.
 
-**Nouvelles techniques d'OPSEC**. Acteurs adoptent nouvelles protections (Monero, Lokinet, deep encryption). Adaptation des méthodes investigation.
+**Nouvelles techniques d'OPSEC**. Acteurs adoptent nouvelles protections (Monero, messageries sans serveur, forums plus fermés). Adaptation des méthodes investigation.
 
 **IA offensive et défensive**. Évolution rapide. Veille sur outils, formations équipe.
 
-**Réglementaire**. NIS 2 (loi française adoptée en décembre 2026, décrets à venir), AI Act, Cyber Resilience Act, DORA. Implications pour le programme.
+**Réglementaire**. NIS 2 (loi française adoptée en décembre 2026, décrets à venir), règlement sur l'IA, Cyber Resilience Act (signalement des failles exploitées depuis le 11 septembre 2026), DORA. Implications pour le programme.
 
 **Géopolitique**. Tensions Russie-Occident, Chine-Taiwan, Moyen-Orient — affectent l'activité dark web. Veille géopolitique parallèle.
 
@@ -192,6 +195,5 @@ Le métier exige rigueur, curiosité, patience, éthique. Il évolue rapidement.
 La partie IX applique ces principes à la navigation et à la collecte défensive dans un cadre autorisé.
 
 ---
-
 
 ---

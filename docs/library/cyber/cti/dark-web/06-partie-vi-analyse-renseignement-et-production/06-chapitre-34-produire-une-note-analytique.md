@@ -38,7 +38,7 @@ Forme pratique de livraison du renseignement. La **note analytique** (ou « inte
 
 **Observations**. Faits observés, avec sources et horodatages. Ton factuel, pas interprétatif ici.
 
-**Analyse**. Interprétation des observations. Attribution, motivations, chaîne d'événements, liens avec autres renseignements. Ton analytique, WEP utilisés.
+**Analyse**. Interprétation des observations. Attribution, motivations, chaîne d'événements, liens avec autres renseignements. Ton analytique, probabilité et confiance indiquées.
 
 **Implications**. Pourquoi c'est important pour le destinataire. Risques concrets, impacts potentiels.
 
@@ -56,9 +56,9 @@ Forme pratique de livraison du renseignement. La **note analytique** (ou « inte
 
 **Factualité**. Distinction nette entre observation et interprétation. « Le vendeur a publié un échantillon » (observation) vs « le vendeur est un russophone professionnel » (interprétation fondée sur observations listées).
 
-**Calibration**. WEP systématiques. Pas de « certain » sans preuve directe, pas de « impossible » sans démonstration.
+**Calibration**. Échelle de probabilité systématique. Pas de « certain » sans preuve directe, pas de « impossible » sans démonstration.
 
-**Sources**. Chaque observation est sourcée (URL .onion, forum/post ID, outil utilisé, plateforme). Niveau de détail adapté au TLP — à TLP RED, on peut détailler ; à TLP CLEAR, généralisation.
+**Sources**. Chaque observation est sourcée (URL .onion, forum/post ID, outil utilisé, plateforme). Niveau de détail adapté au TLP — en TLP:RED, on peut détailler ; en TLP:CLEAR, on généralise et on ne donne pas l'adresse du site criminel.
 
 **Actionnabilité**. Chaque section « observations » et « implications » est suivie d'une conclusion exploitable, pas juste descriptive.
 
@@ -92,15 +92,15 @@ Exemple concret de structure pour l'investigation DARKSTREAM.
 
 **EXECUTIVE SUMMARY** :
 
-- 420 Go de données Vectris (R&D propulsion, specs défense, bases clients, emails) circulent sur forum russophone IndustrialLeaks.
-- Vendeur aero_source, profil cybercriminel russophone individuel, pas d'acteur étatique identifié.
-- Chaîne reconstituée : stealer Lumma → log Russian Market → IAB magnit_ru → exfiltration aero_source ou commanditaire.
-- Confiance authentification : **très élevée** (marker interne + cohérence forensics).
-- Confiance attribution technique : **élevée** (90%+).
-- Confiance attribution personnelle : **faible** (identification civile hors d'atteinte de l'investigation privée).
-- Menace élevée pour Vectris mais contenue — pas de preuve d'accès étatique actuel.
+- Des données de Vectris (R&D propulsion, fournisseurs, courriels) sont en vente sur le forum russophone IndustrialLeaks. Volume annoncé : 420 Go, cohérent avec l'estimation interne.
+- Vendeur aero_source : motivation financière **probable, confiance modérée**. Aucun lien étatique observé, hypothèse non exclue.
+- Chaîne la plus probable : stealer Lumma → log vendu → IAB magnit_ru → exfiltration par aero_source ou un tiers.
+- Origine des 8 fichiers examinés : Vectris, **confiance élevée** (marqueur, comparaison avec les originaux).
+- Comptes aero_source et aerosrc : même acteur, **quasi certain, confiance élevée**.
+- Identité civile : **non établie**.
+- Décision attendue : traiter les plans exposés comme connus de tiers, et adapter la protection des programmes.
 
-**CONTEXTE** : déclenchement investigation suite alerte Recorded Future, mandat Athéna + DGSI, 6 semaines d'investigation.
+**CONTEXTE** : alerte de la plateforme de surveillance, mandat écrit de Vectris, coordination avec la DGSI, 6 semaines d'investigation.
 
 **OBSERVATIONS** :
 
@@ -108,23 +108,23 @@ Exemple concret de structure pour l'investigation DARKSTREAM.
 - Profil aero_source (8 mois, 12 posts, 2 transactions antérieures).
 - Échantillons authentifiés (fichiers, hashes, markers).
 - 12 stealer logs Vectris identifiés sur Russian Market.
-- Cluster crypto de 40 adresses, ~180 k USDT transactions, flux vers BlackSprut et Garantex (avant sanctions).
+- Groupe d'environ 40 adresses TRON (déduction de l'outil), environ 180 000 USDT sur 14 mois, sorties vers Grinex et contacts avec des adresses étiquetées BlackSprut.
 - Pseudonymes pivots : aerosrc (XSS), aero_src (Exploit.in).
-- PGP commune, linguistique cohérente, fuseau MSK.
+- Messages signés de la même clé sur deux comptes ; langue et horaires compatibles.
 
 **ANALYSE** : [narration structurée de la chaîne, attribution technique, hypothèses alternatives testées et rejetées].
 
 **IMPLICATIONS** :
 
-- Risque de publication totale si non-acheteur trouvé (2-3 mois typiquement).
+- Risque de publication totale si non-acheteur trouvé (délai imprévisible).
 - Risque de revente à acteur étatique (possible, non déterminable).
-- Exposure compliance (notification CNIL pour données personnelles, notification partenaires défense).
+- Conformité : la notification à la CNIL court **72 heures** après la connaissance de la violation, donc dès mars, sans attendre ce rapport ; ici, vérifier s'il faut la compléter. Informer aussi les partenaires de défense.
 - Reputational — prédiction de question médiatique possible.
 
 **RECOMMANDATIONS** :
 
 1. **Immédiat** : poursuite isolation/reset des 3 postes compromis identifiés.
-2. **Immédiat** : notification aux 4 partenaires défense concernés.
+2. **Immédiat** : information complémentaire aux 4 partenaires défense concernés.
 3. **7 jours** : préparation communication client top-20 (si escalade).
 4. **30 jours** : durcissement politique téléchargement logiciels + EDR renforcé R&D.
 5. **30 jours** : monitoring IndustrialLeaks continu, alerting sur évolution.
@@ -138,10 +138,10 @@ Exemple concret de structure pour l'investigation DARKSTREAM.
 
 **ANNEXES** :
 A. Captures IndustrialLeaks (147 screenshots).
-B. Conversations XMPP aero_source (18 échanges).
-C. Échantillons authentifiés (8 fichiers).
+B. Chronologie des messages publics d'aero_source.
+C. Échantillons (condensats et analyse des 8 fichiers).
 D. Analyse blockchain cluster (graphe).
-E. Logs Russian Market (12 logs).
+E. Logs identifiés (12, mots de passe masqués).
 F. IoC structurés MISP.
 G. Chain of custody.
 H. Note méthodologique.

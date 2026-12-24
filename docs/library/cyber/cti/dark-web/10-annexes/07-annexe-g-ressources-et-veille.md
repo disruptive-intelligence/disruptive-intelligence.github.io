@@ -17,28 +17,26 @@ up:
 - Chainalysis Crypto Crime Report (annuel) — flux financiers ransomware, mixers, sanctions.
 - Mandiant M-Trends (annuel) — incidents IR, tendances.
 - Sophos State of Ransomware (annuel) — impacts, paiements, défense.
-- Recorded Future Annual Threat Report.
-- ENISA Threat Landscape (annuel).
+- Microsoft Digital Defense Report (annuel).
+- ENISA Threat Landscape (annuel) ; CERT-FR, Panorama de la cybermenace (annuel).
 
 **Sur le dark web et cybercrime généraliste** :
 
-- SOCRadar Annual Dark Web Report.
-- Flashpoint Cyber Threat Intelligence Report.
-- Group-IB Hi-Tech Crime Trends.
-- Kela State of Initial Access Brokers.
-- Hudson Rock Stealer Report.
-- Cyberint Annual Cybercrime Report.
+- **Europol, IOCTA** (annuel) : la vue des enquêteurs européens.
+- **TRM Labs, Chainalysis** : marchés, blanchiment, rançons.
+- Flashpoint, KELA, Hudson Rock, SOCRadar, Group-IB : rapports d'éditeurs, chiffres à lire avec leur méthode.
+- **Tor Metrics** : état réel du réseau, données ouvertes.
 
 **Sectoriels** :
 
 - FS-ISAC reports (finance).
-- H-ISAC reports (santé).
+- CERT Santé, observatoire annuel des incidents ; Health-ISAC.
 - Verizon DBIR (Data Breach Investigations Report).
 - IBM Cost of a Data Breach Report.
 
 **Académiques et recherche** :
 
-- Journal of Cybersecurity, ACM digital library.
+- Cambridge Cybercrime Centre, Journal of Cybersecurity, conférences PETS et USENIX Security (recherche sur Tor).
 - Citizen Lab (University of Toronto) — surveillance, dissidents.
 - VirusBulletin Conference papers.
 - Black Hat / DEF CON briefings.
@@ -58,7 +56,7 @@ up:
 | Sekoia | sekoia.io | CTI européen |
 | Group-IB | group-ib.com | Vision Asie/Russie |
 | KELA | kela.com | Russophone fort |
-| Cybersixgill (Zenity) | cybersixgill.com | Profilage |
+| Bitsight (ex-Cybersixgill) | bitsight.com | Collecte automatisée, profilage |
 | Hudson Rock | hudsonrock.com | Stealer logs |
 | DarkOwl | darkowl.com | Crawling .onion |
 
@@ -66,35 +64,37 @@ up:
 
 **France** :
 
-- ANSSI : ssi.gouv.fr — Bulletins, alertes, rapports.
+- ANSSI : cyber.gouv.fr — Guides, qualifications, rapports.
 - CERT-FR : cert.ssi.gouv.fr — Avis, alertes opérationnelles.
-- DGSI : dgsi.interieur.gouv.fr — Cadre contre-ingérence.
-- Cybermalveillance : cybermalveillance.gouv.fr — Grand public et PME.
+- DGSI : dgsi.interieur.gouv.fr — Conseils de contre-ingérence économique.
+- Cybermalveillance : cybermalveillance.gouv.fr, et le guichet **17Cyber** (17cyber.gouv.fr) — particuliers, PME, collectivités.
+- PHAROS : internet-signalement.gouv.fr — signaler un contenu illicite.
+- CNIL : cnil.fr — notification de violation de données.
 
 **Europe** :
 
 - ENISA : enisa.europa.eu — Reports, threat landscape.
 - CERT-EU : cert.europa.eu.
 - Europol EC3 : europol.europa.eu.
-- Pall Mall Process : initiative régulation PSO.
+- Pall Mall Process : encadrement des outils commerciaux d'intrusion.
 
 **International** :
 
 - CISA : cisa.gov (US) — Alerts, advisories, campaigns.
 - NCSC : ncsc.gov.uk (UK) — Alerts, guidance.
 - BSI : bsi.bund.de (Allemagne).
-- ACSC : cyber.gov.au (Australie).
+- ASD's ACSC : cyber.gov.au (Australie).
 - CCCS : cyber.gc.ca (Canada).
 - Interpol : interpol.int.
 
 #### G.4 Communautés et forums professionnels
 
 - **FIRST** (Forum of Incident Response and Security Teams) : first.org — communauté CSIRT internationale.
-- **CSIRT national** (France) : Renater pour académique, par secteur ailleurs.
-- **ISAC sectoriels** : FS-ISAC (finance), H-ISAC (santé), E-ISAC (énergie), R-CISC (retail), Aviation-ISAC, ASD-EUROSPACE/AIAC (aerospace).
+- **France** : CERT-FR, CSIRT régionaux, InterCERT France, CERT RENATER pour la recherche.
+- **ISAC sectoriels** : FS-ISAC (finance), Health-ISAC (santé), EE-ISAC et E-ISAC (énergie), RH-ISAC (distribution), Aviation ISAC, Space ISAC.
 - **MISP communauté** : misp-project.org — partage IoC.
 - **CIRCL Luxembourg** : circl.lu — CSIRT et MISP.
-- **OSINT communities** : Bellingcat, Citizen Lab, OSINT Curious.
+- **OSINT communities** : Bellingcat, OSINT-FR, Trace Labs.
 
 #### G.5 Conférences et événements
 
@@ -109,7 +109,7 @@ up:
 **Européens / francophones** :
 
 - SSTIC (Rennes, juin) — francophone référence.
-- FIC (Lille puis Marseille, janvier) — institutionnel français.
+- **Forum INCYBER** (ex-FIC), Lille : du 9 au 11 mars 2027[^incyber].
 - Hack.lu (Luxembourg).
 - Troopers (Heidelberg).
 - NDSS, USENIX Security — académiques.
@@ -123,13 +123,13 @@ up:
 #### G.6 Newsletters et veille
 
 - **Risky.Biz** (Patrick Gray) — podcast et newsletter, référence.
-- **The CyberWire** — newsletter quotidienne.
+- **CyberWire Daily** (N2K) — podcast et lettre quotidienne.
 - **Krebs on Security** — Brian Krebs blog.
 - **The Record** (Recorded Future) — actualité CTI.
 - **Bleeping Computer** — actualité accessible.
 - **CyberScoop, ArsTechnica Security**.
 
-**Comptes Twitter/X / Mastodon à suivre** (sélection, non exhaustive) :
+**Comptes à suivre** (X, Mastodon ou Bluesky ; beaucoup ont changé de plateforme, vérifier avant de suivre un homonyme) :
 
 - @briankrebs, @lorenzofb, @vxunderground, @malwrhunterteam, @MalwareTechBlog, @cyb3rops (Florian Roth), @JohnHultquist, @riskybusiness, @CrowdStrike, @Mandiant, @Flashpoint, @ESETresearch, @Kaspersky, @ANSSI_FR, @CERT_FR, @CISAgov, @NCSC, @citizenlab, @recorded_future.
 
@@ -147,8 +147,8 @@ up:
 **Sur l'investigation** :
 
 - *Open Source Intelligence Techniques* — Michael Bazzell (référence OSINT).
-- *Hiding in Plain Sight* — Eric Cole (OSINT défensif).
-- *Practical Threat Intelligence* — Valentina Costa-Gazcón.
+- *We Are Bellingcat* — Eliot Higgins (l'enquête en sources ouvertes par ceux qui l'ont popularisée).
+- *Practical Threat Intelligence and Data-Driven Threat Hunting* — Valentina Costa-Gazcón.
 - *The Threat Intelligence Handbook* — Recorded Future (gratuit).
 
 **Sur la méthode analytique** :
@@ -165,14 +165,14 @@ up:
 
 - *Cyberattaque et cyberdéfense* — Daniel Ventre.
 - *La cyberdéfense* — Stéphane Taillat et al.
-- Publications IRSEM, INHESJ.
+- Publications de l'IRSEM et de l'IHEMI (qui a succédé à l'INHESJ).
 
 #### G.8 Formations
 
 **Certifications** :
 
 - **SANS FOR578 — Cyber Threat Intelligence** (certification GCTI) — référence.
-- **SANS FOR589 — Cybercrime Intelligence**.
+- **SANS FOR589 — Cybercrime Investigations** (forums, cryptomonnaies, sources criminelles).
 - **SANS SEC487 — OSINT Foundations**.
 - **SEC587 — Advanced OSINT**.
 - **CompTIA CySA+** (analyse).
@@ -192,7 +192,8 @@ up:
 **Communautés d'apprentissage** :
 
 - Trace Labs (CTF OSINT for missing persons).
-- Open Source Intelligence Curious (groupe communautaire).
+
+[^incyber]: Gendarmerie nationale, [Forum INCYBER Europe 2027](https://www.gendarmerie.interieur.gouv.fr/crgn/evenements/fic-forum-incyber/fic-2027/edition-2027-du-forum-incyber-europe), Lille, 9-11 mars 2027.
 
 ---
 

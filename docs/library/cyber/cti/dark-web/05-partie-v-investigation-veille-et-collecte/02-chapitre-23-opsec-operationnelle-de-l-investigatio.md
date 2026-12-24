@@ -17,17 +17,22 @@ Principe fondamental : **séparation totale** entre l'univers personnel de l'ana
 
 **Machines séparées**. Ordinateur dédié à l'investigation dark web. Jamais utilisé pour activités personnelles (réseaux sociaux, emails, banque), jamais pour activités professionnelles générales (mails corporate, documents, visioconférences). Configuration minimale : OS dédié (Whonix, Tails), navigateur Tor Browser uniquement, outils strictement nécessaires.
 
-**Comptes séparés**. Emails jetables (protonmail, ctemplar, services .onion) pour les comptes d'investigation. Jamais de lien avec emails corporate ou personnels.
+**Comptes séparés**. Adresses créées pour l'investigation (Proton Mail ou autre ; CTemplar a fermé en 2022), jamais avec un numéro ou une adresse de secours personnels. Jamais de lien avec emails corporate ou personnels.
 
 **Identités séparées**. Les personas d'investigation (pseudonymes, handles Telegram, JID XMPP) sont **strictement cloisonnées** de l'identité réelle de l'analyste. Aucune réutilisation d'un pseudo entre personas. Aucun lien traçable entre les personas et l'identité réelle.
 
-**Financier séparé**. Wallets crypto dédiés à l'investigation, financés par un circuit professionnel (exchange corporate avec KYC de l'entreprise, pas de l'analyste personnellement). Transactions tracées par l'entreprise pour audit.
+**Financier séparé**. Les abonnements et serveurs de l'enquête sont payés par l'entreprise, jamais par la carte de l'analyste. Aucun paiement à un acteur observé (Ch.22).
 
 **Temporel séparé**. L'investigation se fait dans des créneaux dédiés. Le mélange entre activités dark web et tâches personnelles dans le même créneau temporel crée des risques de contamination (oubli de fermer Tor Browser avant d'ouvrir son email personnel, etc.).
 
 ## 23.2 La persona
 
-Une **persona** est un personnage fictif construit pour l'investigation. Elle doit être **crédible** et **cohérente**.
+Une **persona** est un personnage fictif construit pour l'investigation. Deux niveaux, à ne pas confondre :
+
+- **compte de lecture** (analyste privé) : un nom inventé, un profil vide, aucun échange ;
+- **persona active** (enquêteurs habilités) : elle parle, négocie, se construit une histoire.
+
+Les repères ci-dessous servent aux seconds, et à l'analyste pour **reconnaître** une fausse identité en face de lui.
 
 **Éléments de la persona** :
 
@@ -46,7 +51,7 @@ Une **persona** est un personnage fictif construit pour l'investigation. Elle do
 
 ## 23.3 La sécurité technique
 
-**Tor Browser en mode Safest**. JavaScript désactivé. Beaucoup de fonctionnalités cassées, mais pas d'exécution de code exploitable. Certains sites nécessitent JS — évaluer le risque au cas par cas, activer temporairement si site considéré sûr.
+**Tor Browser en mode Safest**. JavaScript désactivé. Beaucoup de fonctionnalités cassées, mais pas d'exécution de code exploitable. Si un site criminel exige JavaScript, la bonne réponse est souvent de **renoncer** ou de passer par un fournisseur qui l'explore déjà. Sinon : VM jetable, à jour, sans autre session ouverte.
 
 **VM isolée**. Toute interaction au-delà de la simple navigation (téléchargements, fichiers exécutables) dans une VM jetable. Snapshot avant action, restauration après. Ne jamais exposer l'OS hôte à du contenu dark web non-simple-HTML.
 
@@ -54,13 +59,18 @@ Une **persona** est un personnage fictif construit pour l'investigation. Elle do
 
 **Pas de WebRTC**. Tor Browser désactive WebRTC ; ne pas l'activer manuellement. WebRTC peut leaker l'IP réelle.
 
-**Pas de plugins**. Flash, Java, PDF readers intégrés — désactivés ou absents. Tor Browser configure ça par défaut.
+**Pas de plugins**. N'ajouter **aucune extension** à Tor Browser : elle change l'empreinte et peut contourner le proxy. Les documents s'ouvrent dans la visionneuse intégrée ou dans une VM sans réseau.
 
-**Vérification des .onion**. Les adresses .onion sont longues (56 caractères v3). Les scammers créent des adresses similaires via vanity generation. **Toujours vérifier l'adresse complète**, via source fiable (site officiel du service, post établi sur forum réputé, backup en dur pré-validé).
+**Vérification des .onion**. Les adresses .onion sont longues (56 caractères v3). Les scammers créent des adresses similaires via vanity generation. **Toujours vérifier l'adresse complète**, via source fiable (site officiel du service, message signé par la clé PGP connue, copie locale déjà validée).
 
 **Hashing des fichiers**. Tout fichier téléchargé est hashé (SHA-256 minimum) avant ouverture. Le hash sert de référence pour la chain of custody et pour vérifier que le fichier n'a pas été altéré entre collecte et analyse.
 
-**Pas de métadonnées**. Les screenshots sont pris puis **strippés de métadonnées** (exiftool). Les documents créés pendant l'investigation (notes, rapports) ne doivent pas contenir de métadonnées personnelles (nom d'auteur dans Word, etc.).
+**Métadonnées : deux règles opposées**.
+
+- **Preuve** : l'original n'est **jamais** nettoyé. Ses métadonnées font partie de la preuve, et le nettoyer change son condensat.
+- **Diffusion** : la **copie** destinée au rapport est nettoyée (nom d'auteur, chemins, fuseau, onglets et pseudonymes visibles), puis hachée à son tour.
+
+Inscrire les deux condensats dans le journal.
 
 ## 23.4 Les erreurs classiques
 
@@ -72,7 +82,7 @@ Une **persona** est un personnage fictif construit pour l'investigation. Elle do
 
 **Over-sharing**. Par nervosité ou tentative de crédibilité, l'analyste donne trop d'infos sur sa « persona » — détails sur son entreprise fictive, anecdotes personnelles vérifiables. Chaque détail est une surface d'attaque pour la contre-investigation.
 
-**Accès depuis infrastructure corporate**. L'analyste qui accède à Tor depuis l'IP corporate de son bureau (même via VPN Tor) expose son organisation. Poste dédié dans un réseau isolé recommandé.
+**Accès depuis infrastructure corporate**. L'analyste qui accède à Tor depuis l'IP corporate de son bureau fait apparaître l'organisation chez son fournisseur d'accès et dans ses propres journaux, et mêle l'enquête au SI. Prévoir un poste et une connexion dédiés. Le site visité, lui, ne voit que Tor.
 
 **Comptes personnels sur la machine d'investigation**. Un analyste qui check ses emails personnels sur la machine dark web compromet tout le cloisonnement.
 
@@ -80,13 +90,24 @@ Une **persona** est un personnage fictif construit pour l'investigation. Elle do
 
 **Abandon de prudence sur la durée**. Au début de l'enquête, OPSEC rigoureuse. Après 3 mois, fatigue, relâchement. L'erreur survient plus tard, pas au début.
 
+**Bavardages du système d'exploitation**. Les traces les plus gênantes ne viennent pas de Tor :
+
+- **notifications** : un message d'investigation affiché sur l'écran verrouillé, puis conservé dans la base de notifications du système ;
+- **presse-papiers partagé** entre hôte et VM, ou synchronisé dans le cloud : une adresse .onion copiée part sur les autres appareils ;
+- **vignettes, fichiers récents et index de recherche** du poste ;
+- **sauvegarde automatique** du dossier d'enquête vers un cloud personnel ;
+- **aperçu de lien** dans une messagerie : l'application ou son serveur peut visiter l'adresse collée ;
+- **correcteur ou assistant IA** qui envoie le texte saisi à un service distant.
+
+**Régularité**. Une connexion à Tor qui commence toujours deux minutes avant l'apparition du compte finit par dire quelque chose. Varier, et laisser une session ouverte sans agir.
+
 ## 23.5 Le programme OPSEC d'équipe
 
 Pour une équipe CTI, l'OPSEC doit être **institutionnelle**, pas individuelle.
 
-**Procédures documentées**. Playbook formalisé : comment créer une persona, comment ouvrir un compte, comment gérer les paiements, comment capturer les preuves, comment documenter.
+**Procédures documentées**. Playbook formalisé : comment créer une persona, comment ouvrir un compte, quels gestes sont interdits, comment capturer les preuves, comment documenter.
 
-**Peer review**. Chaque action sensible (création de persona, premier contact vendeur, téléchargement d'échantillon) est validée par un pair ou la hiérarchie.
+**Peer review**. Chaque action sensible (création de compte, téléchargement, transmission à un tiers) est validée par un pair ou la hiérarchie.
 
 **Supervision**. Un responsable CTI a visibilité sur les investigations en cours, alloue les personas, valide les escalades.
 

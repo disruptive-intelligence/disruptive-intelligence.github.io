@@ -15,13 +15,13 @@ up:
 # FLASH ALERT — [Titre court]
 
 **Référence** : FA-YYYYMMDD-NNN
-**Date** : YYYY-MM-DD HH:MM (UTC+2)
+**Date** : YYYY-MM-DD HH:MM (fuseau précisé, UTC de préférence)
 **Auteur** : [Nom]
-**Classification** : TLP:[RED/AMBER/GREEN/CLEAR]
+**Classification** : TLP:[RED/AMBER+STRICT/AMBER/GREEN/CLEAR]
 **Destinataires** : [Liste]
 
 ## Synthèse (3-5 lignes)
-[Que se passe-t-il ? Pourquoi maintenant ? Quel niveau de confiance ?]
+[Que se passe-t-il ? Pourquoi maintenant ? Quelle probabilité, quelle confiance ?]
 
 ## Observation
 [Faits factuels, sources, timestamps]
@@ -55,7 +55,7 @@ up:
 **Date de rédaction** : YYYY-MM-DD
 **Version** : 1.0
 **Auteur** : [Nom]
-**Classification** : TLP:[RED/AMBER/GREEN/CLEAR]
+**Classification** : TLP:[RED/AMBER+STRICT/AMBER/GREEN/CLEAR]
 **Destinataires** : [Liste]
 
 ## Executive Summary (½ page max)
@@ -160,7 +160,7 @@ D. Chain of custody
 
 ## Méthodologie
 - Outils, sources, période d'investigation
-- Personas utilisées
+- Comptes d'observation utilisés, gestes exclus
 - Limites méthodologiques connues
 
 ## Phase 1 — Reconnaissance
@@ -212,7 +212,7 @@ H. Bibliographie / sources externes
 **Classification** : TLP:[]
 **Date première observation** : YYYY-MM-DD
 **Date dernière observation** : YYYY-MM-DD
-**Confiance** : [WEP : très probable / probable / possible]
+**Confiance** : [faible / modérée / élevée], source(s) :
 
 ## Description
 [Contexte, lien avec quel acteur/groupe/campagne]
@@ -237,7 +237,7 @@ H. Bibliographie / sources externes
 # FICHE IAB — [Pseudonyme]
 
 **Pseudonymes connus** : [Liste cross-forum]
-**Forums présents** : [XSS, Exploit, BreachForums, etc.]
+**Forums présents** : [Liste, avec date de vérification]
 **Première observation** : YYYY-MM-DD
 **Dernière observation** : YYYY-MM-DD
 
@@ -265,7 +265,7 @@ H. Bibliographie / sources externes
 
 ## Réseau
 - Voucheurs
-- Acheteurs identifiés
+- Acheteurs supposés
 - Partenaires fréquents
 
 ## Risque pour client

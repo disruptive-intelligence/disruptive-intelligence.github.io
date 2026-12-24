@@ -23,7 +23,7 @@ L'investigation dark web opère dans un environnement **hostile** où les acteur
 
 **Biais de disponibilité**. Ce qui est visible et récent semble plus important. Un groupe ransomware médiatisé la semaine dernière paraît plus menaçant qu'un groupe discret mais plus dangereux.
 
-**Mitigation** : données quantitatives plutôt qu'impressions. Statistiques de ransomfeed, rapports sectoriels.
+**Mitigation** : données quantitatives plutôt qu'impressions. Compteurs de revendications (avec leurs biais), rapports sectoriels.
 
 **Biais d'autorité**. On fait plus confiance à ce que dit un vendor CTI réputé qu'à ce que dit un chercheur indépendant. Parfois justifié, parfois pas.
 
@@ -43,7 +43,7 @@ Les acteurs malveillants produisent intentionnellement de la désinformation pou
 
 **Faux drapeaux (false flags)**. Un acteur se fait passer pour un autre — imite un TTP, utilise un pseudonyme inspiré d'un acteur connu, plante des indices pointant vers un tiers innocent.
 
-Cas emblématique : **Olympic Destroyer (2018)**. Sandworm (GRU russe) inclut des fragments de code Lazarus + artefacts chinois dans son malware déployé pendant les JO de PyeongChang. Analyse minutieuse (Kaspersky) a identifié les faux indices et consolidé l'attribution russe — mais des vendeurs moins attentifs ont initialement pointé vers DPRK.
+Cas emblématique : **Olympic Destroyer (2018)**. Sandworm (GRU russe) inclut des fragments de code Lazarus + artefacts chinois dans son malware déployé pendant les JO de PyeongChang. Kaspersky a démontré que l'un des indices, l'en-tête « Rich », avait été **recopié** d'un outil de Lazarus[^olympic]. Des analyses rapides avaient d'abord désigné la Corée du Nord.
 
 **Recyclage et fabrication**. Publication de données « fraîchement volées » qui sont en fait anciennes (recyclage) ou fabriquées (composition de différents breaches anciens + données inventées). Donne l'impression d'un breach récent sans réalité sous-jacente.
 
@@ -51,7 +51,7 @@ Cas emblématique : **Olympic Destroyer (2018)**. Sandworm (GRU russe) inclut de
 
 **Amplification artificielle**. Un scam mineur présenté comme breach majeur pour attirer l'attention médiatique. Certains « leak massifs » sont en fait de petites compromissions + inflation.
 
-**Honey traps contre analystes**. Un vendeur qui répond rapidement à l'investigateur, fournit des échantillons crédibles, tente de le conduire dans une direction qui bénéficie à l'acteur (faire porter le chapeau à un concurrent, mettre en avant une cible qui n'est pas réellement ciblée).
+**Honey traps contre analystes**. Un vendeur trop bavard, aux échantillons crédibles, tente de le conduire dans une direction qui bénéficie à l'acteur (faire porter le chapeau à un concurrent, mettre en avant une cible qui n'est pas réellement ciblée).
 
 ## 32.3 Les pièges techniques
 
@@ -61,13 +61,13 @@ Cas emblématique : **Olympic Destroyer (2018)**. Sandworm (GRU russe) inclut de
 
 **Web beacons dans documents**. Documents PDF ou DOCX contenant des ressources externes (images chargées à l'ouverture, iframes). Signal l'ouverture du document à l'acteur, révèle fuseau horaire, potentiellement IP (si ressource chargée hors VPN/Tor).
 
-**Mitigation** : ouverture offline, airplane mode avant ouverture, analyse des ressources liées avant d'ouvrir.
+**Mitigation** : ouverture dans une VM **sans carte réseau**, puis restauration de l'instantané ; inspection des liens externes du document avant de l'ouvrir. Une connexion coupée puis rétablie avec le document encore ouvert ne protège de rien.
 
 **URLs piégées**. Liens pointant vers pages avec exploits navigateur. Toujours investiguer en mode Safest.
 
-**Telegram / XMPP avec read receipts**. Certaines messageries confirment lecture/livraison. L'adversaire sait quand son message a été lu — informe sur fuseau horaire, disponibilité. **Mitigation** : désactiver read receipts si possible, lire en offline puis se connecter (pour certains protocoles).
+**Telegram / XMPP avec read receipts**. Certaines messageries confirment lecture/livraison. L'adversaire sait quand son message a été lu — informe sur fuseau horaire, disponibilité. **Mitigation** : ne pas entrer dans la conversation (Ch.22). Côté enquêteurs, désactiver ces accusés, et l'aperçu des liens.
 
-**Watermarks individualisés**. Un échantillon fourni à un « acheteur » peut contenir un marker unique qui l'identifie. Si l'analyste le rediffuse (à la victime, à la DGSI), l'acteur peut tracer via qui a diffusé. **Mitigation** : re-création des documents analysés, suppression d'éléments potentiellement markers.
+**Watermarks individualisés**. Un échantillon fourni à un « acheteur » peut contenir un marker unique qui l'identifie. Si l'analyste le rediffuse (à la victime, à la DGSI), l'acteur peut tracer via qui a diffusé. **Mitigation** : garder l'original intact pour l'enquête, ne montrer aux autres qu'une **description** ou une transcription, et limiter les destinataires. Retirer un marqueur visible n'enlève pas forcément les autres (espacements, tournures, pixels).
 
 ## 32.4 Les patterns de désinformation
 
@@ -83,11 +83,11 @@ Cas emblématique : **Olympic Destroyer (2018)**. Sandworm (GRU russe) inclut de
 
 **Multi-source**. Ne jamais conclure sur une source unique. Crosscheck avec 2-3 sources indépendantes avant de considérer un fait établi.
 
-**Validation indépendante**. Si un vendeur dit « j'ai X », demander échantillon. Si un vendor dit « APT tel a fait ci », voir si d'autres vendors concordent.
+**Validation indépendante**. Si un vendeur dit « j'ai X », faire vérifier par la victime. Si un éditeur attribue, chercher si un autre arrive à la même conclusion **avec ses propres données** ; dix articles qui citent le même rapport font une seule source.
 
 **ACH systématique**. Pour chaque attribution non-triviale, poser les hypothèses alternatives et les tester.
 
-**Vocabulaire calibré**. WEP (Words of Estimative Probability) utilisé systématiquement.
+**Vocabulaire calibré**. Une échelle de probabilité, la même dans tout le rapport (§29.5).
 
 **Documentation du doute**. Rapport analytique inclut section « limites et incertitudes » — honnête sur ce qui n'est pas certain.
 
@@ -117,16 +117,20 @@ Signaux qu'une observation est peut-être manipulée.
 
 > **🌐 DARKSTREAM — Épisode 18 : vérification de l'absence de false flag**
 >
-> Avant de finaliser, Lucas vérifie que DARKSTREAM n'est pas un false flag.
+> Avant de conclure, Lucas pose les hypothèses concurrentes et cherche ce qui les **départage**, pas ce qui les confirme.
 >
-> **Hypothèse alternative 1 — aero_source est un APT étatique déguisé**. Vérification : le style linguistique, les patterns d'activité, le profil financier (cluster modeste, flux vers BlackSprut marché de drogues), l'absence de TTP sophistiquée, l'infrastructure grand public (XMPP standard), le prix de vente (65k, dans la norme cybercriminelle) — tous pointent vers profil cybercriminel. **Hypothèse rejetée** (probabilité < 10%).
+> **H1 — vendeur criminel agissant pour l'argent.** Annonce publique, prix fixé, plusieurs acheteurs cherchés, petites ventes passées. **Probable.**
 >
-> **Hypothèse alternative 2 — aero_source essaie de piéger Athéna**. Vérification : les échantillons fournis ne contiennent pas de watermarks détectés. Pas d'exploits identifiés. Communications cohérentes (pas d'over-cooperation suspecte). **Possible mais improbable** (les markers intentionnels sont rares chez acteurs de ce niveau).
+> **H2 — façade ou fournisseur d'un service étatique.** L'absence de 0-day, le XMPP ordinaire et le prix modéré **ne l'écartent pas** : un service peut agir ainsi, ou laisser un criminel vendre après s'être servi. Ce qui la rendrait plus crédible : des accès ciblés sur un programme précis, une collecte antérieure à la mise en vente, un outil propre à un groupe connu. Rien de tel dans les journaux. **Improbable, confiance faible.**
 >
-> **Hypothèse alternative 3 — le dump n'est pas réellement Vectris**. Vérification : marker interne Vectris confirmé. Cohérence avec forensics Mandiant côté victime. **Rejetée** avec très haute confiance.
+> **H3 — les données ne viennent pas de Vectris.** Marqueur interne et originaux concordants. **Écartée** pour les 8 fichiers.
 >
-> **Hypothèse alternative 4 — aero_source est un proxy d'un acteur plus grand**. Vérification : style cohérent d'un acteur individuel (vs patterns de grande équipe), historique transactionnel personnel, comportement opportuniste (pas stratégique). **Possible (~25%)** mais sans support fort.
+> **H4 — aero_source revend pour quelqu'un d'autre.** Compatible avec tout ce qui est observé. **Possibilité réaliste**, que seuls les échanges et les flux financiers pourraient trancher.
 >
-> Lucas documente ces vérifications dans le rapport, section « limites et incertitudes ». Le rapport final conclut avec un profil cybercriminel individuel à haute confiance, mais note explicitement que la revente ultérieure à un acteur étatique est une hypothèse qui reste ouverte. La DGSI appréciera cette calibration.
+> **H5 — piège tendu à ceux qui enquêtent.** Aucun fichier piégé trouvé. **Très improbable**, mais les précautions restent.
+>
+> Lucas écrit aussi ce qui le ferait **changer d'avis**. Le rapport conclut à une motivation financière probable, confiance modérée, et signale qu'une revente à un État reste ouverte.
+
+[^olympic]: Kaspersky, [The devil's in the Rich header](https://securelist.com/the-devils-in-the-rich-header/84348/), mars 2018.
 
 ---

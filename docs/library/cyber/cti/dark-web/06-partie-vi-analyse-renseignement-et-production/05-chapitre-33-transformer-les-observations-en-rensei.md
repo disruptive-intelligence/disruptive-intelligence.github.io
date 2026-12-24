@@ -26,7 +26,7 @@ Une observation qui ne passe aucun de ces tests n'est pas actionnable — elle p
 
 ## 33.2 Les types de renseignement et leurs destinataires
 
-Classification héritée de la doctrine militaire, adaptée au CTI.
+Classification inspirée de la doctrine militaire. Les frontières varient d'une école à l'autre, et certains ajoutent un niveau **technique** (IoC) sous le tactique (TTP) : fixer le vocabulaire avec ses destinataires.
 
 **Renseignement tactique**. Court terme, opérationnel. Destinataire : SOC, équipe IR.
 
@@ -58,7 +58,7 @@ Classification héritée de la doctrine militaire, adaptée au CTI.
 
 Cycle classique adapté au CTI dark web.
 
-**Étape 1 — Direction (Direction)**. Le donneur d'ordre (CISO, DG) définit les priorités : quels acteurs surveiller, quels secteurs, quels scénarios. Sans direction claire, la veille devient généraliste et peu utile.
+**Étape 1 — Orientation (Direction)**. Le donneur d'ordre (CISO, DG) définit les priorités : quels acteurs surveiller, quels secteurs, quels scénarios. Sans direction claire, la veille devient généraliste et peu utile.
 
 **Étape 2 — Collecte (Collection)**. Acquisition des observations (Partie V). Selon les priorités définies, focus sur sources pertinentes.
 
@@ -82,7 +82,7 @@ Ce cycle est **continu et récursif**, pas linéaire. Une observation peut provo
 
 **Complétude**. Le renseignement couvre les aspects nécessaires pour l'action. Un rapport qui dit « vous êtes ciblés » sans préciser **qui, comment, avec quelle urgence** laisse le destinataire sans capacité d'action.
 
-**Calibration**. Incertitudes explicitées. WEP utilisés. Sources identifiées (au niveau de confidentialité approprié).
+**Calibration**. Incertitudes explicitées. Échelle de probabilité annoncée. Sources identifiées (au niveau de confidentialité approprié).
 
 **Lisibilité**. Format adapté au destinataire. SOC veut des IoC techniques ; direction veut impact business.
 
@@ -95,12 +95,12 @@ Ce cycle est **continu et récursif**, pas linéaire. Une observation peut provo
 **Transformation en renseignement** :
 
 - Tactique (SOC) : surveillance renforcée sur les comptes Vectris, monitoring exfiltrations, IoC ajouts si adresses crypto ou pseudonymes identifiés.
-- Opérationnel (RSSI) : confirmation de la compromission, priorités de remédiation, coordination avec prestataires IR, notification autorités.
-- Stratégique (DG) : évaluation impact business, communication clients/partenaires, décision de payer ou non (le cas échéant), stratégie de crise.
+- Opérationnel (RSSI) : vérification de la compromission, priorités de remédiation, coordination avec prestataires IR, notification autorités.
+- Stratégique (DG) : évaluation impact business, communication clients/partenaires, stratégie de crise. Racheter ses propres données n'est pas une option : rien ne garantit leur suppression, et le vendeur est encouragé.
 
 Chaque destinataire reçoit une version adaptée du même constat, avec vocabulaire et actionnabilité pertinents.
 
-**Exemple 2 — Observation brute** : « Tendance observée sur les marchés de logs : augmentation de 40% des logs contenant tokens cloud AWS/Azure au T3 2025 ».
+**Exemple 2 — Observation brute** : « Sur trois mois, la part de logs contenant des jetons cloud augmente dans notre plateforme de suivi » (exemple fictif ; vérifier que la hausse ne vient pas d'une nouvelle source ajoutée par le fournisseur).
 
 **Transformation en renseignement** :
 
@@ -116,7 +116,7 @@ Chaque destinataire reçoit une version adaptée du même constat, avec vocabula
 
 **Ton alarmiste**. Sur-dramatisation pour obtenir des ressources. Fonctionne une fois, érode la crédibilité sur le long terme. Calibration honnête gagne toujours.
 
-**Manque de contexte**. Observation présentée sans quoi c'est important, ni pourquoi maintenant. « LockBit affiche 12 nouvelles victimes ce mois » — et alors ? Traduction : cette intensification pourrait indiquer recrutement d'affiliés post-Cronos, ce qui affecte la probabilité de ciblage.
+**Manque de contexte**. Observation présentée sans quoi c'est important, ni pourquoi maintenant. « LockBit affiche 12 nouvelles victimes ce mois » — et alors ? Traduction : combien dans notre secteur, avec quel vecteur, et qu'est-ce que cela change pour nous ?
 
 **Absence de recommandations**. Observations précises, analyse solide, mais pas de « et donc, il faut faire X ». Laisse le destinataire sans guide. Chaque rapport doit se terminer par actions proposées.
 

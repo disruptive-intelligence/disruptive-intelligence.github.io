@@ -25,12 +25,12 @@ Approfondissement des mécanismes fiduciaires du dark web. Ce chapitre détaille
 
 **Lecture analytique** :
 
-- **Feedback 98%+** : probable vendeur sérieux (rares disputes, bien résolues).
-- **Feedback 80-95%** : zone ambiguë — soit vendeur correct avec quelques problèmes, soit vendeur médiocre mais non scammer.
-- **Feedback < 80%** : **red flag** — fuir.
-- **Volume soudain en hausse** : peut signaler build-up avant exit (si opérateur) ou simplement succès légitime (si vendeur). À contextualiser.
+- **Moyenne élevée et longue ancienneté** : bon signe. Les notes sont pourtant gonflées partout (représailles, faux avis, avis offerts) : 98 % ne veut rien dire sans le nombre et la date des transactions.
+- **Moyenne dégradée** : lire les commentaires. Une série de litiges récents pèse plus que la moyenne.
+- **Nombreux avis très groupés dans le temps, au même style** : faux avis probables.
+- **Volume soudain en hausse** : succès, promotion ou préparation d'une fuite. À contextualiser.
 - **Disputes récentes non résolues** : signal négatif croissant.
-- **Changement de PGP** : **très rouge** — rachat de compte possible, compromis d'opérateur, acteur différent derrière le pseudo.
+- **Changement de PGP** : **alerte forte**, sauf si l'ancienne clé signe la nouvelle. Rachat, compromission ou perte de clé.
 
 ## 19.2 L'escrow
 
@@ -51,7 +51,7 @@ Approfondissement des mécanismes fiduciaires du dark web. Ce chapitre détaille
 
 **Finalize Early (FE)**. Option disponible sur certains marchés : l'acheteur libère les fonds **avant** réception. Utilisé par vendeurs extra-fiables comme avantage compétitif (évite la trésorerie bloquée). **Risque majeur pour acheteur** — si le produit n'arrive pas, aucun recours. FE est typiquement réservée aux vendeurs top-tier.
 
-**Multi-sig escrow**. Variante avancée : les fonds sont verrouillés sur une adresse multi-signature (2-of-3 typiquement : acheteur, vendeur, arbitre). Libération nécessite 2 signatures sur 3. Pour le vendeur : paiement libéré si acheteur confirme (2-of-3). Pour l'acheteur : remboursement possible si arbitre valide le litige (2-of-3 avec vendeur ou, en dispute, arbitre + acheteur). Le marché ne détient jamais les fonds directement — réduction du risque d'exit scam de l'opérateur. Techniquement plus complexe, pas universellement adopté.
+**Multi-sig escrow**. Variante avancée : les fonds sont verrouillés sur une adresse multi-signature (2-of-3 typiquement : acheteur, vendeur, arbitre). Libération nécessite 2 signatures sur 3. Sans litige, acheteur et vendeur signent ensemble. En cas de litige, l'arbitre signe avec celui à qui il donne raison. Le marché ne détient jamais les fonds directement — réduction du risque d'exit scam de l'opérateur. Techniquement plus complexe, pas universellement adopté.
 
 ## 19.3 Le vouching
 
@@ -100,12 +100,12 @@ Approfondissement des mécanismes fiduciaires du dark web. Ce chapitre détaille
 Ce système crée une **économie de la confiance**. La réputation est un actif :
 
 - **Transférable partiellement** : un vendeur établi peut « migrer » vers un nouveau forum en apportant des vouches de ses pairs. Il ne repart pas de zéro, mais ne bénéficie pas immédiatement de son rang maximal ailleurs.
-- **Monétisable directement** : certains pseudonymes établis sont **vendus** sur des forums (rare, interdit par la plupart des règles, mais existe). Prix : 1 000-50 000 USD selon la force du pseudo.
+- **Monétisable directement** : certains pseudonymes établis sont **vendus** sur des forums (rare, interdit par la plupart des règles, mais existe). Conséquence : l'ancienneté d'un compte ne prouve pas la continuité de la personne.
 - **Coûteuse à perdre** : un scam détruit des années de construction.
 
 Pour l'analyste, l'économie de la confiance est un point d'attaque :
 
-- Un acteur établi a beaucoup à perdre — les approches de type « coopération avec les autorités » ou « retournement » peuvent fonctionner là où un nouveau scammer ne céderait rien.
+- Un acteur établi a beaucoup à perdre — ce dont les **enquêteurs** peuvent se servir (coopération, réduction de peine), là où un escroc de passage ne risque rien.
 - Un scammer jetable est plus facile à identifier par patterns (neuf, prix bas, refus d'échantillon) mais aussi plus difficile à poursuivre (disparaît rapidement, pseudo sans histoire, pas de levier).
 
 ---

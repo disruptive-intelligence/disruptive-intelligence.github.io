@@ -17,10 +17,10 @@ up:
 
 1. **Choisir une ressource légitime** : BBC, ProPublica, Tor Project, Deutsche Welle, ou autre média/institution mentionné en Ch.45.6.
 2. **Trouver l'adresse .onion** depuis le site clearnet officiel.
-3. **Vérifier si un header Onion-Location** est présent quand vous visitez le site clearnet via Tor Browser.
+3. **Vérifier si un header Onion-Location** est présent quand vous visitez le site clearnet via Tor Browser. S'il manque, le noter : cela ne prouve rien.
 4. **Comparer l'adresse complète** avec la source officielle (caractère par caractère).
 5. **Visiter le miroir .onion** avec Tor Browser en mode Safest.
-6. **Capturer la page** avec Hunchly ou, à défaut, capture manuelle + sauvegarde HTML.
+6. **Capturer la page** depuis Tor Browser : enregistrement de la page et capture d'écran.
 7. **Calculer le hash SHA-256** des fichiers collectés.
 8. **Rédiger une note courte** (template ci-dessous).
 
@@ -41,7 +41,7 @@ up:
 ## Méthode de vérification
 - Source officielle consultée :
 - Header Onion-Location observé : oui/non
-- Recoupement secondaire :
+- Seconde source indépendante :
 - Date et heure de vérification :
 
 ## Collecte

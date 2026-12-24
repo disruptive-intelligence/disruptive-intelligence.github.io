@@ -22,16 +22,16 @@ Le typosquatting .onion exploite une faiblesse **humaine**, pas une faiblesse cr
 - **Contenu altéré** : faux miroir injecte désinformation, propagande, contenus modifiés.
 - **Phishing** : faux miroir avec formulaire de login récupère credentials d'utilisateurs (rare pour médias, plus pertinent pour SecureDrop usurpé qui pourrait piéger des sources).
 - **Exploits navigateur** : faux site héberge NIT pour identifier IPs réelles.
-- **Tracking** : faux site ajoute beacons pour identifier visiteurs.
+- **Tracking** : faux site ajoute des balises de suivi pour identifier visiteurs.
 
-**Cas réels documentés** : multiples miroirs imitant SecureDrop, de fausses versions de Tor Project lui-même, des copies cosmétiques de marketplaces (qui scament les acheteurs).
+**Cas réels documentés** : multiples miroirs imitant SecureDrop, de fausses versions de Tor Project lui-même, des copies cosmétiques de marketplaces (qui volent les acheteurs).
 
 ## 46.2 Identifier les sources d'autorité — par ordre de confiance
 
 1. **Site clearnet officiel de l'organisation**. La méthode la plus fiable : trouver l'adresse .onion sur le site clearnet officiel.
-2. **Header Onion-Location**. Les sites compatibles envoient un header HTTP `Onion-Location: <adresse.onion>` quand un visiteur arrive sur leur version clearnet. Tor Browser détecte ce header et propose une bannière « Cette page est disponible sur version .onion ». Garantie d'authenticité (le serveur officiel envoie l'info).
+2. **Header Onion-Location**. Les sites compatibles envoient un header HTTP `Onion-Location: <adresse.onion>` quand un visiteur arrive sur leur version clearnet. Tor Browser affiche alors un bouton « .onion disponible »[^onion-doc]. L'information vaut ce que vaut la connexion HTTPS au site officiel : excellente en général, nulle si vous êtes arrivé sur un **faux site clair**. L'inverse n'est pas vrai : **son absence ne signale rien**. Fin 2026, dw.com, theguardian.com ou proton.me l'envoient, bbc.com non.
 3. **Documentation officielle ou page d'aide** de l'organisation, mentionnant explicitement l'adresse.
-4. **Répertoire officiel reconnu** — par exemple, **Freedom of the Press Foundation** (freedom.press) maintient une liste centralisée des SecureDrop déployés.
+4. **Répertoire officiel reconnu** — par exemple, l'annuaire SecureDrop (securedrop.org/directory), tenu par la **Freedom of the Press Foundation**.
 5. **Annuaire communautaire reconnu** (Tor.taxi, Dark.fail) — uniquement en complément, jamais comme source primaire.
 6. **Hidden Wiki et listes anonymes** : non fiables comme source primaire.
 
@@ -44,26 +44,25 @@ Exemple complet, étape par étape.
 **Étape 1 — clearnet officiel**.
 
 - Naviguer sur bbc.com (depuis Tor Browser ou tout navigateur).
-- Chercher « onion » ou « Tor » dans la barre de recherche du site, ou Google « BBC .onion site ».
-- Trouver l'article officiel BBC : « The BBC's .onion site explained ».
+- Chercher « onion » ou « Tor » dans la barre de recherche du site, ou un moteur, puis vérifier que la page trouvée est bien sur bbc.com ou bbc.co.uk.
+- Trouver l'article officiel de 2019 qui annonce le miroir[^bbc-onion].
 - Adresse mentionnée : `bbcnewsd73hkzno2ini43t4gblxvycyac5aw4gnv7t2rccijh7745uqd.onion`.
 
-**Étape 2 — Onion-Location header**.
+**Étape 2 — seconde source**.
 
-- Visiter bbc.com depuis Tor Browser.
-- Observer la bannière « .onion available ». Cliquer pour redirect.
-- Confirmer que l'adresse correspond à celle de l'étape 1.
+- La BBC n'envoie pas l'en-tête Onion-Location (constaté fin 2026) : passer par la liste d'Alec Muffett[^onion-liste-3], qui donne pour chaque adresse le lien vers la preuve officielle.
+- Pour s'exercer à l'en-tête, faire le même parcours avec **dw.com** : bouton « .onion disponible », puis comparaison.
 
 **Étape 3 — comparaison caractère par caractère**.
 
-- Bien aligner les deux adresses : `bbcnewsd73hkzno2ini43t4gblxvycyac5aw4gnv7t2rccijh7745uqd.onion`.
+- Aligner les deux adresses, ou les comparer par un **test d'égalité** dans un éditeur ou un tableur, plus fiable que l'œil : `bbcnewsd73hkzno2ini43t4gblxvycyac5aw4gnv7t2rccijh7745uqd.onion`.
 - Comparer chaque caractère. Pas seulement le préfixe. La fin (`uqd.onion`) doit aussi matcher.
 
 **Étape 4 — première visite**.
 
 - Coller l'adresse dans Tor Browser.
 - Vérifier que la page charge correctement (logo BBC, structure familière).
-- Pas d'avertissement de certificat (si HTTPS sur .onion, le certificat doit être valide).
+- Regarder l'icône d'oignon : simple si tout va bien, barrée ou avec un avertissement en cas de contenu non sûr ou de certificat invalide. Un .onion en HTTP simple reste **chiffré de bout en bout** par Tor.
 - Naviguer quelques articles, comparer avec bbc.com (les contenus doivent être cohérents).
 
 **Étape 5 — bookmark et documentation**.
@@ -79,9 +78,9 @@ SecureDrop est plus sensible que BBC — destiné à des sources lanceurs d'aler
 
 **Le mécanisme officiel SecureDrop** :
 
-- Chaque média qui déploie SecureDrop documente son adresse .onion sur **son site clearnet officiel**.
+- Chaque média qui déploie SecureDrop publie son adresse .onion sur **son site clearnet officiel**.
 - L'adresse SecureDrop est différente du miroir « news » du média.
-- La fondation **Freedom of the Press Foundation** (freedom.press) maintient une liste centralisée.
+- La fondation **Freedom of the Press Foundation** (freedom.press) tient un annuaire[^sd-annuaire-3] et des **noms lisibles**, comme `nom.securedrop.tor.onion`, que Tor Browser traduit vers la vraie adresse.
 
 **Walkthrough — SecureDrop NYT**.
 
@@ -89,7 +88,7 @@ SecureDrop est plus sensible que BBC — destiné à des sources lanceurs d'aler
 2. Chercher « tips » ou « confidential tips » dans le menu.
 3. Trouver la page « How to Tip the NYT » qui détaille les méthodes (post, encrypted email, Signal, SecureDrop).
 4. Adresse SecureDrop NYT mentionnée explicitement.
-5. Cross-check sur freedom.press/securedrop/directory : la NYT y est listée avec son adresse, qui doit matcher.
+5. Recouper sur securedrop.org/directory : la NYT y est listée avec son adresse, qui doit matcher.
 6. Si les deux sources concordent : adresse authentique.
 
 **Précaution importante** : une instance SecureDrop ne se « teste pas » en envoyant un message factice. Un tel comportement pollue le canal de réception du média et peut déclencher une analyse inutile côté journalistes. La visite est strictement passive — observer la page d'accueil, capturer pour documentation, ne pas interagir.
@@ -115,17 +114,18 @@ Méthodologie pour vérifier si une adresse suspecte est un faux miroir.
 
 **Signaux techniques** :
 
-- Absence d'Onion-Location quand le site officiel en propose un.
-- Scripts inhabituels (en mode Safest, JS bloqué donne des indices indirects).
+- Adresse différente de celle de l'en-tête Onion-Location, quand le site officiel en envoie un.
+- Demande d'activer JavaScript, absente du site d'origine.
 - Redirections vers domaines non cohérents.
 - Téléchargements proposés sans justification.
-- Latence anormalement faible (peut indiquer hosting non-Tor traditionnel masqué).
+
+La **vitesse** ne prouve rien : un faux miroir et un vrai passent par les mêmes circuits.
 
 **En cas de doute** :
 
 - Ne pas continuer la navigation.
 - Documenter l'adresse suspecte (capture, hash de la page).
-- Signaler au CSIRT compétent (CERT-FR pour France) pour évaluation.
+- Signaler : au CERT-FR pour une organisation, à PHAROS pour un contenu illicite.
 - Pour les médias : signaler à l'organisation usurpée.
 
 ## 46.6 Le cas des moteurs de recherche .onion
@@ -133,7 +133,7 @@ Méthodologie pour vérifier si une adresse suspecte est un faux miroir.
 Pour les exercices de cette partie, **seuls DuckDuckGo et Ahmia doivent être utilisés**. Les autres moteurs (Torch, Haystak, Tor66, Excavator) sont mentionnés pour culture générale, mais leur usage peut exposer à des résultats non maîtrisés, y compris illicites ou frauduleux.
 
 - **Ahmia** : projet documenté, filtre CSAM strict, source d'autorité raisonnable. Adresse vérifiable sur ahmia.fi.
-- **DuckDuckGo .onion** : indexe le clearnet via Tor exit, pas le contenu .onion. Moteur principal de Tor Browser par défaut.
+- **DuckDuckGo .onion** : cherche dans le web ordinaire, **pas** dans les sites .onion. La requête reste à l'intérieur de Tor ; ce sont les clics sur les résultats qui passent par un relais de sortie. Moteur principal de Tor Browser par défaut.
 
 Pour un analyste pro qui doit explorer du contenu .onion criminel dans le cadre d'une mission, l'élargissement aux autres moteurs est possible — mais relève alors du cadre Partie V, pas des exercices de cette partie.
 
@@ -148,10 +148,15 @@ Pour un programme d'investigation durable, **constituer et maintenir une liste i
 | BBC | Média | bbcnewsd73...uqd.onion | bbc.com (article ref) | YYYY-MM-DD | Analyste | Actif |
 | Tor Project | Institution | 2gzyxa5ihm7...wid.onion | torproject.org | YYYY-MM-DD | Analyste | Actif |
 | ProPublica | Média | p53lf57qovy...uqd.onion | propublica.org | YYYY-MM-DD | Analyste | Actif |
-| SecureDrop NYT | Lanceur d'alerte | (adresse complète) | nytimes.com tips + freedom.press | YYYY-MM-DD | Analyste | Actif |
+| SecureDrop NYT | Lanceur d'alerte | (adresse complète) | nytimes.com tips + securedrop.org | YYYY-MM-DD | Analyste | Actif |
 
 **Règle** : une adresse non revérifiée depuis plusieurs mois ne doit pas être considérée comme fiable par défaut. Revue trimestrielle minimum.
 
-**Partage** : cette liste peut être partagée avec d'autres équipes internes (formation, communications, juridique). Pour le partage externe (ISAC), nettoyer ce qui est sensible et publier en TLP CLEAR.
+**Partage** : cette liste peut être partagée avec d'autres équipes internes (formation, communications, juridique). Pour le partage externe (ISAC), nettoyer ce qui est sensible et publier en TLP:CLEAR.
+
+[^onion-doc]: Tor Project, [onion services](https://support.torproject.org/onion-services/).
+[^bbc-onion]: BBC, [BBC News lance son miroir Tor](https://www.bbc.com/news/technology-50150981), 2019, page mise à jour depuis.
+[^onion-liste-3]: Alec Muffett, [Real-World Onion Sites](https://github.com/alecmuffett/real-world-onion-sites).
+[^sd-annuaire-3]: Freedom of the Press Foundation, [annuaire SecureDrop](https://securedrop.org/directory/), consulté en décembre 2026.
 
 ---

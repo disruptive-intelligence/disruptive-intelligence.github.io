@@ -15,11 +15,11 @@ Le dark web n'est pas une seule chose — c'est un **écosystème** composé d'a
 
 Six grandes catégories d'espaces dark web, détaillées en Partie III.
 
-**Forums** (Ch.10) : espaces de discussion structurés autour de thèmes (fraude, hacking, drogues, données, géographie). Modérés, avec hiérarchie de membres (newbie, member, trusted, VIP, moderator, admin), système de réputation. XSS Forum, Exploit.in, BreachForums successive, IndustrialLeaks (fictif, inspiré de cas réels).
+**Forums** (Ch.10) : espaces de discussion structurés autour de thèmes (fraude, hacking, drogues, données, géographie). Modérés, avec hiérarchie de membres (newbie, member, trusted, VIP, moderator, admin), système de réputation. Exploit.in, XSS (affaibli depuis juillet 2025), DamageLib, DarkForums, IndustrialLeaks (fictif, inspiré de cas réels).
 
-**Marchés (marketplaces)** (Ch.11) : plateformes d'e-commerce clandestin, avec listings, panier, escrow, ratings. AlphaBay historique, Abacus Market, BlackSprut (ru), Mega (ru), TorZon.
+**Marchés (marketplaces)** (Ch.11) : plateformes d'e-commerce clandestin, avec listings, panier, escrow, ratings. Kraken, BlackSprut, Mega et OMG!OMG! côté russophone ; côté occidental, un paysage instable depuis la chute d'Archetyp et la disparition d'Abacus en 2025.
 
-**Leak sites** (Ch.12) : vitrines publiques des groupes ransomware, où ils revendiquent les victimes et menacent de publier les données volées. LockBit, ALPHV/BlackCat, Black Basta, RansomHub, Play, Qilin — chacun avec son esthétique propre.
+**Leak sites** (Ch.12) : vitrines publiques des groupes ransomware, où ils revendiquent les victimes et menacent de publier les données volées. Fin 2026 : Qilin, The Gentlemen, INC Ransom, LockBit, Play, et Akira jusqu'à l'opération du 9 décembre. ALPHV, Black Basta et RansomHub appartiennent au passé.
 
 **Messageries et canaux** (Ch.13) : Telegram, Matrix via Tor, Session, Jabber/XMPP, Tox. Les messageries servent à la fois comme canaux opérationnels (négociations, coordination) et comme canaux de diffusion (canaux publics avec abonnés).
 
@@ -29,7 +29,7 @@ Six grandes catégories d'espaces dark web, détaillées en Partie III.
 
 ## 4.2 Les types d'acteurs
 
-**Opérateurs de plateformes** : développeurs et administrateurs des forums, marchés, leak sites. Économiquement, ils prélèvent des commissions (1-10% sur les transactions), des frais d'inscription, des frais de vendeur. Politiquement, ils arbitrent les conflits. Opérationnellement, ils gèrent la résilience technique.
+**Opérateurs de plateformes** : développeurs et administrateurs des forums, marchés, leak sites. Économiquement, ils prélèvent des commissions (quelques pourcents sur les transactions), des frais d'inscription, des frais de vendeur. Politiquement, ils arbitrent les conflits. Opérationnellement, ils gèrent la résilience technique.
 
 **Vendeurs** : acteurs qui monétisent des produits ou services sur les marchés. Spécialisations multiples : drug vendors, carders, credential brokers, fullz vendors, weapon vendors, 0-day brokers, service providers.
 
@@ -39,7 +39,7 @@ Six grandes catégories d'espaces dark web, détaillées en Partie III.
 
 **Affiliés RaaS** : opérateurs qui déploient un ransomware-as-a-service moyennant partage des gains avec le propriétaire du malware.
 
-**Blanchisseurs** : spécialistes de la conversion crypto → fiat utilisable, typiquement 10-30% de commission sur le montant blanchi.
+**Blanchisseurs** : spécialistes de la conversion crypto → fiat utilisable, contre une commission très variable selon le risque et le volume.
 
 **Services transversaux** : hébergeurs bulletproof, développeurs de malware, opérateurs botnets, crypters, spammers.
 
@@ -49,7 +49,7 @@ Six grandes catégories d'espaces dark web, détaillées en Partie III.
 
 **Flux d'information** : montée en crédibilité des vendeurs, annonces de produits/services, négociations, litiges. Support : forums, canaux dédiés aux marchés, messageries privées.
 
-**Flux financier** : paiements via cryptomonnaies (Bitcoin historique mais en repli, Monero en hausse, quelques stablecoins type USDT), escrow sur les marchés, blanchiment aval. Ch.8 détaille les mécanismes.
+**Flux financier** : paiements via cryptomonnaies (Bitcoin historique mais en repli, Monero en hausse sur les marchés occidentaux, stablecoins type USDT très présents dans le blanchiment), escrow sur les marchés, blanchiment aval. Ch.8 détaille les mécanismes.
 
 **Flux de confiance** : réputation construite par l'historique transactionnel, vouching par membres établis, arbitrage en cas de litige. Sans ces mécanismes, l'économie ne fonctionnerait pas. Ch.19 détaille.
 
@@ -61,17 +61,17 @@ Six grandes catégories d'espaces dark web, détaillées en Partie III.
 
 L'écosystème dark web est structuré par **plusieurs blocs linguistiques** largement cloisonnés.
 
-**Bloc russophone** : le plus large historiquement. Forums majeurs (XSS, Exploit.in, RAMP jusqu'à sa saisie en janvier 2026), marchés (Hydra historique, successeurs), opérateurs ransomware (LockBit, Conti, ALPHV). La ligne russophone inclut ex-URSS (Russie, Bélarus, Ukraine pré-2022, Kazakhstan, etc.). Règle opérationnelle tacite des groupes russophones : **ne pas cibler la CEI** (Communauté des États indépendants) — règle respectée en grande partie, traduite dans le code de certains ransomware (vérification de la langue du clavier, exclusion des locales russophones).
+**Bloc russophone** : le plus large historiquement. Forums majeurs (XSS, Exploit.in, RAMP jusqu'à sa saisie en janvier 2026), marchés (Hydra historique, successeurs), opérateurs ransomware (LockBit, Conti, ALPHV). La ligne russophone inclut ex-URSS (Russie, Bélarus, Ukraine pré-2022, Kazakhstan, etc.). Beaucoup de ces groupes ont disparu depuis, et les effectifs incluent des Ukrainiens. Règle tacite des groupes russophones : **ne pas cibler la CEI** (Communauté des États indépendants) — règle respectée en grande partie, traduite dans le code de certains ransomware (vérification de la langue du clavier, exclusion des locales russophones).
 
-**Bloc anglophone** : historiquement dominant pour les marchés généralistes (Silk Road, AlphaBay, Dream), devenu plus discret post-grandes saisies. Forums anglophones majeurs (BreachForums multiple, RaidForums historique).
+**Bloc anglophone** : historiquement dominant pour les marchés généralistes (Silk Road, AlphaBay, Dream), devenu instable après les saisies. Forums : RaidForums, BreachForums et ses copies, DarkForums, LeakBase jusqu'en mars 2026.
 
-**Bloc chinois** : opère largement sur des plateformes spécifiques, avec forums et canaux accessibles aux sinophones. Moins documenté dans les analyses vendor occidentales, nécessite une expertise linguistique spécialisée.
+**Bloc chinois** : opère largement sur **Telegram** et ses « plateformes de garantie » (Huione Guarantee, fermée en 2025, puis Xinbi et d'autres), qui servent de séquestre au blanchiment et aux arnaques : ces réseaux de blanchiment pèsent environ un cinquième du blanchiment connu en 2025[^cmln]. Moins documenté dans les analyses vendor occidentales, nécessite une expertise linguistique spécialisée.
 
 **Bloc persophone et arabophone** : croissance notable depuis 2020, avec des forums et canaux dédiés, activités orientées fraude, credentials, et parfois opérations liées à des tensions géopolitiques régionales.
 
-**Autres** : francophone (présence modeste, parfois sur forums anglophones), hispanophone (Amérique latine, forums cartels), portugaise (Brésil), turc, coréen.
+**Autres** : francophone (scène réduite, visée par une série de saisies dont la dernière en septembre 2025, §11.2), hispanophone (Amérique latine, forums cartels), portugaise (Brésil), turc, coréen.
 
-Pour l'analyste, la **barrière linguistique** est structurante : un analyste non russophone a une visibilité très partielle sur l'écosystème russophone. Les équipes CTI matures recrutent des locuteurs natifs ou utilisent des partenariats (SentinelOne, Recorded Future, Kaspersky, Sekoia, Group-IB ont tous des équipes multilingues).
+Pour l'analyste, la **barrière linguistique** est structurante : un analyste non russophone a une visibilité très partielle sur l'écosystème russophone. Les équipes CTI matures recrutent des locuteurs natifs ou utilisent des partenariats (plusieurs éditeurs de CTI ont des équipes multilingues). La traduction automatique aide à trier, mais rate l'argot, l'ironie et les fautes révélatrices.
 
 ## 4.5 Les évolutions structurantes 2020-2026
 
@@ -87,7 +87,7 @@ Plusieurs tendances transforment l'écosystème.
 
 **Intégration de l'IA**. Deepfakes, chatbots criminels, automatisation du phishing, assistance au développement de malware. L'IA abaisse encore les barrières pour les acteurs peu qualifiés, même si elle ne transforme pas un script kiddie en APT.
 
-**Retour de balancier vers les .onion**. Après le durcissement de Telegram post-Durov, certains acteurs retournent vers les forums .onion historiques — meilleure résilience juridique, même si accès plus friction.
+**Retour de balancier vers les .onion**. Après le durcissement de Telegram, certains acteurs reviennent vers des .onion. Mouvement partiel : les saisies de 2025-2026 ont aussi abîmé la confiance dans les forums, et une partie des échanges s'est repliée dans des groupes privés[^ramp-apres].
 
 ## 4.6 Ce que l'analyste doit retenir
 
@@ -95,8 +95,11 @@ Trois principes opérationnels pour aborder le dark web.
 
 **C'est un écosystème, pas un lieu**. On n'« entre pas dans le dark web » comme on entre dans un bâtiment — on observe un ensemble d'espaces distincts, chacun avec ses règles, sa langue, ses acteurs. L'investigation se déplace entre forums, marchés, messageries, leak sites selon les pistes.
 
-**Les acteurs jouent des rôles spécialisés**. L'IAB ne fait pas de ransomware ; l'opérateur RaaS n'exfiltre pas ; le blanchisseur ne vole pas. Cette spécialisation structure les chaînes d'attaque et fournit les angles d'investigation.
+**Les acteurs jouent des rôles spécialisés**. Le plus souvent, l'IAB vend l'accès, l'affilié attaque, l'opérateur fournit l'outil et la vitrine, le blanchisseur encaisse. Certains groupes cumulent les rôles, d'où l'intérêt de le vérifier. Cette spécialisation structure les chaînes d'attaque et fournit les angles d'investigation.
 
 **L'écosystème évolue vite**. Un forum qui dominait il y a 18 mois a pu exit-scammer, être saisi, ou migrer. Les statistiques de prix bougent, les pseudonymes changent, les plateformes tombent. La connaissance acquise doit être rafraîchie en continu — ce qui fait de la veille (Ch.27) un pilier de la pratique.
+
+[^cmln]: Chainalysis, [les réseaux de blanchiment sinophones](https://www.chainalysis.com/blog/2026-crypto-money-laundering/), 27 janvier 2026.
+[^ramp-apres]: Rapid7, [l'après-RAMP](https://www.rapid7.com/blog/post/tr-post-ramp-allegations-fragmentation-ransomware-underground-rebuild/), 25 février 2026.
 
 ---

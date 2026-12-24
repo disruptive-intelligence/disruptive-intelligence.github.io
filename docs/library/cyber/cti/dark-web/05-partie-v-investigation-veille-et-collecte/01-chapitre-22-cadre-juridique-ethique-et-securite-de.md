@@ -9,28 +9,40 @@ up:
   - index.md
 ---
 
-Avant tout outil technique, l'analyste dark web doit maîtriser le cadre légal qui encadre son activité. Consulter un forum cybercriminel n'est pas illégal en soi — mais certains actes d'investigation le sont, et d'autres sont dans une **zone grise** qu'il faut savoir naviguer.
+Avant tout outil technique, l'analyste dark web doit maîtriser le cadre légal qui encadre son activité. Consulter un forum cybercriminel n'est pas illégal en soi — mais plusieurs gestes courants de l'investigation le sont, y compris de bonne foi. Ce chapitre décrit des **risques**, il ne remplace pas l'avis d'un juriste.
 
 ## 22.1 Le cadre français
 
 **Code pénal articles 323-1 à 323-8**. Atteinte aux STAD (systèmes de traitement automatisé de données). Incrimine :
 
-- **323-1** : l'accès ou le maintien frauduleux dans un STAD (maximum 3 ans d'emprisonnement et 100 000 € d'amende ; circonstances aggravantes si suppression/modification de données : 5 ans, 150 000 €).
-- **323-2** : l'entrave du fonctionnement d'un STAD (7 ans, 300 000 €).
-- **323-3** : la modification frauduleuse de données (7 ans, 300 000 €).
-- **323-3-1** : la détention et la diffusion d'outils conçus pour commettre ces infractions — **article clé pour l'analyste**, qui encadre la manipulation d'outils offensifs.
+- **323-1** : l'accès ou le maintien frauduleux dans un STAD (maximum 3 ans d'emprisonnement et 100 000 € d'amende ; 5 ans et 150 000 € si des données sont supprimées ou modifiées). **Entrer dans un compte avec un identifiant trouvé dans un log en relève**, même « pour vérifier ».
+- **323-2** : l'entrave au fonctionnement d'un STAD (5 ans, 150 000 €).
+- **323-3** : introduire, **extraire, détenir, reproduire, transmettre**, supprimer ou modifier frauduleusement des données (5 ans, 150 000 €). **C'est l'article clé pour l'analyste** : garder ou faire circuler une base volée peut y tomber.
+- Ces peines montent à **7 ans et 300 000 €** quand sont visées des données personnelles traitées par l'État[^cp-323].
+- **323-3-1** : la détention et la diffusion d'outils conçus pour commettre ces infractions, **sans motif légitime**. La recherche et la sécurité informatique sont citées comme motifs légitimes : encore faut-il pouvoir le démontrer (mission écrite, périmètre, journal).
+- **323-3-2** : administrer une plateforme en ligne qui facilite sciemment des transactions illicites. Il vise les opérateurs de marchés.
+
+**Autres textes à connaître** :
+
+- **Recel (321-1)** : détenir ou utiliser le produit d'un délit en connaissance de cause. En février 2026, la Cour de cassation l'a admis pour une **information** détournée et utilisée[^recel-info].
+- **Collecte déloyale (226-18)** : recueillir des données personnelles par un moyen frauduleux, déloyal ou illicite (5 ans, 300 000 €).
+- **Usurpation d'identité (226-4-1)** : un personnage inventé, oui ; l'identité ou la photo d'une **personne réelle**, non.
 
 **Loi du 24 juillet 2015 sur le renseignement** et articles associés dans le Code de la sécurité intérieure : cadre des activités de renseignement encadrées par l'État. L'analyste privé n'opère pas sous ce régime, mais les agences partenaires (DGSI, DGSE) peuvent.
 
 **Loi Informatique et Libertés + RGPD**. La collecte et le traitement de données personnelles exposées (même exposées par un attaquant) restent soumis aux régimes de protection. Un analyste qui capture un dump contenant des données personnelles doit gérer ce stock selon les règles applicables — base légale de traitement, minimisation, sécurisation, suppression post-exploitation.
 
-**Code de procédure pénale article 40**. Tout fonctionnaire qui, dans l'exercice de ses fonctions, acquiert la connaissance d'un crime ou d'un délit, est tenu d'en aviser le procureur. Un analyste fonctionnaire (service public, OIV) peut être concerné — même en secteur privé, la logique de signalement est structurante.
+**Signaler : qui est obligé ?**
+
+- **Fonctionnaires, officiers publics et autorités constituées** : l'article 40 du code de procédure pénale impose d'aviser le procureur d'un crime ou d'un délit appris dans l'exercice des fonctions. Le statut d'OIV d'une entreprise ne crée **pas** cette obligation pour ses salariés.
+- **Tout le monde** : l'article 434-1 du code pénal punit le fait de taire un **crime** que l'on pourrait encore empêcher ou limiter.
+- **Contenus illicites en ligne** : PHAROS (internet-signalement.gouv.fr).
 
 **Cadre ANSSI / OIV**. Les OIV ont obligation de notification d'incidents significatifs à l'ANSSI. Les prestataires PASSI/PDIS/PRIS opèrent sous qualification.
 
 ## 22.2 Le cadre européen
 
-**Directive NIS 2 (UE 2022/2555)**. Transposée en France et dans tous les États membres. Obligations de cybersécurité et notification pour les entités essentielles et importantes dans 18 secteurs. Les analystes opérant pour ces entités ont un rôle dans la posture de notification.
+**Directive NIS 2 (UE 2022/2555)**. En France, la loi « Résilience » qui la transpose a été adoptée définitivement le 15 décembre 2026 ; ses décrets fixeront le détail. Vérifier l'état en vigueur avant de citer une obligation. Obligations de cybersécurité et notification pour les entités essentielles et importantes dans 18 secteurs. Les analystes opérant pour ces entités ont un rôle dans la posture de notification.
 
 **RGPD**. Régit les données personnelles. Les dumps contenant données personnelles doivent être traités avec base légale (intérêt légitime de l'investigation, mission de service public, etc.), minimisation, sécurité.
 
@@ -38,27 +50,43 @@ Avant tout outil technique, l'analyste dark web doit maîtriser le cadre légal 
 
 **EU Cyber Solidarity Act (2024)**. Crée un réseau européen de SOC et un mécanisme de réponse d'urgence pour incidents cyber transfrontaliers.
 
-**EU Cyber Sanctions Regime**. Sanctions ciblées contre cyberacteurs malveillants.
+**EU Cyber Sanctions Regime**. Sanctions ciblées (gel des avoirs, interdiction de mise à disposition de fonds), prolongées régulièrement. Payer une entité listée est une infraction.
 
 ## 22.3 Les zones grises
 
-Plusieurs activités sont **dans la zone grise** — techniquement légales mais nécessitent prudence.
+Plusieurs activités sont **dans la zone grise** — défendables ou risquées selon le contexte. La question à se poser : *est-ce que j'observe, ou est-ce que je participe ?*
 
-**Consulter des forums criminels**. Légal en tant que tel. La simple consultation d'un contenu publiquement accessible (même sur .onion) n'est pas une infraction.
+**Consulter des forums criminels**. Légal en tant que tel, avec une **exception absolue** : les contenus pédocriminels, dont la seule consultation habituelle ou payante est punie.
 
-**Créer un compte sur un forum criminel**. Nécessaire pour accéder aux zones fermées. Légal, avec précautions — le pseudonyme ne doit pas être utilisé pour commettre des infractions (solliciter des services criminels, acheter des données, participer à des discussions opérationnelles).
+**Créer un compte sur un forum criminel**. Un compte de **lecture**, au nom inventé, est défendable. Trois limites :
 
-**Télécharger des échantillons**. Zone sensible. Télécharger un fichier contenant des données personnelles (même publiquement exposées par l'attaquant) peut contrevenir au RGPD. Télécharger du malware pour analyse est **généralement accepté** dans un cadre de recherche, mais la détention de malware est encadrée par l'article 323-3-1. Pratique recommandée : n'en télécharger que ce qui est strictement nécessaire à la mission, documenter la justification, sécuriser le stock, supprimer après exploitation.
+- ne pas contourner un contrôle d'accès (faux parrainage, identifiants d'autrui) : le maintien frauduleux n'est pas loin ;
+- ne pas poster pour gagner en crédibilité : partager un fichier ou un conseil peut devenir une aide à l'infraction ;
+- ne pas payer de droit d'entrée : l'argent finance la plateforme.
 
-**Télécharger des données volées**. Encore plus sensible. Principe : **nécessité et proportionnalité**. Télécharger un échantillon pour authentification est différent de télécharger l'intégralité d'un dump.
+**Télécharger des échantillons**. Zone sensible : détention de données extraites frauduleusement (323-3), recel, RGPD. Le cas le plus sûr est celui du **propriétaire des données**, ou de son prestataire mandaté par écrit, qui récupère le strict nécessaire. Pour le malware, le motif légitime de l'article 323-3-1 s'apprécie au vu de la mission et des mesures de sécurité.
 
-**Télécharger du CSAM**. **Interdit absolument**. Même dans un cadre d'investigation, la détention est criminelle. Les investigations CSAM relèvent des autorités judiciaires avec cadre spécifique (pornographie enfantine, articles 227-23 et suivants du Code pénal).
+**Télécharger des données volées**. À éviter. Aucune « exception recherche » générale ne couvre le téléchargement d'une base volée. Et les données d'un **tiers** (une autre victime du même groupe) ne vous regardent pas : prévenir le CERT-FR ou la victime, sans récupérer ses fichiers.
 
-**Payer pour obtenir de l'information**. Dépend du contexte. Payer un droit d'entrée forum pour investigation : généralement accepté avec autorisation hiérarchique et traçabilité. Acheter des données volées : **risqué** — peut constituer recel. La DGSI accompagne ces cas.
+**Télécharger du CSAM**. **Interdit absolument**. Même dans un cadre d'investigation, la détention est criminelle. Les investigations CSAM relèvent des autorités judiciaires avec cadre spécifique (articles 227-23 et suivants du code pénal). En cas de rencontre fortuite : fermer, noter l'heure et l'adresse, **ne faire aucune capture**, signaler à PHAROS, prévenir son responsable.
 
-**Contacter un vendeur en se faisant passer pour acheteur**. Zone grise classique. Généralement accepté pour investigation avec encadrement, mais peut constituer provocation dans certains cadres — la jurisprudence française est restrictive sur la **provocation à la commission d'infraction**. L'analyste doit se présenter comme acheteur potentiel pour obtenir des échantillons, mais ne pas pousser le vendeur à augmenter son activité criminelle.
+**Payer pour obtenir de l'information ou des données**. À exclure pour un acteur privé : recel, financement d'une infraction, sanctions possibles si le vendeur est listé. Une autorisation interne n'y change rien.
 
-**Infiltrer un groupe comme membre actif**. Réservé aux forces de l'ordre avec mandat judiciaire. Un analyste privé qui « infiltrerait » un groupe criminel dépasse largement le cadre légal.
+**Contacter un vendeur en se faisant passer pour acheteur**. À laisser aux enquêteurs. L'**enquête sous pseudonyme** (article 230-46 du code de procédure pénale) est réservée à des policiers et gendarmes habilités ; certains actes, comme l'acquisition d'un contenu illicite, exigent l'autorisation d'un magistrat, et les actes ne peuvent pas **inciter** à commettre une infraction[^pseudonyme]. Aucun texte équivalent ne protège un analyste privé.
+
+**Infiltrer un groupe comme membre actif**. Réservé aux forces de l'ordre, sous contrôle judiciaire.
+
+**« La DGSI est d'accord »**. L'échange avec un service aide à coordonner, mais une approbation orale n'est **pas une immunité**. Si un acte réservé est nécessaire, c'est le service qui l'accomplit.
+
+| Geste | Analyste privé | Enquêteur habilité |
+|---|---|---|
+| Lire un espace accessible | Oui | Oui |
+| Capturer une annonce | Oui, au strict nécessaire | Oui |
+| Récupérer les fichiers de son client | Oui, avec mandat écrit | Oui |
+| Récupérer les fichiers d'un tiers | Non | Dans le cadre de l'enquête |
+| Discuter avec le vendeur | Non | Oui, sans provocation |
+| Acheter un échantillon | Non | Avec autorisation d'un magistrat |
+| Tester un identifiant volé | Non, hors client et accord écrit | Selon la procédure |
 
 ## 22.4 L'éthique professionnelle
 
@@ -70,11 +98,11 @@ Au-delà de la légalité stricte, plusieurs principes éthiques s'appliquent.
 
 **Non-exploitation abusive**. Les données volées peuvent contenir des informations sensibles (vie privée, communications intimes, données médicales). L'analyste ne les exploite qu'au strict nécessaire à la mission, pas par curiosité.
 
-**Transparence hiérarchique**. Les choix d'investigation sensibles (contact vendeur, paiement, téléchargement) sont documentés et autorisés par la hiérarchie.
+**Transparence hiérarchique**. Les choix d'investigation sensibles (création de compte, téléchargement, partage) sont documentés et autorisés par la hiérarchie.
 
 **Respect des victimes**. Les victimes de breach sont des personnes. Contact avec elles doit respecter leur dignité — ni sensationnaliser, ni exploiter leur détresse.
 
-**Coopération avec autorités**. Si l'investigation révèle des infractions graves (trafic humain, CSAM, terrorisme), signalement obligatoire aux autorités compétentes. Le secret professionnel n'est pas absolu.
+**Coopération avec autorités**. Si l'investigation révèle des infractions graves (trafic humain, CSAM, terrorisme), signalement aux autorités compétentes, obligatoire dans les cas vus au §22.1. Le secret professionnel n'est pas absolu.
 
 ## 22.5 La sécurité personnelle de l'analyste
 
@@ -92,20 +120,33 @@ L'investigation dark web expose à plusieurs risques **personnels**.
 
 ## 22.6 Fil rouge — DARKSTREAM : encadrement légal
 
-> **🌐 DARKSTREAM — Épisode 12 : cadrage DGSI**
+> **🌐 DARKSTREAM — Épisode 12 : qui a le droit de faire quoi**
 >
-> Lucas prépare son premier contact avec aero_source. Avant action, validation DGSI obligatoire.
+> L'équipe voudrait parler à aero_source. Le juriste d'Athéna réunit Vectris et l'interlocuteur de la DGSI pour fixer les rôles **par écrit**.
 >
-> Réunion avec l'officier DGSI référent. Points validés :
-> - **Contact OK** sous persona « mapletech » — acheteur technologique intéressé par specs aéronautiques. Légende crédible.
-> - **Pas d'engagement ferme d'achat** — Lucas peut exprimer intérêt, demander échantillons, négocier indirectement, mais jamais confirmer la transaction. La DGSI précise : « ne provoquez pas la vente, cherchez à comprendre ».
-> - **Pas de téléchargement de l'intégralité** — échantillons acceptés pour authentification, le dump complet non.
-> - **Remontée bi-hebdomadaire** : Lucas briefe la DGSI tous les 3-4 jours sur l'évolution.
-> - **Arrêt immédiat** si Lucas perçoit un risque d'exposition (persona identifiée comme analyste, menaces, contre-enquête).
-> - **Pas d'achat** des données. Si aero_source impose paiement pour les échantillons (rare), arrêt de l'investigation de ce côté.
+> **Athéna (Lucas)** :
 >
-> Tous les échanges XMPP sont archivés (logs chiffrés chez Athéna, accessibles DGSI). Capture d'écran au fur et à mesure. Hash des fichiers téléchargés. Documentation exhaustive du cheminement d'investigation.
+> - observe et capture ce qui est lisible ;
+> - examine, pour le compte de Vectris, les fichiers **appartenant à Vectris** ;
+> - ne contacte personne, n'achète rien, ne télécharge pas le lot complet.
 >
-> Cette rigueur procédurale est **la condition de l'utilisabilité** de ce que Lucas produira. Un rapport sans chain of custody documentée n'a aucune valeur judiciaire. Un rapport trop fondé sur des actions juridiquement douteuses peut être écarté.
+> **Vectris** :
+>
+> - dépose plainte, point de départ de l'enquête judiciaire ;
+> - vérifie l'authenticité des fichiers ;
+> - gère ses notifications (CNIL sous 72 heures si des données personnelles sont touchées, ANSSI, clients de défense).
+>
+> **Enquêteurs habilités** :
+>
+> - mènent l'enquête sous pseudonyme, avec l'accord du magistrat ;
+> - adressent les réquisitions aux plateformes d'échange et aux hébergeurs.
+>
+> **Arrêt immédiat** des observations si Lucas se croit repéré.
+>
+> Cette répartition protège l'analyste, mais aussi l'enquête. En France, la preuve pénale est libre : une pièce d'un particulier n'est pas écartée du seul fait qu'elle est discutable. Elle peut en revanche être contestée, et **valoir une poursuite à celui qui l'a obtenue**.
+
+[^cp-323]: Légifrance, [code pénal, articles 323-1 à 323-8](https://www.legifrance.gouv.fr/codes/id/LEGISCTA000006149839/2026-02-02).
+[^recel-info]: Cour de cassation, chambre criminelle, 18 février 2026, n° 24-82.611, commenté par [Osten Avocats](https://www.osten-avocats.com/2026/10/22/recel-dinformation-peut-on-receler-une-information-detournee-au-prejudice-dune-entreprise/).
+[^pseudonyme]: Gendarmerie nationale, [l'enquête sous pseudonyme](https://www.gendarmerie.interieur.gouv.fr/gendinfo/dossiers/lutte-contre-la-criminalite-organisee/l-enquete-sous-pseudonyme-un-levier-essentiel-dans-la-traque-contre-les-criminels).
 
 ---

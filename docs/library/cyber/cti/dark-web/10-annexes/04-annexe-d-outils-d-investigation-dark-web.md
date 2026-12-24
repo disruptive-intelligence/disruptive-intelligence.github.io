@@ -23,27 +23,29 @@ up:
 
 | Outil | Usage | Coût |
 |---|---|---|
-| **Hunchly** | Capture structurée d'investigation, horodatage | Commercial (~130 USD/an) |
-| **OSINT Cloner** | Alternative open source | Gratuit |
-| **wget / curl + torify** | Récupération CLI via Tor | Gratuit |
-| **Aquatone** | Capture screenshot en masse | Gratuit, open source |
-| **Eyewitness** | Reconnaissance web automatique | Gratuit, open source |
-| **OnionScan** | Audit OPSEC de services .onion | Gratuit, open source |
+| **Hunchly** | Capture structurée, horodatage, condensats ; pas dans Tor Browser | Commercial (99 €/an) |
+| **ArchiveWeb.page, Browsertrix** | Archives rejouables (WACZ) | Gratuit, open source |
+| **SingleFile** | Page complète en un fichier | Gratuit, open source |
+| **oniux, torsocks** | Outils en ligne de commande à travers Tor | Gratuit, open source |
+| **EyeWitness, gowitness** | Captures en masse | Gratuit, open source |
+| **AIL Framework** | Collecte et analyse de pastes et de .onion (CIRCL) | Gratuit, open source |
 
 ## D.3 Plateformes commerciales CTI
 
-| Plateforme | Force principale | Ordre de prix |
-|---|---|---|
-| **Recorded Future** | Vision globale, intégration extensive | 100k - 500k+ USD/an |
-| **Flashpoint** | Russophone, Telegram | 100k - 300k USD/an |
-| **Intel471** | Acteurs, cybercrime profondeur | 100k - 300k USD/an |
-| **SOCRadar** | Rapport qualité/prix, PME-friendly | 30k - 100k USD/an |
-| **Flare** | Niche dark web et data leaks | 30k - 100k USD/an |
-| **DarkOwl** | Crawling .onion étendu | 50k - 200k USD/an |
-| **Cybersixgill** (Zenity) | Profilage, attribution | 100k - 300k USD/an |
-| **Hudson Rock** | Stealer logs spécialisé | 30k - 100k USD/an |
-| **KELA** | Russophone fort | 100k - 300k USD/an |
-| **Group-IB** | Vision Europe/Asie | 100k - 300k USD/an |
+| Plateforme | Force principale |
+|---|---|
+| **Recorded Future** (Mastercard) | Couverture large, intégrations |
+| **Flashpoint** | Forums, Telegram, vulnérabilités |
+| **Intel 471** | Acteurs, cybercrime en profondeur |
+| **SOCRadar** | Accessible aux structures moyennes |
+| **Flare** | Fuites, stealer logs |
+| **DarkOwl** | Exploration étendue des .onion |
+| **Bitsight** (ex-Cybersixgill) | Collecte automatisée, profilage |
+| **Hudson Rock** | Stealer logs |
+| **KELA** | Cybercrime russophone |
+| **Group-IB** | Europe, Asie |
+
+Tarifs sur devis, de quelques milliers à plusieurs centaines de milliers d'euros par an. Demander un **essai sur ses propres domaines** : c'est la seule comparaison utile.
 
 ## D.4 OSINT et pivoting
 
@@ -52,8 +54,8 @@ up:
 | **Maltego** | Graphing relations entités |
 | **SpiderFoot** | Reconnaissance automatisée |
 | **Have I Been Pwned** | Vérification breaches publics |
-| **DeHashed** | Recherche dans dumps publics |
-| **LeakCheck, Snusbase** | Bases de breach |
+| **DeHashed** | Contenu de fuites, revendu : avis juridique préalable (Ch.48) |
+| **LeakCheck, Snusbase** | Même réserve |
 | **IntelX** | Archives leaks et .onion |
 | **GitHub dorking** | Secrets dans repos publics |
 | **Reverse image search** | Google Images, TinEye, Yandex |
@@ -67,13 +69,12 @@ up:
 | **Chainalysis** (Reactor, KYT) | Standard industrie, labellisation massive |
 | **TRM Labs** (Forensics) | Compliance et investigation |
 | **Elliptic** (Navigator) | Graphing et labellisation |
-| **CipherTrace** | Mastercard subsidiary |
-| **Crystal** | Bitfury subsidiary |
-| **Breadcrumbs.app** | Open access partiel |
-| **OXT.me** | Open Bitcoin analysis |
+| **Crystal Intelligence, Merkle Science** | Autres plateformes commerciales |
+| **Arkham** | Étiquettes ouvertes, contributives : à vérifier |
+| **Breadcrumbs.app** | Graphes, accès gratuit limité |
 | **WalletExplorer** | Clustering basique |
-| **Blockstream.info, Mempool.space** | Bitcoin explorers |
-| **Etherscan, Tronscan** | Ethereum, TRON explorers |
+| **Blockstream.info, Mempool.space** | Explorateurs Bitcoin |
+| **Etherscan, Tronscan** | Explorateurs Ethereum et TRON |
 
 ## D.6 Threat intelligence platforms
 
@@ -88,7 +89,7 @@ up:
 
 | Outil | Usage |
 |---|---|
-| **Ransomwatch** | Archive open source des leak sites |
+| **RansomLook, ransomware.live** | Suivi public des revendications (Ransomwatch est archivé) |
 | **Ransomfeed.it** | Agrégateur public |
 | **SOCRadar Threat Hunting** | Commercial |
 | **DarkOwl Vision** | Commercial |
@@ -99,9 +100,9 @@ up:
 | Outil | Usage |
 |---|---|
 | **exiftool** | Extraction métadonnées |
-| **VirusTotal** | Scan multi-AV |
-| **Hybrid Analysis, Joe Sandbox** | Sandboxing |
-| **ANY.RUN** | Sandboxing interactif |
+| **VirusTotal** | Recherche par **condensat**. Ne jamais y déposer un document client ou volé : il devient accessible à d'autres |
+| **Hybrid Analysis, Joe Sandbox, ANY.RUN** | Exécution observée ; versions gratuites **publiques**, même réserve |
+| **oletools, pdfid** | Macros et contenu actif, en local |
 | **CyberChef** | Conversions, decoding |
 | **Wireshark** | Analyse réseau |
 | **Volatility** | Analyse mémoire |
@@ -111,9 +112,9 @@ up:
 | Outil | Usage |
 |---|---|
 | **GPG / GnuPG** | Signature et chiffrement PGP |
-| **Pidgin + OTR** | XMPP avec chiffrement |
+| **Gajim, Dino (OMEMO)** | XMPP chiffré ; Pidgin et OTR sont anciens |
 | **Signal, Wire** | Messagerie chiffrée pour équipe |
-| **Element / Matrix** | Communication chiffrée fédérée |
+| **Element / Matrix** | Messagerie fédérée ; chiffrement à vérifier salon par salon |
 | **OnionShare** | Partage de fichiers via Tor |
 
 ---

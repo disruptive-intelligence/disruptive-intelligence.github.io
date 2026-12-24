@@ -13,23 +13,32 @@ Les **messageries et canaux** sont la couche temps réel du dark web. Là où fo
 
 ## 13.1 Les plateformes dominantes
 
-**Telegram**. Dominant dans la cybercriminalité 2020-2024. Facilité d'usage, canaux publics avec des milliers d'abonnés, canaux privés invitation-only, groupes de discussion, bots. Historiquement perçu comme plus tolérant que les alternatives — politique de modération limitée.
+**Telegram**. Dominant dans la cybercriminalité 2020-2024. Facilité d'usage, canaux publics avec des milliers d'abonnés, canaux privés invitation-only, groupes de discussion, bots. **Piège courant** : les groupes, les canaux et les conversations ordinaires ne sont **pas** chiffrés de bout en bout ; Telegram peut les lire. Seuls les « échanges secrets », à deux et sur un appareil, le sont.
 
-**Impact de l'arrestation de Pavel Durov (août 2024)**. Suite à l'interpellation en France, Telegram a durci significativement sa modération — suppression massive de canaux criminels, coopération accrue avec les autorités sur les requêtes légales. Résultat : **migration partielle** de certains acteurs vers d'autres plateformes (Session, Matrix sur Tor, XMPP, retour aux forums .onion), mais Telegram reste dominant en volume absolu.
+**Impact de l'arrestation de Pavel Durov (août 2024)**. En septembre 2024, Telegram a étendu sa politique : adresse IP et numéro de téléphone peuvent être transmis sur demande judiciaire valide pour toute infraction à ses conditions, plus seulement pour terrorisme[^telegram-regles]. Les transmissions ont fortement augmenté[^telegram-chiffres] et des canaux ont été supprimés en masse. Résultat : **migration partielle** de certains acteurs vers d'autres plateformes (Session, Matrix sur Tor, XMPP, retour aux forums .onion), mais Telegram reste dominant en volume absolu.
 
-**XMPP (Jabber)**. Historiquement central dans la cybercriminalité russophone. Chaque utilisateur un JID (jabber ID) type `username@domain.com`. Chiffrement de bout en bout via OMEMO ou OTR. Serveurs non-custodial (l'admin du serveur ne peut pas lire les messages chiffrés). Résilient — si un serveur tombe, l'utilisateur peut migrer en changeant de JID. Usage encore courant chez les acteurs sérieux.
+**XMPP (Jabber)**. Historiquement central dans la cybercriminalité russophone. Chaque utilisateur un JID (jabber ID) type `username@domain.com`. Chiffrement de bout en bout **en option**, via OMEMO (ou OTR et OpenPGP, plus anciens) : sans lui, l'administrateur du serveur lit tout. Même avec, il voit qui parle à qui, et quand. Si un serveur tombe, il faut un nouveau JID, donc prouver à ses contacts qu'on est le même. Usage encore courant chez les acteurs sérieux.
 
-**TOX**. Protocole peer-to-peer chiffré de bout en bout. Pas de serveur central, pas de registrations. Moins populaire que XMPP mais utilisé pour communications très sensibles.
+**TOX**. Protocole peer-to-peer chiffré de bout en bout. Pas de serveur central ni d'inscription, mais une connexion **directe** : sans Tor, un contact accepté peut voir votre IP. Très présent dans les notes de rançon. Moins populaire que XMPP mais utilisé pour communications très sensibles.
 
-**Matrix (+ Element)**. Protocole fédéré, chiffrement E2E, parfois opéré sur Tor via onion routing des homeservers. Adoption lente dans la cybercriminalité mais croissante post-Durov.
+**Matrix (+ Element)**. Protocole fédéré, chiffrement E2E, avec des serveurs parfois accessibles en .onion. Le contenu peut être chiffré, mais les serveurs conservent l'appartenance aux salons et les horaires.
 
-**Session**. Messagerie basée sur Oxen/Lokinet, conçue pour anonymat. Pas de numéro de téléphone requis (contrairement à Signal, WhatsApp), pas de metadata centrale. Usage croissant chez acteurs paranoïaques.
+**Session**. Pas de numéro de téléphone, messages relayés par un réseau de nœuds. Trois réserves fin 2026 : le chiffrement ne renouvelle pas ses clés à chaque message (pas de confidentialité persistante, promise mais pas livrée), l'équipe a été réduite en 2026 et le développement repris par un tiers[^session-2].
 
-**Signal**. Messagerie chiffrée grand public. **Moins utilisée** par cybercriminalité sophistiquée car requiert numéro de téléphone, metadata potentiellement saisissables via Twilio, cible fréquente de requêtes légales. Utilisée par activistes et journalistes plutôt que cybercrime organisé.
+**Signal**. Messagerie chiffrée grand public. **Moins utilisée** par cybercriminalité sophistiquée car l'inscription exige un numéro de téléphone (que l'on peut cacher à ses contacts depuis 2024). Aux autorités, Signal ne peut fournir que la date de création du compte et la dernière connexion[^signal-bb].
 
 **IRC historique**. Usage résiduel pour certaines communautés de niche.
 
 **Discord**. Usage modeste en cybercrime sérieux (modération forte, liens avec identités réelles fréquents), mais présent pour les marchés jeunes/gaming.
+
+**SimpleX**. Pas d'identifiant d'utilisateur du tout : chaque contact passe par une file de messages distincte. Usage encore limité.
+
+**Où les messages « chiffrés » fuient réellement.** Le chiffrement protège le trajet, pas les extrémités :
+
+- **notifications** : l'aperçu d'un message est écrit par le système dans sa base de notifications ; il peut y rester après suppression du message, voire de l'application ;
+- **sauvegardes** : une copie dans le cloud, ou celle du correspondant, échappe au chiffrement de bout en bout si elle n'est pas chiffrée elle aussi ;
+- **appareils liés** : une session de bureau ajoutée par QR code reçoit tout, silencieusement ;
+- **captures et reventes** : la plupart des fuites de conversations criminelles (Conti, Black Basta) viennent d'un **participant** ou d'un serveur, pas d'un chiffrement cassé.
 
 ## 13.2 Les canaux Telegram cybercriminels
 
@@ -43,9 +52,9 @@ Les canaux Telegram publics cybercriminels peuvent être classés :
 
 ## 13.3 L'investigation des messageries
 
-**Capture de canaux publics**. Telegram notamment permet d'archiver les messages de canaux publics avec des outils comme Telethon (bibliothèque Python). Les canaux privés nécessitent une invitation — soit obtenue légitimement via un contact, soit impossible à obtenir.
+**Capture de canaux publics**. Telegram notamment permet d'archiver les messages de canaux publics avec des outils comme Telethon (bibliothèque Python). Un outil d'archivage utilise un **vrai compte** : son numéro, ses horaires et sa liste d'abonnements sont connus de Telegram. Les canaux privés demandent une invitation ; l'obtenir en se faisant passer pour un criminel n'est plus de l'observation (Ch.22).
 
-**Métadonnées**. Même les messageries chiffrées laissent des métadonnées (qui a parlé à qui, quand, volume). Sur Telegram, les numéros de téléphone des membres de groupes peuvent parfois être extraits selon les paramètres de confidentialité.
+**Métadonnées**. Même les messageries chiffrées laissent des métadonnées (qui a parlé à qui, quand, volume). Sur Telegram, l'identifiant numérique d'un compte ne change pas quand le pseudonyme change : c'est **lui** qu'il faut noter.
 
 **Corrélation avec pseudonymes**. Un pseudonyme sur un forum .onion peut avoir un handle Telegram affiché dans les posts. Suivre ce handle sur Telegram permet d'élargir la collecte.
 
@@ -59,7 +68,7 @@ Les messageries sont plus difficiles à investiguer que les forums pour plusieur
 
 **Éphémérité**. Messages supprimés, canaux fermés, comptes bannis — la trace est vite perdue. Un analyste qui ne capture pas en temps réel perd l'information.
 
-**Chiffrement**. Les messages chiffrés de bout en bout ne sont accessibles qu'aux participants — ni le serveur, ni les investigateurs ne peuvent les lire sans compromettre un endpoint.
+**Chiffrement**. Les messages chiffrés de bout en bout ne sont accessibles qu'aux participants — il faut un terminal, une sauvegarde ou un participant. Les réseaux de téléphones « sécurisés » vendus aux criminels (EncroChat, Sky ECC, Ghost) sont tombés parce que les enquêteurs ont visé les appareils et l'infrastructure.
 
 **Volatilité des plateformes**. Un canal peut déménager ou disparaître du jour au lendemain. Maintenir le tracking nécessite de l'automatisation et de la réactivité.
 
@@ -67,16 +76,21 @@ Les messageries sont plus difficiles à investiguer que les forums pour plusieur
 
 ## 13.5 L'usage des messageries dans DARKSTREAM
 
-> **🌐 DARKSTREAM — Épisode 7 : XMPP avec aero_source**
+> **🌐 DARKSTREAM — Épisode 7 : qui parle au vendeur ?**
 >
-> Lucas contacte aero_source via son XMPP affiché : `aero_source@xmpp.jp`. Serveur classique, non-custodial, fréquent dans la cybercriminalité russophone. Session chiffrée OTR négociée.
+> Pour en savoir plus, il faudrait parler à aero_source (`aero_source@xmpp.jp`). Lucas ne le fait pas. Demander des fichiers volés, même gratuitement, peut pousser le vendeur à en extraire d'autres, alerter la cible et exposer Athéna.
 >
-> Premier message de Lucas (persona « mapletech », se présente comme acheteur potentiel d'une entreprise tech intéressée par des specs aéronautiques — légende crédible côté profil Athéna) : demande d'échantillons supplémentaires, vérification du volume réel, méthode de paiement préférée.
+> **Ce qui se passe à la place** : le parquet autorise une **enquête sous pseudonyme** (article 230-46 du code de procédure pénale). Des enquêteurs habilités engagent la conversation, sans inciter à commettre l'infraction. Lucas leur fournit ce qu'il sait : vocabulaire du forum, points à vérifier, détails que seul le détenteur du lot connaîtrait.
 >
-> aero_source répond en 6 heures (cohérent avec un opérateur à temps plein sur fuseau horaire moscovite). Fournit 3 fichiers sample additionnels (1 spec technique de propulsion, 1 liste de fournisseurs, 1 extrait de notes de design). Confirme 420 Go total, paiement XMR préféré mais BTC accepté.
+> **Ce qu'ils transmettent à Vectris** : réponse en 6 heures, 3 fichiers de plus (une spécification de propulsion, une liste de fournisseurs, un extrait de notes de conception), volume annoncé de 420 Go, paiement en Monero ou en USDT.
 >
-> Lucas note : style de langue russophone anglicisé (« I have all the data, you see ? ») — cohérent avec profil russophone. Fuseau horaire des réponses (toutes entre 08:00 et 22:00 MSK) conforte. Pas de fautes de tournure inhabituelles — acteur probablement expérimenté, pas un débutant.
+> Lucas note : un anglais aux tournures russes (« I have all the data, you see ? »), des réponses entre 08:00 et 22:00, heure de Moscou. **Deux indices compatibles** avec un russophone, faciles à imiter, insuffisants seuls.
 >
-> L'échantillon reçu sera analysé (Ch.25 — authentification). En parallèle, Lucas documente les métadonnées de la session : timestamps exacts, clé OTR négociée, serveur. Ces éléments pourront servir au rapport et au cross-matching avec d'autres pseudonymes.
+> Les horodatages, la clé de chiffrement de la session et le serveur restent dans la procédure. Athéna n'en reçoit que ce que le magistrat autorise.
+
+[^telegram-regles]: Telegram, [politique de confidentialité](https://telegram.org/privacy/en), § 8.3.
+[^telegram-chiffres]: TechCrunch, [forte hausse des données transmises par Telegram](https://techcrunch.com/2025/01/07/telegram-reports-spike-in-sharing-user-data-with-law-enforcement/), 7 janvier 2025.
+[^session-2]: It's FOSS, [Session change d'équipe et de modèle](https://itsfoss.com/news/session-fold-token-swap/), 2026.
+[^signal-bb]: Signal, [réponses aux demandes des autorités](https://signal.org/bigbrother/).
 
 ---

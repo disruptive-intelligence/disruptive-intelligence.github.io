@@ -26,7 +26,7 @@ Comment l'économie fonctionne-t-elle alors ? La réponse : par un **système de
 
 ## 18.2 Les institutions de substitution
 
-**La réputation individuelle persistante**. Chaque pseudonyme a un historique transactionnel, des reviews, des feedbacks. Un pseudonyme avec 500 transactions réussies et 2 ratings négatifs est plus digne de confiance qu'un pseudonyme avec 3 transactions. La **réputation est le capital principal** d'un acteur sérieux — et la perdre est coûteux (repartir de zéro sous un nouveau pseudo, temps d'accumulation de 6-18 mois).
+**La réputation individuelle persistante**. Chaque pseudonyme a un historique transactionnel, des reviews, des feedbacks. Un pseudonyme avec 500 transactions réussies et 2 ratings négatifs est plus digne de confiance qu'un pseudonyme avec 3 transactions. La **réputation est le capital principal** d'un acteur sérieux — et la perdre est coûteux (repartir de zéro sous un nouveau pseudo, plusieurs mois ou années d'accumulation).
 
 **L'escrow de forum ou marché**. Mécanisme de dépôt : l'acheteur envoie le paiement à un tiers (le forum ou le marché), qui le retient jusqu'à confirmation de livraison. Si l'acheteur confirme, le vendeur est payé. Si litige, arbitrage. Ce mécanisme, quoique imparfait, réduit drastiquement le risque d'arnaque unilatérale (Ch.19).
 
@@ -36,11 +36,11 @@ Comment l'économie fonctionne-t-elle alors ? La réponse : par un **système de
 
 **La pression sociale et la communauté**. Les forums actifs ont une **mémoire collective**. Les scammers notoires sont connus, leurs pseudonymes listés publiquement, leurs IPs parfois publiées. Cette publicité sociale fonctionne comme un ban industriel — un scammer identifié est grillé dans tout l'écosystème pour des mois.
 
-**Les blacklists cross-forum**. Certains forums partagent leurs listes de bannis. Un scammer banni sur XSS peut se retrouver banni préventivement sur Exploit. Cette coordination inter-forums est imparfaite mais réelle.
+**Les blacklists cross-forum**. Certains forums partagent leurs listes de bannis. Un escroc banni d'un forum peut l'être ensuite chez son voisin. Cette coordination inter-forums est imparfaite mais réelle.
 
 ## 18.3 La coûteuse construction de réputation
 
-Pour un acteur sérieux, construire une réputation utilisable prend **6-18 mois au minimum**. Le processus typique :
+Pour un acteur sérieux, construire une réputation prend souvent **de six mois à plus d'un an**. Trajectoire type, à titre d'illustration (aucune étude ne donne de durée moyenne solide) :
 
 **Mois 1-3 — entrée**. Création du compte sur un forum, posts de présentation, participation à des discussions. Lecture active, apprentissage des codes. Pas de vente immédiate (interdit par les règles de la plupart des forums sérieux pour les nouveaux).
 
@@ -48,7 +48,7 @@ Pour un acteur sérieux, construire une réputation utilisable prend **6-18 mois
 
 **Mois 6-12 — consolidation**. Avec ~30-50 transactions réussies, le vendeur est **trusted**. Prix peuvent monter, qualité/spécificité de l'offre plus haute, accès aux zones premium du forum. Les gains commencent à être significatifs.
 
-**Mois 12+ — établissement**. Après 100+ transactions, le vendeur est une figure reconnue. Clients récurrents, accès à des produits premium (0-day, accès corporate haut de gamme). Revenus potentiels de plusieurs centaines de milliers à plusieurs millions USD/an.
+**Mois 12+ — établissement**. Après 100+ transactions, le vendeur est une figure reconnue. Clients récurrents, accès à des produits premium (0-day, accès corporate haut de gamme). Son pseudonyme vaut alors de l'argent : il peut être loué, vendu ou sacrifié dans une dernière arnaque.
 
 **Cette courbe explique plusieurs comportements** : les scammers ont tendance à opérer en rafales courtes (2-4 semaines de scam intensif, puis abandon du pseudo), parce que construire une réputation sérieuse prend trop de temps pour le petit gain à court terme. Les acteurs sérieux protègent leur réputation — ne scamment pas leurs clients, parce que la valeur actualisée de leur réputation est bien supérieure au gain d'un scam.
 
@@ -68,11 +68,11 @@ Malgré ces mécanismes, les ruptures se produisent.
 
 Mathématiquement, l'économie fonctionne parce que :
 
-- **Le nombre de transactions honnêtes dépasse les transactions frauduleuses**. Les acteurs sérieux, majoritaires en nombre et en volume, dominent l'activité globale.
+- **Sur les plateformes établies, la livraison est la règle**. Hors d'elles, c'est l'inverse : les faux sites sont légion (373 000 pour un seul opérateur, §1.5).
 - **La perte de réputation est coûteuse**. Pour un acteur établi, le gain d'un scam est typiquement inférieur à la valeur actualisée de sa réputation. L'incitation rationnelle est d'honorer les transactions.
 - **Les mécanismes de substitution capturent la plupart des cas**. Escrow, arbitrage, blacklists gèrent la majorité des litiges.
 - **Les pertes sont partagées**. Les acheteurs savent qu'un certain pourcentage de transactions échoueront. Ils calculent cette « taxe » dans leur modèle économique.
 
-Pour un analyste, ces mécanismes sont autant de **points d'observation**. Un vendeur qui sort du schéma standard (pseudonyme neuf, pas de vouching, prix très bas, refus d'échantillon) est en probabilité très élevée un scammer — ce qui influe sur la priorisation des pistes d'investigation.
+Pour un analyste, ces mécanismes sont autant de **points d'observation**. Un vendeur qui sort du schéma standard (pseudonyme neuf, pas de vouching, prix très bas, refus d'échantillon) est le plus souvent un escroc — ce qui influe sur la priorisation des pistes d'investigation.
 
 ---

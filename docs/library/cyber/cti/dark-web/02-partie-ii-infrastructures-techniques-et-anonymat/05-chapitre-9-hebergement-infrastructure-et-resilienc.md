@@ -17,9 +17,9 @@ L'opérateur d'un service .onion a plusieurs options.
 
 **Hébergement classique dans un pays « coopératif »** : un VPS chez OVH, Hetzner, Digital Ocean, AWS. Facile, bon marché, mais **totalement exposé à une saisie** si l'opérateur est identifié. La plupart des grandes saisies de marchés dark web ont concerné des infrastructures hébergées dans des clouds classiques — Silk Road chez des hébergeurs américains et islandais, AlphaBay chez des hébergeurs lituaniens, etc.
 
-**Bulletproof hosting** : hébergeurs situés dans des juridictions où la coopération avec les forces de l'ordre est limitée (historiquement Russie, quelques pays d'Europe de l'Est, certaines zones asiatiques), ou hébergeurs qui se spécialisent explicitement dans l'hébergement de contenus « contestés ». Prix 5 à 10 fois plus élevés qu'un hébergement classique, mais résistance accrue. Bulletproof **ne signifie pas invulnérable** — plusieurs grands bulletproof hosts ont été saisis (Atrivo/Intercage 2008, McColo 2008, Russian Business Network, Hostinger/Cyberbunker 2019).
+**Bulletproof hosting** : hébergeurs situés dans des juridictions où la coopération avec les forces de l'ordre est limitée (historiquement Russie, quelques pays d'Europe de l'Est, certaines zones asiatiques), ou hébergeurs qui se spécialisent explicitement dans l'hébergement de contenus « contestés ». Prix 5 à 10 fois plus élevés qu'un hébergement classique, mais résistance accrue. Bulletproof **ne signifie pas invulnérable** — plusieurs grands bulletproof hosts ont été saisis ou coupés du réseau (CyberBunker saisi en 2019 ; Atrivo/Intercage et McColo débranchés en 2008).
 
-**Auto-hébergement physique** : machine chez soi ou dans un local loué, connexion Internet standard, Tor masquant l'IP. Solution la plus résiliente juridiquement (pas de tiers coopératif à contacter pour les autorités) mais la plus risquée pour l'opérateur (saisie physique de son domicile s'il est identifié, pas de redondance).
+**Auto-hébergement physique** : machine chez soi ou dans un local loué, connexion Internet standard, Tor masquant l'IP. Aucun hébergeur à qui adresser une réquisition, mais une coupure de courant ou d'Internet se voit de l'extérieur, et l'adresse mène droit à l'opérateur.
 
 **Hébergement distribué** : plusieurs serveurs miroirs dans plusieurs pays, avec load balancing. Augmente la résilience, mais chaque miroir est un point de compromission potentiel.
 
@@ -29,7 +29,7 @@ L'opérateur d'un service .onion a plusieurs options.
 
 Les grands services clandestins mettent en place plusieurs mécanismes pour survivre aux tentatives de saisie.
 
-**Multiple onion addresses**. Un même service peut publier plusieurs adresses .onion (v3 le permet), avec load balancing via onion-balance. Si une adresse est compromise, les autres restent fonctionnelles.
+**Multiple onion addresses**. Un même service peut publier plusieurs adresses .onion, et répartir la charge d'une même adresse sur plusieurs serveurs avec Onionbalance. Si une adresse est compromise, les autres restent fonctionnelles.
 
 **Rotation d'adresse**. Certains services changent d'adresse .onion périodiquement (tous les X mois) et communiquent la nouvelle aux utilisateurs via des canaux out-of-band (Telegram, XMPP, mailing list chiffrée). Complique le monitoring long terme mais cohérent avec une posture défensive.
 
@@ -49,33 +49,39 @@ Face à cette résilience, les investigateurs visent les points de faiblesse str
 
 **Identification de l'opérateur**. La méthode la plus efficace historiquement. Une fois l'opérateur identifié, son domicile/bureau peut être perquisitionné, ses infrastructures connues saisies simultanément, et ses clés capturées avant qu'il ne puisse les détruire. Ulbricht capturé ordinateur ouvert, Cazes de même en Thaïlande.
 
-**Vulnérabilités applicatives du service**. Une SQL injection, une RCE, une mauvaise configuration CORS peuvent exposer l'IP réelle du serveur. Les services matures font tester régulièrement leur propre sécurité ; les services amateurs sont souvent identifiables ainsi.
+**Vulnérabilités applicatives du service**. Une SQL injection, une RCE, une page d'état du serveur laissée ouverte peuvent exposer l'IP réelle du serveur. Les services matures font tester régulièrement leur propre sécurité ; les services amateurs sont souvent identifiables ainsi.
 
-**Fuites d'infrastructure**. Headers HTTP qui révèlent le vrai IP, certificats TLS utilisés à la fois sur clearnet et onion, iframes vers des ressources externes qui font un DNS lookup hors Tor, misconfigurations NTP. Le Tor Project publie régulièrement des recommandations pour éviter ces fuites, mais toutes ne sont pas suivies.
+**Fuites d'infrastructure**. Headers HTTP qui révèlent le vrai IP, certificats TLS utilisés à la fois sur clearnet et onion, bannières SSH identiques, icône de site identique, serveur qui répond aussi sur son IP publique. Le Tor Project publie régulièrement des recommandations pour éviter ces fuites, mais toutes ne sont pas suivies.
 
-**Analyse de trafic**. Pour un adversaire qui peut observer le trafic entrant/sortant d'un hébergeur suspect, corréler avec les patterns d'activité du service .onion peut permettre d'identifier le serveur. Technique coûteuse, mais documentée dans plusieurs investigations.
+**Analyse de trafic**. Pour un adversaire qui peut observer le trafic entrant/sortant d'un hébergeur suspect, corréler avec les patterns d'activité du service .onion peut permettre d'identifier le serveur. Technique coûteuse, mais avérée (Boystown, §5.4).
+
+**Une seule erreur suffit, même ancienne**. L'administrateur d'Archetyp a été trouvé parce qu'il s'était connecté une fois, en novembre 2022, sans masquer son IP, à un serveur que la police néerlandaise surveillait déjà[^archetyp-3].
 
 **Infiltration**. Opérer le service depuis l'intérieur après saisie (Hansa model) ou infiltrer des comptes admin via social engineering, compromission de machines d'opérateurs, ou pivoting via des services tiers qu'ils utilisent.
 
-**Coopération de l'hébergeur**. Pour les services hébergés chez des clouds mainstream, une simple requête légale suffit à obtenir l'identité du client. C'est pourquoi les opérateurs sérieux n'utilisent pas ces hébergeurs — mais beaucoup d'amateurs le font, et les petits services tombent souvent ainsi.
+**Coopération de l'hébergeur**. Pour les services hébergés chez des clouds mainstream, une simple requête légale suffit à obtenir l'identité du client. Beaucoup d'opérateurs, même sérieux, passent pourtant par eux : sous une fausse identité, ou via un **revendeur** qui s'interpose (§9.4).
 
 ## 9.4 Le cas emblématique des bulletproof hosts
 
-**Cyberbunker** (originellement Pays-Bas, puis Allemagne) : ancien bunker OTAN reconverti en bulletproof host à partir de 2013. Hébergeait des marchés dark web, des CSAM, des infrastructures criminelles. Saisi en septembre 2019 par la police allemande après une opération de surveillance de trois ans. Le fondateur et plusieurs associés condamnés en 2021. Cas souvent cité comme démonstration que même les bulletproof hosts finissent par tomber.
+**Cyberbunker** (originellement Pays-Bas, puis Allemagne) : ancien bunker OTAN reconverti en bulletproof host à partir de 2013. Hébergeait des marchés dark web, des CSAM, des infrastructures criminelles. Saisi en septembre 2019 après plusieurs années d'enquête. Huit personnes, dont le fondateur, condamnées en décembre 2021 pour association criminelle ; la complicité des crimes hébergés n'a pas été retenue. Cas souvent cité comme démonstration que même les bulletproof hosts finissent par tomber.
 
 **Russian Business Network (RBN)** : actif dans les années 2000, St Pétersbourg. Hébergeait malware, phishing, botnets. Jamais saisi stricto sensu, mais progressivement neutralisé par pression sur ses opérateurs de paiement et upstream providers. Dissolution de facto vers 2009.
 
-**Atrivo/Intercage** : US, fermé en 2008 suite à une campagne de denaming par les autres hébergeurs (« de-peering ») qui ont refusé de lui faire du transit.
+**Atrivo/Intercage** : US, fermé en 2008 suite à une campagne des autres opérateurs (« de-peering »), qui ont refusé de lui faire du transit.
 
 **McColo** : US, fermé en 2008 de la même manière.
 
-Ces cas illustrent un pattern : les bulletproof hosts finissent par être neutralisés, soit par saisie directe, soit par pression sur leur écosystème (upstream providers, moyens de paiement, banquiers). Durée de vie typique : 5 à 15 ans. Rarement plus.
+Ces cas illustrent un pattern : les bulletproof hosts finissent par être neutralisés, soit par saisie directe, soit par pression sur leur écosystème (upstream providers, moyens de paiement, banquiers). La marque disparaît plus facilement que l'équipe, qui recommence sous un autre nom.
+
+**La forme actuelle : la sous-location.** Le guide de la CISA (novembre 2025) décrit des hébergeurs complaisants qui **louent** des serveurs et des adresses à des fournisseurs ordinaires, les revendent, et changent de numéro de réseau (ASN) dès qu'une plage est listée[^cisa-bph]. Bloquer un ASN entier fait donc des victimes collatérales ; mieux vaut suivre les plages d'adresses, avec une date de fin.
+
+**Les sanctions visent désormais l'hébergeur** : Aeza Group en juillet 2025, puis Media Land et la société Hypercore, qui servait à déplacer l'infrastructure d'Aeza, en novembre 2025[^media-land].
 
 ## 9.5 L'émergence des « underground ISPs »
 
 Ces dernières années, certains acteurs ont tenté de construire des **infrastructures d'ISP entièrement sous contrôle** — leurs propres connexions Internet, leurs propres IPs, leur propre transit. L'idée : ne plus dépendre d'un hébergeur tiers saisissable, mais opérer comme un FAI miniature.
 
-Cas observés avec profils divers : hébergeurs ayant leur propre AS (Autonomous System) BGP dans des juridictions permissives, liaisons satellite pour bypass des FAI nationaux, infrastructure mesh dans des zones sans contrôle étatique effectif. Reste marginal — exige des investissements importants et des compétences techniques avancées.
+Cas observés avec profils divers : hébergeurs ayant leur propre AS (Autonomous System) BGP dans des juridictions permissives, registres Internet locaux (LIR) ouverts au nom de sociétés écrans, plages d'adresses louées ou détournées. Ce n'est plus marginal : obtenir un ASN coûte peu, et certains en enchaînent plusieurs.
 
 ## 9.6 Fil rouge — DARKSTREAM : l'infrastructure d'IndustrialLeaks
 
@@ -84,6 +90,7 @@ Cas observés avec profils divers : hébergeurs ayant leur propre AS (Autonomous
 > Lucas documente ce qu'il peut apprendre de l'infrastructure d'IndustrialLeaks. Depuis le forum lui-même, peu d'indices techniques directs — les opérateurs ont suivi les bonnes pratiques OPSEC.
 >
 > Mais plusieurs signaux indirects :
+>
 > - **Trois changements d'adresse .onion** en 18 mois, toujours annoncés à l'avance sur un canal Telegram public associé au forum. Cohérent avec une posture défensive proactive (pas avec une saisie réussie — pas d'interruption longue observable).
 > - **Miroir I2P fonctionnel**, avec la même base de données (posts synchronisés). Indique une architecture centralisée avec deux points d'accès plutôt que deux services indépendants.
 > - **Disponibilité élevée** : le forum répond en ~800 ms la plupart du temps, quelques pannes de 2-4 heures observables dans les archives communautaires. Cohérent avec un hébergement sérieux, possiblement bulletproof.
@@ -91,6 +98,10 @@ Cas observés avec profils divers : hébergeurs ayant leur propre AS (Autonomous
 >
 > Hypothèse de travail : IndustrialLeaks est probablement hébergé sur un bulletproof host d'Europe de l'Est, avec une équipe de 2-5 opérateurs (un admin principal, des modérateurs russophones), et une infrastructure miroir I2P active. Son modèle économique : droits d'entrée (250 USD × 3 000 membres = ~750 000 USD si on suppose tous payants — irréaliste, plus réaliste quelques centaines de payants), commissions sur ventes (1-3% probablement), peut-être services premium.
 >
-> Pour Lucas, les implications d'investigation : accès via vouching (privilégier pour la crédibilité de la persona d'investigation), attentes réalistes de durée de vie (1-3 ans avant rotation ou saisie), priorité à la capture d'indices d'authentification des données **avant** que le forum ne disparaisse.
+> Pour Lucas, les implications d'investigation : accès par parrainage, donc hors de sa portée pour la partie fermée, attentes réalistes de durée de vie (1-3 ans avant rotation ou saisie), priorité à la capture d'indices d'authentification des données **avant** que le forum ne disparaisse.
+
+[^archetyp-3]: OCCRP, [neuf ans de prison pour l'opérateur d'Archetyp](https://www.occrp.org/en/news/germany-sentences-darknet-drug-market-operator-to-9-years), décembre 2026. Décision non définitive.
+[^cisa-bph]: CISA, [atténuer les risques de l'hébergement bulletproof](https://www.cisa.gov/resources-tools/resources/bulletproof-defense-mitigating-risks-bulletproof-hosting-providers), 19 novembre 2025.
+[^media-land]: Trésor américain, [sanctions contre Media Land et Hypercore](https://home.treasury.gov/news/press-releases/sb0319), 19 novembre 2025.
 
 ---

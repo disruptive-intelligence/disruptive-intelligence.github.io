@@ -25,12 +25,12 @@ L'effet psychologique est considérable. Une victime qui voit son nom publié su
 
 Un post typique contient :
 
-- **Nom de la victime** : raison sociale, parfois logo.
+- **Nom de la victime** : raison sociale, parfois logo. Souvent approximative : filiale confondue avec le groupe, homonyme, domaine mal lu.
 - **Secteur d'activité** : aerospace, healthcare, manufacturing, etc.
 - **Pays / région** : juridiction.
 - **Taille** : chiffre d'affaires approximatif, nombre d'employés.
 - **Description** : quelques paragraphes sur ce que le groupe a exfiltré, type de données, volumétrie.
-- **Countdown** : temps restant avant publication intégrale (typiquement 1-4 semaines).
+- **Countdown** : temps restant avant publication intégrale (quelques jours à quelques semaines).
 - **Échantillons** : 10-100 fichiers publiés comme preuve de compromission. Choisis pour maximiser l'impact réputationnel (docs financiers, contrats, emails de dirigeants, données RH).
 - **Contact** : méthode pour initier la négociation (souvent un onion avec un chat ou un formulaire).
 
@@ -38,29 +38,29 @@ Certains leak sites permettent des **interactions** : vote de la communauté pou
 
 ## 12.3 Les principaux groupes et leurs leak sites en 2024-2026
 
-*Liste non exhaustive et évolutive — plusieurs groupes disparaissent ou rebrandent.*
+**La carte change chaque trimestre.** Au troisième trimestre 2026, Check Point compte 2 830 victimes publiées par **117 marques**, dont 42 nouvelles ; les dix premières ne font plus que 49 % du total, contre 71 % au premier trimestre[^cp-t3]. Suivre « les cinq grands » ne suffit plus.
 
-**LockBit** — historiquement le plus prolifique. Leak site très actif, interface sombre, countdown flashy. **Operation Cronos (février 2024)** a saisi l'infrastructure, identifié Dmitry Khoroshev comme LockBitSupp, rendu publiques des clés de déchiffrement. LockBit a tenté un relaunch mais sa crédibilité est entamée.
+**Actifs ou à surveiller fin 2026** :
 
-**ALPHV / BlackCat** — malware sophistiqué écrit en Rust. Disparition en mars 2024 suite à ce qui semble être un exit scam post-paiement Change Healthcare (~22 M USD présumés).
+- **Qilin** : russophone malgré son nom chinois, apparu en 2022 (Agenda). Très gros volume, en recul fin 2026.
+- **The Gentlemen** : montée très rapide en 2026.
+- **INC Ransom**, **Play** : actifs depuis 2023 et 2022, ciblage varié.
+- **Akira** : actif depuis mars 2023. L'opération « Dystopia » du 9 décembre 2026 a touché environ 300 serveurs[^dystopia] : surveiller les affiliés autant que la marque.
+- **LockBit** : infrastructure saisie en février 2024 (Cronos), opérateur nommé en mai, panneau piraté en mai 2025, version 5.0 en septembre 2025[^lockbit5], puis recul.
+- **Cl0p** : campagnes de masse contre des **logiciels de transfert de fichiers et de gestion** (GoAnywhere, MOVEit, Cleo, Oracle EBS), le plus souvent sans chiffrer.
+- **N0n** : en tête de plusieurs classements de novembre 2026, avec des chiffres du simple au double selon les sources et des revendications jugées douteuses[^bitdef].
 
-**Cl0p** — spécialisé dans l'exploitation de vulnérabilités d'edge devices (MOVEit 2023, Fortra GoAnywhere, Oracle EBS 2025). Leak site moins visuel que LockBit mais attaques techniquement sophistiquées.
+**Disparus ou dissous** :
 
-**Black Basta** — actif depuis 2022, ciblage enterprise. Leak data massives en 2024-2025.
+- **ALPHV / BlackCat** : fuite avec la caisse en mars 2024, après les 22 millions de dollars de Change Healthcare.
+- **RansomHub** : apparu en février 2024, premier du classement cette année-là, disparu en avril 2025.
+- **Black Basta** : éteint début 2025 après la **fuite de ses échanges internes**[^blackbasta]. Ses anciens membres travaillent ailleurs.
+- **8Base** : démantelé en février 2025. **Hunters International** : fermeture annoncée en juillet 2025, équipe liée à World Leaks.
+- **BianLian** : passé à l'extorsion sans chiffrement en 2023, silencieux depuis 2025.
 
-**Play / PlayCrypt** — actif depuis 2022, ciblage varié.
+Pour l'état des lieux détaillé, voir le cours *Cartographie des écosystèmes cybercriminels*.
 
-**Akira** — émergent fin 2023, croissance rapide.
-
-**RansomHub** — émergent mi-2024, semble absorber des affiliés d'ALPHV post-disparition.
-
-**Qilin** — anglophone malgré son nom, actif.
-
-**BianLian** — historiquement hybrid chiffrement + exfiltration, en 2023 s'est tourné vers extorsion seule (sans chiffrement).
-
-**8Base, Hunters International, Inc Ransom, Dragonforce, Medusa** — autres groupes actifs à surveiller.
-
-La scène change **mensuellement** — des groupes disparaissent, rebrandent, émergent. Les outils de monitoring (Ransomfeed, Ransomwatch) suivent ces évolutions en temps réel.
+**Les outils de suivi changent aussi** : **RansomLook** et **ransomware.live** sont actifs ; **Ransomwatch** est archivé depuis mars 2026[^ransomwatch].
 
 ## 12.4 La lecture analytique d'un leak site
 
@@ -68,9 +68,15 @@ Pour un analyste CTI, chaque revendication de leak site est une source de rensei
 
 **Vérification de la compromission réelle**. Tous les posts ne correspondent pas à de vraies victimes.
 
-- **True positives** : la victime confirme (rarement publiquement, souvent via comms privées).
+- **Revendication confirmée** : par la victime, une autorité ou l'analyse des fichiers publiés.
 - **False claims** : groupe re-publie des données d'un breach antérieur sous son nom (pattern récurrent), ou revendique une compromission inexistante pour gonfler sa réputation.
 - **Doubles claims** : la même victime revendiquée par deux groupes (conflit d'affiliés, rachat d'accès).
+
+**Trois biais à garder en tête** :
+
+- un leak site liste surtout **ceux qui n'ont pas payé** : il ne mesure ni le nombre d'attaques, ni le succès du groupe ;
+- la **date de publication** n'est pas celle de l'attaque (décalage de quelques jours à plusieurs mois) ;
+- deux compteurs ne se comparent pas : chacun choisit ses sites, ses doublons et ses exclusions.
 
 **Signaux sur l'activité du groupe**. Volume de revendications par mois, secteurs ciblés, géographies, évolution du rythme. Un groupe qui passe de 5 à 50 revendications/mois signale une croissance significative ou un recrutement d'affiliés.
 
@@ -82,11 +88,11 @@ Pour un analyste CTI, chaque revendication de leak site est une source de rensei
 
 ## 12.5 Le monitoring automatisé
 
-**Ransomfeed.it** (site public, gratuit) agrège les revendications de dizaines de leak sites en temps réel. Outils open source type **Ransomwatch** fournissent des archives.
+**Ransomfeed.it** (site public, gratuit) agrège les revendications de dizaines de leak sites en continu, comme **ransomware.live** et **RansomLook** (code ouvert, archives consultables).
 
 **Vendors CTI** (Recorded Future, Mandiant, CrowdStrike, Flashpoint, SOCRadar, Flare) intègrent le monitoring dans leurs plateformes avec alerting sur marques, secteurs, géographies.
 
-**Limites** : leak sites modernes implémentent protections anti-scraping (CAPTCHA, rate limiting, proof-of-work) ; leak sites « tiered » avec partie publique + partie accessible uniquement après interaction ; échantillons publiés pas toujours téléchargés / analysés.
+**Limites** : leak sites modernes implémentent protections anti-scraping (CAPTCHA, rate limiting, proof-of-work) ; leak sites « tiered » avec partie publique + partie accessible uniquement après interaction ; échantillons que l'on ne peut pas télécharger librement (Ch.22 : données personnelles, secret, article 323-3).
 
 ## 12.6 Le paiement de rançon : angle d'investigation
 
@@ -94,22 +100,36 @@ Les paiements de rançon, quand ils surviennent, laissent des traces **on-chain*
 
 **Mécanisme** : le groupe fournit une adresse Bitcoin / Monero / autre dans un portail de négociation. La victime paie. Les fonds transitent vers le groupe, puis sont blanchis (mixers, Monero swaps, OTC).
 
-**Pour l'investigation** : si l'adresse est connue, le paiement confirme une compromission ; les mouvements on-chain peuvent révéler des connexions à d'autres opérations du même groupe ; les tentatives d'off-ramp peuvent révéler des identités si passage par exchange KYC.
+**Pour l'investigation** : un versement vers une adresse connue du groupe suggère un paiement, sans nommer la victime ; les mouvements on-chain peuvent révéler des connexions à d'autres opérations du même groupe ; les tentatives d'off-ramp peuvent révéler des identités si passage par exchange KYC.
 
 **Saisies de paiements** : le FBI a récupéré des portions de rançons dans plusieurs cas emblématiques — Colonial Pipeline (~2,3 M USD récupérés en juin 2021), autres cas plus récents. Nécessite coopération internationale et vitesse d'exécution (avant blanchiment complet).
 
-**Sanctions OFAC** : payer un groupe sanctionné (certains groupes sont sur listes OFAC) peut exposer l'organisation payeuse à des sanctions américaines. Considération réglementaire importante, qui pèse dans les décisions de paiement.
+**Sanctions OFAC** : payer un groupe sanctionné (certains groupes sont sur listes OFAC) peut exposer l'organisation payeuse à des sanctions américaines. L'UE et le Royaume-Uni ont leurs propres listes. Les affiliés changent de marque : l'absence du nom du groupe sur une liste ne règle pas la question.
 
 ## 12.7 Le débat sur le paiement
 
 Question récurrente : faut-il payer une rançon ?
 
-**Arguments contre le paiement** : finance l'activité criminelle ; ne garantit pas la non-publication (plusieurs cas de groupes publiant après paiement) ; ne garantit pas l'intégrité des données exfiltrées ; crée un précédent — organisation qui paie devient cible récurrente ; expose à sanctions (groupes OFAC).
+**Arguments contre le paiement** : finance l'activité criminelle ; ne garantit pas la non-publication (Change Healthcare a payé, puis subi une seconde demande avec les mêmes données) ; ne garantit pas l'intégrité des données exfiltrées ; crée un précédent — organisation qui paie devient cible récurrente ; expose à sanctions (groupes OFAC).
 
 **Arguments pour le paiement** : urgence opérationnelle (vie humaine en cause dans certains cas — hôpitaux) ; coût moindre que la perte business prolongée ; clé de déchiffrement peut accélérer la reprise.
 
 **Positions officielles** : la plupart des agences nationales (FBI, ANSSI, NCSC) recommandent de **ne pas payer** comme principe, tout en acceptant pragmatiquement que la décision incombe à la victime.
 
-**Les faits statistiques** (rapports Coveware, Chainalysis) : la proportion de victimes qui paient a **baissé** sur la décennie (de ~70% en 2018-2019 à ~25-30% en 2024). Le paiement moyen a augmenté (quelques millions de dollars par cas en moyenne sur les grandes victimes). La dynamique a changé : moins de payeurs, payeurs plus gros.
+**Les faits statistiques** : la part de victimes qui paient baisse depuis 2019. Les paiements suivis sur la blockchain ont culminé à **1,25 milliard de dollars en 2023** puis reculé, à environ 820 millions en 2025[^chainalysis-rancon]. Au troisième trimestre 2026, la médiane des dossiers de Coveware est de 400 000 dollars, pour une moyenne de 1 025 278[^coveware-t3] : quelques très gros paiements tirent la moyenne, donc citer **toujours** la médiane avec elle. Et payer ne règle pas tout : Coveware documente des suites défavorables plus fréquentes qu'on ne le dit[^coveware-t2].
+
+**Le droit bouge.** En France, l'indemnisation par l'assurance suppose un **dépôt de plainte dans les 72 heures** après la connaissance de l'atteinte[^lopmi]. Le Royaume-Uni veut interdire le paiement au secteur public et aux opérateurs d'infrastructures[^uk-rancon].
+
+[^cp-t3]: Check Point Research, [état des rançongiciels au troisième trimestre 2026](https://research.checkpoint.com/2026/the-state-of-ransomware-q3-2026/), 18 novembre 2026.
+[^dystopia]: BleepingComputer, [Akira perturbé par une opération mondiale](https://www.bleepingcomputer.com/news/security/akira-ransomware-disrupted-in-global-takedown-of-300-servers-domains/), décembre 2026.
+[^lockbit5]: Check Point, [LockBit est de retour](https://blog.checkpoint.com/research/lockbit-returns-and-it-already-has-victims/), octobre 2025.
+[^bitdef]: Bitdefender, [Threat Debrief, décembre 2026](https://www.bitdefender.com/en-gb/blog/businessinsights/bitdefender-threat-debrief-december-2026).
+[^blackbasta]: Trellix, [analyse de la fuite des échanges de Black Basta](https://www.trellix.com/blogs/research/analysis-of-black-basta-ransomware-chat-leaks/), 2025.
+[^ransomwatch]: [Dépôt Ransomwatch](https://github.com/joshhighet/ransomwatch), archivé le 3 mars 2026.
+[^chainalysis-rancon]: Chainalysis, [rançongiciels, rapport 2026](https://www.chainalysis.com/blog/crypto-ransomware-2026/), 26 février 2026.
+[^coveware-t3]: Coveware by Veeam, [tendances des paiements au troisième trimestre 2026](https://www.veeam.com/blog/cyber-extortion-payment-trends-q3-2026.html), 28 octobre 2026.
+[^coveware-t2]: Coveware, [les issues défavorables sont plus fréquentes qu'on ne le dit](https://coveware.com/2026/07/adverse-cyber-extortions-are-more-common-than-commonly-advised/), deuxième trimestre 2026.
+[^lopmi]: Article L. 12-10-1 du code des assurances, expliqué par [Osborne Clarke](https://www.osborneclarke.com/fr/insights/cyber-attaque-le-depot-dune-plainte-dans-les-72-heures-devient-obligatoire-pour-etre).
+[^uk-rancon]: Help Net Security, [le Royaume-Uni veut interdire le paiement de rançons](https://www.helpnetsecurity.com/2026/12/03/uk-ransomware-payments-ban/), 3 décembre 2026.
 
 ---

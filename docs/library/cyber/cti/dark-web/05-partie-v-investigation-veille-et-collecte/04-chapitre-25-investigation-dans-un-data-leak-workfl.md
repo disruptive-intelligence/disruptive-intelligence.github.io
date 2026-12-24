@@ -33,8 +33,8 @@ Ce chapitre présente un workflow structuré pour investiguer une annonce de fui
 **Contraintes** :
 
 - **Temps** : la cellule de crise attend des réponses rapides. 24-72h pour premier verdict.
-- **Légal** : cadre défini Ch.22. Pas de téléchargement massif, pas de provocation.
-- **OPSEC** : ne pas alerter le vendeur que la victime est notifiée (sinon disparition des traces).
+- **Légal** : cadre défini Ch.22. Pas de contact, pas d'achat, pas de fichiers d'autres victimes.
+- **OPSEC** : ne pas laisser voir au vendeur que la victime est au courant (la **fermeture brutale d'un accès** le lui apprend aussi : à coordonner avec la réponse à incident).
 - **Coordination** : si OIV, DGSI/ANSSI impliqués ; si multi-victimes, partage sectoriel.
 
 ## 25.2 Étape 1 — Triage initial
@@ -45,7 +45,7 @@ Ce chapitre présente un workflow structuré pour investiguer une annonce de fui
 
 - Le **post** est-il récent ou recyclé (reposé d'un breach antérieur) ?
 - Le **vendeur** a-t-il un profil crédible (ancienneté, transactions, vouching) ou est-ce un nouveau compte ?
-- Le **forum** est-il sérieux (XSS, Exploit, BreachForums) ou low-end ?
+- Le **forum** est-il sérieux (Exploit, forum fermé reconnu) ou low-end ?
 - Les **détails du post** sont-ils spécifiques (volumétrie, types de données, contexte) ou génériques ?
 - Les **échantillons** sont-ils fournis ou non ?
 
@@ -70,22 +70,22 @@ Ce chapitre présente un workflow structuré pour investiguer une annonce de fui
 
 **Output** : fiche de profil du vendeur, 2-4 pages, avec observations et hypothèses initiales sur son positionnement dans l'écosystème.
 
-## 25.4 Étape 3 — Acquisition d'échantillons
+## 25.4 Étape 3 — Obtenir de quoi vérifier
 
 **Objectif** : obtenir des données permettant l'authentification.
 
 **Modalités** :
 
-- **Échantillons publics** : si le vendeur en a posté en thread public, capture simple.
-- **Échantillons sur demande** : contact via canal indiqué (XMPP, Telegram), avec persona d'investigation.
-- **Pas d'engagement ferme** : demande d'échantillons supplémentaires positionnée comme due diligence pré-achat, pas comme achat effectif.
-- **Refus d'achat complet** : le cadre n'autorise pas l'achat du dump complet. Les échantillons servent à confirmer, pas à exfiltrer.
+- **Échantillons publics** : l'organisation concernée, ou son prestataire mandaté, récupère ceux qui la concernent.
+- **Description plutôt que fichier** : liste de noms, arborescence, capture floutée. Souvent suffisant pour que la victime reconnaisse ses données.
+- **Condensats** : comparer les empreintes des fichiers à celles des originaux, sans faire circuler les fichiers.
+- **Échantillons supplémentaires** : par les enquêteurs saisis après plainte, jamais par l'analyste (Ch.22).
 
 **Précautions** :
 
 - Fichiers manipulés **uniquement en VM isolée**.
-- Scan antivirus/sandbox avant ouverture.
-- Extraction de métadonnées avant exécution.
+- Analyse antivirus **locale**. Pas de service public en ligne : un fichier déposé sur VirusTotal devient accessible à d'autres clients.
+- Extraction de métadonnées avant ouverture.
 - **Ne jamais ouvrir dans l'OS hôte**.
 
 ## 25.5 Étape 4 — Authentification
@@ -94,19 +94,19 @@ Ce chapitre présente un workflow structuré pour investiguer une annonce de fui
 
 **Techniques** :
 
-**Métadonnées de fichiers**. PDF, DOCX, XLSX — extraction des métadonnées avec exiftool. Cherche : auteur, entreprise, chemin de création, horodatages, révisions. Un document avec métadonnées « Created: Vectris Aerospace, Author: M. Dubois, 2025-11 » cohérentes avec l'entreprise cible est fort.
+**Métadonnées de fichiers**. PDF, DOCX, XLSX — extraction des métadonnées avec exiftool. Cherche : auteur, entreprise, chemin de création, horodatages, révisions. Un document avec métadonnées « Created: Vectris Aerospace, Author: M. Dubois, 2025-11 » cohérentes avec l'entreprise cible est un indice, facile à fabriquer. La comparaison avec l'original, chez la victime, tranche.
 
 **Cohérence de contenu**. Les noms d'employés dans le fichier correspondent-ils à des employés réels (vérifiables sur LinkedIn, site corporate) ? Les références projets correspondent-elles à des projets connus ? Les références fournisseurs sont-elles plausibles ? Les numéros de révision, codes internes, formats de référence correspondent-ils aux conventions documentées de l'entreprise ?
 
-**Markers internes**. Certaines entreprises matures incluent des **markers intentionnels** dans leurs documents sensibles — fausses entrées dans les bases fournisseurs, employés fictifs dans les annuaires internes, entreprises fictives dans les listes de partenaires. La présence de ces markers dans un dump confirme qu'il provient bien de l'entreprise. **Vectris avait un tel marker** (fictif) dans sa liste fournisseurs — retrouvé dans l'échantillon DARKSTREAM.
+**Markers internes**. Certaines entreprises matures incluent des **markers intentionnels** dans leurs documents sensibles — fausses entrées dans les bases fournisseurs, employés fictifs dans les annuaires internes, entreprises fictives dans les listes de partenaires. La présence de ces markers dans un dump indique qu'il provient bien de l'entreprise, à condition que le marqueur soit resté secret. Un marqueur **différent par copie** dit même quelle version a fuité. **Vectris avait un tel marker** (fictif) dans sa liste fournisseurs — retrouvé dans l'échantillon DARKSTREAM.
 
 **Corrélation avec données publiques**. Si le dump contient des éléments disponibles publiquement (communiqués, rapports annuels, documents marketing), les comparer. Un dump qui contient un document public identique à la version publique n'ajoute rien ; un dump qui contient un brouillon du communiqué postérieur à une version précédente — et ce brouillon est antérieur à la publication officielle — atteste d'un accès interne.
 
-**Demande d'échantillon ciblé**. Demander au vendeur un fichier spécifique contenant un nom connu. S'il peut le fournir, l'authenticité est très probable. S'il refuse ou fournit quelque chose d'incohérent, suspicion.
+**Fraîcheur**. Chercher l'élément le plus récent du lot : il borne la date du vol. Une base « de 2026 » sans aucune entrée postérieure à 2023 est un recyclage.
 
 **Cross-check forensics interne**. Transmettre les échantillons à l'équipe IR de la victime. Ils peuvent confirmer l'authenticité par comparaison avec leurs bases internes.
 
-**Output** : niveau de confiance dans l'authenticité (scale : non-authentique / probable / très probable / confirmé), argumentaire détaillé.
+**Output** : niveau de confiance dans l'authenticité (faible / modéré / élevé), **séparément** pour l'origine des fichiers, leur date et le volume annoncé, argumentaire détaillé.
 
 ## 25.6 Étape 5 — Cartographie de l'écosystème
 
@@ -128,14 +128,14 @@ Si le vendeur affiche une adresse crypto (pour recevoir paiement), cette adresse
 
 **Capture de l'adresse**. Copier exactement depuis la source.
 
-**Traçage on-chain**. Analyse via Chainalysis Reactor, TRM Labs Forensics, Elliptic Investigator, ou équivalent open source (Breadcrumbs, OXT).
+**Traçage on-chain**. Analyse via Chainalysis Reactor, TRM Labs Forensics, Elliptic Investigator, ou équivalent open source gratuit (Breadcrumbs, explorateurs publics ; OXT n'est plus en ligne[^oxt]).
 
 **Questions analytiques** :
 
 - L'adresse a-t-elle reçu des paiements ? De qui (quels autres wallets) ?
 - L'adresse est-elle connue comme liée à d'autres opérations (blacklistée par Chainalysis) ?
 - Les fonds ont-ils été déplacés ? Vers où (mixer, exchange, autre wallet) ?
-- Cluster d'adresses connecté : des dizaines d'autres adresses peuvent être contrôlées par le même acteur.
+- Cluster d'adresses connecté : d'autres adresses **peuvent** être contrôlées par le même acteur ; c'est une déduction de l'outil, à qualifier comme telle.
 
 Voir Ch.31 pour détails du traçage crypto.
 
@@ -155,15 +155,15 @@ Voir Ch.31 pour détails du traçage crypto.
 **Ton** :
 
 - **Factuel**, pas sensationnaliste.
-- **Calibré** : utiliser le vocabulaire des Words of Estimative Probability — « très probable », « probable », « possible », « incertain ».
+- **Calibré** : une échelle de probabilité annoncée au lecteur (Ch.29), et la confiance donnée **à part**.
 - **Actionnable** : les recommandations sont concrètes, chiffrées quand possible, hiérarchisées.
 - **Révisable** : le rapport est une photo d'un instant T, à compléter avec nouvelles observations.
 
 **Diffusion** :
 
-- Cellule de crise interne : diffusion restreinte, TLP RED ou AMBER selon sensibilité.
-- Autorités (DGSI, ANSSI, CNIL si données personnelles) : remontée obligatoire pour OIV.
-- Partenaires sectoriels (ISAC) : éventuellement TLP AMBER anonymisé.
+- Cellule de crise interne : diffusion restreinte, TLP:RED ou TLP:AMBER+STRICT selon sensibilité.
+- Autorités (DGSI, ANSSI, CNIL si données personnelles) : selon les obligations de l'organisation (CNIL sous 72 heures après avoir eu connaissance de la violation, ANSSI pour les entités régulées).
+- Partenaires sectoriels (ISAC) : indicateurs anonymisés, TLP:GREEN ou TLP:AMBER selon l'accord de la source.
 - Public (rare, cas exceptionnels) : communiqué officiel coordonné.
 
 ## 25.9 Fil rouge — DARKSTREAM : rapport intermédiaire
@@ -173,25 +173,30 @@ Voir Ch.31 pour détails du traçage crypto.
 > Après 3 semaines d'investigation, Lucas produit un rapport intermédiaire pour la cellule de crise Vectris et la DGSI.
 >
 > **Executive summary** :
-> - Authenticité des données Vectris sur IndustrialLeaks : **confirmée** (marker interne + cohérence forensics Mandiant).
-> - Volume exfiltré : **420 Go confirmés**, incluant specs propulsion, documents de conception, bases clients/fournisseurs, emails internes, budgets.
-> - Vendeur aero_source : acteur russophone intermédiaire, probablement **revendeur** (pas auteur direct de l'exfiltration).
-> - Chaîne reconstituée : infostealer Lumma → vente log Russian Market → achat par IAB magnit_ru → revente accès → exfiltration par aero_source ou commanditaire.
-> - Aucun acheteur final identifié pour les données Vectris (ni traces de paiement sur l'adresse BTC affichée par aero_source).
+>
+> - Authenticité des données Vectris sur IndustrialLeaks : **établie pour les 8 fichiers examinés**, confiance élevée (marqueur interne et comparaison avec les originaux).
+> - Volume exfiltré : **420 Go annoncés par le vendeur, estimés aussi par le prestataire** dans les journaux réseau ; contenu supposé : specs propulsion, documents de conception, bases clients/fournisseurs, emails internes, budgets.
+> - Vendeur aero_source : acteur russophone intermédiaire, **revendeur ou auteur** de l'exfiltration, non tranché.
+> - Chaîne la plus probable : infostealer Lumma → vente log Russian Market → achat par IAB magnit_ru → revente accès → exfiltration par aero_source ou commanditaire.
+> - Aucun acheteur final identifié pour les données Vectris (ni traces de paiement sur l'adresse TRON affichée par aero_source).
 > - Niveau de menace : **élevé** mais pas **critique** en termes de diffusion élargie.
 >
 > **Recommandations immédiates** :
+>
 > - Poursuite isolation/reset des postes compromis identifiés (VECTRIS-RD-112, VECTRIS-SALES-047, VECTRIS-IT-008).
 > - Notification aux partenaires défense concernés par les spécifications exposées.
 > - Poursuite monitoring IndustrialLeaks + forums liés pour détection publication totale ou vente confirmée.
 > - Préparation communication client/partenaires en cas d'escalade.
 >
 > **Recommandations moyen terme** :
+>
 > - Durcissement politique de téléchargement de logiciels sur postes R&D.
 > - Déploiement EDR renforcé sur segment R&D.
 > - Campagne sensibilisation antivol de credentials (stealer) pour collaborateurs.
 > - Revue des règles firewall pour détecter exfiltrations volumineuses sortantes.
 >
-> Le rapport est transmis TLP:RED à la cellule de crise, TLP:AMBER à la DGSI. La cellule active les recommandations ; la DGSI oriente Lucas vers la suite de l'investigation — identification d'aero_source.
+> Le rapport est transmis en TLP:RED, aux seuls destinataires nommés de la cellule de crise et de la DGSI. La cellule applique les recommandations ; Lucas poursuit l'étude du profil d'aero_source en sources ouvertes.
+
+[^oxt]: Spark, [quel explorateur Bitcoin utiliser](https://www.spark.money/tools/which-bitcoin-explorer-should-i-use), 2026.
 
 ---

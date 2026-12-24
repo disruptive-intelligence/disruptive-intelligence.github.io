@@ -17,23 +17,23 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 
 **Menaces dominantes** :
 
-- **Carding** et fraude à la carte bancaire. Marchés spécialisés (BriansClub, successeurs), prix 5-150 USD/carte selon qualité.
-- **Comptes bancaires compromis** (access credentials + cookies session). Prix 100-1 000 USD selon balance.
+- **Carding** et fraude à la carte bancaire. Marchés spécialisés (BriansClub et successeurs), prix affichés de 5 à 50 USD par carte en 2026[^socradar-prix-3].
+- **Comptes bancaires compromis** (access credentials + cookies session). Prix affichés de 200 à 500 USD, plus de 1 000 pour un compte bien garni.
 - **Fraude à l'identité** : fullz pour ouverture de comptes frauduleux, crédit fraud.
 - **Ransomware ciblé banks, assets management, fintech** : rançons élevées, sensibilité régulatoire.
 - **Targeted phishing** sur employés clés (trading, IT, SWIFT). Industrialisation via PhaaS.
-- **SIM swapping** pour contourner SMS 2FA sur comptes crypto et bancaires.
+- **SIM swapping** pour contourner SMS 2FA sur comptes crypto et bancaires. L'eSIM a déplacé le problème : un accès à l'espace client de l'opérateur suffit.
 - **Insiders recrutés sur forums** : le recrutement d'employés de banques pour faciliter fraudes est documenté.
 
-**Acteurs typiques** : groupes RaaS (LockBit, ALPHV, Black Basta ciblent finance régulièrement), carders spécialisés, IAB banking-focused, fraudeurs opportunistes.
+**Acteurs typiques** : groupes RaaS (Qilin, Akira et d'autres, sans exclusivité pour la finance), carders spécialisés, IAB banking-focused, fraudeurs opportunistes.
 
-**Impacts** : pertes financières directes, impact régulatoire (amendes CNIL/ACPR, sanctions réglementaires), réputationnel, opérationnel (ransomware).
+**Impacts** : pertes financières directes, impact régulatoire (CNIL, ACPR ; obligations du règlement DORA depuis janvier 2025), réputationnel, opérationnel (ransomware).
 
 **Priorités défensives** :
 
 - MFA FIDO2 obligatoire (pas SMS).
 - Monitoring approfondi des marchés de cartes et logs bancaires.
-- Détection de SIM swapping par monitoring téléphonique.
+- Détection de SIM swapping : interroger l'opérateur sur un changement récent de carte avant de valider une opération sensible.
 - Veille insiders (anormalités comportement, patterns communications).
 - Segmentation forte des systèmes critiques (trading, SWIFT).
 
@@ -43,8 +43,8 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 
 **Menaces dominantes** :
 
-- **Ransomware** : impact vital (hôpitaux, urgences, PACS), urgence → taux de paiement historiquement élevé (bien que déclinant).
-- **Vol de dossiers médicaux** : prix 50-250 USD/dossier US (marché développé), moins en Europe. Usages : fraude assurance, chantage, fraude à l'identité enrichie.
+- **Ransomware** : impact vital (hôpitaux, urgences, PACS), urgence → taux de paiement historiquement élevé (en déclin depuis).
+- **Vol de dossiers médicaux** : prix affichés autour de 250-310 USD par dossier américain en 2026[^socradar-prix-3], beaucoup moins en Europe. Usages : fraude assurance, chantage, fraude à l'identité enrichie.
 - **PHI (Protected Health Information)** et HIPAA breaches US — obligations de notification publique qui génèrent publicité négative.
 - **Ciblage des labos et R&D pharma** : propriété intellectuelle (formules, essais cliniques, brevets).
 - **Access to provider networks** : vente d'accès à hôpitaux, cabinets médicaux, cliniques sur forums.
@@ -52,8 +52,8 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 **Cas emblématiques** :
 
 - **Change Healthcare (2024)** : ransomware ALPHV, paiement ~22 M USD, impact massif sur chaîne de remboursements US.
-- **Hôpitaux français** : multiples cas 2023-2025 (Corbeil-Essonnes, Versailles, André-Mignot).
-- **Synnovis (UK, 2024)** : Qilin, impact sur analyses sanguines NHS Londres.
+- **Hôpitaux français** : Corbeil-Essonnes (août 2022, LockBit, données publiées)[^corbeil], Versailles, site André-Mignot (décembre 2022, transfert de patients)[^versailles], Cannes (avril 2024, LockBit, données publiées)[^cannes].
+- **Synnovis (Royaume-Uni, juin 2024)** : Qilin paralyse les analyses sanguines de Londres. En juin 2025, un hôpital a reconnu que l'attente d'un résultat due à l'attaque avait **contribué à la mort d'un patient**[^synnovis].
 
 **Priorités défensives** :
 
@@ -61,7 +61,7 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 - Segmentation IT/OT médicale (PACS, imaging, bloc opératoire).
 - Plan de continuité avec procédures dégradées.
 - MFA renforcé malgré les contraintes UX des soignants.
-- Coopération sectorielle (H-ISAC).
+- Coopération sectorielle : **CERT Santé** en France, Health-ISAC à l'international.
 
 ## 35.3 Industrie / manufacturing
 
@@ -78,7 +78,9 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 
 - **Colonial Pipeline (2021)** : DarkSide, impact infrastructurel US.
 - **JBS (2021)** : REvil, impact chaîne alimentaire mondiale.
-- **Saint-Gobain, Norsk Hydro, Picoty** : exemples européens de ransomware manufacturing.
+- **Norsk Hydro (2019)** : LockerGoga, production passée en manuel, refus de payer et communication ouverte restée un modèle.
+- **Saint-Gobain (2017)** : touché par NotPetya, un **sabotage** étatique déguisé en rançongiciel. Payer n'aurait rien rendu.
+- **Jaguar Land Rover (2025)** : production arrêtée plusieurs semaines, avec des effets jusque chez les petits fournisseurs.
 
 **Ciblage aerospace/defense** : particulièrement sensible. DARKSTREAM s'inscrit dans ce segment. Intérêt étatique parfois, intérêt cybercriminel toujours.
 
@@ -86,9 +88,9 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 
 - Segmentation IT/OT stricte (modèle Purdue).
 - Inventaire et patching des OT assets.
-- Air-gap ou DMZ pour systèmes critiques.
+- Isolement ou DMZ pour systèmes critiques, avec contrôle des accès distants des mainteneurs, point d'entrée fréquent.
 - Backups offline pour automates et configurations industrielles.
-- Partenariats avec CERT sectoriel (ex : France : CERT-IST).
+- Lien avec un CERT (CERT-FR, CSIRT régional, CERT de branche).
 
 ## 35.4 Énergie et utilities
 
@@ -98,13 +100,13 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 
 - **Pré-positionnement étatique** (Volt Typhoon contre US, patterns similaires contre UE).
 - **Ransomware ciblant opérateurs électriques, gaziers, eau** : impact potentiel sur population.
-- **Sabotage par hacktivistes** : tentatives contre infrastructure eau (Cyber Av3ngers iraniens contre opérateurs US).
+- **Manipulation d'automates exposés** par des groupes pro-russes ou iraniens (eau, petite hydroélectricité) : peu techniques, mais aux effets physiques réels.
 - **Exfiltration de données techniques** : topologie réseau, procédures, fournisseurs.
 
 **Cas emblématiques** :
 
 - **Colonial Pipeline** (cité).
-- **Cyber Av3ngers contre Unitronics (2023-2024)** : compromissions opérateurs eau US par défaut-password sur PLC.
+- **Cyber Av3ngers contre Unitronics (2023-2024)** : compromissions opérateurs eau US par mot de passe par défaut sur automate.
 - **Multiples incidents ukrainien** (cours APT détaille).
 
 **Priorités défensives** :
@@ -112,7 +114,7 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 - Défense en profondeur IT/OT.
 - Monitoring OT spécialisé (Dragos, Claroty, Nozomi).
 - Plan de continuité incluant dégradés analogiques.
-- Coopération ANSSI / FranceNum / ENTSO-E / E-ISAC.
+- Coopération ANSSI, ENTSO-E, EE-ISAC (Europe), E-ISAC (Amérique du Nord).
 
 ## 35.5 Retail et e-commerce
 
@@ -122,7 +124,7 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 
 - **Credential stuffing** : comptes clients volés revendus.
 - **Skimming / Magecart** : injection de JS malveillant dans sites e-commerce pour voler données de paiement.
-- **Ransomware** : grandes chaînes ciblées (Marks & Spencer 2025, Co-op 2025, autres).
+- **Ransomware** : grandes chaînes ciblées (Marks & Spencer et Co-op au printemps 2025, après usurpation d'identité auprès du **support informatique**).
 - **Fraude à l'identité** sur comptes clients.
 
 **Priorités défensives** :
@@ -147,7 +149,7 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 
 - Durcissement accès privilégiés réseau.
 - Monitoring insiders (insider threat programs).
-- Chiffrement des métadonnées et communications où possible.
+- Chiffrement des communications de bout en bout ; les métadonnées, elles, restent lisibles par l'opérateur : les protéger, les cloisonner, les conserver peu.
 - Coopération ANSSI et homologues internationaux.
 
 ## 35.7 Secteur public et gouvernement
@@ -156,14 +158,14 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 
 **Menaces dominantes** :
 
-- **Espionnage étatique** : APT29, APT40, APT31 ciblent régulièrement administrations.
+- **Espionnage étatique** : APT28, APT29, APT31 ciblent régulièrement administrations.
 - **Ransomware** : multiples collectivités locales victimes (mairies, départements).
 - **Vol de données citoyens** : identités, fiscales, sociales.
 - **Influence et désinformation** via compromission de comptes officiels.
 
 **Cas emblématiques** :
 
-- **France Travail (2024)** : breach massif de données chercheurs d'emploi.
+- **France Travail (2024)** : données de 43 millions de personnes potentiellement exposées, par usurpation de comptes de conseillers d'un organisme partenaire.
 - **Multiples collectivités françaises** victimes ransomware.
 - **APT31 contre parlementaires britanniques et américains** (documenté 2024).
 
@@ -197,7 +199,7 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 
 **Menaces dominantes** :
 
-- **Vol de wallets** (exchanges, cold wallets). Cas Ronin Network, Bybit, FTX (mais pour FTX : hack post-faillite).
+- **Vol de wallets** (exchanges, cold wallets). Ronin (2022), FTX (au moment de sa faillite), **Bybit** (février 2025, environ 1,5 milliard de dollars, attribué à la Corée du Nord[^bybit-fbi]).
 - **Phishing ciblé** des utilisateurs particuliers.
 - **Compromission de smart contracts** (bridges DeFi notamment).
 - **Stealers ciblant extensions crypto** (MetaMask, Phantom).
@@ -205,7 +207,7 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 **Priorités défensives** :
 
 - Cold storage pour majorité des fonds.
-- Multi-sig hardware wallets.
+- Signature multiple sur matériel dédié, en **lisant sur l'appareil** ce que l'on signe : chez Bybit, l'interface affichait une opération normale et les signataires ont validé autre chose.
 - Sécurité opérationnelle des validateurs (Ronin a été compromis par vol de clés validateurs).
 - Veille active sur marchés de phishing kits crypto.
 
@@ -216,24 +218,34 @@ Les menaces dark web ne sont pas homogènes — chaque secteur a ses profils de 
 > Lucas inclut dans son rapport final une section sur le **contexte sectoriel aerospace/defense 2024-2026**.
 >
 > **Observations générales sur le secteur** :
-> - Menace étatique croissante (Chine, Russie particulièrement intéressées par technologies sensibles).
+>
+> - Menace étatique croissante (Chine et Russie notamment), à côté des rançongiciels.
 > - Menace cybercriminelle opportuniste en hausse : le secteur est perçu comme « cible de valeur » avec revenus potentiels élevés via ransomware ou revente de données techniques.
 > - Multiple cas 2024-2025 : plusieurs équipementiers aerospace européens et US victimes de ransomware ou exfiltrations.
-> - IndustrialLeaks et forums similaires listent régulièrement des « aerospace sellers » — marché structuré pour ces données.
+> - IndustrialLeaks et forums similaires affichent de temps à autre des lots présentés comme aéronautiques ; beaucoup sont recyclés ou surévalués.
 > - Acheteurs potentiels : services de renseignement (étatiques), concurrents industriels (via proxies), groupes cybercriminels cherchant à revendre ou exploiter levier chantage.
 >
 > **Spécificités défense** :
-> - Données contrôlées export (ITAR aux US, équivalents européens) — exposition juridique accrue si fuite.
+>
+> - Données soumises à contrôle (ITAR et EAR américains, régime français des matériels de guerre et des biens à double usage, Diffusion restreinte) — exposition juridique accrue si fuite.
 > - Partenariats multi-pays (programmes OTAN, européens) — ripple effects si un partenaire est compromis.
-> - Sensibilité gouvernementale : remontée obligatoire aux autorités (en France : ANSSI, DGSI, autorités militaires selon classification des données).
+> - Sensibilité gouvernementale : information des autorités selon le statut de l'entreprise, ses contrats et la classification (en France : DGA, DRSD, ANSSI, DGSI).
 >
 > **Recommandations spécifiques** pour Vectris au-delà des actions DARKSTREAM :
-> - Coopération accrue avec CERT-DEF (CERT défense).
-> - Participation ISAC sectoriel aerospace (ASD-EUROSPACE, AIAC).
+>
+> - Contact régulier avec la **DRSD**, le service chargé de la protection de l'industrie de défense.
+> - Échanges de branche : GIFAS et CERT de la filière aéronautique, Aviation ISAC et Space ISAC à l'international.
 > - Revue des contrôles ITAR/export.
 > - Sensibilisation collaborateurs R&D sur menace stealer et hygiène poste de travail.
-> - Prépar communication gouvernementale (client défense) en cas d'escalade.
+> - Préparer la communication gouvernementale (client défense) en cas d'escalade.
 >
-> Cette contextualisation donne à la direction Vectris la dimension **stratégique** — l'incident DARKSTREAM n'est pas isolé, il s'inscrit dans un pattern sectoriel qui appelle réponse durable, pas seulement réaction ponctuelle.
+> Cette contextualisation donne à la direction Vectris la dimension **stratégique** — l'incident DARKSTREAM n'est pas isolé, il appelle une réponse durable, pas seulement une réaction.
+
+[^socradar-prix-3]: SOCRadar, [Dark Web Price Index 2026](https://socradar.io/blog/dark-web-price-index-2026/). Prix affichés, pas prix payés.
+[^corbeil]: Public Sénat, [la cyberattaque de Corbeil-Essonnes](https://www.publicsenat.fr/actualites/societe/cyberattaque-de-l-hopital-de-corbeil-essonnes-lockbit-contribue-a-attaquer-les), 2022.
+[^versailles]: Journal du Net, [la cyberattaque de l'hôpital de Versailles](https://www.journaldunet.com/cybersecurite/1517435-cyberattaque-de-l-hopital-de-versailles-ce-que-l-on-sait/), décembre 2022.
+[^cannes]: Security Affairs, [LockBit publie les données de l'hôpital de Cannes](https://securityaffairs.com/162721/uncategorized/lockbit-published-simone-veil-hospital-data.html), mai 2024.
+[^synnovis]: The Record, [une attaque a contribué à la mort d'un patient](https://therecord.media/ransomware-attack-contributed-patient-death-uk-nhs?web_view=true), juin 2025.
+[^bybit-fbi]: FBI, [la Corée du Nord responsable du vol de Bybit](https://www.ic3.gov/PSA/2025/PSA250226), 26 février 2025.
 
 ---

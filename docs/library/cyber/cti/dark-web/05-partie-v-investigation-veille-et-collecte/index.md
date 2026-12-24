@@ -11,7 +11,7 @@ up:
 >
 > **Ce qu'elle ne couvre pas.** Les méthodes avancées d'analyse et d'attribution (Partie VI), les cas d'usage spécifiques par secteur (Partie VII), les études de cas complètes (Partie VIII).
 >
-> **Ce que vous saurez faire après cette partie.** Conduire une enquête OSINT sur le dark web en respectant le cadre légal français/européen, bâtir et maintenir une persona, investiguer un leak de données de manière structurée, préserver les preuves de manière admissible, et construire un programme de veille dark web durable.
+> **Ce que vous saurez faire après cette partie.** Conduire une enquête OSINT sur le dark web en respectant le cadre légal français/européen, observer sans se compromettre, investiguer un leak de données de manière structurée, préserver les preuves de manière admissible, et construire un programme de veille dark web durable.
 
 ---
 

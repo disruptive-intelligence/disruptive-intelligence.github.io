@@ -13,9 +13,9 @@ Aspect pratique : comment on navigue effectivement sur le dark web, quels outils
 
 ## 24.1 L'outillage de base
 
-**Tor Browser** : navigateur de référence. Basé sur Firefox ESR, hardened, en mode Safest pour l'investigation. À télécharger **uniquement** depuis torproject.org (ou ses miroirs officiels).
+**Tor Browser** : navigateur de référence. Basé sur Firefox ESR, hardened, en mode Safest pour l'investigation. À télécharger **uniquement** depuis torproject.org (ou ses miroirs officiels), avec vérification de la signature (Ch.45).
 
-**Tails** : distribution Linux live. Démarre sur clé USB, ne laisse aucune trace sur la machine. Recommandée pour les investigations les plus sensibles.
+**Tails** : distribution Linux live. Démarre sur clé USB, conçue pour ne pas laisser de trace sur la machine. Recommandée pour les investigations les plus sensibles.
 
 **Whonix** : architecture en deux VM (Gateway + Workstation). Isolation forte. Recommandée pour setup permanent d'investigation.
 
@@ -25,26 +25,26 @@ Aspect pratique : comment on navigue effectivement sur le dark web, quels outils
 
 **Outils complémentaires** :
 
-- **curl / wget via Tor** (torify) : récupération en ligne de commande.
-- **OnionScan** : audit automatique de services .onion pour failles OPSEC.
-- **tsocks / proxychains** : chaînage de proxies.
-- **Aquatone, Eyewitness** : capture automatisée de screenshots en masse.
-- **Hunchly** : outil commercial de capture structurée d'investigation (horodatage, archivage, notes).
+- **curl / wget via Tor** (torsocks) : récupération en ligne de commande. **oniux**, publié par le Tor Project en 2025, isole un programme Linux entier dans Tor, y compris ce qui échapperait à torsocks ; encore expérimental[^oniux].
+- **OnionScan** : audit de services .onion, **abandonné** depuis des années[^onionscan]. Intéressant pour comprendre les fuites classiques, pas comme outil actuel.
+- **torsocks / proxychains** : forcent un programme à passer par le proxy. Un programme non prévu pour cela peut laisser fuir du DNS ou de l'UDP.
+- **EyeWitness, gowitness** : capture automatisée d'écrans en masse.
+- **Hunchly** : outil commercial de capture (horodatage, archivage, condensats, notes), propriété de Maltego depuis mai 2025[^hunchly]. Il s'installe dans Chrome ou un dérivé, **pas dans Tor Browser**.
 - **Maltego** : graphing des relations entre entités (avec transformations spécifiques dark web).
 
 ## 24.2 Les sources et points d'entrée
 
 **Comment trouve-t-on des .onion** ?
 
-**Listes communautaires**. The Hidden Wiki (multiple instances, pas toutes fiables), Dark.fail, Tor.taxi. Ces listes sont **partielles et partiellement scam-compromised** — ne jamais cliquer aveuglément.
+**Listes communautaires**. The Hidden Wiki (multiple instances, pas toutes fiables), Dark.fail, Tor.taxi. Ces listes sont **partielles, copiées et parfois piégées** : le faux annuaire est une arnaque classique. Ne jamais cliquer aveuglément.
 
 **Moteurs de recherche .onion**. Ahmia, Torch, Haystak, Excavator. Indexation **très partielle** du contenu .onion. Utile pour des recherches spécifiques, mais rarement exhaustif.
 
-**Cross-references depuis forums**. Les forums mentionnent d'autres forums, marchés, canaux. Documentation par ce biais — plus fiable que les listes car vouchées par la communauté.
+**Cross-references depuis forums**. Les forums mentionnent d'autres forums, marchés, canaux. Documentation par ce biais — souvent plus à jour que les listes, mais à confirmer par une signature PGP.
 
 **Canaux Telegram**. Beaucoup d'acteurs postent leurs adresses .onion sur Telegram, ce qui les rend plus facilement découvrables. Surveiller les canaux pertinents.
 
-**Services de monitoring commerciaux**. Recorded Future, SOCRadar, Flashpoint, Flare, Intel471, DarkOwl, Cybersixgill — tous maintiennent des bases d'entités dark web crawlées. Accès via abonnement entreprise.
+**Services de monitoring commerciaux**. Recorded Future, SOCRadar, Flashpoint, Flare, Intel471, DarkOwl, Bitsight (ex-Cybersixgill) — tous maintiennent des bases d'entités dark web crawlées. Accès via abonnement entreprise.
 
 **OSINT public**. Articles de presse, papers académiques, rapports vendors — regorgent de mentions d'adresses .onion qui ont fait l'actualité.
 
@@ -63,17 +63,17 @@ Aspect pratique : comment on navigue effectivement sur le dark web, quels outils
 
 - **Hunchly** : outil commercial qui automatise capture + organisation + horodatage.
 - **Archivage manuel** : dossiers structurés, nommage convention (YYYYMMDD-HHMMSS-source-description), fichiers immutables.
-- **Container cryptographiquement signé** : après collecte, générer un hash global du dossier, horodater, signer (GPG), stocker en immutable.
+- **Container cryptographiquement signé** : après collecte, générer la liste des condensats de tous les fichiers, l'horodater, la signer (GPG), la stocker en lecture seule.
 
 **Organisation**. Par cas d'investigation, par source, par date. Éviter le « one big folder » — impossible à remonter après 6 mois.
 
 ## 24.4 Les challenges techniques
 
-**Lenteur du réseau Tor**. Navigation 5-10× plus lente que clearnet. Planifier des sessions d'investigation longues, éviter la multitâche excessive.
+**Lenteur du réseau Tor**. Navigation nettement plus lente que sur le web ordinaire. Planifier des sessions d'investigation longues, éviter la multitâche excessive.
 
 **Disponibilité intermittente des .onion**. Un site .onion peut être down pour heures ou jours. Tenter plusieurs fois, utiliser des mirrors (si connus), noter les patterns de disponibilité.
 
-**DDoS permanents**. Les grands forums sont régulièrement DDoSés. Les pages chargent lentement, partiellement, ou pas du tout. Les meilleures heures d'investigation sont souvent les créneaux nocturnes (fuseau horaire attaquant).
+**DDoS permanents**. Les grands forums sont régulièrement DDoSés. Les pages chargent lentement, partiellement, ou pas du tout. Relever l'heure des pannes : elle aide à distinguer attaque, maintenance et saisie.
 
 **CAPTCHA pervasifs**. Pour limiter le scraping, beaucoup de sites .onion implémentent CAPTCHAs difficiles, parfois impossibles pour des outils automatisés.
 
@@ -85,7 +85,7 @@ Aspect pratique : comment on navigue effectivement sur le dark web, quels outils
 
 **Biais de survivance**. Ce qu'on observe est ce qui existe actuellement. Les acteurs qui disparaissent ne sont plus observables. Les forums saisis ne sont plus accessibles (sauf archives). L'image du dark web à un instant T est partielle et biaisée vers les survivants.
 
-**Biais de visibilité**. Les acteurs les plus sophistiqués sont souvent les moins visibles. Un APT étatique n'a pas besoin d'un leak site flashy — il opère discrètement. Les acteurs observables sur forums publics sont majoritairement de profil intermédiaire.
+**Biais de visibilité**. Les acteurs les plus sophistiqués sont souvent les moins visibles. Les ventes les plus sérieuses se font en privé, entre gens qui se connaissent. Les acteurs observables sur forums publics sont majoritairement de profil intermédiaire.
 
 **Biais de représentation**. L'analyste observe à travers les forums qu'il connaît. L'écosystème russophone, chinois, arabophone, persan ont chacun leurs dynamiques propres, partiellement accessibles selon les compétences linguistiques de l'équipe.
 
@@ -95,11 +95,11 @@ Aspect pratique : comment on navigue effectivement sur le dark web, quels outils
 
 ## 24.6 Automatisation et échelle
 
-**Scraping automatisé** : possible mais difficile. Les protections anti-bot sont fortes. Nécessite infrastructure (plusieurs instances Tor, rotation d'identités), résilience (retry logic, gestion erreurs), légalité (certains ToS interdisent scraping même sur sites criminels).
+**Scraping automatisé** : possible mais difficile. Les protections anti-bot sont fortes. Nécessite infrastructure (plusieurs instances Tor, rotation d'identités), résilience (retry logic, gestion erreurs), et un cadre légal (données personnelles aspirées en masse, contenus illicites ramassés sans le vouloir). Un robot ne doit **jamais** télécharger images et fichiers joints par défaut.
 
-**Plateformes commerciales** : outils SaaS qui font le crawling à grande échelle et exposent les résultats via API. Recorded Future, DarkOwl, Flare, Intel471, Cybersixgill. Coût : 50 k - 500 k USD/an selon scale.
+**Plateformes commerciales** : outils SaaS qui font le crawling à grande échelle et exposent les résultats via API. Recorded Future, DarkOwl, Flare, Intel 471, Bitsight. Tarifs sur devis, souvent de plusieurs dizaines de milliers d'euros par an.
 
-**Open source** : quelques projets open source (OnionScan, TorBot, Dark-Scrape) mais moins robustes que solutions commerciales.
+**Open source** : quelques projets open source (TorBot, AIL Framework du CIRCL) mais moins couvrants que solutions commerciales.
 
 **Approche hybride** : scraping ciblé sur sources prioritaires + plateforme commerciale pour couverture large + veille humaine pour les signaux faibles.
 
@@ -107,19 +107,24 @@ Aspect pratique : comment on navigue effectivement sur le dark web, quels outils
 
 > **🌐 DARKSTREAM — Épisode 13 : setup et navigation**
 >
-> Lucas utilise son environnement Whonix avec Tor Browser Safest. Accès initial à IndustrialLeaks via l'adresse .onion communiquée par le partenaire vouching. Vérification de l'adresse : 56 caractères, cross-check sur 2 sources indépendantes (mention dans un post Recorded Future + mention sur un forum russophone peer).
+> Lucas utilise son environnement Whonix avec Tor Browser Safest. Accès initial à IndustrialLeaks via l'adresse .onion fournie par la plateforme de surveillance. Vérification : les 56 caractères, puis un message signé avec la clé PGP des administrateurs, relevée dans une capture plus ancienne.
 >
-> Navigation lente — 2-3 secondes par clic. Le forum affiche un CAPTCHA proof-of-work (JS requis à minima pour le CAPTCHA). Lucas active JS **uniquement pour la page de login**, puis le désactive après. Session de navigation active, avec Hunchly en background pour capture systématique.
+> Navigation lente. Le CAPTCHA est une simple image, sans JavaScript : le mode Safest suffit. S'il l'avait exigé, Lucas se serait arrêté là. Chaque page utile est enregistrée (image et code source), hachée, puis inscrite au journal.
 >
 > Exploration structurée :
+>
 > 1. Captures de toutes les catégories publiques (arborescence du forum).
 > 2. Lecture et capture du post aero_source + tous les posts du même user.
 > 3. Navigation aux autres vendeurs du mois, pour profiling comparatif.
 > 4. Règles du forum (capture).
 > 5. Statistiques visibles (nombre de membres, posts, transactions).
 >
-> Cycle de 3 heures. 147 pages capturées, structurées par dossier. Hash du corpus calculé. Persona « mapletech » affiche activité cohérente (quelques réponses en threads, aucun message offensif, aucune tentative de solliciter info sensible au-delà de ce qui est publiquement affiché).
+> Cycle de 3 heures. 147 pages capturées, structurées par dossier. Hash du corpus calculé. Aucun message posté, aucun vote, aucun fichier d'une autre victime récupéré.
 >
 > Post-session, Lucas produit un **mémo d'observations** : architecture du forum, profils de vendeurs actifs, posts d'intérêt, observations sur aero_source. Ce mémo alimente le dossier DARKSTREAM et permet aux autres membres de l'équipe Athéna d'orienter leurs propres recherches sans re-naviguer manuellement.
+
+[^oniux]: Tor Project, [oniux](https://blog.torproject.org/introducing-oniux-tor-isolation-using-linux-namespaces/), 2025.
+[^onionscan]: [Dépôt OnionScan](https://github.com/s-rah/onionscan), sans évolution depuis des années.
+[^hunchly]: Maltego, [Hunchly rejoint Maltego](https://www.maltego.com/blog/maltego-welcomes-hunchly-to-expand-osint-capabilities/), 19 mai 2025.
 
 ---
