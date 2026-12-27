@@ -63,7 +63,8 @@ up:
 | Contexte                               | Choix                                                     |
 | -------------------------------------- | --------------------------------------------------------- |
 | Quotidien grand public                 | DNS chiffré (DoH/DoT) + navigateur durci + uBlock       |
-| Foyer équipé                           | AdGuard Home + Unbound + WireGuard (19.10)                |
+| Foyer équipé, autonomie d’abord        | AdGuard Home + Unbound + WireGuard (19.10)                |
+| Foyer équipé, FAI aveugle              | VPN sur le routeur + AdGuard Home + DNS du VPN (19.11)    |
 | Wi-Fi public                           | Idem, avec VPN (Mullvad/IVPN)                                      |
 | Recherche anonyme                      | Mullvad Browser sur VPN ou Tor Browser                    |
 | Action anonyme                         | Tor Browser, sans VPN                                     |

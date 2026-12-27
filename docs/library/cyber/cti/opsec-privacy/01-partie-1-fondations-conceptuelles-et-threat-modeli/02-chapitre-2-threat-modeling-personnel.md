@@ -104,6 +104,8 @@ Pour éviter le sur-dimensionnement (et le sous-dimensionnement) qui sont les de
 
 **Note critique** : un niveau plus élevé ne se substitue pas à un niveau plus bas. Le Niveau 3 *contient* le Niveau 1. Une posture Niveau 3 mal entretenue sur les fondamentaux N1 (mot de passe réutilisé sur un compte de récupération) est moins solide qu’une posture N1 disciplinée. **Aucun lecteur ne devrait viser directement le N3 sans avoir maîtrisé le N1.**
 
+**Et selon l’activité ?** Ces niveaux décrivent une **personne**. Une même personne ne prend pas les mêmes précautions pour regarder une vidéo et pour contacter une source : l’annexe 10 compare quatre paliers **par usage**, jusqu’au montage maximal.
+
 **Anti-pattern à éviter** : se dimensionner en N3 par fascination technique alors que le threat model réel est N1. La friction qui en résulte épuise et conduit à abandonner *en bloc*, sortant alors en N0 (rien). Mieux vaut un N1 tenu dix ans qu’un N3 abandonné en deux mois.
 
 ## 2.7 Matrice STRIDE/LINDDUN adaptée au particulier

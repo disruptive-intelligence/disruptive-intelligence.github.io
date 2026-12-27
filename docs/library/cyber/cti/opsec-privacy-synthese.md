@@ -135,6 +135,17 @@ L'outil répond à un besoin précis ; la dernière colonne dit ce qu'il **ne** 
 | **Dirigeant** | Mode Isolement, appareils de voyage vides | Rappel sur un numéro connu avant tout virement ou changement d'IBAN |
 | **Victime de violences conjugales** | Plan de sécurité avec une association (3919) **avant** toute mesure technique | Téléphone neuf sans restauration ; ne rien supprimer : ce sont des preuves |
 
+**Et selon l'activité ?** Une même personne change de palier dans la journée. La question : que se passe-t-il si on relie cette activité à ton nom ?
+
+| Palier | Pour quoi | Montage |
+|---|---|---|
+| **A. Ordinaire** | Vidéos, achats, banque | Navigateur avec bloqueur, DNS chiffré, appareil à jour |
+| **B. Discret** | Santé, droit, politique | VPN + navigateur séparé, sans compte |
+| **C. Cloisonné** | Pseudonyme durable, enquête | Identité dédiée, Whonix ou qube dédié |
+| **D. Maximal** | Alerte, source en danger | Tails en mémoire vive, Tor, matériel dédié, téléphone laissé chez soi |
+
+Le palier réel est celui de la couche la plus faible. Détail : [OPSEC & privacy](opsec-privacy/index.md), annexe 10.
+
 [^5]
 
 ## Dix réglages qui rapportent le plus

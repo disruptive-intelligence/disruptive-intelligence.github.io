@@ -191,8 +191,77 @@ flowchart TD
 
 - **Débuter sans matériel** : DNS chiffré dans le navigateur et sur le téléphone. Android accepte un nom de serveur DoT dans « DNS privé ».
 - **Autonomie et filtrage du foyer** : AdGuard Home + Unbound + WireGuard.
-- **Cacher ses requêtes au FAI, en gardant le filtre** : AdGuard Home + résolveur chiffré. Quad9, souvent conseillé pour cela, ne répond plus en France.
+- **Cacher ses requêtes au FAI, en gardant le filtre** : AdGuard Home + résolveur chiffré, ou mieux (19.11). Quad9, souvent conseillé pour cela, ne répond plus en France.
 - **Recherche sensible ou anonyme** : DNS du VPN, ou Tor Browser, qui résout les noms à la sortie du réseau Tor. Le DNS de la maison n’a rien à y faire.
+
+## 19.11 Empêcher le FAI de lire ses requêtes DNS
+
+**Le principe : quelqu’un voit toujours quelque chose.** Unbound seul supprime le résolveur public, mais laisse tout lire au FAI. Chiffrer vers un résolveur aveugle le FAI, mais informe le résolveur. On ne supprime pas l’observateur, on choisit lequel, ou on partage l’information entre deux acteurs.
+
+**Deux fuites, pas une.** Le nom du site part dans la requête DNS, puis presque toujours dans le SNI (19.4). Chiffrer le DNS ferme la première. Seul un tunnel qui emporte **tout** le trafic, VPN ou Tor, ferme les deux.
+
+|Montage|Ce que le FAI voit encore|Qui peut lire les requêtes|
+|---|---|---|
+|**Unbound seul**|Tous les noms, en clair|Le FAI|
+|**1. Résolveur chiffré** (DoT ou DoH)|Adresses IP et SNI|Le résolveur, avec ton adresse IP|
+|**2. Relais anonymisé** (dnscrypt-proxy)|Adresses IP et SNI|Le résolveur, **sans** ton adresse IP|
+|**3. Unbound sur un serveur loué**|Adresses IP et SNI, si seul le DNS y passe|L’hébergeur|
+|**4. VPN sur tout le trafic**|Un tunnel, des volumes, des horaires|Le VPN|
+|**5. Tor Browser**|Une connexion à Tor|Le nœud de sortie, sans savoir qui demande|
+
+**1. Résolveur chiffré.** Le plus simple : AdGuard Home envoie ses requêtes en DoT ou DoH à FDN ou NextDNS. Unbound sait aussi le faire, mais il devient alors un simple relais avec mémoire : il ne résout plus lui-même.
+
+**2. Relais anonymisé.** Le programme **dnscrypt-proxy** se place derrière AdGuard Home. Il chiffre la requête pour le résolveur, mais la confie à un relais[^relais].
+
+- Le relais connaît ton adresse IP, pas la question. Le résolveur connaît la question, pas ton adresse IP.
+- La protection tombe si les deux appartiennent au même opérateur : les choisir **différents**.
+- Deux techniques : **Anonymized DNSCrypt**, le plus fourni en relais, et **Oblivious DoH**, dont la liste publique ne compte que trois relais fin 2026.
+
+**3. Serveur loué.** Unbound tourne chez un hébergeur, et la maison le rejoint par WireGuard. Le FAI ne lit plus les requêtes. Mais le serveur est loué à ton nom, et son adresse IP ne sert qu’à toi.
+
+**4. VPN sur tout le trafic.** C’est la seule option de la maison qui cache aussi le SNI et les adresses IP. Le tunnel se monte sur le routeur (22.7), AdGuard Home filtre, puis envoie ses requêtes au DNS du VPN.
+
+- **Garder Unbound derrière le VPN** est possible, mais à tester. Des utilisateurs de Mullvad rapportent que leurs requêtes DNS sont redirigées vers le résolveur du VPN, ce qui empêche Unbound de travailler[^vpndns].
+- **Régler la coupure** : si le tunnel tombe, rien ne doit repartir en clair par le FAI.
+- **Prévoir des exceptions** : les services de vidéo et certaines banques refusent les adresses de VPN. Les laisser sortir en direct est un choix raisonnable.
+
+**5. Tor Browser.** Rien à régler : le nom est résolu à la sortie du réseau Tor. Il ne protège que ce qui passe par lui, pas le reste de l’ordinateur.
+
+**Quel choix ?**
+
+- **Meilleur résultat à la maison** : VPN sur le routeur + AdGuard Home + DNS du VPN.
+- **Sans VPN** : AdGuard Home + dnscrypt-proxy avec relais.
+- **Autonomie avant tout** : Unbound seul, en acceptant que le FAI puisse lire.
+- **Recherche sensible** : Tor Browser, quel que soit le montage de la maison.
+
+## 19.12 Autonomie, confidentialité, anonymat : trois buts différents
+
+- **Autonomie** : « Est-ce que ça marche encore si ce fournisseur ferme, change ses règles ou me coupe ? » Quad9, Mullvad et Cloudflare ont chacun changé la donne pour leurs utilisateurs en moins de trois mois.
+- **Confidentialité** : « Qui peut lire ? »
+- **Anonymat** : « Peut-on savoir que c’est moi ? »
+
+**Gagner sur l’un peut faire perdre sur l’autre.** Un serveur à la maison rend autonome, mais il porte ton adresse IP et parfois un nom de domaine à ton nom. Un VPN mutualisé cache mieux, mais rend dépendant.
+
+**Ce qui se reprend en main, du plus simple au plus lourd :**
+
+|Service|Version autonome|Le prix à payer|
+|---|---|---|
+|Mots de passe|KeePassXC, un simple fichier chiffré (29.7)|Synchroniser et sauvegarder soi-même|
+|Synchronisation de fichiers|Syncthing, d’appareil à appareil (30.7)|Un appareil doit être allumé en face|
+|DNS et filtrage|AdGuard Home + Unbound (19.10)|Une machine allumée en permanence|
+|Accès à distance|WireGuard vers chez soi|Un port ouvert, un accès à tenir à jour|
+|Routeur|OpenWrt ou OPNsense derrière la box (22.7)|Temps d’apprentissage|
+|IA|Modèle local (34.4)|Matériel, qualité moindre|
+|Cloud familial|Nextcloud (30.6)|Vraie administration, correctifs rapides|
+
+**À ne pas reprendre soi-même** : l’e-mail. Les grands fournisseurs classent facilement en indésirable les messages d’un petit serveur, et une panne coupe la récupération de tous les comptes. Un fournisseur sérieux avec **son propre nom de domaine** suffit : on peut en changer sans changer d’adresse (Ch 27).
+
+**Les règles :**
+
+1. Un service à la fois, tenu trois mois avant le suivant.
+1. Rien d’exposé sur Internet, sauf le port WireGuard. Tout le reste passe par lui.
+1. Une sauvegarde **testée**, hors de la maison.
+1. Une page de papier qui explique à un proche comment tout arrêter et revenir à la box.
 
 [^quad9]: TorrentFreak, [Quad9 exits France](https://torrentfreak.com/quad9-exits-france-as-expired-piracy-order-lingers-at-google-and-isps/), novembre 2026 ; Mullvad, [Shutting down our public encrypted DNS servers](https://mullvad.net/en/blog/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead), 2026.
 [^ech]: IETF, [RFC 9849, TLS Encrypted Client Hello](https://www.rfc-editor.org/rfc/rfc9849), mars 2026 ; mesure du déploiement : [IFIP Networking 2026](https://dl.ifip.org/db/conf/networking/networking2026/1571261276.pdf).
@@ -201,5 +270,8 @@ flowchart TD
 [^fdn]: FDN, [Résolveurs DNS ouverts](https://www.fdn.fr/actions/dns/), consulté le 27 décembre 2026.
 [^unbound]: Pi-hole, [Unbound, le résolveur récursif](https://docs.pi-hole.net/guides/dns/unbound/) ; NLnet Labs, [réglages d’Unbound](https://unbound.docs.nlnetlabs.nl/en/latest/manpages/unbound.conf.html) ; IETF, [RFC 9539](https://www.rfc-editor.org/rfc/rfc9539), 2024 ; comparaison des filtres : [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome).
 [^wg]: WireGuard, [Protocol & Cryptography](https://www.wireguard.com/protocol/).
+
+[^relais]: DNSCrypt, [Anonymized DNS](https://github.com/DNSCrypt/dnscrypt-proxy/wiki/Anonymized-DNS) et [relais ODoH publics](https://github.com/DNSCrypt/dnscrypt-resolvers/blob/master/v3/odoh-relays.md), consultés le 27 décembre 2026 ; IETF, [RFC 9230](https://www.rfc-editor.org/rfc/rfc9230), 2022.
+[^vpndns]: Témoignages d’utilisateurs, non confirmés par une documentation officielle : [forum Netgate](https://forum.netgate.com/post/1029291).
 
 -----
