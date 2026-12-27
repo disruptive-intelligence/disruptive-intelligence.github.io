@@ -29,7 +29,7 @@ up:
 | **KEV** (CISA) | *Known Exploited Vulnerabilities* | Catalogue américain des failles **exploitées** : référence mondiale pour prioriser |
 | **EPSS** | 0,94 | Score statistique (FIRST) de probabilité d'exploitation dans les 30 jours : un **signal**, pas un verdict |
 | **EUVD** (ENISA) | EUVD-2026-xxxxx | Base européenne des vulnérabilités, qui relie son identifiant à la CVE et signale les failles exploitées |
-| **Avis CERT-FR** | CERTFR-2026-AVI-xxxx | Avis français publié le soir du Patch Tuesday ; les **alertes** CERT-FR signalent les cas les plus graves |
+| **Avis CERT-FR** | CERTFR-2026-AVI-xxxx | Avis français réservé, depuis décembre 2026, aux failles à **risque significatif** (exploitation, impact, utilisation en France) : pas d'avis ne veut pas dire pas de correctif. Les **alertes** signalent les dangers immédiats |
 | **Bulletin MSxx-yyy** | MS17-010 | **Ancien** format Microsoft, abandonné en 2017 au profit du Security Update Guide. On le croise encore dans les scanners et les vieilles documentations |
 
 **Trois changements de 2026 qui touchent ces repères**
@@ -103,7 +103,7 @@ Les délais sont **indicatifs** : chaque organisation les fixe dans sa politique
 | | **Windows IT Pro Blog** (Tech Community) | annonces de changements (hotpatch, WSUS, calendrier) |
 | | **Message Center** (centre d'administration Microsoft 365) | changements planifiés, rappels de fin de service |
 | | Notes de version **Microsoft Edge** | versions Stable et correctifs de sécurité |
-| Institutionnel | **CERT-FR** (avis, alertes, bulletin d'actualité) | lecture française, gravité, recommandations |
+| Institutionnel | **CERT-FR** (avis, alertes) | failles à traiter d'abord, état de l'exploitation, contournements ; ne couvre pas tous les correctifs |
 | | **CISA KEV** | failles exploitées, avec flux RSS et fichier JSON |
 | Communauté | mégafil *Patch Tuesday* de r/sysadmin, liste **patchmanagement.org** | **retours de terrain** sur les régressions, dans les heures qui suivent |
 | | Analyses mensuelles ZDI, Tenable, Rapid7, Qualys | lecture commentée et priorisée du Patch Tuesday |

@@ -65,20 +65,28 @@ Une source primaire est celle qui produit l'information d'origine. Elle fait foi
 |---|---|---|
 | **Avis de sécurité de l'éditeur du produit** | La vérité sur les versions affectées et corrigées | C'est **la** source de vérité sur « suis-je vulnérable » (§2.2) |
 | **Avis de sécurité de votre distribution** | L'état du paquet chez elle, correctifs rétroportés inclus | Indispensable sur les systèmes à support long |
-| **Bulletins des centres de réponse nationaux** | Contexte, criticité, exploitation observée, recommandations | Généralement le meilleur point d'entrée quotidien |
+| **Bulletins des centres de réponse nationaux** | Contexte, criticité, exploitation observée, recommandations | Bon point d'entrée pour les urgences, mais la couverture est partielle : le CERT-FR ne relaie plus tous les correctifs |
 | **Listes de diffusion sécurité des projets** | Information brute, souvent la plus rapide | Volume élevé, peu de mise en forme |
 | **Avis lisibles par machine** | Automatisation du rapprochement (§4.8) | Adoption inégale selon les éditeurs |
 
-⏱ **Les adresses utiles en France (vérifiées le 24/12/2026)**
+⏱ **Les adresses utiles en France (vérifiées le 27/12/2026)**
 
 | Source | Ce qu'on y prend |
 |---|---|
 | [Alertes du CERT-FR](https://www.cert.ssi.gouv.fr/alerte/) | Peu nombreuses — 25 en 2026 au 24 décembre — et presque toujours à traiter le jour même |
-| [Avis du CERT-FR](https://www.cert.ssi.gouv.fr/avis/) | Le flux quotidien, à filtrer par votre matrice de couverture |
-| [Bulletins d'actualité du CERT-FR](https://www.cert.ssi.gouv.fr/actualite/) | La synthèse hebdomadaire des vulnérabilités significatives, avec leur statut d'exploitation |
+| [Avis du CERT-FR](https://www.cert.ssi.gouv.fr/avis/) | Les vulnérabilités à risque significatif, avec leur état d'exploitation. À recouper avec votre matrice de couverture |
 | [CSIRT territoriaux](https://www.cert.ssi.gouv.fr/csirt/csirt-territoriaux/) | L'interlocuteur de proximité des PME, ETI et collectivités |
 | [Catalogue KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog) et [EUVD](https://euvd.enisa.europa.eu/) | Le signal d'exploitation, en fichier téléchargeable |
 | [endoflife.date](https://endoflife.date/) | Les dates de fin de support de centaines de produits, avec une API. Pratique pour alerter, à confirmer chez l'éditeur avant de décider |
+
+⚠️ **PIÈGE — « pas d'avis du CERT-FR, donc rien à faire »**
+Jusqu'au 17 décembre 2026, le CERT-FR relayait chaque correctif de plus de 600 produits. Il ne publie plus d'avis que pour les failles à **risque significatif**, selon leur exploitation, leur impact et leur utilisation en France, et il a arrêté son bulletin hebdomadaire.[^certfr-tri] Il rappelle que le suivi des mises à jour revient aux développeurs et aux administrateurs. Trois conséquences :
+
+- **La couverture vient des éditeurs.** Chaque ligne de la matrice du §14.1 a besoin d'une source éditeur ou distribution ; le CERT-FR seul ne suffit plus.
+- **Un avis pèse plus lourd.** Il signale une faille déjà triée : il se qualifie le jour même.
+- **Les preuves se conservent chez vous.** Les publications de plus de trois ans vont être retirées du site : archivez celles que citent vos décisions.
+
+[^certfr-tri]: CERT-FR, [Évolution des publications vulnérabilités du CERT-FR](https://www.cert.cyber.gouv.fr/actualite/CERTFR-2026-ACT-053/), CERTFR-2026-ACT-053, 17 décembre 2026.
 
 ✅ **BONNE PRATIQUE (P1)** — Pour chaque produit de classe C1 de votre parc, identifiez et **testez** le canal officiel de notification de l'éditeur. Beaucoup d'organisations découvrent au premier incident que l'adresse de contact enregistrée chez le fournisseur est celle d'un administrateur parti depuis trois ans. Vérifiez que vous recevez réellement, et faites-le figurer dans la matrice du §14.1.
 
@@ -86,7 +94,7 @@ Une source primaire est celle qui produit l'information d'origine. Elle fait foi
 
 Les bases agrégées collectent, dédoublonnent et enrichissent l'information issue des sources primaires. Elles apportent la couverture et l'exploitabilité automatique ; elles ajoutent une latence et un risque de dépendance.
 
-**Ce qui a changé** (§4.9) : l'écosystème s'est fragmenté, l'enrichissement d'une base majeure est devenu sélectif, une base européenne est montée en charge, et d'autres initiatives d'identification existent. Une architecture de veille qui reposait sur une source unique enrichie ne fonctionne plus telle quelle.
+**Ce qui a changé** (§4.9) : l'écosystème s'est fragmenté, l'enrichissement d'une base majeure est devenu sélectif, les avis du CERT-FR aussi, une base européenne est montée en charge, et d'autres initiatives d'identification existent. Une architecture de veille qui reposait sur une source unique enrichie ne fonctionne plus telle quelle.
 
 **L'architecture de veille recommandée**, en trois étages complémentaires :
 

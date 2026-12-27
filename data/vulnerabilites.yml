@@ -10,12 +10,13 @@
 #     role: une phrase sur ce que l'on y cherche
 #     exploitee: true               (les éléments sont des vulnérabilités exploitées : filet rouge, « À traiter en priorité »)
 #     priorite: false               (exploitées, mais hors de « À traiter en priorité »)
+#     detail: certfr                (avis CERT-FR : la version JSON de chaque avis ajoute CVE, dernière révision et exploitation)
 flux:
   - id: certfr-alertes
     nom: CERT-FR · Alertes
     format: rss
-    url: https://www.cert.ssi.gouv.fr/alerte/feed/
-    site: https://www.cert.ssi.gouv.fr/alerte/
+    url: https://www.cert.cyber.gouv.fr/alerte/feed/
+    site: https://www.cert.cyber.gouv.fr/alerte/
     role: Alertes en cours — vulnérabilités critiques exploitées ou sur le point de l'être.
     exploitee: true
   - id: cisa-kev
@@ -28,14 +29,15 @@ flux:
   - id: certfr-avis
     nom: CERT-FR · Avis
     format: rss
-    url: https://www.cert.ssi.gouv.fr/avis/feed/
-    site: https://www.cert.ssi.gouv.fr/avis/
-    role: Bulletins de sécurité du jour, produit par produit, avec CVE et correctifs.
+    url: https://www.cert.cyber.gouv.fr/avis/feed/
+    site: https://www.cert.cyber.gouv.fr/avis/
+    role: Vulnérabilités à risque significatif, triées par le CERT-FR — tous les correctifs n'y figurent plus depuis décembre 2026.
+    detail: certfr
   - id: cert-sante
     nom: CERT Santé
     format: rss
-    url: https://cyberveille.esante.gouv.fr/alertes-et-vulnerabilites/rss.xml
-    site: https://cyberveille.esante.gouv.fr/alertes-et-vulnerabilites
+    url: https://esante.gouv.fr/rss-alertes-vulnerabilites.xml
+    site: https://esante.gouv.fr/produits-services/cybersecurite/cyberveille/alertes
     role: Alertes et vulnérabilités de l'ANS, une fiche par CVE, filtrables par CVSS et exploitation.
   - id: cert-eu
     nom: CERT-EU · Avis

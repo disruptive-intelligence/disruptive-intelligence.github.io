@@ -2,7 +2,7 @@
 title: Guide des mises à jour Windows et WSUS
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Guide des mises à jour Windows et WSUS.md
 format: cours
-revue: '2026-12-24'
+revue: '2026-12-27'
 ---
 
 *Comprendre • Identifier • Qualifier • Déployer • Entretenir • Sécuriser*

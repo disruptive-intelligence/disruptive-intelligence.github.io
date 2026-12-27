@@ -3894,16 +3894,17 @@ VULN_CACHE = ".cache/vulnerabilites.json"
 VULN_TTL = timedelta(minutes=30)
 VULN_TIMEOUT = 12
 VULN_KEEP = 12                               # éléments gardés par source
+VULN_CVE_MAX = 20                            # au-delà, un avis n'affiche que ses CVE exploitées
 VULN_RECENT = 7                              # « À traiter en priorité » : jours
 CVE_RE = re.compile(r"\bCVE-\d{4}-\d{4,}\b", re.I)
 
 
-def vuln_fetch(url):
+def vuln_fetch(url, timeout=None):
     import urllib.request
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (compatible; DisruptiveIntelligence/1.0; +https://disruptive-intelligence.github.io/)",
         "Accept": "application/rss+xml, application/xml, application/json;q=0.9, */*;q=0.5"})
-    with urllib.request.urlopen(req, timeout=VULN_TIMEOUT) as r:
+    with urllib.request.urlopen(req, timeout=timeout or VULN_TIMEOUT) as r:
         return r.read()
 
 
@@ -3983,6 +3984,56 @@ def vuln_parse_euvd(raw):
     return sorted(out, key=lambda x: x["date"], reverse=True)
 
 
+def vuln_certfr_exploit(content, cves):
+    """Avis CERT-FR : (CVE exploitées, exploitée ?, PoC publiée ?), d'après son tableau « Exploitation » (Markdown ou
+    HTML) ou une phrase « … est activement exploitée »."""
+    exploited, hit, poc = set(), False, False
+    rows = re.findall(r"^\s*\|(.+)\|\s*$", content, re.M)
+    rows += [re.sub(r"</t[dh]>", "|", r) for r in re.findall(r"<tr[^>]*>(.*?)</tr>", content, re.S | re.I)]
+    for row in rows:
+        cells = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c)).strip() for c in row.split("|")]
+        kind = cells[0].lower()
+        if len(cells) < 3 or not re.search(r"\d{4}", cells[1]):          # en-tête, séparateur, tableau CVSS
+            continue
+        if kind == "exploitation":
+            hit = True
+            exploited |= {c.upper() for c in CVE_RE.findall(" ".join(cells[1:]))}
+        elif kind in ("publication", "preuve de concept"):
+            poc = True
+    for phrase in re.findall(r"[^.]*\bactivement exploitées?\b[^.]*", content, re.I):
+        if not re.search(r"\b(?:pas|aucune?)\b", phrase, re.I):
+            hit = True
+            exploited |= {c.upper() for c in CVE_RE.findall(phrase)}
+    if hit and not exploited and len(cves) == 1:
+        exploited = set(cves)
+    return exploited, hit, poc
+
+
+def vuln_certfr_detail(items):
+    """Avis CERT-FR : le flux garde la date et le titre d'origine d'un avis mis à jour, et ne donne pas ses CVE.
+    La version JSON de chaque avis les ajoute. Un avis illisible reste tel que le flux le donne, jamais bloquant."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def enrich(it):
+        try:
+            data = json.loads(vuln_fetch(it["url"].rstrip("/") + "/json/", timeout=6))
+            cves = sorted({c["name"].upper() for c in data.get("cves") or [] if CVE_RE.fullmatch(c.get("name", ""))})
+            exploited, hit, poc = vuln_certfr_exploit(f'{data.get("summary") or ""}\n\n{data.get("content") or ""}', cves)
+            out = dict(it, cves=cves or it["cves"], exploited=sorted(exploited), exploit="oui" if hit else "poc" if poc else "")
+            if len(cves) > VULN_CVE_MAX:                                  # noyau Linux, IBM… : des centaines de CVE
+                out.update(cves=sorted(exploited), cves_total=len(cves))
+            revs = sorted((r for r in data.get("revisions") or [] if r.get("revision_date")), key=lambda r: r["revision_date"])
+            if len(revs) > 1:
+                when = datetime.fromisoformat(revs[-1]["revision_date"][:10]).replace(tzinfo=timezone.utc)
+                note = vuln_text(revs[-1].get("description"), 160).rstrip(".")
+                out.update(date=when.isoformat(), maj=True, text=f"Mise à jour : {note}. {it['text']}" if note else it["text"])
+            return out
+        except Exception:                                   # noqa: BLE001 — un enrichissement, jamais bloquant
+            return it
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        return sorted(pool.map(enrich, items), key=lambda x: (x["date"], x["ref"]), reverse=True)
+
+
 VULN_PARSERS = {"rss": vuln_parse_rss, "kev": vuln_parse_kev, "euvd": vuln_parse_euvd}
 
 
@@ -4019,7 +4070,10 @@ def load_vulns(root):
     if not fresh and os.environ.get("PORTAL_VULNS", "").lower() not in ("off", "0", "non"):
         def read(f):
             try:
-                return f["id"], VULN_PARSERS[f["format"]](vuln_fetch(f["url"]))[:VULN_KEEP], None
+                items = VULN_PARSERS[f["format"]](vuln_fetch(f["url"]))
+                if f.get("detail") == "certfr":
+                    items = vuln_certfr_detail(items)
+                return f["id"], items[:VULN_KEEP], None
             except Exception as e:                          # noqa: BLE001 — source injoignable ou format changé
                 return f["id"], None, f"{type(e).__name__}: {str(e)[:120]}"
         with ThreadPoolExecutor(max_workers=6) as pool:
@@ -4055,10 +4109,14 @@ def load_vulns(root):
 
 
 def vuln_priority(vulns, days=VULN_RECENT):
-    """Vulnérabilités exploitées apparues ces derniers jours (alertes CERT-FR, ajouts KEV), les plus récentes d'abord."""
+    """Vulnérabilités exploitées apparues ces derniers jours (alertes CERT-FR, ajouts KEV), les plus récentes d'abord.
+    S'y ajoutent les avis CERT-FR qui signalent une exploitation, sauf si une alerte ou le KEV cite déjà la CVE."""
     since = datetime.now(timezone.utc) - timedelta(days=days)
     rows = [(it, f) for f in vulns["feeds"] if f.get("exploitee") and f.get("priorite", True)
             for it in f["items"] if it["when"] >= since]
+    known = {c for it, _ in rows for c in it.get("cves", [])}
+    rows += [(it, f) for f in vulns["feeds"] if not f.get("exploitee") for it in f["items"]
+             if it["when"] >= since and it.get("exploit") == "oui" and not known & set(it.get("exploited") or [])]
     return sorted(rows, key=lambda x: (x[0]["when"], x[0]["epss"]), reverse=True)
 
 
@@ -4115,12 +4173,18 @@ def vuln_badges(it, feed=None):
                    f'title="EPSS : probabilité d’exploitation dans les 30 jours">EPSS {e * 100:.0f} %</span>')
     if it.get("ransomware"):
         out.append('<span class="kw-vb kw-vb--crit">Rançongiciel</span>')
+    if it.get("exploit") == "oui":
+        out.append('<span class="kw-vb kw-vb--crit">Exploitée</span>')
+    elif it.get("exploit") == "poc":
+        out.append('<span class="kw-vb kw-vb--high" title="Preuve de concept ou détails d’exploitation publiés">PoC publique</span>')
     if it.get("maj"):
         out.append('<span class="kw-vb">Mise à jour</span>')
     for c in it.get("cves", [])[:2]:
         out.append(f'<span class="kw-vb kw-vb--cve">{esc(c)}</span>')
-    if len(it.get("cves", [])) > 2:
-        out.append(f'<span class="kw-vb kw-vb--cve">+{len(it["cves"]) - 2}</span>')
+    total = it.get("cves_total") or len(it.get("cves", []))
+    shown = min(2, len(it.get("cves", [])))
+    if total > shown:
+        out.append(f'<span class="kw-vb kw-vb--cve">{f"+{total - shown}" if shown else f"{total} CVE"}</span>')
     return "".join(out)
 
 
@@ -4130,7 +4194,7 @@ def vuln_line(it, feed, text=False, show_src=False):
     due = f'échéance CISA {date.fromisoformat(it["due"]).strftime("%d/%m")}' if it.get("due") else ""
     ref = " · ".join(b for b in (esc(it.get("ref", "")), due) if b)
     fiche = vuln_fiche(it["title"], it.get("cves", []), [(feed["nom"], it.get("ref", ""), it["when"], it.get("url", ""))],
-                       exploited=bool(feed.get("exploitee")), due=it.get("due", ""), epss=it.get("epss", 0),
+                       exploited=bool(feed.get("exploitee")) or it.get("exploit") == "oui", due=it.get("due", ""), epss=it.get("epss", 0),
                        score=it.get("score"), ransomware=it.get("ransomware", False), text=it.get("text", ""))
     return (f'<li class="kw-vl" data-ts="{esc(it["date"])}"><span class="kw-vl__date">{vuln_day(it["when"])}</span>'
             f'<span class="kw-vl__body"><span class="kw-vl__title">{head}</span>'
@@ -4164,7 +4228,7 @@ def vuln_by_cve(vulns):
         kev = next((it for it, f in rows if f["format"] == "kev"), None)
         out.append({"cve": cve, "title": vuln_title_of(best[0], cve), "rows": rows,
                     "feeds": list(dict.fromkeys(f["id"] for _, f in rows)),
-                    "exploited": any(f.get("exploitee") for _, f in rows), "epss": epss.get(cve, 0),
+                    "exploited": any(f.get("exploitee") or cve in (it.get("exploited") or []) for it, f in rows), "epss": epss.get(cve, 0),
                     "score": max(scores) if scores else None, "due": kev.get("due", "") if kev else "",
                     "ransomware": any(it.get("ransomware") for it, _ in rows), "when": rows[0][0]["when"]})
     return sorted(out, key=lambda g: (len(g["feeds"]), g["exploited"], g["epss"], g["when"]), reverse=True)
@@ -4199,8 +4263,8 @@ def vuln_cve_section(vulns):
     multi = [g for g in groups if len(g["feeds"]) > 1]
     single = [g for g in groups if len(g["feeds"]) == 1]
     out = ('<p class="kw-muted">Les mêmes données que « Les flux », rangées par CVE : une ligne par CVE avec toutes les sources '
-           'qui la citent. Les avis CERT-FR et CERT-EU donnent rarement leurs CVE dans leur flux : ils ne figurent ici '
-           'que si la CVE apparaît dans leur titre ou leur résumé.</p>')
+           'qui la citent. Les avis CERT-EU donnent rarement leurs CVE dans leur flux : ils ne figurent ici que si la CVE '
+           f'apparaît dans leur titre ou leur résumé. Un avis CERT-FR de plus de {VULN_CVE_MAX} CVE n’y met que celles signalées exploitées.</p>')
     if multi:
         out += (f'<h3 class="kw-vsub">Citées par plusieurs sources · {len(multi)}</h3>'
                 f'<ul class="kw-vlist kw-vlist--cve kw-no-gloss">{"".join(vuln_cve_line(g) for g in multi)}</ul>')
@@ -4459,7 +4523,8 @@ et bulletins, relus plusieurs fois par jour. {vuln_updated(vulns)}.</p>
 <nav class="kw-mast__nav">{nav}</nav>
 </div>
 {section_bar("À traiter en priorité", anchor="a-traiter-en-priorite")}
-<p class="kw-muted">Vulnérabilités exploitées signalées depuis {VULN_RECENT} jours (alertes CERT-FR, ajouts au catalogue KEV de la CISA).
+<p class="kw-muted">Vulnérabilités exploitées signalées depuis {VULN_RECENT} jours (alertes CERT-FR, ajouts au catalogue KEV de la CISA,
+avis CERT-FR qui constatent une exploitation).
 EPSS : probabilité d’exploitation dans les 30 jours, calculée par le FIRST.</p>
 {prio_html}
 {section_bar("Les flux", anchor="les-flux")}
@@ -4473,7 +4538,8 @@ EPSS : probabilité d’exploitation dans les 30 jours, calculée par le FIRST.<
 {section_bar("Routine du matin", anchor="routine-du-matin")}
 <ol class="kw-vroutine">
 <li><b>Exploitées d’abord.</b> Alertes CERT-FR et ajouts KEV : un produit du parc est-il concerné ? Si oui, correctif ou contournement en urgence.</li>
-<li><b>Bulletins du jour.</b> Avis CERT-FR, CERT Santé et CERT-EU, puis bulletins des éditeurs du parc : ne garder que les produits et versions déployés. Pour une faille très médiatisée, le briefing Zero Wire de Cloudflare résume risque, versions corrigées et contournements.</li>
+<li><b>Éditeurs du parc.</b> Leurs bulletins donnent la liste complète des correctifs : ne garder que les produits et versions déployés. Le CERT-FR ne la donne plus : depuis décembre 2026, ses avis ne couvrent que les failles à risque significatif.</li>
+<li><b>Bulletins du jour.</b> Avis CERT-FR, CERT Santé et CERT-EU : ce qu’ils signalent passe devant. Un avis marqué « Mise à jour » est à relire, son niveau de risque a pu changer. Pour une faille très médiatisée, le briefing Zero Wire de Cloudflare résume risque, versions corrigées et contournements.</li>
 <li><b>Prioriser.</b> Exposition Internet, exploitation connue, EPSS, puis CVSS : un 9,8 interne non exploité passe après un 7,5 exposé et exploité.</li>
 <li><b>Tracer.</b> Une décision par vulnérabilité retenue : corriger, contourner ou accepter le risque, avec une échéance (bouton « 📋 Fiche »).</li>
 </ol>

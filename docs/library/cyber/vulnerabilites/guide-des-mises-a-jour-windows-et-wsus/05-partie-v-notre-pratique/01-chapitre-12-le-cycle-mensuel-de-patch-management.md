@@ -56,7 +56,7 @@ J = le Patch Tuesday (2e mardi, ~19 h à Paris). Le cycle ci-dessous est celui d
 | Jour | Applicatifs (.NET, serveurs applicatifs, composants tiers…) | Système (cumulatives Windows) | Autres |
 |---|---|---|---|
 | **J** (mardi soir) | — | — | synchronisation WSUS après 19 h 30, première lecture (gravités, *Exploited*) |
-| **J+1** (mercredi) | **pilote** | qualification ; voie d'urgence si P0 | fiche de veille, avis CERT-FR |
+| **J+1** (mercredi) | **pilote** | qualification ; voie d'urgence si P0 | fiche de veille, avis CERT-FR s'il y en a un |
 | **J+8** (mercredi) | **production** | **pilote** | lecture des retours communautaires et *known issues* |
 | **J+15** (mercredi) | — | **production** (postes, puis serveurs par vagues) | — |
 | **J+22** (mercredi) | — | — | **nettoyage WSUS**, rapport de conformité, préversion non sécurité sur le pilote IT |

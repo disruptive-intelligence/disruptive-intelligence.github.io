@@ -2,13 +2,13 @@
 title: Maintien en condition de sécurité (MCS)
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Maintien en condition de sécurité (MCS).md
 format: cours
-revue: '2026-12-24'
+revue: '2026-12-27'
 ---
 
 *Connaître, décider, corriger, maintenir, prouver et financer la sécurité dans la durée*
 
 **Document intégral — 7 parties, 40 chapitres, 3 cas de synthèse, 13 annexes**
-*Version 1.7 · données vérifiées au 24 décembre 2026*
+*Version 1.8 · données vérifiées au 27 décembre 2026 pour les publications du CERT-FR, au 24 décembre 2026 pour le reste*
 
 ---
 

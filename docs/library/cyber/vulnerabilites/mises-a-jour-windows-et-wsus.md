@@ -2,7 +2,7 @@
 title: Mises à jour Windows et WSUS
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Mises à jour Windows et WSUS.md
 format: cours
-revue: '2026-12-24'
+revue: '2026-12-27'
 ---
 
 Tous les termes qu'on croise en gestion des correctifs Microsoft, ce qu'ils désignent, comment les pièces
@@ -117,7 +117,7 @@ croisé avec la **version** de chaque machine.
 | **Security Update Guide** | msrc.microsoft.com/update-guide | Base officielle : CVE ↔ produits ↔ KB |
 | **Release notes** du mois | « November 2026 Security Updates » | Récapitulatif du Patch Tuesday |
 | **KEV** (CISA) | *Known Exploited Vulnerabilities* | Catalogue américain des failles exploitées : la référence pour prioriser |
-| **Avis CERT-FR** | « Multiples vulnérabilités dans les produits Microsoft » | Avis français publié le soir du Patch Tuesday |
+| **Avis CERT-FR** | « Multiples vulnérabilités dans les produits Microsoft » | Avis français, réservé depuis décembre 2026 aux failles à risque significatif : pas d'avis ne veut pas dire pas de correctif |
 
 Dans WSUS, une mise à jour est identifiée par un **UpdateID** (GUID) et un **numéro de révision** : Microsoft
 peut republier une mise à jour (métadonnées corrigées) sans changer de KB. C'est la « révision » que l'assistant de

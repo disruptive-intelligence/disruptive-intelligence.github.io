@@ -85,19 +85,19 @@
   - nom: Vulnérabilités & CVE
     liens:
     - nom: CERT-FR — Alertes
-      url: https://www.cert.ssi.gouv.fr/alerte/
+      url: https://www.cert.cyber.gouv.fr/alerte/
       type: Bulletin
       pourquoi: "Alertes en cours : vulnérabilités critiques exploitées ou imminentes, à traiter en premier"
       groupe: Alertes officielles
       ajoute_le: '2026-11-01'
     - nom: CERT-FR — Avis
-      url: https://www.cert.ssi.gouv.fr/avis/
+      url: https://www.cert.cyber.gouv.fr/avis/
       type: Bulletin
-      pourquoi: "Avis de sécurité quotidiens par produit, avec CVE, risques et correctifs"
+      pourquoi: "Vulnérabilités à risque significatif : exploitation, CVSS, correctifs et contournements (tri par le risque depuis décembre 2026)"
       groupe: Alertes officielles
       ajoute_le: '2026-11-01'
     - nom: CERT Santé — Alertes et vulnérabilités
-      url: https://cyberveille.esante.gouv.fr/alertes-et-vulnerabilites
+      url: https://esante.gouv.fr/produits-services/cybersecurite/cyberveille/alertes
       type: Bulletin
       pourquoi: "Une fiche par CVE, filtrable par CVSS, exploitation active et correctif existant"
       groupe: Alertes officielles
@@ -322,7 +322,7 @@
   - nom: Institutions
     liens:
     - nom: CERT-FR
-      url: https://www.cert.ssi.gouv.fr/
+      url: https://www.cert.cyber.gouv.fr/
       type: Institution
       pourquoi: Alertes et avis de l'ANSSI
     - nom: cyber.gouv.fr

@@ -191,7 +191,7 @@ sqlcmd -S np:\\.\pipe\MICROSOFT##WID\tsql\query -i C:\Scripts\WsusDBMaintenance.
 
 | Jour | Action | Fait |
 |---|---|---|
-| J soir | synchronisation WSUS ; lecture gravités, *Exploited*, avis CERT-FR | ☐ |
+| J soir | synchronisation WSUS ; lecture gravités et *Exploited* (MSRC) ; alertes et avis CERT-FR éventuels | ☐ |
 | J+1 | fiche de veille ; qualification ; applicatifs → pilote ; voie d'urgence si P0 | ☐ |
 | J+1 à J+8 | suivi des retours (support, communauté, *known issues*) | ☐ |
 | J+8 | applicatifs → production ; système → pilote | ☐ |
@@ -304,7 +304,7 @@ Validation RSSI : ______________   Date : ___/___/______
 | **Windows 11 release information** | correspondance KB ↔ build ↔ date |
 | **Windows IT Pro Blog** (Tech Community) | annonces de changements |
 | **Message Center** Microsoft 365 | changements planifiés (si tenant Microsoft 365) |
-| **CERT-FR** (cert.ssi.gouv.fr) | avis, alertes, bulletin d'actualité |
+| **CERT-FR** (cert.cyber.gouv.fr) | alertes, et avis sur les failles à risque significatif |
 | **CISA KEV** | failles exploitées (RSS, JSON) |
 | **EUVD** (euvd.enisa.europa.eu) | équivalent européen |
 | Notes de version et calendrier **Microsoft Edge** | cycle Edge |
