@@ -9,21 +9,67 @@ up:
   - index.md
 ---
 
-**iPhone** : code 6 chiffres + Face ID/Touch ID ; mises à jour auto ; Find My activé ; notifications sans prévisualisation pour banque, MFA, messageries ; AirDrop « Contacts uniquement » ; Stolen Device Protection activée ; révision des permissions apps ; contact légataire désigné.
+**iPhone**
 
-**Android** : code 6 chiffres + biométrie ; mises à jour auto (système + apps) ; Find My Device activé ; Google Play Protect activé ; notifications sans contenu sur verrouillage ; Quick Share « Contacts uniquement » ; Theft Detection Lock activé (Android 15+).
+- Code de 6 chiffres ou plus et Face ID/Touch ID
+- Mises à jour automatiques, Localiser activé
+- **Protection en cas de vol de l'appareil** activée
+- Notifications sans aperçu (banque, codes, messageries)
+- AirDrop « Contacts uniquement »
+- Permissions révisées, contact légataire désigné
 
-**Windows** : compte standard ; Windows Update auto ; BitLocker activé (Pro) ; Windows Defender actif ; verrouillage auto 5 min ; pas de macros auto dans Office ; extensions navigateur minimales.
+**Android**
 
-**macOS** : FileVault activé ; mises à jour auto ; Gatekeeper activé ; verrouillage auto 5 min ; pare-feu activé ; XProtect actif (par défaut).
+- Code de 6 chiffres ou plus et biométrie
+- Mises à jour automatiques du système et des applications
+- Localiser mon appareil, Play Protect et **Protection contre le vol** activés
+- Notifications sans contenu sur l'écran verrouillé
+- Quick Share limité aux contacts
 
-**Navigateur** : mises à jour auto ; extensions minimales ; auto-remplissage désactivé (utiliser le gestionnaire de MdP) ; notifications push refusées par défaut ; HTTPS-Only mode activé si disponible ; profil dédié pour les usages sensibles.
+**Windows**
 
-**Box Internet** : mot de passe Wi-Fi changé (pas celui par défaut) ; WPA2/WPA3 ; WPS désactivé ; mot de passe admin de la box changé ; firmware à jour ; réseau invité activé pour les objets connectés.
+- Compte standard, Windows Update automatique
+- Windows 11 ; Windows 10 n'est plus maintenu sans le programme de prolongation
+- BitLocker (Pro) ou **chiffrement de l'appareil** (Famille), clé de récupération rangée ailleurs
+- Defender actif, verrouillage automatique à 5 minutes
+- Macros des fichiers reçus bloquées
 
-**Cloud personnel** : MFA TOTP activé ; partages révisés (semestriel) ; pas de documents d'identité en clair ; corbeille vidée régulièrement ; album « masqué » / dossier verrouillé pour les contenus sensibles.
+**macOS**
 
-**Comptes administratifs** : fournisseurs d'identité utilisés via FranceConnect (Ameli, impots, La Poste, France Identité) avec mot de passe unique et authentification renforcée disponible activée ; France Identité activée si CNI électronique ; alertes Ameli activées ; vérification trimestrielle des connexions sur l'espace FranceConnect.
+- FileVault, pare-feu, Gatekeeper et XProtect actifs
+- Mises à jour automatiques, verrouillage à 5 minutes
+
+**Navigateur**
+
+- Mises à jour automatiques, peu d'extensions
+- Mots de passe remplis par le gestionnaire, pas enregistrés en double
+- Notifications des sites refusées par défaut
+- Mode « HTTPS uniquement »
+- Profil séparé pour les usages sensibles
+
+**Box Internet**
+
+- WPA2/WPA3, WPS désactivé
+- Mots de passe du Wi-Fi et de l'administration changés
+- Réseau invité pour les objets connectés
+
+**Cloud personnel**
+
+- Passkey ou application de codes
+- Partages révisés tous les 6 mois
+- Pas de document d'identité en clair
+- Corbeille vidée après une suppression sensible
+
+**Messageries**
+
+- PIN ou vérification en deux étapes
+- Appareils liés vérifiés, sauvegarde chiffrée
+
+**Comptes administratifs**
+
+- Chaque compte utilisable par FranceConnect : mot de passe unique et double authentification
+- France Identité si la carte d'identité est au format carte bancaire
+- Connexions FranceConnect vérifiées chaque trimestre
 
 ---
 

@@ -11,27 +11,69 @@ up:
 
 ## 37.1 Tablettes et téléphones d'enfants
 
-Sans contrôle parental, un enfant a accès à tout Internet. Les faux jeux (applications qui imitent des jeux populaires mais contiennent des malwares ou des publicités agressives), les achats intégrés (un enfant qui clique sur « acheter 1 000 pièces d'or pour 9,99 € » dans un jeu — les factures peuvent atteindre des centaines d'euros), et les publicités ciblées dans les apps gratuites. Les réglages : contrôle parental activé (Screen Time sur iOS, Family Link sur Android), restrictions d'achat (validation parentale obligatoire pour tout achat), et sélection des applications installées.
+- **Les risques** : faux jeux, publicités agressives, achats intégrés qui se comptent parfois en centaines d'euros, contenus choquants, inconnus dans les discussions.
+- **Les réglages** :
+    - contrôle parental : Temps d'écran (iOS), Family Link (Android), et celui de la **console** ;
+    - validation parentale de **tout** achat, aucune carte enregistrée sans code ;
+    - installation d'applications soumise à accord ;
+    - discussion avec des inconnus désactivée dans les jeux ;
+    - un compte **enfant**, avec le vrai âge : il active des protections par défaut.
+- **L'essentiel n'est pas l'outil** : un enfant contourne un blocage, il revient vers un adulte qui l'écoute.
 
 ## 37.2 Grooming et prédation en ligne
 
-Un adulte malveillant établit une relation de confiance avec un enfant en ligne — via les chats intégrés aux jeux (Fortnite, Roblox, Minecraft), les réseaux sociaux (TikTok, Snapchat, Instagram), ou les messageries. Le risque est réel et documenté. Les signaux : l'enfant devient secret sur son utilisation du téléphone/tablette, parle d'un « nouvel ami en ligne », reçoit des cadeaux (codes de jeux, cartes cadeaux), ou modifie brusquement ses habitudes. Le réflexe : dialogue ouvert (pas surveillance invasive — un enfant surveillé en permanence apprend à contourner et perd confiance), espace de jeu dans les pièces communes (pas d'écran dans la chambre pour les jeunes enfants), et vérification régulière des contacts et des applications.
+- **Le mécanisme** : un adulte gagne la confiance d'un enfant par les discussions de jeux (Fortnite, Roblox, Minecraft), les réseaux sociaux ou les messageries. Puis il l'isole, demande le secret, et réclame des images ou une rencontre.
+- **Les signaux** : secret soudain autour de l'écran, « nouvel ami » en ligne, cadeaux (codes de jeu, cartes), passage vers une messagerie privée, changement d'humeur.
+- **Les réflexes** :
+    - parler régulièrement, sans surveillance invasive ;
+    - écrans dans les pièces communes pour les plus jeunes ;
+    - la règle à répéter : « un adulte qui te demande de garder un secret, tu m'en parles » ;
+    - en cas de doute : conserver les échanges, ne pas répondre à la place de l'enfant, appeler le **3018**, porter plainte.
 
 ## 37.3 Sextorsion adolescente
 
-Cas particulier mais en forte hausse : un adolescent reçoit un message d'un faux profil (souvent féminin séduisant si la cible est masculine, ou inverse), engage une conversation, partage une photo intime → l'attaquant menace immédiatement de la diffuser à la famille et aux amis si une rançon n'est pas payée. La pression psychologique sur un mineur est extrême. Le réflexe : l'adolescent doit savoir que ce scénario existe ET que la réponse n'est PAS de payer (les attaquants demandent toujours plus une fois qu'on a payé) MAIS de tout arrêter, ne pas répondre, conserver les preuves, et en parler à un adulte. Plateforme nationale : **3018** (ligne d'écoute pour mineurs et jeunes adultes victimes de violences numériques — gratuit, anonyme, 7j/7 de 9h à 23h), Pharos pour le signalement, plainte au commissariat. La honte est l'arme principale de l'attaquant — la rompre par le dialogue est ce qui désamorce.
+- **Le scénario** : un faux profil séduisant, une photo intime, puis la menace de tout envoyer aux amis, parfois en quelques minutes. La pression sur un mineur est extrême.
+- **Ce que l'adolescent doit savoir avant** :
+    1. ce piège existe, il est industriel, et il touche beaucoup de garçons ;
+    2. **on ne paie pas** ;
+    3. on arrête de répondre, on garde les preuves, **on en parle à un adulte** ;
+    4. il ne sera pas puni.
+- **Pour l'adulte** : rassurer d'abord. La honte est l'arme de l'attaquant, et la détresse peut aller très loin. En cas d'idées suicidaires : **3114**, ou le **15**.
+- **Aide** : **3018** (7 j/7, 9 h-23 h, application 3018 pour stocker les preuves), Take It Down pour bloquer les images, PHAROS, plainte. Détail au Ch.19.1.
 
 ## 37.4 Sharenting
 
-Les parents qui publient les photos de leurs enfants sur les réseaux sociaux (nom, école, activités, localisation, visage) — créant une empreinte numérique de l'enfant avant même qu'il soit en âge de consentir. Les risques : les photos sont exploitables par des prédateurs (localisation de l'école, habitudes), les photos sont récupérables par des services de reconnaissance faciale, et l'enfant pourra reprocher cette exposition à l'âge adulte. Le cadre légal en France : la loi du 19 février 2024 reconnaît le droit à l'image de l'enfant comme un attribut de l'autorité parentale conjointe — un parent qui publie sans accord de l'autre peut être contesté.
+- Publier la vie de ses enfants (nom, école, activités, visage) crée leur empreinte numérique avant qu'ils puissent y consentir.
+- **Les risques** : localisation de l'école, images détournées, y compris par IA, reconnaissance faciale, reproches plus tard.
+- **La loi du 19 février 2024** : les parents protègent **ensemble** le droit à l'image de leur enfant et l'associent aux décisions selon son âge. En cas de désaccord, le juge peut interdire à l'un de publier sans l'accord de l'autre.[^q37-img]
+- **Le compromis** : album partagé privé plutôt que réseau social, visage non visible, pas de lieu ni d'uniforme, et demander son avis à l'enfant.
 
-## 37.5 Aider les proches âgés
+## 37.5 Réseaux sociaux : ce que dit la loi
 
-Les arnaques au faux conseiller bancaire, au faux support, et au faux colis ciblent particulièrement les personnes âgées. Le réflexe d'aide : configurer le téléphone d'un parent âgé avec les bons réglages (notifications visibles, contacts de confiance bien identifiés), expliquer une règle simple et reproductible (« si quelqu'un demande un code par téléphone, raccrocher et m'appeler »), être identifié comme contact de récupération sur les comptes critiques (avec son accord), et vérifier régulièrement les opérations bancaires inhabituelles. L'objectif n'est pas de surveiller — c'est d'avoir un filet quand le doute apparaît.
+- La loi du 24 août 2026 devait interdire les réseaux sociaux aux moins de 15 ans. Cette interdiction a été **censurée** par le Conseil constitutionnel : elle ne s'applique pas.[^q37-15]
+- Le même texte étend l'interdiction du téléphone portable aux **lycées**.
+- Les plateformes fixent en général un âge minimal de 13 ans. Le plus efficace reste une règle familiale claire et suivie par les adultes aussi.
 
-## 37.6 Mauvaises pratiques héritées
+## 37.6 Aider les proches âgés
 
-Un parent qui n'utilise pas de gestionnaire de mots de passe transmet cette habitude. Un grand-parent qui clique sur chaque lien reçu par SMS est un relais d'arnaques involontaire. L'entourage qui partage des informations ou des photos sans vérifier est une extension de la surface d'attaque. Le cours peut se transmettre — pas comme une leçon, mais comme une conversation lors d'un repas de famille : « tu sais, tu peux installer un truc qui retient tes mots de passe pour toi, je t'aide ? ».
+- **Une seule règle, facile à retenir** : « si on te demande un code, ta carte ou un virement, tu raccroches et tu m'appelles ».
+- **Préparer ensemble** :
+    - contacts de confiance en favoris, numéro de la banque enregistré ;
+    - filtrage des appels indésirables ;
+    - plafonds de virement et de carte abaissés ;
+    - vous-même comme contact de récupération, avec son accord ;
+    - un papier près du téléphone avec la règle et trois numéros.
+- **Prévenir du faux coursier** : personne ne vient chercher une carte bancaire à domicile.
+- **Après une arnaque** : pas de reproche. Une victime qui a honte se tait, et se fait piéger une seconde fois.
+- L'objectif n'est pas de surveiller, mais d'offrir un filet.
+
+## 37.7 Les habitudes se transmettent
+
+- Un parent sans gestionnaire transmet la réutilisation des mots de passe. Un proche qui transfère tout ce qu'il reçoit relaie des arnaques sans le vouloir.
+- Le cours se transmet comme une conversation, pas comme une leçon : « tu sais, il existe un truc qui retient tes mots de passe, je t'aide à l'installer ? ».
+
+[^q37-img]: Vie publique, [Loi du 19 février 2024 visant à garantir le respect du droit à l'image des enfants](https://www.vie-publique.fr/loi/288483-loi-droit-limage-des-enfants-sur-internet).
+[^q37-15]: Vie publique, [Loi du 24 août 2026 visant à protéger les mineurs des risques des réseaux sociaux](https://www.vie-publique.fr/loi/301799-proteger-les-mineurs-risques-des-reseaux-sociaux-loi-du-24-aout-2026).
 
 ---
 

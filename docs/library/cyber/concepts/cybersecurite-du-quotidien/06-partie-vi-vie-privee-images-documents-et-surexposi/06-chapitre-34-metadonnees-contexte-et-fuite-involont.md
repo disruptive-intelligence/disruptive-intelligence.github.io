@@ -11,13 +11,38 @@ up:
 
 *Ce que le fichier dit de vous sans que vous le sachiez.*
 
-Les **EXIF** des photos : coordonnées GPS (l'endroit exact où la photo a été prise — latitude/longitude au mètre près), date et heure, modèle de l'appareil, parfois le nom du propriétaire. La plupart des réseaux sociaux suppriment les EXIF au upload (Facebook, Instagram, Twitter) — mais l'envoi par email, par messagerie en mode « document » (WhatsApp permet d'envoyer des photos en pièce jointe/document, ce qui conserve les EXIF), ou par partage de fichier (Google Drive, WeTransfer) les conserve.
+## 34.1 Les photos (EXIF)
 
-Les **métadonnées des documents** : un fichier Word contient le nom de l'auteur, l'organisation, la date de création, l'historique des modifications, et parfois les commentaires et les révisions « supprimées » (qui sont en réalité masquées mais toujours présentes dans le fichier). Un PDF peut contenir l'historique des annotations, le nom du logiciel qui l'a créé, et des calques masqués. Un document envoyé à un tiers peut contenir des informations non visibles dans le texte mais lisibles dans les propriétés du fichier ou en retirant le masquage.
+- Une photo peut contenir les **coordonnées GPS** de prise de vue, la date, l'heure et le modèle d'appareil.
+- **Les réseaux sociaux** (Facebook, Instagram, X) les retirent de l'image publiée, mais **eux** les ont reçues.
+- **Conservées** : email, partage de fichier, WhatsApp en mode « document ».
+- **Les enlever à l'envoi** :
+    - iPhone : dans la feuille de partage, **Options** > désactiver **Position** ;
+    - Android (Google Photos) : Paramètres > Partage > **Supprimer la position géographique** ;
+    - à la source : retirer la localisation à l'appareil photo.
+- Une photo **sans** métadonnées peut quand même être localisée par ce qu'on y voit : voir le cours *OSINT*.
 
-Les **données de contexte** : une photo d'intérieur révèle le niveau de vie, les habitudes, les équipements. Une capture d'écran révèle les applications installées, l'heure, le réseau Wi-Fi, le niveau de batterie, et les notifications (un SMS bancaire, un message WhatsApp, un rappel de rendez-vous). Un document mal anonymisé révèle les noms sous le « caviardage » si celui-ci est fait en superposition (un rectangle noir sur le texte) plutôt qu'en suppression réelle (le texte sous le rectangle est toujours là et peut être copié-collé ou extrait).
+## 34.2 Les documents
 
-Le nettoyage : avant d'envoyer un fichier sensible, supprimer les métadonnées (Windows : clic droit > Propriétés > Détails > Supprimer les propriétés et informations personnelles ; macOS : Aperçu > Outils > Inspecteur). Pour les photos : les repartager via un réseau social qui supprime les EXIF, ou utiliser un outil de suppression. Pour les PDF : vérifier que le caviardage est un vrai masquage — le texte a été supprimé, pas juste recouvert.
+- **Word, Excel, PowerPoint** : auteur, organisation, commentaires, **modifications suivies**, feuilles et lignes masquées.
+    - Fichier > Informations > Vérifier la présence de problèmes > **Inspecter le document**.
+- **PDF** : auteur, logiciel, annotations, calques, texte caché.
+- **Windows** : clic droit > Propriétés > Détails > *Supprimer les propriétés et informations personnelles*.
+- **Mac** : Aperçu > Outils > Afficher l'inspecteur permet de **voir** les métadonnées et de retirer la position GPS d'une photo.
+
+## 34.3 Le faux caviardage
+
+- Un **rectangle noir posé sur le texte** ne supprime rien : le texte se copie-colle dessous.
+- **La bonne méthode** : supprimer ou remplacer le texte dans l'original, puis réexporter, ou utiliser l'outil de **biffure** d'un logiciel PDF.
+- **Le test** : ouvrir le PDF final, tout sélectionner (Ctrl+A), copier, coller dans un éditeur de texte. Si le nom apparaît, il est encore là.
+
+## 34.4 Le contexte
+
+- Une photo d'intérieur montre le niveau de vie, les équipements, l'agencement.
+- Une capture montre les applications, l'heure, l'opérateur, les notifications.
+- Un **nom de fichier** parle aussi : `CV_Lina_v7_pour_concurrent.pdf`.
+
+**Avant un envoi sensible** : inspecter, nettoyer, renommer, puis rouvrir la copie envoyée.
 
 ---
 
@@ -25,26 +50,27 @@ Le nettoyage : avant d'envoyer un fichier sensible, supprimer les métadonnées 
 >
 > **À configurer** :
 > - Profils réseaux sociaux en privé par défaut, géolocalisation désactivée
-> - Comptes des fournisseurs d'identité utilisés via FranceConnect (Ameli, impots, La Poste, etc.) sécurisés avec mot de passe unique et authentification renforcée quand disponible
-> - France Identité activé si CNI électronique
+> - Chaque compte utilisable par FranceConnect (impôts, Ameli, La Poste…) avec mot de passe unique et double authentification
+> - France Identité si vous avez la carte d'identité au format carte bancaire
 > - Mon espace santé vérifié et sécurisé
-> - Notifications de remboursement Ameli activées (détection d'usurpation médicale)
 >
 > **À éviter** :
-> - Photo de CNI / passeport / permis envoyée par email ou messagerie non chiffrée
-> - Boarding pass, badge, RIB, ordonnance visibles sur une photo postée en ligne
-> - Caviardage en superposition (rectangle noir) sur PDF — c'est lisible
+> - Photocopie de carte d'identité quand un justificatif à usage unique est accepté
+> - Pièce d'identité envoyée par email ou messagerie non chiffrée
+> - Carte d'embarquement, badge, RIB ou ordonnance visibles sur une photo publiée
+> - Rectangle noir posé sur un PDF : le texte reste dessous
 > - Cliquer sur les liens des emails/SMS « impôts/Ameli/CAF/ANTS »
 > - Coller des analyses ou ordonnances dans une IA grand public
 >
 > **À vérifier** :
-> - Connexions récentes sur FranceConnect (page dédiée sur franceconnect.gouv.fr)
-> - Liste des soins/remboursements sur Ameli (toutes les semaines)
-> - Métadonnées avant envoi d'un document sensible (Propriétés > Supprimer)
+> - Connexions récentes sur FranceConnect (franceconnect.gouv.fr)
+> - Remboursements sur Ameli, tous les trois mois
+> - Métadonnées avant l'envoi d'un document sensible
 >
 > **Si quelque chose arrive** :
-> - Soin/médicament inconnu sur Ameli → signaler à l'Assurance Maladie + plainte
-> - Suspicion d'usurpation d'identité → THESEE + renouvellement CNI + Banque de France (FICP)
-> - Phishing administratif → Signal Spam / 33700, ne JAMAIS répondre
+> - Fuite chez un organisme → identifier les données touchées, puis tableau du Ch.31.3
+> - Soin ou médicament inconnu sur Ameli → signaler à l'Assurance Maladie + plainte
+> - Usurpation d'identité → plainte + banques + FICOBA + Banque de France (FICP, FCC) + renouvellement de la pièce
+> - Phishing administratif → Signal Spam / 33700, ne jamais répondre
 
 ---

@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-Ce cours a été rédigé pour fournir une vision générale, pratique et accessible des risques cybernétiques du quotidien et des gestes pour s'en prémunir. Il ne constitue ni un avis juridique, ni un conseil financier, ni une consultation médicale, ni une recommandation personnalisée.
+Ce cours a été rédigé pour fournir une vision générale, pratique et accessible des risques numériques du quotidien et des gestes pour s'en prémunir. Il ne constitue ni un avis juridique, ni un conseil financier, ni une consultation médicale, ni une recommandation personnalisée.
 
 **Indications juridiques** : les références aux articles de loi, aux délais de prescription, aux procédures de plainte, aux droits des consommateurs, aux droits à l'image, aux questions d'usurpation d'identité ou de violences numériques, sont **générales et informatives**. Elles peuvent évoluer (lois nouvelles, décrets, jurisprudence) et doivent être vérifiées au cas par cas. En cas de préjudice sérieux ou de situation complexe, il est recommandé de consulter un professionnel du droit (avocat, juriste), une association d'aide aux victimes (France Victimes, UFC-Que Choisir, CLCV), ou les autorités compétentes (police, gendarmerie, médiateur bancaire, CNIL, ARCEP, AMF selon le sujet).
 

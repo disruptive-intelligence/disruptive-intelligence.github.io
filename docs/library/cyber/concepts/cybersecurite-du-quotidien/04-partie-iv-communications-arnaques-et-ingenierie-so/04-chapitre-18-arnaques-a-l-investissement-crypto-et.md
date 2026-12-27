@@ -9,47 +9,67 @@ up:
   - index.md
 ---
 
-*Sujet majeur de 2024-2026 : les arnaques à l'investissement représentent le poste de pertes financières le plus élevé pour les particuliers — souvent plusieurs dizaines de milliers d'euros par victime. Elles ne ciblent pas uniquement les naïfs : les profils les plus touchés sont des personnes éduquées, financièrement à l'aise, à la recherche de rendement.*
+*Les faux placements font perdre à chaque victime des sommes très élevées, souvent plusieurs dizaines de milliers d'euros. Ils ne touchent pas que les naïfs : beaucoup de victimes sont éduquées, à l'aise financièrement et en quête de rendement.*
 
-Le **mécanisme général** suit toujours la même trame : (1) **prise de contact** (publicité Facebook/Instagram/TikTok mettant en scène une personnalité connue, message LinkedIn, appel à froid, recommandation d'un « ami » sur WhatsApp/Telegram, intervention d'un faux « conseiller » repéré sur un forum financier), (2) **mise en confiance** (promesses de rendement irréalistes — 10-30 % par mois — présentées comme « réservées à un petit cercle d'initiés » ; site web professionnel, faux avis clients, faux témoignages vidéo générés par IA, faux agréments AMF affichés), (3) **premier dépôt** (souvent modeste — 250 à 500 € — pour amorcer la relation ; l'application affiche une croissance immédiate du capital), (4) **escalade progressive** (l'utilisateur est encouragé à investir davantage ; il peut « retirer » de petites sommes au début pour renforcer la confiance ; les rendements affichés sur l'interface sont entièrement fictifs — c'est juste une page web), (5) **blocage** (au moment où la victime veut retirer une somme importante, on lui demande de payer des « frais », des « taxes », un « audit de conformité » avant le retrait — chaque paiement est encaissé, le retrait n'arrive jamais), (6) **arnaque à la récupération de fonds** (quelques semaines plus tard, la victime est recontactée par un faux « cabinet d'avocats spécialisé en récupération de fonds crypto » — qui demande un nouveau paiement pour récupérer l'argent perdu).
+## 18.1 Le scénario type
 
-Les **types d'arnaques fréquents** :
+1. **Prise de contact** : publicité avec une célébrité truquée, message LinkedIn, appel à froid, « ami » sur WhatsApp ou Telegram.
+2. **Mise en confiance** : site professionnel, faux avis, témoignages générés par IA, faux agrément affiché.
+3. **Premier dépôt**, modeste : 250 à 500 €. L'interface affiche aussitôt des gains.
+4. **Escalade** : on vous laisse retirer une petite somme pour prouver que « ça marche », puis on pousse à investir plus. Les chiffres à l'écran sont inventés : c'est une simple page web.
+5. **Blocage** : au moment de retirer, il faut payer des « frais », des « taxes », un « audit ». Chaque paiement est encaissé, le retrait n'arrive jamais.
+6. **Seconde arnaque** : un faux avocat ou un faux « cabinet de récupération » promet de retrouver l'argent contre un acompte.
 
-Les **faux brokers / faux trading** : plateformes qui imitent l'interface d'un vrai broker, avec un faux conseiller dédié qui guide la victime au téléphone. Promesses de rendements garantis sur le forex, les CFD, les actions ou les matières premières. Les « gains » affichés à l'écran sont fictifs.
+## 18.2 Les formes les plus courantes
 
-Les **arnaques crypto** : faux échanges de cryptomonnaies, fausses ICO, faux projets DeFi, fausses opportunités de yield farming, faux NFT à valeur garantie, fausses « formations crypto » qui débouchent sur un « accompagnement personnalisé » payant. Les arnaqueurs exploitent le fait que la crypto est mal comprise du grand public et que les promesses de gains rapides y semblent moins absurdes.
+- **Faux courtiers** (forex, CFD, actions, matières premières) : fausse plateforme, faux conseiller dédié.
+- **Crypto** : faux échanges, faux projets, rendements « garantis », fausses formations.
+    - Depuis le 1er juillet 2026, la période de transition est terminée en France : seuls les prestataires **agréés** (PSCA, règlement européen MiCA) peuvent proposer ces services. Leur liste est publiée par l'AMF.
+- **Faux livrets** : 7 à 12 % par an « garantis ».
+    - Repère : le livret A rapporte **1,7 %** depuis le 1er août 2026.[^q18-liva]
+    - Le site copie souvent une vraie banque ou en imite le nom.
+- **Faux placements « verts »** : panneaux solaires, parts de centrale, coopérative éolienne « à 8 % garantis ». Le discours écologique habille une arnaque classique. Un financement participatif exige un agrément (PSFP).
+- **Faux démarchage pour la rénovation** : « conseiller MaPrimeRénov' », « audit obligatoire ».
+    - But : faire signer un contrat abusif, ou collecter RIB et avis d'imposition pour monter un faux dossier d'aide.
+    - **Aucun organisme public ne démarche** pour MaPrimeRénov' ni pour les CEE.
+- **Dépeçage de cochon (*pig butchering*)** : une relation amicale ou amoureuse de plusieurs semaines, puis « l'investissement qui a changé ma vie ».
+- **Influenceurs financiers** : voitures de luxe et « gains », pour vendre une formation ou orienter vers une plateforme frauduleuse.
+- **Groupes « de signaux »** sur WhatsApp ou Telegram : la plupart des membres enthousiastes sont des complices ou des robots.
 
-Les **faux livrets bancaires / faux placements** : pseudo-comptes à terme à 7-12 % par an (les vrais livrets en 2025-2026 plafonnent à des taux bien plus modestes), faux investissements dans des « obligations vertes », « crypto-livrets garantis par l'État ». Site qui imite une banque réelle ou crée une fausse banque crédible — souvent avec un nom proche d'un établissement existant pour exploiter la confusion.
+## 18.3 Les signaux d'alerte
 
-Les **faux placements « verts »** et faux investissements dans la transition énergétique : « panneaux solaires à rentabilité garantie en 5 ans », « parts dans une centrale photovoltaïque locale », « investissement dans une coopérative éolienne », « financement participatif pour la rénovation énergétique avec rendement garanti à 8 % ». Le verbiage écologique sert à habiller une arnaque classique en projet citoyen attractif. Les promesses sont incompatibles avec les rendements réels du secteur, et les structures derrière sont souvent fictives ou non agréées. Vérification : agrément AMF pour le financement participatif (statut PSFP — Prestataire de Services de Financement Participatif), listes noires AMF, et registre REGAFI.
+- Rendement régulier et élevé. Au-delà de 7-8 % par an « sans risque », c'est non.
+- Capital **garanti** et rendement élevé : les deux ensemble n'existent pas.
+- Pression pour investir avant « la fin de l'opportunité ».
+- Sommes croissantes, conseiller qui appelle tous les jours.
+- Frais demandés **avant** un retrait.
+- Demande d'installer un outil de prise en main à distance.
+- Recommandation d'une connaissance récente en ligne.
+- Virement vers un compte à l'étranger ou au nom d'une société sans rapport.
 
-Les **faux démarchages à domicile** liés à l'énergie ou à la rénovation : « technicien de l'énergie », « conseiller MaPrimeRénov' », « audit gratuit obligatoire » → soit pour faire signer un contrat abusif (panneaux solaires surfacturés, isolation à 1 € qui ne tient pas ses promesses), soit pour collecter des informations personnelles (RIB, avis d'imposition) qui serviront à monter un dossier d'aide publique frauduleux au nom de la victime, soit les deux. Le réflexe : aucun organisme public ne fait du démarchage à domicile pour MaPrimeRénov', les CEE (Certificats d'Économies d'Énergie), ou les aides à la rénovation. Toute personne qui se présente comme « mandatée par l'État » à votre porte ou par téléphone est suspecte.
+## 18.4 Vérifier avant d'investir
 
-Le **pig butchering** (« dépeçage de cochon ») : une arnaque longue durée où l'arnaqueur établit une relation personnelle (souvent romantique ou amicale) avec la victime sur plusieurs semaines via WhatsApp, Telegram ou les réseaux sociaux, puis l'incite progressivement à investir dans une plateforme frauduleuse. Le mélange manipulation affective + arnaque financière rend cette arnaque particulièrement dévastatrice.
+1. **Listes noires de l'AMF et de l'ACPR** : la société est-elle signalée ?[^q18-amf] **Absente de la liste ne veut pas dire fiable** : de nouveaux noms apparaissent tous les jours.
+2. **Autorisation** : chercher l'établissement dans les registres officiels.
+    - Banque, établissement de paiement : **REGAFI** (regafi.fr).
+    - Courtier, conseiller : **ORIAS** (orias.fr).
+    - Crypto : liste des PSCA de l'AMF.
+3. **Usurpation** : l'escroc affiche souvent le nom et le numéro d'une **vraie** société. Rappeler celle-ci avec les coordonnées trouvées dans le registre officiel, pas sur le site.
+4. **Domaine** : date de création (Whois), mentions légales cohérentes.
+5. **Recherche** : nom + « avis » + « arnaque », en gardant en tête que les avis positifs s'achètent.
+6. **Question** : ABE Infoservice (abe-infoservice.fr), le service commun de la Banque de France, de l'ACPR et de l'AMF.
 
-Les **influenceurs financiers douteux** : Instagram, TikTok, YouTube, Telegram — des « experts » mettant en scène voitures de luxe, voyages, gains supposés, qui orientent leur audience vers des plateformes affiliées (souvent frauduleuses) ou des « formations » à plusieurs milliers d'euros. La régulation française et européenne s'est durcie (les recommandations financières non agréées sont interdites), mais le phénomène reste massif.
+## 18.5 Si on a déjà versé de l'argent
 
-Les **signaux d'alerte universels** :
+1. **Ne plus rien payer**, ni « frais », ni « taxe », ni « déblocage ».
+2. Couper le contact, **après** avoir tout capturé : messages, adresses, IBAN, identifiants de transaction.
+3. Appeler la banque pour tenter un rappel des virements.
+4. Déposer plainte (cf. Ch.44) et signaler à l'AMF.
+5. Se méfier de tout « cabinet de récupération » : les listes de victimes se revendent. Aucun professionnel sérieux ne garantit de récupérer des fonds contre un acompte.
+6. En parler : la honte est ce qui protège les escrocs.
 
-- Promesse de rendement régulier élevé (au-dessus de 7-8 % par an, déjà douteux ; au-dessus de 15 %, c'est une arnaque dans 99 % des cas — un placement qui rapporte vraiment ce niveau ne serait pas démarché à un inconnu sur Instagram)
-- Promesse de capital « garanti » associé à un rendement élevé (mathématiquement incompatible)
-- Pression à investir rapidement avant la « fin de l'opportunité »
-- Demande d'investir des sommes croissantes
-- Frais demandés avant un retrait
-- Plateforme non agréée par l'AMF (Autorité des marchés financiers) ou l'ACPR (Autorité de contrôle prudentiel)
-- Conseiller dédié qui appelle quotidiennement
-- Recommandation par une connaissance récente sur les réseaux sociaux
-
-Les **vérifications à faire avant d'investir** :
-
-1. Consulter les **listes noires de l'AMF** (sur listes-noires.amf-france.org) pour vérifier si la plateforme est signalée comme frauduleuse ou non autorisée — l'AMF publie en continu les noms des sites et entités frauduleuses signalés. Si la plateforme y apparaît, c'est une arnaque.
-2. Vérifier l'**agrément** de l'entité sur **REGAFI** (Registre des agents financiers — regafi.fr) lorsque l'activité relève des services financiers réglementés. REGAFI n'est pas une liste noire : c'est le registre des entités autorisées à exercer en France ; une plateforme qui prétend offrir des services d'investissement et qui n'y figure pas est suspecte.
-3. Vérifier le **domaine** : âge du nom de domaine (un Whois indique la date de création — un site « banque historique » créé il y a 2 mois est une arnaque), géolocalisation, mentions légales cohérentes.
-4. **Rechercher le nom de la plateforme + « avis » + « arnaque »** sur Google et sur les forums d'investisseurs (Forum-Investisseur, Reddit r/vosfinances, etc.).
-
-Le **réflexe de dernier recours** : si l'on a déjà commencé à investir et qu'on a un doute, **arrêter immédiatement** — ne pas répondre aux appels du « conseiller », ne pas verser un euro de plus pour un « retrait » ou des « frais », et signaler à l'AMF (epargne-info-service@amf-france.org) et déposer plainte (THESEE en ligne ou commissariat).
-
-L'**arnaque à la récupération de fonds** : une fois victime, la victime devient cible. Des « cabinets de récupération » contactent les victimes connues (bases de données revendues entre arnaqueurs) en promettant de récupérer les fonds perdus moyennant un acompte. C'est une **seconde arnaque** sur le dos de la première. Aucun cabinet sérieux ne demande de paiement préalable pour récupérer des fonds — les vraies procédures passent par la justice et les banques.
+[^q18-liva]: Ministère de l'Économie, [Livret A : comment ça marche ?](https://www.economie.gouv.fr/particuliers/gerer-mon-argent/gerer-mon-budget-et-mon-epargne/livret-comment-ca-marche)
+[^q18-amf]: AMF, [Listes noires et mises en garde](https://www.amf-france.org/fr/espace-epargnants/proteger-son-epargne/listes-noires-et-mises-en-garde).
 
 ---
 

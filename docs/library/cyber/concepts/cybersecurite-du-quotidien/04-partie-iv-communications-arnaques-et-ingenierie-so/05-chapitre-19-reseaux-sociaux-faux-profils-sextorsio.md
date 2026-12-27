@@ -9,52 +9,113 @@ up:
   - index.md
 ---
 
-L'**usurpation d'identité** : un faux profil utilise le nom, les photos et les informations d'une vraie personne → pour escroquer les contacts de la victime (« je suis bloqué à l'étranger, peux-tu m'avancer 200 € ? ») ou pour arnaquer des inconnus en se faisant passer pour quelqu'un de confiance. Le **catfishing et les romance scams** : faux profil romantique, relation développée sur plusieurs semaines ou mois (parfois via des messages quotidiens, des appels, des projets communs), puis demande d'argent (billet d'avion pour « venir te voir », urgence médicale, investissement « sûr » — souvent couplé avec l'arnaque à l'investissement du Ch.18 — c'est le pig butchering). Les pertes constatées sur ce type d'arnaque sont fréquemment élevées (plusieurs milliers d'euros par victime selon les cas remontés aux autorités), et le traumatisme psychologique associé est considérable.
+**Usurpation de profil**
+
+- Un faux compte reprend le nom et les photos d'une vraie personne pour demander de l'argent à ses contacts (« je suis bloqué à l'étranger, tu peux m'avancer 200 € ? ») ou rassurer des inconnus.
+- Réflexe : appeler la personne. Puis signaler le faux profil et prévenir ses contacts.
+
+**Arnaque sentimentale (*romance scam*)**
+
+- Relation de plusieurs semaines ou mois : messages quotidiens, projets, parfois appels vidéo truqués.
+- Puis une demande d'argent : billet d'avion, urgence médicale, douane, investissement « sûr » (cf. Ch.18).
+- Signaux : jamais de rencontre, toujours un empêchement, passage rapide hors de la plateforme, demande de garder le secret.
+- Test simple : recherche d'image inversée sur les photos du profil.
+- Les pertes se comptent souvent en milliers d'euros, et le choc psychologique est considérable. La victime a besoin de soutien, pas de reproches.
 
 ## 19.1 Sextorsion et chantage intime
 
-*Risque réel et fréquent, particulièrement pour les adolescents et jeunes adultes mais touchant tous les âges.*
+*Risque fréquent, à tout âge, particulièrement chez les adolescents et les jeunes adultes.*
 
-Le **mécanisme classique** : l'attaquant approche la cible sur un réseau social (Instagram, Snapchat, TikTok, Tinder) ou une application de rencontre, déclenche rapidement une conversation à caractère sexuel, demande des photos ou une vidéo intime (souvent en proposant lui-même de partager — en réalité une vidéo récupérée ailleurs), enregistre ou capture le contenu envoyé par la victime, puis menace de diffuser le contenu à la famille, aux amis et aux contacts professionnels (souvent récupérés via le profil public LinkedIn ou la liste d'amis Facebook) si la victime ne paie pas — généralement en cryptomonnaie ou cartes cadeaux.
+**Le mécanisme** :
 
-Les **variantes** : la **sextorsion par bluff** (l'attaquant prétend avoir piraté la webcam et avoir filmé la victime visitant un site pornographique, exige un paiement ; il n'a en réalité rien — c'est un email de masse envoyé à des millions de personnes, parfois avec un mot de passe de la victime trouvé dans une fuite de données pour donner du crédit à la menace), la **sextorsion sur un proche** (faux profil qui contacte un adolescent en se faisant passer pour un ami d'ami, escalade rapide), et la **sextorsion deepfake** (une photo « anodine » de la victime — visage public sur un réseau social — est utilisée pour générer un faux contenu sexuel par IA, et l'attaquant fait chanter avec ce faux contenu).
+1. Contact sur Instagram, Snapchat, TikTok ou une application de rencontre.
+2. Conversation vite sexualisée ; l'autre « partage » d'abord une image, volée ailleurs.
+3. Il obtient une photo ou enregistre la vidéo.
+4. Il menace de l'envoyer à la famille, aux amis ou à l'employeur, dont il a déjà relevé les noms.
+5. Il exige un paiement, souvent en cryptomonnaie, cartes cadeaux ou recharges.
 
-Le **réflexe absolu** : **NE PAS PAYER**. Payer ne fait que confirmer que la victime est exploitable, et la pression s'intensifie. Dans la majorité des cas où la victime paie, l'attaquant revient avec une seconde demande. Et dans un très grand nombre de cas où la victime ne paie pas, l'attaquant ne diffuse rien — la diffusion est une menace, mais elle ne sert pas son intérêt (s'il diffuse, il perd tout pouvoir et la victime n'a plus rien à perdre).
+**Les variantes** :
 
-Les **actions à mener** :
+- **Le bluff par email** : « j'ai piraté votre webcam ». Envoi de masse, parfois avec un ancien mot de passe issu d'une fuite. Il n'a rien. Changer ce mot de passe s'il sert encore, supprimer.
+- **Le faux ami d'ami** qui vise un adolescent.
+- **Le faux contenu par IA** : une photo publique banale suffit à fabriquer une image sexuelle.
 
-1. **Bloquer immédiatement** l'attaquant sur la plateforme.
-2. **Conserver les preuves** : captures d'écran de toutes les conversations, du profil de l'attaquant, des menaces, des demandes de paiement, des messages envoyés à votre entourage si l'attaquant a déjà mis ses menaces à exécution.
-3. **Signaler à la plateforme** (chaque grand réseau social a un canal de signalement spécifique pour le chantage et la sextorsion).
-4. **Signaler aux autorités** : Pharos (internet-signalement.gouv.fr) ou plainte (commissariat ou THESEE en ligne). En France, la sextorsion et le chantage sont des délits pénaux passibles de plusieurs années de prison — la justice prend ces dossiers au sérieux.
-5. **Contacter une association d'aide** : e-Enfance / 3018 (gratuit, anonyme, 7j/7 de 9h à 23h, dédié notamment aux mineurs et jeunes adultes), Stop-Cyberviolence, France Victimes (116 006). L'accompagnement psychologique est important — la sextorsion est traumatisante, et la honte est l'un des leviers que l'attaquant exploite.
-6. **Si la diffusion a déjà eu lieu** : la loi française protège les victimes de diffusion non consentie d'images intimes (« revenge porn » — article 226-2-1 du Code pénal). Saisir la plateforme pour retrait, déposer plainte, et solliciter la CNIL pour le déréférencement des moteurs de recherche.
+**Le réflexe absolu : ne pas payer.** Payer prouve que la pression fonctionne et amène presque toujours une nouvelle demande. Ne pas payer n'est pas une garantie, mais c'est la meilleure option.
 
-La **prévention** : ne pas envoyer de contenu intime à un contact rencontré récemment en ligne (la confiance ne s'établit pas en quelques messages), se méfier des demandes qui escaladent rapidement vers la sphère intime, désactiver l'accès à la liste d'amis sur les réseaux sociaux (un attaquant qui ne peut pas voir vos contacts ne peut pas crédibiliser sa menace de diffusion), et **parler avec ses adolescents** de cette réalité avant qu'elle se présente.
+**Quoi faire, dans l'ordre** :
+
+1. **Ne plus répondre**, ne rien envoyer de plus.
+2. **Conserver les preuves avant de bloquer** : captures des échanges, du profil (avec son adresse complète), des menaces, des moyens de paiement demandés. Une fois bloqué, le compte peut disparaître.
+3. **Bloquer**, puis passer ses propres comptes en privé et masquer la liste d'amis.
+4. **Signaler à la plateforme**.
+5. **Déposer plainte** : au commissariat, à la gendarmerie, ou en ligne sur **THESEE** pour le chantage en ligne.[^q19-thesee] Signaler le contenu sur **PHAROS** (internet-signalement.gouv.fr).
+6. **Se faire aider** :
+    - **3018** : gratuit, confidentiel, 7 j/7 de 9 h à 23 h, pour les jeunes et les parents. Il peut faire accélérer les retraits ;[^q19-3018]
+    - **France Victimes** : 116 006 ;
+    - idées noires : **3114**, 24 h/24.
+7. **Bloquer la diffusion** : ces deux services calculent une empreinte de l'image **sur votre appareil**, sans l'envoyer, et la transmettent aux plateformes partenaires.
+    - Majeurs : **StopNCII.org**.[^q19-ncii]
+    - Images prises avant 18 ans : **Take It Down**.[^q19-tid]
+8. **Si c'est déjà diffusé** : demander le retrait au site, puis le déréférencement **au moteur de recherche** ; la CNIL intervient en cas de refus.
+
+**Ce que dit la loi** :
+
+- Le chantage : 5 ans de prison et 75 000 € d'amende (art. 312-10 du Code pénal), davantage quand il est exercé en ligne avec des images sexuelles.
+- La diffusion d'images intimes sans accord est un délit, même si elles avaient été envoyées volontairement (art. 226-2-1).
+- **La victime n'est pas en faute.** C'est la première phrase à dire à un adolescent.
+
+**Prévenir** :
+
+- ne pas envoyer de contenu intime à un contact récent ;
+- se méfier de ce qui se sexualise vite ;
+- masquer sa liste d'amis et d'abonnés ;
+- **en parler avec ses adolescents avant** que cela arrive, en leur disant qu'ils ne seront pas punis.
 
 ## 19.2 Faux recrutements et arnaques à l'emploi
 
-Offre d'emploi trop belle (salaire élevé, travail à domicile, flexibilité totale, aucune qualification requise) → « envoyez votre CV, pièce d'identité et RIB pour préparer le contrat » → usurpation d'identité (CNI et RIB utilisés pour ouvrir des comptes ou souscrire des crédits frauduleux).
+- **Le vol de dossier** : offre trop belle, puis « envoyez CV, pièce d'identité et RIB pour préparer le contrat ». Le dossier sert à ouvrir des comptes ou souscrire des crédits.
+- **La mule financière** : « agent de transfert », « testeur de paiement ».
+    - Vous recevez des virements volés et les renvoyez.
+    - C'est du blanchiment : même de bonne foi, on risque des poursuites, le blocage et la fermeture du compte.
+    - Cibles : étudiants, demandeurs d'emploi, personnes en difficulté.
+- **Les « tâches rémunérées »** : liker des vidéos ou noter des hôtels, avec de petits gains au début, puis des « dépôts » à verser pour débloquer la suite.
+- **Le faux entretien en visio** : on vous fait installer une application de « test technique » (un logiciel malveillant) ou partager longuement votre écran. Les développeurs sont visés avec de faux exercices de code à exécuter.
 
-Variante : la victime est recrutée comme « agent de transfert », « testeur de paiement » ou « gestionnaire logistique remote » → elle est utilisée comme **mule financière** pour transiter des fonds volés (réception sur son compte de virements frauduleux, retrait en cash ou retransfert vers un compte étranger ou en crypto). C'est un délit pénal (blanchiment, complicité de fraude) — même quand la mule ignore l'origine criminelle des fonds, elle peut être poursuivie et son compte bancaire est souvent bloqué et clôturé. Les profils ciblés : étudiants, demandeurs d'emploi, personnes en situation de précarité financière.
+**Signaux** : pas de vrai entretien, salaire très au-dessus du marché, recruteur en messagerie privée, pièces demandées avant le contrat, société introuvable sur l'Annuaire des entreprises, Pappers ou Infogreffe, ou créée il y a quelques semaines.
 
-Variante moderne : le **faux entretien d'embauche par visio** où le recruteur demande l'installation d'une application de « test technique » (en réalité un malware) ou demande un partage d'écran prolongé (pour observer les sessions ouvertes, les emails, les comptes bancaires).
+**Réflexes** :
 
-Les **signaux d'alerte** : aucun entretien réel ou entretien expéditif, salaire très supérieur au marché pour des qualifications faibles, demande de pièce d'identité et RIB AVANT la signature d'un contrat de travail, demande de réception et retransfert de fonds pour « tester le système », contrat envoyé sans en-tête vérifiable, entreprise non vérifiable sur Pappers/Infogreffe ou avec une création très récente.
-
-Le **réflexe** : ne JAMAIS envoyer pièce d'identité + RIB avant la signature d'un contrat de travail vérifiable, et ne JAMAIS accepter un emploi qui consiste à recevoir et retransférer des fonds.
+- vérifier l'offre sur le site de l'entreprise et appeler son standard ;
+- jamais pièce d'identité **et** RIB avant un contrat vérifiable ;
+- jamais d'emploi qui consiste à recevoir et renvoyer de l'argent.
 
 ## 19.3 Faux logements et arnaques à la location
 
-Arnaque massive en zones tendues (Paris, Lyon, Bordeaux, grandes villes étudiantes). Le mécanisme : annonce attirante (logement bien situé, prix sous le marché, photos professionnelles), faux propriétaire injoignable physiquement (« je suis à l'étranger pour mon travail »), demande d'envoi du dossier complet (CNI, bulletins de salaire, avis d'imposition, RIB) AVANT toute visite, demande d'un acompte ou d'un dépôt de garantie par virement pour « bloquer le logement » avant la visite physique.
+- **Le mécanisme** : annonce attirante, prix sous le marché, propriétaire « à l'étranger », dossier complet demandé avant la visite, puis acompte « pour bloquer le logement ».
+- **La variante** : l'annonce copie celle d'un vrai logement, parfois avec une fausse visite dans un appartement loué quelques jours.
+- **Un cadre légal précis** : la liste des documents exigibles est **limitative** (décret n° 2015-1437). Un bailleur ne peut pas réclamer, par exemple, un relevé de compte bancaire ou une carte Vitale.[^q19-loc]
 
-Les variantes : annonce reprise frauduleusement (les photos sont celles d'une vraie annonce existante, copiées par un tiers qui n'a aucun lien avec le logement), exigences hors-cadre (le décret n°2015-1437 encadre strictement la liste des documents qu'un bailleur peut exiger — au-delà, c'est illégal et c'est un signal d'alerte).
+**Réflexes** :
 
-Le **réflexe** : visite physique AVANT toute envoi de dossier complet, vérification que le « propriétaire » est bien le propriétaire (acte de propriété, taxe foncière), aucun virement avant la signature physique d'un bail vérifié, et utiliser DossierFacile (service public — dossierfacile.logement.gouv.fr) qui filigrane automatiquement les pièces avec la mention de destination.
+- visiter **avant** d'envoyer un dossier complet ;
+- recherche d'image inversée sur les photos ;
+- vérifier que le bailleur est bien propriétaire (taxe foncière, titre) ou que l'agence existe ;
+- aucun virement avant la signature du bail ;
+- passer par **DossierFacile** (service public gratuit) : il ajoute un filigrane aux pièces et permet de partager un lien plutôt que des fichiers ;
+- pour l'identité, un **justificatif à usage unique** France Identité (cf. Ch.31).
 
 ## 19.4 Faux giveaways et faux influenceurs
 
-Les **faux giveaways** (« iPhone 16 gratuit — likez, partagez et cliquez ici ») → collecte de données personnelles ou phishing. Les **faux influenceurs** et les « formations gratuites » (Instagram, Telegram — « je gagne 5 000 €/mois depuis mon téléphone, je t'explique comment ») → arnaques au trading, au dropshipping, aux crypto-monnaies (cf. Ch.18), ou recrutement de mules (cf. 19.2).
+- **Faux jeux-concours** (« iPhone gratuit : likez, partagez et cliquez ici ») : collecte de données, hameçonnage, ou petits « frais de port » qui capturent la carte.
+- **Faux influenceurs** (« je gagne 5 000 €/mois depuis mon téléphone ») : trading, dropshipping, crypto (cf. Ch.18) ou recrutement de mules (cf. 19.2).
+- **Comptes piratés** : le lien vient d'un ami ou d'une page connue, mais leur compte a été volé.
+- **« Vote pour moi au concours »** : l'ami vous demande un code reçu par SMS. C'est le code de connexion de **votre** compte.
+
+[^q19-thesee]: Service Public, [Porter plainte pour chantage en ligne (THESEE)](https://www.service-public.gouv.fr/particuliers/vosdroits/R46839).
+[^q19-3018]: e-Enfance, [Le 3018](https://e-enfance.org/numero-3018/).
+[^q19-ncii]: [StopNCII.org](https://stopncii.org/).
+[^q19-tid]: NCMEC, [Take It Down](https://takeitdown.ncmec.org/fr/).
+[^q19-loc]: Service Public, [Justificatifs à donner au propriétaire](https://www.service-public.gouv.fr/particuliers/vosdroits/F1169).
 
 ---
 

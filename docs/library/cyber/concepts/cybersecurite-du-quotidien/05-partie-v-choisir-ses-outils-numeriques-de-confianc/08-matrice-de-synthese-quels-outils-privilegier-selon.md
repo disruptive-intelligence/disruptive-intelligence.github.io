@@ -13,20 +13,20 @@ up:
 
 | Besoin | Usage courant grand public | Sensible (particulier) | Pro / institutionnel sensible |
 |--------|----------------------------|------------------------|-------------------------------|
-| **Visioconférence** | Zoom, Meet, Teams, FaceTime | Outil grand public + bons réglages | **Visio de l'État / Webconférence de l'État** (DINUM) ; **Tixeo** pour le très sensible (solution certifiée CSPN ; offre TixeoPrivateCloud sur hébergement qualifié SecNumCloud) |
+| **Visioconférence** | Zoom, Meet, Teams, FaceTime | Outil grand public + bons réglages | **Visio** (La Suite numérique) ; **Tixeo** pour le très sensible |
 | **Messagerie instantanée** | iMessage, WhatsApp | **Signal**, **Olvid** | **Tchap** (agents publics), **Olvid** pour échanges très sensibles ou réduction des métadonnées |
-| **Transfert de fichiers** | WeTransfer, lien Drive public | **Proton Drive**, **Tresorit**, ou Cryptomator + cloud | **France Transfert** + **Zed!** (chiffrer avant d'envoyer), **Oodrive**, **BlueFiles** selon contexte |
-| **Conteneur chiffré** | ZIP avec mot de passe | **Cryptomator** (cloud personnel), **VeraCrypt** | **Zed!** (PRIM'X — certifié ANSSI sur versions/périmètres), **Cryptomator**, VeraCrypt |
-| **Cloud / stockage** | iCloud, Google Drive, OneDrive perso | Cloud perso bien configuré + Cryptomator pour les documents très sensibles | Cloud d'entreprise ou solution **SecNumCloud** (Outscale, Oodrive, NumSpot, S3NS selon contexte) |
-| **IA (résumer, traduire, reformuler)** | ChatGPT, Claude, Gemini grand public | IA locale (Mistral/Llama via Ollama), anonymisation forte, **Lumo** (Proton) pour cloud orienté vie privée | IA d'entreprise validée avec DPA et non-rétention ; côté État : **Albert** (Etalab) et IA de La Suite numérique quand disponibles |
-| **Authentification forte** | Code SMS | Application TOTP (Aegis, 2FAS, Ente Auth, Proton Authenticator, Authy), passkeys | TOTP + clé physique (YubiKey, SoloKey) sur les comptes critiques |
+| **Transfert de fichiers** | WeTransfer, lien Drive avec expiration | **Proton Drive**, **Tresorit**, ou Cryptomator + cloud | **France Transfert** + **Zed!** (chiffrer avant d'envoyer), **Oodrive**, **BlueFiles** selon contexte |
+| **Conteneur chiffré** | 7z ou ZIP en AES-256 | **Cryptomator** (cloud personnel), **VeraCrypt** | **Zed!** (version qualifiée par l'ANSSI), **Cryptomator**, VeraCrypt |
+| **Cloud / stockage** | iCloud, Google Drive, OneDrive perso | Cloud perso bien configuré + Cryptomator pour les documents très sensibles | Cloud d'entreprise ou solution qualifiée **SecNumCloud** (Outscale, OVHcloud, Oodrive, Cloud Temple, NumSpot, S3NS, selon l'offre précise) |
+| **IA (résumer, traduire, reformuler)** | ChatGPT, Claude, Gemini grand public | IA locale (Mistral/Llama via Ollama), anonymisation forte, **Lumo** (Proton) pour cloud orienté vie privée | IA d'entreprise validée avec DPA et non-rétention ; côté État : Assistant IA de La Suite numérique |
+| **Authentification forte** | Passkey, ou application de codes (le SMS à défaut) | Passkey ou clé physique, application de codes en secours | Clé physique (YubiKey, SoloKey) ou passkey sur les comptes critiques |
 | **Coffre-fort de mots de passe** | Gestionnaire intégré OS | Bitwarden, 1Password, KeePassXC | Gestionnaire validé par l'organisation, idéalement avec partages d'équipe contrôlés |
 
 **Trois rappels pour bien lire ce tableau** :
 
 1. *Le bon outil dépend du niveau de sensibilité.* Un même contenu peut basculer d'une catégorie à l'autre selon le contexte (un échange entre amis devient sensible si on partage un RIB).
 2. *Le canal transporte. Le conteneur protège.* Combiner France Transfert (canal souverain) avec Zed! (conteneur chiffré) donne une défense en profondeur — si l'un fuite, l'autre tient.
-3. *Une certification ANSSI (CSPN, qualification Élémentaire / Standard / Renforcée, qualification SecNumCloud) porte sur une version, une configuration et un périmètre précis.* C'est un signal fort de sérieux, mais ce n'est ni une garantie absolue ni une recommandation universelle. Toujours respecter la politique de l'organisation et vérifier que la version utilisée est bien celle qui est qualifiée.
+3. *Une certification ANSSI (CSPN, qualification, SecNumCloud) porte sur une version, une configuration, un périmètre et une durée précis.* C'est un signal de sérieux, pas une garantie absolue. Vérifier que la version utilisée est bien celle du catalogue de l'ANSSI, et respecter la politique de l'organisation.
 
 ---
 
@@ -39,6 +39,8 @@ up:
 > - **Conteneur chiffré** pour envoyer des fichiers sensibles : **Zed!** côté pro/institutionnel, **Cryptomator** côté particulier
 > - Gestionnaire de mots de passe en place avec mot de passe maître unique mémorisé
 > - Codes de récupération MFA imprimés en lieu sûr
+> - Entraînement des IA sur vos conversations désactivé dans les réglages
+> - PIN et vérification en deux étapes sur Signal et WhatsApp
 >
 > **À éviter** :
 > - Outil grand public par défaut quand un outil institutionnel ou validé existe
@@ -48,7 +50,8 @@ up:
 > - Stockage exclusif des codes de récupération dans le téléphone ou dans le seul cloud
 >
 > **À vérifier** :
-> - Liste des partages cloud actifs (semestriel) — révoquer ce qui n'est plus utile
+> - Liste des partages cloud actifs (semestriel) : révoquer ce qui n'est plus utile
+> - **Appareils liés** de chaque messagerie
 > - Outils utilisés au quotidien : sont-ils adaptés au niveau de sensibilité ?
 > - Pour les agents publics : connaissance et activation des outils institutionnels disponibles
 > - Présence d'au moins une clé physique de secours pour les comptes critiques (si cette voie est choisie)

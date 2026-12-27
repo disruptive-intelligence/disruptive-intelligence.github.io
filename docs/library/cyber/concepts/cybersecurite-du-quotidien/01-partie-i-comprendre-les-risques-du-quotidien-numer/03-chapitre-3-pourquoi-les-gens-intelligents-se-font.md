@@ -11,27 +11,42 @@ up:
 
 la psychologie de l'arnaque
 
-*Ce chapitre est le fondement de tout le cours — les outils et les techniques d'arnaque changent, les leviers psychologiques restent les mêmes depuis des siècles.*
+*Les outils et les scénarios changent, les leviers psychologiques restent les mêmes depuis des siècles.*
 
-Les attaquants n'exploitent pas des failles techniques — ils exploitent des failles humaines. Et ces failles sont universelles. Un ingénieur, un médecin, un avocat, un professeur se font piéger exactement comme n'importe qui d'autre, parce que les leviers utilisés sont câblés dans le fonctionnement même du cerveau humain.
+Les escrocs exploitent d'abord des **réactions humaines**, et elles sont universelles. Un ingénieur, un médecin ou un avocat se font piéger comme tout le monde.
 
-Les **6 leviers** que les attaquants exploitent systématiquement.
+## Les 6 leviers
 
-L'**urgence** : « votre compte sera fermé dans 2 heures », « un virement suspect est en cours, agissez maintenant », « votre colis sera renvoyé si vous ne confirmez pas dans 30 minutes ». La pression temporelle court-circuite la réflexion rationnelle. Le cerveau passe en mode réactif : agir d'abord, réfléchir ensuite. C'est exactement ce que veut l'attaquant.
+| Levier | Ce qu'on vous dit | Pourquoi ça marche |
+|---|---|---|
+| **Urgence** | « Votre compte sera fermé dans 2 heures », « virement suspect en cours » | La pression du temps court-circuite la réflexion |
+| **Autorité** | « Ici le service fraude », « la police vous contacte » | On obéit à un titre, un uniforme, un numéro qui semble officiel |
+| **Peur** | « Votre ordinateur est infecté », « vos photos ont fuité » | On veut régler le problème avant de vérifier qu'il existe |
+| **Récompense** | « Vous avez gagné un téléphone », « votre CPF expire » | L'appât du gain désactive le doute |
+| **Familiarité** | Un SMS dans le fil de La Poste, un message d'un collègue | On fait confiance à ce qu'on reconnaît |
+| **Fatigue** | Un faux SMS de colis à 22 h | La vigilance baisse le soir, en vacances, après un choc |
 
-L'**autorité** : « ici le service fraude de votre banque », « la police nationale vous contacte suite à une infraction », « le service informatique de votre entreprise a besoin de vos identifiants ». On obéit à l'autorité perçue — un uniforme, un titre, un numéro qui semble officiel. L'attaquant emprunte l'autorité d'une institution de confiance pour désarmer la méfiance.
+- Les bons escrocs en combinent **plusieurs** : le faux conseiller bancaire joue l'autorité, la peur et l'urgence dans la même phrase.
+- L'offre n'a pas besoin d'être incroyable, seulement **plausible**. C'est ce qui a fait le succès de l'arnaque au CPF. Un « solde qui expire à la fin du mois » est un mensonge, et le démarchage au sujet du CPF est interdit.[^q3-cpf]
+- L'IA rend les messages plus soignés et mieux traduits. La faute d'orthographe n'est plus un critère fiable.
 
-La **peur** : « votre ordinateur est infecté par un virus dangereux », « vos photos personnelles ont été compromises », « un accès non autorisé a été détecté sur votre compte ». La peur déclenche l'action immédiate — on veut résoudre le problème TOUT DE SUITE, sans prendre le temps de vérifier si le problème est réel.
+## Pourquoi personne n'est immunisé
 
-La **récompense** : « vous avez gagné un iPhone 16 Pro », « votre CPF expire — récupérez 5 000 € de formation », « offre exclusive réservée aux 100 premiers ». L'appât du gain, même modeste, désactive le scepticisme. L'arnaque au CPF a fait des dizaines de milliers de victimes en France — pas parce que les victimes étaient naïves, mais parce que l'offre semblait plausible.
+- **Biais de confirmation** : on voit ce qu'on s'attend à voir. Un message qui ressemble à un vrai est traité comme un vrai.
+- **Effet de cadrage** : la même information déclenche une autre réaction selon qu'elle est présentée comme une « urgence de sécurité » ou une « offre commerciale ».
+- **« Ça ne m'arrivera pas »** : le sentiment de supériorité fait baisser la garde. Des experts en cybersécurité se font piéger aussi.
+- **Engagement progressif** : une fois qu'on a dit oui à une petite demande, on dit plus facilement oui à la suivante.
 
-La **familiarité** : l'email semble venir de La Poste, le SMS semble venir d'Ameli, le message WhatsApp semble venir d'un collègue. On fait confiance à ce qu'on reconnaît. Les attaquants reproduisent les codes visuels, le ton, et le contexte des communications légitimes avec une précision croissante — grâce à l'IA, les phishings sont de plus en plus parfaits.
+## Le contre-réflexe : ralentir
 
-La **fatigue décisionnelle** : à 22h après une longue journée, un faux SMS de livraison semble parfaitement normal. On commande tellement en ligne qu'un « votre colis est en attente » ne déclenche aucune alerte. Les attaquants ciblent les moments de moindre vigilance — le soir, le weekend, pendant les vacances, après un événement stressant.
-
-Pourquoi **personne n'est immunisé** : le biais de confirmation (on voit ce qu'on s'attend à voir — un email qui ressemble à un email légitime est traité comme légitime sans vérification), l'effet de cadrage (la même information présentée comme une « urgence de sécurité » déclenche une réaction différente que si elle est présentée comme une « offre commerciale »), et le « ça ne peut pas m'arriver à moi » (le sentiment de supériorité qui fait baisser la garde — les experts en cybersécurité eux-mêmes se font piéger).
+1. **Nommer** l'émotion : « on me presse », « j'ai peur », « c'est trop beau ».
+2. **Couper** le canal : raccrocher, fermer la page, ne pas répondre.
+3. **Vérifier** par un autre chemin, que vous avez choisi vous-même.
+4. **En parler** à quelqu'un avant de payer. Un interlocuteur qui demande le secret (« n'en parlez à personne, même pas à votre banque ») signe l'arnaque.
 
 > **🔵 Lina — Épisode 2 :** 19h30, Lina rentre chez elle après une journée chargée. Son téléphone sonne — « Bonjour madame Delacroix, ici le service fraude de votre banque. Nous avons détecté un virement suspect de 890 € vers un compte en Roumanie. Pour bloquer ce virement, j'ai besoin que vous me confirmiez le code que vous allez recevoir par SMS. » L'interlocuteur connaît son nom, sa banque, et les 4 derniers chiffres de sa carte. Lina est fatiguée, stressée, et le scénario est parfaitement crédible. Elle est à deux doigts de donner le code. Ce qui la sauve : elle se souvient d'un conseil (« un vrai conseiller ne demande jamais un code SMS par téléphone ») → elle raccroche et rappelle le numéro officiel de sa banque. Résultat : pas de virement suspect — c'était une arnaque. Le « conseiller » avait trouvé ses informations dans une fuite de données.
+
+[^q3-cpf]: DGCCRF, [Démarchage relatif au CPF : attention aux arnaques](https://www.economie.gouv.fr/dgccrf/actualites-dgccrf/demarchage-relatif-au-compte-personnel-de-formation-cpf-attention-aux-arnaques).
 
 ---
 

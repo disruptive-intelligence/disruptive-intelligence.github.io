@@ -13,11 +13,33 @@ quand une image devient une fuite
 
 *Chaque image contient plus que ce qu'on croit montrer.*
 
-Les photos de **clés** : une photo de clé permet de la reproduire — les services de reproduction par photo existent et sont accessibles en ligne. Les photos de **badges** : badge entreprise visible sur un selfie ou en arrière-plan = nom, entreprise, logo, parfois numéro de badge → utilisable pour l'usurpation d'identité et l'ingénierie sociale (« bonjour, je suis X de la société Y, j'ai perdu mon badge, est-ce que vous pouvez me laisser entrer ? »). Les photos de **pièces d'identité** : une photo nette d'une CNI ou d'un passeport est tout ce qu'il faut pour une usurpation d'identité — ouverture de compte bancaire, souscription de crédit, location de véhicule au nom de la victime. Les photos de **cartes bancaires** : même partiellement — les 4 derniers chiffres et le nom suffisent pour certaines arnaques au faux conseiller (« je vais vous lire les 4 derniers chiffres de votre carte pour vérifier votre identité »). Les photos de **boarding pass** : le code-barres contient le PNR, le nom complet, parfois l'email et le téléphone — avec le PNR, un attaquant peut accéder à la réservation, la modifier, ou l'annuler.
+| Ce qu'on photographie | Ce qu'on donne | À quoi ça sert |
+|---|---|---|
+| **Clés** | Le profil de la clé | La reproduire |
+| **Badge** | Nom, entreprise, logo, numéro | Se faire passer pour vous à l'accueil |
+| **Pièce d'identité** | Tout | Ouvrir un compte, prendre un crédit, louer une voiture |
+| **Carte bancaire**, même partielle | Nom, derniers chiffres | Rendre crédible un faux conseiller |
+| **Carte d'embarquement** | Nom et référence de réservation | Consulter, modifier ou annuler le voyage |
+| **Colis, courrier** | Nom, adresse, téléphone | Faux SMS de livraison, repérage |
+| **Bureau** | Écran, post-it, tableau blanc | Mots de passe, projets, noms de clients |
 
-Les **captures d'écran** trop bavardes : capture d'une conversation avec le nom du contact et le numéro visible, capture de l'app bancaire avec le solde et l'historique visibles, capture avec les notifications d'autres apps en haut de l'écran (un SMS de code bancaire, un message WhatsApp avec le début du texte, un email avec l'objet). Les photos de **bureau/domicile** : écran d'ordinateur lisible, post-it avec des mots de passe (oui, ça existe encore), courrier avec l'adresse visible, colis avec l'étiquette de livraison (nom, adresse, téléphone).
+![Carte d'embarquement tenue devant un passeport, avec le nom, les références et le code masqués par des aplats rouges](../../../../assets/cybersecurite-du-quotidien-carte-embarquement-masquee.webp)
 
-Le réflexe : avant de poster ou d'envoyer une image, la regarder avec les yeux d'un étranger malveillant. Que peut-on lire, deviner, identifier ? Flouter ou recadrer systématiquement ce qui ne devrait pas être visible.
+*Ce qu'il faut masquer sur une carte d'embarquement : nom, numéros, référence de réservation **et** code. Un aplat opaque, pas un flou. Photo : [mroach](https://www.flickr.com/photos/73569497@N00/4611131746), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/deed.fr), recadrée et masquée.*
+
+**Les captures d'écran trop bavardes** :
+
+- conversation avec le nom et le numéro du contact ;
+- application bancaire avec le solde et l'historique ;
+- **notifications** en haut de l'écran : code bancaire, début de message, objet d'un email ;
+- onglets ouverts et barre d'adresse.
+
+**Avant d'envoyer une image** :
+
+1. La regarder avec les yeux d'un étranger malveillant : que peut-on lire, deviner, identifier ?
+2. **Recadrer** plutôt que flouter. Un flou ou une mosaïque légère se devine parfois, et un trait de surligneur semi-transparent s'éclaircit.
+3. Masquer avec un **aplat opaque**, puis **faire une capture** du résultat : le masque d'une image encore modifiable peut parfois se retirer.
+4. Vérifier les métadonnées (cf. Ch.34).
 
 ---
 

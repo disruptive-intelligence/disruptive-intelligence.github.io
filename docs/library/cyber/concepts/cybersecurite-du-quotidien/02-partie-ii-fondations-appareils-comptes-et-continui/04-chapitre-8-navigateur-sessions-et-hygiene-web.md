@@ -9,13 +9,44 @@ up:
   - index.md
 ---
 
-Les **sessions actives** : chaque onglet de connexion est une session ouverte. Si quelqu'un accède au navigateur, il accède à tous les comptes connectés. Le réflexe : se déconnecter des comptes sensibles après utilisation (banque, email), surtout sur un ordinateur partagé. Les **cookies** de session maintiennent la connexion — le vol de cookie (par un malware ou une extension malveillante) permet à un attaquant d'accéder au compte sans connaître le mot de passe.
+## 8.1 Sessions et cookies
 
-L'**auto-remplissage** : le navigateur propose de sauvegarder les mots de passe. C'est mieux que rien, mais moins sécurisé qu'un gestionnaire dédié — les mots de passe du navigateur sont accessibles à quiconque a accès à la session OS. Les **extensions** : chaque extension a accès à TOUT ce que le navigateur voit — les pages bancaires, les emails, les formulaires de connexion. Installer le minimum strict. Vérifier les permissions (une extension qui demande « lire et modifier toutes les données sur tous les sites » a un accès total). Supprimer les extensions inutilisées.
+- Un **cookie de session** garde votre connexion ouverte. Qui le vole entre dans le compte **sans mot de passe ni MFA**. C'est la cible des *infostealers*.
+- Se déconnecter des comptes sensibles après usage, toujours sur un ordinateur partagé.
+- Un changement de mot de passe ne ferme pas toujours les sessions : utiliser aussi « Déconnecter tous les appareils ».
 
-Les **notifications push** abusives : les sites qui demandent « Autoriser les notifications ? » — refuser systématiquement sauf pour les services essentiels. Les notifications push sont utilisées par des sites malveillants pour afficher du spam et du phishing directement sur le bureau ou l'écran du téléphone. Les **faux onglets de connexion** : un site malveillant affiche un faux formulaire de connexion Google/Microsoft/Facebook dans un popup qui imite parfaitement la page d'authentification légitime. Le réflexe : toujours vérifier l'URL dans la barre d'adresse — un vrai login Google est sur accounts.google.com, pas sur google-login-secure.com.
+## 8.2 Mots de passe et extensions
 
-L'**hygiène par séparation** : utiliser un navigateur ou un profil pour les usages sensibles (banque, email principal, gestionnaire de mots de passe) et un autre pour la navigation courante (recherches, articles, réseaux sociaux). Les sessions, les cookies, et les extensions sont séparés — une compromission de la navigation courante n'affecte pas les sessions sensibles.
+- **Mots de passe dans le navigateur** : mieux que la réutilisation, moins bien qu'un gestionnaire dédié. Un logiciel malveillant exécuté dans votre session sait souvent les extraire.
+- **Extensions** : celle qui demande « lire et modifier toutes vos données sur tous les sites » voit vos emails et votre banque.
+    - Installer le strict minimum, supprimer le reste.
+    - Une extension honnête peut être revendue et devenir malveillante par une mise à jour.
+    - Un bloqueur de publicités réputé (uBlock Origin ou sa version Lite) réduit l'exposition aux annonces piégées.
+
+## 8.3 Lire une adresse web
+
+- **HTTPS ne prouve pas l'honnêteté d'un site.** Il garantit que la connexion est chiffrée, pas que le site est le bon. Les sites d'hameçonnage l'utilisent aussi, et Chrome a retiré l'icône de cadenas pour cette raison.[^q8-lock]
+- **Ce qui compte est le nom juste avant la première barre oblique**, avec son extension :
+    - `accounts.google.com` → domaine `google.com`, correct ;
+    - `google-login-secure.com` → domaine inconnu ;
+    - `ameli.fr.compte-verif.com/…` → domaine `compte-verif.com`, piège.
+- **Résultats sponsorisés** : des escrocs achètent des annonces au nom de services connus. Pour la banque et l'administration, passer par un favori ou l'application.
+
+## 8.4 Pièges d'affichage
+
+- **Notifications de sites** : « Autoriser les notifications ? » → refuser par défaut. Des sites malveillants s'en servent pour afficher de fausses alertes virus sur le bureau.
+- **Fausse fenêtre de connexion** : un site dessine, à l'intérieur de sa page, une fausse fenêtre Google ou Microsoft, avec une fausse barre d'adresse.
+    - Test : essayer de déplacer la fenêtre **hors** du navigateur. Une fausse y reste coincée.
+    - Autre test : le gestionnaire de mots de passe ne propose rien.
+- **Faux CAPTCHA** qui demande de coller une commande : cf. Ch.6.3.
+
+## 8.5 Séparer les usages
+
+- Un navigateur ou un **profil** réservé au sensible (banque, email principal, démarches), un autre pour le reste.
+- Sessions, cookies et extensions sont séparés : une extension douteuse installée côté loisirs ne lit pas vos pages bancaires.
+- Limite : un logiciel malveillant installé sur l'ordinateur voit les deux.
+
+[^q8-lock]: Chromium, [An Update on the Lock Icon](https://blog.chromium.org/2023/05/an-update-on-lock-icon.html), mai 2023.
 
 ---
 

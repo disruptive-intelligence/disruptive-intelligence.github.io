@@ -9,17 +9,51 @@ up:
   - index.md
 ---
 
-Le téléphone est le point central de la vie numérique. Il contient l'email, la banque, le MFA, les messageries, les photos, la localisation. Le perdre sans préparation est l'un des pires scénarios du quotidien.
+Le téléphone réunit l'email, la banque, le MFA, les messageries, les photos et la localisation. C'est le premier appareil à sécuriser.
 
-Le **verrouillage** : code à 6 chiffres minimum (un code à 4 chiffres a 10 000 combinaisons — observable par shoulder surfing en 2 secondes ; un code à 6 chiffres en a 1 million). La biométrie (Face ID, Touch ID, empreinte digitale) est un complément, pas un remplacement — le code est le vrai verrou car c'est lui qui déchiffre le téléphone au démarrage. Ne jamais utiliser un code trivial (000000, 123456, date de naissance). Le **chiffrement** est activé par défaut sur iOS et Android récent — mais il dépend du code : pas de code = pas de chiffrement effectif. Les **mises à jour** : activer les mises à jour automatiques. Les patchs de sécurité corrigent des vulnérabilités exploitées activement. Un téléphone qui ne reçoit plus de mises à jour de sécurité (Android en fin de support, iPhone trop ancien) est un téléphone à remplacer à moyen terme.
+## 5.1 Verrouiller, chiffrer, mettre à jour
 
-La **localisation et l'effacement à distance** : Find My iPhone (iOS), Find My Device (Android) — à configurer MAINTENANT, pas le jour de la perte. Ces services permettent de localiser le téléphone, de le verrouiller avec un message, et de l'effacer à distance si nécessaire.
+- **Code** : 6 chiffres minimum, jamais trivial. Encore mieux : un code alphanumérique.
+- **Biométrie** : en complément. Elle évite de taper le code en public.
+- **Chiffrement** : activé par défaut sur iOS et sur les Android récents, mais il dépend du code. Pas de code, pas de protection réelle.
+- **Mises à jour** : automatiques. Un téléphone qui ne reçoit plus de correctifs de sécurité est à remplacer.
+- **Écran verrouillé** : masquer l'aperçu des notifications pour les messageries, les SMS et la banque. Un code MFA affiché en clair se lit sans déverrouiller.
 
-Les **permissions des applications** : chaque application demande des permissions (micro, caméra, localisation, contacts, photos, fichiers). Le réflexe : accorder uniquement ce qui est strictement nécessaire à la fonction de l'application. Une application de lampe torche n'a pas besoin d'accéder aux contacts ni au micro. Réviser les permissions régulièrement (Réglages > Confidentialité sur iOS, Paramètres > Applications > Autorisations sur Android). Les **stores officiels** (App Store, Google Play) : ne pas installer d'applications depuis des sources tierces (APK téléchargés depuis un site web, liens reçus par SMS). Les applications malveillantes existent aussi sur les stores officiels, mais elles sont nettement moins fréquentes et sont retirées plus rapidement.
+## 5.2 Se préparer au vol
 
-Le root (Android) et le jailbreak (iOS) **désactivent les protections de sécurité** du système d'exploitation. Ne pas le faire sur un appareil du quotidien. L'argument « je veux personnaliser mon téléphone » ne vaut pas la perte de la sandbox de sécurité, des mises à jour automatiques, et de la protection contre les applications malveillantes.
+Le scénario à craindre n'est plus seulement la perte : le voleur **observe le code**, arrache le téléphone, puis change les mots de passe.
 
-**Ce que votre téléphone sait de vous** — et partage sans que vous le réalisiez : l'**historique de localisation** (Google Timeline sur Android, Lieux importants sur iOS — désactivable dans les réglages de confidentialité ; cet historique montre vos déplacements sur des mois ou des années), les **permissions abusives des apps** (une app de jeu gratuit qui demande l'accès aux contacts et au micro pour « améliorer l'expérience » → elle collecte et revend ces données), le **pistage publicitaire** (IDFA sur iOS, GAID sur Android — un identifiant unique qui permet aux annonceurs de suivre votre activité entre les applications ; réinitialisable dans les réglages — iOS : Réglages > Confidentialité > Suivi, Android : Paramètres > Google > Publicité), les **notifications sur l'écran de verrouillage** (un code MFA, un message WhatsApp, un SMS bancaire — visibles par quiconque regarde l'écran → configurer les notifications en mode « pas de prévisualisation » pour les apps sensibles), et le **clipboard partagé** (un mot de passe copié dans le gestionnaire est accessible pendant quelques secondes à toute app qui lit le clipboard — sur iOS 16+, une notification apparaît quand une app lit le clipboard).
+- **iPhone — Protection en cas de vol de l'appareil** : loin des lieux familiers, les actions sensibles exigent Face ID ou Touch ID **sans repli sur le code**, et changer le mot de passe du compte Apple impose un **délai d'une heure**. Elle peut déjà être active : à vérifier dans Réglages > Face ID et code.[^q5-sdp]
+- **Android (10 et plus) — Protection contre le vol** : verrouillage automatique si le téléphone est arraché, verrouillage hors connexion, et **verrouillage à distance avec le seul numéro** sur android.com/lock.[^q5-theft]
+- **Android (15 et plus) — Contrôle d'identité** : biométrie exigée pour les réglages sensibles hors des lieux de confiance.
+- **Localisation et effacement à distance** : *Localiser* sur iPhone, *Localiser* (Find Hub, ex-« Find My Device ») sur Android.[^q5-hub] À activer avant d'en avoir besoin.
+
+## 5.3 Applications et permissions
+
+- **N'accorder que le nécessaire** : une lampe torche n'a besoin ni des contacts, ni du micro.
+- **Préférer** « Lorsque l'app est active » à « Toujours » pour la localisation, et une sélection de photos à l'accès complet.
+- **Réviser régulièrement** : Réglages > Confidentialité et sécurité (iOS), Paramètres > Sécurité et confidentialité > Gestionnaire d'autorisations (Android).
+- **Magasins officiels uniquement** (App Store, Google Play).
+    - Ne jamais installer une application envoyée par SMS ou dictée au téléphone.
+    - Des applications malveillantes passent parfois sur les magasins officiels, mais elles y sont plus rares et retirées plus vite.
+- **Se méfier de l'autorisation « Accessibilité »** sur Android : elle permet de lire l'écran et de cliquer à votre place. C'est la préférée des chevaux de Troie bancaires.
+- **Ni root ni jailbreak** sur un appareil du quotidien : on perd le cloisonnement entre applications et une partie des mises à jour.
+
+## 5.4 Ce que votre téléphone sait de vous
+
+- **Historique de localisation** :
+    - iPhone : « Lieux importants », chiffré et désactivable.
+    - Google : *Vos trajets* est désormais enregistré **sur l'appareil** et non plus dans le compte ; on peut l'effacer ou le couper.[^q5-tl]
+- **Permissions abusives** : un jeu gratuit qui demande contacts et micro « pour améliorer l'expérience » collecte des données qu'il pourra revendre.
+- **Pistage publicitaire** : un identifiant unique relie votre activité entre applications.
+    - iOS : Réglages > Confidentialité et sécurité > Suivi > refuser les demandes.
+    - Android : Paramètres > Google > Annonces > supprimer l'identifiant publicitaire.
+- **Presse-papiers** : un mot de passe copié peut être lu par une autre application. iOS demande une autorisation depuis iOS 16. Le remplissage automatique du gestionnaire évite le problème.
+
+[^q5-sdp]: Apple, [À propos de la protection en cas de vol de l'appareil](https://support.apple.com/fr-fr/120340).
+[^q5-theft]: Google, [Protéger ses données personnelles contre le vol](https://support.google.com/android/answer/15146908?hl=fr).
+[^q5-hub]: Google, [Localiser, sécuriser ou effacer un appareil perdu](https://support.google.com/android/answer/6160491?hl=fr).
+[^q5-tl]: Google, [Gérer vos trajets Google Maps](https://support.google.com/accounts/answer/3118687?hl=fr).
 
 ---
 

@@ -9,11 +9,27 @@ up:
   - index.md
 ---
 
-Le **téléphone perso avec usages pro** (BYOD) : les emails pro sur le téléphone perso = si le téléphone perso est compromis (malware, vol, perte), les données pro le sont aussi. Le **cloud perso pour les documents pro** : envoyer un fichier pro sur Google Drive perso pour « travailler ce weekend » → le document pro est maintenant dans un cloud personnel potentiellement moins sécurisé que le cloud d'entreprise, sans les contrôles de sécurité de l'entreprise (DLP, audit, chiffrement). Les **messageries non prévues** : discuter d'un projet client sur WhatsApp perso, envoyer un devis par iMessage, partager un fichier via un lien Dropbox personnel → les données pro circulent sur des canaux non maîtrisés par l'entreprise, non archivés, non auditables. L'**impression à domicile** : imprimer un document confidentiel chez soi → le document est dans la corbeille à papier, dans la mémoire de l'imprimante, et potentiellement visible par les membres du foyer.
+## 39.1 Où la frontière se brouille
 
-Le **risque dans les deux sens** : le perso contamine le pro (malware sur le téléphone perso → accès aux emails pro) et le pro contamine le perso (l'entreprise a un droit de regard sur le téléphone BYOD en cas d'incident → les données personnelles sont potentiellement accessibles dans le cadre d'une investigation). Le cas des **outils IA** est devenu central : coller un document client dans ChatGPT pour le résumer = exfiltrer ce document hors du périmètre de l'entreprise (cf. Ch.27).
+- **Téléphone personnel avec usages pro (BYOD)** : s'il est volé ou infecté, les emails pro partent avec.
+- **Cloud personnel** : le document envoyé sur son Drive échappe aux contrôles de l'entreprise (droits, traçabilité, sauvegarde).
+- **Messageries personnelles** : projet client sur WhatsApp, devis par iMessage. Rien n'est archivé ni maîtrisé.
+- **IA personnelle** : coller un document client pour le résumer, c'est le sortir de l'entreprise (cf. Ch.27).
+- **Navigateur synchronisé** : se connecter à son compte Google personnel sur le PC pro y copie mots de passe et favoris, et inversement. Un seul poste familial infecté peut ainsi livrer des **identifiants professionnels**.
+- **Impression à domicile** : corbeille à papier, mémoire de l'imprimante, regard de la famille.
 
-Le réflexe : séparer les mots de passe (ne JAMAIS réutiliser un mot de passe entre un compte pro et un compte perso), ne pas synchroniser les comptes pro et perso sur le même appareil sans mesures de protection (conteneurisation, profil séparé), connaître la politique de l'entreprise (certaines entreprises ont des outils de MDM — Mobile Device Management — qui donnent un accès à distance au téléphone BYOD), et ne pas confondre « plus pratique » avec « autorisé ». Si l'entreprise n'a pas mis en place le bon outil pour un usage légitime, c'est un sujet à remonter à la DSI, pas à contourner par un outil personnel.
+## 39.2 Le risque va dans les deux sens
+
+- **Le perso contamine le pro** : logiciel malveillant sur le téléphone, mot de passe réutilisé, ordinateur des enfants utilisé pour un dossier.
+- **Le pro touche le perso** : en cas d'incident, l'entreprise peut effacer à distance ses données, voire l'appareil, selon l'outil installé.
+
+## 39.3 Les réflexes
+
+- **Mots de passe** : jamais le même des deux côtés.
+- **Séparation** : profil professionnel Android, applications gérées sur iOS, deux navigateurs ou deux profils.
+- **Avant d'accepter un outil de gestion (MDM)** sur son téléphone : demander ce qu'il voit et ce qu'il peut effacer. La réponse doit être écrite.
+- **Au départ de l'entreprise** : retirer ses comptes personnels des appareils pro, et les données pro de ses appareils.
+- « Plus pratique » ne veut pas dire « autorisé ». S'il manque un outil, le demander à la DSI.
 
 ---
 

@@ -15,11 +15,14 @@ up:
 | **Smishing** | Phishing par SMS |
 | **Vishing** | Phishing par appel vocal |
 | **Quishing** | Phishing par QR code |
+| **ClickFix** | Fausse vérification ou fausse erreur qui fait coller une commande malveillante par la victime elle-même |
+| **Infostealer** | Logiciel qui vole mots de passe, cookies et portefeuilles enregistrés sur l'ordinateur |
+| **Appareil lié** | Second appareil relié à un compte de messagerie ; détourné, il donne accès à toutes les conversations |
 | **Credential stuffing** | Test automatisé de mots de passe volés sur d'autres services |
 | **SIM swap** | Transfert frauduleux du numéro de téléphone vers une nouvelle SIM |
 | **MFA fatigue** | Envoi massif de notifications MFA pour pousser la victime à accepter |
 | **Evil Twin** | Faux point d'accès Wi-Fi imitant un réseau légitime |
-| **Juice jacking** | Vol de données ou installation de malware via un port USB public |
+| **Juice jacking** | Vol de données par un port USB public ; démontré en laboratoire, très peu documenté dans la réalité |
 | **Shoulder surfing** | Observation du code/mot de passe par-dessus l'épaule |
 | **Passkey** | Authentification sans mot de passe par clé cryptographique |
 | **TOTP** | Time-based One-Time Password — code temporaire de MFA généré par une application |
@@ -27,7 +30,7 @@ up:
 | **Deepfake** | Contenu audio/vidéo synthétique généré par IA |
 | **BYOD** | Bring Your Own Device — utilisation d'un appareil personnel au travail |
 | **EXIF** | Métadonnées intégrées dans les photos (GPS, appareil, date) |
-| **PNR** | Passenger Name Record — référence de réservation aérienne |
+| **PNR** | *Passenger Name Record*, dossier de réservation aérienne ; par extension, sa référence à 6 caractères |
 | **Spoofing** | Falsification de l'identité de l'expéditeur (email, téléphone) |
 | **Stalkerware** | Logiciel de surveillance installé à l'insu de la victime, souvent par un proche |
 | **FRP** | Factory Reset Protection — protection Android empêchant l'usage après réinitialisation sans le compte Google d'origine |
@@ -39,12 +42,17 @@ up:
 | **Fraude au président** | Arnaque ciblant une entreprise en se faisant passer pour le dirigeant |
 | **DLP** | Data Loss Prevention — outils de prévention de fuite de données en entreprise |
 | **MDM** | Mobile Device Management — gestion à distance d'appareils mobiles |
-| **HTTPS** | Protocole web chiffré (cadenas dans la barre d'adresse) |
+| **HTTPS** | Connexion web chiffrée ; ne garantit pas que le site est honnête |
 | **3D Secure** | Authentification forte pour les paiements en ligne |
-| **Mule (financière)** | Personne utilisée à son insu pour transiter des fonds frauduleux |
+| **Relais NFC** | Fraude où une application transmet à distance le signal sans contact de la carte vers le téléphone d'un complice |
+| **FICOBA** | Fichier des comptes bancaires ouverts en France, consultable pour soi sur impots.gouv.fr |
+| **FICP** | Fichier Banque de France des incidents de remboursement de crédits |
+| **IMEI** | Numéro unique du téléphone, à fournir en cas de vol (`*#06#`) |
+| **Justificatif à usage unique** | Preuve d'identité créée par France Identité, limitée à un destinataire et une durée |
+| **Mule (financière)** | Personne dont le compte sert à faire transiter des fonds frauduleux, parfois à son insu ; elle risque des poursuites |
 | **Caviardage** | Masquage d'informations sensibles dans un document |
 | **CSPN** | Certification de Sécurité de Premier Niveau délivrée par l'ANSSI à un produit, sur une version et un périmètre précis |
-| **Qualification ANSSI** | Évaluation plus poussée que la CSPN, à trois niveaux (Élémentaire, Standard, Renforcée) ; concerne aussi le service (SecNumCloud pour les hébergeurs) |
+| **Qualification ANSSI** | Recommandation de l'État pour un produit (niveaux élémentaire, standard, renforcé) ou un service (SecNumCloud pour le cloud) |
 | **SecNumCloud** | Référentiel ANSSI qualifiant des prestataires cloud sur des exigences de sécurité et de souveraineté |
 | **Conteneur chiffré** | Fichier qui rassemble et chiffre d'autres fichiers, ouvert par mot de passe ou clé (ex. Zed!, VeraCrypt) — protège le contenu indépendamment du canal de transport |
 

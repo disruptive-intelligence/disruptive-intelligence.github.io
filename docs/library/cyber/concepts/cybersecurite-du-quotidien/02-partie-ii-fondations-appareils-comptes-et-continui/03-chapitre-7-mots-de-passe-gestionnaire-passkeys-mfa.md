@@ -11,48 +11,104 @@ up:
 
 ## 7.1 Le vrai problème : la réutilisation
 
-Le risque le plus structurant n'est pas le mot de passe faible — c'est le mot de passe réutilisé. Quand un service est piraté (LinkedIn 2021, Deezer 2022, et des centaines d'autres chaque année), les mots de passe volés sont testés automatiquement sur des dizaines d'autres services — c'est le credential stuffing. Si le même mot de passe est utilisé sur Netflix ET sur la banque, la compromission de Netflix = la compromission de la banque. La vérification : Have I Been Pwned (haveibeenpwned.com) permet de vérifier gratuitement si un email ou un mot de passe a été exposé dans une fuite de données.
+- Le risque principal n'est pas le mot de passe un peu faible, c'est le mot de passe **réutilisé**.
+- Quand un service est piraté, les couples email + mot de passe sont essayés automatiquement partout ailleurs : c'est le **bourrage d'identifiants** (*credential stuffing*).
+    - Exemple : la fuite LinkedIn de 2012, avec ses mots de passe mal protégés, a été revendue en 2016 et a servi à forcer d'autres comptes.[^q7-li]
+- Toutes les fuites ne contiennent pas de mots de passe : beaucoup n'exposent « que » des identités et des adresses. Elles servent alors à personnaliser les arnaques.
+- Vérifier : **Have I Been Pwned** (haveibeenpwned.com) indique si une adresse email figure dans une fuite connue.
 
 ## 7.2 Le gestionnaire de mots de passe
 
-La seule solution réaliste pour avoir des mots de passe uniques partout : un gestionnaire de mots de passe (Bitwarden — gratuit et open source, 1Password — payant et très ergonomique, KeePass — local et gratuit). Le gestionnaire génère un mot de passe unique et aléatoire pour chaque compte, le stocke de manière chiffrée, et le remplit automatiquement. L'utilisateur ne retient qu'un seul mot de passe : le mot de passe maître. Ce mot de passe maître doit être long, mémorisable, et UNIQUE — ne jamais l'utiliser ailleurs. Une phrase de passe de 4-5 mots est idéale : « café.vélo.montagne.Jupiter.2024 ». La migration vers le gestionnaire prend une heure ou deux — c'est l'investissement le plus rentable de toute la cybersécurité personnelle.
+- La seule solution réaliste pour avoir un mot de passe unique partout : il génère, chiffre et remplit à votre place.
+- **Lequel** : Bitwarden (gratuit, open source), 1Password (payant, ergonomique), KeePassXC (local, gratuit). Comparaison au Ch.28.
+- **Un avantage oublié** : il ne remplit rien sur un faux site, parce que l'adresse ne correspond pas. S'il reste muet sur « votre banque », méfiance.
+- **Le mot de passe maître** :
+    - unique, jamais utilisé ailleurs ;
+    - une **phrase de passe** faite de mots **tirés au hasard** (dés, générateur), pas choisis. La CNIL retient 7 mots minimum quand le mot de passe est la seule protection ;[^q7-cnil]
+    - pas de citation, de paroles de chanson, d'année ni de prénom ;
+    - ne reprendre aucun exemple lu dans un cours ou sur un site.
+- **Inutile de le changer tous les 3 mois** : les recommandations actuelles demandent de changer un mot de passe en cas de compromission, pas à date fixe.[^q7-nist]
+- La migration prend une heure ou deux. C'est l'investissement le plus rentable de tout ce cours.
 
 ## 7.3 Le MFA (authentification multi-facteurs)
 
-Le MFA ajoute un second facteur après le mot de passe : quelque chose que l'on possède (un téléphone, une clé physique) en plus de quelque chose que l'on connaît (le mot de passe). Les options : un **code TOTP** généré par une application (Aegis ou 2FAS pour leur orientation open source et confidentialité, Ente Auth pour la sauvegarde chiffrée de bout en bout, Proton Authenticator pour un usage multiplateforme, Authy pour la commodité ; Google Authenticator reste utilisable mais propose moins de garanties différenciantes), une **notification push** (app bancaire), ou une **clé physique** (YubiKey — la plus sécurisée, résistante au phishing).
+Le MFA ajoute un second facteur : ce que l'on **possède** (téléphone, clé) ou ce que l'on **est** (empreinte), en plus de ce que l'on **connaît**.
 
-**TOTP dans une app dédiée vs dans le gestionnaire** : la plupart des gestionnaires modernes (Bitwarden, 1Password, Proton Pass) intègrent un générateur TOTP. C'est pratique — tout est au même endroit, le remplissage est automatique. Le compromis : si le gestionnaire lui-même est compromis, l'attaquant a à la fois le mot de passe ET le second facteur. La règle de bon sens : pour les comptes vraiment critiques (email maître, banque quand TOTP applicable, gestionnaire lui-même), privilégier une application TOTP séparée ou une clé physique. Pour les comptes secondaires (réseaux sociaux, services en ligne courants), TOTP dans le gestionnaire est acceptable et souvent préférable au SMS. Pour la **banque** en France, l'authentification forte passe en pratique par l'application bancaire, Secure Key, ou la validation biométrique — le TOTP n'est généralement pas l'option proposée ; utiliser le moyen le plus robuste mis à disposition par l'établissement.
+| Méthode | Résiste à l'hameçonnage ? | Remarque |
+|---|---|---|
+| **Passkey (clé d'accès)** | Oui | Liée au vrai site : ne fonctionne pas sur une copie |
+| **Clé physique** (YubiKey…) | Oui | La plus robuste ; en acheter deux |
+| **Validation dans l'application** | En partie | Lire ce qu'on valide ; attention aux demandes répétées |
+| **Code d'une application (TOTP)** | Non | Un faux site peut le relayer en direct |
+| **SMS** | Non | Vulnérable aussi au SIM swap ; mieux que rien |
 
-Les **passkeys** sont la direction de l'industrie en 2025-2026 — authentification sans mot de passe par clé cryptographique liée au device, résistante au phishing et au credential stuffing. Apple, Google et Microsoft les supportent largement, et la majorité des services majeurs (banques, email, réseaux sociaux) les proposent en option. Quand le service propose les passkeys, les activer.
+- **Applications de codes** :
+    - Aegis et 2FAS : open source ;
+    - Ente Auth : sauvegarde chiffrée de bout en bout ;
+    - Proton Authenticator : multiplateforme ;
+    - Google Authenticator : utilisable ;
+    - Authy : pratique, mais des numéros de téléphone d’utilisateurs ont été exposés en 2024.[^q7-authy]
+- **Codes dans le gestionnaire ou dans une application à part ?**
+    - À part (ou clé physique) pour les comptes critiques : email maître, gestionnaire lui-même. Sinon, un seul coffre compromis livre les deux facteurs.
+    - Dans le gestionnaire pour les comptes secondaires : acceptable, et souvent mieux que le SMS.
+- **Banque** : en France, l'authentification forte passe par l'application bancaire ou un boîtier. Choisir le moyen le plus robuste proposé.
+- **Passkeys** : une clé cryptographique remplace le mot de passe, déverrouillée par la biométrie ou le code de l'appareil.
+    - Apple, Google et Microsoft les prennent en charge, comme de nombreux grands services.
+    - Les activer quand c'est proposé, et vérifier qu'elles sont synchronisées ou enregistrées sur deux appareils.
+- **Codes de récupération** : à imprimer ou ranger en lieu sûr, **pas uniquement dans le téléphone**.
+- **Fatigue MFA** : l'attaquant envoie des dizaines de demandes jusqu'à ce que vous acceptiez.
+    - Ne jamais valider une demande que vous n'avez pas déclenchée.
+    - Une demande inattendue signifie souvent que **le mot de passe est déjà connu** : le changer.
 
-Les **codes de récupération** : à chaque activation de MFA, le service fournit des codes de secours. Ces codes doivent être imprimés ou stockés dans un lieu sûr — PAS dans le téléphone (c'est le téléphone qu'on perd). Sans ces codes, la perte du téléphone = la perte de l'accès aux comptes. La **fatigue MFA** : les attaquants envoient des dizaines de notifications push MFA jusqu'à ce que la victime accepte par épuisement → ne JAMAIS accepter une notification MFA qu'on n'a pas déclenchée soi-même.
+![Deux clés de sécurité YubiKey, l'une au format USB-A, l'autre USB-C](../../../../assets/cybersecurite-du-quotidien-cle-securite.webp)
+
+*Deux clés de sécurité, USB-A et USB-C. La clé vérifie elle-même l'adresse du site. Photo : [Tony Webster, recadrée par SUM1](https://commons.wikimedia.org/w/index.php?curid=185826756), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.fr).*
 
 ## 7.4 Le SMS comme second facteur, et l'attaque SIM swap
 
-Le **MFA par SMS** est mieux que rien mais il a une vulnérabilité majeure : le **SIM swap** (ou « port-out fraud »). Le mécanisme :
+Le **SIM swap** consiste à faire transférer votre numéro sur la carte SIM de l'attaquant :
 
-1. L'attaquant rassemble des informations personnelles sur la victime (fuites de données, réseaux sociaux, ingénierie sociale).
-2. Il contacte l'opérateur de la victime en se faisant passer pour elle (« j'ai perdu ma carte SIM, j'aimerais la transférer sur une nouvelle SIM ») ou demande une portabilité du numéro vers un autre opérateur.
-3. Avec les informations rassemblées (nom, date de naissance, adresse, parfois numéro de pièce d'identité ou d'abonné), il convainc le service client de l'opérateur de procéder au transfert.
-4. Une fois le transfert effectué, le téléphone de la victime perd son réseau (plus de signal, plus de SMS, plus d'appels). L'attaquant reçoit désormais TOUS les SMS — y compris les codes MFA bancaires.
-5. L'attaquant utilise les codes MFA pour accéder aux comptes de la victime, vider les comptes bancaires, ou changer les mots de passe.
+1. Il rassemble des informations sur vous (fuites, réseaux sociaux, hameçonnage).
+2. Il contacte votre opérateur en se faisant passer pour vous (« j'ai perdu ma SIM »), pirate votre espace client, ou demande une portabilité vers un autre opérateur.
+3. Il convainc le service client, ou un complice, de procéder au transfert.
+4. Votre téléphone perd le réseau. Lui reçoit **tous** vos SMS, dont les codes.
+5. Il réinitialise vos mots de passe et s'attaque à vos comptes.
 
-Le SIM swap est devenu suffisamment **documenté et industrialisé** pour devoir être intégré aux réflexes de sécurité des comptes critiques. Des cas documentés font état de pertes de plusieurs dizaines de milliers d'euros par victime. Les opérateurs ont renforcé leurs procédures, mais le risque reste réel.
+L'**eSIM** ne change pas le problème : c'est le profil qui est transféré, parfois en quelques minutes.
 
-Les **signaux d'alerte d'un SIM swap en cours** : perte soudaine et inexpliquée du réseau mobile (« pas de service », « SOS uniquement »), notifications de connexion sur des comptes que vous n'avez pas déclenchées, impossibilité de recevoir des SMS, opérations bancaires que vous n'avez pas faites.
+![Une main tient une pile de cartes SIM de différents opérateurs](../../../../assets/cybersecurite-du-quotidien-cartes-sim.webp)
 
-La **réaction immédiate en cas de suspicion de SIM swap** : appeler l'opérateur DEPUIS UN AUTRE TÉLÉPHONE (le vôtre n'a plus de réseau) pour bloquer immédiatement la SIM frauduleuse, contacter votre banque pour bloquer les comptes et vérifier les opérations récentes, changer les mots de passe des comptes critiques (depuis un autre appareil), et déposer plainte.
+*Le numéro n'est pas dans la carte SIM : l'opérateur peut l'attribuer à une autre carte, et c'est ce que l'escroc obtient. Photo : [mroach](https://www.flickr.com/photos/73569497@N00/2836146903), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/deed.fr).*
 
-La **prévention** :
+**Signaux d'alerte** :
 
-- **Préférer les apps TOTP ou les passkeys au SMS** pour le MFA des comptes critiques (banque, email, gestionnaire de mots de passe). Le code TOTP est généré localement sur le téléphone, il ne dépend pas du réseau opérateur.
-- **Activer le verrouillage de portabilité** chez votre opérateur (option « blocage de la portabilité » ou « sécurité du numéro » selon les opérateurs — gratuit, à activer en quelques clics dans l'espace client). Cette option ajoute une vérification supplémentaire avant tout transfert.
-- **Mettre un code PIN** sur la carte SIM elle-même (Réglages > Mobile sur iOS, Paramètres > Sécurité > Configurer le verrouillage de la carte SIM sur Android). Ce code est demandé au démarrage du téléphone et après tout retrait/insertion de la SIM.
-- **Limiter l'exposition publique du numéro de téléphone** sur les réseaux sociaux et les sites web — un numéro associé à un nom et une date de naissance trouvable en ligne facilite le SIM swap.
+- perte soudaine et inexpliquée du réseau (« Pas de service », « SOS uniquement ») ;
+- SMS ou email de l'opérateur annonçant une nouvelle SIM, une eSIM ou une portabilité que vous n'avez pas demandée ;
+- notifications de connexion que vous n'avez pas déclenchées ;
+- opérations bancaires inconnues.
 
-L'**eSIM** : la carte SIM virtuelle (eSIM) a un profil similaire au SIM swap traditionnel — un eSIM swap consiste à transférer le profil eSIM vers un nouveau téléphone. Les opérateurs ont mis en place des procédures spécifiques (vérification d'identité renforcée), mais le risque existe.
+**Réaction immédiate** :
 
-Le **numéro de téléphone n'est plus une preuve d'identité fiable**. C'est une réalité de 2025-2026 que beaucoup de services n'ont pas encore intégrée. Quand vous avez le choix, préférez une méthode d'authentification qui ne dépend PAS du numéro de téléphone.
+1. Appeler l'opérateur **depuis un autre téléphone** pour bloquer la SIM frauduleuse et récupérer le numéro.
+2. Prévenir la banque et faire vérifier les opérations récentes.
+3. Changer les mots de passe critiques depuis un autre appareil.
+4. Déposer plainte.
+
+**Prévention** :
+
+- **Préférer passkey, clé physique ou application de codes** au SMS pour les comptes critiques.
+- **Protéger l'espace client de l'opérateur** : mot de passe unique et double authentification. C'est lui qui permet de commander une SIM ou de récupérer le code de portabilité (RIO).
+- **Ne jamais communiquer son RIO** ni un code reçu de l'opérateur. Le RIO s'obtient en appelant le 3179, il sert à changer d'opérateur.
+- **Demander à l'opérateur** quelles protections existent contre le changement de SIM et la portabilité : elles varient d'un opérateur à l'autre.
+- **Mettre un code PIN sur la SIM** : il ne bloque pas le SIM swap, mais il empêche un voleur d'utiliser votre SIM dans un autre téléphone.
+- **Limiter l'exposition publique du numéro**, surtout à côté du nom et de la date de naissance.
+
+**À retenir** : un numéro de téléphone n'est pas une preuve d'identité fiable. À choisir, préférer une méthode qui n'en dépend pas.
+
+[^q7-li]: Have I Been Pwned, [LinkedIn (2012)](https://haveibeenpwned.com/Breach/LinkedIn).
+[^q7-cnil]: CNIL, [Mots de passe : recommandations pour maîtriser sa sécurité](https://www.cnil.fr/fr/mots-de-passe-recommandations-pour-maitriser-sa-securite).
+[^q7-nist]: NIST, [SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html), 2025.
+[^q7-authy]: Twilio, [Security Alert: Authy App](https://www.twilio.com/en-us/changelog/Security_Alert_Authy_App_Android_iOS), juillet 2024.
 
 ---
 

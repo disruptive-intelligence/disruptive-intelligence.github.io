@@ -9,17 +9,45 @@ up:
   - index.md
 ---
 
-*Un clone vocal peut être généré à partir de quelques secondes d'audio. En 2025-2026, cette technologie est accessible à n'importe qui.*
+*Quelques secondes d'enregistrement suffisent à cloner une voix, avec des outils accessibles à tous.*
 
-Le **deepfake vocal** : un « proche » appelle et demande de l'argent en urgence. « Maman, j'ai eu un accident, je suis à l'hôpital, j'ai besoin que tu fasses un virement maintenant. » La voix est clonée par IA à partir d'un message vocal WhatsApp, d'une story Instagram, ou d'une vidéo YouTube. Le stress et l'émotion (c'est la voix de son enfant, de son parent, de son conjoint) court-circuitent totalement la réflexion rationnelle.
+## 20.1 La voix clonée
 
-Le **réflexe** : raccrocher et rappeler le proche sur son numéro habituel. Poser une question personnelle que seul le vrai proche peut savoir (« comment s'appelle notre chat ? », « quelle est la couleur de la voiture de papa ? »). Convenir à l'avance d'un « mot de sécurité familial » — un mot ou une phrase convenu entre les membres de la famille, à demander dans toute situation d'urgence où l'identité doit être confirmée. L'IA peut cloner une voix et un visage — elle ne peut pas répondre à une question personnelle qui n'est pas dans les données d'entraînement.
+- **Le scénario** : « Maman, j'ai eu un accident, j'ai besoin que tu fasses un virement maintenant. » La voix vient d'une vidéo publique, d'une story ou d'un message vocal.
+- **Pourquoi ça marche** : l'émotion coupe la réflexion. Le bruit de fond, les sanglots et la mauvaise ligne masquent les défauts.
+- **Garder la mesure** : beaucoup d'arnaques « au proche » se passent encore d'IA. Un simple message « j'ai changé de numéro » suffit.
 
-Le **phishing IA** : emails et SMS générés par IA — plus aucune faute d'orthographe, style parfait, contextualisation poussée (l'email mentionne des informations vraies sur la victime trouvées en ligne). Le filtre historique « les arnaqueurs font des fautes » ne fonctionne plus. Le **deepfake vidéo** en visioconférence : moins courant en ciblage individuel mais en augmentation — un faux interlocuteur en visio demande un virement ou des informations.
+**Réflexes** :
 
-Les **deepfakes pornographiques** non consentis : génération d'images ou vidéos sexuelles à partir de photos publiques de la victime. Utilisés pour la sextorsion (cf. 19.1) ou pour la diffusion malveillante. La loi française (article 226-8 du Code pénal, modifié en 2024) punit explicitement la production et la diffusion de contenus pornographiques deepfake non consentis. En cas de victimisation, la procédure est la même que pour le revenge porn : conserver les preuves, signaler aux plateformes, déposer plainte, solliciter le déréférencement.
+- raccrocher, et rappeler la personne sur son numéro **habituel** ;
+- demander le **mot de sécurité familial**, convenu à l'avance ;
+- à défaut, une question dont la réponse n'est **nulle part en ligne**. Le nom du chat ou la couleur de la voiture sont souvent sur Instagram ;
+- appeler un autre proche pour recouper ;
+- se méfier de tout ce qui exige le secret, un virement immédiat ou des cartes cadeaux.
 
-La défense fondamentale : la **vérification hors canal**. Quand une demande urgente arrive par un canal (appel, message, email), la vérifier par un AUTRE canal. Rappeler sur le numéro connu. Envoyer un SMS. Poser une question personnelle. L'IA peut imiter la forme — elle ne peut pas (encore) reproduire la connaissance intime.
+## 20.2 La vidéo truquée
+
+- **En entreprise** : en 2024, un employé du groupe Arup a viré environ **25 millions de dollars** après une visioconférence où ses collègues, dont le directeur financier, étaient tous des doubles numériques.[^q20-arup]
+- **Chez les particuliers** : surtout de fausses publicités avec des célébrités (cf. Ch.18) et de faux appels vidéo dans les arnaques sentimentales.
+- **Tests en direct** : demander de tourner la tête de profil, de passer la main devant le visage, de bouger la lampe. C'est un indice, pas une preuve : les outils progressent.
+
+## 20.3 Les messages écrits par IA
+
+- Plus de fautes, un ton adapté, des détails vrais tirés d'une fuite ou d'un profil.
+- Le réflexe ne change pas : ce n'est pas la **forme** du message qu'on vérifie, c'est le **canal**.
+
+## 20.4 Les faux contenus sexuels
+
+- Des images fabriquées à partir de photos publiques, utilisées pour humilier ou faire chanter (cf. 19.1).
+- **La loi** : l'article **226-8-1** du Code pénal, créé par la loi du 21 mai 2024, punit la diffusion sans accord d'un montage ou d'un contenu généré à caractère sexuel : 2 ans de prison et 60 000 €, portés à **3 ans et 75 000 €** en ligne. Indiquer que l'image est fausse n'excuse rien.[^q20-loi]
+- **Que faire** : conserver les preuves, signaler à la plateforme, StopNCII ou Take It Down, 3018, plainte, déréférencement.
+
+## 20.5 La défense fondamentale : vérifier hors canal
+
+Une demande urgente arrive par un canal ? On la vérifie par **un autre**, choisi par soi : rappel sur le numéro connu, message ailleurs, question convenue. L'IA imite la forme, elle ne contrôle pas votre second canal.
+
+[^q20-arup]: CNN, [Arup revealed as victim of $25 million deepfake scam](https://www.cnn.com/2024/05/16/tech/arup-deepfake-scam-loss-hong-kong-intl-hnk), mai 2024.
+[^q20-loi]: Code pénal, [article 226-8-1](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000049567458).
 
 ---
 

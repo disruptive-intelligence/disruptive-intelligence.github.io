@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-*Le cloud n'est pas un disque dur magique. C'est un espace partagé, synchronisé, accessible à distance, qui doit être configuré.*
+*Le cloud n'est pas un disque dur magique. C'est un espace partagé, synchronisé, accessible à distance, qui se configure.*
 
 ## 26.1 Quel cloud pour quel usage
 
@@ -20,29 +20,32 @@ up:
 | **Cloud professionnel** (Microsoft 365 entreprise, Google Workspace, suites métier) | **TOUS** les fichiers professionnels | Outil validé par l'organisation, contrôles DLP, audit possible |
 | **Cloud institutionnel** (La Suite numérique, NextCloud d'organisation, plateformes ministérielles) | Données administratives, agents publics | Outil souverain pour les données régulées |
 
+**Le réglage qui change tout** : la **protection avancée des données** d'iCloud étend le chiffrement de bout en bout aux sauvegardes, aux photos et aux fichiers. Même Apple ne peut plus les lire, et ne peut donc plus vous dépanner : il faut un contact ou une clé de récupération.
+
 ## 26.2 Documents collaboratifs : qui voit quoi
 
-Un document Google Docs / Word Online / Notion partagé en mode édition donne accès à toutes les versions historiques (les commentaires « supprimés » sont récupérables, les paragraphes effacés sont dans l'historique). Avant de partager :
+Un document Google Docs, Word Online ou Notion partagé en édition donne accès à **tout son historique** : paragraphes effacés et commentaires résolus compris. Avant de partager :
 
-- **Vérifier les droits** : lecture / commentaire / édition selon ce qui est strictement nécessaire.
-- **Vérifier les destinataires** par leur email exact (un email mal tapé donne accès à la mauvaise personne).
-- **Pas de lien public** pour des documents qui contiennent des données identifiables.
-- **Vérifier l'historique** avant de partager un document hérité : il peut contenir d'anciennes versions confidentielles.
+- **Droits** : lecture, commentaire ou édition, au plus juste.
+- **Destinataires** : relire l'adresse exacte. Une faute de frappe ouvre à un inconnu.
+- **Pas de lien public** pour des données identifiables.
+- **Document hérité** : en envoyer une **copie** propre, sans l'historique.
+- **Départs** : retirer les accès d'un ancien collègue, d'un ex, d'un prestataire.
 
 ## 26.3 Chiffrement local pour les documents très sensibles
 
-Pour des documents très sensibles que vous voulez stocker dans un cloud personnel sans faire confiance à 100 % au fournisseur (CNI numérisée, copies de documents administratifs critiques, sauvegarde du gestionnaire de mots de passe), ou pour préparer un envoi vers un destinataire identifié, une couche de chiffrement local est utile. Plusieurs outils répondent à des besoins différents :
+Pour stocker dans un cloud sans faire entièrement confiance au fournisseur (pièce d'identité numérisée, sauvegarde du gestionnaire), ou pour préparer un envoi :
 
 | Outil | Usage principal | Profil |
 |-------|-----------------|--------|
 | **Cryptomator** | Coffre chiffré **synchronisé dans un cloud personnel** (iCloud, Drive, Dropbox) — le fournisseur ne voit que du chiffré | Particulier, gratuit, open source, multiplateforme |
-| **Zed!** (PRIM'X) | **Conteneur chiffré pour échange** de fichiers sensibles avec destinataires identifiés (par certificat ou mot de passe partagé) | Professionnel / institutionnel, certifié ANSSI sur des versions et périmètres précis ; voir Ch.25.3 |
+| **Zed!** (PRIM'X) | **Conteneur chiffré pour échange** de fichiers sensibles avec destinataires identifiés (par certificat ou mot de passe partagé) | Professionnel / institutionnel, version Q.2023 qualifiée par l'ANSSI ; voir Ch.25.3 |
 | **VeraCrypt** | Conteneur ou volume chiffré local, gestion fine, montage à la demande | Profil avancé, gratuit, open source |
-| **ZIP avec mot de passe AES-256** | Protection ponctuelle simple d'un fichier (compatible partout) | Cas occasionnels, moins professionnel |
+| **7z ou ZIP avec mot de passe AES-256** | Protection ponctuelle simple d'un fichier (7-Zip nécessaire chez le destinataire) | Cas occasionnels, moins professionnel |
 
-**La distinction essentielle** : Cryptomator et VeraCrypt sont d'abord des **coffres locaux** (le contenu reste chez vous, éventuellement synchronisé via un cloud que vous ne maîtrisez pas). Zed! est d'abord une **valise de transport** (le contenu est chiffré pour être envoyé à un destinataire précis). Les deux logiques sont complémentaires.
-
-Ces solutions ne remplacent pas le bon comportement, mais ajoutent une couche pour les documents les plus sensibles.
+- **Cryptomator et VeraCrypt** sont des **coffres** : le contenu reste chez vous, éventuellement synchronisé.
+- **Zed!** est une **valise** : le contenu part vers un destinataire précis.
+- **Mot de passe perdu = contenu perdu.** Aucun support ne peut le retrouver : le ranger dans le gestionnaire.
 
 ---
 

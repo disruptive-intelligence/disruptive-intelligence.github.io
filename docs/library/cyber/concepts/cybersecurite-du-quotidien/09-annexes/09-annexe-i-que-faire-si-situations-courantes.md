@@ -9,40 +9,149 @@ up:
   - index.md
 ---
 
-*Format ultra court : situation → gravité → actions immédiates. À consulter en cas d'incident, sans relire tout le cours.*
+*Format court : situation → gravité → actions. À consulter en cas d'incident, sans relire tout le cours.*
 
 ## J'ai cliqué sur un lien suspect mais je n'ai rien saisi
-**Gravité : faible.** Un simple clic sur un lien malveillant est rarement suffisant pour compromettre un appareil moderne à jour. **Actions** : fermer l'onglet, ne pas saisir d'identifiant, ne pas télécharger ce qui est proposé. Vérifier l'URL exacte (capture d'écran si signalement). Lancer une analyse antimalware par sécurité. Si vous étiez sur un site bancaire, vérifier les sessions actives et changer le mot de passe par précaution.
+
+**Gravité : faible.** Un clic suffit rarement à compromettre un appareil à jour.
+
+1. Fermer l'onglet. Ne rien saisir, ne rien télécharger, refuser les notifications.
+2. Un fichier s'est téléchargé ? Le supprimer **sans l'ouvrir**.
+3. Lancer une analyse antivirus par sécurité.
+4. S'attendre à d'autres messages : le clic a pu montrer que votre adresse est active.
+
+## J'ai copié-collé une commande demandée par un site
+
+*(« je ne suis pas un robot »)*
+
+**Gravité : critique.** C'est la technique *ClickFix* : un voleur de mots de passe est probablement installé.
+
+1. Couper le réseau de l'ordinateur.
+2. Depuis un **autre** appareil : changer l'email maître, puis tous les mots de passe enregistrés dans le navigateur, et fermer toutes les sessions.
+3. Prévenir la banque, et l'employeur si l'ordinateur sert au travail.
+4. Réinstaller le système : une analyse antivirus ne suffit pas à garantir le nettoyage.
 
 ## J'ai saisi mon mot de passe sur un site suspect
-**Gravité : élevée.** Le mot de passe est probablement compromis. **Actions immédiates** : (1) changer ce mot de passe sur le vrai site, (2) si ce mot de passe était réutilisé ailleurs, le changer partout, (3) activer le MFA si pas déjà fait, (4) vérifier les sessions actives et déconnecter tout, (5) vérifier les paramètres du compte (email de récupération, transferts, filtres ajoutés). Surveiller les jours suivants.
+
+**Gravité : élevée.**
+
+1. Le changer sur le vrai site.
+2. Le changer partout où il était réutilisé.
+3. Fermer les sessions, activer le MFA.
+4. Vérifier les réglages : email de récupération, transferts, filtres.
+5. Si un code a aussi été saisi : agir dans la minute, l'attaquant est peut-être déjà connecté.
 
 ## J'ai donné un code SMS à quelqu'un qui m'appelait
-**Gravité : critique.** L'attaquant a très probablement validé une opération frauduleuse à votre place. **Actions immédiates** : (1) appeler la banque sur le vrai numéro pour faire opposition et bloquer toute opération en cours, (2) faire opposition sur la carte, (3) consulter l'historique des opérations et lister les anomalies, (4) déposer plainte (THESEE ou commissariat), (5) contester par écrit auprès de la banque dans les 13 mois (article L133-18 CMF). Conserver tous les éléments.
+
+**Gravité : critique.** Une opération a probablement été validée à votre place.
+
+1. Raccrocher, appeler la banque sur le vrai numéro : opposition, blocage, demande de rappel des virements.
+2. Relever les opérations anormales.
+3. Contester par écrit au plus vite (au plus tard 13 mois, art. L133-24 du Code monétaire et financier).
+4. Porter plainte, en décrivant précisément l'appel.
+5. Remboursement refusé : voir Ch.17.2 et Ch.44.3.
+
+## J'ai donné ma carte ou mon code à un « coursier » de la banque
+
+**Gravité : critique.**
+
+1. Opposition immédiate.
+2. **17** si la personne est encore proche, puis plainte.
+3. Garder l'enveloppe, le numéro d'appel, les images de vidéosurveillance s'il y en a.
 
 ## J'ai envoyé une photo de ma CNI / passeport
-**Gravité : élevée à critique** selon le destinataire. **Actions** : (1) si le destinataire est suspect, déposer plainte pour usurpation d'identité potentielle (THESEE), (2) demander une nouvelle CNI (le numéro change), (3) interroger la Banque de France pour vérifier qu'aucun crédit n'a été souscrit (FICP), (4) surveiller les courriers reçus dans les semaines suivantes (notifications de comptes inconnus, relances), (5) garder une copie de la plainte — elle sera demandée par chaque organisme victime d'usurpation.
+
+**Gravité : élevée à critique** selon le destinataire.
+
+1. Garder la preuve de l'envoi et l'identité du destinataire.
+2. Destinataire frauduleux : porter plainte.
+3. Demander conseil sur le renouvellement du titre.
+4. Surveiller : comptes ouverts (**FICOBA**, sur impots.gouv.fr), incidents (**FICP** et **FCC**, Banque de France), courriers inconnus.
+5. La prochaine fois : justificatif à usage unique (cf. Ch.31.2).
+
+## Un organisme m'annonce une fuite de mes données
+
+**Gravité : variable** selon les données.
+
+1. Vérifier l'annonce sur le site officiel, sans cliquer.
+2. Identifier les données touchées et appliquer le tableau du Ch.31.3.
+3. Se méfier pendant des mois de tout message qui les cite.
 
 ## J'ai perdu mon téléphone
-**Gravité : élevée si non préparé, faible si préparé.** **Actions immédiates** : (1) bloquer la SIM (numéro opérateur, à noter à l'avance hors du téléphone), (2) localiser et verrouiller/effacer via Find My / Find My Device depuis un autre appareil, (3) changer le mot de passe de l'email maître, (4) révoquer les sessions actives sur les comptes critiques, (5) prévenir la banque, (6) déposer plainte (récépissé pour assurance). Voir Ch.42.
+
+**Gravité : élevée si non préparé, faible si préparé.**
+
+1. Verrouiller et localiser à distance depuis un autre appareil.
+2. Bloquer la SIM.
+3. Prévenir la banque.
+4. Changer le mot de passe de l'email maître, fermer les sessions.
+5. En cas de vol : plainte avec l'IMEI. Voir Ch.42.
 
 ## Je reçois une menace de sextorsion
-**Gravité : élevée psychologiquement, faible si on ne paie pas.** **Actions** : (1) ne pas répondre, ne pas payer (les arnaqueurs disparaissent quand ils n'obtiennent rien — payer entraîne plus de demandes), (2) bloquer le contact, (3) conserver toutes les preuves (captures avec URL/identifiant), (4) signaler sur Pharos, (5) plainte au commissariat ou via THESEE, (6) si mineur ou jeune adulte : 3018 (gratuit, anonyme, 7j/7 9h-23h). Si la menace concerne une diffusion, un signalement aux plateformes peut être appuyé par les autorités.
+
+**Gravité : forte pression, mais des solutions existent.**
+
+1. Ne pas payer, ne plus répondre.
+2. Conserver les preuves : captures, identifiant et adresse du profil. **Puis** bloquer.
+3. Masquer sa liste d'amis, prévenir un proche.
+4. Signaler à la plateforme et sur PHAROS ; bloquer l'image avec StopNCII (adultes) ou Take It Down (mineurs).
+5. Porter plainte (THESEE ou commissariat).
+6. Mineur ou jeune adulte : **3018**. Détresse : **3114** ou **15**.
 
 ## Une opération bancaire inconnue apparaît sur mon compte
-**Gravité : élevée.** **Actions immédiates** : (1) faire opposition sur la carte si carte concernée (numéro au dos de la carte ou app bancaire), (2) contester l'opération par écrit auprès de la banque (délai 13 mois, 70 jours hors EEE), (3) demander un remboursement (article L133-18 CMF), (4) déposer plainte (THESEE), (5) si la banque refuse au motif de « négligence grave », saisir le médiateur bancaire, puis association de consommateurs (UFC-Que Choisir, CLCV).
+
+**Gravité : élevée.**
+
+1. Opposition si la carte est concernée ; opposition au prélèvement sinon.
+2. Contestation écrite et demande de remboursement (art. L133-18 et L133-24 du Code monétaire et financier).
+3. Carte toujours en main et utilisée en ligne : signalement sur **Perceval**.
+4. Refus : réclamation, médiateur, association de consommateurs.
 
 ## Je pense être surveillé(e) par un proche
-**Gravité : variable, parfois critique.** **NE PAS AGIR SEULE** si le contexte est violent ou conflictuel — une suppression brutale d'un stalkerware peut déclencher une escalade. **Actions** : (1) si situation de violence : 3919 (Violences Femmes Info, gratuit, anonyme, 24/7 — écoute et orientation, **pas un numéro d'urgence : danger immédiat → 17 ou 112**) ou France Victimes (116 006) pour un protocole de mise en sécurité, (2) sinon, suivre les étapes du Ch.38 (vérifier partages de localisation, sessions actives, profils MDM, trackers Bluetooth), (3) ne pas confronter directement avant d'avoir mis l'essentiel en sécurité.
+
+**Gravité : variable, parfois critique. NE PAS AGIR SEULE** si le contexte est violent : supprimer l'outil prévient l'agresseur.
+
+1. Danger immédiat : **17**, **112**, **114** par SMS.
+2. Violence ou crainte : **3919** (écoute, 24 h/24) ou **116 006**, depuis un appareil sûr.
+3. Sinon, suivre le Ch.38.4.
+4. Ne pas confronter la personne avant d'avoir mis l'essentiel en sécurité.
 
 ## J'ai mis un fichier pro / sensible dans une IA publique (ChatGPT, Gemini, etc.)
-**Gravité : variable.** Le contenu est potentiellement sorti du périmètre maîtrisé. **Actions** : (1) supprimer la conversation dans l'historique de l'outil (cela ne garantit pas la suppression complète mais limite la visibilité), (2) si l'option « ne pas utiliser pour entraîner les modèles » existe, l'activer pour le compte, (3) signaler à la DSI / RSSI si pertinent (obligation potentielle si données client, données de santé, données régulées), (4) évaluer la nature du contenu — si données très sensibles, considérer l'incident comme une fuite et appliquer la procédure de l'organisation. Voir Ch.27.
+
+**Gravité : variable.**
+
+1. Supprimer la conversation, le fichier et tout lien de partage. Cela limite, sans garantir l'effacement.
+2. Désactiver l'utilisation des conversations pour l'entraînement.
+3. Prévenir la DSI, le RSSI ou le DPO : pour des données personnelles, l'organisation peut avoir **72 heures** pour notifier la CNIL.
+4. Mot de passe ou clé dans le fichier : les changer immédiatement. Voir Ch.27.
 
 ## J'ai reçu une notification MFA que je n'ai pas déclenchée
-**Gravité : critique.** Quelqu'un essaie d'accéder à votre compte. **Actions immédiates** : (1) **refuser** la notification, (2) changer immédiatement le mot de passe du compte concerné, (3) vérifier les sessions actives, (4) vérifier que le MFA est bien actif, (5) chercher d'où vient la fuite (mot de passe réutilisé compromis ? — vérifier sur Have I Been Pwned).
+
+**Gravité : critique.** Quelqu'un a probablement votre mot de passe.
+
+1. **Refuser.**
+2. Changer le mot de passe du compte, depuis le site officiel.
+3. Vérifier sessions et réglages.
+4. Chercher l'origine : mot de passe réutilisé ? (Have I Been Pwned)
+
+## Mon compte WhatsApp ou Signal envoie des messages sans moi
+
+**Gravité : élevée.**
+
+1. Ouvrir **Appareils liés** et tout déconnecter.
+2. Plus d'accès : réinstaller l'application et se réenregistrer avec son numéro.
+3. Activer le PIN ou la vérification en deux étapes.
+4. Prévenir ses contacts par un autre canal.
 
 ## Mon SIM ne capte plus subitement et je reçois des SMS de mon opérateur
-**Gravité : critique** — possible SIM swap en cours. **Actions immédiates** : (1) appeler l'opérateur depuis un autre téléphone pour bloquer la SIM frauduleuse, (2) prévenir la banque (les comptes liés au numéro sont en danger immédiat), (3) changer les mots de passe critiques depuis un appareil sûr, (4) déposer plainte. Le SIM swap permet à l'attaquant de recevoir vos SMS, donc vos codes MFA SMS — ne plus se reposer dessus.
+
+**Gravité : critique** si l'opérateur confirme un changement de SIM (*SIM swap*).
+
+1. Appeler l'opérateur depuis un autre téléphone : bloquer la nouvelle SIM, récupérer le numéro.
+2. Prévenir la banque.
+3. Changer les mots de passe critiques depuis un appareil sûr.
+4. Porter plainte.
+5. Remplacer partout les codes par SMS par une passkey ou une application.
 
 ---
 

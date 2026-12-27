@@ -20,13 +20,15 @@ MES COMPTES CRITIQUES (par ordre de priorité)
 7. Réseau social principal : _______ (MFA : oui/non)
 
 MES APPAREILS
-- Téléphone : _______ (Find My : oui/non, chiffré : oui/non)
-- Ordinateur : _______ (chiffrement disque : oui/non)
+- Téléphone : _______ (localisation : oui/non, protection vol : oui/non)
+- IMEI noté hors du téléphone : oui/non
+- Ordinateur : _______ (chiffrement disque : oui/non, clé rangée à : _______)
 - Appareil de secours : oui/non
 
 MA SAUVEGARDE
 - Cloud : _______ (fréquence : _______)
 - Disque externe : oui/non (fréquence : _______)
+- Dernière restauration testée le : _______
 - Codes de récupération MFA : imprimés et stockés à _______
 
 MA RÉACTION EN CAS D'INCIDENT

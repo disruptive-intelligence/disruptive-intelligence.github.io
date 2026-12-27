@@ -9,13 +9,35 @@ up:
   - index.md
 ---
 
-La **règle 3-2-1 adaptée** au grand public : 3 copies des données critiques, sur 2 supports différents (cloud + disque externe), dont 1 hors ligne (un disque externe débranché de l'ordinateur et du réseau). Les données critiques du particulier : photos irremplaçables (les photos de famille ne se recréent pas), documents d'identité numérisés (CNI, passeport — pour faciliter les démarches en cas de perte ou de vol des originaux), documents administratifs et fiscaux (avis d'imposition, contrats, bulletins de salaire), et la sauvegarde du gestionnaire de mots de passe et des codes de récupération MFA.
+## 9.1 La règle 3-2-1 à la maison
 
-Les **codes de récupération** : à chaque activation de MFA, les imprimer ou les noter sur papier, et les stocker dans un lieu sûr (un tiroir à la maison, un coffre, chez un proche de confiance). Ne PAS les stocker uniquement dans le téléphone — c'est le téléphone qu'on perd. Ne PAS les stocker uniquement dans le cloud — c'est le cloud qui est inaccessible si le MFA bloque.
+**3** copies, sur **2** supports différents, dont **1** hors ligne : l'original, un cloud, et un disque externe **débranché** le reste du temps.
 
-L'**email maître** : l'email principal est le compte le plus critique — c'est lui qui reçoit les réinitialisations de mot de passe de tous les autres comptes. Il doit avoir le mot de passe le plus fort (unique, long, stocké dans le gestionnaire), le MFA le plus robuste (application TOTP ou clé physique, PAS SMS), et un email de récupération secondaire qui n'est PAS le même email (un second email sur un fournisseur différent — si Gmail est compromis, l'email de récupération chez ProtonMail ou Outlook permet de reprendre le contrôle).
+- **Synchroniser n'est pas sauvegarder** : un fichier supprimé ou chiffré par un rançongiciel l'est aussi dans le cloud. Vérifier la durée de la corbeille et de l'historique des versions.
+- **Tester** : une fois par an, restaurer une photo et un document. Une sauvegarde jamais testée est une hypothèse.
+- **Chiffrer** le disque externe : s'il est volé, il contient toute votre vie administrative.
 
-L'**appareil de secours** : avoir un second appareil (un vieux téléphone, une tablette) avec l'app du gestionnaire de mots de passe et les apps d'authentification MFA configurées. En cas de perte du téléphone principal, la reprise est immédiate — pas besoin d'attendre une nouvelle SIM ou de retrouver des codes de récupération.
+**Que sauvegarder en priorité** :
+
+- les photos irremplaçables ;
+- les pièces d'identité numérisées, utiles en cas de vol des originaux ;
+- les documents administratifs et fiscaux : avis d'imposition, contrats, bulletins de salaire ;
+- l'export chiffré du gestionnaire de mots de passe ;
+- les codes de récupération MFA.
+
+## 9.2 Les accès de secours
+
+- **Codes de récupération** : sur papier, en lieu sûr.
+    - Pas uniquement dans le téléphone : c'est lui qu'on perd.
+    - Pas uniquement dans le cloud : c'est lui qui se ferme si le MFA bloque.
+- **Email maître** :
+    - mot de passe unique et long ;
+    - passkey, clé physique ou application de codes, pas le SMS ;
+    - une **adresse de récupération chez un autre fournisseur**, protégée aussi sérieusement. Une vieille adresse oubliée est une porte dérobée.
+- **Appareil de secours** : un ancien téléphone ou une tablette, encore à jour, avec le gestionnaire et l'application de codes déjà configurés. La reprise est immédiate.
+- **Comptes dormants** : Google peut supprimer un compte personnel inactif depuis 2 ans. Se connecter de temps en temps à une adresse de secours.[^q9-inact]
+
+[^q9-inact]: Google, [Règles relatives aux comptes Google inactifs](https://support.google.com/accounts/answer/12418290?hl=fr).
 
 ---
 

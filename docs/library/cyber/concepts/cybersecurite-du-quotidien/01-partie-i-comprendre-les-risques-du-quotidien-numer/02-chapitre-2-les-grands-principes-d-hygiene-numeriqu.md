@@ -9,21 +9,46 @@ up:
   - index.md
 ---
 
-L'hygiène numérique repose sur 7 principes fondateurs. Ils ne sont pas techniques. Ils sont comportementaux. Chacun est simple à comprendre, applicable immédiatement, et efficace contre la majorité des risques courants.
+L'hygiène numérique repose sur **7 principes**. Ils sont comportementaux plus que techniques, et chacun s'applique tout de suite.
 
-**Réduire la surface d'attaque** signifie avoir moins de cibles exposées. Chaque compte en ligne est une porte d'entrée potentielle. Chaque application installée est une permission accordée. Chaque appareil connecté est un maillon de la chaîne. Le réflexe : supprimer les comptes inutilisés (ce compte créé en 2018 pour tester un service et jamais réutilisé est toujours là, avec ses données, et potentiellement dans une fuite de données), désinstaller les applications qui ne servent plus, et révoquer les accès des applications tierces aux comptes principaux.
+**1. Réduire la surface d'attaque** : avoir moins de cibles exposées.
 
-**Séparer les usages** signifie ne pas mettre tous les œufs dans le même panier. Ne pas utiliser le même mot de passe pour Netflix et pour la banque. Ne pas utiliser le même email pour les inscriptions à des newsletters et pour les comptes critiques. Ne pas stocker les photos personnelles et les documents administratifs sensibles au même endroit avec les mêmes protections. La séparation est la mesure qui limite le plus l'effet domino — si un compte tombe, les autres restent debout.
+- Supprimer les comptes inutilisés : ce compte créé en 2018 pour tester un service est toujours là, avec ses données, et peut-être déjà dans une fuite.
+- Désinstaller les applications qui ne servent plus.
+- Révoquer les accès des applications tierces aux comptes principaux.
 
-**Vérifier avant d'agir** est le réflexe qui bloque la majorité des arnaques. Un lien dans un SMS ? Ne pas cliquer — aller directement sur le site officiel. Un appel de la banque ? Raccrocher — rappeler le numéro officiel. Un QR code dans un lieu public ? Vérifier l'URL affichée avant d'ouvrir. Un email qui demande une action urgente ? 10 secondes de vérification évitent des heures de galère. La précipitation est l'une des principales alliées de l'attaquant.
+**2. Séparer les usages** : ne pas mettre tous les œufs dans le même panier.
 
-**Mettre à jour** n'est pas un luxe — c'est une nécessité. Les mises à jour corrigent des vulnérabilités que les attaquants exploitent activement. Un téléphone ou un ordinateur qui n'est pas à jour est un téléphone ou un ordinateur dont les serrures sont cassées. Activer les mises à jour automatiques sur tous les appareils est le réflexe le plus simple et le plus efficace pour la sécurité technique.
+- Pas le même mot de passe pour Netflix et pour la banque.
+- Pas le même email pour les newsletters et pour les comptes critiques. Les alias (« Masquer mon adresse e-mail » d'Apple, SimpleLogin, Firefox Relay) évitent de créer dix boîtes.
+- Pas le même espace pour les photos de vacances et les documents administratifs.
+- Effet : si un compte tombe, les autres restent debout.
 
-**Sauvegarder** protège contre la perte, le vol, le ransomware, et l'erreur humaine. La question n'est pas SI vous perdrez des données, mais QUAND. Les photos irremplaçables, les documents administratifs, les codes de récupération — tout ce qui ne peut pas être recréé doit être sauvegardé sur au moins deux supports, dont un hors ligne.
+**3. Vérifier avant d'agir** : le réflexe qui bloque la plupart des arnaques.
 
-**Minimiser l'exposition** signifie ne pas partager ce qui n'a pas besoin de l'être. Ne pas publier sa localisation en temps réel. Ne pas envoyer un scan de pièce d'identité sans nécessité. Ne pas laisser un profil de réseau social entièrement public si ça n'a pas de raison professionnelle. Chaque information partagée est une pièce de puzzle — individuellement anodine, collectivement exploitable.
+- Un lien dans un SMS ? Aller directement sur le site officiel.
+- Un appel de la banque ? Raccrocher, rappeler le numéro au dos de la carte.
+- Un QR code dans la rue ? Lire l'adresse affichée avant d'ouvrir.
+- Un email urgent ? 10 secondes de vérification évitent des heures de galère.
 
-**Méfiance calme** est l'état d'esprit cible — ni paranoïa qui paralyse (refuser tout, ne rien utiliser, ne faire confiance à personne), ni naïveté qui expose (faire confiance à tout, accepter tout, ne rien vérifier). La méfiance calme, c'est un niveau de vigilance adapté au contexte : détendu pour lire un article, attentif pour cliquer sur un lien, méfiant pour donner un code reçu par SMS, et systématique pour les opérations bancaires.
+**4. Mettre à jour** : les mises à jour corrigent des failles déjà exploitées. Un appareil non mis à jour, c'est une porte dont la serrure est cassée. Les activer en automatique, partout.
+
+**5. Sauvegarder** : contre la perte, le vol, le rançongiciel et l'erreur humaine.
+
+- La question n'est pas *si* vous perdrez des données, mais *quand*.
+- Tout ce qui ne se recrée pas existe sur au moins deux supports, dont un hors ligne.
+
+**6. Minimiser l'exposition** : ne pas partager ce qui n'a pas besoin de l'être.
+
+- Pas de localisation en temps réel, pas de scan de pièce d'identité sans nécessité, pas de profil public sans raison.
+- Chaque information est une pièce de puzzle : anodine seule, exploitable avec les autres.
+
+**7. Garder une méfiance calme** : ni paranoïa qui paralyse, ni naïveté qui expose. Le niveau de vigilance s'adapte :
+
+- **détendu** pour lire un article ;
+- **attentif** pour cliquer sur un lien ;
+- **méfiant** dès qu'on demande un code ;
+- **systématique** pour toute opération bancaire.
 
 ---
 

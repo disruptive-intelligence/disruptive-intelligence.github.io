@@ -9,54 +9,67 @@ up:
   - index.md
 ---
 
-*Les outils de sécurité eux-mêmes méritent un chapitre. Le meilleur gestionnaire est celui que la personne utilisera réellement, correctement et durablement — pas celui qu'un expert recommanderait dans un monde idéal.*
+*Le meilleur gestionnaire est celui que la personne utilisera vraiment, correctement et durablement, pas celui qu'un expert recommande dans un monde idéal.*
 
 ## 28.1 Quel gestionnaire pour quel profil
 
 | Profil | Outil adapté | Pourquoi |
 |--------|--------------|----------|
-| **Débutant, usage simple** | Gestionnaire intégré (iCloud Trousseau / Google Password Manager / Microsoft Authenticator) ou Bitwarden gratuit | Déjà installé, gratuit, suffisamment robuste pour un usage standard |
+| **Débutant, usage simple** | Gestionnaire intégré (Mots de passe d'Apple, Gestionnaire de mots de passe de Google, Edge) ou Bitwarden gratuit | Déjà installé, gratuit, suffisamment robuste pour un usage standard |
 | **Famille** | Bitwarden Families ou 1Password Families | Coffre familial avec partage contrôlé, abonnement modéré |
 | **Profil avancé / souveraineté** | KeePassXC (local, open source) | Stockage local maîtrisé, pas de cloud du fournisseur, sauvegarde à organiser soi-même |
 | **Comptes très critiques** | Clé physique (YubiKey, SoloKey) + codes de récupération papier | Résistance au phishing, deuxième facteur le plus robuste pour email maître ou compte privilégié |
 
+*Microsoft Authenticator ne remplit plus les mots de passe depuis l'été 2025 : Microsoft renvoie vers le gestionnaire d'Edge.*[^q28-msauth]
+
 ## 28.2 Le mot de passe maître
 
-C'est le seul mot de passe à retenir, donc le plus important :
+Le seul à retenir, donc le plus important :
 
-- **Long** : au moins 4-5 mots, idéalement plus.
-- **Mémorisé**, pas stocké numériquement.
-- **Unique** : ne jamais le réutiliser ailleurs.
-- **Mémorable** : une phrase de passe avec ponctuation et chiffres (« café.vélo.montagne.Jupiter.2024 » est meilleur que « M0t2P@sse! »).
+- **Aléatoire** : des mots tirés au hasard, pas une phrase qui a du sens pour vous.
+- **Long** : 5 mots au hasard au minimum, 7 pour suivre le repère de la CNIL.
+- **Unique** : jamais utilisé ailleurs, jamais repris d'un exemple publié.
+- **Mémorisé**, avec une copie papier sous enveloppe fermée, en lieu sûr.
+- **Protégé par un second facteur** : un gestionnaire en ligne sans MFA repose sur un seul secret.
+
+Un mot de passe court et « compliqué » du type `M0t2P@sse!` est plus faible qu'une suite de mots aléatoires, et plus dur à retenir : les outils d'attaque connaissent ces substitutions.
 
 ## 28.3 Le débat TOTP : dans le gestionnaire ou dans une app dédiée ?
 
-Avantages du TOTP dans le gestionnaire : tout est au même endroit, le remplissage est automatique, c'est plus pratique donc plus utilisé.
-
-Inconvénient : si le gestionnaire est compromis, l'attaquant a à la fois le mot de passe ET le second facteur — le MFA perd son sens.
+- **Pour le gestionnaire** : tout est au même endroit, rempli automatiquement, donc réellement utilisé.
+- **Contre** : si le coffre est compromis, l'attaquant a les deux facteurs.
 
 **Le compromis raisonnable** :
 
-- **Comptes critiques** (email maître, banque quand TOTP applicable, gestionnaire lui-même, fournisseurs d'identité utilisés via FranceConnect, cloud principal) : application TOTP dédiée (Aegis sur Android ; 2FAS, Ente Auth ou Proton Authenticator sur iOS ; Authy ou Proton Authenticator pour un usage multiplateforme) ou clé physique.
-- **Comptes secondaires** (réseaux sociaux, sites de shopping, services secondaires) : TOTP dans le gestionnaire, c'est acceptable et meilleur que pas de MFA du tout.
-- **Banque française** : utiliser le moyen d'authentification forte proposé par l'établissement (application bancaire avec validation, Secure Key, biométrie), pas TOTP en général.
+- **Comptes critiques** (email maître, gestionnaire lui-même, cloud principal, comptes liés à FranceConnect quand c'est possible) : passkey ou clé physique ; sinon une application dédiée (Aegis sur Android ; 2FAS, Ente Auth ou Proton Authenticator sur iOS et Android).
+- **Comptes secondaires** : dans le gestionnaire, c'est très bien.
+- **Banque française** : le moyen de l'établissement (application, boîtier, biométrie).
 
 ## 28.4 Codes de récupération et clés physiques
 
-**Codes de récupération** : à chaque activation de MFA, le service génère des codes à usage unique pour récupérer l'accès en cas de perte du second facteur. Les imprimer ou les noter à la main, et les stocker hors du téléphone (un tiroir à la maison, un coffre, chez un proche de confiance, en double exemplaire). Ne JAMAIS les stocker uniquement dans le gestionnaire de mots de passe (qui devient inaccessible si le téléphone est perdu) ou uniquement dans le téléphone.
+**Codes de récupération**
 
-**Clé physique** (YubiKey, SoloKey, Titan Security Key) : pour les comptes les plus critiques, une clé physique connectée en USB ou en NFC est le second facteur le plus robuste (résistant au phishing, au clonage, au social engineering). Un usage typique : email maître + gestionnaire de mots de passe avec une clé physique principale et une clé de secours. Quand on choisit cette voie, prendre **toujours deux clés** — une à utiliser, une de secours rangée en lieu sûr. La perte d'une clé sans secours = potentielle perte d'accès.
+- Les imprimer ou les noter, en double, hors du téléphone.
+- Jamais **uniquement** dans le gestionnaire (inaccessible si on a tout perdu) ni **uniquement** dans le téléphone.
+
+**Clé physique** (YubiKey, SoloKey, Titan Security Key)
+
+- Branchée en USB ou approchée en NFC, elle ne répond qu'au **vrai site** : une page d'hameçonnage n'en tire rien.
+- Usage type : email maître + gestionnaire.
+- Toujours en acheter **deux**, les enregistrer toutes les deux, et ranger la seconde ailleurs.
 
 ## 28.5 Coffre papier minimal
 
-Tout ne doit pas être numérique. Un **coffre papier minimal**, à imprimer et à stocker dans un lieu sûr (chez soi, chez un proche, dans un coffre, chez un notaire), contient :
+Tout ne doit pas être numérique. Dans un lieu sûr (chez soi, chez un proche, dans un coffre, chez un notaire) :
 
-- Le mot de passe maître du gestionnaire (ou la phrase mnémotechnique pour le retrouver).
-- Les codes de récupération MFA des comptes critiques.
-- Les numéros d'urgence (opposition SIM, opposition bancaire, FAI).
-- Le mot de sécurité familial (cf. Ch.20).
-- Le contact d'une personne de confiance qui sait où trouver l'essentiel.
+- le mot de passe maître du gestionnaire ;
+- les codes de récupération des comptes critiques ;
+- les numéros d'urgence (SIM, banque, fournisseur d'accès) ;
+- le mot de sécurité familial (cf. Ch.20) ;
+- le contact d'une personne de confiance.
 
-L'Annexe J fournit un modèle de fiche d'urgence à imprimer.
+**Précaution** : ne pas écrire à côté à quoi servent les codes. Une enveloppe fermée et datée permet de voir si elle a été ouverte. L'Annexe J fournit un modèle de fiche.
+
+[^q28-msauth]: Microsoft, [View or edit your passwords in Microsoft Password Manager](https://support.microsoft.com/en-us/accounts-billing/manage/view-or-edit-your-passwords-in-microsoft-password-manager), page qui remplace l'ancienne aide d'Authenticator.
 
 ---

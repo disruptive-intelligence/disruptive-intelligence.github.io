@@ -9,78 +9,104 @@ up:
   - index.md
 ---
 
-*Le dernier chapitre transforme tout ce qui a été appris en un plan d'action concret et personnalisé — y compris la question rarement traitée mais essentielle de la transmission numérique.*
+*Transformer tout ce qui précède en un plan concret, y compris la question rarement traitée de la transmission.*
 
 ## 45.1 L'inventaire personnel
 
-L'**inventaire des comptes critiques** : les 5-10 comptes dont la compromission serait la plus grave — email maître, banque, gestionnaire de mots de passe, cloud principal, messagerie principale, et les fournisseurs d'identité utilisés via FranceConnect (Ameli, impots, La Poste, France Identité). Ce sont ceux qui doivent avoir les mots de passe les plus forts et le MFA le plus robuste.
-
-L'**inventaire des appareils** : téléphone principal, ordinateur, éventuel second appareil — chacun doit être verrouillé, chiffré, à jour, avec la localisation à distance activée.
-
-Le **plan de sauvegarde** : quelles données, sur quels supports, à quelle fréquence → les photos sur iCloud/Google Photos + un disque externe tous les 3 mois, les codes de récupération MFA imprimés dans un lieu sûr, la sauvegarde du gestionnaire de mots de passe.
-
-Le **plan de réaction** : que faire si le téléphone disparaît ? (bloquer SIM → localiser/effacer → email maître → sessions → banque), si un compte est compromis ? (mot de passe → email maître → MFA → sessions → paramètres → comptes liés), si un prélèvement frauduleux apparaît ? (opposition → plainte → contestation bancaire → documentation).
+- **Comptes critiques** (5 à 10) : email maître, banque, gestionnaire, cloud, messagerie principale, comptes utilisables par FranceConnect. Les mots de passe les plus forts et le meilleur MFA vont là.
+- **Appareils** : verrouillés, chiffrés, à jour, localisables.
+- **Sauvegarde** : quoi, où, à quelle fréquence.
+    - Photos : cloud + disque externe tous les 3 mois.
+    - Codes de récupération : papier.
+    - Gestionnaire : export chiffré.
+- **Réactions prêtes** :
+    - téléphone disparu : verrouiller → SIM → banque → email → sessions ;
+    - compte compromis : mot de passe → email maître → sessions → MFA → réglages → comptes liés ;
+    - paiement frauduleux : opposition → contestation → plainte.
 
 ## 45.2 Les 10 habitudes qui couvrent 80 % du risque
 
-(1) gestionnaire de mots de passe avec un mot de passe unique par compte, (2) authentification forte sur les comptes critiques — application TOTP ou clé physique pour l'email, le cloud, le gestionnaire, et les fournisseurs d'identité utilisés via FranceConnect (Ameli, impots, La Poste) ; pour la banque, utiliser le moyen d'authentification forte proposé par l'établissement (application bancaire, Secure Key, validation biométrique) plutôt que le SMS quand une alternative existe, (3) mises à jour automatiques sur tous les appareils, (4) verrouillage systématique (téléphone code 6+, ordinateur), (5) sauvegardes régulières (cloud + disque externe tous les 3 mois), (6) vérifier avant de cliquer (lien, QR code, appel — 10 secondes de vérification suffisent), (7) localisation à distance configurée (Find My / Find My Device), (8) nettoyer les images avant partage (flouter, recadrer, supprimer les EXIF), (9) raccrocher et rappeler pour tout appel suspect, (10) codes de récupération MFA stockés hors du téléphone.
+*« 80 % » est un ordre de grandeur, pas une statistique : ces dix gestes répondent aux menaces les plus fréquentes du Ch.1.*
 
-Le **mot de sécurité familial** : convenir avec ses proches (parents, conjoint, enfants) d'un mot ou d'une phrase à demander dans toute situation d'urgence où l'identité doit être confirmée — protection contre le deepfake vocal. Ce mot ne doit jamais figurer en ligne, dans un message, ou dans une publication — il vit uniquement dans la mémoire des membres de la famille.
+1. Un mot de passe unique par compte, dans un gestionnaire.
+2. Passkey, clé physique ou application de codes sur les comptes critiques ; validation dans l'application pour la banque.
+3. Mises à jour automatiques partout.
+4. Verrouillage systématique du téléphone et de l'ordinateur.
+5. Sauvegardes régulières, dont une hors ligne.
+6. Vérifier avant de cliquer, scanner ou valider.
+7. Localisation et protection contre le vol activées.
+8. Nettoyer les images et documents avant de partager.
+9. Raccrocher et rappeler.
+10. Codes de récupération hors du téléphone.
+
+**Le mot de sécurité familial** complète la liste. Il ne figure dans aucun message ni aucune publication, il se choisit de vive voix, et il se change s'il a été entendu.
 
 ## 45.3 Préparer l'héritage numérique
 
-*La question rarement abordée : que devient votre vie numérique si vous ne pouvez plus y accéder — accident, maladie, décès ?*
+*Que devient votre vie numérique en cas d'accident, de maladie ou de décès ?*
 
-Sans préparation : les proches se retrouvent à devoir prouver leur lien à des fournisseurs étrangers, parfois sans succès. Les photos de famille restent verrouillées dans iCloud, les comptes en ligne continuent d'exister sans personne pour les fermer, les abonnements continuent de prélever, et les messages sur les réseaux sociaux restent en suspens.
+**Sans préparation** : photos de famille verrouillées, abonnements qui continuent, comptes que personne ne peut fermer, et des proches obligés de prouver leur lien à des entreprises étrangères.
 
-**Les outils des plateformes** : la plupart des géants du numérique ont mis en place des mécanismes — encore mal connus — pour préparer la transmission.
+**Les outils des plateformes** :
 
-- **Apple** : « Contact légataire » (Réglages > [votre nom] > Connexion et sécurité > Contact légataire) — désigne une personne qui pourra accéder à vos données iCloud après votre décès en présentant un certificat de décès.
-- **Google** : « Gestionnaire de compte inactif » (myaccount.google.com/inactive) — définit ce qui doit se passer si le compte n'est pas utilisé pendant X mois (transmission de certaines données à des contacts désignés, suppression).
-- **Facebook/Meta** : « Contact légataire » qui peut transformer le profil en compte de commémoration ou demander la suppression.
-- **Microsoft** : pas d'équivalent direct, mais procédure de demande pour les ayants droit.
+- **Apple — Contact légataire** : Réglages > [votre nom] > Connexion et sécurité. La personne aura besoin de la **clé d'accès** générée ce jour-là **et** d'un acte de décès : l'imprimer et la lui remettre.[^q45-apple]
+- **Google — Gestionnaire de compte inactif** : ce qui se passe après une période d'inactivité que vous choisissez (contacts prévenus, données transmises, suppression).
+- **Facebook — Contact légataire** : compte de commémoration ou suppression.
+- **Microsoft** : pas d'équivalent simple ; démarche à faire par les ayants droit.
+- **Gestionnaire de mots de passe** : plusieurs proposent un **accès d'urgence**, accordé à un proche après un délai si vous ne vous y opposez pas.
 
-**Le coffre papier minimal** : un document — chez un notaire, dans un coffre, ou chez un proche de confiance — contenant le strict nécessaire pour qu'une personne de confiance puisse intervenir en cas d'incapacité ou de décès. Quoi y mettre : la liste des comptes essentiels (email, banque, gestionnaire de mots de passe — pas les mots de passe en clair, juste l'inventaire), les contacts utiles (employeur, banque, mutuelle, opérateurs), et le mot de passe maître du gestionnaire — soit dans le même document, soit dans une enveloppe scellée à part. Cette information doit être traitée avec autant de soin qu'un testament — c'est de fait un testament numérique.
+**Le coffre papier** (notaire, coffre, proche de confiance) :
 
-**Le testament numérique** : la loi française reconnaît le droit de définir des directives concernant la conservation, l'effacement, et la communication des données après le décès (article 85 de la loi Informatique et Libertés modifiée). Ces directives peuvent être inscrites auprès d'un tiers de confiance certifié, ou plus simplement dans un testament classique chez un notaire.
+- la **liste** des comptes essentiels, sans les mots de passe ;
+- les contacts utiles : employeur, banque, mutuelle, opérateur ;
+- le mot de passe maître et les codes de secours, dans une **enveloppe scellée à part** ;
+- le code du téléphone, souvent la première chose dont les proches ont besoin.
 
-**Le geste minimum**, même sans formaliser : informer une personne de confiance qu'il existe un gestionnaire de mots de passe, où les codes de récupération sont stockés, et qui contacter en cas d'urgence. Cette conversation de 5 minutes peut épargner des semaines de difficultés à vos proches.
+**Ce que prévoit la loi** : l'article 85 de la loi Informatique et Libertés permet de laisser des **directives** sur la conservation, l'effacement et la communication de ses données après le décès, soit auprès de chaque service, soit de façon générale. En pratique, les consigner chez un notaire est le plus simple. Sans directives, les héritiers gardent certains droits, dont celui de faire fermer les comptes.[^q45-cnil]
+
+**Le geste minimum** : dire à une personne de confiance qu'un gestionnaire existe, où sont les codes et qui prévenir. Cinq minutes qui épargnent des semaines.
 
 ## 45.4 Maintenir : la cybersécurité comme habitude, pas comme projet
 
-La sécurité n'est pas un projet qui se termine. Les comptes évoluent, les outils changent, les menaces se transforment. Le réflexe d'entretien : une **revue annuelle** (15 minutes en début d'année — état des comptes critiques, mises à jour, sauvegarde fonctionne, codes de récupération à jour, contacts de récupération encore valides), et une **revue trimestrielle légère** (sessions actives sur les comptes principaux, partages cloud, abonnements actifs).
-
-Le piège inverse : la sur-paranoïa qui paralyse. Si la cybersécurité personnelle devient une charge mentale qui empêche d'utiliser le numérique sereinement, c'est qu'elle est mal calibrée. Le but : un cadre qui rend le numérique plus serein, pas plus stressant.
+- **Chaque trimestre (5 minutes)** : sessions actives, appareils liés, abonnements, disque de sauvegarde branché puis débranché.
+- **Chaque année (15 minutes)** : comptes critiques, contacts de récupération, codes imprimés, restauration d'un fichier, contact légataire, partages cloud.
+- **Après un événement** : séparation, déménagement, changement d'opérateur ou d'employeur, fuite de données.
+- **Le piège inverse** : la paranoïa. Si votre sécurité vous empêche de vivre, elle est mal réglée. Le but est un numérique plus serein, pas plus stressant.
 
 > **🔵 Lina — Épilogue :** 6 mois après le début du cours. Gestionnaire de mots de passe (Bitwarden), authentification forte sur les 8 comptes critiques (TOTP pour email/cloud/gestionnaire/FranceConnect/Ameli/impôts/messagerie ; validation par l'app bancaire pour la banque), iPhone et MacBook chiffrés et à jour, Find My activé, codes de récupération imprimés chez ses parents, sauvegarde trimestrielle sur disque externe, profil Instagram en privé, partages Google Drive nominatifs, mot de sécurité familial convenu avec sa mère, et contact légataire Apple désigné. Elle n'est pas devenue paranoïaque — elle a construit des habitudes. Le jour où elle reçoit un faux appel de sa banque, elle raccroche, rappelle le vrai numéro, et signale la tentative. 30 secondes. Zéro dégât. La méthode a remplacé la vigilance vague — et c'est ce qui change tout.
+
+[^q45-apple]: Apple, [Ajouter un contact légataire](https://support.apple.com/fr-fr/102631).
+[^q45-cnil]: CNIL, [Mort numérique : quels sont vos droits ? Quels sont les droits des héritiers ?](https://www.cnil.fr/fr/mort-numerique-effacement-informations-personne-decedee).
 
 ---
 
 > ### 🟦 Réflexes — Fin de Partie VIII
 >
 > **À configurer** :
-> - Plan de réaction écrit : numéros opposition SIM/banque, ordre des actions
+> - Plan de réaction écrit : numéros opposition SIM/banque, ordre des actions, IMEI
 > - Contact légataire Apple / Gestionnaire de compte inactif Google
 > - Coffre papier minimal chez un proche de confiance ou notaire
 > - Revue annuelle planifiée (date dans l'agenda)
 >
 > **À éviter** :
-> - Réinitialisation de téléphone/PC sans déconnecter d'abord les comptes Apple/Google
-> - Vente d'appareil avec un formatage rapide (pas suffisant)
-> - SAV qui demande votre mot de passe sans changement temporaire
-> - Réinstallation depuis une sauvegarde d'un appareil qu'on suspecte compromis
+> - Réinitialiser un téléphone sans l'avoir retiré de son compte Apple/Google avant de le vendre
+> - Retirer de son compte un téléphone **volé**
+> - Vendre un appareil après un simple formatage rapide
+> - Confier son vrai mot de passe à un SAV
+> - Restaurer la sauvegarde d'un appareil suspecté compromis
+> - Payer pour « récupérer » de l'argent ou un compte perdu
 >
 > **À vérifier** :
-> - Find My / Find My Device toujours actif et fonctionnel
+> - Localisation à distance toujours active et fonctionnelle
 > - Sessions actives sur les comptes critiques (trimestriel)
 > - Partages cloud actifs (semestriel)
 > - Vous savez où sont vos codes de récupération MFA
 > - Une personne de confiance sait où trouver l'essentiel en cas d'urgence
 >
 > **Si quelque chose arrive** :
-> - Compte compromis → MdP du compte → email maître → MFA → sessions → comptes liés
-> - Téléphone perdu/volé → SIM → Find My → email → sessions → banque → plainte
-> - Fraude bancaire → opposition immédiate → contestation 13 mois max → THESEE → médiateur si refus
-> - Doute sur compromission → 17Cyber + Cybermalveillance.gouv.fr
+> - Compte compromis → mot de passe → email maître → sessions → MFA → réglages → comptes liés
+> - Téléphone perdu/volé → verrouiller à distance → SIM → banque → email → sessions → plainte
+> - Fraude bancaire → opposition immédiate → contestation écrite → plainte → médiateur si refus
+> - Doute → 17Cyber
 
 ---

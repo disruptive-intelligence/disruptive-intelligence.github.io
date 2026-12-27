@@ -9,36 +9,36 @@ up:
   - index.md
 ---
 
-*Les données de santé sont une catégorie particulièrement sensible — elles touchent à l'intime, peuvent affecter l'assurabilité, et l'usurpation médicale (utilisation des droits Sécu de quelqu'un d'autre) est un délit en croissance.*
+*Les données de santé touchent à l'intime, intéressent les escrocs et ne se changent pas comme un mot de passe.*
 
-Les **comptes santé numériques** :
+## 33.1 Les comptes concernés
 
-**Doctolib / Maiia / Qare / autres** : prises de rendez-vous, téléconsultations, accès parfois aux comptes-rendus. Données stockées : motifs de consultation, historique de rendez-vous, parfois ordonnances et résultats. Sécurisation : mot de passe unique, MFA si proposé, vigilance phishing (« votre rendez-vous est confirmé, accédez à votre dossier »).
+- **Doctolib, Maiia, Qare…** : rendez-vous, motifs, téléconsultations, parfois ordonnances. Mot de passe unique, double authentification.
+- **Mon espace santé** : ordonnances, comptes rendus, résultats, vaccins.
+    - Accès par identifiants propres ou par FranceConnect.
+    - On peut **masquer un document**, bloquer un professionnel et consulter l'**historique des accès**.
+- **Mutuelle** : remboursements et contrats, donc santé et argent réunis.
+- **Applications de bien-être** : Apple Santé, Samsung Health, Fitbit, Garmin, Withings, MyFitnessPal, Strava, Clue, Flo.
+    - Ces entreprises ne sont pas tenues au secret médical. Selon leurs réglages, elles partagent beaucoup.
 
-**Mon espace santé** (dossier médical national, lancé en 2022) : carnet de santé numérique, ordonnances, comptes-rendus d'hospitalisation, résultats d'analyses. Accès via FranceConnect — donc la sécurité de Mon espace santé dépend de la sécurité du compte pivot FranceConnect (cf. Ch.32). À sécuriser comme un compte critique.
+## 33.2 Les risques
 
-**Espaces des mutuelles** : remboursements complémentaires, contrats, déclarations. Données financières + données de santé combinées.
+- **L'usurpation médicale** : quelqu'un se soigne ou obtient des médicaments avec vos droits.
+    - Vous découvrez des actes inconnus dans vos remboursements, et votre dossier contient de faux antécédents.
+- **La fuite chez un hôpital, un laboratoire ou un prestataire** : vous n'y pouvez rien, mais attendez-vous à des messages très ciblés ensuite (cf. Ch.31.3).
+- **L'envoi par messagerie** : une analyse par WhatsApp, une ordonnance par SMS, un compte rendu par email sortent du circuit de santé et restent dans dix téléphones.
+- **Les questions à une IA** : décrire ses symptômes avec son nom et ses résultats, c'est confier un dossier médical à un tiers (cf. Ch.27).
+- **Les applications sensibles** (cycle menstruel, santé mentale) : dans certains pays, ces données peuvent avoir des conséquences judiciaires. Préférer celles qui stockent **sur l'appareil**.
 
-**Apps de santé connectée** : Apple Santé, Samsung Health, Fitbit, Garmin, Withings, MyFitnessPal, Strava (course/vélo), Clue / Flo (cycles menstruels), Ouvre les données nutritionnelles ou médicales à des tiers selon les paramétrages — ces apps collectent des volumes considérables de données comportementales et physiologiques, parfois revendues à des courtiers de données.
+## 33.3 Les bonnes pratiques
 
-Les **risques spécifiques** :
-
-L'**usurpation médicale** : un attaquant utilise les droits Sécu de la victime pour se faire soigner ou obtenir des médicaments (notamment des médicaments détournés à la revente — opiacés, anxiolytiques). La victime découvre des consultations, ordonnances ou actes qu'elle n'a pas effectués sur son relevé Ameli. C'est aussi un risque d'antécédents médicaux faussés dans son dossier.
-
-La **fuite de données médicales** : les hôpitaux et établissements de santé ont été ciblés massivement par des ransomwares en 2023-2026. Quand ces incidents touchent des serveurs contenant des dossiers patients, les données peuvent fuiter sur internet. Le particulier n'y peut pas grand-chose côté prévention, mais doit être attentif aux notifications de fuite et aux phishings ciblés qui s'ensuivent.
-
-Les **photos d'analyses, ordonnances, comptes-rendus envoyées par messagerie** : un classique. Une analyse de sang envoyée à un proche par WhatsApp, une ordonnance photographiée et envoyée par SMS pour le pharmacien, un compte-rendu d'imagerie envoyé par email — ce sont des données sensibles qui sortent du circuit santé sécurisé. Le réflexe : utiliser Mon espace santé (qui permet le partage entre professionnels et patient), Doctolib (messagerie sécurisée avec le médecin), ou un canal chiffré (Signal) si nécessaire.
-
-Les **applis grand public** posent une question de **politique de données** : qui est l'éditeur, où sont stockées les données (Europe ou hors Europe), avec qui sont-elles partagées, sont-elles utilisées pour de la publicité ciblée ? Pour une appli de cycles menstruels par exemple, la sensibilité est très forte — dans certains pays, ces données peuvent avoir des conséquences juridiques. Préférer les apps avec stockage local (qui ne transmettent rien aux serveurs de l'éditeur) ou les éditeurs européens soumis au RGPD avec une politique claire.
-
-Les **bonnes pratiques** :
-
-- Mot de passe unique sur chaque compte santé, MFA quand proposé.
-- Pour Mon espace santé : sécuriser le compte du fournisseur d'identité utilisé pour s'y connecter via FranceConnect (Ameli en priorité, ou France Identité — cf. Ch.32).
-- Ne pas envoyer d'analyses ou ordonnances par messagerie non chiffrée — utiliser Mon espace santé ou Doctolib pour les échanges patient-médecin.
-- Vérifier périodiquement les remboursements Ameli pour détecter une éventuelle usurpation.
-- Pour les applis de santé grand public : choisir avec attention, lire la politique de données, désactiver la synchronisation avec les réseaux sociaux, et ne pas accorder le partage au-delà du nécessaire.
-- Conserver les codes de Mon espace santé hors du téléphone (comme tout code de récupération MFA).
+- [ ] Mot de passe unique et double authentification sur chaque compte de santé.
+- [ ] Compte utilisé pour FranceConnect sécurisé (cf. Ch.32).
+- [ ] Échanges avec le médecin par la messagerie de Mon espace santé ou de Doctolib ; à défaut, Signal.
+- [ ] Contrôle des remboursements Ameli tous les trois mois.
+- [ ] Historique des accès de Mon espace santé consulté une fois par an.
+- [ ] Applications de santé : politique de données lue, partage social coupé.
+- [ ] Codes de récupération rangés hors du téléphone.
 
 ---
 
