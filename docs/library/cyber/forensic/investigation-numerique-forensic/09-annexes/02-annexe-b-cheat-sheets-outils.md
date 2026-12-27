@@ -32,7 +32,10 @@ DumpIt.exe /OUTPUT /path/memory.dmp
 # WinPmem (Windows)
 winpmem_mini_x64.exe /path/memory.raw
 
-# LiME (Linux)
+# AVML (Linux, sans module à compiler)
+./avml /path/memory.lime
+
+# LiME (Linux, module compilé pour ce noyau)
 insmod lime.ko "path=/path/memory.lime format=lime"
 ```
 
@@ -46,12 +49,13 @@ vol -f memory.raw windows.netscan
 vol -f memory.raw windows.cmdline
 
 # Investigation injection
-vol -f memory.raw windows.malfind
+vol -f memory.raw windows.malware.malfind
+vol -f memory.raw windows.malware.hollowprocesses
 vol -f memory.raw windows.dlllist --pid 7284
 
 # Credentials
-vol -f memory.raw windows.hashdump
-vol -f memory.raw windows.lsadump
+vol -f memory.raw windows.registry.hashdump
+vol -f memory.raw windows.registry.lsadump
 
 # Extraction
 vol -f memory.raw -o output/ windows.pslist --pid 7284 --dump
@@ -137,6 +141,7 @@ zeek -r capture.pcap local
 
 ```bash
 # Double hash (Linux)
+# Hash du fichier image lui-même. L'empreinte du DISQUE, stockée dans l'E01, se vérifie avec ewfverify
 md5sum image.E01 && sha256sum image.E01
 
 # Hash récursif (hashdeep)

@@ -15,13 +15,26 @@ Toute investigation forensic suit un processus structuré en cinq phases séquen
 
 **Phase 1 — Identification :** définir le périmètre de l'investigation, les systèmes concernés, les données volatiles (à acquérir en priorité), et les questions investigatives auxquelles l'investigation doit répondre. Output : liste des cibles, ordre d'acquisition, questions investigatives formulées. Piège principal : périmètre trop large (on se noie dans les données) ou trop étroit (on rate l'essentiel).
 
-**Phase 2 — Préservation :** protéger les preuves contre toute altération. Ne pas éteindre une machine allumée (on perdrait la RAM). Ne pas allumer une machine éteinte (le boot modifie le disque). Isoler la machine du réseau (pour éviter que l'attaquant efface ses traces ou que des processus légitimes écrasent des preuves). Documenter l'état initial (photos de l'écran, des connexions, des équipements). Piège principal : modifier involontairement la preuve par une action bien intentionnée mais mal exécutée.
+**Phase 2 — Préservation :** protéger les preuves contre toute altération. Ne pas éteindre une machine allumée (on perdrait la RAM). Ne pas allumer une machine éteinte (le boot modifie le disque). Isoler la machine du réseau, mais **après la capture de la mémoire** quand la situation le permet (voir 6.4) : l'isolement évite que l'attaquant efface ses traces. Documenter l'état initial (photos de l'écran, des connexions, des équipements). Piège principal : modifier involontairement la preuve par une action bien intentionnée mais mal exécutée.
 
-**Phase 3 — Acquisition :** copier les données de manière forensiquement valide. Image bit-à-bit du disque avec write blocker, dump de la mémoire vive, export des logs, capture réseau. Hash d'intégrité (MD5 + SHA-256) calculé sur le support source et sur l'image acquise — si les hash correspondent, l'intégrité est prouvée. Piège principal : oublier le write blocker, rater le dump RAM, ne pas hasher immédiatement. Détaillé en Partie II.
+> **Exception à « ne pas éteindre ».** Si un rançongiciel chiffre ou si un programme efface sous vos yeux, chaque minute détruit plus de preuves que la perte de la RAM. Ordre de préférence : isoler et suspendre le processus par l'EDR ; suspendre la machine virtuelle ; mettre en veille prolongée un poste ; et en dernier recours couper l'alimentation. Noter l'heure et la raison.
+
+**Phase 3 — Acquisition :** copier les données de manière forensiquement valide. Image bit-à-bit du disque avec write blocker, dump de la mémoire vive, export des logs, capture réseau. Hash d'intégrité (MD5 + SHA-256) calculé sur le support source et sur l'image acquise — si les hash correspondent, la copie est fidèle. Cela ne prouve pas que le support n'a pas été modifié **avant** l'acquisition. Piège principal : oublier le write blocker, rater le dump RAM, ne pas hasher immédiatement. Détaillé en Partie II.
 
 **Phase 4 — Analyse :** extraire les artefacts pertinents, construire une timeline chronologique, formuler des hypothèses, et les tester contre les évidences. C'est le cœur intellectuel du forensic. Piège principal : biais de confirmation, tunnel vision. Détaillé en Parties III et IV.
 
 **Phase 5 — Présentation :** produire le rapport forensic et, le cas échéant, témoigner devant un tribunal ou une direction générale. Le rapport doit être compréhensible par un non-technicien tout en étant techniquement inattaquable. La distinction fait/déduction/hypothèse doit être explicite à chaque étape. Piège principal : rapport trop technique ou conclusions dépassant les constatations. Détaillé au Ch.26.
+
+```mermaid
+flowchart LR
+    A["Machine allumée<br/>et suspecte"] --> B{"Destruction<br/>en cours ?"}
+    B -- "oui" --> C["Isoler ou suspendre<br/>tout de suite"]
+    B -- "non" --> D["Mémoire, triage,<br/>puis isolement"]
+    C --> E["Disque<br/>et journaux"]
+    D --> E
+```
+
+
 
 ## 3.2 Scoping strategy : définir le périmètre d'enquête
 
@@ -53,7 +66,18 @@ La documentation est un livrable continu, pas un exercice de fin d'investigation
 
 ## 3.5 Les 10 erreurs fatales
 
-Ces erreurs invalident une preuve ou égarent une investigation : (1) éteindre une machine allumée avant le dump RAM, (2) allumer une machine éteinte sans write blocker, (3) oublier de hasher avant ET après l'acquisition, (4) travailler sur l'original au lieu de la copie, (5) ne pas documenter ses actions en temps réel, (6) ignorer les fuseaux horaires lors de la corrélation de timestamps, (7) se fixer sur la première hypothèse sans en tester d'autres, (8) ignorer les sources de preuves volatiles (connexions réseau, processus en mémoire), (9) sous-estimer l'anti-forensics (l'attaquant a pu falsifier des timestamps, supprimer des logs, ou déposer de fausses preuves), et (10) produire un rapport dont les conclusions dépassent les constatations.
+Ces erreurs invalident une preuve ou égarent une investigation :
+
+1. Éteindre une machine allumée avant le dump RAM, sans raison écrite.
+2. Démarrer une machine éteinte, ou brancher son disque sans write blocker.
+3. Oublier de hasher à l'acquisition et de revérifier avant l'analyse.
+4. Travailler sur l'original au lieu de la copie.
+5. Ne pas documenter ses actions en temps réel.
+6. Ignorer les fuseaux horaires et le décalage d'horloge des machines.
+7. Se fixer sur la première hypothèse sans en tester d'autres.
+8. Ignorer les sources volatiles, dont les journaux cloud qui expirent tout seuls.
+9. Sous-estimer l'anti-forensics : dates modifiées, journaux effacés, fausses preuves.
+10. Écrire des conclusions qui dépassent les constatations.
 
 ## 3.6 Fil rouge — MUSIC BOX : le scoping
 

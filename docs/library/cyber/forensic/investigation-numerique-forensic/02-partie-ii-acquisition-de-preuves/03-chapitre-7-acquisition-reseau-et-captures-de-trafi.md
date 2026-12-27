@@ -15,7 +15,18 @@ La capture de trafic réseau en temps réel n'est possible que si l'infrastructu
 
 Si une capture live est possible, **tcpdump** est l'outil en ligne de commande de référence : `tcpdump -i eth0 -w capture.pcap -c 1000000` capture un million de paquets sur l'interface eth0. **Wireshark** offre une interface graphique pour la capture et l'analyse. **Zeek** (ex-Bro) ne capture pas les paquets bruts mais produit des logs structurés (connexions, requêtes DNS, requêtes HTTP, certificats TLS) beaucoup plus faciles à analyser à grande échelle.
 
-Les captures doivent être filtrées par pertinence : capturer tout le trafic d'un réseau de 10 Gbit/s produit des téraoctets de données en quelques heures — inutilisable. Les filtres utiles : par IP suspecte (connue C2), par port (443 sortant vers des destinations inhabituelles), par machine source (la machine compromise), ou par protocole (DNS pour le tunneling, HTTP/HTTPS pour le C2).
+Capturer tout le trafic d'un lien à 10 Gbit/s produit plusieurs téraoctets par heure. On filtre donc : par IP suspecte, par machine source, par port, ou par protocole. On peut aussi ne garder que les premiers octets de chaque paquet : les en-têtes suffisent souvent.
+
+**Ce que le chiffrement laisse voir en 2026 :**
+
+| Technique | Ce que l'enquêteur perd | Ce qui reste |
+|---|---|---|
+| **TLS 1.3** | Le certificat du serveur | Nom demandé (SNI), empreinte JA4, volumes, horaires |
+| **ECH** | Le nom demandé (SNI) | IP, volumes, rythme, DNS interne |
+| **DoH / DoT** | Les requêtes DNS | L'usage d'un résolveur externe, à bloquer ou à journaliser |
+| **QUIC / HTTP 3** | L'inspection par beaucoup de proxys | Flux UDP 443 |
+
+La conclusion pratique : la source qui relie un **processus** à une **connexion** est sur le poste (EDR, Sysmon), pas sur le réseau.
 
 ## 7.2 Logs réseau existants
 
@@ -29,6 +40,6 @@ Les **NetFlow** (métadonnées de flux réseau sans le contenu des paquets : sou
 >
 > NovaPharma n'a pas de NDR ni de capture PCAP historique. Les sources réseau disponibles sont le proxy Squid (6 mois de rétention), le pare-feu Palo Alto (12 mois), le DNS Infoblox (3 mois), et le VPN Fortinet (12 mois). Claire demande à l'IT d'exporter immédiatement ces logs vers le stockage forensic — avant que la rotation ne les efface.
 >
-> Premier résultat du proxy : le poste WKS-RD-047 a des connexions HTTPS régulières vers `103.xx.xx.xx:443` toutes les 30 minutes (pattern de beaconing) depuis 60 jours. Le user-agent est `Mozilla/5.0 NovaPharma` — l'attaquant a personnalisé le user-agent de son RAT.
+> Premier résultat du proxy : le poste WKS-RD-047 a des connexions HTTPS régulières vers `103.xx.xx.xx:443` toutes les 30 minutes (pattern de beaconing) depuis 60 jours. Le user-agent est `Mozilla/5.0 NovaPharma` — l'attaquant a personnalisé celui de son RAT. Cette information n'existe que parce que le proxy déchiffre le TLS : sans inspection, le journal n'aurait montré que l'IP, le port et les volumes.
 
 ---

@@ -33,11 +33,19 @@ Chaque conclusion forensic doit être accompagnée d'un niveau de confiance expl
 
 **Fait vérifié :** observable directement dans les données, reproductible. « Le fichier `rclone.exe` a été exécuté sur WKS-RD-047 le 2 mars 2026 à 14h32 UTC » (constaté dans le Prefetch ET l'Amcache ET les Event Logs — triple confirmation).
 
-**Déduction logique :** conclusion tirée par raisonnement à partir de faits vérifiés. « L'exfiltration a été réalisée via rclone, car le SRUM montre que `rclone.exe` a transféré 180 Go de données réseau entre le 2 et le 7 mars, et les logs proxy confirment des flux HTTPS vers des endpoints S3 AWS depuis cette machine pendant la même période. » (déduction forte, basée sur la convergence de 3 sources indépendantes).
+**Déduction logique :** conclusion tirée par raisonnement à partir de faits vérifiés. « L'exfiltration a été réalisée via rclone, car le SRUM montre que `rclone.exe` a envoyé 183 Go sur le réseau entre le 22 février et le 5 mars, et les logs proxy confirment des flux HTTPS vers des endpoints S3 AWS depuis cette machine pendant la même période. » (déduction forte, basée sur la convergence de 3 sources indépendantes).
 
 **Hypothèse plausible :** interprétation cohérente mais non confirmée de manière certaine. « L'attaquant est probablement d'origine russophone, car les metadata du document Word piégé contiennent un auteur avec un nom cyrillique et le RAT utilise un C2 dans un ASN associé à un hébergeur d'Asie du Sud-Est couramment utilisé par des groupes russophones » (indices convergents mais non conclusifs — l'attaquant pourrait avoir falsifié ces éléments).
 
 **Inconnue :** ce que l'investigation n'a pas pu déterminer. « L'identité réelle de l'attaquant n'a pas pu être établie dans le cadre de cette investigation. » Documenter les inconnues est aussi important que documenter les conclusions.
+
+**Dire à quel point les constatations départagent les hypothèses.** La norme ISO 21043-4 (2025) et les laboratoires de police scientifique recommandent de raisonner en **rapport de vraisemblance** : non pas « l'hypothèse est probable à 90 % », mais « ces traces sont beaucoup plus attendues si H1 est vraie que si H2 est vraie ». C'est ce que l'expert peut défendre ; la probabilité que la personne soit coupable appartient au juge.
+
+| Constatation | Si H1 (compte volé) | Si H2 (titulaire malveillant) | Ce qu'elle apporte |
+|---|---|---|---|
+| Connexion à 3 h du matin | Attendue | Possible | Faible |
+| Session ouverte depuis un poste où tourne un RAT | Attendue | Surprenante | Forte |
+| Titulaire en avion, sans connexion | Attendue | Presque impossible | Très forte |
 
 ## 11.5 Corrélation vs causalité
 
@@ -53,6 +61,6 @@ Deux événements proches dans le temps ne sont pas nécessairement liés. Un re
 > **H2 :** Compromission d'un accès VPN/RDP exposé sur Internet. Indices : vérifier les logs VPN pour des connexions anormales.
 > **H3 :** Insider — le Dr. Mallet ou un collègue a intentionnellement installé le RAT. Indices : vérifier le comportement de l'utilisateur, les accès physiques, et les motivations.
 >
-> L'investigation des emails (export PST de la boîte du Dr. Mallet) révèle un email de spearphishing reçu le 6 janvier 2026 (J-60), prétendant provenir d'un partenaire de recherche (`novapharma-partners.com` — domaine imitant le domaine légitime `novapharma-partner.com`). Le document Word joint contient une macro VBA obfusquée (confirmé par olevba). **H1 est confirmée. H2 et H3 ne sont pas soutenues par les données** (pas de connexion VPN anormale, pas d'accès physique suspect). Mais H3 n'est pas formellement exclue — elle est documentée comme « non soutenue en l'état ».
+> L'investigation des emails (export PST de la boîte du Dr. Mallet) révèle un email de spearphishing reçu le 5 janvier 2026 (J-60), prétendant provenir d'un partenaire de recherche (`novapharma-partners.com` — domaine imitant le domaine légitime `novapharma-partner.com`). Le document Word joint contient une macro VBA obfusquée (confirmé par olevba). Le premier lancement de `certutil.exe` suit l'ouverture de la pièce jointe de 40 secondes. **H1 est fortement soutenue. H2 et H3 ne le sont pas** (pas de connexion VPN anormale, pas d'accès physique suspect). H3 n'est pas formellement exclue : elle est documentée comme « non soutenue en l'état ».
 
 ---

@@ -21,7 +21,10 @@ La particularité du numérique est la volatilité : contrairement à une emprei
 
 Le forensic s'inscrit dans un écosystème plus large de cybersécurité, et les confusions de posture entre disciplines sont fréquentes et dommageables.
 
-Le **digital forensics** cherche à comprendre ce qui s'est passé et à produire des preuves exploitables. Son tempo est long (jours à semaines), sa contrainte clé est l'intégrité des preuves et la rigueur méthodologique. L'**incident response** cherche à contenir l'attaque, éradiquer la menace, et restaurer le service. Son tempo est court (heures à jours), sa contrainte clé est la rapidité et la continuité d'activité. Le **pentest / red team** cherche à trouver les vulnérabilités avant les attaquants. Son tempo est planifié (semaines), sa contrainte est le périmètre autorisé. La **threat intelligence** cherche à comprendre les menaces, les acteurs, et les tendances. Son tempo est continu, sa contrainte est la qualité des sources et la prudence de l'attribution.
+- **Digital forensics** : comprendre ce qui s'est passé et produire des preuves. Tempo long (jours à semaines). Contrainte : l'intégrité et la méthode.
+- **Incident response** : contenir, éradiquer, restaurer. Tempo court (heures à jours). Contrainte : la vitesse et la continuité d'activité.
+- **Pentest / red team** : trouver les failles avant l'attaquant. Tempo planifié. Contrainte : le périmètre autorisé.
+- **Threat intelligence** : comprendre les acteurs et les tendances. Tempo continu. Contrainte : la qualité des sources et la prudence dans l'attribution.
 
 En pratique, ces disciplines interagissent constamment. Le SOC détecte une alerte, l'IR qualifie et contient, le forensic investigue en profondeur, et la CTI contextualise (quel groupe, quelles TTP, quel objectif). Le forensic peut aussi intervenir hors incident : investigation sur un employé suspect (insider threat), due diligence lors d'une acquisition d'entreprise, analyse d'un litige commercial (preuve de suppression de fichiers), ou expertise judiciaire ordonnée par un magistrat.
 
@@ -45,9 +48,22 @@ En pratique, ces deux régimes ne s'excluent pas — ils s'articulent. La plupar
 
 Trois axes de tension traversent toute investigation : rapidité vs exhaustivité (collecter 80 % en 2 heures ou 100 % en 2 jours), continuité d'activité vs gel des preuves (laisser la machine en production ou la saisir), et investigation interne vs perspective judiciaire (souplesse méthodologique vs procédure stricte, scellés, expert judiciaire).
 
+**L'ordre de grandeur à garder en tête.** En 2025, l'attaquant est resté 14 jours (médiane) dans les réseaux étudiés par Mandiant avant d'être détecté, contre 11 l'année précédente. Pour l'espionnage, la médiane monte à 122 jours, et certaines intrusions BRICKSTORM ont approché 400 jours.[^fo-mtrends] Conséquence directe : avec 90 jours de journaux, une enquête sur de l'espionnage commence souvent après la disparition des premières traces.
+
 ## 1.5 Qui fait du forensic
 
-Les acteurs du forensic sont variés. Les **CERT/CSIRT** (Computer Emergency Response Teams) combinent IR et forensic — en France, le CERT-FR (ANSSI) pour l'État et les OIV, les CSIRT sectoriels (santé, finance), et les CSIRT d'entreprise. Les **SOC** font du triage de premier niveau — qualification d'alertes, collecte initiale d'artefacts. Les **forces de l'ordre spécialisées** mènent les investigations judiciaires : le C3N (Centre de lutte contre les criminalités numériques, Gendarmerie), l'OCLCTIC (Office central de lutte contre la criminalité liée aux TIC), les ICC (Investigateurs en cybercriminalité) répartis dans les brigades territoriales, et la BL2C (Brigade de Lutte contre la Cybercriminalité, Préfecture de Police de Paris). Les **cabinets privés** et prestataires qualifiés PRIS interviennent pour des investigations internes, des due diligences, ou en appui des entreprises victimes. Les **experts judiciaires**, inscrits sur les listes des cours d'appel, sont mandatés par les magistrats pour les expertises contradictoires.
+| Acteur | Rôle | En France |
+|---|---|---|
+| **CERT / CSIRT** | Réponse et investigation | CERT-FR (ANSSI), CSIRT régionaux et sectoriels, CERT d'entreprise |
+| **SOC** | Triage de premier niveau | Interne ou prestataire (PDIS) |
+| **Police** | Enquête judiciaire | OFAC, BL2C à Paris |
+| **Gendarmerie** | Enquête judiciaire | Unité nationale cyber (UNC) et ses antennes, enquêteurs NTECH |
+| **Prestataires** | Investigation privée | PRIS qualifiés par l'ANSSI, cabinets |
+| **Experts judiciaires** | Avis technique au juge | Inscrits sur la liste d'une cour d'appel |
+
+- **OFAC** : l'Office anti-cybercriminalité a remplacé l'OCLCTIC et la sous-direction de lutte contre la cybercriminalité fin 2023.[^fo-ofac] Les anciens sigles (OCLCTIC, C3N) circulent encore dans beaucoup de documents.
+- **Parquet de Paris** : sa section spécialisée en cybercriminalité a une compétence nationale pour les attaques les plus graves.
+- **PRIS** : la qualification distingue plusieurs activités (pilotage, analyse système, analyse réseau, analyse de codes malveillants). Vérifier que le prestataire est qualifié pour celle dont on a besoin.
 
 ## 1.6 Le forensic dans la chaîne cybersécurité
 
@@ -57,12 +73,18 @@ Le forensic s'insère dans une chaîne plus large : détection (le SOC identifie
 
 > **🔬 MUSIC BOX — Épisode 1**
 >
-> Vendredi 7 mars 2026, 17h12. L'EDR déclenche sur le poste WKS-RD-047 (Windows 11, département R&D, utilisateur : Dr. Julien Mallet, chercheur principal sur la molécule NP-427). Alerte : « Process svchost.exe (PID 7284, parent: explorer.exe) attempting to access LSASS memory ».
+> Vendredi 6 mars 2026, 17h12. L'EDR déclenche sur le poste WKS-RD-047 (Windows 11, département R&D, utilisateur : Dr. Julien Mallet, chercheur principal sur la molécule NP-427). Alerte : « Process svchost.exe (PID 7284, parent: explorer.exe) attempting to access LSASS memory ».
 >
 > Romain (SOC) vérifie : svchost.exe avec explorer.exe comme parent est anormal — les svchost légitimes ont services.exe comme parent. L'accès à LSASS est un indicateur de credential dumping (T1003). C'est un vrai positif.
 >
-> Première décision : triage rapide ou investigation complète ? Claire (IR lead) tranche : triage immédiat pour évaluer la gravité (dump RAM du poste suspect, collecte des artefacts KAPE, vérification des connexions sortantes via le proxy). La machine n'est PAS éteinte, PAS isolée du réseau immédiatement — on veut d'abord comprendre avec qui elle communique. En parallèle, préservation de la chaîne de custody dès le début : l'experte judiciaire Maître Fournier est contactée et sera sur site samedi matin.
+> Première décision : triage rapide ou investigation complète ? Claire (IR lead) tranche : triage immédiat pour évaluer la gravité (dump RAM du poste suspect, collecte des artefacts KAPE, vérification des connexions sortantes via le proxy). La machine n'est PAS éteinte, PAS isolée du réseau immédiatement — on veut d'abord comprendre avec qui elle communique. En parallèle, préservation de la chaîne de custody dès le début : l'experte Élise Fournier est contactée et sera sur site samedi matin.
+
+>
+> Ce choix a un prix, et Claire l'écrit dans le journal : tant que la machine reste connectée, l'attaquant peut agir. Elle se donne deux heures. Une alternative existe : l'**isolement par l'EDR**, qui coupe tout sauf le canal de l'EDR, garde la mémoire intacte et peut être levé en un clic. Si l'alerte avait montré un chiffrement ou un effacement en cours, la question ne se serait pas posée : isoler tout de suite.
 >
 > La bascule vers une investigation complète sera décidée lundi, selon les premiers résultats. Mais la préservation des preuves commence maintenant — on ne sait pas encore si cette affaire finira devant un juge.
+
+[^fo-mtrends]: Mandiant, [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026), données 2025.
+[^fo-ofac]: Next, [Le nouvel Office anti-cybercriminalité (OFAC)](https://next.ink/124665/le-nouvel-office-anti-cybercriminalite-ofac-devrait-doubler-ses-effectifs-dici-2027/).
 
 ---

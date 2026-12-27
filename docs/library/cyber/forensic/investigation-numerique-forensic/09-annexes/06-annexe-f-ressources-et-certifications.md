@@ -11,6 +11,8 @@ up:
 
 ## Certifications (à jour 2025-2026)
 
+> Vérifié en décembre 2026. La certification CCFP d'ISC², encore citée partout, n'est plus délivrée.
+
 | Certification | Organisme | Focus | Cours associé |
 |--------------|-----------|-------|---------------|
 | GCFE (Forensic Examiner) | SANS/GIAC | Windows forensics fondamental | FOR500 |
@@ -21,7 +23,10 @@ up:
 | EnCE (EnCase Certified Examiner) | OpenText | EnCase forensics | Formation éditeur |
 | ACE (AccessData Certified Examiner) | Exterro | FTK forensics | Formation éditeur |
 | CHFI (Computer Hacking Forensic Investigator) | EC-Council | Forensics général | Programme EC-Council |
-| CCFP (Certified Cyber Forensics Professional) | ISC² | Forensics management | Auto-formation + examen |
+| GCFR (Cloud Forensics Responder) | SANS/GIAC | AWS, Azure, Microsoft 365, Google Cloud | FOR509 |
+| GIME (iOS and macOS Examiner) | SANS/GIAC | Apple | FOR518 |
+| GBFA (Battlefield Forensics and Acquisition) | SANS/GIAC | Acquisition, triage | FOR498 |
+| GLIR (Linux Incident Responder) | SANS/GIAC | Linux | FOR577 |
 
 ## Formations SANS de référence
 
@@ -29,8 +34,10 @@ up:
 |------|-------|-------|
 | FOR500 | Windows Forensic Analysis | Artefacts Windows, registre, timeline |
 | FOR508 | Advanced Incident Response, Threat Hunting, and Digital Forensics | IR + forensics avancé, memory forensics |
+| FOR509 | Enterprise Cloud Forensics and Incident Response | Cloud |
 | FOR518 | Mac and iOS Forensic Analysis and Incident Response | macOS et iOS |
 | FOR572 | Advanced Network Forensics: Threat Hunting, Analysis, and Incident Response | Network forensics |
+| FOR577 | Linux Incident Response and Threat Hunting | Linux |
 | FOR578 | Cyber Threat Intelligence | CTI appliqué au forensic |
 | FOR585 | Smartphone Forensic Analysis In-Depth | Mobile forensics |
 | FOR610 | Reverse-Engineering Malware | Malware analysis avancé |
@@ -55,7 +62,7 @@ up:
 
 | Titre | Auteur(s) | Sujet |
 |-------|-----------|-------|
-| *The Art of Memory Forensics* | Hale Ligh, Case, Levy, Walters | Analyse mémoire avec Volatility |
+| *The Art of Memory Forensics* | Hale Ligh, Case, Levy, Walters | Analyse mémoire : les principes restent valables, les commandes visent Volatility 2 |
 | *File System Forensic Analysis* | Brian Carrier | Systèmes de fichiers (NTFS, ext, FAT) |
 | *Incident Response & Computer Forensics* | Luttgens, Pepe, Mandia | IR + forensic intégré |
 | *Digital Forensics with Kali Linux* | Parasram | Forensic pratique avec Kali |
