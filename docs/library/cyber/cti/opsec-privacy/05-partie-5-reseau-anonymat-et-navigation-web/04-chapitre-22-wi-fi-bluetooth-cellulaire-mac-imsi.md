@@ -102,7 +102,7 @@ Configuration minimale du routeur :
 - Wi-Fi WPA3 si supporté, WPA2-AES sinon.
 - SSID non identifiable (pas ton nom).
 - Réseau invité séparé pour visiteurs.
-- DNS chiffré au niveau routeur (DNS via DoH/DoT vers résolveur de confiance).
+- DNS chiffré au niveau routeur (DNS via DoH/DoT vers résolveur de confiance), ou résolveur maison (19.10).
 - Pas d’UPnP (ouverture automatique de ports) sauf si vraiment nécessaire.
 - Firmware à jour.
 - Un routeur que le fabricant ne met plus à jour se remplace. Ces appareils servent de relais à des attaquants, étatiques compris, qui sortent alors sur Internet **avec ton adresse IP**.

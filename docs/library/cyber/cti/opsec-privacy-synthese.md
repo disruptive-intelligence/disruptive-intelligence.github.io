@@ -3,7 +3,7 @@ title: OPSEC & privacy — synthèse
 source: Cyber/01 CTI & renseignement/OPSEC/OPSEC & privacy — synthèse.md
 format: synthese
 resume: 'L''essentiel de l''OPSEC en une page : partir de l''observateur, casser les corrélations, choisir l''outil selon le besoin et ce qu''il ne résout pas.'
-revue: '2026-12-24'
+revue: '2026-12-27'
 ---
 
 > Synthèse de mon cours [OPSEC & privacy](opsec-privacy/index.md), complétée par quelques références publiques (sources en fin de page). À jour en décembre 2026. Chaque partie renvoie au chapitre du cours qui la détaille.
@@ -148,7 +148,7 @@ L'outil répond à un besoin précis ; la dernière colonne dit ce qu'il **ne** 
 7. E-mail principal : clé d'accès ou clé FIDO2, SMS retiré, règles de transfert contrôlées.
 8. Windows Pro : BitLocker avec code PIN.
 9. Code du téléphone : 8 chiffres ou plus. Savoir éteindre l'appareil en deux secondes.
-10. DNS : celui du VPN quand il est actif. Quad9 ne répond plus en France depuis novembre 2026.[^14]
+10. DNS : celui du VPN quand il est actif. Sinon, un résolveur chiffré, ou le sien à la maison (AdGuard Home + Unbound). Quad9 ne répond plus en France depuis novembre 2026, et Cloudflare réduit ses engagements au 15 janvier 2027.[^14]
 
 ## Si ça arrive
 
@@ -226,6 +226,6 @@ Dans les affaires célèbres, la technique tient presque toujours ; c'est l'huma
 [^11]: Lermen et al., [Large-scale online deanonymization with LLMs](https://www.usenix.org/conference/usenixsecurity26/presentation/lermen), USENIX Security 2026.
 [^12]: [OPSEC & privacy](opsec-privacy/index.md), chapitre 12 ; ElcomSoft, [A decade of BitLocker vulnerabilities](https://blog.elcomsoft.com/2026/05/a-decade-of-bitlocker-vulnerabilities-whats-patched-whats-not-and-what-still-works/), mai 2026 ; TechRepublic, [Microsoft shared BitLocker keys with FBI](https://www.techrepublic.com/article/news-microsoft-bitlocker-keys-fbi-privacy/), janvier 2026.
 [^13]: BleepingComputer, [FBI: Russian hackers now target Signal backup recovery keys](https://www.bleepingcomputer.com/news/security/fbi-russian-hackers-now-target-signal-backup-recovery-keys/), juin 2026.
-[^14]: TorrentFreak, [Quad9 exits France](https://torrentfreak.com/quad9-exits-france-as-expired-piracy-order-lingers-at-google-and-isps/), novembre 2026.
+[^14]: TorrentFreak, [Quad9 exits France](https://torrentfreak.com/quad9-exits-france-as-expired-piracy-order-lingers-at-google-and-isps/), novembre 2026 ; Cloudflare, [politique applicable au 15 janvier 2027](https://www.cloudflare.com/privacypolicy-update/) ; détail : [OPSEC & privacy](opsec-privacy/index.md), chapitre 19.
 [^15]: Cour de cassation, assemblée plénière, 7 novembre 2022, n° 21-83.146 ; chambre criminelle, 14 avril 2026, [n° 25-86.258](https://www.legifrance.gouv.fr/juri/id/JURITEXT000054026374).
 [^16]: Digital Policy Alert, [Regulation (EU) 2026/1881](https://digitalpolicyalert.org/change/7820).

@@ -563,7 +563,7 @@ Aucune mesure isolée ne neutralise l’AdTech. La défense réaliste opère par
 
 **Couche réseau** :
 
-- DNS chiffré avec filtre adtech : **NextDNS** (configurable), **AdGuard DNS**, ou **Pi-hole** auto-hébergé.
+- DNS chiffré avec filtre adtech : **NextDNS** (configurable), **AdGuard DNS**, ou **AdGuard Home** / **Pi-hole** auto-hébergé (19.10).
 - VPN ponctuel pour masquer l’IP sur sessions sensibles (mais le VPN ne bloque pas le tracking applicatif ni le fingerprinting).
 
 **Couche compartimentation** :

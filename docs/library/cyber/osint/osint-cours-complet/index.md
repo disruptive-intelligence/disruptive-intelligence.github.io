@@ -2,7 +2,7 @@
 title: OSINT — cours complet
 source: Cyber/02 OSINT/Méthode & enquête/OSINT — cours complet.md
 format: cours
-revue: '2026-12-24'
+revue: '2026-12-27'
 ---
 
 *Investigation en sources ouvertes : doctrine, méthode, collecte, vérification, IA et production de renseignement*

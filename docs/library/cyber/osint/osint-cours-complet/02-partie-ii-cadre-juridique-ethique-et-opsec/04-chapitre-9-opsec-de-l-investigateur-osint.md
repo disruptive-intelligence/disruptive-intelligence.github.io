@@ -104,9 +104,10 @@ Les requêtes DNS classiques sont visibles par votre FAI ou par un attaquant sur
 **La règle qui évite l'erreur classique.** Sous VPN, gardez le résolveur **du VPN**. Un DNS chiffré tiers réglé dans le navigateur sort du lot commun et donne à un second acteur la liste de vos recherches. Hors VPN, choisissez un résolveur chiffré :
 
 - **Quad9** (9.9.9.9) : filtre les domaines malveillants. Attention, il a quitté la France le 24 novembre 2026 après une décision de blocage : prévoyez un autre résolveur.
-- **Cloudflare** 1.1.1.1 : rapide, politique de conservation auditée.
+- **Cloudflare** 1.1.1.1 : rapide, politique de conservation auditée. À partir du 15 janvier 2027, sa politique ne promet plus de ne pas croiser les requêtes DNS avec d'autres données.
+- **FDN** (association française) : DoH et DoT ouverts à tous.
 - NextDNS (configurable, payant raisonnable).
-- DNS auto-hébergé pour analystes avancés.
+- DNS auto-hébergé (AdGuard Home + Unbound) : plus de résolveur public, mais les requêtes partent **en clair, depuis votre adresse IP**. À réserver au quotidien, jamais à une enquête sensible. Montage détaillé dans [OPSEC & privacy](../../../cti/opsec-privacy/index.md), chapitre 19.
 
 **Test de fuite.** `dnsleaktest.com`, `ipleak.net`. Vérifier régulièrement.
 

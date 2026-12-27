@@ -30,17 +30,27 @@ Trois protocoles modernes de DNS chiffré :
 
 - **DoH (DNS over HTTPS)** : DNS dans des requêtes HTTPS. Avantage : indiscernable du trafic HTTPS normal, contournement de certains blocages. Inconvénient : nécessite un résolveur DoH configurable, parfois géré par un acteur centralisé (Cloudflare, Google, Quad9, NextDNS, DNS4EU).
 - **DoT (DNS over TLS)** : DNS dans une connexion TLS dédiée sur port 853. Détectable comme « DNS chiffré » (donc bloquable spécifiquement) mais propre techniquement.
-- **DNSCrypt** : alternative open source plus ancienne, support variable. Sa variante **Oblivious DoH** sépare qui demande de ce qui est demandé, comme iCloud Private Relay.
+- **DNSCrypt** : alternative open source plus ancienne, support variable. Sa variante **Anonymized DNSCrypt** passe par un relais, qui sépare qui demande de ce qui est demandé. Côté DoH, l’équivalent est **Oblivious DoH** (RFC 9230), utilisé par iCloud Private Relay.
 - **DNSSEC** : signe cryptographiquement les réponses DNS pour vérifier leur intégrité (pas leur confidentialité). Complémentaire, pas substitut.
 
 **Choix du résolveur, situation en France fin 2026** : la justice française ordonne désormais aussi aux résolveurs DNS de bloquer des sites de diffusion sportive illicite. Cela a changé l’offre[^quad9] :
 
 - **Quad9** (fondation suisse, sans journalisation d’adresses IP) a **quitté la France** le 24 novembre 2026 plutôt que d’appliquer ces blocages. Il ne répond plus aux utilisateurs situés en France.
-- **Mullvad** a fermé son DNS public en septembre 2026 ; son DNS reste utilisé à l’intérieur de son VPN.
+- **Mullvad** a fermé son DNS public le 2 novembre 2026 ; son DNS reste utilisé à l’intérieur de son VPN.
 - **Google** et **DNS4EU** appliquent les blocages ordonnés ; Cisco OpenDNS avait suspendu son service en France dès 2024.
-- **Cloudflare** est rapide et audité, mais concentre une part énorme du web.
-- **NextDNS** offre un filtrage personnalisable, avec un compte et des journaux réglables.
-- **Son propre résolveur** (Pi-hole + Unbound) supprime l’intermédiaire, mais les requêtes partent alors de **ton adresse IP**, en clair vers les serveurs faisant autorité.
+- **Cloudflare** (1.1.1.1) est rapide et audité, mais concentre une part énorme du web. Sa politique de confidentialité change le 15 janvier 2027 (encadré ci-dessous).
+- **FDN**, association française et fournisseur d’accès, ouvre son DoH et son DoT à tout le monde. Son DNS classique, lui, est réservé à ses membres depuis 2025[^fdn].
+- **NextDNS** offre un filtrage personnalisable, avec un compte et des journaux réglables, que l’on peut couper.
+- **Son propre résolveur** (AdGuard Home ou Pi-hole, avec Unbound) supprime l’intermédiaire, mais les requêtes partent alors de **ton adresse IP**, en clair vers les serveurs faisant autorité. Le montage est détaillé en 19.10.
+
+> 🟧 **Cloudflare : ce qui change le 15 janvier 2027**[^cfdns]
+>
+> - **Retiré** : l’engagement de ne pas croiser les requêtes DNS avec d’autres données « d’une façon qui permettrait d’identifier » un utilisateur. Cloudflare le réaffirmait encore publiquement au printemps 2026.
+> - **Maintenu** : le résolveur ne journalise pas de données personnelles, et ces données ne servent pas à identifier qui fait la requête.
+> - **Déplacé** : la suppression des journaux sous 25 heures sort du texte général. Elle reste sur la page consacrée au résolveur, avec une exception : un échantillon d’au plus 0,05 % du trafic, adresse IP comprise, gardé pour le dépannage et la lutte contre les attaques.
+> - **Ajouté** : les empreintes JA4 et les données DNS sont citées parmi les données réseau utilisées pour la sécurité. Ce passage est général : il ne dit pas que les requêtes envoyées à 1.1.1.1 y sont versées.
+>
+> **Lecture** : rien ne montre un croisement réel. Mais une promesse précise et vérifiable devient une promesse générale, chez un acteur qui voit déjà passer une grande part du web. L’application mobile 1.1.1.1 a sa propre politique, différente.
 
 > 🟧 **À vérifier chez toi.** Mullvad Browser utilisait Quad9 par défaut. Depuis la France, il faut choisir un autre fournisseur dans les réglages de confidentialité, ou utiliser le DNS de ton VPN. Avec un VPN actif, le bon choix est presque toujours **le DNS du VPN** : un résolveur tiers te distingue des autres abonnés.
 
@@ -114,7 +124,82 @@ Cette analyse est faite à l’échelle massive par les FAI et les agences. Elle
 
 À tester systématiquement après installation d’un VPN, d’un navigateur, d’une config DNS.
 
+## 19.10 Monter son propre DNS à la maison
+
+**Le but** : ne plus confier la liste de ses recherches à un résolveur public, et bloquer publicités et pisteurs sur tous les appareils du foyer, y compris ceux où l’on ne peut rien installer, comme une télévision.
+
+**Ce que ce n’est pas** : un outil d’anonymat. Les sites voient toujours l’adresse IP de la maison.
+
+![Petite carte électronique Raspberry Pi Zero 2 W posée sur un fond clair](../../../../assets/opsec-privacy-raspberry-pi-zero-2w.webp)
+
+*Un Raspberry Pi Zero 2 W suffit à faire tourner ce montage pour un foyer. Image : Anil Öztas, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Zero_2_W_--_2024_--_0008.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
+
+**Trois briques, trois rôles :**
+
+- **AdGuard Home** (ou **Pi-hole**) reçoit les requêtes des appareils et bloque les domaines indésirables.
+- **Unbound** fait la résolution lui-même : il interroge la racine, puis l’extension, puis le serveur du domaine. Il vérifie aussi les signatures DNSSEC.
+- **WireGuard** permet au téléphone d’utiliser le tout à distance, en 4G ou 5G.
+
+```mermaid
+flowchart TD
+    A["Ordinateur, TV,<br/>objets connectés"] --> C["AdGuard Home<br/>filtre"]
+    B["Téléphone<br/>en 4G ou 5G"] -->|"tunnel WireGuard"| C
+    C -->|"choix 1"| D["Unbound<br/>résout lui-même"]
+    C -->|"choix 2, chiffré"| E["Résolveur DoH ou DoT<br/>FDN, NextDNS…"]
+    D -->|"en clair"| F["Serveurs racine, extension,<br/>puis domaine"]
+```
+
+
+**Le choix à faire : à qui cacher ses requêtes ?**
+
+|Montage|Le FAI lit les noms demandés ?|Qui voit toute la liste ?|Bloque la publicité ?|
+|---|---|---|---|
+|DNS de la box|Oui|Le FAI|Non|
+|Résolveur public chiffré|Non|Le résolveur|Selon le service|
+|AdGuard Home + Unbound|**Oui, en clair**|Le FAI, s’il regarde|Oui|
+|AdGuard Home + résolveur chiffré|Non|Le résolveur|Oui|
+|VPN avec son propre DNS|Non|Le VPN|Selon le service|
+
+- **Unbound supprime un intermédiaire, pas l’observateur.** Entre lui et les serveurs du domaine, rien n’est chiffré : le chiffrement de ce trajet reste expérimental (RFC 9539). Unbound limite seulement ce que voient la racine et l’extension, en ne leur envoyant que la partie utile du nom[^unbound].
+- **Dans tous les cas sans VPN**, le FAI voit l’adresse IP jointe et, le plus souvent, le nom du site dans le SNI (19.4).
+
+**Les étapes :**
+
+1. Choisir une machine **allumée en permanence** : Raspberry Pi, mini-PC ou NAS. Le Pi Zero 2 W n’a que le Wi-Fi ; un modèle avec prise réseau est plus stable.
+1. Lui donner une **adresse fixe** sur le réseau local.
+1. Installer AdGuard Home et Unbound dessus, puis déclarer Unbound comme **seul** serveur en amont.
+1. Annoncer cette adresse à tous les appareils, par le DHCP de la box ou du routeur. Certaines box ne le permettent pas : on confie alors le DHCP à AdGuard Home, ou on règle chaque appareil.
+1. Vérifier l’**IPv6** : beaucoup de box y annoncent leur propre DNS, et les appareils contournent alors le filtre.
+1. Installer WireGuard et n’ouvrir sur la box que **son port UDP**. WireGuard ne répond pas à un inconnu : un scan ne le voit pas[^wg].
+1. Tester avec dnscheck.tools : le résolveur affiché doit être **ta propre adresse IP**.
+
+**Les erreurs qui coûtent cher :**
+
+- **Ouvrir le port 53 sur Internet.** Un résolveur ouvert est vite trouvé et sert à amplifier des attaques par déni de service. L’interface d’administration ne s’expose pas non plus.
+- **Mettre un résolveur public en « DNS secondaire ».** Ce n’est pas un secours : les appareils l’utilisent quand ils veulent, et le filtre fuit.
+- **Garder des mois de journaux.** AdGuard Home enregistre ce que chaque membre du foyer consulte. Réduire la durée au minimum, masquer les adresses, et prévenir les personnes concernées.
+- **Oublier la panne.** Si la machine s’arrête, plus rien ne s’ouvre à la maison. Noter comment revenir au DNS de la box.
+- **Oublier les mises à jour.** C’est un serveur de plus à entretenir.
+
+**Les limites :**
+
+- Une application ou une télévision peut embarquer son propre DoH et ignorer le réglage.
+- Le blocage par nom de domaine ne retire pas les publicités servies par le site lui-même, comme sur YouTube. Garder uBlock Origin dans le navigateur (Ch 24).
+- Un tunnel WireGuard vers chez soi fait sortir le téléphone avec **l’adresse IP de la maison**. C’est utile sur un Wi-Fi public, mais cela ne remplace ni un VPN mutualisé, ni Tor.
+
+**Quel montage choisir ?**
+
+- **Débuter sans matériel** : DNS chiffré dans le navigateur et sur le téléphone. Android accepte un nom de serveur DoT dans « DNS privé ».
+- **Autonomie et filtrage du foyer** : AdGuard Home + Unbound + WireGuard.
+- **Cacher ses requêtes au FAI, en gardant le filtre** : AdGuard Home + résolveur chiffré. Quad9, souvent conseillé pour cela, ne répond plus en France.
+- **Recherche sensible ou anonyme** : DNS du VPN, ou Tor Browser, qui résout les noms à la sortie du réseau Tor. Le DNS de la maison n’a rien à y faire.
+
 [^quad9]: TorrentFreak, [Quad9 exits France](https://torrentfreak.com/quad9-exits-france-as-expired-piracy-order-lingers-at-google-and-isps/), novembre 2026 ; Mullvad, [Shutting down our public encrypted DNS servers](https://mullvad.net/en/blog/shutting-down-our-public-encrypted-dns-servers-and-sponsoring-quad9-instead), 2026.
 [^ech]: IETF, [RFC 9849, TLS Encrypted Client Hello](https://www.rfc-editor.org/rfc/rfc9849), mars 2026 ; mesure du déploiement : [IFIP Networking 2026](https://dl.ifip.org/db/conf/networking/networking2026/1571261276.pdf).
+
+[^cfdns]: Cloudflare, [politique en vigueur jusqu’au 14 janvier 2027](https://www.cloudflare.com/privacypolicy/) et [politique applicable au 15 janvier 2027](https://www.cloudflare.com/privacypolicy-update/), comparées le 27 décembre 2026 ; [engagements propres à 1.1.1.1](https://developers.cloudflare.com/1.1.1.1/privacy/public-dns-resolver/) ; [examen de confidentialité 2026](https://blog.cloudflare.com/1111-privacy-examination-2026) ; [annonce des nouvelles conditions](https://blog.cloudflare.com/terms-and-privacy-policy-update/).
+[^fdn]: FDN, [Résolveurs DNS ouverts](https://www.fdn.fr/actions/dns/), consulté le 27 décembre 2026.
+[^unbound]: Pi-hole, [Unbound, le résolveur récursif](https://docs.pi-hole.net/guides/dns/unbound/) ; NLnet Labs, [réglages d’Unbound](https://unbound.docs.nlnetlabs.nl/en/latest/manpages/unbound.conf.html) ; IETF, [RFC 9539](https://www.rfc-editor.org/rfc/rfc9539), 2024 ; comparaison des filtres : [AdGuard Home](https://github.com/AdguardTeam/AdGuardHome).
+[^wg]: WireGuard, [Protocol & Cryptography](https://www.wireguard.com/protocol/).
 
 -----
