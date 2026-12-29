@@ -11,21 +11,47 @@ up:
 
 ## 29.1 Comment savoir qu'on a vraiment éradiqué
 
-L'éradication n'est pas un acte ponctuel (« on a supprimé le malware, c'est fini ») mais un processus qui se valide dans la durée. La question « l'attaquant est-il vraiment parti ? » ne peut jamais recevoir une réponse avec certitude absolue — mais la confiance se construit par accumulation de vérifications positives et absence de réapparition.
+On ne le sait jamais avec certitude. La confiance vient de trois choses :
+
+- l'entrée est connue et fermée ;
+- les contrôles passent sur **tout** le parc, pas sur un échantillon ;
+- rien ne réapparaît sous surveillance.
 
 ## 29.2 Checklist de validation technique
 
-Après l'éradication, une checklist de contrôle est exécutée sur l'ensemble du parc. Aucun processus malveillant actif (scan EDR complet — tous les endpoints, pas un échantillon). Aucune tâche planifiée non légitime (script de vérification exécuté via Velociraptor sur tout le parc). Aucun service Windows non répertorié. Aucun compte non autorisé dans les groupes privilégiés (audit AD complet). Aucune GPO non légitime (revue de toutes les GPO). Aucune règle de forwarding email non légitime (audit de toutes les boîtes mail M365). Aucun flux réseau vers les destinations C2 identifiées (monitoring continu proxy + pare-feu). Intégrité vérifiée des fichiers système critiques.
+- [ ] agent EDR présent et actif sur chaque machine, exceptions listées ;
+- [ ] indicateurs de l'attaque recherchés partout : hash, noms, domaines, adresses ;
+- [ ] tâches, services et clés de démarrage comparés à une référence ;
+- [ ] membres des groupes privilégiés justifiés un par un ;
+- [ ] stratégies de groupe et droits de l'annuaire relus ;
+- [ ] règles de messagerie et applications cloud revues ;
+- [ ] aucun flux vers les destinations de l'attaquant ;
+- [ ] équipements de bordure à jour, secrets changés ;
+- [ ] audit d'annuaire refait (PingCastle, Purple Knight) et comparé au précédent ;
+- [ ] exclusions antivirus vérifiées.
 
 ## 29.3 Hunts post-nettoyage
 
-Pendant 2 à 4 semaines après l'éradication, un threat hunting ciblé est mené en continu. Les hypothèses de hunting sont dérivées directement de l'attaque observée. « L'attaquant utilisait des scheduled tasks pour la persistence → chercher toute nouvelle scheduled task créée depuis le jour J. » « L'attaquant utilisait rclone pour l'exfiltration → chercher tout processus rclone ou tout flux vers S3/Blob/Cloud storage. » « L'attaquant avait un Golden Ticket → monitorer les anomalies Kerberos (TGT avec lifetime anormal, authentifications sans pré-authentification). »
+Pendant **quatre semaines** au moins, chercher ce que **cet** attaquant referait :
 
-Si le hunting révèle des traces, l'éradication est incomplète et le cycle recommence (investigation complémentaire → éradication complémentaire → validation).
+| Il a utilisé | On cherche |
+|---|---|
+| Des tâches planifiées | Toute tâche créée depuis le jour J (4698) |
+| `rclone` | L'outil, même renommé, et tout volume sortant inhabituel |
+| Un Golden Ticket | 4769 sans 4768 correspondante, comptes privilégiés depuis une machine inattendue |
+| Le VPN d'un prestataire | Toute connexion depuis un nouvel appareil ou un nouveau pays |
+| Des comptes au nom crédible | Toute création de compte (4720), tout ajout à un groupe (4728, 4732, 4756) |
+
+Une trace trouvée relance le cycle : enquête, retrait, nouvelle validation. La méthode est dans [Threat hunting — introduction et méthodes](../../threat-hunting-introduction-et-methodes/index.md).
 
 ## 29.4 Seuil de confiance
 
-Après 3 à 4 semaines de surveillance renforcée sans détection de réapparition, l'éradication est déclarée réussie avec un niveau de confiance « élevé — risque résiduel faible ». Ce seuil est documenté : il ne signifie pas « certitude absolue » mais « confiance suffisante pour un retour à la normale, avec un monitoring standard ». Le risque résiduel (un mécanisme de persistance non détecté, une porte d'entrée secondaire non identifiée) est accepté explicitement et géré par la surveillance continue.
+Après trois à quatre semaines sans réapparition, déclarer :
+
+- le **niveau de confiance** ;
+- le **risque restant**, par exemple « 14 machines hors service non contrôlées » ;
+- la **surveillance conservée**, et sa durée ;
+- la personne qui accepte ce risque, et la date.
 
 ## 29.5 Fil rouge — BLACKTIDE : la validation
 

@@ -35,7 +35,7 @@ up:
 | Détection et escalade | **R** | I | | I | | | | | |
 | Classification et triage | C | **R/A** | C | I | | | | | |
 | Décision de confinement | | **R** | C | **A** | I | I | | | |
-| Collecte forensic | | C | **R** | I | | | | | |
+| Collecte forensic | | **A** | **R** | I | C | | | | |
 | Investigation technique | | **A** | **R** | I | C | | | | |
 | Notification ANSSI | | C | | **R/A** | | I | C | | |
 | Notification CNIL | | C | | C | | I | C | | **R/A** |

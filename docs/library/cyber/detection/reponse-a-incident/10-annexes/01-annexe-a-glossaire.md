@@ -12,10 +12,11 @@ up:
 | Terme | Définition |
 |-------|-----------|
 | **ACL/DACL** | Access Control List / Discretionary ACL — permissions d'accès sur les objets Active Directory ou le système de fichiers |
-| **Amcache** | Artefact Windows enregistrant l'historique des programmes exécutés avec leur hash SHA1 |
+| **Amcache** | Inventaire Windows des programmes présents ou installés, avec leur SHA-1. Ne prouve pas l'exécution à lui seul |
 | **ASN** | Autonomous System Number — identifiant d'un réseau autonome, utile pour identifier l'hébergeur |
 | **ATT&CK** | Framework MITRE décrivant les tactiques, techniques et procédures des attaquants |
 | **Beaconing** | Pattern de communication périodique entre un malware et son serveur C2 |
+| **BAM** | Background Activity Moderator — trace Windows des dernières exécutions, par utilisateur |
 | **BEC** | Business Email Compromise — fraude par compromission de messagerie professionnelle |
 | **Blast radius** | Périmètre d'impact potentiel d'un incident — nombre de systèmes, utilisateurs, données touchés |
 | **BloodHound** | Outil de cartographie des chemins d'attaque dans Active Directory |
@@ -30,7 +31,9 @@ up:
 | **DGA** | Domain Generation Algorithm — algorithme générant des noms de domaine pseudo-aléatoires pour le C2 |
 | **Dwell time** | Temps de séjour — durée entre la compromission initiale et la détection de l'incident |
 | **EDR** | Endpoint Detection and Response — solution de détection et réponse sur les postes et serveurs |
-| **Éradication** | Phase de l'IR consistant à supprimer tous les mécanismes de compromission et de persistence |
+| **E3R** | Endiguement, éviction, éradication, puis reconstruction : la méthode de remédiation décrite par l'ANSSI |
+| **Éradication** | Phase consistant à retirer les accès restants de l'attaquant, depuis un cœur de confiance |
+| **Éviction** | Reprise de contrôle du cœur du système d'information (annuaire, administration), hors de portée de l'attaquant |
 | **Event ID** | Identifiant numérique des événements dans les Windows Event Logs |
 | **Fileless malware** | Malware s'exécutant uniquement en mémoire, sans écrire de fichier sur le disque |
 | **FTK Imager** | Outil d'acquisition forensic pour la création d'images disque bit-à-bit |
@@ -53,27 +56,28 @@ up:
 | **MTTD** | Mean Time To Detect — délai moyen entre la compromission et la détection |
 | **MTTR** | Mean Time To Recover — délai moyen entre le confinement et la reprise complète |
 | **NDR** | Network Detection and Response — solution de détection et réponse sur le réseau |
-| **NIS 2** | Directive européenne sur la sécurité des réseaux et des systèmes d'information, version 2 |
-| **OIV** | Opérateur d'Importance Vitale — organisation identifiée par l'État français comme essentielle |
+| **NIS 2** | Directive européenne sur la sécurité des réseaux et des systèmes d'information, transposée en France par la loi du 23 décembre 2026 |
+| **OIV** | Opérateur d'Importance Vitale — organisation désignée par l'État, dont l'arrêt menacerait la Nation |
 | **OPSEC** | Operational Security — pratiques de sécurité opérationnelle |
 | **PAW** | Privileged Access Workstation — poste dédié et durci pour l'administration privilégiée |
 | **Patient zéro** | Premier système compromis dans un incident — le point d'entrée initial de l'attaquant |
 | **Playbook** | Document opérationnel décrivant les actions à mener pour un type d'incident spécifique |
 | **Plaso** | Outil de création de Super Timeline à partir d'artefacts forensic multiples |
-| **Prefetch** | Artefact Windows enregistrant l'historique des programmes exécutés |
+| **Prefetch** | Artefact Windows prouvant l'exécution d'un programme, avec ses huit dernières dates. Désactivé par défaut sur Windows Server |
 | **PRIS** | Prestataires de Réponse aux Incidents de Sécurité — qualification ANSSI pour les prestataires IR |
 | **PsExec** | Outil Sysinternals d'exécution de processus à distance — fréquemment utilisé pour le mouvement latéral |
 | **RACI** | Responsible, Accountable, Consulted, Informed — matrice de responsabilité |
 | **RaaS** | Ransomware-as-a-Service — modèle franchisé de distribution de ransomware |
 | **RETEX** | Retour d'expérience — analyse post-incident structurée |
 | **Scoping** | Délimitation du périmètre de compromission d'un incident |
-| **ShimCache** | Artefact Windows (AppCompatCache) enregistrant les programmes exécutés |
+| **ShimCache** | AppCompatCache : chemins de programmes vus par Windows, sans hash. Preuve de présence, pas d'exécution |
 | **SIEM** | Security Information and Event Management — plateforme de collecte et corrélation des logs |
 | **SitRep** | Situation Report — rapport de situation périodique pendant un incident |
 | **SPN** | Service Principal Name — identifiant de service dans Active Directory, cible du Kerberoasting |
 | **SRUM** | System Resource Usage Monitor — artefact Windows enregistrant la consommation réseau par processus |
 | **Tiering** | Modèle de séparation des niveaux d'administration AD (Tier 0/1/2) |
 | **Timeline** | Chronologie reconstituée des événements d'un incident |
+| **TLP** | Traffic Light Protocol — marquage qui indique avec qui une information peut être partagée |
 | **Triage** | Évaluation rapide initiale d'un incident pour déterminer sa nature et sa gravité |
 | **TTP** | Tactics, Techniques, and Procedures — méthodes opérationnelles d'un attaquant |
 | **UAL** | Unified Audit Log — journal d'audit unifié de Microsoft 365 |

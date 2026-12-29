@@ -9,33 +9,50 @@ up:
   - index.md
 ---
 
-*Ce chapitre est un panorama qui traite trois environnements d'investigation spécifiques, chacun avec ses propres contraintes. Il assume explicitement un traitement moins approfondi que les chapitres précédents sur chaque volet, en renvoyant vers les cours spécialisés de la bibliothèque.*
+*Trois environnements avec leurs propres règles. Les cours spécialisés les approfondissent.*
 
 ## 22.1 Investigation cloud (Microsoft 365 / Entra ID)
 
-Les compromissions cloud suivent des logiques différentes de l'on-premise. L'attaquant ne « compromet » pas un serveur — il vole un token, il abuse d'un consentement OAuth, il modifie une conditional access policy. L'investigation repose sur les **Sign-in Logs** d'Entra ID (connexions, y compris les échecs, avec géolocalisation et device info), les **Unified Audit Logs** (toutes les actions administratives et utilisateur dans M365 — création de règles de forwarding, accès aux mailboxes, modifications de configuration, ajout d'app registrations), et les **Azure Activity Logs** (si Azure IaaS/PaaS est utilisé).
+L'attaquant ne prend pas un serveur, il prend une **session**. On cherche :
 
-Les pièges spécifiques au cloud : la rétention des logs dépend de la licence (180 jours en E3, jusqu'à 365 jours en E5 pour certains types de logs), les tokens volés permettent un accès persistant même après reset du mot de passe (il faut révoquer explicitement les refresh tokens), et les app registrations malveillantes peuvent fournir un accès API permanent sans interaction utilisateur.
+- connexions depuis un pays, un hébergeur ou un appareil inhabituel ;
+- méthode MFA ou appareil ajouté juste après ;
+- règle de messagerie qui transfère, déplace ou supprime ;
+- application autorisée récemment, avec accès aux e-mails ou aux fichiers ;
+- rôle d'administration ajouté ;
+- stratégie d'accès conditionnel modifiée, exclusion ajoutée.
+
+Trois pièges :
+
+- changer le mot de passe **ne coupe pas** les sessions ouvertes : il faut les révoquer ;
+- révoquer les sessions **ne retire pas** une application autorisée ;
+- les journaux expirent (chapitre 8).
 
 ## 22.2 Investigation OT/ICS
 
-L'investigation en environnement OT (Operational Technology) est contrainte par des réalités physiques que l'IT ne connaît pas. Les systèmes ne sont pas patchables (un automate en production ne peut pas être redémarré pour appliquer un correctif), les protocoles sont propriétaires (Modbus, S7, OPC-UA — les outils d'investigation réseau classiques ne les comprennent pas), les logs centralisés sont rares (les automates n'envoient pas de syslog au SIEM), les agents EDR ne peuvent pas être déployés sur les PLC (Programmable Logic Controllers), et les contraintes de disponibilité sont extrêmes (arrêter un automate dans une usine chimique peut causer un accident physique).
+- **La sécurité des personnes passe avant tout.** Rien ne se redémarre sans l'accord des équipes de production.
+- Peu de journaux, pas d'agent, protocoles propres au métier (Modbus, S7, OPC UA).
+- L'entrée est presque toujours l'informatique classique : passerelle, serveur de rebond, poste d'ingénierie relié aux deux réseaux.
 
-La plupart des incidents OT commencent par une compromission IT qui pivote vers le réseau OT via les passerelles de supervision (SCADA), les jump servers, ou les postes d'ingénierie à double connexion (un poste connecté à la fois au réseau IT et au réseau OT — c'est exactement le cas de BLACKTIDE). L'investigation OT est donc souvent une extension de l'investigation IT, menée conjointement avec les ingénieurs de production.
+Trois questions à trancher avec les automaticiens :
 
-L'évaluation critique : l'attaquant a-t-il atteint les systèmes de contrôle ? A-t-il modifié des configurations d'automates ? A-t-il la capacité de causer un dommage physique ? Ces questions déterminent le niveau d'urgence et la mobilisation de compétences spécialisées (CERT-FR dispose d'équipes OT déployables sur les OIV).
+1. L'attaquant a-t-il atteint les postes d'ingénierie ou la supervision ?
+2. Les programmes des automates sont-ils identiques à la version de référence ?
+3. Le site peut-il tourner **isolé** du reste, et combien de temps ?
 
 ## 22.3 Investigation supply chain et dépendances tierces
 
-Quand l'incident provient d'un tiers de confiance (mise à jour logicielle piégée, accès VPN prestataire compromis, dépendance SaaS compromise), l'investigation dépasse le périmètre de l'organisation. Le scoping doit considérer tous les systèmes ayant interagi avec le tiers compromis, la coordination avec le fournisseur est indispensable (mais souvent lente, juridiquement complexe, et politiquement sensible), et l'évaluation de l'impact doit considérer le cas où le tiers a été un vecteur vers d'autres clients.
+- **Un prestataire est compromis** : couper son accès, changer les secrets partagés, lister tout ce que ses comptes ont touché, lui demander ses journaux.
+- **Une mise à jour est piégée** : version installée ? implant activé ? connexions sortantes observées ?
+- **Un service en ligne est compromis** : quelles données y étaient, quelles clés d'API lui avait-on confiées ?
 
-Dans le cas de BLACKTIDE, le point d'entrée est la compromission du sous-traitant RH GestPaie — un cas classique de supply chain via prestataire. L'infostealer sur le poste du DRH de GestPaie a fourni les credentials VPN d'Arvantis. La question de la responsabilité contractuelle (GestPaie avait-elle une obligation de MFA sur ses postes ?) est un enjeu juridique post-incident.
+Le CERT-FR a une fiche réflexe pour ce cas (chapitre 4). Relire le contrat tôt : délai d'alerte, droit d'audit, remise des journaux.
 
 ## 22.4 Fil rouge — BLACKTIDE : les volets spécifiques
 
 > **🔍 BLACKTIDE — Épisode 22**
 >
-> **Cloud :** l'attaquant a utilisé un token volé d'un admin M365 (obtenu via le DCSync — le hash NTLM du compte a permis un pass-the-hash vers Entra ID via Azure AD Connect sync). Il a créé une règle de forwarding sur la boîte mail du CFO (toutes les PJ PDF redirigées vers une adresse ProtonMail externe). La règle est active depuis J-10. Les UAL E3 (180 jours) permettent de confirmer qu'aucune autre manipulation M365 n'a eu lieu.
+> **Cloud :** l'attaquant a utilisé la session d'un admin M365, dont il avait volé le cookie sur son poste de travail. Il a créé une règle de forwarding sur la boîte mail du CFO (toutes les PJ PDF redirigées vers une adresse ProtonMail externe). La règle est active depuis J-10. Les UAL E3 (180 jours) ne montrent aucune autre manipulation M365 sur la période.
 >
 > **OT :** le site OIV de Fos-sur-Mer utilise un SCADA Schneider Electric pour le contrôle des réacteurs. L'investigation révèle que l'attaquant a atteint le poste d'ingénierie OT (Windows 10, connecté au réseau IT via un second adaptateur réseau — la segmentation IT/OT reposait uniquement sur un VLAN, pas sur un pare-feu physique). Le ransomware a chiffré le poste d'ingénierie mais PAS les PLC Schneider (pas de système de fichiers Windows sur les automates). L'ANSSI déploie une équipe CERT-FR spécialisée OT le lundi pour vérifier l'intégrité des configurations SCADA.
 >

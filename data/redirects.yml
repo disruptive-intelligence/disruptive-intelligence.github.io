@@ -109,3 +109,12 @@ library/it/windows/reperer-un-acces-a-lsass/index.html: cheatsheets/windows/repe
 analyses/universite-de-montreal-la-geolocalisation-une-donnee-a-part-qui-appelle-un-droit-de-ne-pas-etre-suivi/index.html: analyses/etre-localise-en-permanence-techniques-usages-et-risques-de-la-geolocalisation.md
 # Dossier renommé (21 décembre 2026)
 dossiers/octopus-os-ce-que-six-simulations-disent-et-ne-disent-pas-des-agents-d-ia-laisses-seuls/index.html: dossiers/seules-sur-terre-quand-les-intelligences-artificielles-n-ont-plus-personne-a-qui-obeir.md
+# Réponse à incident : annexes décalées par la nouvelle partie IX (29 décembre 2026)
+library/cyber/detection/reponse-a-incident/09-annexes/01-annexe-a-glossaire/index.html: library/cyber/detection/reponse-a-incident/10-annexes/01-annexe-a-glossaire.md
+library/cyber/detection/reponse-a-incident/09-annexes/02-annexe-b-checklists-operationnelles/index.html: library/cyber/detection/reponse-a-incident/10-annexes/02-annexe-b-checklists-operationnelles.md
+library/cyber/detection/reponse-a-incident/09-annexes/03-annexe-c-templates-de-documents-ir/index.html: library/cyber/detection/reponse-a-incident/10-annexes/03-annexe-c-templates-de-documents-ir.md
+library/cyber/detection/reponse-a-incident/09-annexes/04-annexe-d-cheat-sheets-techniques/index.html: library/cyber/detection/reponse-a-incident/10-annexes/04-annexe-d-cheat-sheets-techniques.md
+library/cyber/detection/reponse-a-incident/09-annexes/05-annexe-e-playbooks-types-detailles/index.html: library/cyber/detection/reponse-a-incident/10-annexes/05-annexe-e-playbooks-types-detailles.md
+library/cyber/detection/reponse-a-incident/09-annexes/06-annexe-f-tableau-d-outils-de-reference-ir/index.html: library/cyber/detection/reponse-a-incident/10-annexes/06-annexe-f-tableau-d-outils-de-reference-ir.md
+library/cyber/detection/reponse-a-incident/09-annexes/07-annexe-g-grilles-d-evaluation-et-raci/index.html: library/cyber/detection/reponse-a-incident/10-annexes/07-annexe-g-grilles-d-evaluation-et-raci.md
+library/cyber/detection/reponse-a-incident/09-annexes/index.html: library/cyber/detection/reponse-a-incident/10-annexes/index.md

@@ -9,28 +9,91 @@ up:
   - index.md
 ---
 
-*Ce chapitre est conçu comme un atelier de synthèse — une mise en pratique transversale de toute la méthodologie IR enseignée dans le cours. Chaque scénario applique le processus complet : détection → qualification → investigation → confinement → éradication → reprise → RETEX. L'objectif n'est pas d'ajouter de la matière théorique nouvelle, mais de démontrer la polyvalence de la méthode sur des types d'incidents aux dynamiques distinctes.*
+*Chaque scénario se lit de la même façon : la situation, les questions, les gestes, la leçon.*
 
 ---
 
 ## 40.1 Scénario 1 — Ransomware avec double extorsion (synthèse BLACKTIDE)
 
-Synthèse intégrée du fil rouge, structurée comme un cas d'étude autonome avec les décisions clés à chaque étape. Focus sur les arbitrages spécifiques au ransomware : timing du confinement (course contre le chiffrement), gestion de la double extorsion (l'exfiltration est irréversible — payer ne la « dé-fait » pas), décision sur la rançon (tableau d'aide à la décision avec critères : sauvegardes disponibles ?, survie de l'entreprise en jeu ?, données irremplaçables ?, opérateur sanctionné ?), et reconstruction sans paiement (cercles de confiance, restauration depuis bandes).
+**La situation.** Vendredi 22 h 17, outil d'administration à distance sur un contrôleur de domaine, défenses coupées par stratégie de groupe, serveurs de fichiers qui commencent à chiffrer.
+
+| Moment | Décision | Ce qui la rend bonne ou mauvaise |
+|---|---|---|
+| Première heure | Isoler ou observer ? | Un chiffrement en cours ne s'observe pas |
+| Nuit | Couper 3 sites ou 15 ? | Le périmètre connu, avec une date de révision |
+| Matin | Redémarrer lundi ? | Impossible tant que l'annuaire appartient à l'attaquant |
+| Jour 1 | Payer ? | Sauvegardes hors ligne intactes : non |
+| Jour 5 | Évincer | Porte fermée, persistances connues, contrôleur pivot prêt |
+| Jour 11 | Données publiées | Personnes prévenues, secrets exposés changés |
+
+**La leçon.** Trois alertes isolées ont été classées sans suite en cinq semaines. Le vrai gain est là : relier les petites alertes.
 
 ## 40.2 Scénario 2 — Compromission de messagerie (BEC)
 
-Un directeur financier d'une ETI française reçoit un email de son CEO demandant un virement urgent de 2,3 M€ vers un compte à Hong Kong. L'email provient du vrai compte M365 du CEO — compromis par un phishing 3 jours plus tôt. L'investigation via les Unified Audit Logs révèle : connexion depuis une IP nigériane, création d'une règle de forwarding (tous les emails du CFO redirigés vers une boîte externe), et envoi de 12 emails frauduleux à des partenaires bancaires. Confinement : désactivation du compte CEO, révocation de tous les tokens, suppression de la règle de forwarding, alerte aux banques. L'investigation montre que le phishing initial a exploité une absence de MFA (le CEO avait refusé le MFA pour « raisons de praticité »). Le virement a été bloqué par la banque (procédure de confirmation téléphonique pour les virements internationaux > 500 K€). RETEX : MFA obligatoire pour tous, sans exception, y compris la direction.
+**La situation.** La directrice financière reçoit du directeur général une demande de virement urgent de 2,3 M€. Le message vient de sa **vraie** boîte.
+
+**Ce que montrent les journaux :**
+
+- trois jours plus tôt, connexion réussie depuis un hébergeur étranger, après une page de connexion imitée ;
+- pas de MFA : le directeur l'avait refusée ;
+- règle qui range les réponses de la banque dans un dossier caché ;
+- douze e-mails envoyés à des partenaires.
+
+**Les gestes, dans l'ordre :**
+
+1. **appeler la banque** pour bloquer ou rappeler le virement ;
+2. désactiver le compte, révoquer les sessions ;
+3. exporter puis supprimer la règle ;
+4. chercher la même page de connexion chez les autres salariés ;
+5. prévenir les douze destinataires, par téléphone ;
+6. déposer plainte.
+
+**La leçon.** Le virement a été arrêté par une règle simple : rappeler la personne sur un numéro déjà connu. La MFA s'applique aussi à la direction.
 
 ## 40.3 Scénario 3 — Exfiltration de données / espionnage
 
-Une entreprise de biotechnologie française est alertée par un partenaire : des données de R&D confidentielles circulent sur un forum underground. L'investigation révèle un dwell time de 8 mois — un implant RAT installé via une clé USB trouvée dans le parking (social engineering physique). L'attaquant a exfiltré lentement (quelques centaines de Mo par semaine) via DNS tunneling, en dessous de tous les seuils d'alerte. L'AD n'est pas compromis (l'attaquant est resté avec des privilèges utilisateur standard sur un poste R&D). Confinement : isolation du poste, blocage du domaine de tunneling DNS. Le scénario illustre l'importance du NDR (le DNS tunneling aurait été détectable) et des règles DLP (l'accès massif aux fichiers R&D depuis un seul poste sur 8 mois aurait pu être alerté).
+**La situation.** Un partenaire prévient une entreprise de biotechnologie : ses documents de recherche circulent sur un forum.
+
+**L'enquête :**
+
+- un poste de recherche contacte depuis huit mois un domaine rare ;
+- les données partent en petits morceaux dans des requêtes DNS, quelques centaines de mégaoctets par semaine ;
+- l'outil a été installé par une clé USB trouvée sur le parking ;
+- aucun privilège d'administration, annuaire sain.
+
+**Les gestes :** rester discret, collecter mémoire et disque, chercher le même domaine partout, puis couper **en une fois** le domaine, le poste et le compte. Prévenir l'ANSSI ou la DGSI si le contexte évoque une puissance étrangère.
+
+**La leçon.** Aucun seuil de volume n'a été dépassé. Seules la **rareté** du domaine et la **longueur** des requêtes DNS trahissaient la fuite.
 
 ## 40.4 Scénario 4 — Compromission supply chain
 
-Un éditeur de logiciel de supervision industrielle publie une mise à jour contenant un implant malveillant (à la SolarWinds). L'implant est découvert 3 semaines après la mise à jour, quand un CERT sectoriel publie un advisory. 200 clients sont potentiellement touchés. L'investigation dans chaque organisation cliente doit déterminer : la mise à jour a-t-elle été installée ?, l'implant a-t-il été activé (communication C2 observée) ou est-il dormant ?, si activé, quelles actions l'attaquant a-t-il menées ? Le scénario illustre la complexité de l'IR supply chain : le périmètre est vaste (centaines de clients), la coordination avec l'éditeur est critique, et chaque client doit mener sa propre investigation.
+**La situation.** L'éditeur d'un logiciel de supervision industrielle a diffusé une mise à jour piégée. L'alerte arrive trois semaines plus tard, par un CERT sectoriel.
+
+**Quatre questions, dans l'ordre :**
+
+1. Avons-nous ce logiciel, et où ? (l'inventaire répond en minutes, ou en jours)
+2. La version piégée a-t-elle été installée ?
+3. L'implant a-t-il parlé à l'extérieur ? (DNS, proxy, pare-feu)
+4. Si oui, qu'a fait l'attaquant ensuite ?
+
+**Les gestes :** isoler les serveurs concernés même sans preuve d'activité, conserver leur image, changer les secrets qu'ils détenaient, attendre une version **confirmée saine** avant de réinstaller.
+
+**La leçon.** « Installé mais dormant » n'est pas « sans danger ». Le compte de service du logiciel avait souvent des droits partout.
 
 ## 40.5 Scénario 5 — Insider threat
 
-Un ingénieur R&D annonce sa démission pour rejoindre un concurrent. Après son départ, un audit DLP révèle : 50 Go de documentation technique copiée sur une clé USB dans les 2 semaines précédant le départ, et un upload de 15 Go vers un compte Google Drive personnel depuis le réseau d'entreprise. L'investigation forensic (analyse du poste, des logs DLP, des logs proxy) confirme les transferts. Le scénario illustre les spécificités de l'insider threat : les accès sont légitimes (pas de mouvement latéral classique), l'investigation est autant RH/juridique que technique, la gestion de la preuve doit être compatible avec une procédure disciplinaire ou pénale (vol de secrets de fabrication — article L.1227-1 du Code du travail et articles L.621-1 et suivants du Code de la propriété intellectuelle), et la communication interne est extrêmement sensible (pas de witch hunt, pas de rumeurs).
+**La situation.** Une personne du bureau d'études démissionne pour un concurrent. Après son départ, on découvre 50 Go copiés sur une clé USB et 15 Go envoyés vers un stockage personnel.
+
+**Ce qui change :**
+
+- les accès étaient **légitimes** : on cherche un usage anormal, pas une intrusion ;
+- les **RH et le juridique** pilotent, la technique fournit les preuves ;
+- l'enquête doit être proportionnée et respecter le règlement intérieur, la charte informatique et la vie privée ;
+- le poste rendu est **mis sous scellé**, pas réattribué ;
+- le nombre de personnes informées reste minimal.
+
+**Les fondements possibles**, à valider par un avocat : secret des affaires (article L. 151-1 du Code de commerce), secret de fabrication (L. 1227-1 du Code du travail), abus de confiance (314-1 du Code pénal).
+
+**La leçon.** Geler le poste d'une personne qui part vers un concurrent est une mesure simple, à prévoir avec les RH et à annoncer dans la charte.
 
 ---

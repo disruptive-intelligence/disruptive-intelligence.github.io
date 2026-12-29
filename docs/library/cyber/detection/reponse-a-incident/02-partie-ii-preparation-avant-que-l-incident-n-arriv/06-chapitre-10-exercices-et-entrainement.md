@@ -11,19 +11,37 @@ up:
 
 ## 10.1 Types d'exercices
 
-Les **exercices tabletop** sont des simulations sur papier : un scénario est présenté (« il est 22h, le SOC détecte une alerte EDR sur un DC, que faites-vous ? »), les participants discutent leurs décisions, les processus sont testés sans manipulation technique. Efficace pour tester l'IRP, la chaîne d'escalade, la communication, et la coordination entre équipes. Peu coûteux, rapide à organiser (2 à 4 heures), et adapté à la sensibilisation de la direction.
+| Type | Durée | Participants | Ce qu'il teste |
+|---|---|---|---|
+| **Sur table** | 2 à 4 h | Technique, puis direction | Plan, escalade, décisions, communication |
+| **Technique** | 1 à 3 jours | SOC, exploitation, équipe rouge ou violette | Détection, collecte, isolation |
+| **Restauration** | Une demi-journée | Exploitation | Durée réelle de remise en service |
+| **Crise complète** | 1 jour | Direction, communication, juridique, métiers | Toute la chaîne, sous pression |
 
-Les **exercices techniques** sont des simulations en environnement de lab ou en production contrôlée : un malware est déployé (avec l'accord de la direction), un mouvement latéral est simulé, les analystes doivent détecter, investiguer, et confiner. Efficace pour tester les compétences techniques, l'outillage, et les playbooks. Plus coûteux (nécessite un environnement de test et un red team ou purple team), mais irremplaçable pour valider la capacité opérationnelle réelle.
+Un exercice sur table prêt à jouer est au chapitre 54.
 
-Les **exercices de crise complets** impliquent la direction, la communication, le juridique, et les métiers — en plus de l'équipe technique. Le scénario inclut des éléments de pression réalistes : appel d'un journaliste (simulé), publication sur un faux leak site, pression des « clients » (acteurs de l'exercice). Efficace pour tester la gouvernance, la communication de crise, et la prise de décision stratégique. Lourd à organiser (une journée complète, préparation de plusieurs semaines), mais le seul moyen de tester la chaîne complète de la détection au RETEX.
+![Cinq personnes réunies autour d'un ordinateur portable pendant un exercice de cyberdéfense](../../../../assets/reponse-a-incident-exercice-cyber.webp)
+
+*Exercice de cyberdéfense de la Garde nationale de Géorgie, aux États-Unis. On apprend surtout à se répartir les rôles. Photo : [Georgia National Guard](https://www.flickr.com/photos/40994485@N04/14420620353), [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.fr).*
 
 ## 10.2 Fréquence et progression
 
-Fréquence minimale recommandée : exercice tabletop trimestriel, exercice technique semestriel, exercice de crise complet annuel. Chaque exercice est suivi d'un retex structuré avec plan d'amélioration. La progression va du simple au complexe : d'abord un seul type d'incident avec l'équipe technique seule, puis des scénarios multi-vecteurs avec des parties prenantes multiples.
+- Sur table : chaque trimestre si possible, deux fois par an au minimum.
+- Technique : deux fois par an.
+- Restauration : deux fois par an, sur un système différent à chaque fois.
+- Crise complète : une fois par an, **avec la direction**.
+
+Du simple au complexe : un seul incident avec l'équipe technique, puis plusieurs services. Chaque exercice finit par trois actions, un nom et une date.
 
 ## 10.3 Le test le plus simple et le plus révélateur
 
-Appeler les numéros de la chaîne d'escalade un dimanche matin à 7h pour vérifier que quelqu'un répond, que la personne connaît son rôle, et qu'elle sait qui mobiliser ensuite. Résultat habituel : 30 à 50 % d'échec au premier essai (numéro qui ne répond pas, personne qui ne sait pas qu'elle est d'astreinte, personne qui ne connaît pas la procédure). Ce test coûte 30 minutes et révèle plus de failles que n'importe quel audit de 3 semaines.
+Appeler la chaîne d'escalade un dimanche à 7 h, et vérifier trois choses :
+
+- quelqu'un répond ;
+- la personne connaît son rôle ;
+- elle sait qui appeler ensuite.
+
+Une demi-heure suffit. Numéros périmés et astreintes ignorées apparaissent tout de suite.
 
 ## 10.4 Fil rouge — BLACKTIDE : les exercices manqués
 

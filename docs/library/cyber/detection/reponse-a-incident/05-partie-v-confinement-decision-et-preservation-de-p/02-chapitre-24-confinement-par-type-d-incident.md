@@ -9,16 +9,28 @@ up:
   - index.md
 ---
 
-Ce chapitre détaille les stratégies de confinement spécifiques aux types d'incidents les plus courants.
+| Type | Premiers gestes | À ne pas faire |
+|---|---|---|
+| **Rançongiciel** | Couper Internet, mettre les sauvegardes hors d'atteinte, isoler, préserver un contrôleur de domaine | Restaurer trop tôt, éteindre sans réfléchir |
+| **Compte ou messagerie** | Bloquer, révoquer les sessions, retirer règles et applications, prévenir les contacts | Se contenter d'un nouveau mot de passe |
+| **Vol de données, espionnage** | Couper le canal connu, chercher les autres | Prévenir l'attaquant pour un gain minime |
+| **Équipement de bordure** | Isoler, copier son état, changer les secrets qu'il contient | Appliquer le correctif et considérer l'affaire close |
+| **Industriel (OT)** | Couper le lien avec l'informatique, passer en mode isolé, vérifier les automates | Redémarrer un automate sans la production |
+| **Tiers compromis** | Couper son accès, révoquer clés et comptes | Rouvrir sur simple parole |
 
-**Ransomware :** confinement réseau immédiat des segments touchés (priorité absolue), isolation du C2 (blocage du domaine/IP au pare-feu), protection immédiate des sauvegardes (déconnexion physique du NAS si sur le même réseau), vérification de l'intégrité des sauvegardes offline. Ne PAS éteindre les machines avant collecte forensic (la RAM contient des preuves critiques).
+**Allumer, éteindre, mettre en veille ?**
 
-**Compromission de compte / BEC :** désactivation du compte, reset du mot de passe, révocation de toutes les sessions actives, vérification des règles de forwarding email, notification aux contacts qui ont pu recevoir des emails frauduleux.
+| Machine | Geste préféré |
+|---|---|
+| Virtuelle | **Mettre en pause**, ou instantané avec la mémoire |
+| Physique Windows | **Veille prolongée** : la mémoire est écrite sur le disque |
+| Physique, veille impossible | Débrancher le réseau, laisser allumée |
+| Chiffrement visible, rien d'autre possible | **Éteindre** : on perd la mémoire, on sauve des fichiers |
 
-**Exfiltration / espionnage :** bloquer le canal d'exfiltration identifié (mais attention : l'attaquant peut avoir plusieurs canaux), évaluer si l'observation contrôlée est préférable au confinement immédiat (pour comprendre l'étendue avant de couper).
+« Ne jamais éteindre » est donc une règle par défaut, pas une loi. Sauver les données d'un serveur peut valoir plus que sa mémoire. Ces choix suivent la fiche du CERT-FR[^c24-rfx].
 
-**OT :** confinement de l'interface IT/OT (coupure des passerelles de supervision, isolation du réseau OT via le pare-feu IT/OT), vérification de l'intégrité des configurations d'automates avec les ingénieurs de production. Ne JAMAIS redémarrer un automate sans validation des ingénieurs — un automate dans un état intermédiaire peut causer un accident physique.
+Les gestes détaillés sont aux chapitres 46 à 52.
 
-**Supply chain :** isolation immédiate du lien avec le tiers compromis (désactivation VPN, blocage des flux réseau, révocation des API keys), notification du fournisseur.
+[^c24-rfx]: CERT-FR, [Chiffrement ou effacement en cours — Endiguement](https://cert.cyber.gouv.fr/fiche/CERTFR-2024-RFX-002/), mesure 2.
 
 ---

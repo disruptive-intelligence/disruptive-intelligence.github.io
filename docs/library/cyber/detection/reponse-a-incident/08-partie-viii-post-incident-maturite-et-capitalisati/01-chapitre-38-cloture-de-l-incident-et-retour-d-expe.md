@@ -11,35 +11,52 @@ up:
 
 ## 38.1 Quand considérer l'incident clos
 
-Critères techniques : éradication validée (Ch.29), surveillance post-nettoyage terminée sans alerte, tous les systèmes en production. Critères métiers : activité revenue à la normale, backlog rattrapé. Critères administratifs : notifications effectuées (ANSSI, CNIL), plainte déposée, assureur informé, rapport final livré, actions résiduelles attribuées et suivies.
+- **Technique** : éradication validée, surveillance terminée sans alerte, provisoire retiré.
+- **Métier** : activité normale, retard rattrapé.
+- **Administratif** : notifications complètes, plainte déposée, rapport remis, preuves archivées avec une durée de conservation.
 
-La clôture formelle est documentée : date, décideur, synthèse des résultats, et liste des actions résiduelles avec responsables et échéances.
+La clôture s'écrit : date, personne qui décide, risques restants, actions ouvertes avec un nom et une échéance.
 
 ## 38.2 Le RETEX structuré
 
-Le RETEX est mené 2 à 4 semaines après la clôture (assez proche pour que les mémoires soient fraîches, assez éloigné pour avoir le recul). Il implique toutes les parties prenantes (cellule technique, cellule exécutive, IT, métiers, communication, juridique). Il suit une structure en 5 parties.
+Deux à quatre semaines après la clôture. Deux heures suffisent, avec un ordre du jour :
 
-**Chronologie factuelle** : reconstitution des événements sans interprétation ni jugement. « Le serveur FS01-Lyon a été redémarré à 23h30 par l'admin d'astreinte sans collecte forensic préalable. » Pas : « L'admin d'astreinte a commis une erreur en redémarrant le serveur. »
+| Temps | Sujet |
+|---|---|
+| 20 min | **Chronologie**, sans jugement : « redémarré à 23 h 30, sans collecte » |
+| 20 min | **Ce qui a marché**, à conserver |
+| 30 min | **Ce qui a coincé** |
+| 30 min | **Causes** : cinq pourquoi sur les trois points les plus graves |
+| 20 min | **Actions** : cinq au maximum pour les 30 prochains jours |
 
-**Ce qui a fonctionné** : détection EDR efficace (l'alerte a déclenché la réponse), escalade rapide du SOC N2, mobilisation du PRIS dans les délais contractuels, décision de ne pas payer (justifiée par les sauvegardes intactes), communication maîtrisée.
+**Exemple de cinq pourquoi :**
 
-**Ce qui n'a pas fonctionné** : signaux faibles manqués (3 alertes classées faux positifs en 5 semaines), IRP jamais testé, sauvegardes quotidiennes non segmentées, absence de MFA sur le VPN prestataire, logs M365 limités (E3), comptes de service avec droits DA, redémarrage de serveurs sans collecte, absence de NDR.
+1. Pourquoi les sauvegardes quotidiennes ont-elles été chiffrées ? Le NAS était joignable depuis les serveurs.
+2. Pourquoi joignable ? Même segment réseau.
+3. Pourquoi le même segment ? Le NAS a été installé en urgence il y a trois ans.
+4. Pourquoi cela n'a-t-il pas été corrigé ? Personne ne suit les écarts d'architecture.
+5. Pourquoi personne ? Aucun responsable désigné.
 
-**Causes racines** (Root Cause Analysis) : pourquoi le phishing a-t-il réussi ? (pas de MFA sur le VPN du sous-traitant + pas de sandbox email sur les pièces jointes). Pourquoi l'attaquant a-t-il pu progresser ? (compte de service `svc_deploy` avec droits Domain Admin et mot de passe faible). Pourquoi l'exfiltration n'a-t-elle pas été détectée ? (pas de NDR, exfiltration via services cloud légitimes, pas de DLP sur les partages).
+L'action utile n'est pas « déplacer le NAS », mais « désigner un responsable et revoir les écarts chaque trimestre ». Il faut faire les deux.
 
-**Recommandations priorisées** : chaque recommandation est classée par impact, faisabilité, urgence, et budget.
+**Bonne ou mauvaise recommandation :**
+
+| À éviter | Préférer |
+|---|---|
+| « Sensibiliser les utilisateurs » | « MFA résistante au phishing pour les 40 comptes à privilèges, avant le 30 juin, responsable : équipe identité » |
+| « Améliorer la supervision » | « Alerte sur toute création de compte administrateur, testée une fois par mois » |
 
 ## 38.3 Culture du RETEX sans blâme
 
-Le RETEX ne fonctionne que dans un environnement de sécurité psychologique. Les participants doivent pouvoir décrire leurs erreurs sans crainte de sanction. L'admin qui a redémarré les serveurs doit pouvoir dire « j'ai redémarré les serveurs parce que je pensais que c'était la bonne chose à faire et personne ne m'avait dit de ne pas le faire » — sans être blâmé. La culture du blâme tue le RETEX : les gens cachent leurs erreurs au lieu de les documenter, et les mêmes erreurs se reproduisent.
-
-Le RETEX vise à améliorer le système, pas à punir les individus. La question n'est pas « qui a fait une erreur ? » mais « quel processus a permis que cette erreur soit possible, et comment le corriger ? »
+- On cherche **ce qui a rendu l'erreur possible**, pas qui l'a commise.
+- Une personne sanctionnée pour avoir parlé, et la suivante se taira.
+- La règle s'annonce en début de réunion, par la direction.
 
 ## 38.4 Fil rouge — BLACKTIDE : le RETEX final
 
 > **🔍 BLACKTIDE — Épisode 38 (conclusion du fil rouge)**
 >
-> Réunion RETEX le 11 avril 2026, 3 semaines après la clôture. Présents : Nadia (IR lead), Marc (RSSI), Thomas et Léa (PRIS CyberForce), Karim et Fatima (SOC), David (admin), le DPO, et un représentant de la direction générale.
+> Réunion RETEX le jeudi 30 avril 2026, 3 semaines après la clôture. Présents : Nadia (IR lead), Marc (RSSI), Thomas et Léa (PRIS CyberForce), Karim et Fatima (SOC), David (admin), le DPO, et un représentant de la direction générale.
 >
 > **15 recommandations validées :**
 >

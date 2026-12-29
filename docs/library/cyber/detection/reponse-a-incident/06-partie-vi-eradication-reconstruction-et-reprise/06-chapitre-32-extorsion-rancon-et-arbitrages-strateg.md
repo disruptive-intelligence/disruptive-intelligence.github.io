@@ -11,21 +11,51 @@ up:
 
 ## 32.1 Le paysage de l'extorsion en 2025-2026
 
-L'extorsion cyber a considérablement évolué. La **simple extorsion** (chiffrement seul) est devenue rare — la plupart des victimes qui ont de bonnes sauvegardes refusent de payer. La **double extorsion** (chiffrement + menace de publication des données exfiltrées) est le standard depuis 2020 — même si la victime peut restaurer ses systèmes, la menace de publication de données sensibles crée une pression supplémentaire. La **triple extorsion** (chiffrement + publication + pression directe sur les clients, employés, ou partenaires de la victime) se développe — certains groupes contactent directement les clients de la victime pour les informer de la fuite, ou menacent les employés individuellement. Certains groupes abandonnent le chiffrement et ne pratiquent que l'exfiltration avec menace de publication (**pure data extortion**) — ce modèle nécessite moins de compétences techniques et génère des revenus significatifs.
+| Forme | Levier |
+|---|---|
+| **Simple** | Chiffrement |
+| **Double** | Chiffrement et menace de publication |
+| **Triple** | S'y ajoutent les clients, les salariés ou un déni de service |
+| **Vol seul** | Aucune panne, uniquement la menace de publier |
+
+- Au troisième trimestre 2026, **près de 80 %** des incidents suivis par Coveware se sont conclus sans paiement[^c32-cov].
+- Le même rapport s'appuie sur la fuite des échanges d'un groupe d'extorsion : la promesse d'effacer les données ne peut pas être vérifiée, et la revente ou une nouvelle demande restent possibles après paiement.
 
 ## 32.2 Payer ou ne pas payer : les arguments
 
-**Arguments pour ne pas payer :** position de principe (ne pas financer le crime), pas de garantie que le déchiffreur fonctionnera, pas de garantie que les données ne seront pas publiées (les attaquants mentent), signal envoyé que l'organisation est une « bonne payeuse » (risque de reciblage), risque de sanctions OFAC/UE (si l'opérateur est sanctionné), et positionnement éthique (l'ANSSI et les autorités françaises recommandent de ne pas payer).
+Les autorités françaises recommandent de **ne pas payer**.
 
-**Arguments pour payer :** quand les sauvegardes sont détruites et que l'activité ne peut pas reprendre autrement (survie de l'entreprise en jeu), quand des vies sont en danger (hôpital sans accès aux dossiers patients), quand le coût de la non-reprise dépasse significativement le montant de la rançon. Payer n'est pas illégal en France (ce n'est pas une interdiction légale mais une recommandation de l'ANSSI), mais c'est une décision stratégique avec des implications juridiques, éthiques et réputationnelles.
+| Question | Si la réponse est… |
+|---|---|
+| Peut-on restaurer ? | Oui : l'intérêt du paiement s'effondre |
+| Des vies ou la survie de l'organisation sont-elles en jeu ? | Oui : la direction doit être conseillée, vite |
+| Paye-t-on pour un outil de déchiffrement ? | Il peut être lent, incomplet ou défectueux |
+| Paye-t-on pour le silence ? | Rien ne le garantit, les obligations de notification demeurent |
+| Le groupe est-il sous sanctions ? | Le paiement peut être une infraction |
+| Que dit l'assurance ? | Clause, accord préalable, plainte sous 72 h |
+
+- Payer n'est pas interdit en soi en France. Les régimes de sanctions et les règles sur le financement du terrorisme s'appliquent.
+- **Payer ne supprime pas l'accès** : l'éviction reste à faire.
+- La décision revient à la direction, par écrit, avec son conseil juridique.
 
 ## 32.3 Si la décision est de payer
 
-Engagement d'un négociateur spécialisé (certains PRIS ou courtiers spécialisés offrent ce service — la négociation est un métier, pas une improvisation). Vérification de la liste des sanctions OFAC et de l'UE (payer une entité sanctionnée expose à des sanctions pénales). Négociation du montant (les rançons sont systématiquement négociables — des réductions de 40 à 60 % sont courantes). Test du déchiffreur sur un échantillon avant paiement complet. Documentation exhaustive pour l'assureur (si la police couvre la rançon — ce qui est de moins en moins fréquent en France depuis la loi LOPMI de 2023 qui conditionne le remboursement au dépôt de plainte dans les 72h).
+1. Prévenir les enquêteurs et l'assureur **avant** tout échange.
+2. Passer par un négociateur professionnel. Personne d'interne n'écrit à l'attaquant.
+3. Faire vérifier les sanctions européennes et américaines par un juriste.
+4. Exiger une preuve : quelques fichiers déchiffrés, une liste des données volées.
+5. Tester l'outil reçu sur des **copies**, dans un environnement isolé.
+6. Tout conserver : échanges, adresses de portefeuille, montants.
+
+Même sans intention de payer, le site de négociation donne des informations : volume annoncé, échantillons, compte à rebours. Seuls le prestataire ou les enquêteurs s'y connectent.
 
 ## 32.4 Gestion de la publication des données
 
-Si la décision est de ne pas payer (ou si l'attaquant publie malgré le paiement), la publication des données sur le leak site est quasi certaine. L'organisation doit anticiper : monitoring du leak site pour détecter la publication dès qu'elle survient, communication proactive vers les personnes concernées (RGPD — notification aux personnes dont les données sont publiées), communication publique préparée (communiqué de presse factuel, validé juridiquement), et analyse des données publiées (quelles données exactement ? le volume correspond-il à l'exfiltration estimée ? y a-t-il des données de tiers ?).
+- **Avant** : préparer les messages, la ligne téléphonique, la liste des personnes à prévenir.
+- **Surveiller** le site de revendication par un prestataire.
+- **Après publication** : faire récupérer et analyser les données dans un cadre validé par le juridique. Télécharger soi-même un fichier volé peut poser un problème de droit et de sécurité.
+- **Comparer** à l'estimation de l'enquête, compléter la notification à la CNIL.
+- **Changer** tout secret trouvé dans les fichiers publiés : mots de passe, clés, schémas réseau.
 
 ## 32.5 Fil rouge — BLACKTIDE : la rançon
 
@@ -37,6 +67,8 @@ Si la décision est de ne pas payer (ou si l'attaquant publie malgré le paiemen
 >
 > **Décision : ne pas payer.** Documentée, signée par le CEO. Motifs : sauvegardes exploitables, pas de garantie sur les données, refus éthique de financer le crime. La rançon n'est pas couverte par l'assurance (exclusion contractuelle).
 >
-> J+10 : PhantomCrypt publie les données sur son leak site. Le DPO notifie les 8 000 employés dont les données RH sont concernées. L'image de marque est impactée — 3 articles dans la presse spécialisée, 1 article dans un quotidien national. Le cours de bourse d'Arvantis baisse de 2,3 % avant de se stabiliser.
+> J+11, à la fin du compte à rebours : PhantomCrypt publie les données sur son leak site. Le DPO notifie les 8 000 employés dont les données RH sont concernées. L'image de marque est impactée — 3 articles dans la presse spécialisée, 1 article dans un quotidien national. Le cours de bourse d'Arvantis baisse de 2,3 % avant de se stabiliser.
+
+[^c32-cov]: Coveware, [The Silent Ransom Group leak shows why paying for silence fails](https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/), 28 octobre 2026. Échantillon : les dossiers traités par cette société.
 
 ---

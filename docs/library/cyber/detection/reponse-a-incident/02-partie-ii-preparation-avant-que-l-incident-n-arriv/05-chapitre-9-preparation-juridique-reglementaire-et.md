@@ -11,32 +11,80 @@ up:
 
 ## 9.1 Obligations de notification
 
-Le paysage réglementaire français impose plusieurs obligations de notification en cas d'incident cyber, avec des délais et des destinataires différents.
+**Le tableau à garder sous la main :**
 
-**ANSSI — OIV :** les Opérateurs d'Importance Vitale doivent notifier l'ANSSI dans les délais prescrits par les arrêtés sectoriels (variable selon le secteur, mais typiquement « sans délai » pour les incidents majeurs). La notification est obligatoire, et le non-respect peut entraîner des sanctions. L'ANSSI peut déployer des équipes du CERT-FR en appui.
+| Qui | À qui | Délai | Point de départ |
+|---|---|---|---|
+| **Responsable d'un traitement de données personnelles** | CNIL | 72 h | Prise de connaissance de la violation |
+| | Personnes concernées, si risque élevé | Dans les meilleurs délais | |
+| **Entité essentielle ou importante** (NIS 2) | ANSSI | 24 h, puis 72 h, puis rapport à un mois | Connaissance d'un incident important |
+| | Destinataires du service, s'ils sont touchés | Sans retard injustifié | |
+| **Opérateur d'importance vitale** | ANSSI | Règles sectorielles ; 24 h dans le nouveau régime | Connaissance de l'incident |
+| **Entité financière** (DORA) | ACPR ou AMF | 4 h après le classement en incident majeur, 24 h au plus tard ; puis 72 h ; puis un mois | Classement, connaissance |
+| **Établissement de santé** | Agence régionale de santé et CERT Santé, par le portail de signalement | Sans délai | Incident grave |
+| **Assuré cyber** | Plainte | 72 h | Connaissance de l'atteinte |
+| | Assureur | Selon le contrat, souvent 24 à 48 h | Connaissance |
 
-**NIS 2 — Entités essentielles et importantes :** la directive NIS 2, en cours de transposition en France via la « Loi Résilience » (adoptée en commission spéciale à l'Assemblée nationale en septembre 2025, adoption finale attendue début 2026), imposera une notification initiale sous 24 heures (alerte préliminaire indiquant qu'un incident significatif a été détecté) et une notification complète sous 72 heures (analyse de l'incident, impact, mesures prises). Les entités concernées sont considérablement plus nombreuses qu'avec NIS 1 : environ 15 000 entités en France, réparties en « entités essentielles » et « entités importantes » selon leur secteur et leur taille. Les sanctions prévues sont significatives (amendes administratives pouvant atteindre 10 M€ ou 2 % du CA mondial pour les entités essentielles).
+**NIS 2 en France.** La loi du 23 décembre 2026, dite « loi Résilience », a été publiée le 24 décembre[^c9-loi]. Son article 19 prévoit :
 
-**CNIL — Violations de données personnelles :** notification sous 72 heures après la « prise de connaissance » de la violation (article 33 du RGPD). La « prise de connaissance » n'est pas le moment de la détection de l'incident, mais le moment où l'organisation acquiert une certitude raisonnable que des données personnelles sont compromises. La notification doit décrire la nature de la violation, les catégories de données concernées, le nombre de personnes touchées, les conséquences probables, et les mesures prises. Si la violation présente un risque élevé pour les personnes (données de santé, données bancaires, données permettant l'usurpation d'identité), la notification aux personnes concernées est également obligatoire (article 34 du RGPD).
+1. **24 heures** : notification initiale, avec l'origine malveillante ou un effet à l'étranger s'ils sont suspectés ;
+2. **72 heures** : notification intermédiaire, avec une première évaluation de la gravité, de l'impact et des indicateurs de compromission ;
+3. **un mois** après la précédente : rapport final, ou rapport d'avancement si l'incident n'est pas traité.
 
-**Forces de l'ordre :** le dépôt de plainte n'est pas une obligation réglementaire mais une recommandation forte, et il est souvent nécessaire pour activer l'assurance cyber. La plainte se fait auprès du procureur de la République (parquet de Paris, section J3 cybercriminalité pour les affaires complexes). Le dépôt de plainte ne nécessite pas d'avoir terminé l'investigation — il peut être fait dès que l'incident est confirmé, avec les éléments disponibles à ce stade.
+- Un incident est **important** s'il cause ou peut causer une perturbation grave du service, des pertes financières significatives, ou des dommages considérables à d'autres.
+- Amendes : jusqu'à 10 M€ ou 2 % du chiffre d'affaires mondial pour une entité essentielle, 7 M€ ou 1,4 % pour une entité importante. L'État et les collectivités en sont exclus.
+- Des décrets doivent encore préciser certaines modalités. Suivre le site de l'ANSSI.
+- Le volet sur les opérateurs d'importance vitale entrera en vigueur par décret, au plus tard un an après la promulgation. D'ici là, les règles sectorielles actuelles s'appliquent.
 
-La préparation de ces notifications en amont (templates pré-rédigés en Annexe C, contacts identifiés, processus documenté) accélère considérablement la réponse le jour J.
+**CNIL.**
+
+- La « prise de connaissance » correspond à une certitude **raisonnable** que des données personnelles sont touchées.
+- Une notification incomplète à 72 heures vaut mieux qu'une notification complète en retard : la CNIL prévoit un envoi en deux temps[^c9-cnil].
+- Un chiffrement sans vol est **aussi** une violation : la disponibilité est atteinte.
+- Toute violation s'inscrit dans le registre interne, même si elle n'est pas notifiée.
+
+**Forces de l'ordre.**
+
+- La plainte n'est pas obligatoire, mais elle est nécessaire à l'enquête.
+- Elle conditionne l'indemnisation : plainte dans les **72 heures** après avoir eu connaissance de l'atteinte[^c9-lopmi]. Cela vaut pour tous les dommages assurés, pas seulement la rançon.
+- L'enquête interne n'a pas besoin d'être terminée. On complète ensuite.
+
+> **Piège fréquent :** les délais de la CNIL, de l'ANSSI et de l'assureur ne partent pas du même moment. Noter dans la main courante **l'heure de chaque prise de connaissance**, et qui l'a constatée.
 
 ## 9.2 Cadre contractuel des prestataires et assurance cyber
 
-Le contrat avec le prestataire PRIS doit prévoir les SLA d'intervention (délai maximum entre l'appel et l'arrivée sur site ou la connexion à distance), le périmètre (quelles activités PRIS sont couvertes — toutes les 5 activités du référentiel ANSSI ?), les conditions de remontée d'information (que communique le PRIS au commanditaire, quand, sous quelle forme), les clauses de confidentialité (le PRIS a accès aux données les plus sensibles de l'organisation), et la responsabilité en cas de perte de preuve.
+**Contrat de réponse à incident, à vérifier :**
 
-L'assurance cyber est un élément de plus en plus important de la préparation IR. Les points clés à connaître avant l'incident : les conditions d'activation (notification dans les délais — souvent 24 à 48h, préservation des preuves, non-aggravation), la couverture (frais de réponse à incident, perte d'exploitation, frais juridiques, frais de notification, communication de crise — et éventuellement la rançon, sujet controversé et variable selon les polices), les exclusions (actes de guerre, faute intentionnelle, certaines exclusions spécifiques), les plafonds et franchises, et la liste de prestataires agréés par l'assureur (vérifier la compatibilité avec le PRIS sous contrat).
+- [ ] délai de prise en charge à distance et sur site, week-end compris ;
+- [ ] activités couvertes et qualifications détenues ;
+- [ ] prix à la journée et nombre de jours réservés ;
+- [ ] confidentialité, lieu de stockage des preuves, durée de conservation ;
+- [ ] propriété des preuves et du rapport.
+
+**Contrat d'assurance, à vérifier :**
+
+- [ ] numéro d'appel et délai de déclaration ;
+- [ ] prestataires imposés, compatibles ou non avec le vôtre ;
+- [ ] frais couverts : réponse, perte d'exploitation, juridique, notification ;
+- [ ] exclusions, plafond, franchise ;
+- [ ] mesures de sécurité déclarées à la souscription. Une MFA annoncée mais absente peut coûter l'indemnisation.
+
+**Contrats des sous-traitants :** obligation d'alerter, délai, MFA sur les accès distants, droit d'audit, remise des journaux.
 
 ## 9.3 Conservation de preuve et recevabilité judiciaire
 
-Les preuves collectées pendant l'IR peuvent être utilisées dans une procédure pénale (plainte pour accès frauduleux aux systèmes — art. 323-1 du Code pénal, extorsion — art. 312-1, destruction de données — art. 323-2) ou civile (action contre un prestataire défaillant, contentieux assurance). Pour être recevables, elles doivent respecter la chaîne de custody : documentation de chaque acquisition, calcul et vérification des hash SHA256, stockage sécurisé et intégrité vérifiable. Le détail de la chaîne de custody est traité au Ch.25.
+Infractions les plus courantes : accès frauduleux (art. 323-1 du Code pénal), entrave au système (323-2), extraction ou modification de données (323-3), extorsion (312-1).
+
+Au pénal, la preuve est libre : un élément imparfait n'est pas écarté d'office, mais sa force dépend de la façon dont il a été recueilli. D'où l'intérêt de noter qui, quand, comment, et de calculer les empreintes. La méthode est au chapitre 25.
 
 ## 9.4 Fil rouge — BLACKTIDE : les obligations d'Arvantis
 
 > **🔍 BLACKTIDE — Épisode 9**
 >
-> Arvantis est OIV sur 2 sites (Fos-sur-Mer et Lyon) → notification ANSSI obligatoire, effectuée le samedi 15 mars à 08h00. Données RH de 8 000 employés potentiellement exfiltrées (noms, adresses, RIB, numéros de sécurité sociale) → notification CNIL sous 72h, préparée par le DPO dès le samedi, envoyée le lundi 17 mars. Contrat PRIS en place avec CyberForce (SLA : 12h le week-end, couverture des 5 activités PRIS). Assurance cyber souscrite auprès d'AXA XL (plafond 5 M€, franchise 200 K€, exclusion rançon dans cette police, liste de prestataires agréés incluant CyberForce).
+> Arvantis est OIV sur 2 sites (Fos-sur-Mer et Lyon) → notification ANSSI obligatoire, effectuée le samedi 14 mars à 08h00. Données RH de 8 000 employés potentiellement exfiltrées (noms, adresses, RIB, numéros de sécurité sociale) → notification CNIL sous 72h, préparée par le DPO dès le samedi, envoyée le lundi 16 mars, avant la limite des 72h. Contrat PRIS en place avec CyberForce (SLA : 12h le week-end, couverture des 5 activités PRIS définies à cette date). Assurance cyber souscrite auprès d'AXA XL (plafond 5 M€, franchise 200 K€, exclusion rançon dans cette police, liste de prestataires agréés incluant CyberForce).
+
+[^c9-loi]: [Loi n° 2026-1234 du 23 décembre 2026](https://www.senat.fr/dossier-legislatif/pjl24-033.html) relative à la résilience des infrastructures critiques et au renforcement de la cybersécurité, JO du 24 décembre 2026 (dossier du Sénat).
+[^c9-cnil]: CNIL, [Notifier une violation de données personnelles](https://www.cnil.fr/fr/services-en-ligne/notifier-une-violation-de-donnees-personnelles)
+[^c9-lopmi]: Article L. 12-10-1 du code des assurances, expliqué par [Osborne Clarke](https://www.osborneclarke.com/fr/insights/cyber-attaque-le-depot-dune-plainte-dans-les-72-heures-devient-obligatoire-pour-etre)
 
 ---

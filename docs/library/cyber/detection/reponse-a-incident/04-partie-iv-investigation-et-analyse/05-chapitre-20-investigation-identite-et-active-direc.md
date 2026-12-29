@@ -11,29 +11,41 @@ up:
 
 ## 20.1 Pourquoi l'AD est la cible ultime
 
-Dans la quasi-totalité des compromissions Windows, l'objectif stratégique de l'attaquant est le contrôle de l'Active Directory. L'AD gère l'authentification de tous les utilisateurs, les autorisations sur toutes les ressources, le déploiement de logiciels et de configurations via GPO, et les secrets (hashes NTLM, clés Kerberos, mots de passe en clair dans certains cas). Compromettre l'AD signifie contrôler l'ensemble du SI Windows — c'est pourquoi l'investigation AD est la composante la plus critique de l'IR dans un environnement Windows.
+L'Active Directory décide qui entre où, et pousse logiciels et réglages sur tout le parc. Qui le contrôle peut :
+
+- se faire passer pour n'importe quel compte ;
+- déployer un rançongiciel par stratégie de groupe ;
+- désactiver les défenses partout ;
+- laisser des accès discrets qui survivent aux changements de mots de passe.
 
 ## 20.2 Techniques d'attaque AD et leur détection
 
-**Kerberoasting :** l'attaquant demande des TGS (Ticket Granting Service) pour des comptes de service ayant un SPN (Service Principal Name), puis cracke les tickets offline pour obtenir le mot de passe en clair. Détection : Event ID 4769 avec encryption type RC4 (0x17), en volume anormal. Implication IR : si un compte de service avec droits DA a un mot de passe faible, il a été compromis.
+| Technique | Ce que fait l'attaquant | Trace | Ce qu'il faut en conclure |
+|---|---|---|---|
+| **Kerberoasting** | Demande des tickets de service, casse le mot de passe hors ligne | 4769 en nombre depuis un même compte, chiffrement `0x17` (RC4) | Changer le mot de passe des comptes demandés, surtout les privilégiés |
+| **DCSync** | Imite un contrôleur de domaine pour obtenir les secrets | 4662 avec les droits de réplication, par un compte qui n'est pas un contrôleur | Tous les secrets du domaine sont perdus, krbtgt compris |
+| **Golden Ticket** | Fabrique un ticket avec le secret de krbtgt | 4769 sans demande 4768 correspondante ; compte ou domaine incohérent ; alerte Defender for Identity | Deux changements du mot de passe krbtgt |
+| **Droits modifiés** | S'ajoute des permissions sur un objet | 5136 sur `nTSecurityDescriptor` | Comparer aux droits d'origine |
+| **AD CS** | Obtient un certificat au nom d'un autre | 4886 et 4887 sur l'autorité | Révoquer : un certificat survit au changement de mot de passe |
+| **Stratégie de groupe** | Pousse un script ou une tâche | 5136, 5137, fichiers récents dans SYSVOL | Lister les machines qui l'ont appliquée |
 
-**DCSync :** l'attaquant simule un contrôleur de domaine pour demander la réplication des hashes NTLM de tous les comptes, y compris le krbtgt. Détection : Event ID 4662 avec les GUID de réplication (`1131f6ad-...` et `1131f6aa-...`), provenant d'une machine qui n'est pas un DC. Implication IR : si le DCSync a réussi, TOUS les hashes sont compromis — y compris le krbtgt (Golden Ticket possible).
+Deux précisions utiles :
 
-**Golden Ticket :** l'attaquant forge un TGT (Ticket Granting Ticket) avec le hash du compte krbtgt, lui donnant un accès illimité au domaine, sans expiration normale. Détection : anomalies dans les tickets Kerberos (lifetime anormalement long, SID incohérent), Event ID 4769 avec des tickets dont les propriétés ne correspondent pas à la politique du domaine. Implication IR : si un Golden Ticket a été créé, l'attaquant peut s'authentifier comme n'importe quel utilisateur du domaine, même après un reset des mots de passe — seul un double reset du krbtgt invalide les Golden Tickets.
-
-**Modifications d'ACL/DACL :** l'attaquant modifie les permissions sur des objets AD (OU, groupes, comptes) pour se donner des droits persistants (GenericAll, WriteDACL, AddMember). Ces modifications sont subtiles et difficiles à détecter sans un audit AD dédié. Outils de détection : BloodHound (visualisation des chemins d'attaque), PingCastle (score de sécurité AD et identification des faiblesses), Purple Knight (audit automatisé).
+- la **durée de vie d'un ticket n'apparaît pas** dans les journaux des contrôleurs. Un ticket de dix ans se voit sur la machine qui le détient (`klist`), pas dans l'événement 4769 ;
+- le chiffrement AES n'exclut pas un Kerberoasting, il le ralentit.
 
 ## 20.3 Évaluation de la profondeur de compromission
 
-Les questions critiques que l'investigateur doit trancher pour déterminer le plan d'éradication :
+- [ ] **krbtgt** : un DCSync, une copie de `ntds.dit` ou un contrôleur compromis suffisent à le considérer comme perdu ;
+- [ ] **comptes** : membres des groupes privilégiés, comptes créés ou réactivés sur la période ;
+- [ ] **stratégies de groupe** créées ou modifiées ;
+- [ ] **droits** sur la racine du domaine, `AdminSDHolder`, l'OU des contrôleurs ;
+- [ ] **relations d'approbation** avec d'autres domaines ;
+- [ ] **AD CS** : modèles modifiés, certificats délivrés ;
+- [ ] **Entra Connect** : serveur touché, donc cloud à vérifier ;
+- [ ] **DSRM** : mot de passe de secours changé, valeur de registre `DsrmAdminLogonBehavior`.
 
-Le **krbtgt est-il compromis ?** Si oui → le double reset est obligatoire (Ch.27). Un seul reset ne suffit pas car Kerberos retient les 2 derniers mots de passe du krbtgt — il faut donc 2 resets espacés de 12h minimum pour invalider tous les tickets.
-
-Des **comptes admin cachés** ont-ils été créés ? Vérification de tous les groupes privilégiés (Domain Admins, Enterprise Admins, Schema Admins, Administrators, mais aussi les groupes avec des délégations non standard) et de toutes les créations de comptes récentes.
-
-Des **GPO malveillantes** existent-elles ? Revue de toutes les GPO créées ou modifiées récemment — une GPO malveillante peut déployer du malware, désactiver des défenses, ou modifier des configurations de sécurité sur tout le parc.
-
-Les **ACL/DACL** ont-elles été modifiées ? Des permissions anormales sur des objets critiques (OU des DC, OU des serveurs, comptes de service) peuvent permettre une re-compromission même après éradication.
+Les requêtes PowerShell sont au chapitre 49.
 
 ## 20.4 Fil rouge — BLACKTIDE : la profondeur de la compromission AD
 
@@ -43,7 +55,7 @@ Les **ACL/DACL** ont-elles été modifiées ? Des permissions anormales sur des 
 >
 > **DCSync confirmé** sur DC01 à J-14. L'attaquant a obtenu tous les hashes NTLM du domaine, y compris le hash du krbtgt. **→ Golden Ticket possible et probable.**
 >
-> **Golden Ticket utilisé.** L'analyse des logs Kerberos montre des TGT avec un lifetime de 10 ans (la politique du domaine est de 10 heures) — signature d'un Golden Ticket.
+> **Golden Ticket utilisé.** Les trois contrôleurs ont émis des tickets de service (4769) pour un compte sans aucune demande initiale (4768) correspondante. Sur FS01-Cologne, `klist` montre un ticket valable dix ans, alors que la politique du domaine est de 10 heures.
 >
 > **3 comptes admin cachés** créés à J-12 dans l'OU `OU=ServiceAccounts,OU=IT,DC=arvantis,DC=local` : `svc_monitor01`, `svc_backup_ext`, `svc_audit_temp`. Noms choisis pour se fondre dans les comptes de service légitimes. Tous membres du groupe Domain Admins.
 >
@@ -53,6 +65,6 @@ Les **ACL/DACL** ont-elles été modifiées ? Des permissions anormales sur des 
 >
 > **DSRM password** : non modifié par l'attaquant (il n'en a pas eu besoin — le Golden Ticket lui suffisait).
 >
-> **Conclusion de Léa :** « L'AD est compromis en profondeur. Un simple reset de mots de passe ne suffit pas. Il faut un double reset du krbtgt, la suppression des 3 comptes cachés, le retrait de la GPO malveillante, et la correction des ACL. La reconstruction complète de l'AD n'est pas strictement nécessaire si ces actions sont menées proprement, mais le risque résiduel n'est pas nul. »
+> **Conclusion de Léa :** « L'AD est compromis en profondeur. Un simple reset de mots de passe ne suffit pas. Il faut réinstaller les trois contrôleurs de domaine à partir d'un contrôleur pivot isolé, changer deux fois le mot de passe krbtgt, supprimer les 3 comptes cachés, retirer la GPO et corriger les ACL. Repartir d'un annuaire vide n'est pas nécessaire si tout cela est fait proprement, mais le risque résiduel n'est pas nul. »
 
 ---

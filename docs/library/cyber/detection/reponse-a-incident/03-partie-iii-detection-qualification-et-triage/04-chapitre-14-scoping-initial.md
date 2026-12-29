@@ -13,32 +13,59 @@ délimiter l'étendue de la compromission
 
 ## 14.1 La question la plus critique et la plus difficile
 
-L'attaquant a-t-il compromis un seul poste, un segment réseau, ou le domaine entier ? La réponse conditionne toutes les décisions suivantes : le périmètre du confinement (isoler 3 machines ou 3 sites ?), le dimensionnement de l'équipe IR (3 analystes ou 15 ?), les notifications réglementaires (incident technique interne ou violation de données à déclarer ?), et la durée prévisible de la réponse (2 jours ou 3 semaines ?).
+Un poste, un segment ou tout le domaine ? La réponse détermine le confinement, la taille de l'équipe, les notifications et la durée.
 
-Le scoping est un exercice d'approximation rapide — il sera affiné au fil de l'investigation, mais la première estimation doit être produite dans les premières heures pour guider les décisions de confinement. Sous-estimer le périmètre conduit à un confinement insuffisant. Surestimer conduit à un impact business disproportionné.
+- **Sous-estimer** laisse l'attaquant derrière le cordon.
+- **Surestimer** arrête l'activité pour rien.
+- Une première estimation est due dans les premières heures, même fausse. Elle sera corrigée.
 
 ## 14.2 Méthode de scoping rapide
 
-Croiser les sources disponibles dans les premières heures pour délimiter le périmètre. Les IoC identifiés (hash du malware, domaine C2, IP C2) sont recherchés sur l'ensemble du parc via l'EDR — quelles machines ont communiqué avec le C2, exécuté le hash, ou présenté les mêmes artefacts ? Les logs d'authentification Active Directory sont analysés — quels comptes ont été utilisés, depuis quelles machines, à quelles heures ? Y a-t-il des authentifications anormales (geo-impossible, horaires inhabituels, comptes de service utilisés manuellement) ? Les logs réseau sont examinés — quels systèmes communiquent avec des destinations suspectes ?
+Partir de ce qu'on a, et **pivoter** :
 
-L'intersection de ces sources donne le périmètre initial : les machines confirmées compromises, les machines probablement compromises, et les machines non touchées (à ce stade).
+```mermaid
+flowchart LR
+    A["Une machine<br/>suspecte"] --> B["Comptes qui s'y<br/>sont connectés"]
+    B --> C["Autres machines<br/>où ces comptes<br/>sont apparus"]
+    A --> D["Fichiers, tâches,<br/>services de l'attaquant"]
+    D --> E["Même trace<br/>ailleurs dans le parc"]
+    A --> F["Adresses et domaines<br/>contactés"]
+    F --> G["Autres machines<br/>qui les contactent"]
+    C --> H["Nouvelle machine<br/>suspecte"]
+    E --> H
+    G --> H
+    H --> A
+```
+
+
+Le tour s'arrête quand un passage complet n'apporte **aucune nouvelle machine**. Tenir un tableau à jour :
+
+| Machine | État | Preuve | Première trace | Comptes exposés | Collecte | Action |
+|---|---|---|---|---|---|---|
+| FS01 | Confirmée | Service PsExec (7045) | 13/03 21:52 UTC | `svc_deploy` | Triage fait | Isolée |
+| PC-214 | Suspecte | Connexion du même compte | 12/03 08:10 UTC | utilisateur local | À faire | Surveillée |
+| SRV-WEB | Écartée | Aucune trace, journaux complets | sans objet | aucun | Journaux | Aucune |
+
+Trois états seulement : **confirmée, suspecte, écartée**. « Pas de trace » n'est pas « écartée » si les journaux manquent.
 
 ## 14.3 Première timeline
 
-La timeline provisoire est la reconstitution chronologique des événements identifiés à ce stade. Elle sera enrichie et corrigée tout au long de l'investigation (Ch.17), mais la première version oriente le scoping : si le premier signe de compromission remonte à 5 semaines, tout ce qui s'est passé pendant ces 5 semaines doit être investigué.
+- Une ligne par fait : heure UTC, machine, compte, action, source.
+- La première version sert à trouver la **date la plus ancienne**. C'est elle qui fixe la période à fouiller.
+- Elle sera enrichie au chapitre 17.
 
 ## 14.4 Fil rouge — BLACKTIDE : le scoping
 
 > **🔍 BLACKTIDE — Épisode 14**
 >
-> En 3 heures (22h30-01h30), l'équipe établit un périmètre provisoire.
+> En deux heures et demie (22h30-01h00), l'équipe établit un périmètre provisoire.
 >
-> **Confirmé compromis :** DC01, DC02, DC03 (traces de PsExec, GPO malveillante, exécution du ransomware builder). Serveur de fichiers FS01-Lyon, FS01-Fos, FS01-Cologne (chiffrement en cours). Le poste du DRH de GestPaie (sous-traitant — point d'entrée de l'infostealer, confirmé par analyse de l'alerte antivirus de J-30).
+> **Confirmé compromis :** DC01, DC02, DC03 (traces de PsExec, GPO malveillante, présence du binaire de chiffrement). Serveur de fichiers FS01-Lyon, FS01-Fos, FS01-Cologne (chiffrement en cours). Le poste du DRH de GestPaie (sous-traitant — point d'entrée de l'infostealer, confirmé par analyse de l'alerte antivirus de J-30).
 >
 > **Probablement compromis :** 40+ machines listées dans les logs PsExec. Le serveur SCCM (utilisé comme pivot via le compte svc_deploy). Au moins un serveur du réseau OT de Fos (le poste d'ingénierie a des traces de connexion depuis DC01).
 >
-> **Volume estimé de l'exfiltration :** 380 Go (identifié par corrélation des logs proxy — flux HTTPS vers des endpoints AWS S3 depuis 3 machines internes, sur 7 jours).
+> **Volume de l'exfiltration :** inconnu à 01h00. Des flux HTTPS vers AWS S3 sortent de 3 machines internes depuis 7 jours. La corrélation des logs proxy donnera 380 Go vers 06h00.
 >
-> **Timeline provisoire :** Patient zéro estimé à J-35 (phishing sur GestPaie). Compromission de l'AD estimée à J-14 (DCSync). Début d'exfiltration estimé à J-7. Déploiement du ransomware : J-0.
+> **Timeline provisoire, complétée au fil de la nuit :** Patient zéro estimé à J-35 (phishing sur GestPaie). Compromission de l'AD estimée à J-14 (DCSync). Début d'exfiltration estimé à J-7. Déploiement du ransomware : J-0.
 
 ---

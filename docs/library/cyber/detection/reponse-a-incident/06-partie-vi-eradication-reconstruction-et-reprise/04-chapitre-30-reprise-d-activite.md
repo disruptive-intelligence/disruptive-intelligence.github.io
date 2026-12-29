@@ -11,11 +11,30 @@ up:
 
 ## 30.1 Priorisation des services
 
-La reprise ne se fait pas en « big bang » — elle est progressive et priorisée en fonction de l'impact business. Les services critiques (messagerie, VPN pour le télétravail, systèmes de production industrielle, systèmes de paiement) reprennent en premier. Les services secondaires (applications RH, intranet, outils collaboratifs non essentiels) reprennent ensuite. Chaque service redémarré est validé fonctionnellement (le service fonctionne-t-il ?) et sécuritairement (aucun indicateur de compromission ?) avant le suivant.
+- L'ordre vient du **métier**, pas de la facilité technique. Il devrait être écrit avant l'incident.
+- Suivre les dépendances : sans annuaire, DNS ni heure, rien ne démarre.
+
+Un ordre courant :
+
+1. annuaire, DNS, heure, supervision ;
+2. téléphonie et messagerie, pour se coordonner ;
+3. paie, paiement, production, soins : ce qui ne peut pas attendre ;
+4. applications internes ;
+5. le reste.
+
+Pour chaque service, **deux validations** : le métier confirme qu'il fonctionne, la sécurité confirme qu'il est contrôlé et surveillé.
+
+Internet se rouvre **en liste blanche**, destination par destination, et les accès entrants avec un second facteur.
 
 ## 30.2 Critères de retour nominal
 
-Le SI est considéré comme revenu à un état normal quand tous les systèmes sont opérationnels et les performances normales, les sauvegardes fonctionnent sur la nouvelle architecture immuable, la surveillance est revenue au niveau standard (plus de monitoring renforcé), aucune action résiduelle d'éradication n'est en cours, et les processus métiers fonctionnent sans workaround.
+- [ ] services critiques rétablis et validés par les métiers ;
+- [ ] sauvegardes opérationnelles, avec une restauration testée ;
+- [ ] contournements provisoires supprimés : comptes temporaires, règles ouvertes, postes de secours ;
+- [ ] actions d'éradication closes ;
+- [ ] surveillance revenue à un niveau tenable.
+
+> **Piège fréquent :** les mesures provisoires. Une règle de pare-feu ouverte « pour la nuit » devient la porte du prochain incident. Chacune reçoit une date de fin dans la main courante.
 
 ## 30.3 Fil rouge — BLACKTIDE : la reprise progressive
 

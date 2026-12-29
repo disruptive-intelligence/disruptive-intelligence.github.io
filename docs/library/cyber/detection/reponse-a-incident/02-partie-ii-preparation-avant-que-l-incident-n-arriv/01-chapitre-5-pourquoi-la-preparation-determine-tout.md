@@ -11,23 +11,59 @@ up:
 
 ## 5.1 Le constat récurrent des retex
 
-Dans la quasi-totalité des post-mortems d'incidents majeurs, les problèmes les plus graves ne sont pas techniques mais organisationnels. L'IRP existait mais n'avait jamais été testé — le jour J, personne ne savait où le trouver ni comment l'appliquer. Les contacts d'escalade étaient obsolètes — le RSSI avait changé de numéro 6 mois plus tôt. Les logs critiques n'étaient pas collectés — le PowerShell script block logging n'était pas activé, rendant l'investigation sur le mouvement latéral quasi impossible. Les sauvegardes étaient sur le même réseau que les serveurs de production — le ransomware les a chiffrées en même temps. Le canal de communication de crise n'était pas prévu — quand le serveur de messagerie a été chiffré, l'équipe s'est retrouvée sans moyen de communiquer.
+Les mêmes défauts reviennent, et presque aucun n'est technique :
 
-Ces défaillances ne sont pas des « malchances » — ce sont des défauts de préparation identifiables et corrigeables avant l'incident. Chaque euro investi dans la préparation en économise dix ou cent en réponse.
+| Constat le jour J | Ce qui manquait avant |
+|---|---|
+| Personne ne sait où est le plan | Il n'a jamais été testé |
+| Le numéro du RSSI n'est plus le bon | Une vérification tous les six mois |
+| Impossible de suivre l'attaquant dans PowerShell | La journalisation des scripts |
+| Les sauvegardes sont chiffrées avec le reste | Une copie hors ligne |
+| Plus de messagerie, donc plus de contact | Un canal de secours |
+
+Tous ces points se corrigent avant l'incident, pour un coût faible.
 
 ## 5.2 Les trois dimensions de la préparation
 
-La préparation technique couvre les outils, les logs, les sauvegardes, la capacité d'isolation réseau, et les accès d'urgence. La préparation organisationnelle couvre les processus (IRP, playbooks, escalade), les rôles (qui fait quoi), les contrats (prestataire PRIS, assurance, exercices), et les relations (ANSSI, forces de l'ordre, CERT sectoriel). La préparation humaine couvre la formation (les analystes savent-ils utiliser Volatility ?), les réflexes (le SOC sait-il qu'il ne faut pas redémarrer un serveur compromis ?), et la capacité à fonctionner sous stress (l'IR lead a-t-elle déjà géré un incident majeur, même en exercice ?).
+- **Technique** : outils, journaux, sauvegardes, isolation réseau, accès d'urgence.
+- **Organisation** : plan de réponse, playbooks, escalade, contrats, contacts.
+- **Humaine** : formation, réflexes, capacité à tenir sous pression.
 
-Négliger une seule dimension rend les deux autres insuffisantes. Un SIEM parfaitement configuré ne sert à rien si personne ne sait lire les alertes. Un IRP impeccable ne sert à rien si les logs ne sont pas collectés. Une équipe brillante ne sert à rien si elle n'a pas les outils pour investiguer.
+Négliger une dimension annule les deux autres. Un SIEM parfait ne sert à rien si personne ne lit ses alertes.
+
+L'ANSSI consacre un guide entier à cette étape. Il distingue, pour chaque sujet, ce qui se fait **en anticipation** et ce qui se fait **en réaction**[^c5-prep].
 
 ## 5.3 Le plan de réponse à incident (IRP)
 
-L'IRP est le document fondateur de la capacité IR d'une organisation. Il doit contenir le périmètre d'application (quels systèmes, quels sites, quels processus sont couverts), la taxonomie des incidents adoptée (cohérente avec la classification du Ch.1), les critères de classification et de gravité (P1 à P4, avec des critères objectifs et des exemples), les critères de bascule en crise (repris du Ch.3), les rôles et contacts (à jour — c'est le point le plus souvent défaillant), les playbooks par type d'incident (ou pointeurs vers les playbooks séparés — Ch.7), les procédures d'escalade (qui appelle qui, dans quel ordre, avec quels critères), les modèles de communication pré-rédigés (premier message aux employés, premier SitRep à la direction, notification ANSSI, notification CNIL), les listes de diffusion (qui doit être informé à chaque niveau de gravité), et les arbres de décision (couper le réseau ? notifier l'ANSSI ? activer l'assurance ?).
+**Ce qu'il contient :**
 
-Un IRP opérationnel fait 10 à 20 pages, pas 85. Il est stocké hors du SI principal (version papier, clé USB, cloud personnel du RSSI) car le SI peut être indisponible pendant l'incident. Il est mis à jour au minimum semestriellement et après chaque incident. Et il est testé en exercice au moins une fois par an (Ch.10).
+- [ ] périmètre : sites, systèmes, activités couverts ;
+- [ ] taxonomie et niveaux de gravité, avec des exemples ;
+- [ ] critères de bascule en incident majeur et en crise ;
+- [ ] rôles, suppléants et coordonnées à jour ;
+- [ ] procédure d'escalade : qui appelle qui, dans quel ordre ;
+- [ ] playbooks, ou l'endroit où les trouver ;
+- [ ] modèles de messages : salariés, direction, ANSSI, CNIL, clients ;
+- [ ] décisions déjà tranchées : qui peut couper Internet la nuit, sans autre accord ?
 
-> **Piège fréquent :** L'IRP « vitrine » — un document de 100 pages, magnifiquement rédigé, validé par la direction, rangé dans un tiroir, et jamais lu par les opérationnels. Le jour de l'incident, personne ne l'ouvre. Un IRP efficace est court, concret, et connu de tous les acteurs.
+**Ses qualités :**
+
+- 10 à 20 pages, pas 85 ;
+- une version **papier** et une copie **hors du système d'information** : poste hors domaine, clé chiffrée, espace de secours validé par l'organisation ;
+- une relecture tous les six mois et après chaque incident ;
+- un test au moins une fois par an.
+
+> **Piège fréquent :** le plan « vitrine », long, validé par la direction, et que personne n'a lu.
+
+**La pochette de crise**, à garder imprimée au même endroit :
+
+- [ ] annuaire de crise (y compris prestataires, assureur, opérateur, hébergeur) ;
+- [ ] schéma réseau et liste des systèmes critiques, dans l'ordre de redémarrage ;
+- [ ] emplacement des sauvegardes et procédure de restauration ;
+- [ ] procédure pour couper Internet et les liens entre sites ;
+- [ ] numéros de contrat : assurance, prestataire, support des éditeurs ;
+- [ ] clés de récupération BitLocker et comptes « bris de glace », sous enveloppe scellée ;
+- [ ] fiches réflexes du CERT-FR et main courante vierge.
 
 ## 5.4 Fil rouge — BLACKTIDE : l'état de préparation d'Arvantis
 
@@ -35,6 +71,8 @@ Un IRP opérationnel fait 10 à 20 pages, pas 85. Il est stocké hors du SI prin
 >
 > L'IRP d'Arvantis existe — un document de 85 pages rédigé 2 ans plus tôt par un consultant externe, validé par la direction, stocké sur SharePoint. Il n'a jamais été testé en conditions réelles. Le numéro du prestataire PRIS est à jour. Celui de l'ANSSI aussi. Le numéro personnel du DPO a changé il y a 3 mois — l'IRP n'a pas été mis à jour. Nadia l'a dans son téléphone — elle le retrouve. Par chance.
 >
-> L'IRP couvre les grandes lignes (escalade, classification, notification) mais ne contient pas de playbook ransomware détaillé. Il ne mentionne pas la procédure de double reset du krbtgt. Il ne traite pas l'articulation IT/OT. Et surtout : il est stocké sur SharePoint, qui est hébergé sur l'infrastructure Microsoft 365 d'Arvantis — si l'attaquant avait compromis le tenant M365, l'IRP aurait été inaccessible.
+> L'IRP couvre les grandes lignes (escalade, classification, notification) mais ne contient pas de playbook ransomware détaillé. Il ne mentionne pas la procédure de double reset du krbtgt. Il ne traite pas l'articulation IT/OT. Et surtout : il est stocké sur SharePoint, qui est hébergé sur l'infrastructure Microsoft 365 d'Arvantis — si l'attaquant avait bloqué le tenant M365, l'IRP aurait été inaccessible.
+
+[^c5-prep]: ANSSI, [Cyberattaques et remédiation : préparer la remédiation](https://messervices.cyber.gouv.fr/documents-guides/preparation_remediation_fr-web.pdf)
 
 ---

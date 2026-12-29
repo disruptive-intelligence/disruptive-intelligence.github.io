@@ -11,15 +11,32 @@ up:
 
 ## 16.1 Agir vite sans détruire la preuve
 
-La tension fondamentale de l'investigation IR : collecter des évidences (rigueur, temps) tout en fournissant des réponses rapides aux décideurs (vitesse, pragmatisme). La méthode de résolution est le triage : collecte rapide des artefacts critiques d'abord (30 minutes par machine avec KAPE ou Velociraptor), image complète ensuite (si le temps et les ressources le permettent). Le triage donne 80 % de l'information en 20 % du temps ; l'image complète donne les 20 % restants mais prend 5 fois plus longtemps.
+- **Trier d'abord** : une collecte ciblée prend 20 à 30 minutes par machine et répond à la plupart des questions.
+- **Copier entièrement ensuite**, seulement les machines qui le méritent : patient zéro, contrôleur de domaine, serveur d'où sont parties les données.
+- **Travailler sur des copies**, jamais sur l'original.
 
 ## 16.2 Investigation orientée décision
 
-Chaque action d'investigation doit répondre à une question opérationnelle concrète. « Ce serveur est-il compromis ? » → pour décider de l'isoler. « L'attaquant a-t-il les privilèges domain admin ? » → pour décider de l'ampleur du confinement et du reset des comptes. « Des données personnelles ont-elles été exfiltrées ? » → pour décider de la notification CNIL. « Le krbtgt est-il compromis ? » → pour décider si un double reset est nécessaire. Si une action d'investigation ne répond à aucune question décisionnelle en cours, elle est dé-priorisée — ce n'est pas qu'elle est inutile, c'est qu'elle n'est pas urgente.
+| Question | Décision qui en dépend |
+|---|---|
+| Ce serveur est-il compromis ? | L'isoler |
+| L'attaquant est-il administrateur du domaine ? | Ampleur de l'éviction |
+| Des données personnelles sont-elles sorties ? | Notifier la CNIL |
+| Depuis quand est-il là ? | Choisir la sauvegarde à restaurer |
+| Par où est-il entré ? | Fermer la porte avant de redémarrer |
+
+Une analyse qui ne répond à aucune question en cours peut attendre. Elle n'est pas inutile, elle n'est pas urgente.
 
 ## 16.3 Hypothèses et itérativité
 
-L'investigateur formule des hypothèses (« le point d'entrée est probablement un phishing sur le sous-traitant RH, car le premier compte compromis est un compte VPN du sous-traitant ») et les teste contre les données. Chaque hypothèse confirmée ouvre de nouvelles pistes. L'investigation n'est pas linéaire — elle est itérative, avec des allers-retours constants entre collecte, analyse, et reformulation des hypothèses.
+Une hypothèse utile dit **ce qu'on devrait trouver** si elle est vraie, et ce qui la ferait tomber :
+
+| Hypothèse | Si vraie, on trouve | Elle tombe si |
+|---|---|---|
+| Entrée par le VPN du prestataire | Connexion VPN avant le premier événement interne, adresse inhabituelle | Traces internes plus anciennes que la connexion |
+| Déploiement par stratégie de groupe | Événement 5136, fichiers récents dans SYSVOL | Aucune modification, machines touchées hors du domaine |
+
+Garder deux hypothèses ouvertes le plus longtemps possible évite de ne chercher que ce qui confirme la première.
 
 ## 16.4 Fil rouge — BLACKTIDE : les priorités d'investigation
 

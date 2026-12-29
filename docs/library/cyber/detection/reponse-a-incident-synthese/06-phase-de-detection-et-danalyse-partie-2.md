@@ -22,7 +22,7 @@ How did it happen?
     - quels outils / techniques ont été utilisés ;
     - jusqu’où l’attaque s’est propagée.
 
-Sans cela, une simple reconstruction des systèmes risque de laisser intact le **même attack path**, permettant à l’adversaire de revenir. Markdown collé
+Sans cela, une simple reconstruction des systèmes risque de laisser intact le **même attack path**, permettant à l’adversaire de revenir.
 
 ```
 Initial Access
@@ -147,7 +147,7 @@ Le cours montre par exemple un objet STIX décrivant un fichier en se basant sur
 - SHA-256 ;
 - SHA-512 ;
 - SSDEEP ;
-- informations PE. Markdown collé
+- informations PE.
 ### YARA
 
 - **YARA** permet de rechercher des patterns dans :
@@ -322,7 +322,7 @@ How can we prevent recurrence?
 ```
 
 ## Utilisation de l’IA dans la détection et l’Incident Response
-L’**Artificial Intelligence** pour assister les analystes dans le traitement d’un grand volume d’alertes et de données. Markdown collé
+L’**Artificial Intelligence** pour assister les analystes dans le traitement d’un grand volume d’alertes et de données.
 ### Automated Triage & Alert Prioritization
 
 ```
@@ -355,7 +355,7 @@ Alert 4 → Network Connection
 ```
 
 
-Le cours donne l’exemple d’**Elastic Attack Discovery**, qui utilise des LLM pour regrouper et résumer plusieurs alertes dans une vue cohérente de l’attaque. Markdown collé
+Le cours donne l’exemple d’**Elastic Attack Discovery**, qui utilise des LLM pour regrouper et résumer plusieurs alertes dans une vue cohérente de l’attaque.
 ### Timeline Reconstruction
 
 L’IA peut aider à transformer :
@@ -400,7 +400,7 @@ par exemple :
 - regroupement d’alertes ;
 - déclenchement de playbooks.
 
-Markdown collé
+
 ### Post-Incident Analysis
 
 L’IA peut également assister dans :

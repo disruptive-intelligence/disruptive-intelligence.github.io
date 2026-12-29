@@ -2,13 +2,13 @@
 title: Réponse à incident
 source: Cyber/06 Détection & réponse/Réponse à incident/Réponse à incident.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-29'
 revision: library/revision/detection.md
 ---
 
 *Préparer • Détecter • Qualifier • Investiguer • Contenir • Éradiquer • Restaurer • Capitaliser*
 
-**Cours complet — 40 chapitres • 8 parties • 7 annexes**
+**Cours complet — 54 chapitres • 9 parties • 7 annexes**
 
 *Méthodologie, investigation, coordination, crise et amélioration continue*
 
@@ -18,11 +18,11 @@ revision: library/revision/detection.md
 
 > **Contexte narratif — ce fil rouge traverse les 38 premiers chapitres du cours.**
 >
-> **Vendredi 14 mars 2026, 22h17.** Le SOC d'**Arvantis**, groupe industriel français coté au SBF 120 (12 000 collaborateurs, 15 sites de production en Europe, activité chimie fine et matériaux spéciaux, classé OIV sur 2 sites dont le complexe pétrochimique de Fos-sur-Mer), détecte une alerte EDR sur le contrôleur de domaine DC01 : exécution suspecte de `PsExec` couplée à une tentative de désactivation de Windows Defender via modification de GPO.
+> **Vendredi 13 mars 2026, 22h17.** Le SOC d'**Arvantis**, groupe industriel français coté au SBF 120 (12 000 collaborateurs, 15 sites de production en Europe, activité chimie fine et matériaux spéciaux, classé OIV sur 2 sites dont le complexe pétrochimique de Fos-sur-Mer), détecte une alerte EDR sur le contrôleur de domaine DC01 : exécution suspecte de `PsExec` couplée à une tentative de désactivation de Windows Defender via modification de GPO.
 >
 > L'analyste SOC N2 de garde, **Karim Belkacem**, vérifie l'alerte, confirme qu'il ne s'agit pas d'une opération d'administration planifiée, et escalade immédiatement vers l'IR lead.
 >
-> L'investigation va progressivement révéler une compromission profonde : un infostealer (variant Lumma) déployé 5 semaines plus tôt via un phishing ciblé sur le sous-traitant RH GestPaie, une élévation de privilèges via Kerberoasting sur un compte de service avec droits Domain Admin, un mouvement latéral méthodique via PsExec et RDP, une exfiltration de 380 Go de données R&D vers une instance AWS EC2 louée avec une carte prépayée, et le déploiement en cours d'un ransomware PhantomCrypt (connexion directe avec le cours *Cartographie des Écosystèmes Cybercriminels*) via GPO malveillante. Le chiffrement est partiellement contenu mais 3 sites sur 15 sont impactés, dont le site OIV de Fos-sur-Mer.
+> L'investigation va progressivement révéler une compromission profonde : un infostealer (variant Lumma) déployé 5 semaines plus tôt via un phishing ciblé sur le sous-traitant RH GestPaie, une élévation de privilèges via Kerberoasting sur un compte de service avec droits Domain Admin, un mouvement latéral méthodique via PsExec et RDP, une exfiltration de 380 Go de données R&D et RH vers un espace de stockage AWS S3 loué avec une carte prépayée, et le déploiement en cours d'un ransomware PhantomCrypt (connexion directe avec le cours *Cartographie des Écosystèmes Cybercriminels*) via GPO malveillante. Le chiffrement est partiellement contenu mais 3 sites sur 15 sont impactés, dont le site OIV de Fos-sur-Mer.
 >
 > L'équipe IR d'Arvantis, menée par **Nadia Moreau** (IR lead), sera confrontée à chaque chapitre à des décisions concrètes sous pression : quand couper le réseau et quand ne PAS le couper, comment préserver les preuves quand un admin a déjà redémarré 2 serveurs, quoi dire au CEO qui veut « redémarrer les usines lundi », comment articuler avec l'ANSSI et le CERT-FR, comment traiter la demande de rançon de 4,2 M€, comment reconstruire un AD dont le compte krbtgt est compromis, et comment s'assurer que l'attaquant n'est plus là avant de relancer la production chimique.
 >
@@ -75,11 +75,26 @@ revision: library/revision/detection.md
     - [Chapitre 38 — Clôture de l'incident et retour d'expérience (RETEX)](08-partie-viii-post-incident-maturite-et-capitalisati/01-chapitre-38-cloture-de-l-incident-et-retour-d-expe.md)
     - [Chapitre 39 — Métriques, maturité et programme IR durable](08-partie-viii-post-incident-maturite-et-capitalisati/02-chapitre-39-metriques-maturite-et-programme-ir-dur.md)
     - [Chapitre 40 — Scénarios d'incident : atelier de synthèse](08-partie-viii-post-incident-maturite-et-capitalisati/03-chapitre-40-scenarios-d-incident-atelier-de-synthe.md)
-- [Annexes](09-annexes/index.md)
-    - [Annexe A — Glossaire](09-annexes/01-annexe-a-glossaire.md)
-    - [Annexe B — Checklists opérationnelles](09-annexes/02-annexe-b-checklists-operationnelles.md)
-    - [Annexe C — Templates de documents IR](09-annexes/03-annexe-c-templates-de-documents-ir.md)
-    - [Annexe D — Cheat sheets techniques](09-annexes/04-annexe-d-cheat-sheets-techniques.md)
-    - [Annexe E — Playbooks types détaillés](09-annexes/05-annexe-e-playbooks-types-detailles.md)
-    - [Annexe F — Tableau d'outils de référence IR](09-annexes/06-annexe-f-tableau-d-outils-de-reference-ir.md)
-    - [Annexe G — Grilles d'évaluation et RACI](09-annexes/07-annexe-g-grilles-d-evaluation-et-raci.md)
+- [Partie IX — Passer à l'action : procédures et manipulations](09-partie-ix-passer-a-l-action-procedures-et-manipula/index.md)
+    - [Chapitre 41 — Les premières heures, étape par étape](09-partie-ix-passer-a-l-action-procedures-et-manipula/01-chapitre-41-les-premieres-heures-etape-par-etape.md)
+    - [Chapitre 42 — Ouvrir le dossier et tenir les preuves](09-partie-ix-passer-a-l-action-procedures-et-manipula/02-chapitre-42-ouvrir-le-dossier-et-tenir-les-preuves.md)
+    - [Chapitre 43 — Collecter sur un poste ou un serveur Windows](09-partie-ix-passer-a-l-action-procedures-et-manipula/03-chapitre-43-collecter-sur-un-poste-ou-un-serveur-w.md)
+    - [Chapitre 44 — Collecter ailleurs](09-partie-ix-passer-a-l-action-procedures-et-manipula/04-chapitre-44-collecter-ailleurs.md)
+    - [Chapitre 45 — Analyser vite : de la collecte aux premières réponses](09-partie-ix-passer-a-l-action-procedures-et-manipula/05-chapitre-45-analyser-vite-de-la-collecte-aux-premi.md)
+    - [Chapitre 46 — Confiner : les gestes et les vérifications](09-partie-ix-passer-a-l-action-procedures-et-manipula/06-chapitre-46-confiner-les-gestes-et-les-verificatio.md)
+    - [Chapitre 47 — Procédure : rançongiciel](09-partie-ix-passer-a-l-action-procedures-et-manipula/07-chapitre-47-procedure-rancongiciel.md)
+    - [Chapitre 48 — Procédure : compte Microsoft 365 et fraude au virement](09-partie-ix-passer-a-l-action-procedures-et-manipula/08-chapitre-48-procedure-compte-microsoft-365-et-frau.md)
+    - [Chapitre 49 — Procédure : Active Directory compromis](09-partie-ix-passer-a-l-action-procedures-et-manipula/09-chapitre-49-procedure-active-directory-compromis.md)
+    - [Chapitre 50 — Procédure : équipement de bordure compromis](09-partie-ix-passer-a-l-action-procedures-et-manipula/10-chapitre-50-procedure-equipement-de-bordure-compro.md)
+    - [Chapitre 51 — Procédure : vol de données](09-partie-ix-passer-a-l-action-procedures-et-manipula/11-chapitre-51-procedure-vol-de-donnees.md)
+    - [Chapitre 52 — Procédure : serveur web compromis](09-partie-ix-passer-a-l-action-procedures-et-manipula/12-chapitre-52-procedure-serveur-web-compromis.md)
+    - [Chapitre 53 — Écrire : points, messages et rapport](09-partie-ix-passer-a-l-action-procedures-et-manipula/13-chapitre-53-ecrire-points-messages-et-rapport.md)
+    - [Chapitre 54 — S'entraîner : un exercice complet, avec corrigé](09-partie-ix-passer-a-l-action-procedures-et-manipula/14-chapitre-54-s-entrainer-un-exercice-complet-avec-c.md)
+- [Annexes](10-annexes/index.md)
+    - [Annexe A — Glossaire](10-annexes/01-annexe-a-glossaire.md)
+    - [Annexe B — Checklists opérationnelles](10-annexes/02-annexe-b-checklists-operationnelles.md)
+    - [Annexe C — Templates de documents IR](10-annexes/03-annexe-c-templates-de-documents-ir.md)
+    - [Annexe D — Cheat sheets techniques](10-annexes/04-annexe-d-cheat-sheets-techniques.md)
+    - [Annexe E — Playbooks types détaillés](10-annexes/05-annexe-e-playbooks-types-detailles.md)
+    - [Annexe F — Tableau d'outils de référence IR](10-annexes/06-annexe-f-tableau-d-outils-de-reference-ir.md)
+    - [Annexe G — Grilles d'évaluation et RACI](10-annexes/07-annexe-g-grilles-d-evaluation-et-raci.md)

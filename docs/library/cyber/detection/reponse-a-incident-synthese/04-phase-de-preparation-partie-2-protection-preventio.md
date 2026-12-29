@@ -99,7 +99,7 @@ Monitor
     - exécutent des applications.
 - Les baselines de hardening peuvent notamment s’appuyer sur :
     - **CIS Benchmarks** ;
-    - recommandations Microsoft. Markdown collé
+    - recommandations Microsoft.
 ### Désactivation de LLMNR / NetBIOS
 
 - Désactiver lorsque ces protocoles ne sont pas nécessaires.
@@ -216,7 +216,7 @@ et certains types de scripts :
 .bat
 ```
 
-Markdown collé
+
 ### LOLBins
 
 - **LOLBins — Living Off The Land Binaries** :
@@ -292,7 +292,7 @@ Script
 
 - Segmenter le réseau pour empêcher qu’une compromission locale devienne une compromission globale.
 - Les systèmes critiques doivent être isolés.
-- N’autoriser que les communications réellement nécessaires. Markdown collé
+- N’autoriser que les communications réellement nécessaires.
 
 ```
 User Network
@@ -324,7 +324,7 @@ DMZ
 Internal Network
 ```
 
-- Les ressources internes ne devraient pas être directement exposées lorsque cela n’est pas nécessaire. Markdown collé
+- Les ressources internes ne devraient pas être directement exposées lorsque cela n’est pas nécessaire.
 ### IDS / IPS
 #### IDS
 
@@ -350,7 +350,7 @@ Traffic
 #### TLS Inspection
 
 - Le trafic HTTPS étant chiffré, son contenu n’est normalement pas directement visible par les équipements réseau.
-- Une organisation peut utiliser une **TLS inspection / interception** pour inspecter certains flux. Markdown collé
+- Une organisation peut utiliser une **TLS inspection / interception** pour inspecter certains flux.
 
 ```
 Client
@@ -378,7 +378,6 @@ Peut réduire les risques liés aux :
 - appareils personnels ;
 - dispositifs malveillants.
 
-Markdown collé
 #### Conditional Access
 Dans les environnements cloud / Microsoft Entra ID :
 
@@ -412,7 +411,7 @@ Unmanaged Device
 - Éviter :
     - mots de passe faibles ;
     - passwords réutilisés ;
-    - même password entre compte standard et compte admin. Markdown collé
+    - même password entre compte standard et compte admin.
 
 ```
 Daily Account
@@ -448,8 +447,6 @@ respecte plusieurs règles classiques de complexité mais reste extrêmement pr�
     - applications critiques ;
     - accès privilégiés.
 
-Markdown collé
-
 ```
 Password
 → Something You Know
@@ -472,7 +469,7 @@ Lorsque possible, préférer des méthodes **phishing-resistant** comme :
     - CVE ;
     - versions obsolètes ;
     - mauvaises configurations ;
-    - services vulnérables. Markdown collé
+    - services vulnérables.
 
 ```
 Scan
@@ -520,7 +517,7 @@ Cannot Patch
 - Former les utilisateurs à :
     - identifier les comportements suspects ;
     - reconnaître le phishing ;
-    - signaler rapidement les incidents. Markdown collé
+    - signaler rapidement les incidents.
 
 Des simulations peuvent être organisées :
 
@@ -543,7 +540,7 @@ User Detects Suspicious Activity
 - Objectif :
     - trouver les chemins d’escalade avant un adversaire ;
     - supprimer les « easy wins » ;
-    - augmenter le nombre d’étapes nécessaires à la compromission. Markdown collé
+    - augmenter le nombre d’étapes nécessaires à la compromission.
 
 ```
 Compromised Endpoint
@@ -579,7 +576,7 @@ More attacker actions required
     - logging ;
     - detection ;
     - alerting ;
-    - response. Markdown collé
+    - response.
 
 ```
 Red Team
