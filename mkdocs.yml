@@ -255,6 +255,8 @@ nav:
         - cheatsheets/reponse-incident/index.md
         - Fiches réflexes:
             - cheatsheets/reponse-incident/fiches-reflexes/index.md
+            - Traiter une alerte: cheatsheets/reponse-incident/fiches-reflexes/traiter-une-alerte.md
+            - Analyser un mail, une pièce jointe ou un lien: cheatsheets/reponse-incident/fiches-reflexes/analyser-mail-piece-jointe-lien.md
             - Enquête initiale (triage): cheatsheets/reponse-incident/fiches-reflexes/enquete-initiale.md
         - Modèles vierges:
             - cheatsheets/reponse-incident/modeles/index.md
