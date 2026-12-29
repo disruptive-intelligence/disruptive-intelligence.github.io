@@ -11,16 +11,15 @@ up:
 
 ## 26.1 Macron Leaks 2017
 
-- **Compromission** : hameçonnage de l'équipe En Marche pendant la campagne, attribué à APT28 (GRU) par la France le 29 avril 2025[^mleaks-2].
-- **Publication** : le 5 mai 2017 au soir, environ 9 gigaoctets de messages et de documents, vrais et faux mêlés, d'abord sur des sites de partage puis sur X.
-- **Amplification** : comptes de l'extrême droite américaine, puis WikiLeaks, avant les relais français.
-- **Réponse** : communiqué de l'équipe dans les heures qui suivent, rappel de la Commission de contrôle aux médias, réserve électorale.
+L'équipe En Marche est visée par des campagnes d'hameçonnage pendant la campagne présidentielle, que la France a attribuées à APT28 (GRU) le 29 avril 2025.[^mleaks-2] Le 5 mai 2017 au soir, environ 9 gigaoctets de messages et de documents, vrais et faux mêlés, sont publiés d'abord sur des sites de partage, puis poussés sur X, alors Twitter. L'amplification vient de comptes de l'extrême droite américaine, puis de WikiLeaks, avant les relais français. Cet ordre est instructif : l'opération a été portée par un public qui ne votait pas en France.
 
-**Leçons** : l'anticipation, la réserve (protection involontaire mais efficace), et la clarté du premier message. Le dossier a mis **huit ans** à obtenir une attribution officielle.
+La réponse a été rapide. L'équipe a publié un communiqué dans les heures qui ont suivi, pour alerter sur la présence de faux. La Commission de contrôle a rappelé leurs obligations aux médias, et la réserve électorale a limité la couverture.
+
+Trois leçons s'en dégagent : l'anticipation, la réserve, protection involontaire mais efficace, et la clarté du premier message. Le dossier a en revanche mis **huit ans** à obtenir une attribution officielle.
 
 ## 26.2 Opérations documentées par VIGINUM
 
-VIGINUM publie l'essentiel de ses travaux. Les rapports à connaître, avec ce qu'on y apprend[^vigpub] :
+VIGINUM publie l'essentiel de ses travaux, ce qui est assez rare pour un service de ce type. Ses rapports sont la meilleure école en français, parce qu'ils montrent la méthode autant que le résultat.[^vigpub] Chacun a son intérêt propre :
 
 | Rapport | Date | À lire pour |
 |---|---|---|
@@ -39,10 +38,11 @@ VIGINUM publie l'essentiel de ses travaux. Les rapports à connaître, avec ce q
 
 **Les municipales de mars 2026, cas d'école.** Quatre ingérences ont été caractérisées, toutes d'impact jugé faible[^muni-8] :
 
-1. **CopyCop et Storm-1516** : plus de 100 domaines `.fr` imitant la presse locale ; puis, les 2 et 4 mars, un faux site au nom d'un candidat parisien lui prêtant l'intention de transformer le Centre Pompidou en centre d'accueil.
-2. **Storm-1679 et Matriochka** : sept opérations, faux reportages annonçant grève de la police, attentats ou report du vote.
-3. **Hydras Danbau** (Vietnam) : contenus polarisants générés par IA, dans un but **lucratif** : 173 publications sur les municipales.
-4. **Rokh Solis** : quatre sites et des comptes visant La France insoumise et trois de ses candidats, à Marseille, Toulouse et Roubaix, plus deux faux camps opposés, l'un identitaire, l'autre islamiste, qui se répondaient. Des éléments techniques ont orienté VIGINUM vers **Blackcore**, entité israélienne qui vend de l'influence en ligne et dont l'activité pourrait présenter des points communs avec ce mode opératoire. Son rôle exact n'est pas établi et le **commanditaire reste inconnu**[^rokh-2].
+**CopyCop et Storm-1516** ont enregistré plus de 100 domaines `.fr` imitant la presse locale. Les 2 et 4 mars, un faux site au nom d'un candidat parisien lui a prêté l'intention de transformer le Centre Pompidou en centre d'accueil. **Storm-1679 et Matriochka** ont mené sept opérations, avec de faux reportages annonçant une grève de la police, des attentats ou un report du vote.
+
+**Hydras Danbau**, au Vietnam, a diffusé des contenus polarisants générés par IA, dont 173 publications sur les municipales. Son but était **lucratif** : la campagne électorale n'était pour ses opérateurs qu'un sujet qui rapporte des clics.
+
+**Rokh Solis** est le cas le plus riche. Quatre sites et des comptes visaient La France insoumise et trois de ses candidats, à Marseille, Toulouse et Roubaix. S'y ajoutaient deux faux camps opposés, l'un identitaire, l'autre islamiste, qui se répondaient. Des éléments techniques ont orienté VIGINUM vers **Blackcore**, entité israélienne qui vend de l'influence en ligne et dont l'activité pourrait présenter des points communs avec ce mode opératoire. Son rôle exact n'est pas établi et le **commanditaire reste inconnu**.[^rokh-2]
 
 > **À retenir de Rokh Solis.** Mettre en scène **les deux camps** d'un affrontement sert à rendre crédible une fracture, sans avoir à défendre une cause. Quand deux adversaires virulents apparaissent la même semaine, comparer leurs infrastructures.
 
@@ -52,7 +52,7 @@ En mai 2024, pendant les émeutes en **Nouvelle-Calédonie**, 1 686 comptes lié
 
 ## 26.4 Du mur au fil d'actualité : les opérations physiques
 
-Depuis 2023, des exécutants recrutés à l'étranger dégradent un lieu symbolique ; l'image fait ensuite le travail en ligne.
+Depuis 2023, une forme d'ingérence associe la rue et l'écran. Des exécutants recrutés à l'étranger dégradent un lieu symbolique, puis l'image fait le travail en ligne. Quatre affaires ont marqué la France :
 
 | Date | Fait | Suites connues |
 |---|---|---|
@@ -61,34 +61,28 @@ Depuis 2023, des exécutants recrutés à l'étranger dégradent un lieu symboli
 | **Juin 2024** | Cercueils tagués sur des immeubles parisiens | Sept Moldaves jugés en février 2026 pour démoralisation de l'armée |
 | **Sept. 2025** | Neuf têtes de cochon devant des mosquées d'Île-de-France | Onze arrestations en Serbie ; trois condamnés après avoir plaidé coupable |
 
-Sources : verdict des mains rouges[^mains], cercueils[^cercueils], têtes de cochon[^cochon].
+*Sources : verdict des mains rouges,[^mains] cercueils,[^cercueils] têtes de cochon.[^cochon]*
 
-**Les constantes à connaître :**
+Ces affaires se ressemblent assez pour que l'on puisse en décrire le modèle. Les exécutants sont recrutés par messagerie et payés quelques centaines d'euros. Ils filment pour prouver le travail, puis repartent moins de 48 heures après leur arrivée. La cible est choisie pour opposer deux communautés, et le geste n'a de sens que s'il est vu.
 
-- exécutants recrutés par messagerie, payés quelques centaines d'euros, qui filment pour prouver le travail ;
-- arrivée et départ en moins de 48 heures ;
-- cible choisie pour opposer deux communautés ;
-- photos en ligne **avant** la découverte par la presse. Cette antériorité est l'un des meilleurs indices d'ingérence.
+C'est pourquoi l'indice le plus utile est l'**horaire des photos**. Quand elles sont en ligne **avant** la découverte par la presse, quelqu'un savait. Cette antériorité est l'un des meilleurs indices d'ingérence.
 
 > **Réflexe rédaction et institution.** Devant un tag spectaculaire, demander qui a publié la première image et à quelle heure, avant de commenter le geste.
 
 ## 26.5 L'horizon 2027
 
-La présidentielle des 18 avril et 2 mai 2027 est déjà visée :
+La présidentielle des 18 avril et 2 mai 2027 est déjà visée. Fin septembre 2026, une fausse vidéo de Storm-1516 s'en est prise à Édouard Philippe. La société NewsGuard a compté 230 fausses informations d'origine russe contre trois candidats, un chiffre à prendre comme un ordre de grandeur.[^newsguard] Les émeutes d'octobre ont été exploitées par Overload, mais aussi par des comptes liés à Israël et à la droite américaine, selon des documents consultés par Reuters.[^emeutes] La menace ne vient donc pas d'un seul pays.
 
-- une fausse vidéo de Storm-1516 contre Édouard Philippe, fin septembre 2026 ;
-- 230 fausses informations d'origine russe contre trois candidats, selon le comptage de la société NewsGuard, à prendre comme un ordre de grandeur[^newsguard] ;
-- l'exploitation des émeutes d'octobre par Overload, mais aussi par des comptes liés à Israël et à la droite américaine, selon des documents consultés par Reuters[^emeutes].
+VIGINUM invite à surveiller cinq phénomènes : la contestation de la procédure de vote, l'usurpation de médias et de candidats, les faux scandales personnels, les fuites juste avant la réserve, et la polarisation autour d'un fait divers.[^pr27-4]
 
-**Ce que VIGINUM demande de surveiller**[^pr27-4] : contestation de la procédure de vote, usurpation de médias et de candidats, faux scandales personnels, fuites juste avant la réserve, polarisation autour d'un fait divers.
-
-**Contacts à noter avant la campagne :**
+**Les contacts** se notent avant la campagne, pas pendant :
 
 - ingérence supposée : `viginum_signalement@sgdsn.gouv.fr` ;
 - plateforme qui ne répond pas : `contact-rsn@arcom.fr` ;
 - contenu illicite : PHAROS ; piratage : CERT-FR ; domaine `.fr` : Afnic.
 
-> **Écart de protection.** Le référé contre les fausses informations s'applique à la présidentielle. La commission indépendante créée par décret en juillet 2026 pour informer candidats et public n'est **pas** compétente pour ce scrutin, qui relève d'une loi organique.
+**Un écart de protection demeure.** Le référé contre les fausses informations s'applique à la présidentielle. La commission indépendante créée par décret en juillet 2026 pour informer candidats et public n'est **pas** compétente pour ce scrutin, qui relève d'une loi organique.
+
 > **🔵 BROUILLARD — Épisode 8**
 > L'analyse du deepfake audio est achevée. L'expert externe conclut à une synthèse : anomalies aux jonctions entre segments, bruit de fond identique d'une phrase à l'autre, et surtout l'équipe du candidat fournit l'enregistrement complet de la réunion où il se trouvait à cette heure. Le détecteur automatique, lui, reste « incertain » : Élise le note tel quel. Son rapport distingue trois niveaux. **Technique**, confiance modérée à élevée : infrastructure, horaires et récits recoupent ceux d'un mode opératoire déjà suivi en Europe. **Opérationnel**, confiance faible : un prestataire est plausible, aucun document ne le prouve. **Stratégique**, non établi : le bénéficiaire apparent n'est pas une preuve de commande.
 

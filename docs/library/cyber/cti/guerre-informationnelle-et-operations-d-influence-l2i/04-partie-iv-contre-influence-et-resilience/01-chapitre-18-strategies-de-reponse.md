@@ -15,13 +15,17 @@ le spectre des options opérationnelles
 
 Ne pas répondre est parfois la meilleure réponse. L'**effet Streisand** — une réponse qui amplifie la visibilité du contenu qu'elle cherche à contrer — est un risque réel. Un narratif confiné à des espaces marginaux (Telegram, forums) peut devenir mainstream si un gouvernement ou une institution y répond publiquement. L'évaluation du risque d'amplification involontaire doit précéder toute décision de réponse.
 
-Cinq questions pour trancher :
+Cinq questions permettent de trancher, dans l'ordre :
 
 1. Le contenu a-t-il quitté son espace d'origine ?
 2. Touche-t-il des comptes **authentiques**, et lesquels ?
 3. Un média ou un élu l'a-t-il repris ?
 4. Met-il quelqu'un en danger, ou un vote ? Si oui, répondre même si la portée est faible.
 5. Notre réponse toucherait-elle plus de monde que lui ?
+
+La quatrième question prime sur toutes les autres. Une fausse consigne de vote ou une rumeur qui désigne une personne à la vindicte appelle une réponse, même si elle n'a touché que quelques centaines de comptes. Dans les autres cas, si le narratif reste confiné et en déclin, l'inaction surveillée est souvent la meilleure stratégie. « Surveillée » est le mot important : on archive, on mesure, et l'on fixe à l'avance le seuil qui fera changer d'avis.
+
+L'échelle de Nimmo (14.5) aide à fixer ce seuil, en associant à chaque niveau de diffusion une réponse proportionnée :
 
 | Échelle de Nimmo | Réponse type |
 |---|---|
@@ -34,25 +38,23 @@ Cinq questions pour trancher :
 
 Le debunking — la correction factuelle d'une fausse information après sa diffusion — est l'outil le plus instinctif mais pas nécessairement le plus efficace. Son effet est plus faible sur les audiences déjà convaincues, plus net sur celles qui n'ont pas encore d'opinion arrêtée.
 
-La méthode est au Ch.4 : le fait d'abord, l'avertissement, l'explication, puis le fait de nouveau. Trois ajouts de terrain :
+La méthode est décrite au chapitre 4 : le fait d'abord, l'avertissement, l'explication, puis le fait de nouveau. Le terrain ajoute trois enseignements.
 
-- **Qui parle compte autant que quoi.** La victime de l'usurpation (le média, l'association) est la mieux placée pour démentir.
-- **Ne pas republier le faux** : capture barrée, floutée, sans lien actif.
-- **Répondre là où circule le faux**, dans le même format. Un communiqué en PDF ne répond pas à une vidéo TikTok.
+**Qui parle compte autant que ce qui est dit.** La victime de l'usurpation, qu'il s'agisse d'un média ou d'une association, est la mieux placée pour démentir, bien plus qu'une administration. **Il ne faut pas republier le faux** : on montre une capture barrée ou floutée, sans lien actif, pour ne pas alimenter sa diffusion. **Il faut répondre là où circule le faux**, et dans le même format. Un communiqué en PDF ne répond pas à une vidéo TikTok.
 
-**État de la recherche.** L'effet retour de flamme décrit par Nyhan et Reifler en 2010 n'a pas été retrouvé de façon générale. La vérification réduit les croyances fausses dans des pays très différents[^porter-2]. Deux limites : l'influence persistante, et le fait que corriger une croyance change peu les préférences politiques.
+**État de la recherche.** L'effet retour de flamme décrit par Nyhan et Reifler en 2010 n'a pas été retrouvé de façon générale. La vérification réduit les croyances fausses dans des pays très différents.[^porter-2] Deux limites demeurent : l'influence persistante de l'information corrigée, et le fait que corriger une croyance change peu les préférences politiques. Le debunking fonctionne donc, à condition de ne pas lui demander de changer un vote.
 
-**Notes de la communauté (X).** Une fois affichée, une note réduit les partages d'environ 46 %[^cnotes]. Mais elle arrive en moyenne après une journée, quand l'essentiel de la diffusion est fait : sur la vie entière du message, le gain tombe à environ 15 %[^cnotes2].
+Le cas des **notes de la communauté** de X illustre l'importance du délai. Une fois affichée, une note réduit les partages d'environ 46 %.[^cnotes] Mais elle arrive en moyenne après une journée, quand l'essentiel de la diffusion est fait : sur la vie entière du message, le gain tombe à environ 15 %.[^cnotes2]
 
 ## 18.3 Le prebunking : inoculation
 
-Le principe est l'inoculation : exposer aux techniques avant l'attaque. Les effets sont réels mais modestes et s'estompent sans rappel (Ch.4).
+Le prebunking repose sur un principe d'inoculation : préexposer les audiences aux techniques de manipulation pour renforcer leur résistance cognitive avant l'attaque. Les travaux présentés au chapitre 4 montrent des effets réels mais modestes, qui s'estompent sans rappel. Google et Jigsaw l'ont déployé en vidéo sur YouTube en Europe de l'Est (Pologne, République tchèque, Slovaquie), avec des progrès mesurables dans la capacité à identifier les techniques.
 
-**Quand l'employer :**
+Il convient à trois situations. La première est celle où le **calendrier est connu** : élection, procès, sommet. On sait alors quels récits reviendront, et l'on peut s'y préparer.
 
-- **Calendrier connu** : élection, procès, sommet. On sait quels récits reviendront.
-- **Annonce ciblée** : « dans les prochains jours, de faux enregistrements vont circuler ». L'Ukraine l'a fait en mars 2022, les autorités moldaves en 2025.
-- **Publics relais** : journalistes locaux, maires, créateurs de contenus, enseignants. Former cent relais vaut mieux qu'une campagne vers un million de personnes.
+La deuxième est l'**annonce ciblée**, qui consiste à prévenir que « dans les prochains jours, de faux enregistrements vont circuler ». L'Ukraine l'a fait en mars 2022, les autorités moldaves en 2025. Le faux arrive alors devant un public qui l'attendait, et il perd l'effet de surprise dont il vivait.
+
+La troisième vise les **publics relais** : journalistes locaux, maires, créateurs de contenus, enseignants. Former cent relais vaut souvent mieux qu'une campagne vers un million de personnes, car ce sont eux que leur entourage interrogera.
 
 L'avantage du prebunking sur le debunking est qu'il cible les **techniques** (cadrage émotionnel, fausse autorité, faux consensus) plutôt que les **contenus** spécifiques, ce qui le rend résistant à l'évolution des narratifs. Sa limite est qu'il suppose une action proactive, avant l'attaque, ce qui nécessite une anticipation stratégique.
 
@@ -68,26 +70,27 @@ La construction d'une contre-narrative efficace suppose d'identifier les besoins
 
 Le signalement aux plateformes est l'action la plus directe. Son effet est réel mais court : les réseaux se reconstituent, migrent ou s'adaptent. VIGINUM juge la coopération encore en deçà des attentes avec certains fournisseurs.
 
-**Frapper plus haut dans la chaîne** dure davantage :
+**Frapper plus haut dans la chaîne** dure davantage, parce que l'opérateur met plus de temps à remplacer un fournisseur qu'un compte.
 
-- **Domaines** : l'Afnic a suspendu la plupart des 100 domaines de CopyCop visant la presse locale française ; la justice américaine en a saisi 32 liés à Doppelgänger en septembre 2024.
-- **Hébergeurs et bureaux d'enregistrement** : dossier technique court, une preuve par ligne.
-- **Publicité** : signaler le **payeur**, pas l'annonce.
-- **Numéros et cartes SIM** : l'opération SIMCARTEL a coupé la source de millions de comptes[^simcartel-2].
-- **Argent** : gel d'avoirs du prestataire, qui complique salaires et achats d'espace.
+Les **noms de domaine** sont le premier levier. L'Afnic a suspendu la plupart des 100 domaines de CopyCop visant la presse locale française, et la justice américaine en a saisi 32 liés à Doppelgänger en septembre 2024. Auprès des **hébergeurs et bureaux d'enregistrement**, ce qui fonctionne est un dossier technique court, avec une preuve par ligne. En matière de **publicité**, il faut signaler le **payeur**, pas l'annonce, sans quoi la même campagne repart le lendemain avec un autre visuel.
 
-Pendant les municipales de 2026, près de 200 pages, comptes et sites ont ainsi été rendus inaccessibles[^muni-5].
+Plus en amont encore, on trouve les **numéros et cartes SIM** qui servent à créer les comptes : l'opération SIMCARTEL a coupé la source de millions d'entre eux.[^simcartel-2] Reste l'**argent** : le gel des avoirs d'un prestataire complique le paiement des salaires et l'achat d'espace.
+
+Ces leviers se combinent. Pendant les municipales de 2026, près de 200 pages, comptes et sites ont ainsi été rendus inaccessibles.[^muni-5]
 
 Les **sanctions** s'accumulent : 118 personnes et 24 entités visées par l'UE au titre des actions déstabilisatrices russes fin 2026[^sanc14-3]. On y trouve des prestataires (Social Design Agency), des médias relais, des propagandistes et, depuis décembre 2026, des responsables de la présidence russe.
 
-Le **manuel de dissuasion** du SEAE propose de raisonner comme en cyber : découper l'opération en six phases, repérer à chacune le maillon dont la perte coûte le plus, et combiner quatre instruments (sanctions, application de la loi, régulation numérique, résilience)[^eeas4-5]. Limite : l'effet dissuasif sur un service de renseignement n'est pas démontré. Sur un prestataire privé qui veut voyager et se faire payer, il est plus crédible.
+Le **manuel de dissuasion** du SEAE propose de raisonner comme en cybersécurité : découper l'opération en six phases, repérer à chacune le maillon dont la perte coûte le plus, puis combiner quatre instruments, à savoir les sanctions, l'application de la loi, la régulation numérique et la résilience.[^eeas4-5] L'effet dissuasif sur un service de renseignement n'est pas démontré. Sur un prestataire privé, qui veut voyager et se faire payer, il est plus crédible.
 
 ## 18.6 L'action judiciaire
 
-- **Référé** (art. L.163-2 du code électoral) : élections nationales uniquement, décision sous 48 heures. La seule affaire connue, en mai 2019 à Paris, a été rejetée. Il n'a pas pu servir aux municipales de 2026.
-- **Article 40** du code de procédure pénale : un agent public qui constate une infraction la signale au procureur. VIGINUM peut l'employer.
-- **Plainte de la victime** : usurpation d'identité, deepfake (art. 226-8), diffamation, contrefaçon de marque pour un média copié.
-- **Exécutants physiques** : c'est là que la justice aboutit le plus. Le 31 octobre 2025, quatre personnes ont été condamnées à des peines de deux à quatre ans de prison pour les « mains rouges » du Mémorial de la Shoah (Ch.26).
+La justice intervient lentement au regard du rythme d'une campagne, mais elle produit des effets que les autres réponses n'ont pas : une enquête, des noms, des condamnations.
+
+Le **référé** de l'article L.163-2 du code électoral est la voie la plus rapide, avec une décision sous 48 heures. Il ne vaut que pour les élections nationales. La seule affaire connue, en mai 2019 à Paris, a été rejetée, et le texte n'a pas pu servir aux municipales de 2026.
+
+L'**article 40** du code de procédure pénale oblige l'agent public qui constate un crime ou un délit à le signaler au procureur. VIGINUM peut l'employer. La **plainte de la victime** est l'autre porte d'entrée. Selon le cas, elle vise l'usurpation d'identité, le deepfake (art. 226-8), la diffamation, ou la contrefaçon de marque quand un média a été copié.
+
+C'est contre les **exécutants physiques** que la justice aboutit le plus. Le 31 octobre 2025, quatre personnes ont été condamnées à des peines de deux à quatre ans de prison pour les « mains rouges » du Mémorial de la Shoah (Ch.26). L'exécutant se déplace, laisse des traces et se fait arrêter ; le donneur d'ordre, à l'étranger, reste le plus souvent hors d'atteinte.
 
 ## 18.7 KPIs défensifs : mesurer l'efficacité de la réponse
 

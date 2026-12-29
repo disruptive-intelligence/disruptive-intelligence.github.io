@@ -23,12 +23,13 @@ Les opérations d'influence ne sont pas un phénomène numérique. La propagande
 
 Pendant la Seconde Guerre mondiale, la propagande devient une arme stratégique assumée. Le ministère de la Propagande du Reich (Goebbels), la BBC comme outil de guerre psychologique, la Voice of America : chaque belligérant investit massivement dans la capacité d'influencer les perceptions de l'ennemi, des neutres et de sa propre population.
 
-La Guerre froide marque l'âge d'or des opérations d'influence institutionnalisées.
+La Guerre froide marque l'âge d'or des opérations d'influence institutionnalisées. L'Union soviétique développe une doctrine explicite de *dezinformatsiya* (désinformation) au sein de la Première direction principale du KGB, dans un département D créé en 1959, devenu plus tard service A. Les « mesures actives » (*aktivnye meropriyatia*) englobent un spectre large : désinformation médiatique, agents d'influence, organisations de façade, contrefaçons de documents officiels, campagnes de subversion.
 
-- **Doctrine soviétique.** Le KGB développe la *dezinformatsiya* au sein de sa Première direction principale (département D en 1959, puis service A). Les « mesures actives » (*aktivnye meropriyatia*) couvrent un spectre large : désinformation médiatique, agents d'influence, organisations de façade, faux documents officiels, subversion.
-- **Cas d'école : le SIDA « fabriqué par le Pentagone ».** Une lettre anonyme paraît en 1983 dans un journal indien, *Patriot*. Le récit est relancé le 30 octobre 1985 par *Literatournaïa Gazeta*, puis étayé par un faux rapport scientifique est-allemand. Il circule dans des dizaines de pays et de langues avant que Moscou ne le désavoue en 1987.
-- **Le bon nom.** Le nom de code retrouvé dans les archives de la Stasi est **Denver**. « INFEKTION », passé dans l'usage, vient du souvenir d'un ancien officier[^denver].
-- **Côté occidental.** La CIA finance des médias, des syndicats et des organisations culturelles (Congrès pour la liberté de la culture) et mène des opérations de déstabilisation politique.
+Le cas d'école est la fable du **SIDA « fabriqué par le Pentagone »** dans un laboratoire de Fort Detrick. Une lettre anonyme paraît en 1983 dans un journal indien, *Patriot*. Le récit reste alors confidentiel. Il est relancé le 30 octobre 1985 par *Literatournaïa Gazeta*, qui cite le journal indien, puis étayé par un faux rapport scientifique est-allemand. Il circule dans des dizaines de pays et de langues avant que Moscou ne le désavoue en 1987.
+
+L'opération est souvent appelée « INFEKTION ». Ce nom, passé dans l'usage, vient du souvenir d'un ancien officier ; le nom de code retrouvé dans les archives de la Stasi est **Denver**.[^denver]
+
+Côté occidental, la CIA mène ses propres opérations d'influence : financement de médias, de syndicats et d'organisations culturelles (Congrès pour la liberté de la culture), opérations de déstabilisation politique. Les méthodes sont comparables, et un cours sérieux ne peut pas présenter l'influence clandestine comme la spécialité d'un seul camp.
 
 > **Leçon pour l'analyste.** Planter dans un média périphérique, attendre, citer ce média, faire valider par un faux expert : c'est exactement le « blanchiment » de Storm-1516 quarante ans plus tard (Ch.24).
 
@@ -44,10 +45,11 @@ L'avènement d'Internet puis des réseaux sociaux a transformé la guerre inform
 
 Le premier verrou supprimé est celui de l'**accès à la diffusion**. Pendant des décennies, la capacité de toucher une audience de masse était réservée aux États, aux grands médias et aux organisations disposant d'infrastructures de diffusion (antennes, presses, réseaux de distribution). Les réseaux sociaux ont démocratisé cette capacité : n'importe quel acteur peut désormais publier un contenu potentiellement viral, sans intermédiaire éditorial, sans investissement lourd, et depuis n'importe quel point du globe.
 
-Le deuxième verrou est celui du **coût**. Une opération qui aurait nécessité des dizaines d'agents et des mois de préparation peut être conduite par une équipe réduite, avec des comptes créés en quelques heures. Deux nuances :
+Le deuxième verrou est celui du **coût**. Une opération d'influence qui aurait nécessité des dizaines d'agents, des couvertures médiatiques plantées dans plusieurs pays et des mois de préparation peut désormais être conduite par une équipe réduite, avec des comptes créés en quelques heures. L'exemple toujours cité est celui de l'Internet Research Agency (IRA) de Saint-Pétersbourg, avec ses 1,25 million de dollars de budget mensuel et ses dizaines de millions d'Américains touchés. Les deux chiffres sont exacts, et tous deux se lisent mal.
 
-- **Le budget.** Le projet Lakhta, auquel appartenait l'Internet Research Agency (IRA) de Saint-Pétersbourg, dépassait 1,25 million de dollars **par mois** en septembre 2016. Ce chiffre couvre **tout** le projet, y compris son volet visant les Russes eux-mêmes, et pas la seule cible américaine[^ira].
-- **L'exposition n'est pas l'effet.** Facebook a estimé à 126 millions le nombre d'Américains exposés aux contenus de l'IRA. Sur Twitter, une étude de 2023 montre que 1 % des utilisateurs concentraient 70 % des expositions, sans lien mesurable avec un changement d'opinion ou de vote[^eady].
+Le **budget**, d'abord, est celui du projet Lakhta, auquel appartenait l'IRA. Il dépassait 1,25 million de dollars par mois en septembre 2016, mais couvrait **tout** le projet, y compris son volet visant les Russes eux-mêmes, et pas la seule cible américaine.[^ira]
+
+L'**audience**, ensuite, n'est pas l'effet. Facebook a estimé à 126 millions le nombre d'Américains exposés aux contenus de l'IRA. Sur Twitter, une étude de 2023 montre que 1 % des utilisateurs concentraient 70 % des expositions, sans lien mesurable avec un changement d'opinion ou de vote.[^eady] L'opération a peu coûté et beaucoup circulé ; cela ne dit pas ce qu'elle a changé.
 
 Le troisième verrou est celui de l'**attribution**. Les opérations traditionnelles laissaient des traces — agents identifiables, circuits de financement, chaînes de commandement. Les opérations numériques peuvent être conduites derrière des couches d'anonymisation (VPN, proxies, registrars anonymes, cryptomonnaies), avec des identités fictives et des infrastructures éphémères. L'attribution technique est possible mais coûteuse en temps et en expertise, et l'attribution publique est une décision politique, pas seulement technique (Ch.16).
 
@@ -57,12 +59,9 @@ Plusieurs opérations ont structuré la compréhension contemporaine de la guerr
 
 L'**opération IRA/GRU autour de l'élection américaine de 2016** est fondatrice à plusieurs titres. Elle combine pour la première fois à grande échelle deux volets habituellement distincts : une opération d'influence sociale (IRA — création de faux comptes, de groupes Facebook, de publicités ciblées, organisation de manifestations réelles via des personnages fictifs) et une opération cyber (GRU/APT28 — compromission du DNC et de John Podesta, exfiltration d'emails, publication via DCLeaks, Guccifer 2.0 et WikiLeaks). L'étude détaillée de cette opération fait l'objet du Ch.23.
 
-Les **Macron Leaks** (2017) transposent ce schéma à une élection européenne :
+Les **Macron Leaks** de 2017 illustrent le hack-and-leak dans un contexte électoral européen. La publication intervient le vendredi 5 mai au soir, quelques heures avant la période de réserve et moins de deux jours avant le second tour. Elle comprend environ 9 gigaoctets d'e-mails et de documents internes de la campagne d'Emmanuel Macron, enrichis de quelques documents falsifiés. L'intention est de reproduire le schéma de 2016.
 
-- **Moment** : publication le vendredi 5 mai au soir, quelques heures avant la période de réserve et moins de deux jours avant le second tour.
-- **Contenu** : environ 9 gigaoctets d'e-mails et de documents de l'équipe d'Emmanuel Macron, mêlés à quelques faux.
-- **Échec** : la réserve électorale a limité la reprise par les médias, l'équipe avait anticipé le risque, et les autorités ont réagi vite.
-- **Attribution** : la France a officiellement attribué le piratage à APT28, donc au renseignement militaire russe (GRU), le **29 avril 2025**, huit ans après[^mleaks].
+L'opération a été contenue par plusieurs facteurs : le calendrier, puisque la réserve électorale limitait la reprise par les médias ; la préparation de l'équipe de campagne, qui avait anticipé le risque ; et la réaction rapide des autorités françaises. L'attribution officielle a demandé bien plus de temps. C'est le **29 avril 2025**, huit ans après, que la France a imputé le piratage à APT28, donc au renseignement militaire russe (GRU).[^mleaks]
 
 Les **campagnes africaines** de la galaxie Prigojine/Wagner, actives depuis 2018-2019 en Centrafrique, au Mali, au Burkina Faso, à Madagascar et dans d'autres pays, illustrent le modèle « influence + présence militaire ». Les opérations informationnelles y sont indissociables d'un projet géopolitique et économique — légitimer la présence de mercenaires, décrédibiliser la France et les partenaires occidentaux, construire un récit de libération anticoloniale. Ces opérations sont aujourd'hui poursuivies sous de nouvelles formes par Africa Corps et des structures comme African Initiative ou GlobUs, reprises en main par les services russes après la mort de Prigojine en août 2023 (Ch.3, Ch.24).
 
@@ -72,16 +71,16 @@ professionnalisation, industrialisation, IA
 
 La période 2020-2026 est marquée par plusieurs tendances lourdes.
 
-La **professionnalisation** se lit dans les chaînes de diffusion. Celle de Storm-1516, décrite par VIGINUM en mai 2025[^s1516], comporte quatre étapes :
+La **professionnalisation** des opérations se traduit par des chaînes de diffusion de plus en plus complexes. Le mode opératoire Storm-1516, documenté par VIGINUM dans un rapport technique de mai 2025, illustre cette évolution.[^s1516] Sa chaîne comporte quatre étapes :
 
 1. **Planification** : conception du récit, recrutement d'acteurs, génération de deepfakes.
 2. **Primo-diffusion** : comptes jetables ou rémunérés.
 3. **Blanchiment** : reprise par des médias étrangers payés ou par des comptes tiers.
 4. **Amplification** : influenceurs, chaînes Telegram et modes opératoires connexes (CopyCop, Lakhta).
 
-Chaque étape éloigne le récit de sa source et complique l'attribution.
+Chaque étape éloigne le récit de sa source. Un internaute qui rencontre l'histoire à la quatrième étape la reçoit d'un influenceur qu'il suit depuis des années, qui cite un article en ligne, qui cite lui-même un témoin. Remonter jusqu'au donneur d'ordre suppose de défaire chaque maillon, ce qui rend la détection et l'attribution plus difficiles.
 
-La **sous-traitance** se développe. Des entreprises vendent de l'influence clés en main à des clients étatiques ou privés : un client commande, un prestataire exécute, l'attribution se fragmente.
+La **sous-traitance** et la privatisation de l'influence se développent. Le modèle économique est celui du mercenariat informationnel : un client étatique ou privé passe commande, un prestataire exécute, l'attribution est fragmentée. Les affaires documentées montrent la diversité de ce marché :
 
 - **Archimedes Group** (Israël) : réseau supprimé par Facebook en mai 2019.
 - **Team Jorge** (Israël) : révélé en février 2023 par le consortium Forbidden Stories.
@@ -89,7 +88,7 @@ La **sous-traitance** se développe. Des entreprises vendent de l'influence clé
 - **Blackcore** (Israël) : entité vers laquelle pointent certains indices relevés par VIGINUM sur le mode opératoire Rokh Solis, découvert pendant les municipales de 2026 (Ch.26).
 - **Skala Technologies** (Russie) : mise en cause en décembre 2026 par OpenAI, Anthropic et Meta pour une opération de recrutement trompeur au profit de l'armée russe (Ch.27). L'entreprise dément.
 
-L'**IA générative** est intégrée dans les modes opératoires à partir de 2023-2024. Storm-1516 utilise des deepfakes vidéo et audio générés par IA pour mettre en scène de faux témoignages et de faux enregistrements. Les réseaux de type Doppelgänger/RRN utilisent des LLM pour produire et traduire des articles de propagande à grande échelle. Cependant, comme le souligne le rapport VIGINUM sur l'IA et la menace informationnelle, le recours à l'IA ne résout pas le défi principal des opérations : assurer la diffusion et la viralité des contenus, qui reste le principal facteur limitant.
+L'**IA générative** est intégrée dans les modes opératoires à partir de 2023-2024. Storm-1516 utilise des deepfakes vidéo et audio pour mettre en scène de faux témoignages et de faux enregistrements. Les réseaux de type Doppelgänger/RRN utilisent des LLM pour produire et traduire des articles de propagande à grande échelle. Cependant, comme le souligne le rapport de VIGINUM sur l'IA et la menace informationnelle, le recours à l'IA ne résout pas le défi principal des opérations : assurer la diffusion et la viralité des contenus.
 
 La **clandestinisation** est la tendance la plus récente. Après des années de démantèlements, les opérateurs passent d'une grosse campagne bruyante à plusieurs petites campagnes distinctes. En 2026, Meta décrit Doppelgänger comme un simple élément d'un portefeuille piloté par la Social Design Agency et l'organisation d'État ANO Dialog[^metah2-2].
 

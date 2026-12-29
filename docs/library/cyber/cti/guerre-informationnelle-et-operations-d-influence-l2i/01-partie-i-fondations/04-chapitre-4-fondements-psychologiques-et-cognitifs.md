@@ -43,16 +43,13 @@ La **dissonance cognitive** (Festinger, 1957) aide à comprendre la résistance 
 
 La **spirale du silence** (Noelle-Neumann, 1974) décrit comment les individus qui perçoivent leur opinion comme minoritaire tendent à se taire, ce qui renforce l'impression que l'opinion opposée est majoritaire. Les opérations de flooding exploitent ce mécanisme : en créant une masse artificielle de messages portant un narratif, elles peuvent faire taire les voix modérées ou dissidentes.
 
-Les notions de **chambre d'écho** et de **bulle de filtre** (Pariser, 2011) sont utiles mais souvent exagérées :
-
-- Sur Facebook, les sources du même bord sont majoritaires dans le fil, mais les réduire d'environ un tiers pendant l'élection américaine de 2020 n'a pas modifié les attitudes mesurées[^nyhan].
-- L'exposition aux contenus faux ou extrêmes est **concentrée** sur une petite minorité déjà très engagée, qui les recherche activement[^budak].
+Les concepts de **chambres d'écho** et de **bulles de filtre** (Pariser, 2011) décrivent les mécanismes de fragmentation informationnelle. Ces concepts sont pertinents mais doivent être nuancés. Sur Facebook, les sources du même bord sont majoritaires dans le fil, mais les réduire d'environ un tiers pendant l'élection américaine de 2020 n'a pas modifié les attitudes mesurées.[^nyhan] L'exposition aux contenus faux ou extrêmes est par ailleurs **concentrée** sur une petite minorité déjà très engagée, qui les recherche activement.[^budak] Les bulles sont donc moins hermétiques que ne le suggérait Pariser, et l'algorithme n'en est pas le seul responsable.
 
 ![Entonnoir en deux temps : semer la tromperie, puis la faire résonner](../../../../assets/guerre-informationnelle-et-operations-d-influence-l2i-semer-amplifier.webp)
 
 *Un modèle en deux temps : *seeding*, on sème en cachant la source ; *echoing*, le récit s’appuie sur des disputes qui existaient déjà et circule tout seul. Image : C. Diaz Ruiz et T. Nilsson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Disinformation_and_echo_chambers.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
-Conséquence pratique : mesurer **qui** est exposé vaut mieux que compter les vues.
+La conséquence pratique est directe : mesurer **qui** est exposé vaut mieux que compter les vues.
 
 ## 4.4 Le concept de cognitive warfare (OTAN)
 
@@ -68,24 +65,20 @@ Le concept de guerre cognitive va au-delà de la désinformation traditionnelle.
 
 La recherche sur les défenses cognitives contre la désinformation s'est considérablement développée depuis 2018.
 
-Le **prebunking** consiste à exposer les gens aux **techniques** de manipulation avant qu'ils ne les rencontrent : cadrage trompeur, appel à l'émotion, fausse autorité, bouc émissaire. L'avantage est qu'une technique change moins vite qu'un récit.
+Le **prebunking** consiste à préexposer les individus aux **techniques** de manipulation, avant qu'ils ne les rencontrent, pour renforcer leur immunité cognitive. Il cible le cadrage trompeur, l'appel émotionnel, la fausse autorité ou le bouc émissaire plutôt que des contenus précis, ce qui le rend plus robuste : une technique change moins vite qu'un récit.
 
-- **Preuves** : travaux de Sander van der Linden et Jon Roozenbeek (Cambridge), jeux « Bad News » et « Go Viral! », vidéos diffusées avec Google/Jigsaw en Europe.
-- **Taille de l'effet** : réelle mais modeste. Diffusées comme publicités YouTube, ces vidéos ont augmenté d'environ 5 % la capacité à reconnaître la technique dans les 24 heures[^inoc].
-- **Durée** : l'effet s'use en quelques semaines sans rappel[^booster]. Prévoir des relances, pas une campagne unique.
-- **Risque** : rendre méfiant envers tout, y compris le vrai. Toujours montrer aussi des exemples fiables.
+Les travaux de Sander van der Linden et Jon Roozenbeek (Cambridge) ont montré qu'une exposition préalable, par des jeux comme « Bad News » ou « Go Viral! », ou par des vidéos diffusées avec Google/Jigsaw en Europe, réduit la susceptibilité aux contenus manipulés. L'effet est réel mais modeste. Diffusées comme publicités sur YouTube, ces vidéos ont augmenté d'environ 5 % la capacité à reconnaître la technique dans les 24 heures.[^inoc] Il s'use aussi en quelques semaines sans rappel,[^booster] ce qui plaide pour des relances régulières plutôt que pour une campagne unique.
 
-Le **debunking** (correction après coup) reste nécessaire. Le *Debunking Handbook 2020* (Lewandowsky et al.) propose un ordre simple[^debunk] :
+Le prebunking comporte enfin un risque : rendre méfiant envers tout, y compris le vrai. Il faut toujours montrer aussi des exemples de sources fiables, sans quoi l'on produit soi-même le scepticisme que recherche l'adversaire.
+
+Le **debunking**, c'est-à-dire la correction factuelle après coup, reste nécessaire, même si son efficacité est structurellement limitée. Le *Debunking Handbook 2020* (Lewandowsky et al.) en synthétise les bonnes pratiques sous la forme d'un ordre simple :[^debunk]
 
 1. **Commencer par le fait**, court et clair.
 2. **Prévenir** qu'une fausse information circule, et ne la citer **qu'une fois**.
 3. **Expliquer** pourquoi elle est fausse et par quel procédé elle trompe.
 4. **Terminer par le fait**, avec une explication alternative qui remplit le vide.
 
-Deux effets à ne pas confondre :
-
-- **Effet retour de flamme** (*backfire*) : la correction renforcerait la croyance. Rare, et rarement retrouvé dans les réplications. Ce n'est pas une raison de se taire.
-- **Influence persistante** (*continued influence effect*) : l'information corrigée continue de peser sur le jugement. Celui-là est solide.
+Deux effets sont souvent confondus dans les discussions sur le sujet. L'**effet retour de flamme** (*backfire*) voudrait que la correction renforce la croyance fausse. Il est rare, et rarement retrouvé dans les réplications : ce n'est pas une raison de se taire. L'**influence persistante** (*continued influence effect*) désigne le fait que l'information corrigée continue de peser sur le jugement, même chez celui qui a accepté la correction. Celle-là est solidement établie, et elle explique pourquoi il faut fournir une explication de remplacement au lieu de simplement nier.
 
 La **littératie médiatique** — la capacité à évaluer les sources, identifier les biais, comprendre les algorithmes et vérifier les informations — est un levier de résilience à long terme. Les modèles nordiques (Finlande, Estonie) qui intègrent cette éducation dès le primaire montrent des résultats positifs (Ch.21). Cependant, la littératie médiatique a ses limites : elle protège contre les manipulations grossières mais pas nécessairement contre les opérations sophistiquées qui exploitent des informations réelles dans un cadre trompeur.
 

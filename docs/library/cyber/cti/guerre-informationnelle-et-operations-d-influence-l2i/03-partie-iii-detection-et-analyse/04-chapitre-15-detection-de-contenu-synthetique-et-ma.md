@@ -11,7 +11,7 @@ up:
 
 ## 15.1 Images et vidéos
 
-Ordre conseillé, du plus rentable au plus incertain :
+La détection de manipulation d'images repose sur un arsenal de techniques complémentaires. L'erreur habituelle est de commencer par la plus spectaculaire, le détecteur d'IA, alors que c'est la moins sûre. L'ordre suivant va du plus rentable au plus incertain :
 
 1. **Recherche inversée** (Google Lens, Yandex, TinEye) sur l'image et sur plusieurs images clés de la vidéo. Elle règle la majorité des cas, car le contenu détourné est le plus fréquent.
 2. **Source première** : aller sur le site et les comptes officiels du média cité. S'il n'a rien publié, l'affaire est presque réglée.
@@ -20,14 +20,15 @@ Ordre conseillé, du plus rentable au plus incertain :
 5. **Métadonnées EXIF** : souvent effacées par les plateformes. Demander le fichier d'origine.
 6. **Détecteurs d'IA et ELA** : en dernier, comme indice.
 
-Les défauts visibles (mains, textes, reflets, textures) aident encore parfois, mais leur absence ne prouve plus rien.
+Cet ordre se justifie par la nature des cas. La plupart des contenus trompeurs ne sont pas fabriqués mais détournés : une vraie image, prise ailleurs ou à un autre moment. Aucun détecteur d'IA ne signalera quoi que ce soit, puisque l'image est authentique, alors qu'une recherche inversée donne la réponse en quelques secondes.
+
+Les défauts visibles (mains mal formées, textes incohérents, reflets asymétriques, textures répétitives) aident encore parfois, mais ils se raréfient à mesure que les modèles s'améliorent. Leur absence ne prouve plus rien.
 
 ## 15.2 Audio
 
 L'analyse forensique audio est un domaine spécialisé. L'**analyse spectrale** permet d'identifier des artefacts de synthèse vocale (discontinuités spectrales, patterns de fréquence anormaux, transitions non naturelles). La **comparaison avec des échantillons authentiques** permet d'évaluer si une voix synthétique correspond à une voix réelle connue. Les détecteurs automatiques de synthèse vocale ont des performances variables et ne constituent pas un verdict — dans un cas de Storm-1516, l'outil hésitait quand l'expert voyait des anomalies nettes.
 
-- **Réponse la plus rapide** : demander à la personne visée où elle était, et chercher un enregistrement réel du même jour.
-- **Piège** : une messagerie recompresse le son. Les anomalies relevées peuvent venir de là.
+Deux réflexes complètent l'analyse technique. La réponse la plus rapide consiste souvent à demander à la personne visée où elle était à ce moment-là, et à chercher un enregistrement réel du même jour. Il faut aussi se souvenir qu'une messagerie recompresse le son : les anomalies relevées sur un fichier reçu par WhatsApp peuvent venir de là, et non d'une synthèse.
 
 ## 15.3 Texte
 
@@ -37,10 +38,11 @@ Les bons indices sont ailleurs : consigne d'IA oubliée dans la page, même arti
 
 ## 15.4 La course aux armements détection/génération
 
-Chaque progrès de la détection est contourné par la génération suivante. Deux conséquences :
+La dynamique fondamentale est celle d'une course aux armements : chaque amélioration de la détection est contournée par la génération suivante. Les marquages sont supprimés, les artefacts corrigés, les régularités statistiques effacées.
 
-- un outil de détection a une **durée de vie** : le retester tous les trimestres sur des contenus récents dont on connaît l'origine ;
-- investir plutôt dans ce qui vieillit bien : comportement, infrastructure, provenance, contacts avec les victimes. Meta fait le même constat : tous ses démantèlements de 2026 viennent de signaux de comportement, pas de la qualité du faux[^metah2-7].
+Cette dynamique a deux conséquences pratiques. La première est qu'un outil de détection a une **durée de vie**. Il faut le retester régulièrement, tous les trimestres par exemple, sur des contenus récents dont on connaît l'origine. L'investissement dans la détection est donc un coût récurrent, pas une dépense ponctuelle.
+
+La seconde est qu'il vaut mieux investir dans ce qui vieillit bien : le comportement, l'infrastructure, la provenance, les contacts avec les victimes. Meta fait le même constat, puisque tous ses démantèlements de 2026 viennent de signaux de comportement, et non de la qualité du faux.[^metah2-7]
 
 ## 15.5 Principe fondamental
 

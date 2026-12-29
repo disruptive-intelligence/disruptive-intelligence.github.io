@@ -11,6 +11,10 @@ up:
 
 ## 23.1 Chronologie
 
+L'Internet Research Agency (IRA) est créée à Saint-Pétersbourg en 2013, financée par Evgueni Prigojine via la société Concord. Le volet américain commence dès 2014 par une phase de reconnaissance, avec l'envoi d'employées aux États-Unis pour étudier le paysage politique et social. Il s'intensifie en 2015-2016 avec le déploiement de centaines de comptes sur Facebook, Instagram, Twitter et YouTube.
+
+En parallèle, deux services russes s'introduisent chacun de leur côté au Comité national démocrate (DNC). APT29, rattaché au renseignement extérieur (SVR), y entre dès 2015 pour un espionnage classique, sans rien publier. APT28, rattaché au renseignement militaire (GRU), y entre au printemps 2016, sans lien visible avec l'intrusion précédente. C'est lui qui organise ensuite la fuite, par DCLeaks, Guccifer 2.0 puis WikiLeaks. Les deux fils, celui des comptes et celui des documents, avancent donc séparément, et ne se rejoignent que dans le débat public américain.
+
 | Date | Événement |
 |---|---|
 | **2013** | Création de l'Internet Research Agency (IRA) à Saint-Pétersbourg, financée par Evgueni Prigojine via la société Concord |
@@ -32,11 +36,9 @@ Le volet IRA est remarquable par sa compréhension granulaire des fractures soci
 
 *Le 55, rue Savouchkina à Saint-Pétersbourg, ancienne adresse de l’Internet Research Agency (photo de 2018). Image : Charles Maynes, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:55_Savushkina_Street.jpg), domaine public.*
 
-**Les chiffres exacts**, souvent mal cités[^ira-3] :
+Les chiffres de cette opération sont souvent mal cités, et ils racontent une histoire un peu différente de la légende.[^ira-3] Facebook a transmis **3 519 publicités** à la commission du renseignement de la Chambre des représentants, vues par plus de 11,4 millions d'Américains. Mais l'IRA avait aussi ouvert **470 pages**, qui ont publié 80 000 messages ordinaires et potentiellement touché 126 millions de personnes. L'essentiel de la portée venait donc du **gratuit**, pas de la publicité ciblée qui a tant occupé les commentateurs.
 
-- **3 519 publicités** au total, transmises par Facebook à la commission du renseignement de la **Chambre des représentants** ; plus de 11,4 millions d'Américains exposés.
-- **470 pages**, 80 000 publications ordinaires, 126 millions d'Américains potentiellement exposés. L'essentiel de la portée venait donc du **gratuit**, pas de la publicité.
-- **Plus de 1,25 million de dollars par mois** : budget de l'ensemble du projet Lakhta en septembre 2016, toutes cibles confondues, Russie comprise.
+Quant au budget de **1,25 million de dollars par mois**, il est celui de l'ensemble du projet Lakhta en septembre 2016, toutes cibles confondues, Russie comprise.
 
 ## 23.3 Le volet GRU
 
@@ -44,10 +46,15 @@ Le volet GRU illustre la coordination espionnage/influence. L'unité 26165 du GR
 
 ## 23.4 Leçons opérationnelles
 
-- **La fuite a pesé plus que les trolls.** Les e-mails ont occupé les médias pendant des semaines. Pour les comptes de l'IRA sur Twitter, aucun effet mesurable sur le vote n'a été trouvé[^eady-3].
-- **La presse a servi d'amplificateur.** C'est ce qui a changé depuis : en 2024, les rédactions n'ont pas publié les documents volés à la campagne Trump.
-- **L'attribution tardive coûte.** L'administration Obama a hésité par crainte de paraître partisane. D'où l'intérêt d'un organe et de critères fixés **avant** la campagne.
-- **La sanction n'arrête pas.** Les mêmes structures ont continué sous d'autres noms, jusqu'à leur reprise par le SVR.
+L'opération de 2016 a servi de modèle à ceux qui l'ont imitée comme à ceux qui cherchent à s'en défendre. Dix ans après, quatre leçons résistent à l'examen.
+
+**La fuite a pesé plus que les trolls.** Les e-mails ont occupé les médias pendant des semaines, alors qu'aucun effet mesurable sur le vote n'a été trouvé pour les comptes de l'IRA sur Twitter.[^eady-3] L'image de l'usine à trolls est plus frappante, mais c'est le hack-and-leak qui a changé le cours de la campagne médiatique.
+
+**La presse a servi d'amplificateur.** C'est ce qui a le plus changé depuis. En 2024, les grandes rédactions n'ont pas publié les documents volés à la campagne Trump, et l'opération s'est éteinte.
+
+**L'attribution tardive coûte cher.** L'administration Obama a hésité à attribuer publiquement avant l'élection, par crainte de paraître partisane. D'où l'intérêt d'un organe et de critères fixés **avant** la campagne, quand personne ne sait encore à qui ils serviront.
+
+**La sanction n'arrête pas.** Les sanctions, les actes d'accusation et le renforcement de la sécurité électorale n'ont pas empêché les mêmes structures de continuer sous d'autres noms, jusqu'à leur reprise par le SVR.
 
 [^ira-3]: Département de la Justice, [acte d'accusation contre l'Internet Research Agency](https://www.justice.gov/d9/fieldable-panel-panes/basic-panes/attachments/2018/02/16/internet_research_agency_indictment.pdf), 16 février 2018. Chiffres Facebook : [commission du renseignement de la Chambre des représentants](https://democrats-intelligence.house.gov/social-media-content/).
 [^eady-3]: Eady et al., [Exposure to the Russian Internet Research Agency foreign influence campaign on Twitter](https://doi.org/10.1038/s41467-022-35576-9), *Nature Communications*, janvier 2023.

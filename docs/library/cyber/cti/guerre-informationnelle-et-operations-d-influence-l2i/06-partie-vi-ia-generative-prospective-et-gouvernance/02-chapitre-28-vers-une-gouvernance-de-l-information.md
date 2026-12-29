@@ -19,20 +19,15 @@ Liberté d'expression vs protection contre la manipulation. Transparence vs séc
 
 **Trois garde-fous** distinguent une politique démocratique d'une censure :
 
-1. viser le **comportement** (dissimulation, coordination, automatisation), pas l'opinion ;
-2. publier les **preuves** et la méthode, pour qu'elles soient contestables ;
-3. confier le retrait à un **juge** ou à une procédure avec recours, jamais au service qui détecte.
+Le premier est de viser le **comportement**, c'est-à-dire la dissimulation, la coordination ou l'automatisation, et pas l'opinion. Le deuxième est de publier les **preuves** et la méthode, pour qu'elles soient contestables. Le troisième est de confier le retrait à un **juge** ou à une procédure avec recours, jamais au service qui détecte. Un dispositif qui réunit les trois peut se tromper, mais son erreur se voit et se corrige.
 
 ## 28.3 Le rôle de la société civile
 
 Les chercheurs, fact-checkers, journalistes d'investigation et ONG spécialisées jouent un rôle structurant dans l'écosystème de détection et de réponse. Références du domaine : DFRLab (Atlantic Council), EU DisinfoLab, Graphika, l'Institute for Strategic Dialogue, le Citizen Lab, le Media Forensics Hub de Clemson, NewsGuard (société privée), CheckFirst et Alliance4Europe. Le Stanford Internet Observatory a été réduit puis démantelé en 2024, sous la pression de procès et d'enquêtes parlementaires.
 
 Le **financement** de la recherche et de la détection est un enjeu critique. Le modèle économique est fragile : financements publics, fondations, dons.
-**Le retrait américain** a vidé une partie de l'édifice :
 
-- février 2025 : dissolution de la cellule du FBI sur l'influence étrangère, réduction de l'équipe élections de la CISA ;
-- avril 2025 : fermeture du bureau du Département d'État héritier du Global Engagement Center ;
-- décembre 2025 : interdictions de visa contre cinq Européens engagés dans la régulation ou la lutte contre la haine en ligne[^visas].
+**Le retrait américain** a vidé une partie de l'édifice en moins d'un an. En février 2025, la cellule du FBI sur l'influence étrangère est dissoute et l'équipe élections de la CISA réduite. En avril, le bureau du département d'État héritier du Global Engagement Center ferme. En décembre, des interdictions de visa frappent cinq Européens engagés dans la régulation ou la lutte contre la haine en ligne.[^visas]
 
 **Conséquence pour l'analyste** : moins de rapports publics américains, donc plus de poids pour VIGINUM, le SEAE, les universités et les rapports des fournisseurs d'IA. **Archiver** les rapports cités : plusieurs sites ont disparu.
 

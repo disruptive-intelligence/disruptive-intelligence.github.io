@@ -21,13 +21,13 @@ VIGINUM utilise le « mode opératoire informationnel » (MOI, Ch.3), défini co
 
 La création de comptes inauthentiques a considérablement évolué. Les « fermes de comptes » rudimentaires (profils avec des photos volées, des noms incohérents et un historique vide) sont de moins en moins efficaces face à la détection automatisée des plateformes. Les opérations contemporaines utilisent des techniques plus sophistiquées.
 
-Les **comptes générés** associent une photo créée par IA, un nom plausible, une biographie et un historique anodin.
+Les **comptes générés** associent une photo créée par IA, un nom calibré pour la zone cible, une biographie plausible et un historique factice de publications non controversées (photos de nourriture, commentaires sportifs, mèmes), avant l'activation dans une opération.
 
-- **Hier** : les portraits issus de GAN se trahissaient par des yeux toujours placés au même endroit, des boucles d'oreilles dépareillées, un arrière-plan incohérent.
-- **Aujourd'hui** : les modèles de diffusion ne laissent plus ces traces. Meta décrit des personas « complets », avec photo, vidéos du même visage inventé, biographie et articles générés ensemble[^metah2-4].
-- **Conséquence** : la photo n'est plus un bon point d'entrée. Partir du comportement, des liens et de l'infrastructure. Les détecteurs automatiques restent un signal, pas un verdict (Ch.15).
+Les portraits issus des premiers générateurs, les GAN, se trahissaient par des yeux toujours placés au même endroit, des boucles d'oreilles dépareillées ou un arrière-plan incohérent. Les modèles de diffusion ne laissent plus ces traces. Meta décrit désormais des personas « complets », avec photo, vidéos du même visage inventé, biographie et articles générés ensemble.[^metah2-4]
 
-Les **comptes achetés** apportent un historique réel, des abonnés et une ancienneté qui passe les vérifications rapides. Le marché est structuré par plateforme, ancienneté et pays. En amont, des fermes de cartes SIM fournissent les numéros de validation : l'opération européenne **SIMCARTEL** (octobre 2025) a démantelé un service ayant permis d'ouvrir plus de 49 millions de comptes[^simcartel].
+La photo n'est donc plus un bon point d'entrée. Mieux vaut partir du comportement, des liens et de l'infrastructure. Les détecteurs automatiques de photos générées restent des signaux exploratoires, pas des verdicts (Ch.15 et cours OSINT).
+
+Les **comptes achetés** sur des places de marché spécialisées offrent l'avantage d'un historique réel, d'abonnés authentiques et d'une ancienneté qui résiste aux vérifications de surface. Ce marché est actif et structuré, avec des prix variant selon la plateforme, l'ancienneté, le nombre d'abonnés et le pays. En amont, des fermes de cartes SIM fournissent les numéros nécessaires à la validation des comptes. L'opération européenne **SIMCARTEL** (octobre 2025) a démantelé un service qui avait permis d'ouvrir plus de 49 millions de comptes.[^simcartel] Le chiffre donne la mesure du problème : derrière les opérations politiques, il y a d'abord une industrie de la fraude, dont elles sont clientes.
 
 Les **comptes dormants réactivés** sont des comptes créés longtemps à l'avance, maintenus avec une activité minimale, puis activés au moment d'une opération. Le compte qui a porté la fausse vidéo contre Tim Walz avait un an (Ch.6).
 
@@ -57,32 +57,25 @@ Depuis l'interdiction des annonces politiques par Meta et Google dans l'UE (octo
 
 Chaque plateforme a des caractéristiques qui influencent la manière dont les opérations s'y déploient.
 
-**X** concentre 88 % de l'activité observée par le SEAE. Attention au biais : c'est aussi la plateforme que les chercheurs savent le mieux observer.
+**X (ex-Twitter)** concentre 88 % de l'activité observée par le SEAE. Ce chiffre contient un biais : X est aussi la plateforme que les chercheurs savent le mieux observer, parce que son API a longtemps permis une collecte systématique. Ce n'est plus vrai depuis 2023. L'API est devenue payante et la collecte par les chercheurs est entravée, ce qui est l'un des motifs de l'amende européenne de décembre 2025.[^xfine-2]
 
-- Coche bleue payante : elle ne vérifie pas l'identité, mais augmente la visibilité.
-- API payante depuis 2023, collecte par chercheurs entravée. C'est l'un des motifs de l'amende européenne de décembre 2025[^xfine-2].
-- Depuis novembre 2025, X affiche le **pays de création et de connexion** approximatif d'un compte. Indice utile, faussé par un VPN.
+Deux détails servent à l'analyste. La coche bleue s'achète : elle ne vérifie pas l'identité, mais augmente la visibilité. Et depuis novembre 2025, X affiche le **pays de création et de connexion** approximatif d'un compte. C'est un indice utile, qu'un simple VPN suffit à fausser.
 
-**TikTok** peut rendre viral un compte sans abonnés. L'accès aux données reste limité, et la recherche par mot-clé donne une image partielle.
+**TikTok** est un terrain d'opération croissant en raison de son algorithme de recommandation : un contenu peut devenir viral sans que son auteur ait d'abonnés. En Roumanie, en 2024, la campagne pour Călin Georgescu a combiné comptes dormants réactivés, influenceurs payés sans mention et commentaires en masse (Ch.25). L'accès aux données reste limité, et la recherche par mot-clé ne donne qu'une image partielle.
 
-- En Roumanie (2024), la campagne pour Călin Georgescu a combiné comptes dormants réactivés, influenceurs payés sans mention et commentaires en masse (Ch.25).
-- Aux États-Unis, le service est exploité depuis le 22 janvier 2026 par une coentreprise menée par des investisseurs américains, qui annonce réentraîner la recommandation sur des données locales. Les constats faits sur la version européenne ne se transposent donc plus automatiquement.
+Aux États-Unis, le service est exploité depuis le 22 janvier 2026 par une coentreprise menée par des investisseurs américains, qui annonce réentraîner la recommandation sur des données locales. Les constats faits sur la version européenne ne s'y transposent donc plus automatiquement.
 
-**Telegram** sert de base arrière : coordination, stockage de vidéos, diffusion vers les audiences russophones.
+**Telegram** est devenu la base arrière des opérations : coordination, stockage de vidéos, diffusion vers les audiences russophones. Ses canaux publics diffusent à sens unique, sans limite d'abonnés, et se lisent sans compte dans un navigateur (`t.me/s/…`).
 
-- **Canaux publics** : diffusion à sens unique, sans limite d'abonnés, lisibles sans compte dans un navigateur (`t.me/s/…`).
-- **API ouverte** : c'est au contraire l'une des plateformes les plus **faciles à collecter**. L'interface officielle donne accès à l'historique, aux vues et aux transferts des canaux publics. Ce qui reste fermé, ce sont les groupes privés.
-- **Transferts** : le champ « transféré de » permet de reconstruire la chaîne de diffusion. C'est souvent la meilleure donnée du dossier.
-- **Régulation** : Telegram déclare moins de 45 millions d'utilisateurs dans l'UE et échappe donc au régime des très grandes plateformes. La Belgique le supervise. Son fondateur, mis en examen à Paris en août 2024, a été entendu une quatrième fois en juillet 2026 ; l'instruction est toujours ouverte.
+On croit souvent Telegram opaque. C'est au contraire l'une des plateformes les plus **faciles à collecter**, car son interface officielle donne accès à l'historique, aux vues et aux transferts des canaux publics. Seuls les groupes privés restent fermés. Le champ « transféré de » est particulièrement précieux, puisqu'il permet de reconstruire la chaîne de diffusion ; c'est souvent la meilleure donnée du dossier.
 
-**Facebook et Instagram** restent importants pour les groupes locaux, les diasporas et la publicité. Meta publie un rapport semestriel sur les réseaux démantelés, avec des indicateurs techniques sur GitHub. En 2025, l'entreprise a remplacé aux États-Unis les vérificateurs professionnels par des notes de la communauté (Ch.20).
+Sa régulation reste un angle mort. Telegram déclare moins de 45 millions d'utilisateurs dans l'UE et échappe donc au régime des très grandes plateformes ; la Belgique le supervise. Son fondateur, mis en examen à Paris en août 2024, a été entendu une quatrième fois en juillet 2026, et l'instruction est toujours ouverte.
 
-**Les espaces à ne pas oublier :**
+**Facebook et Instagram (Meta)** restent importants pour les groupes locaux, les diasporas et la publicité ciblée. Meta publie un rapport semestriel sur les réseaux démantelés, avec des indicateurs techniques sur GitHub. En 2025, l'entreprise a remplacé aux États-Unis les vérificateurs professionnels par des notes de la communauté (Ch.20).
 
-- **YouTube** : chaînes montées en série, voix synthétique, puis changement de nom.
-- **WhatsApp** : ses chaînes publiques dépassent 45 millions d'utilisateurs dans l'UE et relèvent désormais du régime renforcé du DSA[^vlop].
-- **Bluesky, Threads, Reddit, Discord** : moins suivis, donc angles morts.
-- **Assistants d'IA** : ils répondent à des questions d'actualité et citent parfois des sites de propagande (Ch.27). ChatGPT a été désigné très grand moteur de recherche au titre du DSA le 31 août 2026, avec 159 millions d'utilisateurs mensuels dans l'UE[^vlop].
+**D'autres espaces sont trop souvent oubliés.** Sur **YouTube**, des chaînes montées en série utilisent une voix synthétique, puis changent de nom. Les chaînes publiques de **WhatsApp** dépassent 45 millions d'utilisateurs dans l'UE et relèvent désormais du régime renforcé du DSA.[^vlop] **Bluesky, Threads, Reddit et Discord** sont moins suivis, ce qui en fait autant d'angles morts.
+
+Les **assistants d'IA**, enfin, sont devenus une source d'information à part entière. Ils répondent à des questions d'actualité et citent parfois des sites de propagande (Ch.27). ChatGPT a été désigné très grand moteur de recherche au titre du DSA le 31 août 2026, avec 159 millions d'utilisateurs mensuels dans l'UE.[^vlop]
 
 ## 7.5 Limites et contre-mesures
 

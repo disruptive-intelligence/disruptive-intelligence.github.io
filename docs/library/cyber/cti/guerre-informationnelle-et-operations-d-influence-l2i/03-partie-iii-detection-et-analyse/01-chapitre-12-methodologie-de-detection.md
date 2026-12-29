@@ -27,7 +27,7 @@ L'**investigation approfondie** est déclenchée quand le triage produit une qua
 
 VIGINUM a développé un modèle de qualification structuré autour des quatre critères réglementaires d'une INE, mais enrichi de critères opérationnels qui permettent de graduer la confiance dans la qualification.
 
-Les quatre critères (Ch.1) doivent être **réunis**. Pour chacun, demander quelle observation le porterait :
+Les quatre critères réglementaires (Ch.1) sont **cumulatifs** : ils doivent être réunis pour qualifier une INE. Le travail consiste donc à se demander, pour chacun, quelle observation le porterait, et surtout laquelle ne suffirait pas :
 
 | Critère | Ce qui le soutient | Ce qui ne suffit pas |
 |---|---|---|
@@ -36,7 +36,7 @@ Les quatre critères (Ch.1) doivent être **réunis**. Pour chacun, demander que
 | Intérêts fondamentaux de la Nation | Scrutin, défense, ordre public, cohésion nationale visés | Critique d'un ministre ou d'une politique |
 | Acteur étranger | Paiement, infrastructure, langue de travail, lien avec un MOI connu | Un récit favorable à un pays étranger |
 
-Entre un signalement et une INE, la proportion est parlante : en 2024, VIGINUM a retenu 174 cas sur 259 phénomènes inauthentiques détectés.
+Entre un signalement et une INE, la proportion est parlante : en 2024, VIGINUM a retenu 174 cas sur 259 phénomènes inauthentiques détectés. Un tiers des anomalies repérées, pourtant bien réelles, ne relevait donc pas d'une ingérence étrangère établie.
 
 En pratique, le critère d'**implication étrangère** est souvent le plus difficile à établir avec certitude. Un réseau de comptes inauthentiques diffusant des contenus trompeurs avant une élection peut être une opération étrangère ou une opération politique domestique. La distinction conditionne le périmètre d'intervention et les moyens mobilisables — VIGINUM n'est compétent que pour les ingérences étrangères, pas pour les manipulations domestiques de l'information.
 

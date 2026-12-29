@@ -19,27 +19,24 @@ L'IRA a démontré en 2016 un ciblage extrêmement granulaire des fractures soci
 
 Le modèle Cambridge Analytica — collecte de données personnelles via une application tierce, profilage psychographique, ciblage publicitaire individualisé — a sensibilisé l'opinion au risque d'exploitation des données pour l'influence. Depuis 2018, les plateformes ont restreint l'accès aux données (fermeture de l'API Graph de Facebook, restriction des APIs Twitter/X), mais les data brokers continuent de commercialiser des profils comportementaux à grande échelle. Les fuites de données massives (des milliards de records exposés chaque année) constituent une autre source de données exploitables.
 
-En pratique, les opérations documentées ciblent moins des **individus** que des **communautés** et des thèmes. La publicité reste un vecteur, et laisse des traces :
+En pratique, les opérations documentées ciblent moins des **individus** que des **communautés** et des thèmes : il est plus simple d'exploiter une fracture existante que de profiler chaque personne. La publicité reste un vecteur, et elle a pour l'analyste un grand avantage : elle laisse des traces publiques. La recherche se conduit en quatre temps :
 
 1. Ouvrir la bibliothèque publicitaire de Meta, de Google ou de TikTok.
 2. Chercher par page, par mot-clé et par domaine, **toutes catégories confondues**.
 3. Relever le payeur déclaré, les dates, le public et les pays visés.
 4. Comparer avec d'autres pages : mêmes visuels, mêmes heures de lancement, même moyen de paiement affiché.
 
-Autres filons récents : des **sondages en ligne** servent à la fois à influencer et à collecter. En 2026, un réseau d'ANO Dialog a diffusé de faux sondages en Moldavie, puis présenté les résultats comme des statistiques[^metah2-6].
+Les **sondages en ligne** sont un autre filon récent, qui sert à la fois à influencer et à collecter. En 2026, un réseau d'ANO Dialog a diffusé de faux sondages en Moldavie, puis présenté les résultats comme des statistiques.[^metah2-6]
 
 ## 10.3 Le ciblage des diasporas
 
-Les diasporas sont visées parce qu'elles votent, financent ou contestent, et parce que peu de modérateurs parlent leur langue :
+Le ciblage des diasporas est un mode opératoire spécifique qui exploite les communautés linguistiques et culturelles vivant hors de leur pays d'origine. Elles sont visées parce qu'elles votent, financent ou contestent, et parce que peu de modérateurs parlent leur langue.
 
-- **Russophones** des pays baltes et d'Allemagne : récit de la discrimination.
-- **Chinois** de l'étranger : adhésion au récit officiel et intimidation des dissidents (Spamouflage).
-- **Turcs** d'Europe : campagnes favorables au pouvoir.
-- **Arméniens** d'Allemagne, de France et des États-Unis : avant les législatives de juin 2026, de fausses jeunes femmes générées par IA donnaient un avis « personnel » sur le pays[^metah2-6].
+Les exemples documentés sont variés. Les **russophones** des pays baltes et d'Allemagne reçoivent un récit de la discrimination, porté par des médias pro-Kremlin. Les **Chinois** de l'étranger sont la cible de Spamouflage, qui cherche à la fois à maintenir l'adhésion au récit officiel de Pékin et à intimider les dissidents. Les **Turcs** d'Europe sont exposés à des campagnes favorables au pouvoir d'Ankara. Quant aux **Arméniens** d'Allemagne, de France et des États-Unis, ils ont vu apparaître avant les législatives de juin 2026 de fausses jeunes femmes générées par IA, qui donnaient un avis « personnel » sur le pays.[^metah2-6]
+
+Ce dernier cas illustre une capacité nouvelle : l'IA permet d'adapter le présentateur lui-même, avec son accent, son apparence et son vocabulaire local.[^vigia-2]
 
 > **Répression transnationale.** Quand la même infrastructure menace des opposants nommés, on sort de l'influence : il y a des victimes. Prévenir les autorités et protéger les personnes passe avant la cartographie.
-
-L'IA permet d'adapter le présentateur lui-même : accent, apparence, vocabulaire local[^vigia-2].
 
 ## 10.4 Telegram et les espaces non modérés
 

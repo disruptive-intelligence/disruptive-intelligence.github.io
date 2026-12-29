@@ -11,12 +11,11 @@ up:
 
 ## 3.1 Acteurs étatiques : doctrines par bloc
 
-**Russie.** C'est l'acteur le plus actif et le mieux documenté : 29 % des incidents recensés par le SEAE en 2025 lui sont attribués[^eeas4-2]. Ce chiffre ne reflète que ce qui est détecté **et** attribué : 65 % des incidents restent sans attribution.
+**Russie.** La Russie est l'acteur étatique le plus documenté et le plus actif dans le domaine des opérations d'influence numériques : 29 % des incidents recensés par le SEAE en 2025 lui sont attribués.[^eeas4-2] Ce chiffre ne reflète que ce qui est détecté **et** attribué, puisque 65 % des incidents restent sans attribution.
 
-- **Contrôle réflexif** (*reflexivnoe upravlenie*) : concept soviétique puis russe. Amener l'adversaire à prendre de lui-même la décision voulue, en contrôlant les informations dont il dispose.
-- **Confrontation informationnelle** (*informatsionnoe protivoborstvo*) : le terme de la doctrine russe. Il réunit le technique (attaquer les systèmes) et le psychologique (attaquer les esprits), en temps de paix comme en temps de guerre. « Guerre hybride » est une étiquette occidentale, que Moscou applique plutôt aux actions de l'Ouest.
+Sa doctrine repose sur deux notions. Le **contrôle réflexif** (*reflexivnoe upravlenie*) est l'idée que l'on peut amener un adversaire à prendre de lui-même la décision souhaitée, en contrôlant les informations dont il dispose. La **confrontation informationnelle** (*informatsionnoe protivoborstvo*) est le terme de la doctrine officielle. Elle réunit le technique (attaquer les systèmes) et le psychologique (attaquer les esprits), en temps de paix comme en temps de guerre. L'expression « guerre hybride », elle, est une étiquette occidentale, que Moscou applique plutôt aux actions de l'Ouest.
 
-Qui fait quoi :
+L'appareil russe est composite. Il mêle des services de renseignement, des prestataires privés et des médias d'État, qui coopèrent parfois et se font aussi concurrence :
 
 | Entité | Rôle dans le champ informationnel |
 |---|---|
@@ -27,47 +26,43 @@ Qui fait quoi :
 | **FSB** (sécurité intérieure) | Volet intérieur et espace post-soviétique ; piratage et fuites (groupe Callisto / Star Blizzard) |
 | **RT, Sputnik** | Relais ouverts, mais aussi financement clandestin de créateurs de contenus à l'étranger |
 
-Sources : VIGINUM pour l'unité 29155[^muni] et la reprise de Lakhta[^globus] ; Conseil de l'UE pour les sanctions[^sanc14].
+L'implication de l'unité 29155[^muni] et la reprise de Lakhta[^globus] sont établies par VIGINUM ; les sanctions sont celles du Conseil de l'UE.[^sanc14]
 
-> **Moyens.** Le budget fédéral russe prévoit 146,3 milliards de roubles (environ 1,56 milliard d'euros) pour les médias d'État en 2026, soit 7 % de plus qu'en 2025[^eeas4-2]. Le clandestin n'est pas compris dans ce chiffre.
+Les moyens ouverts donnent un ordre de grandeur de la priorité politique. Le budget fédéral russe prévoit 146,3 milliards de roubles (environ 1,56 milliard d'euros) pour les médias d'État en 2026, soit 7 % de plus qu'en 2025.[^eeas4-2] Le clandestin n'est pas compris dans ce chiffre.
 
-**Chine.** La logique est différente : gagner en « puissance discursive » (*huayuquan*), c'est-à-dire façonner les termes du débat international, plutôt que semer le chaos.
+**Chine.** La stratégie informationnelle chinoise est structurellement différente. La Chine poursuit un objectif de « puissance discursive » (*huayuquan*), c'est-à-dire la capacité de façonner les termes du débat international en sa faveur, plutôt que de semer le chaos. La diplomatie du « loup guerrier », le travail du Front uni et le réseau médiatique transnational (CGTN, Xinhua, China Daily) en constituent les piliers ouverts. Elle cible en priorité l'Indo-Pacifique, les diasporas chinoises et les institutions internationales.
 
-- **Piliers ouverts** : diplomatie des « loups guerriers », travail du Front uni, médias transnationaux (CGTN, Xinhua, China Daily).
-- **Spamouflage / Dragonbridge** : volume massif, engagement très faible. Peut virer au harcèlement ciblé de dissidents et d'élus.
-- **PAPERWALL** : au moins 123 faux sites d'information locale dans 30 pays, attribués par le Citizen Lab à une agence de relations publiques de Shenzhen, Haimai[^paperwall].
-- **Fawn Mianju** : faux sites francophones reliés à CGTN, dont ActuMéridien.fr, alimentés par une chaîne automatisée (n8n et ChatGPT)[^senat].
-- **Campagne contre le Rafale** : après l'affrontement indo-pakistanais de mai 2025, des comptes et des attachés de défense chinois ont dénigré l'avion français. Exemple d'influence à but industriel.
+Côté clandestin, l'opération la plus connue est **Spamouflage**, aussi appelée Dragonbridge. Elle se caractérise par un volume massif et un engagement très faible, mais elle peut virer au harcèlement ciblé de dissidents et d'élus, et c'est là qu'elle fait de vrais dégâts. D'autres opérations misent plutôt sur l'apparence du journalisme. **PAPERWALL** réunissait au moins 123 faux sites d'information locale dans 30 pays, attribués par le Citizen Lab à une agence de relations publiques de Shenzhen, Haimai.[^paperwall] **Fawn Mianju** est un ensemble de faux sites francophones reliés à CGTN, dont ActuMéridien.fr, alimentés par une chaîne automatisée qui associe n8n et ChatGPT.[^senat]
 
-Le SEAE attribue 6 % des incidents à la Chine[^eeas4-2]. Ce chiffre est probablement sous-estimé : la recherche couvre moins bien les langues et les plateformes concernées.
+L'influence peut enfin avoir un but industriel. Après l'affrontement indo-pakistanais de mai 2025, des comptes et des attachés de défense chinois ont dénigré le **Rafale**, au moment où l'avion français et ses concurrents chinois se disputent des marchés.
 
-**Iran.** L'Iran arrive au deuxième rang des pays d'origine chez Meta, avec 41 réseaux démantelés depuis 2017, derrière la Russie (53) et devant la Chine (14)[^metah2-3]. Ses audiences : le Moyen-Orient, les diasporas iraniennes, Israël, les États-Unis.
+Le SEAE attribue 6 % des incidents à la Chine.[^eeas4-2] Ce chiffre est probablement sous-estimé, car la recherche couvre moins bien les langues et les plateformes concernées.
 
-- **Faux médias et fausses signatures** : en octobre 2026, OpenAI décrit *Bogus Bylines*, sept journalistes occidentaux fictifs qui ont placé près de 100 articles dans une dizaine de titres[^openai].
-- **Hack-and-leak** : piratage de la campagne Trump en 2024, attribué par Washington aux Gardiens de la révolution (Ch.9).
-- **Faux hacktivistes** : des façades revendiquent des intrusions, puis publient les données pour humilier la cible.
-- **France** : le 8 octobre 2026, Paris a convoqué l'ambassadeur d'Iran à propos d'une désinformation visant le mouvement lycéen.
+**Iran.** L'Iran conduit des opérations ciblant le Moyen-Orient, les diasporas iraniennes, Israël et les États-Unis. Il arrive au deuxième rang des pays d'origine chez Meta, avec 41 réseaux démantelés depuis 2017, derrière la Russie (53) et devant la Chine (14).[^metah2-3]
+
+Trois procédés reviennent. Le premier est celui des **faux médias et des fausses signatures** : en octobre 2026, OpenAI a décrit *Bogus Bylines*, une opération bâtie sur sept journalistes occidentaux fictifs, qui avaient placé près de 100 articles dans une dizaine de titres.[^openai] Le deuxième est le **hack-and-leak**, avec le piratage de la campagne Trump en 2024, attribué par Washington aux Gardiens de la révolution (Ch.9). Le troisième est celui des **faux hacktivistes** : des façades revendiquent des intrusions, puis publient les données pour humilier la cible.
+
+La France n'est pas épargnée. Le 8 octobre 2026, Paris a convoqué l'ambassadeur d'Iran à propos d'une désinformation visant le mouvement lycéen.
 
 **Corée du Nord.** L'essentiel de l'effort est tourné vers la propagande intérieure et le contrôle de la population. À l'extérieur, le régime a surtout utilisé la fuite comme arme de représailles : le piratage de Sony Pictures en 2014, avec publication des e-mails des dirigeants, reste le cas de référence.
 
-**Autres États.** La carte s'élargit. VIGINUM suit une cinquantaine de modes opératoires majeurs depuis 2022, liés à **12 nationalités**[^senat].
+**Autres États.** La carte s'élargit. VIGINUM suit une cinquantaine de modes opératoires majeurs depuis 2022, liés à **12 nationalités**.[^senat] Quatre exemples montrent la variété des motifs.
 
-- **Azerbaïdjan** : le Baku Initiative Group (BIG) et des réseaux de faux comptes ont visé la Nouvelle-Calédonie et les outre-mer (Ch.26).
-- **Israël** : industrie privée de l'influence à louer, et campagne financée en 2024 par le ministère des Affaires de la diaspora via la société STOIC, visant des élus américains (révélée en juin 2024 par le *New York Times*).
-- **États-Unis** : l'armée a mené en 2020-2021 une campagne clandestine contre le vaccin chinois aux Philippines, révélée par Reuters en juin 2024. Rappel utile : l'influence clandestine n'est pas réservée aux régimes autoritaires.
-- **Vietnam** : *Hydras Danbau*, plus de 100 pages Facebook et 73 sites francophones, dans un but **lucratif**. C'est pourtant l'une des quatre ingérences caractérisées pendant les municipales françaises de 2026[^muni].
+L'**Azerbaïdjan** a visé la Nouvelle-Calédonie et les outre-mer par le Baku Initiative Group (BIG) et des réseaux de faux comptes, en représailles à des positions diplomatiques françaises (Ch.26). **Israël** abrite une industrie privée de l'influence à louer, et son ministère des Affaires de la diaspora a financé en 2024, par la société STOIC, une campagne visant des élus américains, révélée en juin 2024 par le *New York Times*.
+
+Les **États-Unis** ne sont pas seulement une cible. Leur armée a mené en 2020-2021 une campagne clandestine contre le vaccin chinois aux Philippines, révélée par Reuters en juin 2024. L'influence clandestine n'est donc pas réservée aux régimes autoritaires.
+
+Au **Vietnam**, enfin, l'opération *Hydras Danbau* rassemblait plus de 100 pages Facebook et 73 sites francophones, dans un but **lucratif**. C'est pourtant l'une des quatre ingérences caractérisées pendant les municipales françaises de 2026.[^muni]
 
 > **Erreur fréquente.** « Étranger » ne veut pas dire « étatique ». Une ferme à clics qui vit de la publicité peut remplir les quatre critères de l'INE.
 
 ## 3.2 Acteurs para-étatiques et proxies
 
-Le recours à des intermédiaires permet aux États de nier leur rôle (*plausible deniability*). La galaxie Prigojine en est le modèle : l'Internet Research Agency, la société Concord et les entités liées à Wagner servaient l'État russe derrière une façade privée.
+Le recours à des intermédiaires permet aux États de nier leur implication (*plausible deniability*) tout en poursuivant leurs objectifs d'influence. La constellation Prigojine illustre parfaitement ce modèle : l'Internet Research Agency, rebaptisée plusieurs fois, la société Concord et les entités associées à la SMP Wagner ont conduit des opérations pour le compte de l'État russe tout en maintenant une façade privée.
 
-Après la mort de Prigojine en août 2023, l'ensemble a été réparti entre les services :
+Après la mort de Prigojine en août 2023, cet appareil a été réparti entre les services. Le **SVR** a repris les structures liées au projet Lakhta, dites « la Compagnie » ; une fuite de 1 431 pages, publiée en février 2026 par un consortium de médias, en détaille les campagnes et les budgets. Le **GRU** a pris la tutelle d'Africa Corps pour le volet militaire et d'African Initiative pour le volet médiatique.
 
-- **SVR** : les structures liées au projet Lakhta, dites « la Compagnie ». Une fuite de 1 431 pages, publiée en février 2026 par un consortium de médias, en détaille les campagnes et les budgets.
-- **GRU** : Africa Corps pour le volet militaire, African Initiative pour le volet médiatique.
-- **Façades nouvelles** : *GlobUs*, active au Cameroun et au Congo-Brazzaville, dirigée par deux anciens de la galaxie. VIGINUM juge **probable** qu'elle ait été repérée par un service russe comme couverture utile[^globus].
+Des façades nouvelles sont aussi apparues, comme ***GlobUs***, active au Cameroun et au Congo-Brazzaville et dirigée par deux anciens de la galaxie. VIGINUM juge **probable** qu'elle ait été repérée par un service russe comme couverture utile.[^globus] Le mot compte : la note ne dit pas que le service l'a créée.
 
 **Le polit-technologue.** Ce métier russe sans équivalent exact, entre conseiller politique et *spin doctor*, fournit des opérations clés en main. Les mêmes noms reviennent d'une structure à l'autre : suivre les **personnes** est souvent plus stable que suivre les sites.
 
@@ -109,9 +104,13 @@ Cette convergence complique considérablement l'analyse. L'identification d'un r
 
 En janvier 2026, VIGINUM a publié la définition du **mode opératoire informationnel** (MOI), reprise depuis par d'autres institutions européennes. C'est l'équivalent de l'*intrusion set* en CTI.
 
-- **Deux conditions** : la clandestinité **et** la coordination. Un compte officiel, un média qui assume sa ligne ou un influenceur isolé n'est pas un MOI.
-- **Un MOI n'est pas un acteur.** Il regroupe des comportements, des infrastructures et des contenus. L'organisation qui l'emploie peut changer, ou en employer plusieurs.
-- **Cinq niveaux d'analyse** : politique (qui veut), stratégique (quel effet), opératif (quelle campagne), tactique (quelle opération), technique (quels moyens).
+Deux conditions doivent être réunies : la **clandestinité** et la **coordination**. Un compte officiel, un média qui assume sa ligne ou un influenceur isolé n'est donc pas un MOI, même si son discours est hostile.
+
+**Un MOI n'est pas un acteur.** Il regroupe des comportements, des infrastructures et des contenus. L'organisation qui l'emploie peut changer, ou en employer plusieurs. Dire « Storm-1516 a voulu… » est un raccourci commode, qu'il vaut mieux éviter dans une note : un mode opératoire ne veut rien, ce sont ses opérateurs et leurs commanditaires qui veulent.
+
+L'analyse se fait à cinq niveaux, du plus général au plus concret : politique (qui veut), stratégique (quel effet), opératif (quelle campagne), tactique (quelle opération) et technique (quels moyens). La plupart des preuves se trouvent au niveau technique, et la plupart des questions posées par un décideur portent sur le niveau politique. Tout le travail consiste à remonter de l'un à l'autre sans sauter de marche.
+
+Les noms, eux, varient d'un éditeur à l'autre :
 
 | MOI | Aussi appelé | À ne pas confondre avec |
 |---|---|---|

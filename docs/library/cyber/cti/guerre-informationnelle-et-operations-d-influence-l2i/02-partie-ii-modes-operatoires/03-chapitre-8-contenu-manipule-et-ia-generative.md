@@ -13,10 +13,9 @@ up:
 
 Le contenu manipulé recouvre trois catégories distinctes qui ne posent pas les mêmes problèmes de détection.
 
-Le **contenu fabriqué** est créé de toutes pièces : reportages inventés, faux documents officiels, deepfakes, sites entiers. Deux familles de faux sites :
+Le **contenu fabriqué** est créé de toutes pièces : articles inventés présentés comme des reportages, faux documents officiels, deepfakes vidéo ou audio, sites web entiers. Les faux sites se rangent en deux familles, qu'il faut distinguer parce qu'elles ne s'enquêtent pas de la même façon.
 
-- **Clone** (*typosquatting*) : copie de la charte d'un vrai média sur une adresse voisine. C'est Doppelgänger, avec *Le Monde*, *Der Spiegel* ou *The Guardian*. L'article est **inventé**, la mise en page et les liens autour sont vrais.
-- **Faux média local** : titre inventé mais plausible, rempli d'articles réécrits par IA pour noyer quelques faux. C'est CopyCop.
+Le **clone** (*typosquatting*) copie la charte d'un vrai média sur une adresse voisine. C'est la méthode de Doppelgänger, avec *Le Monde*, *Der Spiegel* ou *The Guardian*. L'article est **inventé**, mais la mise en page et les liens autour sont vrais, ce qui trompe même un lecteur habitué. Le **faux média local** porte un titre inventé mais plausible, rempli d'articles réécrits par IA pour noyer quelques faux. C'est la méthode de CopyCop. Le premier se démasque en regardant l'adresse, le second en cherchant la rédaction : qui signe, où sont les locaux, depuis quand le titre existe.
 
 Le **contenu manipulé** est un contenu réel qui a été modifié : images retouchées, vidéos montées pour modifier le sens, citations tronquées ou sorties de leur contexte, données statistiques présentées avec des échelles trompeuses. Cette catégorie est plus difficile à détecter car elle s'appuie sur un substrat réel — la modification est souvent subtile et nécessite une comparaison avec l'original.
 
@@ -24,19 +23,13 @@ Le **contenu détourné** est un contenu authentique, non modifié, mais placé 
 
 ## 8.2 Deepfakes vidéo : état de l'art fin 2026
 
-Le seuil de crédibilité est franchi pour les formats courts, vus sur téléphone. Trois familles à distinguer :
+Le seuil de crédibilité est franchi pour les formats courts, vus sur téléphone. Le mot « deepfake » recouvre toutefois trois techniques, qui n'ont ni le même coût ni les mêmes défauts.
 
-- **Échange ou réanimation de visage** : on plaque un visage ou on fait parler une personne à partir d'une vraie vidéo. Reste la méthode la plus crédible pour imiter quelqu'un de connu.
-- **Génération complète** à partir d'un texte, avec son synchronisé (modèles comme Veo, Sora ou Kling, et leurs équivalents ouverts). Reste reconnaissable sur la durée, les mains, les foules et la physique des objets.
-- **Avatar parlant** : un présentateur fictif lit un script dans n'importe quelle langue. Peu coûteux, très utilisé pour de faux journaux télévisés.
+L'**échange ou la réanimation de visage** plaque un visage, ou fait parler une personne, à partir d'une vraie vidéo. Cette méthode reste la plus crédible pour imiter quelqu'un de connu. La **génération complète** crée la scène entière à partir d'un texte, avec un son synchronisé (modèles comme Veo, Sora ou Kling, et leurs équivalents ouverts). Elle reste reconnaissable sur la durée, les mains, les foules et la physique des objets. L'**avatar parlant**, enfin, est un présentateur fictif qui lit un script dans n'importe quelle langue. Peu coûteux, il est très utilisé pour de faux journaux télévisés.
 
 Meta constate en 2026 que la vidéo générée sert désormais autant aux acteurs étatiques qu'aux prestataires, avec des personnages **cohérents d'une vidéo à l'autre**[^metah2-5].
 
-Dans les opérations d'influence :
-
-- **Mars 2022** : faux Volodymyr Zelensky appelant à déposer les armes. Grossier, démenti en quelques minutes, parce que l'Ukraine avait **prévenu à l'avance** qu'un tel faux viendrait.
-- **Depuis 2023** : Storm-1516 mélange de vrais **acteurs payés** et des visages générés pour ses faux témoins.
-- **2025-2026** : Matriochka reprend la voix et le logo de vrais médias pour leur faire dire autre chose. Pendant les municipales françaises, sept opérations ont usurpé notamment *20 Minutes*, BFM TV, RTL, *Le Monde* et Euronews[^muni-2].
+**Dans les opérations d'influence**, trois épisodes jalonnent l'évolution. En mars 2022, un faux Volodymyr Zelensky appelle à déposer les armes. Le montage est grossier, et il est démenti en quelques minutes, parce que l'Ukraine avait **prévenu à l'avance** qu'un tel faux viendrait. Depuis 2023, Storm-1516 mélange de vrais **acteurs payés** et des visages générés pour ses faux témoins. En 2025-2026, Matriochka reprend la voix et le logo de vrais médias pour leur faire dire autre chose. Pendant les municipales françaises, sept opérations ont ainsi usurpé notamment *20 Minutes*, BFM TV, RTL, *Le Monde* et Euronews.[^muni-2]
 
 > **Le plus courant n'est pas le deepfake de dirigeant**, mais la fausse vidéo de presse : images d'archives réelles, voix synthétique, habillage volé. On la démonte en cherchant l'original **chez le média**, pas en analysant les pixels.
 
@@ -52,12 +45,11 @@ Le deepfake audio est particulièrement dangereux dans les opérations d'influen
 
 ## 8.4 Textes AI-generated : production de masse
 
-Le réseau **CopyCop**, animé par John Mark Dougan, ancien policier américain installé à Moscou, est le cas le mieux décrit :
+L'utilisation de LLM pour la production de masse de contenus textuels est documentée dans plusieurs opérations. Le réseau **CopyCop**, animé par John Mark Dougan, ancien policier américain installé à Moscou, est le cas le mieux décrit. Il réécrit automatiquement des articles de presse avec une consigne d'orientation, puis les publie sur des centaines de faux sites locaux.
 
-- Réécriture automatique d'articles de presse avec une consigne d'orientation, puis publication sur des centaines de faux sites locaux.
-- Passage probable, en 2025, de services commerciaux à des modèles **ouverts et hébergés par l'opérateur** (variantes non censurées de Llama 3). Conséquence : plus aucun fournisseur ne peut bannir le compte[^copycop].
-- Appui du Centre d'expertise géopolitique et du GRU selon Recorded Future et le Trésor américain. L'intéressé conteste. L'UE l'a sanctionné en décembre 2025.
-- En France, plus de 100 domaines en `.fr` imitant la presse locale ont été enregistrés à partir de février 2025 ; l'Afnic en a suspendu la plupart, faute d'identité vérifiable du titulaire[^muni-2].
+En 2025, le réseau est probablement passé de services commerciaux à des modèles **ouverts et hébergés par l'opérateur**, des variantes non censurées de Llama 3.[^copycop] La conséquence est importante pour la défense : aucun fournisseur ne peut plus bannir le compte, et cette voie d'entrave disparaît.
+
+Selon Recorded Future et le Trésor américain, le réseau a l'appui du Centre d'expertise géopolitique et du GRU. L'intéressé conteste. L'UE l'a sanctionné en décembre 2025. En France, plus de 100 domaines en `.fr` imitant la presse locale ont été enregistrés à partir de février 2025. L'Afnic en a suspendu la plupart, faute d'identité vérifiable du titulaire.[^muni-2]
 
 L'IA permet trois usages distincts en production textuelle : la **génération** de contenus originaux à partir de consignes (articles, commentaires, posts), la **traduction** idiomatique permettant de cibler des audiences multilingues avec un coût marginal quasi nul, et la **reformulation** permettant de produire des milliers de variantes d'un même message pour contourner la détection de duplications. La reformulation rend peu à peu obsolète la recherche de copier-coller. Il faut comparer le **sens** (plongements sémantiques), ce que fait l'outil D3lta de VIGINUM (Ch.14).
 
@@ -73,23 +65,17 @@ La transition des GANs vers les modèles de diffusion (Midjourney, DALL-E, Stabl
 
 ## 8.6 Détection : état des lieux et principes
 
-**Ce que valent les outils, fin 2026 :**
+La détection de contenu synthétique en 2025-2026 repose sur un paysage d'outils en évolution rapide mais aux performances variables.
 
-**Détecteurs de texte** (GPTZero, Originality.ai, méthode Binoculars) :
+Les **détecteurs de texte** (GPTZero, Originality.ai, méthode Binoculars) ont des performances médiocres sur les textes courts, donc précisément sur les réseaux sociaux. Une simple reformulation les trompe. Leurs faux positifs sont plus fréquents sur les textes de personnes qui n'écrivent pas dans leur langue maternelle, ce qui les rend injustes en plus d'être incertains. Il ne faut jamais accuser quelqu'un sur cette seule base.
 
-- médiocres sur les textes courts, donc sur les réseaux sociaux ;
-- trompés par une simple reformulation ;
-- faux positifs plus fréquents sur les textes de personnes qui n'écrivent pas dans leur langue maternelle.
+Les **détecteurs d'images et de vidéo** utilisent des approches variées : analyse de métadonnées, recherche d'artefacts statistiques, classificateurs entraînés. Leur score dépend du modèle générateur et de la compression subie par le fichier. Un classificateur entraîné sur les générateurs de 2024 peut rater ceux de 2026. L'analyse du niveau d'erreur (ELA), souvent citée, réagit à toute recompression : elle donne beaucoup de faux positifs sur des images déjà passées par un réseau social.
 
-Ne jamais accuser quelqu'un sur cette seule base.
+La **provenance et le tatouage** répondent à la question inverse : non pas « est-ce faux ? » mais « d'où cela vient-il ? ».
 
-**Détecteurs d'images et de vidéo** : leur score dépend du modèle générateur et de la compression. Un classificateur entraîné sur les générateurs de 2024 peut rater ceux de 2026. L'analyse du niveau d'erreur (ELA) réagit à toute recompression : elle donne beaucoup de faux positifs sur des images déjà passées par un réseau social.
+Le standard **C2PA** (*Content Credentials*), porté par Adobe, Microsoft, la BBC et des fabricants d'appareils, attache au fichier des métadonnées signées qui décrivent son origine et ses modifications. Le concept est prometteur mais fragile : beaucoup de plateformes effacent ces données à l'envoi, et une capture d'écran les supprime. Le **tatouage invisible**, comme SynthID chez Google, est inséré dans le contenu lui-même. Il résiste mieux à la compression, mais seul son éditeur sait bien le lire.
 
-**Provenance et tatouage** répondent à la question inverse : non pas « est-ce faux ? » mais « d'où cela vient-il ? ».
-
-- **C2PA / Content Credentials** : métadonnées signées qui décrivent l'origine et les modifications. Portées par Adobe, Microsoft, la BBC et des fabricants d'appareils. Limites : beaucoup de plateformes les effacent à l'envoi, et une capture d'écran les supprime.
-- **Tatouage invisible** (SynthID chez Google) : inséré dans le contenu lui-même, il résiste mieux à la compression, mais seul son éditeur sait bien le lire.
-- **Obligation légale** : le règlement européen sur l'IA impose un marquage lisible par une machine depuis le 2 août 2026, et depuis le 2 décembre 2026 pour les systèmes plus anciens[^aiact-2].
+Le droit pousse désormais dans ce sens. Le règlement européen sur l'IA impose un marquage lisible par une machine depuis le 2 août 2026, et depuis le 2 décembre 2026 pour les systèmes plus anciens.[^aiact-2]
 
 > **Lecture correcte.** Un marqueur présent est une information forte. Un marqueur **absent ne prouve rien** : un opérateur hostile utilise un modèle ouvert ou retire la marque.
 

@@ -13,12 +13,9 @@ up:
 
 Le hack-and-leak combine une opération cyber (compromission d'un système d'information, exfiltration de données) et une opération d'influence (publication stratégique des données pour maximiser l'impact informationnel). Il se situe à l'intersection de la cybersécurité et de la guerre informationnelle, ce qui explique qu'il mobilise des compétences hybrides — techniques (forensic, CTI) et analytiques (narrative, géopolitique).
 
-Quatre étapes :
+Le modèle opérationnel comprend quatre étapes. La **compromission** passe par l'hameçonnage, une vulnérabilité ou l'ingénierie sociale, et vise souvent la messagerie **personnelle** de la cible, moins protégée que son compte professionnel. Vient ensuite l'**exfiltration** des données. La **préparation** consiste à trier les documents, à les mettre en scène et, parfois, à y ajouter des faux. La **diffusion**, enfin, emprunte un canal qui cache l'origine : persona inventé, faux hacktiviste, journaliste approché.
 
-1. **Compromission** : hameçonnage, vulnérabilité, ingénierie sociale. Souvent la messagerie **personnelle** de la cible, moins protégée.
-2. **Exfiltration.**
-3. **Préparation** : tri, mise en scène, ajout éventuel de faux.
-4. **Diffusion** par un canal qui cache l'origine : persona, faux hacktiviste, journaliste approché. La chaîne de dissémination est critique : publier des documents volés sur un forum anonyme n'a pas le même impact que les faire parvenir à un média mainstream.
+La chaîne de dissémination est critique : publier des documents volés sur un forum anonyme n'a pas le même impact que les faire parvenir à un média de référence. C'est ce qui distingue le hack-and-leak d'un simple vol de données, et c'est aussi ce qui en fait la faiblesse, puisqu'il dépend du choix d'un tiers.
 
 ## 9.2 Cas fondateurs
 
@@ -38,13 +35,15 @@ La défense face au timing exploite la même logique inversée : anticiper le ri
 
 La technique du *poison pill* consiste à injecter des documents falsifiés dans un corpus de vrais documents exfiltrés. L'objectif est multiple : ajouter du contenu incriminant fabriqué, rendre la vérification de l'ensemble du corpus plus difficile (chaque document doit être vérifié individuellement), et, paradoxalement, permettre à la cible de contester l'authenticité de l'ensemble en s'appuyant sur les faux documents identifiés.
 
-Un document fuité n'est ni authentique ni faux par défaut. Chaque pièce s'évalue séparément :
+Pour le praticien, cela implique une analyse systématique de tout corpus fuité. Un document fuité n'est ni automatiquement authentique ni automatiquement faux : chaque pièce doit être évaluée individuellement, avec quatre examens complémentaires.
 
-- **Métadonnées** : auteur, logiciel, langue, dates. En 2017, des traces en cyrillique ont été relevées dans des fichiers des Macron Leaks ; elles peuvent être une erreur comme un leurre.
-- **Signature DKIM** des e-mails : si elle est valide, le message et sa date n'ont pas été modifiés depuis l'envoi. C'est le test le plus solide sur une fuite de messagerie, tant que la clé publique du domaine reste connue.
-- **Comparaison** avec des documents de référence : gabarit, police, numérotation, circuit de signature.
-- **Recoupement** avec un fait vérifiable et non public au moment de la rédaction.
-- **Ce qui manque** : une fuite est toujours un choix. Noter les périodes et les expéditeurs absents.
+Les **métadonnées** donnent l'auteur, le logiciel, la langue et les dates. Elles s'interprètent avec prudence. En 2017, des traces en cyrillique ont été relevées dans des fichiers des Macron Leaks ; elles peuvent être une erreur comme un leurre.
+
+La **signature DKIM** des e-mails est le test le plus solide sur une fuite de messagerie. Si elle est valide, le message et sa date n'ont pas été modifiés depuis l'envoi. Encore faut-il que la clé publique du domaine soit restée connue.
+
+La **comparaison** avec des documents de référence porte sur le gabarit, la police, la numérotation et le circuit de signature. Un faux se trahit souvent par un détail administratif que son auteur ne pouvait pas connaître. Le **recoupement** cherche, dans le document, un fait vérifiable et qui n'était pas public au moment de la rédaction.
+
+Il faut enfin regarder **ce qui manque**. Une fuite est toujours un choix : noter les périodes et les expéditeurs absents dit parfois plus que le contenu.
 
 ## 9.5 La chaîne de laundering : du fringe au mainstream
 
@@ -58,11 +57,13 @@ Le rôle des **relais sincères** est souvent sous-estimé. Un compte militant q
 
 ## 9.6 Défense
 
-La défense tient en trois temps :
+La défense contre le hack-and-leak repose sur trois piliers, et seul le premier relève de l'informatique.
 
-- **Prévention** : clés de sécurité matérielles sur les messageries professionnelles **et personnelles** des personnes exposées, durée de conservation courte, cloisonnement des accès.
-- **Préparation** : inventaire de ce qui ferait mal, réponses prêtes, contacts des rédactions et des plateformes, exercice avant la campagne.
-- **Réponse** : dire vite ce qui est arrivé, prévenir que des faux sont probables, ne pas confirmer ni démentir pièce par pièce sous la pression, déposer plainte.
+La **prévention** réduit ce qui peut être volé : clés de sécurité matérielles sur les messageries professionnelles **et personnelles** des personnes exposées, durée de conservation courte, cloisonnement des accès. Un message supprimé il y a deux ans ne fuitera pas.
+
+La **préparation** part d'une question désagréable : qu'est-ce qui ferait mal si c'était publié demain ? L'inventaire qui en résulte permet de rédiger des réponses à l'avance, de tenir à jour les contacts des rédactions et des plateformes, et de s'exercer avant la campagne plutôt que pendant.
+
+La **réponse** consiste à dire vite ce qui est arrivé et à prévenir que des faux sont probables. Il faut éviter de confirmer ou de démentir pièce par pièce sous la pression, car chaque démenti valide par défaut les documents qu'il ne mentionne pas. Le dépôt de plainte ouvre l'enquête.
 
 Base pénale : atteinte à un système de traitement automatisé de données (articles 323-1 et suivants du code pénal) et recel. Aggravation possible quand les faits servent une puissance étrangère (art. 411-12).
 

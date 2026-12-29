@@ -19,11 +19,13 @@ La stratégie chinoise se distingue par l'articulation entre influence ouverte (
 
 ## 25.2 Opérations iraniennes
 
-Les opérations iraniennes visent la région, les diasporas, Israël et les États-Unis.
+Les opérations iraniennes visent la région, les diasporas, Israël et les États-Unis. Elles combinent des intrusions informatiques sérieuses et des campagnes de diffusion souvent médiocres.
 
-- **Piratage de la campagne Trump (2024)** : attribué aux Gardiens de la révolution (groupe APT42). Les documents proposés à la presse n'ont pas été publiés par les grandes rédactions.
-- **Faux journalistes (2025-2026)** : *Bogus Bylines* a placé près de 100 articles sous sept signatures inventées. Ses commentaires automatiques n'ont rien donné. Les opérateurs se vantaient des vues des messages **auxquels ils répondaient**, pas de leurs réponses[^openai-5].
-- **Intimidation** : messages de menace en nombre et façades de hacktivistes en temps de crise.
+Le **piratage de la campagne Trump** en 2024 illustre le premier aspect. Attribué aux Gardiens de la révolution (groupe APT42), il a donné accès à des documents internes, qui ont été proposés à la presse. Les grandes rédactions ne les ont pas publiés.
+
+*Bogus Bylines*, en 2025-2026, illustre le second. L'opération a placé près de 100 articles sous sept signatures inventées, ce qui est un vrai résultat, mais ses commentaires automatiques n'ont rien donné. Les opérateurs se vantaient des vues des messages **auxquels ils répondaient**, pas de leurs propres réponses.[^openai-5]
+
+L'**intimidation** complète l'ensemble, avec des messages de menace envoyés en nombre et des façades de hacktivistes en temps de crise. L'effet recherché n'est plus alors de convaincre, mais de faire peur.
 
 > **Test simple contre les fausses signatures.** Chercher l'auteur ailleurs que chez le média : profil professionnel ancien, collègues, photos de sources différentes, un numéro où il répond. Un journaliste sans passé est un signal.
 
@@ -31,12 +33,11 @@ Les opérations iraniennes visent la région, les diasporas, Israël et les Éta
 
 Team Jorge a révélé un marché structuré. Sa plateforme AIMS (*Advanced Impact Media Solutions*) pilotait plus de 30 000 faux profils, avec des historiques croisés entre réseaux et parfois un compte bancaire ou une carte pour les rendre crédibles.
 
-Le secteur n'a pas disparu, il s'est fondu :
+Le secteur n'a pas disparu avec ces révélations, il s'est fondu dans le paysage. Trois exemples décrits en 2026 montrent les formes qu'il prend.
 
-- **Commentaires automatiques à louer** : en 2026, Meta a supprimé un réseau israélien de 215 comptes Facebook et 1 044 comptes Instagram, travaillant sans doute pour plusieurs clients et visant entre autres la France[^metah2-9].
-- **Prête-noms** : un réseau animé depuis la France et l'Espagne, suivi par environ 184 000 comptes, passait par des indépendants étrangers agissant probablement pour des donneurs d'ordre russes[^metah2-9].
-- **Publicité de dénigrement** : deux chercheurs ont décrit en octobre 2026 une campagne de trois ans contre le Qatar, à coups de publicités racistes diffusées en France. Plusieurs indices la situent dans le secteur privé israélien ; ce n'est pas une conclusion officielle[^qatar].
-- **Rokh Solis** : voir Ch.26.
+Les **commentaires automatiques se louent**. Meta a supprimé un réseau israélien de 215 comptes Facebook et 1 044 comptes Instagram, travaillant sans doute pour plusieurs clients et visant entre autres la France.[^metah2-9] D'autres passent par des **prête-noms** : un réseau animé depuis la France et l'Espagne, suivi par environ 184 000 comptes, reposait sur des indépendants étrangers agissant probablement pour des donneurs d'ordre russes.[^metah2-9]
+
+La **publicité de dénigrement**, enfin, est devenue un service. Deux chercheurs ont décrit en octobre 2026 une campagne de trois ans contre le Qatar, menée à coups de publicités racistes diffusées en France. Plusieurs indices la situent dans le secteur privé israélien ; ce n'est pas une conclusion officielle.[^qatar] Le mode opératoire Rokh Solis, étudié au chapitre suivant, relève du même univers.
 
 ## 25.4 Analyse comparative
 

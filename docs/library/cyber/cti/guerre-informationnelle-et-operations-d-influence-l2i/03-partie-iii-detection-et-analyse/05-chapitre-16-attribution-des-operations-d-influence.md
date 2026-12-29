@@ -11,7 +11,7 @@ up:
 
 ## 16.1 Niveaux d'attribution
 
-L'attribution se fait par couches :
+L'attribution est un processus en couches. L'**attribution technique** identifie l'infrastructure et les moyens utilisés, à partir d'éléments objectivables et vérifiables. L'**attribution opérationnelle** identifie les personnes ou entités qui ont conduit l'opération, en ajoutant des éléments d'enquête : fuites, erreurs de sécurité, paiements. L'**attribution stratégique** identifie le commanditaire. C'est le niveau le plus difficile à atteindre, car celui qui commande est généralement séparé de l'exécutant par une chaîne d'intermédiaires.
 
 | Niveau | Question | Ce qui l'établit |
 |---|---|---|
@@ -19,17 +19,13 @@ L'attribution se fait par couches :
 | **Opérationnel** | Qui exécute ? | Personnes et sociétés : fuites, erreurs, paiements |
 | **Stratégique** | Qui commande ? | Contrats, consignes, financement. Souvent hors sources ouvertes |
 
-En France, les mots ont un sens précis : VIGINUM **caractérise** une ingérence à partir d'indices ouverts ; l'**imputation** technique relève des services de renseignement ; l'**attribution** publique est une décision politique[^aud-3].
+En France, les mots ont un sens précis. VIGINUM **caractérise** une ingérence à partir d'indices ouverts. L'**imputation** technique relève des services de renseignement. L'**attribution** publique est une décision politique.[^aud-3]
 
-**Storm-1516 : comment l'attribution s'est durcie en deux ans.**
+**Storm-1516 montre comment une attribution se durcit avec le temps.** En décembre 2023, l'université de Clemson décrit une chaîne de blanchiment pro-russe, sans l'attribuer à un service. Un an plus tard, en décembre 2024, le Trésor américain sanctionne le Centre d'expertise géopolitique et désigne le GRU.[^ofac-2]
 
-- **Décembre 2023** : Clemson décrit une chaîne de blanchiment pro-russe, sans l'attribuer à un service.
-- **Décembre 2024** : le Trésor américain sanctionne le Centre d'expertise géopolitique et désigne le GRU[^ofac-2].
-- **Mai 2025** : VIGINUM documente 77 opérations. La technique est solide, les exécutants identifiés, le commanditaire présenté avec prudence[^s1516-7].
-- **12 décembre 2025** : Berlin convoque l'ambassadeur russe, attribue l'ingérence dans les législatives de février à Storm-1516 et cite des organisations soutenues par le GRU[^berlin].
-- **Juin 2026** : le rapport français écrit sans détour que Storm-1516 est attribué à l'unité 29155 du GRU, avec l'appui du CEG[^muni-4].
+En mai 2025, VIGINUM documente 77 opérations. La technique est solide, les exécutants sont identifiés, mais le commanditaire est encore présenté avec prudence.[^s1516-7] Le 12 décembre 2025, Berlin convoque l'ambassadeur russe, attribue l'ingérence dans les législatives de février à Storm-1516 et cite des organisations soutenues par le GRU.[^berlin] En juin 2026, enfin, le rapport français écrit sans détour que Storm-1516 est attribué à l'unité 29155 du GRU, avec l'appui du CEG.[^muni-4]
 
-La leçon : une attribution **évolue**. Dater chaque niveau de confiance, et ne pas citer un rapport de 2025 comme l'état actuel.
+Il a donc fallu deux ans et demi, et les efforts de quatre acteurs différents, pour passer de la description à l'affirmation. La leçon est qu'une attribution **évolue** : il faut dater chaque niveau de confiance, et ne pas citer un rapport de 2025 comme l'état actuel.
 
 ## 16.2 Méthodes d'attribution
 
@@ -45,11 +41,7 @@ Le **false flag** — un acteur A se faisant passer pour un acteur B — est un 
 
 Le **biais d'attribution** est un risque cognitif : on attribue plus facilement une opération à un adversaire connu. Si un analyste surveille principalement les opérations russes, il risque d'interpréter tout signal comme d'origine russe. La diversification des hypothèses et la recherche active d'explications alternatives sont des pratiques de rigueur essentielles.
 
-**Trois erreurs courantes :**
-
-- **Bénéfice = auteur.** Que Moscou profite d'un récit ne prouve pas que Moscou l'ait lancé.
-- **Même outil = même acteur.** Les réseaux de comptes se louent. Le même parc a servi des campagnes russes et chinoises[^eeas4-4].
-- **Citation en boucle.** Cinq articles qui citent le même rapport font **une** source.
+Trois raisonnements fautifs reviennent sans cesse. Le premier déduit l'auteur du **bénéfice** : que Moscou profite d'un récit ne prouve pas que Moscou l'ait lancé. Le deuxième conclut du **même outil** au même acteur, alors que les réseaux de comptes se louent ; un même parc a servi des campagnes russes et chinoises.[^eeas4-4] Le troisième compte les **citations en boucle** comme des confirmations. Cinq articles qui citent le même rapport font une seule source.
 
 La dimension **diplomatique** influence le timing et le contenu de l'attribution publique. Une attribution techniquement solide peut être retardée ou modulée pour des raisons politiques — ce qui crée une tension entre l'exigence technique de l'analyste et les considérations stratégiques du décideur.
 

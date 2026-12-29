@@ -29,7 +29,7 @@ L'analyse temporelle est souvent le marqueur le plus discriminant. La détection
 
 L'analyse technique des URLs partagées et des domaines associés mobilise les mêmes techniques que l'OSINT technique classique. L'analyse des données d'enregistrement (RDAP, qui a remplacé Whois pour les domaines génériques, et historique commercial), le reverse IP, les certificats TLS (journaux de transparence), l'analyse de l'hébergeur, les records DNS, et l'analyse des patterns d'enregistrement (même registrar, mêmes données de contact, même serveur) permettent d'identifier l'infrastructure sous-jacente.
 
-**Ordre qui marche bien :**
+L'ordre des recherches a son importance, car tous les indices n'ont pas le même pouvoir de discrimination. On commence par ce qui est rare et l'on finit par ce qui est commun :
 
 1. **Date et lot d'enregistrement** : dix sites créés la même heure chez le même bureau.
 2. **Identifiants réutilisés** : code de mesure d'audience, compte publicitaire, adresse de contact, favicon.

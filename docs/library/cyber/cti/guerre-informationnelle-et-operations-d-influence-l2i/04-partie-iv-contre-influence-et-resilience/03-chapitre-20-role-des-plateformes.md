@@ -35,9 +35,11 @@ Le contexte est devenu politique : Washington présente le DSA comme une censure
 
 Le déclin de l'accès aux données est l'un des enjeux les plus critiques pour la lutte contre la désinformation. La fermeture de CrowdTangle, la monétisation de l'API X, les restrictions des APIs Facebook et Instagram ont sévèrement dégradé les capacités de la communauté de recherche.
 
-- **Droit** : l'accès aux données internes est ouvert depuis le 29 octobre 2025, après agrément. Le manquement de X sur l'accès des chercheurs a été sanctionné ; Meta et TikTok sont mis en cause au stade préliminaire.
-- **État** : VIGINUM lui-même n'a pas d'accès privilégié. Les plateformes lui refusent la plupart de leurs interfaces, sauf celles de publicité que la loi impose. Il demande un accès réel avant la présidentielle de 2027[^muni-6].
-- **Pratique** : prévoir l'absence de données. Archiver soi-même au fil de l'eau reste la seule garantie.
+Le **droit** a pourtant progressé. L'accès aux données internes est ouvert depuis le 29 octobre 2025, après agrément. Le manquement de X sur l'accès des chercheurs a été sanctionné ; Meta et TikTok sont mis en cause au stade préliminaire. La procédure d'agrément reste lourde, et ses délais la destinent à l'étude plus qu'à l'alerte.
+
+L'**État** n'est pas mieux loti. VIGINUM lui-même n'a pas d'accès privilégié : les plateformes lui refusent la plupart de leurs interfaces, sauf celles de publicité que la loi impose. Il demande un accès réel avant la présidentielle de 2027.[^muni-6]
+
+En pratique, il faut donc prévoir l'absence de données. Archiver soi-même au fil de l'eau reste la seule garantie de pouvoir étudier demain ce que l'on observe aujourd'hui.
 
 ## 20.4 Les limites structurelles de la modération
 

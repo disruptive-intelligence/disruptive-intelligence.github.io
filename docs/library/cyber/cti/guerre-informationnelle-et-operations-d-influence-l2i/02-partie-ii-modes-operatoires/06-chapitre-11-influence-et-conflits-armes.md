@@ -39,13 +39,9 @@ Les **limites** de cette OSINT citoyenne sont cependant significatives : biais d
 
 ## 11.3 Droit international et information en conflit
 
-Le droit international humanitaire encadre peu l'information en conflit. Le Protocole additionnel I (1977) pose quelques lignes :
+Le droit international humanitaire (DIH) encadre partiellement l'usage de l'information en conflit armé. Le Protocole additionnel I (1977) pose quelques lignes. Il interdit la **perfidie** (art. 37), c'est-à-dire tromper en se prévalant d'une protection, ainsi que l'usage indu des emblèmes protégés, dont la Croix-Rouge et ceux de l'ONU (art. 38). Il interdit aussi les menaces dont le but principal est de **répandre la terreur** parmi la population civile (art. 51 § 2). Il autorise en revanche les **ruses de guerre**, dont les fausses informations destinées à tromper l'armée adverse.
 
-- **Interdit** : la perfidie (art. 37), c'est-à-dire tromper en se prévalant d'une protection, et l'usage indu des emblèmes protégés, dont la Croix-Rouge et ceux de l'ONU (art. 38).
-- **Interdit** : les menaces dont le but principal est de répandre la terreur parmi la population civile (art. 51 § 2).
-- **Autorisé** : les ruses de guerre, dont les fausses informations militaires.
-
-La propagande de guerre est interdite par le Pacte relatif aux droits civils et politiques (art. 20), mais plusieurs États, dont la France, ont fait une réserve ou une déclaration sur ce point.
+La propagande de guerre, elle, est interdite par le Pacte relatif aux droits civils et politiques (art. 20), mais plusieurs États, dont la France, ont fait une réserve ou une déclaration sur ce point.
 
 Le cadre juridique international est insuffisant pour couvrir les formes contemporaines de guerre informationnelle — deepfakes de dirigeants, fausses alertes de capitulation, manipulation des perceptions civiles à grande échelle. C'est un chantier ouvert pour le droit international.
 

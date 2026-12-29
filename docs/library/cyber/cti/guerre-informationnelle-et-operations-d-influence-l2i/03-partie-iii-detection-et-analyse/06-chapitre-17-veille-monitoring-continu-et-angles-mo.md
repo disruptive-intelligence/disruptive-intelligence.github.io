@@ -15,7 +15,7 @@ Un dispositif de veille informationnelle complet s'organise en trois couches : l
 
 Le dimensionnement dépend des moyens. VIGINUM (67 équivalents temps plein en 2026) se concentre sur ce qui vise le débat public français. Le SEAE couvre l'action extérieure de l'UE. Laboratoires, ONG et médias complètent, de façon inégale selon les langues.
 
-**Pour une petite équipe**, un socle réaliste :
+**Une petite équipe** ne peut pas reproduire ces dispositifs, et n'en a pas besoin. Un socle réaliste tient en cinq éléments :
 
 - 5 à 10 récits suivis en permanence, pas « toute la désinformation » ;
 - une liste de chaînes Telegram d'amorçage et de sites déjà attribués ;
@@ -23,9 +23,11 @@ Le dimensionnement dépend des moyens. VIGINUM (67 équivalents temps plein en 2
 - les bibliothèques publicitaires, une fois par semaine ;
 - une adresse où les collègues et partenaires signalent.
 
+Le premier point est le plus important, et le plus difficile à tenir. Vouloir suivre « toute la désinformation » garantit de ne rien voir à temps, alors qu'une liste courte de récits, revue chaque mois, permet de reconnaître une variation dès qu'elle apparaît.
+
 ## 17.2 Indicateurs d'alerte
 
-**Signaux à surveiller :**
+Les indicateurs d'alerte sont les anomalies qui justifient d'interrompre le travail en cours pour ouvrir une fiche. Les plus utiles sont les suivants :
 
 - pic de volume **sans événement** qui l'explique ;
 - récit nouveau, présent partout le même jour ;
@@ -35,6 +37,8 @@ Le dimensionnement dépend des moyens. VIGINUM (67 équivalents temps plein en 2
 - tournures traduites, style identique chez des comptes supposés indépendants ;
 - **média usurpé** : logo d'une rédaction sur une vidéo introuvable chez elle.
 
+Aucun de ces signaux ne vaut qualification. Ils ont tous une explication innocente possible, et c'est leur répétition ou leur combinaison qui compte. Le dernier fait un peu exception : quand une rédaction confirme qu'une vidéo portant son logo n'est pas d'elle, le caractère trompeur est acquis d'emblée, et il ne reste plus qu'à chercher qui l'a diffusée.
+
 ## 17.3 Monitoring de Telegram
 
 Telegram est devenu l'espace central de l'amplification des opérations d'influence et un espace de coordination pour les opérateurs. Trois raisons : des canaux sans limite d'abonnés, le transfert en un geste d'un canal à l'autre, et une modération faible, un peu renforcée depuis 2024.
@@ -43,8 +47,7 @@ Pour l'analyste, c'est aussi un terrain favorable : les canaux publics se lisent
 
 Le monitoring de Telegram nécessite des techniques spécifiques qui sont détaillées dans le cours OSINT Mastery (Ch.8). Côté outils : la bibliothèque Telethon pour l'API, des solutions commerciales, et le suivi manuel pour les canaux sur invitation.
 
-- **Limite de l'API** : un message supprimé avant la collecte est perdu. Collecter souvent, archiver les médias.
-- **Sécurité** : compte et numéro dédiés, jamais personnels (cours OPSEC). Entrer dans un groupe fermé est un acte d'enquête, soumis au cadre juridique de l'employeur.
+Cette facilité a une limite : un message supprimé avant la collecte est perdu. Il faut donc collecter souvent, et archiver les médias en même temps que les textes. La sécurité de l'analyste compte tout autant. Le compte et le numéro utilisés doivent être dédiés, jamais personnels (cours OPSEC). Entrer dans un groupe fermé, enfin, n'est plus de la simple lecture : c'est un acte d'enquête, soumis au cadre juridique de l'employeur.
 
 ## 17.4 Les angles morts analytiques
 

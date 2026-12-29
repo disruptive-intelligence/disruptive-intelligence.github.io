@@ -13,7 +13,7 @@ up:
 
 Le rapport doit respecter la grammaire de la prudence attributive (niveaux de confiance explicites), distinguer faits, hypothèses et pistes, et inclure les limites de l'analyse.
 
-**Barème indicatif**, pour s'évaluer seul :
+Il n'existe pas de corrigé unique, car deux analystes peuvent aboutir à des niveaux de confiance différents avec les mêmes données. Le barème indicatif ci-dessous aide à s'évaluer seul. Il récompense la rigueur du raisonnement plus que la conclusion :
 
 | Critère | Points |
 |---|---|

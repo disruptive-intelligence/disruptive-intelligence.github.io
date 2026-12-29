@@ -21,7 +21,9 @@ La résilience informationnelle ne se construit pas dans l'urgence d'une crise �
 
 ## 19.3 La communication de crise informationnelle
 
-Quand un faux devient un incident, les 24 premières heures comptent :
+Quand une campagne de désinformation devient un incident (faux document viral, deepfake d'un dirigeant, hack-and-leak), la gestion des premières 24 heures est déterminante. Elle consiste à tenir ensemble deux exigences contraires : réagir vite, parce que le silence prolongé est interprété comme un aveu, et ne pas réagir trop vite, parce qu'une réponse précipitée peut être fausse.
+
+La façon d'en sortir est de séparer ce que l'on sait de ce que l'on vérifie. On communique ce qui est sûr, on dit ce qui est en cours d'analyse, on annonce quand on reparlera, et l'on s'accorde en interne avant de parler à l'extérieur. Le déroulé type est le suivant :
 
 | Délai | À faire |
 |---|---|
@@ -36,7 +38,8 @@ Quand un faux devient un incident, les 24 premières heures comptent :
 ## 19.4 L'écosystème de fact-checking
 
 Les organisations de fact-checking (AFP Factuel, Les Décodeurs, Full Fact, Snopes, Maldita) jouent un rôle dans l'écosystème de réponse mais avec des limites significatives. La principale est le **biais perçu** : une partie de l'audience perçoit les fact-checkers comme partisans, ce qui réduit leur impact précisément sur les populations les plus exposées à la désinformation.
-Leur modèle économique est fragile : Meta finançait une grande part du secteur, et a mis fin à ce programme aux États-Unis en 2025. Les rédactions sont aussi devenues des **cibles** : Matriochka les sollicite en masse pour les occuper, et usurpe leur identité.
+
+Leur modèle économique est fragile : Meta finançait une grande part du secteur, et a mis fin à ce programme aux États-Unis en 2025. Les rédactions sont aussi devenues des **cibles**. Matriochka les sollicite en masse pour les occuper, et usurpe leur identité.
 
 L'articulation entre analystes gouvernementaux et fact-checkers indépendants est un enjeu : la légitimité du fact-checking repose sur son indépendance, et toute instrumentalisation perçue par un gouvernement l'affaiblirait.
 

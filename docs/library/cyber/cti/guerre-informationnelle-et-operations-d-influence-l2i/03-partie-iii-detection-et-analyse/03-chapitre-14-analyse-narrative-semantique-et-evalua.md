@@ -41,12 +41,11 @@ Le NLP (*Natural Language Processing*) appliqué à l'analyse de campagne permet
 
 VIGINUM a développé et publié sous licence libre la bibliothèque **D3lta**, qui permet de détecter les duplications massives de contenus en distinguant le copy-pasta (forte proximité graphique et sémantique), la reformulation (forte proximité sémantique, moindre proximité graphique, même langue), et la traduction (forte proximité sémantique, moindre proximité graphique, langue différente). Cet outil est directement opérationnel pour identifier les campagnes d'amplification coordonnée.
 
-Les **LLM** servent à classer, traduire, résumer et proposer des thèmes. Règles d'emploi :
+Les **LLM** sont de plus en plus utilisés comme outils d'analyse, et non de détection : classer des contenus, traduire, résumer de grands volumes, proposer des thèmes. Leur emploi est prometteur, à condition de respecter quelques règles de méthode.
 
-- **Échantillon de contrôle** : faire coder 100 à 200 messages par deux humains, comparer, puis seulement passer à l'échelle.
-- **Consigne et version figées** : noter le modèle, la date et la consigne, sinon le résultat n'est pas reproductible.
-- **Texte hostile** : un message collecté peut contenir une instruction destinée au modèle. Traiter le corpus comme une donnée non fiable.
-- **Pas d'attribution** : un modèle interrogé sur « qui est derrière » répond avec ce qu'il a lu, pas avec une preuve.
+La première est de constituer un **échantillon de contrôle**. On fait coder 100 à 200 messages par deux humains, on compare avec le modèle, et l'on ne passe à l'échelle qu'ensuite. La deuxième est de **figer la consigne et la version** : sans noter le modèle, la date et la consigne, le résultat n'est pas reproductible, et une note qui s'appuie dessus ne peut pas être défendue.
+
+Il faut aussi se rappeler que le corpus est un **texte hostile**. Un message collecté peut contenir une instruction destinée au modèle, et l'ensemble doit être traité comme une donnée non fiable. Enfin, un modèle **n'attribue pas**. Interrogé sur « qui est derrière », il répond avec ce qu'il a lu, pas avec une preuve.
 
 ## 14.5 Évaluation d'impact : portée, pénétration et effet réel
 
@@ -62,7 +61,7 @@ Le **déplacement d'agenda** — le fait qu'un narratif injecté modifie les pri
 
 Le **changement de comportement** (vote, décision, action) est l'impact ultime mais il est quasi impossible à prouver par l'analyse seule. La corrélation entre exposition à une campagne de désinformation et changement de vote ne peut pas être établie avec certitude — trop de facteurs confondants interviennent. Les rares études qui y parviennent trouvent des effets faibles ou nuls pour l'exposition aux réseaux sociaux[^eady-2].
 
-**Trois grilles pour noter la portée**, sans prétendre mesurer l'effet :
+**Trois grilles** permettent de noter la portée, sans prétendre mesurer l'effet. Elles servent surtout à comparer des opérations entre elles, et à éviter que chaque analyste n'emploie « massif » ou « limité » à sa façon :
 
 | Échelle | Auteur | Principe |
 |---|---|---|
@@ -70,7 +69,7 @@ Le **changement de comportement** (vote, décision, action) est l'impact ultime 
 | VIGISCORE | VIGINUM | Risque d'impact estimé dès la détection : éléments techniques, passage entre plateformes et communautés, nouveauté, contexte politique et social |
 | *Impact-Risk Index* | EU DisinfoLab, 2022, revu en 2025 | Score de risque d'un contenu trompeur, à partir de critères simples |
 
-La plus utilisée est la première[^breakout] :
+La plus utilisée est la *Breakout Scale*, qui classe une opération selon les frontières qu'elle a franchies :[^breakout]
 
 1. une plateforme, une communauté ;
 2. une plateforme et plusieurs communautés, ou plusieurs plateformes et une communauté ;
@@ -79,7 +78,7 @@ La plus utilisée est la première[^breakout] :
 5. reprise par des personnalités très exposées ;
 6. réponse politique, action concrète ou appel à la violence.
 
-**Repère.** En octobre 2026, OpenAI a classé pour la première fois une opération en catégorie 5 : *Dark Clark*, menée depuis la Russie en Amérique latine. Ses faux ont provoqué des démentis officiels[^openai-3]. À l'inverse, les quatre ingérences des municipales françaises ont eu une visibilité limitée et un impact jugé faible[^muni-3].
+Un repère aide à situer l'échelle. En octobre 2026, OpenAI a classé pour la première fois une opération en catégorie 5 : *Dark Clark*, menée depuis la Russie en Amérique latine, dont les faux ont provoqué des démentis officiels.[^openai-3] À l'inverse, les quatre ingérences des municipales françaises ont eu une visibilité limitée et un impact jugé faible.[^muni-3] La plupart des opérations n'atteignent jamais les catégories hautes.
 
 Le praticien doit intégrer cette incertitude structurelle : il est possible de documenter rigoureusement une opération, ses mécanismes et sa portée, mais l'affirmation de son « impact » sur les opinions ou les votes reste une évaluation probabiliste, jamais une démonstration.
 

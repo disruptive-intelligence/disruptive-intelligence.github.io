@@ -15,32 +15,17 @@ le cycle opérationnel
 
 Une opération d'influence structurée suit un cycle opérationnel qui peut être décomposé en cinq phases, inspiré du modèle kill chain adapté au domaine informationnel.
 
-**Phase 1 — Reconnaissance.** L'opérateur cherche les fractures déjà ouvertes :
+**Phase 1 — Reconnaissance.** L'opérateur cartographie l'environnement informationnel cible : fractures sociétales exploitables, sujets de polarisation, personnalités influentes, écosystème médiatique, fonctionnement algorithmique des plateformes, calendrier politique ou judiciaire. Cette phase est analogue à la reconnaissance en cybersécurité : elle vise à identifier les vulnérabilités de l'espace informationnel. Une opération crée rarement une fracture ; elle cherche celles qui sont déjà ouvertes. Storm-1516 adapte ainsi ses récits au pays visé : l'immigration en France, la corruption supposée de l'Ukraine aux États-Unis, l'énergie et les réfugiés en Allemagne.
 
-- sujets de polarisation, personnalités influentes, écosystème médiatique ;
-- fonctionnement de la recommandation sur chaque plateforme ;
-- calendrier : élections, crises, procès, commémorations.
+**Phase 2 — Préparation.** L'infrastructure est mise en place avant la première publication. L'opérateur crée des comptes, avec photo de profil générée, biographie construite et historique factice de publications anodines. Il enregistre des noms de domaine pour des sites d'information inventés ou des clones de médias. Il ouvre des canaux d'amplification, sur Telegram ou par newsletter, et recrute des influenceurs. Il produit enfin les contenus : articles, vidéos avec acteurs, deepfakes, mèmes.
 
-Storm-1516 adapte ainsi ses récits au pays : immigration en France, corruption supposée de l'Ukraine aux États-Unis, énergie et réfugiés en Allemagne.
+La préparation peut s'étaler sur plusieurs mois. Certains comptes de Storm-1516 ont été créés jusqu'à **un an** avant leur emploi.[^s1516-3] Une date de création ancienne ne prouve donc rien, alors qu'elle rassure instinctivement celui qui vérifie un compte.
 
-**Phase 2 — Préparation.** Tout ce qui se met en place avant la première publication :
-
-- **comptes** : photo générée, biographie, historique factice de publications anodines ;
-- **domaines** : sites d'information ou clones de médias ;
-- **canaux d'amplification** : Telegram, newsletters, influenceurs sous contrat ;
-- **contenus** : articles, vidéos avec acteurs, deepfakes, mèmes.
-
-Certains comptes de Storm-1516 ont été créés **un an** avant leur emploi[^s1516-3]. Une date de création ancienne ne prouve donc rien.
-
-**Phase 3 — Injection.** Le récit entre dans l'espace public. C'est le moment le plus fragile pour l'opérateur : le **primo-diffuseur** est peu protégé et son compte dit beaucoup. Storm-1516 emploie trois vecteurs :
-
-- des comptes jetables sur X, abandonnés après usage ;
-- des tiers rémunérés pour publier une vidéo fournie ;
-- les faux sites de CopyCop.
+**Phase 3 — Déploiement (injection).** Les narratifs sont injectés dans l'espace informationnel. Cette phase est critique, et c'est souvent le point le plus vulnérable de l'opération : le **primo-diffuseur** est peu protégé et son compte dit beaucoup. Storm-1516 utilise trois vecteurs. Il emploie des comptes jetables sur X, abandonnés après usage. Il paie des tiers pour publier une vidéo qui leur est fournie. Il s'appuie enfin sur les faux sites du réseau CopyCop. La primo-diffusion est souvent discrète et repose sur un nombre limité de comptes, ce qui la rend facile à manquer.
 
 > **Geste clé.** Archiver le premier message **dans l'heure** (capture, URL, identifiant numérique du compte, horodatage). Il est souvent supprimé dès que la reprise a pris.
 
-**Phase 4 — Amplification et blanchiment.** Le contenu passe de sources suspectes à des sources présentables :
+**Phase 4 — Amplification et blanchiment.** Le contenu primo-diffusé est ensuite poussé par un réseau coordonné. L'étape clé est le blanchiment (*laundering*), par lequel il passe de sources manifestement suspectes à des sources présentables. Dans le cas de Storm-1516, l'enchaînement est le suivant :
 
 1. compte jetable ;
 2. média étranger payé, blog d'opinion ou influenceur ;
@@ -48,7 +33,7 @@ Certains comptes de Storm-1516 ont été créés **un an** avant leur emploi[^s1
 4. médias d'État russes et chaînes Telegram ;
 5. parfois, une personnalité politique ou un grand média.
 
-À chaque étape, la citation remonte à l'étape précédente et non à la source. C'est ce qui rend le récit « sourcé ».
+À chaque étape, la citation remonte à l'étape précédente et non à la source. C'est ce qui rend le récit « sourcé » : chacun peut montrer d'où il tient l'information, et personne ne voit que la première marche est vide.
 
 **Phase 5 — Exploitation.** L'opérateur capitalise sur l'impact : le narratif a pénétré le débat public, des médias mainstream en parlent (même pour le contester), des personnalités politiques le relayent ou le commentent, la perception publique est modifiée. Des récits de Storm-1516 ont été repris par des élus du Congrès américain pour contester l'aide à l'Ukraine. L'exploitation peut aussi inclure l'alimentation de la propagande interne — les narratifs anti-occidentaux de Storm-1516 sont systématiquement repris par des canaux Telegram russophones pour alimenter le récit domestique russe.
 
@@ -70,7 +55,7 @@ L'intérêt opérationnel de DISARM est double : il fournit un **langage commun*
 
 Par analogie avec les IoC (Indicators of Compromise) en cybersécurité, les IOI (*Indicators of Information Operations*) sont les marqueurs observables d'une opération d'influence. Ils portent sur trois dimensions.
 
-**Indicateurs de comportement :**
+Les **indicateurs comportementaux** sont les plus solides, parce qu'un réseau peut changer de noms et d'images plus facilement que d'habitudes de travail. On recherche :
 
 - création de nombreux comptes dans une fenêtre courte ;
 - publications synchronisées à quelques minutes ou secondes d'intervalle ;
@@ -79,7 +64,7 @@ Par analogie avec les IoC (Indicators of Compromise) en cybersécurité, les IOI
 - messages identiques, traduits ou reformulés, sur de nombreux comptes ;
 - réponses systématiques à des rédactions ou à des vérificateurs pour leur « demander de vérifier » (marque de Matriochka).
 
-**Indicateurs d'infrastructure :**
+Les **indicateurs d'infrastructure** relient des sites ou des comptes qui prétendent ne pas se connaître :
 
 - domaines récents, enregistrés le même jour ou par lots ;
 - hébergeurs complaisants, ou réseau de diffusion masquant l'origine (Cloudflare) ;
@@ -87,9 +72,9 @@ Par analogie avec les IoC (Indicators of Compromise) en cybersécurité, les IOI
 - gabarits WordPress identiques, métadonnées d'images communes ;
 - redirections filtrées par pays ou par appareil (marque de Doppelgänger).
 
-> Un certificat Cloudflare partagé, un registrar populaire ou un thème WordPress gratuit ne valent **rien** seuls : des millions de sites les ont en commun.
+Ils demandent de la prudence. Un certificat Cloudflare partagé, un registrar populaire ou un thème WordPress gratuit ne valent **rien** seuls : des millions de sites les ont en commun. C'est la rareté de l'élément partagé qui fait sa valeur, et il faut donc toujours se demander combien d'autres sites le présentent.
 
-**Indicateurs de contenu :**
+Les **indicateurs de contenu** sont les plus visibles et les plus fragiles, car l'IA en efface une partie :
 
 - récit qui apparaît partout en même temps, sans discussion préalable ;
 - calques et erreurs typiques d'une langue source ;
@@ -101,15 +86,15 @@ La détection repose sur la convergence de ces indicateurs — un indicateur iso
 
 ## 6.4 Le rapport coût/impact
 
-Les opérations d'influence coûtent peu face à un budget de défense, mais leur rendement est **difficile à prouver** :
+On lit souvent que les opérations d'influence sont l'arme la plus rentable du spectre hybride. Elles coûtent effectivement une fraction infinitésimale d'un budget de défense. Le projet Lakhta dépensait plus de 1,25 million de dollars par mois en 2016, pour l'ensemble de ses cibles,[^ira-2] et une opération de type Storm-1516 demande quelques opérateurs, des outils d'IA accessibles et une infrastructure web modeste.
 
-- Lakhta dépensait plus de 1,25 million de dollars par mois en 2016, pour l'ensemble de ses cibles[^ira-2]. L'effet sur le vote n'a jamais été démontré.
-- Les opérateurs **gonflent leurs résultats** pour garder leur financement. Les documents internes de la Social Design Agency présentent chaque réaction occidentale comme un succès. OpenAI a vu les opérateurs de *Dark Clark* s'attribuer des événements sans rapport avec eux[^openai-2].
-- Le vrai gain est souvent ailleurs : occuper les défenseurs, faire douter de tout, alimenter la propagande intérieure.
+Le **rendement**, lui, est difficile à prouver. L'effet de l'opération de 2016 sur le vote n'a jamais été démontré. Il faut aussi se méfier d'une source trompeuse : les opérateurs eux-mêmes, qui **gonflent leurs résultats** pour garder leur financement. Les documents internes de la Social Design Agency présentent chaque réaction occidentale comme un succès, et OpenAI a vu les opérateurs de *Dark Clark* s'attribuer des événements sans rapport avec eux.[^openai-2] Citer ces documents comme preuve d'efficacité revient à faire leur publicité.
 
-La défense vise donc à **augmenter le coût** : frapper les prestataires, les hébergeurs, les paiements et les fermes de cartes SIM plutôt que chaque message (Ch.18).
+Le vrai gain est souvent ailleurs que dans la persuasion : occuper les défenseurs, faire douter de tout, alimenter la propagande intérieure.
 
 L'asymétrie est structurelle : créer et diffuser une fausse information est rapide et peu coûteux. La détecter, la qualifier, l'attribuer et la contrer demande infiniment plus de temps, de compétences et de ressources. C'est le « dilemme du défenseur » informationnel — un concept qui résonne directement avec le même dilemme en cybersécurité.
+
+La défense cherche donc à **augmenter le coût** pour l'attaquant. Plutôt que de courir après chaque message, elle frappe les maillons communs à plusieurs opérations : prestataires, hébergeurs, moyens de paiement, fermes de cartes SIM (Ch.18).
 
 ## 6.5 Cas concret détaillé : reconstruction d'une opération documentée
 
