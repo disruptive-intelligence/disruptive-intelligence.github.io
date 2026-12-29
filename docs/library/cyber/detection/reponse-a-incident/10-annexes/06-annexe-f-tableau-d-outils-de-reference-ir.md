@@ -9,6 +9,8 @@ up:
   - index.md
 ---
 
+Un outil ne remplace pas une méthode, et il vaut mieux en maîtriser quatre que d'en installer vingt. Le tableau indique pour chacun à quoi il sert et ce qu'il ne fait pas.
+
 **Pour commencer sans budget** : Velociraptor, KAPE ou DFIR-ORC pour collecter ; Hayabusa, les outils d'Eric Zimmerman et Timeline Explorer pour analyser ; PingCastle pour l'annuaire.
 
 | Catégorie | Outil | Coût | Usage | Limites |

@@ -11,10 +11,9 @@ up:
 
 ## 30.1 Priorisation des services
 
-- L'ordre vient du **métier**, pas de la facilité technique. Il devrait être écrit avant l'incident.
-- Suivre les dépendances : sans annuaire, DNS ni heure, rien ne démarre.
+La reprise ne se fait pas en « big bang » — elle est progressive et priorisée en fonction de l'impact business. Les services critiques (messagerie, VPN pour le télétravail, systèmes de production industrielle, systèmes de paiement) reprennent en premier. Les services secondaires (applications RH, intranet, outils collaboratifs non essentiels) reprennent ensuite. Chaque service redémarré est validé fonctionnellement (le service fonctionne-t-il ?) et sécuritairement (aucun indicateur de compromission ?) avant le suivant.
 
-Un ordre courant :
+L'ordre vient du **métier**, pas de la facilité technique, et il devrait être écrit avant l'incident. Une usine redémarre d'abord sa production, un hôpital ses soins, une administration le versement des prestations. Il doit aussi respecter les dépendances : sans annuaire, sans DNS et sans heure exacte, rien ne démarre. Un ordre courant ressemble à ceci :
 
 1. annuaire, DNS, heure, supervision ;
 2. téléphonie et messagerie, pour se coordonner ;
@@ -22,11 +21,11 @@ Un ordre courant :
 4. applications internes ;
 5. le reste.
 
-Pour chaque service, **deux validations** : le métier confirme qu'il fonctionne, la sécurité confirme qu'il est contrôlé et surveillé.
-
-Internet se rouvre **en liste blanche**, destination par destination, et les accès entrants avec un second facteur.
+Internet se rouvre **en liste blanche**, destination par destination, et les accès entrants reviennent avec un second facteur. L'erreur serait de rouvrir comme avant « parce que c'est plus simple » et de découvrir que le canal de l'attaquant s'est rouvert avec le reste.
 
 ## 30.2 Critères de retour nominal
+
+Le SI est considéré comme revenu à un état normal quand tous les systèmes sont opérationnels et les performances normales, les sauvegardes fonctionnent sur la nouvelle architecture immuable, la surveillance est revenue au niveau standard (plus de monitoring renforcé), aucune action résiduelle d'éradication n'est en cours, et les processus métiers fonctionnent sans workaround.
 
 - [ ] services critiques rétablis et validés par les métiers ;
 - [ ] sauvegardes opérationnelles, avec une restauration testée ;

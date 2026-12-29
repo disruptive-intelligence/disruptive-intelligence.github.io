@@ -11,14 +11,11 @@ up:
 
 ## 12.1 Les 30 premières minutes
 
-Quatre réponses attendues, même approximatives :
+Le triage initial est l'évaluation rapide qui transforme une alerte en décision d'action. Les objectifs des 30 premières minutes sont de confirmer le vrai positif (exclure le faux positif, l'erreur de configuration, l'opération de maintenance planifiée), d'identifier les systèmes visiblement impactés (la machine source de l'alerte, les machines contactées, les comptes utilisés), d'évaluer la sévérité initiale (P4 à P1, avec possibilité de réévaluation), et de prendre les premières mesures conservatoires.
 
-1. **Est-ce réel ?** Exclure la maintenance et l'erreur de configuration. Appeler la personne supposée être derrière le compte.
-2. **Quoi ?** Machine source, machines contactées, comptes utilisés.
-3. **Est-ce encore en cours ?** Processus vivant, session ouverte, fichiers qui changent.
-4. **Quelle gravité provisoire ?** P1 à P4, révisable.
+Quatre questions suffisent à les atteindre, même avec des réponses approximatives. **Est-ce réel ?** Le plus rapide est souvent d'appeler la personne supposée être derrière le compte. **Quoi ?** On relève la machine source, les machines contactées et les comptes utilisés. **Est-ce encore en cours ?** Un processus vivant, une session ouverte ou des fichiers qui changent sous nos yeux n'appellent pas la même urgence qu'une trace vieille de trois jours. **Quelle gravité provisoire ?** On en choisit une, en sachant qu'on la révisera.
 
-**Ce qu'il faut demander à la personne qui signale :**
+Quand l'alerte vient d'une personne et non d'un outil, la qualité de ce premier échange compte énormément. Elle est souvent gênée, parfois inquiète d'avoir fait une bêtise. Il faut la remercier avant de l'interroger, puis poser des questions simples :
 
 - Que voyez-vous exactement ? Pouvez-vous photographier l'écran ?
 - Depuis quand ? Qu'avez-vous fait juste avant ?
@@ -26,33 +23,31 @@ Quatre réponses attendues, même approximatives :
 - D'autres personnes ont-elles la même chose ?
 - L'ordinateur est-il toujours allumé et connecté ?
 
-Terminer par une consigne claire : « Laissez l'ordinateur allumé, débranchez le câble réseau, coupez le Wi-Fi, n'y touchez plus. Merci d'avoir appelé. »
+L'appel se termine par une consigne claire : « Laissez l'ordinateur allumé, débranchez le câble réseau, coupez le Wi-Fi, n'y touchez plus. Merci d'avoir appelé. » Quelqu'un qui a été bien reçu rappellera la prochaine fois. Quelqu'un qui s'est fait réprimander attendra le lundi.
 
 La liste à cocher est en Annexe B. Le déroulé des premières heures est au chapitre 41.
 
 ## 12.2 Ce que l'on sait et ce que l'on ne sait pas
 
-Écrire deux colonnes, dès le début :
+L'exercice fondamental du triage consiste à lister explicitement les faits confirmés et les inconnues. Cette discipline évite les conclusions prématurées et oriente l'investigation. Format recommandé :
 
-| Ce qu'on sait | Ce qu'on ne sait pas |
-|---|---|
-| PsExec exécuté sur DC01 à 22 h 17, compte `svc_deploy` | Depuis quand l'attaquant est là |
-| Tentative de désactiver Defender par stratégie de groupe | Combien de machines sont touchées |
-| Aucune opération prévue ce soir | Si des données sont sorties |
+**Ce qu'on sait :** « L'EDR a détecté l'exécution de PsExec sur DC01 à 22h17, depuis le profil du compte svc_deploy. Une modification de GPO visant à désactiver Defender a été tentée. Le compte svc_deploy n'est pas utilisé par les administrateurs ce soir. »
 
-Chaque « on ne sait pas » devient une question confiée à quelqu'un. Marquer aussi la solidité : **vu dans un journal**, **rapporté par une personne**, ou **supposé**.
+**Ce qu'on ne sait pas :** « Depuis quand l'attaquant est-il dans le réseau. Combien de systèmes sont compromis. Si des données ont été exfiltrées. Si d'autres DC sont touchés. Si l'attaquant est toujours actif en ce moment. »
+
+Une troisième information mérite d'être notée à côté de chaque fait : sa **solidité**. A-t-il été vu dans un journal, rapporté par une personne, ou seulement supposé ? Au bout de quelques heures, les suppositions répétées en réunion finissent par passer pour des faits, et l'on construit tout un plan sur une phrase que quelqu'un avait commencée par « j'imagine que ».
+
+Cette distinction structure le raisonnement et guide les questions d'investigation suivantes : chaque « on ne sait pas » devient une question précise, confiée à quelqu'un, avec une échéance.
 
 ## 12.3 Premières mesures conservatoires
 
-**Toujours possibles, sans alerter l'attaquant :**
+À ce stade, l'objectif n'est pas de contenir (c'est trop tôt — on ne connaît pas l'étendue) mais de préserver la capacité d'investigation et de limiter les risques immédiats sans alerter l'attaquant. Les mesures conservatoires incluent l'augmentation du niveau de logging sur les systèmes suspects (activer la journalisation de la ligne de commande des processus si elle ne l'est pas, augmenter la verbosité du logging AD), la capture réseau sur les segments critiques (si un NDR ou une capacité de capture existe), la sauvegarde immédiate des logs disponibles (avant qu'ils ne soient écrasés par la rotation), et la mise en surveillance renforcée des systèmes identifiés (le SOC concentre son attention sur les machines suspectes).
 
-- exporter les journaux avant leur écrasement, et suspendre leur rotation ;
-- augmenter la journalisation sur les systèmes suspects ;
-- démarrer une capture réseau si le moyen existe ;
-- placer les machines sous surveillance renforcée ;
-- vérifier l'état des sauvegardes, sans s'y connecter avec un compte du domaine.
+La vérification de l'état des sauvegardes fait partie de ces mesures, à une condition : ne pas s'y connecter avec un compte du domaine. Si l'attaquant guette les identifiants d'administration, ce serait lui offrir le dernier qui lui manque.
 
-**Isoler tout de suite ou observer ?**
+L'isolation réseau n'est pas systématiquement la bonne décision à ce stade. Si l'attaquant ne sait pas qu'il est détecté, l'isoler maintenant l'alertera et il pourra activer des mécanismes de destruction (wiper, chiffrement accéléré) ou détruire des preuves. Le dilemme du confinement est traité en détail au Ch.23.
+
+Cette prudence a une limite. Quand la destruction a déjà commencé, il n'y a plus rien à cacher et chaque minute compte. Le choix entre isoler et observer peut se résumer ainsi :
 
 | Situation | Choix |
 |---|---|

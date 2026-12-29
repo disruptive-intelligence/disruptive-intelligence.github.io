@@ -11,14 +11,25 @@ up:
 
 ## 20.1 Pourquoi l'AD est la cible ultime
 
-L'Active Directory décide qui entre où, et pousse logiciels et réglages sur tout le parc. Qui le contrôle peut :
+Dans la quasi-totalité des compromissions Windows, l'objectif stratégique de l'attaquant est le contrôle de l'Active Directory. L'AD gère l'authentification de tous les utilisateurs, les autorisations sur toutes les ressources, le déploiement de logiciels et de configurations via GPO, et les secrets (hashes NTLM, clés Kerberos, et parfois mots de passe récupérables). Compromettre l'AD signifie contrôler l'ensemble du SI Windows — c'est pourquoi l'investigation AD est la composante la plus critique de l'IR dans un environnement Windows.
 
-- se faire passer pour n'importe quel compte ;
-- déployer un rançongiciel par stratégie de groupe ;
-- désactiver les défenses partout ;
-- laisser des accès discrets qui survivent aux changements de mots de passe.
+Concrètement, celui qui le contrôle peut se faire passer pour n'importe quel compte, déployer un rançongiciel sur tout le parc par stratégie de groupe, désactiver les défenses partout à la fois, et laisser derrière lui des accès discrets qui survivent aux changements de mots de passe. Ce dernier point explique pourquoi une remédiation d'annuaire ne ressemble à aucune autre.
 
 ## 20.2 Techniques d'attaque AD et leur détection
+
+**Kerberoasting :** l'attaquant demande des TGS (Ticket Granting Service) pour des comptes de service ayant un SPN (Service Principal Name), puis cracke les tickets offline pour obtenir le mot de passe en clair. Détection : Event ID 4769 avec encryption type RC4 (0x17), en volume anormal depuis un même compte. Le chiffrement AES n'exclut pas un Kerberoasting, il ralentit seulement le cassage ; il ne faut donc pas chercher uniquement le RC4. Implication IR : un compte de service demandé, doté de droits élevés et d'un mot de passe faible, est à considérer comme compromis.
+
+**DCSync :** l'attaquant simule un contrôleur de domaine pour demander la réplication des hashes NTLM de tous les comptes, y compris le krbtgt. Détection : Event ID 4662 avec les GUID de réplication (`1131f6ad-...` et `1131f6aa-...`), provenant d'une machine qui n'est pas un DC. Implication IR : si le DCSync a réussi, TOUS les hashes sont compromis — y compris le krbtgt (Golden Ticket possible).
+
+**Golden Ticket :** l'attaquant forge un TGT (Ticket Granting Ticket) avec le hash du compte krbtgt, lui donnant un accès illimité au domaine, sans expiration normale. Détection : demandes de tickets de service (4769) sans demande de TGT correspondante (4768), nom de compte ou de domaine incohérent, alerte d'un outil spécialisé comme Defender for Identity. La durée de vie du ticket, souvent citée, n'apparaît pas dans les journaux des contrôleurs : un ticket valable dix ans se voit avec `klist` sur la machine qui le détient, pas dans l'événement 4769. Implication IR : si un Golden Ticket a été créé, l'attaquant peut s'authentifier comme n'importe quel utilisateur du domaine, même après un reset des mots de passe — seul un double reset du krbtgt invalide les Golden Tickets.
+
+**Modifications d'ACL/DACL :** l'attaquant modifie les permissions sur des objets AD (OU, groupes, comptes) pour se donner des droits persistants (GenericAll, WriteDACL, AddMember). Elles laissent un événement 5136 sur l'attribut `nTSecurityDescriptor` si l'audit est actif. Sans lui, ces modifications sont subtiles et difficiles à détecter sans un audit AD dédié. Outils de détection : BloodHound (visualisation des chemins d'attaque), PingCastle (score de sécurité AD et identification des faiblesses), Purple Knight (audit automatisé).
+
+**Abus d'AD CS :** l'autorité de certification interne est devenue une cible à part entière. Une mauvaise configuration des modèles permet d'obtenir un certificat au nom d'un autre, y compris d'un administrateur. Détection : événements 4886 et 4887 sur le serveur de certification. Implication IR : il faut **révoquer** le certificat, car il continue de fonctionner après le changement du mot de passe du compte.
+
+**Stratégies de groupe malveillantes :** l'attaquant utilise le mécanisme de déploiement de l'entreprise pour pousser un script ou une tâche planifiée. Détection : événements 5136 et 5137, fichiers récents dans SYSVOL. Implication IR : il faut dresser la liste des machines qui ont appliqué cette stratégie, et pas seulement la supprimer.
+
+En résumé, pour chaque technique, la trace à chercher et la conclusion à en tirer :
 
 | Technique | Ce que fait l'attaquant | Trace | Ce qu'il faut en conclure |
 |---|---|---|---|
@@ -29,12 +40,21 @@ L'Active Directory décide qui entre où, et pousse logiciels et réglages sur t
 | **AD CS** | Obtient un certificat au nom d'un autre | 4886 et 4887 sur l'autorité | Révoquer : un certificat survit au changement de mot de passe |
 | **Stratégie de groupe** | Pousse un script ou une tâche | 5136, 5137, fichiers récents dans SYSVOL | Lister les machines qui l'ont appliquée |
 
-Deux précisions utiles :
-
-- la **durée de vie d'un ticket n'apparaît pas** dans les journaux des contrôleurs. Un ticket de dix ans se voit sur la machine qui le détient (`klist`), pas dans l'événement 4769 ;
-- le chiffrement AES n'exclut pas un Kerberoasting, il le ralentit.
-
 ## 20.3 Évaluation de la profondeur de compromission
+
+Les questions critiques que l'investigateur doit trancher pour déterminer le plan d'éradication :
+
+Le **krbtgt est-il compromis ?** Un DCSync réussi, une copie du fichier `ntds.dit` ou un seul contrôleur de domaine compromis suffisent à le considérer comme perdu. Le double reset est alors obligatoire (Ch.27). Un seul reset ne suffit pas, car Active Directory conserve les 2 derniers mots de passe du krbtgt : les tickets forgés avec l'ancien resteraient valables jusqu'au second changement.
+
+Des **comptes admin cachés** ont-ils été créés ? Vérification de tous les groupes privilégiés (Domain Admins, Enterprise Admins, Schema Admins, Administrators, mais aussi les groupes avec des délégations non standard) et de toutes les créations de comptes récentes.
+
+Des **GPO malveillantes** existent-elles ? Revue de toutes les GPO créées ou modifiées récemment — une GPO malveillante peut déployer du malware, désactiver des défenses, ou modifier des configurations de sécurité sur tout le parc.
+
+Les **ACL/DACL** ont-elles été modifiées ? Des permissions anormales sur des objets critiques (OU des DC, OU des serveurs, comptes de service) peuvent permettre une re-compromission même après éradication.
+
+Quatre recoins sont régulièrement oubliés, et permettent à l'attaquant de revenir après un nettoyage que l'on croyait complet. Les **relations d'approbation** avec d'autres domaines, d'abord : une filiale compromise suffit. L'**autorité de certification** ensuite, avec ses modèles modifiés et ses certificats délivrés pendant la période. Le serveur **Entra Connect**, dont la compromission oblige à vérifier aussi le cloud. Et le mot de passe de secours **DSRM** des contrôleurs de domaine, avec la valeur de registre `DsrmAdminLogonBehavior`, qui permet de l'utiliser à distance.
+
+La liste complète des vérifications, à cocher une par une :
 
 - [ ] **krbtgt** : un DCSync, une copie de `ntds.dit` ou un contrôleur compromis suffisent à le considérer comme perdu ;
 - [ ] **comptes** : membres des groupes privilégiés, comptes créés ou réactivés sur la période ;

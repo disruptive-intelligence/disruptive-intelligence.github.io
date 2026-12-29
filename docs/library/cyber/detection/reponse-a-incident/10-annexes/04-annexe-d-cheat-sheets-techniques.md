@@ -51,6 +51,9 @@ vol -f memoire.raw windows.handles --pid 1234
 # Zones mémoire suspectes : à confirmer, les faux positifs sont courants
 vol -f memoire.raw windows.malware.malfind
 
+# Empreintes des mots de passe des comptes locaux (preuve sensible)
+vol -f memoire.raw windows.registry.hashdump
+
 # Tâches planifiées et services
 vol -f memoire.raw windows.registry.scheduled_tasks
 vol -f memoire.raw windows.svcscan

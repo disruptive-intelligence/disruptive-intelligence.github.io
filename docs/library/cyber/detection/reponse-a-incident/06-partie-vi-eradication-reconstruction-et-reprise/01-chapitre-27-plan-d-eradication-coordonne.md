@@ -11,9 +11,11 @@ up:
 
 ## 27.1 Éradication simultanée, pas séquentielle
 
-Nettoyer machine par machine ne marche pas : l'attaquant revient depuis celles qui restent. On agit **en une fois**, dans une fenêtre courte et préparée.
+Si l'éradication est menée machine par machine, l'attaquant réinfecte les machines nettoyées depuis les machines non encore traitées. Le plan d'éradication doit être coordonné : un « jour J » est planifié (typiquement quelques jours après la fin de l'investigation, le temps de préparer toutes les actions), et toutes les mesures d'éradication sont exécutées simultanément dans une fenêtre courte (4 à 8 heures).
 
-Le plan tient dans un tableau, relu à voix haute avant de commencer :
+Le plan d'éradication liste exhaustivement toutes les actions à mener, l'ordre d'exécution (certaines actions dépendent d'autres : inutile de changer tous les mots de passe tant que l'attaquant garde la main sur l'annuaire), les responsables de chaque action, et les validations post-exécution (comment vérifie-t-on que chaque action a réussi ?).
+
+Ce plan se relit à voix haute avant de commencer, avec toutes les personnes concernées dans la pièce. C'est à ce moment-là que quelqu'un remarque que l'action 4 suppose un accès que l'action 2 vient de supprimer. Une colonne « retour arrière » évite de découvrir à minuit qu'on ne sait pas revenir en arrière.
 
 | N° | Heure | Action | Responsable | Vérification | Retour arrière |
 |---|---|---|---|---|---|
@@ -21,7 +23,7 @@ Le plan tient dans un tableau, relu à voix haute avant de commencer :
 | 2 | 22:15 | Désactiver les comptes de l'attaquant | Admin AD | Export des groupes privilégiés | Réactiver |
 | 3 | 22:30 | Retirer la stratégie malveillante | Admin AD | Absente de l'annuaire **et** de SYSVOL | Copie conservée |
 
-Conditions pour lancer :
+Avant de lancer, plusieurs conditions doivent être réunies. Si l'une manque, il vaut mieux décaler que tenter :
 
 - [ ] porte d'entrée connue et fermée ;
 - [ ] liste des persistances stable depuis 24 à 48 heures ;
@@ -30,9 +32,15 @@ Conditions pour lancer :
 - [ ] comptes de secours prêts ;
 - [ ] assistance et métiers prévenus.
 
-> **Piège fréquent :** l'éviction partielle. L'ANSSI la déconseille : chaque tentative ratée apprend à l'attaquant ce que vous savez, et use les équipes[^c27-evi].
+Le piège à éviter est l'**éviction partielle** : couper trois accès le mardi et garder les autres pour le vendredi. L'ANSSI la déconseille, car chaque tentative ratée apprend à l'attaquant ce que vous savez, lui laisse le temps de changer de méthode, et use les équipes[^c27-evi].
+
+La même logique s'applique au choix du soir. On préfère une nuit où l'équipe est reposée et le prestataire présent à la première date disponible, même si la direction s'impatiente.
 
 ## 27.2 Suppression des mécanismes de persistance
+
+Pour chaque mécanisme identifié au Ch.20 : suppression des tâches planifiées malveillantes (vérification sur tout le parc via Velociraptor ou GPO de nettoyage), désinstallation des services Windows parasites (identification par nom, chemin, et hash), nettoyage des clés de registre Run/RunOnce, désactivation puis suppression des comptes créés par l'attaquant (après documentation — les comptes sont une preuve), retrait de la GPO malveillante (suppression complète, pas simple désactivation), suppression des règles de forwarding email (vérification de toutes les boîtes mail du domaine, pas seulement celles identifiées), révocation de tous les tokens cloud (M365, Azure, AWS — forcer une réauthentification complète), retrait des clés SSH non autorisées (vérification de tous les serveurs Linux), et correction des ACL/DACL modifiées sur l'AD (retour aux permissions d'origine, documentées).
+
+Le tableau suivant reprend chaque mécanisme avec le geste attendu, et surtout l'endroit que l'on oublie de vérifier. Une clé `Run` nettoyée dans un profil peut subsister dans dix autres ; une stratégie supprimée de l'annuaire peut laisser son script dans SYSVOL.
 
 | Persistance | Geste | Vérifier aussi |
 |---|---|---|
@@ -49,9 +57,9 @@ Conditions pour lancer :
 
 ## 27.3 Le cas du krbtgt compromis
 
-Le mot de passe du compte **krbtgt** protège tous les tickets Kerberos du domaine. Qui le possède fabrique les tickets qu'il veut.
+Quand le hash du krbtgt est compromis (DCSync confirmé), l'attaquant peut forger des Golden Tickets — des TGT qui ne seront pas invalidés par un simple reset des mots de passe utilisateurs. Le seul remède est le **double reset du krbtgt** : deux resets du mot de passe du compte krbtgt, espacés d'au moins la durée de vie maximale d'un ticket.
 
-**Pourquoi deux changements ?** Active Directory accepte le mot de passe actuel **et le précédent** :
+Pourquoi deux resets ? Active Directory conserve le mot de passe actuel du krbtgt **et le précédent**, pour permettre la transition sans interruption de service. Après le premier reset, le mot de passe volé devient le « précédent » : les tickets forgés avec lui sont donc toujours acceptés. Le second reset le chasse définitivement, et tous les Golden Tickets tombent avec lui.
 
 | Moment | Actuel | Précédent | Ticket forgé avec le secret volé |
 |---|---|---|---|
@@ -59,14 +67,13 @@ Le mot de passe du compte **krbtgt** protège tous les tickets Kerberos du domai
 | Après le 1er changement | nouveau 1 | **volé** | **Toujours accepté** |
 | Après le 2e changement | nouveau 2 | nouveau 1 | Refusé |
 
-**Combien de temps entre les deux ?** Au moins la durée de vie maximale d'un ticket, soit **10 heures** par défaut, et seulement après que la réplication a atteint tous les contrôleurs[^c27-krb]. Trop tôt, on casse les sessions légitimes.
+Combien de temps faut-il laisser entre les deux ? Au moins la durée de vie maximale d'un ticket, soit **10 heures** par défaut, et seulement après que la réplication a atteint tous les contrôleurs[^c27-krb]. Beaucoup d'équipes retiennent 12 ou 24 heures pour garder une marge. Trop tôt, on casse les sessions légitimes.
 
-**Quand le faire ?**
+La procédure tient en quatre temps : premier reset du krbtgt, vérification du fonctionnement de l'authentification Kerberos (les perturbations sont normalement limitées mais possibles, il faut surveiller les tickets de service), second reset après le délai, puis nouvelle vérification.
 
-- Après avoir retiré les accès de l'attaquant à l'annuaire. Sinon il relit le nouveau secret.
-- Sur un contrôleur sain. L'ANSSI recommande de **réinstaller tous les contrôleurs de domaine** quand le cœur de l'annuaire est compromis[^c27-t0]. Changer krbtgt ne remplace pas cette étape.
+Le double reset du krbtgt impacte le fonctionnement de Kerberos pendant la transition — après le second reset, les TGT émis avant l'opération deviennent invalides et doivent être renouvelés. L'impact est généralement transparent (les systèmes renouvellent automatiquement) mais peut causer des dysfonctionnements sur les systèmes legacy ou mal configurés. Le reset doit être planifié dans la fenêtre d'éradication avec une surveillance active des dysfonctionnements.
 
-La procédure complète est au chapitre 49.
+Reste à savoir **quand** le faire. Après avoir retiré les accès de l'attaquant à l'annuaire, sinon il relit le nouveau secret aussi facilement que l'ancien. Et sur un contrôleur sain : quand le cœur de l'annuaire est compromis, l'ANSSI recommande de **réinstaller tous les contrôleurs de domaine**[^c27-t0]. Changer le krbtgt ne remplace pas cette étape, il la complète. La procédure complète est au chapitre 49.
 
 ## 27.4 Fil rouge — BLACKTIDE : le jour J
 

@@ -9,6 +9,10 @@ up:
 
 *Les gestes, dans l'ordre, avec les commandes. À lire au calme, à essayer sur une machine de test, à imprimer pour le jour où.*
 
+Les huit premières parties expliquent pourquoi et comment une réponse à incident se conduit. Celle-ci descend au niveau du clavier et du téléphone. Elle commence par le déroulé des premières heures, continue avec les gestes communs à tous les incidents (ouvrir le dossier, collecter, analyser, confiner), puis propose une procédure complète pour chacun des cas les plus fréquents. Elle se termine par les écrits à produire et par un exercice corrigé.
+
+On peut la lire d'un trait pour se faire une idée, mais elle est surtout faite pour être reprise chapitre par chapitre, avec une machine de test à côté.
+
 > **Avant d'utiliser cette partie**
 >
 > - Les commandes suivent la documentation officielle de chaque outil. Les versions changent : vérifier l'aide de la version installée.

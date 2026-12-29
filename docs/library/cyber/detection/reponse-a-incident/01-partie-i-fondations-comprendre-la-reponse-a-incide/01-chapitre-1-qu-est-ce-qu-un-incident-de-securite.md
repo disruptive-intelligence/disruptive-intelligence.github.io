@@ -11,7 +11,21 @@ up:
 
 ## 1.1 Définition opérationnelle : événement, alerte, incident, crise
 
-Quatre niveaux, du bruit de fond à la crise. Les confondre fait réveiller trop de monde, ou personne.
+La chaîne conceptuelle qui va du bruit ambiant du système d'information jusqu'à la crise majeure comprend quatre niveaux distincts, et la confusion entre ces niveaux est une source récurrente de dysfonctionnement dans les organisations.
+
+Un **événement** est un fait observable dans le système d'information : une connexion réseau, une authentification, une modification de fichier, un scan de port, un redémarrage de service. Les systèmes d'information modernes génèrent des milliards d'événements par jour. La quasi-totalité sont normaux et attendus.
+
+Une **alerte** est un événement signalé par un système de détection (EDR, SIEM, IDS, antivirus, règle de corrélation) comme potentiellement anormal ou malveillant. Le taux de faux positifs des systèmes de détection varie considérablement (de 10 % dans les environnements bien calibrés à plus de 90 % dans les environnements mal configurés), ce qui signifie que la majorité des alertes ne correspondent pas à des incidents réels. Le travail du SOC est précisément de trier ces alertes pour identifier celles qui nécessitent une investigation.
+
+Un **incident** est une alerte confirmée qui compromet effectivement la confidentialité, l'intégrité, ou la disponibilité d'un actif du système d'information. La confirmation transforme la suspicion en certitude : un comportement malveillant est effectivement en cours ou a eu lieu. L'incident déclenche des processus spécifiques (investigation, confinement, notification) et mobilise des acteurs qui ne sont pas impliqués dans le traitement des alertes courantes.
+
+Il ne faut pas pour autant attendre une certitude absolue. Un incident très probable sur un serveur critique se traite comme un incident : on isole, on collecte, on prévient, puis on requalifie vers le haut ou vers le bas quand les faits arrivent. Une fausse alerte traitée sérieusement coûte quelques heures. Un vrai incident laissé en « à confirmer » tout un week-end peut coûter l'annuaire.
+
+Une **crise cyber** est un incident dont l'impact dépasse la capacité de réponse normale de l'organisation et nécessite l'activation d'une gouvernance exécutive. La crise se caractérise par l'ampleur de l'impact (technique, business, réputationnel, réglementaire), l'incertitude sur l'évolution, la pression temporelle intense, et la nécessité de décisions stratégiques qui dépassent le périmètre de l'équipe technique. La distinction entre incident et crise est traitée en profondeur au Ch.3.
+
+Ces distinctions ne sont pas sémantiques. Elles déterminent le niveau de mobilisation (qui est réveillé à 2h du matin), les processus activés (IRP, cellule de crise, communication), les obligations réglementaires (notification ANSSI, CNIL), et les interlocuteurs impliqués (la direction générale n'est pas mobilisée pour chaque alerte — elle l'est pour une crise).
+
+Le tableau suivant résume ces quatre niveaux, pour le moment où il faut trancher vite :
 
 | Niveau | Définition | Exemple | Qui agit |
 |---|---|---|---|
@@ -20,50 +34,33 @@ Quatre niveaux, du bruit de fond à la crise. Les confondre fait réveiller trop
 | **Incident** | Atteinte confirmée, ou très probable, à la confidentialité, l'intégrité ou la disponibilité | Compte utilisé par un tiers | Équipe de réponse |
 | **Crise** | Incident qui dépasse la capacité de réponse normale | Production arrêtée, données publiées | Direction et équipe de réponse |
 
-Ce que le niveau déclenche :
-
-- **la mobilisation** : qui est appelé à 2 h du matin ;
-- **les processus** : plan de réponse, cellule de crise, communication ;
-- **les délais légaux** : ANSSI, CNIL, assurance (chapitre 9) ;
-- **les interlocuteurs** : la direction n'est pas appelée pour une alerte.
-
-**Ne pas attendre la certitude.** Un incident très probable sur un serveur critique se traite comme un incident. On requalifie ensuite, vers le haut ou vers le bas.
-
-> **Piège fréquent :** confondre gravité technique et gravité métier. Un malware sophistiqué sur un poste isolé sans donnée sensible reste mineur. Un simple phishing sur la messagerie du directeur financier peut coûter des millions. Il faut noter les deux.
+> **Piège fréquent :** Confondre la gravité technique et la gravité business. Un malware sur un poste isolé sans données sensibles est un incident technique mineur même si le malware est sophistiqué. Un phishing qui compromet le compte email du directeur financier est un incident business potentiellement majeur même si la technique est triviale. La classification doit intégrer les deux dimensions.
 
 ## 1.2 Taxonomie des incidents
 
-Classer sert à trois choses : ouvrir le bon playbook, parler le même langage, comparer les incidents dans le temps.
+Une taxonomie partagée est indispensable pour trois raisons : elle accélère le triage (chaque catégorie active un playbook spécifique — voir Ch.7), elle normalise la communication (tous les acteurs parlent le même langage), et elle structure le reporting (les métriques et les tendances ne sont comparables que si les incidents sont classés de manière cohérente).
 
-| Axe | Valeurs courantes |
-|---|---|
-| **Vecteur d'entrée** | Phishing (e-mail, SMS, voix) · vulnérabilité exploitée · identifiants volés ou réutilisés · chaîne d'approvisionnement · tiers de confiance (VPN de prestataire) · personne interne · accès physique |
-| **Objectif** | Extorsion · espionnage · sabotage · fraude au virement · hacktivisme · minage de cryptomonnaie |
-| **Impact** | Confidentialité · disponibilité · intégrité · réputation · réglementaire · financier |
-| **Gravité** | P4 (mineur) à P1 (critique), critères en Annexe G |
+La classification par **vecteur d'attaque** identifie comment l'attaquant a pénétré le système : phishing (email, SMS, voix), exploitation de vulnérabilité (0-day, N-day non patchée), compromission supply chain (mise à jour logicielle piégée, prestataire compromis), credential stuffing ou brute force, insider (employé ou ex-employé malveillant), accès physique, ou compromission de tiers de confiance (VPN prestataire, accès partenaire).
 
-Où regarder en premier ? Dans les enquêtes de Mandiant menées en 2025, les entrées les plus fréquentes étaient[^c1-mt] :
-
-- l'**exploitation de vulnérabilités** (32 %) ;
-- l'**hameçonnage vocal** (11 %) ;
-- une **compromission antérieure**, souvent un accès revendu (10 %, et 30 % des cas de rançongiciel) ;
-- l'e-mail de phishing ne pesait plus que 6 %.
+Ces vecteurs n'ont pas tous le même poids, et leur classement change d'une année à l'autre. Dans les enquêtes menées par Mandiant en 2025, l'exploitation de vulnérabilités arrivait en tête avec 32 % des cas, devant l'hameçonnage vocal (11 %) et la compromission antérieure (10 %), c'est-à-dire un accès déjà ouvert par quelqu'un d'autre puis revendu. Cette dernière porte montait à 30 % dans les cas de rançongiciel. L'e-mail d'hameçonnage, longtemps premier, ne pesait plus que 6 %[^c1-mt]. L'équipe qui commence par chercher « le mail piégé » risque donc de passer à côté de l'équipement VPN non corrigé ou de l'appel au support informatique.
 
 ![Barres horizontales : vulnérabilité exploitée 32 %, hameçonnage vocal 11 %, compromission antérieure 10 %, hameçonnage par e-mail 6 %](../../../../assets/reponse-a-incident-vecteurs-entree-2025.webp)
 
 *L'exploitation d'une faille arrive loin devant. Graphique réalisé pour ce cours, données : [Mandiant, M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026).*
 
+La classification par **objectif** identifie ce que l'attaquant cherche à accomplir : ransomware et extorsion (chiffrement + menace de publication), espionnage et exfiltration (vol de propriété intellectuelle, renseignement), sabotage et destruction (wiper, manipulation de systèmes OT), fraude financière (BEC, détournement de virements), hacktivisme (défacement, DDoS idéologique), ou cryptomining (utilisation des ressources de calcul).
+
+La classification par **impact** identifie les conséquences : atteinte à la confidentialité (données exposées), atteinte à la disponibilité (systèmes hors service), atteinte à l'intégrité (données modifiées), impact réputationnel (perte de confiance des clients, médiatisation), impact réglementaire (notification obligatoire, sanctions), et impact financier (perte d'exploitation, rançon, frais de remédiation).
+
+La classification par **gravité** va de P4 (incident mineur — malware isolé, phishing sans compromission) à P1 (incident critique — compromission de l'AD, ransomware à grande échelle, exfiltration massive) avec des critères objectifs pour chaque niveau. Le détail de la grille de gravité est en Annexe G.
+
 ## 1.3 L'incident comme révélateur systémique
 
-Un incident est le symptôme de plusieurs défenses qui ont cédé. L'équipe a deux objectifs : résoudre celui-ci, empêcher le suivant.
+Un incident de sécurité n'est jamais un événement isolé. Il est le symptôme visible d'une ou plusieurs défaillances systémiques dans les couches de défense de l'organisation. L'investigation IR ne vise pas seulement à résoudre l'incident présent — elle vise à comprendre pourquoi les défenses ont échoué et à corriger les causes racines.
 
-| Pourquoi… | Parce que… |
-|---|---|
-| le phishing a-t-il fonctionné ? | Pas de MFA chez le sous-traitant, pièce jointe non filtrée |
-| l'attaquant est-il resté cinq semaines ? | Alertes classées en faux positifs, comptes de service peu surveillés |
-| les sauvegardes ont-elles été chiffrées ? | Même réseau, mêmes identifiants que la production |
+Pourquoi le phishing a-t-il fonctionné ? Parce que le sous-traitant n'avait pas de MFA, parce que l'utilisateur n'était pas formé, parce que le filtre anti-phishing n'a pas détecté la pièce jointe. Pourquoi l'attaquant a-t-il pu progresser pendant 5 semaines ? Parce que l'infostealer a échappé à l'antivirus, parce que les alertes de l'EDR ont été classées en faux positifs, parce que la surveillance des comptes de service était insuffisante. Pourquoi le ransomware a-t-il pu chiffrer les sauvegardes ? Parce qu'elles étaient sur le même réseau, accessibles avec les mêmes credentials.
 
-Chaque « pourquoi » mène à une faille que l'on peut corriger. La méthode est au chapitre 38.
+Chaque « pourquoi » révèle une faille corrigeable. C'est cette logique de Root Cause Analysis qui transforme un incident douloureux en opportunité d'amélioration structurelle. L'IR n'est pas du « pompierisme » — c'est de l'investigation structurée avec un double objectif : résoudre l'incident actuel ET empêcher le suivant.
 
 ## 1.4 Fil rouge — BLACKTIDE : l'alerte initiale
 

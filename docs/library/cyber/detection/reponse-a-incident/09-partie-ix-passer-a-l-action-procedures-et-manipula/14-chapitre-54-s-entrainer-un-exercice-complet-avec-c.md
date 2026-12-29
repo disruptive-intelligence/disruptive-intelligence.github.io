@@ -11,13 +11,15 @@ up:
 
 *Durée : 2 heures. Participants : 4 à 10. Matériel : ce chapitre, un minuteur, une main courante vierge. Une personne anime et ne donne que les informations demandées.*
 
+L'exercice sur table ne demande aucun matériel et révèle plus de choses qu'un audit. On y découvre que personne ne sait qui peut couper Internet, ou que le numéro du prestataire est dans un fichier devenu illisible. L'animateur ne corrige pas en direct : il laisse les décisions se prendre, même mauvaises, et garde le corrigé pour la fin.
+
 ## 54.1 Le décor
 
 Une collectivité de 600 agents : 40 serveurs virtuels, un domaine Active Directory, Microsoft 365, un pare-feu qui sert aussi de VPN. EDR sur les postes, **pas sur tous les serveurs**. Sauvegarde quotidienne sur un NAS **dans le domaine**, et une copie sur disque externe chaque vendredi. Une équipe informatique de cinq personnes. Un contrat avec un prestataire.
 
 ## 54.2 Les événements
 
-Lire un événement, laisser dix minutes, noter les décisions.
+Les événements s'enchaînent sur une seule journée. On en lit un, on laisse dix minutes, on note les décisions et la personne qui les prend, puis on passe au suivant. Celui ou celle qui anime peut ajouter une pression réaliste : un téléphone qui sonne, une personne indisponible, un élu dans le couloir.
 
 | N° | Heure | Information donnée |
 |---|---|---|
@@ -34,6 +36,8 @@ Lire un événement, laisser dix minutes, noter les décisions.
 
 ## 54.3 Corrigé
 
+Il n'existe pas une seule bonne réponse, mais certaines décisions sont attendues, et certaines erreurs reviennent à chaque séance :
+
 | N° | Décisions attendues | Erreur classique |
 |---|---|---|
 | **1** | Rançongiciel en cours : couper Internet et VPN, sauvegardes hors d'atteinte, main courante, appels | Chercher d'abord « d'où ça vient » |
@@ -47,9 +51,13 @@ Lire un événement, laisser dix minutes, noter les décisions.
 | **9** | Porte-parole unique, phrase courte et vraie | « Aucune donnée n'a fuité » |
 | **10** | Refuser ce soir : annuaire pris. Proposer trois options, tester la copie, reconstruire le cœur d'abord | Restaurer dans un domaine contrôlé par l'attaquant |
 
+Les événements 3, 6 et 10 sont trois versions du même piège : un geste qui paraît utile, demandé par quelqu'un de bonne volonté, et qui détruit la dernière chance de comprendre ou de restaurer. Savoir **refuser**, en proposant autre chose, est la compétence que cet exercice travaille le plus.
+
 **Les délais à avoir écrits dans la main courante :** connaissance de l'atteinte à 6 h 50, donc plainte avant dimanche 6 h 50 ; connaissance du vol de données personnelles à 11 h 00 au plus tard, et même dès 6 h 50 si l'on retient la perte de **disponibilité**. Le plus prudent est de compter depuis 6 h 50.
 
 ## 54.4 Débriefer en quinze minutes
+
+Le débriefing se fait à chaud, avant que chacun reparte. On ne note pas les personnes. On cherche ce qui a manqué à l'organisation pour que la bonne décision soit facile à prendre :
 
 - [ ] En combien de minutes Internet a-t-il été coupé, et par qui ?
 - [ ] Qui avait le droit de le décider ?
@@ -58,14 +66,18 @@ Lire un événement, laisser dix minutes, noter les décisions.
 - [ ] Quelles informations manquaient ?
 - [ ] **Trois** corrections, avec un nom et une date.
 
+Trois corrections suffisent. Une liste de vingt ne sera pas ouverte avant l'exercice suivant, où l'on redécouvrira les mêmes manques.
+
 ## 54.5 Trois défis pour l'équipe technique
 
-À faire sur des machines de test :
+L'exercice sur table entraîne à décider. L'équipe technique a aussi besoin d'entraîner ses gestes, sur des machines de test :
 
 1. **Collecter** : un triage complet d'un poste en moins de 30 minutes, empreintes comprises.
 2. **Lire** : télécharger des journaux d'entraînement, par exemple ceux du projet [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES), lancer Hayabusa et raconter l'attaque en cinq lignes.
 3. **Restaurer** : remettre en service un serveur sur un réseau isolé, chronomètre en main.
 
 Le troisième surprend le plus souvent. La durée mesurée devient celle qu'on annonce à la direction.
+
+La durée et les difficultés rencontrées se notent à chaque essai. C'est la seule façon de savoir, l'année suivante, si l'équipe a progressé.
 
 ---

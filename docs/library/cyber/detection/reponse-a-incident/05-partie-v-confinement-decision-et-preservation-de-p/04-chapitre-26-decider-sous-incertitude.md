@@ -11,25 +11,34 @@ up:
 
 ## 26.1 La réalité de la prise de décision en IR
 
-Personne n'a jamais toutes les informations. La méthode en quatre lignes :
+L'IR n'est pas seulement collecter, analyser, contenir. C'est **décider** — et décider avec des informations incomplètes, des contraintes métiers contradictoires, des coûts immédiats, des conséquences juridiques potentielles, et un stress intense.
+
+À aucun moment de l'incident l'équipe IR ne dispose de « toutes les informations ». Le scoping est toujours approximatif. L'étendue de la compromission est toujours sous-estimée dans les premières heures. Le volume de données exfiltrées n'est jamais connu avec précision tant que l'investigation n'est pas terminée — et l'investigation prend des jours.
+
+La discipline de décision consiste à expliciter ce qu'on sait, ce qu'on ne sait pas, et ce qu'on suppose, puis à décider en connaissance de cause de cette incertitude — pas à attendre la certitude qui ne viendra pas.
+
+La question qui débloque le plus souvent une réunion n'est pas « sommes-nous sûrs ? » mais « **que se passe-t-il si nous attendons ?** ». Si attendre deux heures apporte une information décisive et ne coûte rien, on attend. Si attendre coûte plus cher que se tromper, on décide maintenant. Quatre lignes au tableau suffisent à poser le problème :
 
 1. ce qu'on **sait** ;
 2. ce qu'on **suppose**, avec un niveau de confiance ;
 3. ce qu'on **ignore**, et quand on le saura ;
 4. ce qui se passe **si l'on attend**.
 
-Si attendre coûte plus cher que se tromper, décider maintenant.
-
 ## 26.2 Arbitrage sécurité vs production
 
-Les deux camps ont raison. La direction tranche, à partir d'options comparables. Pour chacune :
+La sécurité veut isoler le réseau (pour contenir). La production veut maintenir le réseau (pour ne pas arrêter les usines). Les deux ont raison dans leur logique. L'arbitrage est une décision de direction, pas une décision technique — mais la direction a besoin de données claires pour décider.
 
-- le risque de sécurité accepté ;
-- le coût pour l'activité ;
-- ce qui se passe si elle échoue ;
-- la possibilité de revenir en arrière.
+L'IR lead doit formuler des **options** (pas une recommandation unique), avec pour chaque option : l'impact sécurité (quel risque accepte-t-on ?), l'impact business (quel coût subit-on ?), les conséquences (que se passe-t-il si l'option se révèle insuffisante ?), et la réversibilité (peut-on revenir en arrière ?).
+
+Présenter des options ne veut pas dire se cacher derrière elles. La personne qui pilote donne aussi sa préférence et la raison de cette préférence ; elle précise simplement que la décision ne lui appartient pas.
 
 ## 26.3 Erreurs réversibles vs irréversibles
+
+Un principe directeur en situation d'incertitude : **privilégier les actions réversibles**. Isoler un serveur via EDR est réversible (on peut lever l'isolation en un clic). Éteindre un serveur sans collecte mémoire est irréversible (la RAM est perdue pour toujours). Restaurer un système depuis une sauvegarde est irréversible (les artefacts forensic sont écrasés). Communiquer publiquement est irréversible (on ne peut pas « dé-communiquer »). Payer une rançon est irréversible (l'argent est parti).
+
+D'autres gestes trompent par leur apparence anodine. Désactiver un compte est réversible, mais le **supprimer** ne l'est pas : son identifiant unique disparaît, et avec lui ses droits et une partie de l'enquête. Suspendre une tâche planifiée malveillante permet de l'étudier ; l'effacer fait perdre son contenu et sa date de création.
+
+Quand deux options offrent un niveau de sécurité comparable, choisir la plus réversible.
 
 | Réversible | Difficile ou impossible à défaire |
 |---|---|
@@ -39,11 +48,11 @@ Les deux camps ont raison. La direction tranche, à partir d'options comparables
 | Suspendre une tâche planifiée | Publier un communiqué |
 | Dire « nous vérifions » | Payer une rançon |
 
-À sécurité comparable, choisir **le geste réversible**.
-
 ## 26.4 Documentation des décisions
 
-Une décision tient en cinq lignes dans la main courante :
+Chaque décision significative est documentée dans le journal d'incident : qui a décidé, quand, sur la base de quelles informations (y compris les incertitudes), quelles alternatives ont été considérées, et pourquoi cette option a été retenue. Cette documentation protège les décideurs (ils ont agi raisonnablement avec les informations disponibles), alimente le retex (quelles informations manquaient pour mieux décider ?), et sert de preuve de bonne foi en cas de contentieux.
+
+Le format importe peu tant qu'il est rapide à remplir, sinon personne ne le fera à trois heures du matin. Cinq lignes suffisent :
 
 ```text
 DÉCISION n° 04      14/03 00:30 UTC
@@ -55,11 +64,13 @@ Révision    : à 06:00 UTC, ou si une machine d'un autre site est touchée
 ```
 
 
-Elle protège les personnes, nourrit le RETEX et prouve la bonne foi.
+La ligne « Révision » est la plus utile : elle transforme une décision prise dans le doute en décision provisoire, avec une date et une condition pour la revoir.
 
 ## 26.5 Comment formuler des options à la direction
 
-Une page, trois options, une recommandation :
+La direction ne veut pas un briefing technique de 30 minutes. Elle veut 3 options, chacune sur une ligne, avec : ce qu'on fait, ce que ça coûte en arrêt de production, ce que ça risque en termes de sécurité, et le délai de reprise estimé. Un tableau situation/options/risques/recommandation sur une page, avec un niveau de confiance explicite, est le format le plus efficace.
+
+Voici les trois options présentées à la direction d'Arvantis :
 
 | Option | Arrêt | Risque restant | Retour à la normale |
 |---|---|---|---|
@@ -67,17 +78,13 @@ Une page, trois options, une recommandation :
 | **B — Reprise contrôlée**, après éviction | 5 à 12 jours | Modéré, surveillance renforcée | Progressif, par priorité |
 | **C — Reconstruction complète** | 4 à 8 semaines | Faible | Long |
 
-Ce sont les trois options présentées à la direction d'Arvantis. Elles rejoignent les trois scénarios de l'ANSSI[^c26-strat] :
-
-1. **restaurer au plus vite des services vitaux** : peu coûteux au départ, risque de rechute élevé ;
-2. **reprendre le contrôle du système d'information** : retour rapide à l'état antérieur, sécurisation étalée ensuite ;
-3. **saisir l'opportunité pour préparer une maîtrise durable** : plus cher au départ, plus solide.
+Elles rejoignent les trois scénarios que l'ANSSI propose dans son guide destiné aux décideurs[^c26-strat]. Le premier consiste à **restaurer au plus vite des services vitaux** : il coûte peu au départ, mais le risque de rechute est élevé. Le deuxième vise à **reprendre le contrôle du système d'information**, avec un retour rapide à l'état antérieur et une sécurisation étalée ensuite. Le troisième **saisit l'opportunité pour préparer une maîtrise durable** : il est plus cher au départ, et plus solide.
 
 ![Trois courbes de coût dans le temps : pics répétés et croissants, pics décroissants, un seul pic puis un niveau stable](../../../../assets/reponse-a-incident-couts-trois-scenarios.webp)
 
 *Allure du coût dans le temps, à titre illustratif. Redémarrer au plus vite coûte peu, puis revient plusieurs fois. Courbes : [ANSSI, Les clés de décision](https://messervices.cyber.gouv.fr/documents-guides/20231218_Volet_strat%C3%A9gique_cyberattaquesetrem%C3%A9diation_v1g.pdf), [Licence ouverte 1.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), réunies en une image.*
 
-Toujours dire son **niveau de confiance**, et ce qui ferait changer d'avis.
+Il reste à dire son **niveau de confiance**, et ce qui ferait changer d'avis : « nous recommandons l'option B avec une confiance moyenne ; si nous découvrons que la sauvegarde du 6 mars est elle aussi contaminée, il faudra passer à l'option C ». Une direction accepte très bien l'incertitude quand elle est formulée ainsi. Elle pardonne beaucoup moins une certitude démentie.
 
 ## 26.6 Fil rouge — BLACKTIDE : les arbitrages du COMEX
 

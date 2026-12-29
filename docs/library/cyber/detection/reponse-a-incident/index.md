@@ -28,8 +28,6 @@ revision: library/revision/detection.md
 >
 > Le coût total de l'incident sera estimé à 8,5 M€. Le retex final (Ch.38) produira 15 recommandations structurées et un plan d'amélioration sur 18 mois.
 
----
-
 ## Sommaire
 
 - [Partie I — Fondations : comprendre la réponse à incident](01-partie-i-fondations-comprendre-la-reponse-a-incide/index.md)
@@ -70,7 +68,12 @@ revision: library/revision/detection.md
     - [Chapitre 30 — Reprise d'activité](06-partie-vi-eradication-reconstruction-et-reprise/04-chapitre-30-reprise-d-activite.md)
     - [Chapitre 31 — Durcissement post-incident](06-partie-vi-eradication-reconstruction-et-reprise/05-chapitre-31-durcissement-post-incident.md)
     - [Chapitre 32 — Extorsion, rançon et arbitrages stratégiques](06-partie-vi-eradication-reconstruction-et-reprise/06-chapitre-32-extorsion-rancon-et-arbitrages-strateg.md)
-- [Partie VII — Gestion de crise, communication et coordination](07-partie-vii-gestion-de-crise-communication-et-coord.md)
+- [Partie VII — Gestion de crise, communication et coordination](07-partie-vii-gestion-de-crise-communication-et-coord/index.md)
+    - [Chapitre 33 — Quand l'incident devient une crise](07-partie-vii-gestion-de-crise-communication-et-coord/01-chapitre-33-quand-l-incident-devient-une-crise.md)
+    - [Chapitre 34 — Cellule de crise cyber](07-partie-vii-gestion-de-crise-communication-et-coord/02-chapitre-34-cellule-de-crise-cyber.md)
+    - [Chapitre 35 — Communication de crise](07-partie-vii-gestion-de-crise-communication-et-coord/03-chapitre-35-communication-de-crise.md)
+    - [Chapitre 36 — Coordination avec les parties prenantes externes](07-partie-vii-gestion-de-crise-communication-et-coord/04-chapitre-36-coordination-avec-les-parties-prenante.md)
+    - [Chapitre 37 — Volet juridique, réglementaire et financier](07-partie-vii-gestion-de-crise-communication-et-coord/05-chapitre-37-volet-juridique-reglementaire-et-finan.md)
 - [Partie VIII — Post-incident, maturité et capitalisation](08-partie-viii-post-incident-maturite-et-capitalisati/index.md)
     - [Chapitre 38 — Clôture de l'incident et retour d'expérience (RETEX)](08-partie-viii-post-incident-maturite-et-capitalisati/01-chapitre-38-cloture-de-l-incident-et-retour-d-expe.md)
     - [Chapitre 39 — Métriques, maturité et programme IR durable](08-partie-viii-post-incident-maturite-et-capitalisati/02-chapitre-39-metriques-maturite-et-programme-ir-dur.md)

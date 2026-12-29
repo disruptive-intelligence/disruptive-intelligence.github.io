@@ -11,13 +11,15 @@ up:
 
 ## 17.1 Méthode de reconstruction
 
-1. Partir du fait le plus sûr (l'alerte).
-2. Chercher **ce qui l'a précédé** : quelle session, depuis quelle machine, avec quel compte ?
-3. Recommencer sur la machine précédente, jusqu'à l'entrée.
-4. Relire dans l'ordre chronologique et marquer les **trous**.
-5. Chercher ce qui comblerait chaque trou.
+La timeline d'attaque est le livrable central de l'investigation IR. Elle reconstitue la séquence complète des actions de l'attaquant, de la compromission initiale au déploiement final, en passant par chaque étape intermédiaire. La méthode est rétrospective : partir de ce qu'on sait (l'alerte qui a déclenché l'IR) et remonter dans le temps, événement par événement, jusqu'au patient zéro.
 
-Une ligne de chronologie utile :
+Pour chaque événement identifié, rechercher l'événement précédent : « PsExec a été exécuté sur DC01 à 22h17 — d'où venait la session ? depuis quel poste ? avec quel compte ? ce compte était-il compromis avant ? comment ? » Remonter de machine en machine, de compte en compte, jusqu'au point d'entrée initial.
+
+Puis reconstruire la séquence dans l'ordre chronologique, en identifiant les phases ATT&CK (voir 17.3).
+
+Les **trous** sont aussi importants que les événements. Entre une connexion VPN le lundi et un outil déposé le jeudi, il s'est forcément passé quelque chose : soit on ne l'a pas encore trouvé, soit la source qui l'aurait montré n'existe pas. Il faut l'écrire dans les deux cas, et chercher ce qui pourrait combler le vide.
+
+Une ligne de chronologie utile comporte toujours les mêmes informations, y compris sa source et sa solidité :
 
 | Heure (UTC) | Machine | Compte | Action | Source | Solidité |
 |---|---|---|---|---|---|
@@ -27,22 +29,21 @@ Une ligne de chronologie utile :
 
 ## 17.2 Corrélation multi-sources
 
-| Source | Elle dit | Elle ne dit pas |
-|---|---|---|
-| Journal Windows | PsExec a tourné ici | Qui était derrière le compte |
-| VPN | Ce compte est entré de cette adresse | Ce qu'il a fait ensuite |
-| Proxy | Des gigaoctets sont partis | Quel processus les a envoyés |
-| SRUM | Quel processus a envoyé des données | Vers où |
+Les logs d'une seule source ne racontent qu'une partie de l'histoire. L'Event Log Windows montre que PsExec a été exécuté, mais pas d'où venait la connexion. Le log VPN montre qu'un compte s'est connecté depuis l'extérieur, mais pas ce que l'utilisateur a fait ensuite. Le log proxy montre un flux vers AWS S3, mais pas quel processus l'a généré. La corrélation entre sources reconstitue la séquence complète.
 
-Outils : le SIEM pour les journaux centralisés, **Hayabusa** ou **Chainsaw** pour une pile de journaux Windows, **Plaso** pour fusionner tous les artefacts d'une machine, **Timesketch** pour travailler à plusieurs. Les commandes sont au chapitre 45.
+Le SRUM, présenté au chapitre 19, comble souvent le dernier manque : il dit quel processus a envoyé des données, mais pas vers où. Associé au proxy, qui dit vers où mais pas quel processus, il donne la réponse complète.
+
+Outils pour la construction de timeline : le SIEM (Splunk, ELK, Sentinel) pour la corrélation des logs centralisés, Plaso/log2timeline pour la construction d'une « Super Timeline » à partir des artefacts forensic d'un endpoint (fusion de la MFT, du Prefetch, des Event Logs, du registre en une seule timeline chronologique), et Timesketch pour la visualisation collaborative de la timeline résultante.
+
+Pour une simple pile de journaux Windows, **Hayabusa** et **Chainsaw** vont beaucoup plus vite que Plaso : ils passent des milliers d'événements au filtre de règles de détection et rendent une première chronologie en quelques minutes. Les commandes sont au chapitre 45.
 
 > **Piège fréquent :** les fuseaux. Un pare-feu en heure locale, un serveur en UTC et un export converti par le tableur donnent une chronologie fausse. Tout convertir en UTC et garder l'heure d'origine dans une colonne.
 
 ## 17.3 Mapping ATT&CK
 
-- Noter l'identifiant de technique **quand le fait est établi**, pas avant.
-- Il sert à nommer dans le rapport, à trouver la détection manquante, à partager avec d'autres équipes.
-- Un outil peut correspondre à plusieurs techniques. Décrire l'action, pas l'outil.
+Chaque étape du chemin d'attaque est cartographiée sur la matrice MITRE ATT&CK. Ce mapping remplit trois fonctions : il structure le rapport final (les TTP sont décrites dans un vocabulaire normalisé que les autres équipes de sécurité comprennent), il oriente la remédiation (pour chaque technique utilisée par l'attaquant, quelle détection ou quelle mesure préventive aurait pu la contrer ?), et il facilite le partage avec la communauté (IoC + TTP ATT&CK = renseignement actionnable pour les pairs).
+
+Deux précautions évitent les cartographies décoratives. On note l'identifiant d'une technique **quand le fait est établi**, pas quand on le soupçonne. Et l'on décrit l'action, pas l'outil : PsExec peut servir à exécuter une commande à distance, à transférer un fichier ou à obtenir les droits système, et ce ne sont pas les mêmes techniques.
 
 ## 17.4 Fil rouge — BLACKTIDE : la timeline complète
 

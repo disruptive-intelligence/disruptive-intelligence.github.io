@@ -11,7 +11,25 @@ up:
 
 ## 9.1 Obligations de notification
 
-**Le tableau à garder sous la main :**
+Le paysage réglementaire français impose plusieurs obligations de notification en cas d'incident cyber, avec des délais et des destinataires différents.
+
+**CNIL — Violations de données personnelles.** La notification se fait sous 72 heures après la « prise de connaissance » de la violation (article 33 du RGPD). La « prise de connaissance » n'est pas le moment de la détection de l'incident, mais celui où l'organisation acquiert une certitude raisonnable que des données personnelles sont compromises. La notification décrit la nature de la violation, les catégories de données concernées, le nombre de personnes touchées, les conséquences probables et les mesures prises. Si la violation présente un risque élevé pour les personnes (données de santé, données bancaires, données permettant l'usurpation d'identité), il faut également prévenir les personnes concernées (article 34 du RGPD).
+
+Trois malentendus reviennent sans cesse. Le premier est d'attendre d'avoir tout compris : une notification incomplète à 72 heures vaut mieux qu'une notification parfaite en retard, et la CNIL prévoit justement un envoi en deux temps[^c9-cnil]. Le deuxième est de croire qu'un chiffrement sans vol n'est pas concerné : la disponibilité des données est atteinte, c'est donc aussi une violation. Le troisième est d'oublier le registre interne : toute violation s'y inscrit, même celle que l'on décide de ne pas notifier, avec la raison de cette décision.
+
+**NIS 2 — Entités essentielles et importantes.** La directive est transposée en France par la loi du 23 décembre 2026, dite « loi Résilience », publiée au Journal officiel le lendemain[^c9-loi]. Son périmètre est considérablement plus large que celui de NIS 1 : environ 15 000 entités, contre quelques centaines auparavant, réparties en « entités essentielles » et « entités importantes » selon leur secteur et leur taille. Pour un incident important, son article 19 prévoit trois étapes :
+
+1. **24 heures** : notification initiale, avec l'origine malveillante ou un effet à l'étranger s'ils sont suspectés ;
+2. **72 heures** : notification intermédiaire, avec une première évaluation de la gravité, de l'impact et des indicateurs de compromission ;
+3. **un mois** après la précédente : rapport final, ou rapport d'avancement si l'incident n'est pas traité.
+
+Un incident est dit **important** s'il cause, ou peut causer, une perturbation grave du service, des pertes financières significatives, ou des dommages considérables à d'autres. Les amendes peuvent atteindre 10 M€ ou 2 % du chiffre d'affaires mondial pour une entité essentielle, 7 M€ ou 1,4 % pour une entité importante ; l'État et les collectivités en sont exclus. Des décrets doivent encore préciser certaines modalités : il faut suivre le site de l'ANSSI.
+
+**ANSSI — OIV.** Les opérateurs d'importance vitale doivent notifier l'ANSSI dans les délais prescrits par les arrêtés sectoriels, typiquement « sans délai » pour les incidents majeurs. La loi Résilience prévoit pour eux un nouveau régime, avec une notification sous 24 heures, mais ce volet n'entrera en vigueur que par décret, au plus tard un an après la promulgation. D'ici là, les règles sectorielles actuelles s'appliquent. Le CERT-FR peut déployer des équipes en appui.
+
+**Forces de l'ordre et assurance.** Le dépôt de plainte n'est pas une obligation réglementaire, mais il est nécessaire à l'enquête, et il conditionne l'indemnisation. Une victime assurée doit déposer plainte dans les **72 heures** après avoir eu connaissance de l'atteinte[^c9-lopmi]. Cette règle vaut pour tous les dommages assurés, pas seulement pour la rançon. Il n'est pas nécessaire d'avoir terminé l'investigation : la plainte se dépose dès que l'incident est confirmé, avec les éléments disponibles, et on la complète ensuite.
+
+D'autres régimes s'ajoutent selon le secteur, notamment la finance et la santé. Voici le tableau à garder sous la main :
 
 | Qui | À qui | Délai | Point de départ |
 |---|---|---|---|
@@ -25,57 +43,27 @@ up:
 | **Assuré cyber** | Plainte | 72 h | Connaissance de l'atteinte |
 | | Assureur | Selon le contrat, souvent 24 à 48 h | Connaissance |
 
-**NIS 2 en France.** La loi du 23 décembre 2026, dite « loi Résilience », a été publiée le 24 décembre[^c9-loi]. Son article 19 prévoit :
-
-1. **24 heures** : notification initiale, avec l'origine malveillante ou un effet à l'étranger s'ils sont suspectés ;
-2. **72 heures** : notification intermédiaire, avec une première évaluation de la gravité, de l'impact et des indicateurs de compromission ;
-3. **un mois** après la précédente : rapport final, ou rapport d'avancement si l'incident n'est pas traité.
-
-- Un incident est **important** s'il cause ou peut causer une perturbation grave du service, des pertes financières significatives, ou des dommages considérables à d'autres.
-- Amendes : jusqu'à 10 M€ ou 2 % du chiffre d'affaires mondial pour une entité essentielle, 7 M€ ou 1,4 % pour une entité importante. L'État et les collectivités en sont exclus.
-- Des décrets doivent encore préciser certaines modalités. Suivre le site de l'ANSSI.
-- Le volet sur les opérateurs d'importance vitale entrera en vigueur par décret, au plus tard un an après la promulgation. D'ici là, les règles sectorielles actuelles s'appliquent.
-
-**CNIL.**
-
-- La « prise de connaissance » correspond à une certitude **raisonnable** que des données personnelles sont touchées.
-- Une notification incomplète à 72 heures vaut mieux qu'une notification complète en retard : la CNIL prévoit un envoi en deux temps[^c9-cnil].
-- Un chiffrement sans vol est **aussi** une violation : la disponibilité est atteinte.
-- Toute violation s'inscrit dans le registre interne, même si elle n'est pas notifiée.
-
-**Forces de l'ordre.**
-
-- La plainte n'est pas obligatoire, mais elle est nécessaire à l'enquête.
-- Elle conditionne l'indemnisation : plainte dans les **72 heures** après avoir eu connaissance de l'atteinte[^c9-lopmi]. Cela vaut pour tous les dommages assurés, pas seulement la rançon.
-- L'enquête interne n'a pas besoin d'être terminée. On complète ensuite.
-
 > **Piège fréquent :** les délais de la CNIL, de l'ANSSI et de l'assureur ne partent pas du même moment. Noter dans la main courante **l'heure de chaque prise de connaissance**, et qui l'a constatée.
+
+La préparation de ces notifications en amont (templates pré-rédigés en Annexe C, contacts identifiés, processus documenté) accélère considérablement la réponse le jour J.
 
 ## 9.2 Cadre contractuel des prestataires et assurance cyber
 
-**Contrat de réponse à incident, à vérifier :**
+Le contrat avec le prestataire PRIS doit prévoir les SLA d'intervention (délai maximum entre l'appel et l'arrivée sur site ou la connexion à distance), le périmètre (quelles activités sont couvertes, et le prestataire est-il qualifié pour chacune ?), les conditions de remontée d'information (que communique le PRIS au commanditaire, quand, sous quelle forme), les clauses de confidentialité (le PRIS a accès aux données les plus sensibles de l'organisation), et la responsabilité en cas de perte de preuve.
 
-- [ ] délai de prise en charge à distance et sur site, week-end compris ;
-- [ ] activités couvertes et qualifications détenues ;
-- [ ] prix à la journée et nombre de jours réservés ;
-- [ ] confidentialité, lieu de stockage des preuves, durée de conservation ;
-- [ ] propriété des preuves et du rapport.
+Deux clauses sont rarement lues avant l'incident, et toujours regrettées après. La première concerne le week-end : un délai de prise en charge de quatre heures « en jours ouvrés » ne vaut rien un vendredi à 23 h. La seconde concerne la propriété et le lieu de stockage des preuves : à qui appartiennent les images de disques, où sont-elles conservées, et pendant combien de temps ? Le prix à la journée et le nombre de jours réservés méritent aussi d'être fixés à froid.
 
-**Contrat d'assurance, à vérifier :**
+L'assurance cyber est un élément de plus en plus important de la préparation IR. Les points clés à connaître avant l'incident : les conditions d'activation (notification dans les délais — souvent 24 à 48h, préservation des preuves, non-aggravation), la couverture (frais de réponse à incident, perte d'exploitation, frais juridiques, frais de notification, communication de crise — et éventuellement la rançon, sujet controversé et variable selon les polices), les exclusions (actes de guerre, faute intentionnelle, certaines exclusions spécifiques), les plafonds et franchises, et la liste de prestataires agréés par l'assureur (vérifier la compatibilité avec le PRIS sous contrat).
 
-- [ ] numéro d'appel et délai de déclaration ;
-- [ ] prestataires imposés, compatibles ou non avec le vôtre ;
-- [ ] frais couverts : réponse, perte d'exploitation, juridique, notification ;
-- [ ] exclusions, plafond, franchise ;
-- [ ] mesures de sécurité déclarées à la souscription. Une MFA annoncée mais absente peut coûter l'indemnisation.
+Il faut y ajouter un point qui surprend beaucoup de dirigeants : les **mesures de sécurité déclarées à la souscription**. Le questionnaire demandait si la MFA était déployée sur tous les accès distants, et quelqu'un a répondu oui. Si l'enquête montre que l'attaquant est entré par le seul VPN qui n'en avait pas, l'indemnisation peut être discutée.
 
-**Contrats des sous-traitants :** obligation d'alerter, délai, MFA sur les accès distants, droit d'audit, remise des journaux.
+Enfin, les **contrats des sous-traitants** font partie de la préparation. Ils devraient prévoir l'obligation d'alerter et son délai, la MFA sur les accès distants, un droit d'audit et la remise des journaux en cas d'incident. Dans le fil rouge, c'est précisément par un sous-traitant que tout commence.
 
 ## 9.3 Conservation de preuve et recevabilité judiciaire
 
-Infractions les plus courantes : accès frauduleux (art. 323-1 du Code pénal), entrave au système (323-2), extraction ou modification de données (323-3), extorsion (312-1).
+Les preuves collectées pendant l'IR peuvent être utilisées dans une procédure pénale (plainte pour accès frauduleux aux systèmes — art. 323-1 du Code pénal, entrave au système — art. 323-2, extraction ou modification de données — art. 323-3, extorsion — art. 312-1) ou civile (action contre un prestataire défaillant, contentieux assurance). Elles gagnent à respecter la chaîne de custody : documentation de chaque acquisition, calcul et vérification des hash SHA256, stockage sécurisé et intégrité vérifiable. Le détail de la chaîne de custody est traité au Ch.25.
 
-Au pénal, la preuve est libre : un élément imparfait n'est pas écarté d'office, mais sa force dépend de la façon dont il a été recueilli. D'où l'intérêt de noter qui, quand, comment, et de calculer les empreintes. La méthode est au chapitre 25.
+En droit pénal français, la preuve est libre : un élément imparfait n'est pas écarté d'office. Sa force dépend en revanche de la façon dont il a été recueilli. Un disque dont on ne sait plus qui l'a copié, ni quand, ni si l'original a été modifié depuis, sera facilement contesté. D'où l'intérêt de noter systématiquement qui, quand, comment, même quand on est persuadé que l'affaire n'ira pas en justice.
 
 ## 9.4 Fil rouge — BLACKTIDE : les obligations d'Arvantis
 

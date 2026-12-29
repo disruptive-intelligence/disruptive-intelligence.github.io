@@ -9,7 +9,11 @@ up:
   - index.md
 ---
 
+Une bonne enquête mal racontée ne sert à personne. Pendant l'incident, on écrit pour que d'autres décident ; après, pour que l'on puisse vérifier et apprendre. Les modèles de ce chapitre sont à adapter **avant** d'en avoir besoin, et à faire relire par le juridique un jour où rien ne presse.
+
 ## 53.1 Le point de situation : un exemple réussi
+
+Le point de situation, ou SITREP, est lu par des personnes qui n'ont que deux minutes et qui n'ont pas suivi la nuit. Il ne raconte pas le travail accompli, il donne l'état de la situation à une heure précise :
 
 ```text
 SITREP n° 3 - BLACKTIDE - 14/03/2026 11:00 UTC          TLP:AMBER+STRICT
@@ -28,9 +32,13 @@ PROCHAIN     15:00 UTC
 ```
 
 
-Ce qui le rend utile : des heures, des noms, une demande avec une limite, et l'inconnu écrit noir sur blanc.
+Ce qui le rend utile tient à peu de choses : des heures, des noms, une demande avec une limite, et l'inconnu écrit noir sur blanc. La ligne « on ignore » demande un peu de courage la première fois. Elle est pourtant ce qui rend les autres lignes crédibles.
+
+La structure ne change jamais d'un point à l'autre. Le lecteur sait où regarder, et la comparaison entre le n° 2 et le n° 3 montre immédiatement ce qui a bougé.
 
 ## 53.2 Messages prêts à adapter
+
+Ces messages sont courts parce qu'ils seront lus sur un téléphone, par des gens inquiets. Ils donnent des faits, une consigne et un rendez-vous. Les passages entre crochets sont à remplir.
 
 **Aux salariés, premier message :**
 
@@ -60,7 +68,11 @@ Ce qui le rend utile : des heures, des noms, une demande avec une limite, et l'i
 > **Ce que nous avons fait :** [mesures]. La CNIL a été informée.
 > Une question : [numéro, horaires, e-mail du DPO].
 
+Avant l'envoi, une relecture pose deux questions. Tout ce qui est écrit est-il **vérifié** ? Et serait-on gêné de voir ce message publié tel quel dans la presse ? Il le sera peut-être.
+
 ## 53.3 Le rapport final
+
+Le rapport final a plusieurs lecteurs, qui ne liront pas les mêmes pages. La direction s'arrêtera au résumé, le DPO cherchera les données touchées, l'équipe technique ira droit aux preuves. On l'organise donc pour que chacun trouve sa partie sans lire le reste :
 
 | Partie | Pour qui | Longueur |
 |---|---|---|
@@ -72,7 +84,7 @@ Ce qui le rend utile : des heures, des noms, une demande avec une limite, et l'i
 | **Recommandations** : risque, action, responsable, date | Direction et technique | 1 à 2 pages |
 | **Annexes** : indicateurs, preuves, techniques ATT&CK | Technique | |
 
-Chaque affirmation porte son niveau de solidité :
+La partie « limites » est la première que l'on est tenté de supprimer. Elle évite pourtant qu'un avocat ou un assureur découvre lui-même, un an plus tard, ce que le rapport ne disait pas. Dans le même esprit, chaque affirmation porte son niveau de solidité :
 
 - **établi** : « le service a été installé à 21:52:02 UTC (événement 7045, preuve BT-011) » ;
 - **probable** : « l'entrée est **probablement** le VPN : première trace à 19:47, aucune trace antérieure » ;

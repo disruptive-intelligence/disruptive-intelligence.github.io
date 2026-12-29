@@ -11,6 +11,14 @@ up:
 
 ## 2.1 Ce qui distingue l'IR du SOC
 
+Le SOC (Security Operations Center) est un dispositif permanent de détection et de triage. Les analystes SOC N1 traitent les alertes en masse, filtrent les faux positifs, et escaladent les vrais positifs. Les analystes N2 investiguent les alertes escaladées et confirment ou infirment les incidents. Le SOC est un capteur permanent — il fonctionne 24/7, traite des centaines ou des milliers d'alertes par jour, et son objectif est de détecter et qualifier.
+
+L'IR (Incident Response) prend le relais quand l'alerte est confirmée comme incident. L'IR pilote l'investigation approfondie, coordonne les acteurs techniques et non techniques, prend les décisions de confinement et d'éradication, et conduit l'organisation jusqu'à la résolution complète et le retour d'expérience. L'IR est une capacité activée ponctuellement — elle se déclenche quand un incident est confirmé et se désactive quand l'incident est clos.
+
+La frontière entre SOC et IR n'est pas toujours nette dans les petites organisations (les mêmes personnes peuvent porter les deux casquettes), mais les fonctions sont distinctes : le SOC détecte, l'IR orchestre la réponse.
+
+Dans une petite structure, ce passage de l'un à l'autre se fait souvent sans que personne ne s'en aperçoive : l'administrateur qui regardait une alerte à 18 h se retrouve à 23 h en train de décider s'il faut couper un site. Il est utile de le dire à voix haute, « on passe en réponse à incident », parce que cette phrase change les règles : on ouvre une main courante, on désigne quelqu'un qui pilote, et on cesse de redémarrer les machines par réflexe. Le travail sur une alerte isolée, avant ce basculement, est traité dans [Traiter les alertes de sécurité au quotidien](../../traiter-les-alertes-de-securite-au-quotidien/index.md).
+
 | | SOC | Réponse à incident (IR) |
 |---|---|---|
 | **Rythme** | Permanent | Activée quand un incident est confirmé, fermée à la clôture |
@@ -18,33 +26,27 @@ up:
 | **Livrable** | Alerte qualifiée, ticket | Périmètre, chronologie, plan d'éviction, rapport |
 | **Décisions** | Isoler un poste, bloquer un compte | Couper un site, réinitialiser un annuaire |
 
-- Dans une petite structure, les mêmes personnes portent les deux casquettes. Il faut alors dire à voix haute : « on passe en réponse à incident ».
-- Le travail sur une alerte isolée est traité dans [Traiter les alertes de sécurité au quotidien](../../traiter-les-alertes-de-securite-au-quotidien/index.md).
-
 ## 2.2 Ce qui distingue l'IR du forensic
 
-- Le **forensic** cherche une reconstitution complète et démontrable, parfois devant un juge.
-- L'**IR** cherche une réponse suffisante pour décider : « ce serveur est-il compromis ? Je dois choisir de l'isoler dans 30 minutes. »
-- Les deux avancent en parallèle : l'IR guide les gestes immédiats, un analyste dédié ou un prestataire approfondit.
+Le forensic numérique (digital forensics) est une discipline d'analyse technique approfondie : acquisition d'images disque bit-à-bit, analyse de la mémoire vive, analyse d'artefacts système, reverse engineering de malware, reconstitution chronologique granulaire des actions sur un système. Le forensic produit des preuves — au sens technique et parfois judiciaire.
 
-Les artefacts et leur lecture sont détaillés dans [Investigation numérique (forensic)](../../../forensic/investigation-numerique-forensic/index.md).
+L'IR utilise le forensic comme un outil parmi d'autres. L'investigateur IR fait du forensic « good enough » — orienté décision, pas orienté preuve exhaustive. La question de l'IR n'est pas « quelle est l'empreinte exacte du malware dans le registre à la microseconde près ? » mais « ce serveur est-il compromis ? oui ou non — parce que je dois décider dans 30 minutes si je l'isole ». L'IR cherche la compréhension opérationnelle suffisante pour agir ; le forensic cherche la reconstitution exhaustive.
+
+En pratique, les deux sont souvent menés en parallèle : l'IR guide les actions immédiates (confinement, éradication), pendant qu'un forensicien dédié ou un prestataire PRIS produit les analyses approfondies et les preuves pour la plainte pénale. Le cours [Analyste SOC](../../analyste-soc/index.md) traite de la détection en détail ; [Investigation numérique (forensic)](../../../forensic/investigation-numerique-forensic/index.md) traite de l'analyse technique en profondeur. Ce cours traite de l'orchestration.
 
 ## 2.3 Ce qui distingue l'IR de la gestion de crise
 
-- La **gestion de crise** réunit direction, communication, juridique et métiers. Elle traite la stratégie, l'image, le droit et l'argent.
-- L'**IR** en est le volet technique.
-- Un analyste qui commente des événements Windows devant la direction perd du temps. Un dirigeant qui choisit seul les serveurs à couper prend un risque qu'il ne mesure pas.
-- L'articulation se fait par une seule personne, en général le RSSI (chapitre 3).
+La gestion de crise est un processus de gouvernance qui mobilise la direction générale, la communication, le juridique, et les métiers. Elle traite les aspects stratégiques, réputationnels, réglementaires et financiers de l'incident. L'IR est la composante technique de la gestion de crise.
+
+Les deux doivent fonctionner en parallèle et se nourrir mutuellement, mais ce ne sont pas les mêmes compétences, les mêmes temporalités, ni les mêmes interlocuteurs. L'analyste forensic qui explique la structure des Event IDs Windows au CEO perd son temps et celui du CEO. Le CEO qui intervient dans les décisions de confinement technique prend des risques qu'il ne mesure pas. L'articulation entre la cellule technique (IR) et la cellule de crise exécutive est un enjeu majeur traité au Ch.3 (seuils de bascule) et en Partie VII (gestion de crise).
+
+Dans la pratique, une seule personne porte cette articulation, en général le RSSI. Si trois techniciens et deux directeurs s'appellent directement, chacun repart avec une version différente des faits, et la cellule de crise finit par décider sur une information que l'équipe technique a déjà corrigée.
 
 ## 2.4 Le rôle d'orchestration de l'IR lead
 
-La personne qui pilote n'est pas la meilleure en analyse. Elle :
+L'IR lead n'est pas nécessairement le meilleur forensicien de l'équipe, ni le meilleur analyste réseau, ni le meilleur spécialiste AD. Il est celui qui maintient la vision d'ensemble de l'incident, coordonne les experts en leur assignant des questions précises, arbitre les priorités quand les ressources sont limitées (et elles le sont toujours), fait l'interface entre le monde technique et le monde décisionnel (traduire « le krbtgt est compromis » en « l'attaquant peut se faire passer pour n'importe qui dans le domaine — c'est un incident majeur »), et documente les décisions et leurs justifications.
 
-- garde la **vue d'ensemble** et la main courante à jour ;
-- confie à chaque analyste **une question précise** et une échéance ;
-- **arbitre** quand tout est urgent ;
-- **traduit** : « le compte krbtgt est compromis » devient « l'attaquant peut se faire passer pour n'importe qui dans le domaine » ;
-- **trace** les décisions et leurs raisons.
+C'est un chef d'orchestre, pas un soliste. Sa valeur ne réside pas dans sa capacité à analyser un dump mémoire (il a des analystes pour ça) mais dans sa capacité à poser les bonnes questions, à prioriser les efforts, et à maintenir la cohérence de la réponse quand 15 personnes travaillent en parallèle sur des aspects différents de l'incident.
 
 > **Bonne pratique :** la personne qui pilote ne touche pas au clavier. Dès qu'elle analyse un journal, plus personne ne pilote.
 
@@ -52,14 +54,13 @@ La personne qui pilote n'est pas la meilleure en analyse. Elle :
 
 temps court, forte incertitude, conséquences élevées
 
-| En temps normal | En incident |
-|---|---|
-| Des semaines d'étude | Des heures, parfois des minutes |
-| Tests en préproduction | Action directe en production |
-| Information complète | Information partielle et changeante |
-| Erreur rattrapable | Erreur parfois définitive |
+L'IR opère dans un régime de décision radicalement différent de la sécurité « temps de paix ». En temps de paix, une décision de sécurité (déployer un EDR, durcir l'AD, segmenter le réseau) peut être étudiée pendant des semaines, testée en environnement de pré-production, et déployée progressivement. En temps d'incident, les décisions doivent être prises en heures (parfois en minutes), avec des informations partielles et évolutives.
 
-Quatre fautes coûtent cher : isoler sans prévenir le métier, redémarrer avant d'avoir collecté, communiquer trop tôt, contenir trop tard. Le chapitre 26 donne une méthode pour décider malgré le doute.
+Les conséquences d'une mauvaise décision sont immédiates et parfois irréversibles. Isoler un serveur de production arrête la production. Redémarrer un serveur sans collecte forensic détruit la mémoire vive. Communiquer publiquement trop tôt peut être contredit par les faits. Ne pas contenir assez vite laisse l'attaquant progresser. Chaque décision est un arbitrage entre des risques concurrents, et cet arbitrage se fait sous pression, avec de la fatigue, et souvent au milieu de la nuit.
+
+Quatre fautes reviennent dans presque tous les retours d'expérience : isoler un système sans avoir prévenu le métier qui en dépend, redémarrer une machine avant d'avoir collecté sa mémoire, communiquer avant de savoir, et contenir trop tard parce qu'on voulait être sûr.
+
+Cette pression n'est pas un accident — c'est la nature même de l'IR. La capacité à décider sous incertitude, à accepter le risque résiduel de chaque décision, et à documenter le raisonnement qui a conduit à cette décision (pour le retex et pour la protection juridique des décideurs) est la compétence fondamentale de l'IR lead. Le Ch.26 est entièrement dédié à cette dimension.
 
 ## 2.6 Fil rouge — BLACKTIDE : l'organisation de la réponse
 
