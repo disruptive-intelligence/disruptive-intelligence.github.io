@@ -118,3 +118,5 @@ library/cyber/detection/reponse-a-incident/09-annexes/05-annexe-e-playbooks-type
 library/cyber/detection/reponse-a-incident/09-annexes/06-annexe-f-tableau-d-outils-de-reference-ir/index.html: library/cyber/detection/reponse-a-incident/10-annexes/06-annexe-f-tableau-d-outils-de-reference-ir.md
 library/cyber/detection/reponse-a-incident/09-annexes/07-annexe-g-grilles-d-evaluation-et-raci/index.html: library/cyber/detection/reponse-a-incident/10-annexes/07-annexe-g-grilles-d-evaluation-et-raci.md
 library/cyber/detection/reponse-a-incident/09-annexes/index.html: library/cyber/detection/reponse-a-incident/10-annexes/index.md
+# Analyste SOC : annexes décalées par la nouvelle partie IX (29 décembre 2026)
+library/cyber/detection/analyste-soc/09-annexes/index.html: library/cyber/detection/analyste-soc/10-annexes/index.md

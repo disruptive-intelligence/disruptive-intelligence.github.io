@@ -7,7 +7,7 @@ up:
   - ../index.md
 ---
 
-*Cette partie enseigne les méthodes d'investigation — comment l'analyste navigue dans les données pour comprendre ce qui s'est passé. La Partie IV (Use Cases) enseigne les grands schémas de menace et leur logique de détection/réponse. La Partie VIII applique le tout de bout en bout.*
+*Cette partie enseigne les méthodes d'investigation — comment l'analyste navigue dans les données pour comprendre ce qui s'est passé. La partie IV enseigne les grands schémas de menace et leur logique de détection et de réponse. La partie VIII applique le tout de bout en bout.*
 
 ---
 

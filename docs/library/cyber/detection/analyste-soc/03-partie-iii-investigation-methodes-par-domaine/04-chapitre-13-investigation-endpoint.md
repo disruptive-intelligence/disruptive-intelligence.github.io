@@ -9,49 +9,87 @@ up:
   - index.md
 ---
 
-*Le chapitre le plus dense de la partie — investigation complète sur un endpoint compromis, pas à pas, avec les requêtes réelles et les résultats.*
+*Le chapitre le plus dense de la partie — investigation complète sur un endpoint compromis, pas à pas, avec les requêtes et leurs résultats.*
 
 Le workflow d'investigation endpoint appliqué au fil rouge FALCONWATCH.
 
-**Étape 1 — Lecture de l'alerte EDR :** l'alerte CrowdStrike montre le process tree complet. Karim identifie la chaîne `WINWORD.EXE → cmd.exe → certutil.exe → rundll32.exe`. Chaque processus est examiné : PID, arguments de ligne de commande, hash, connexions réseau, fichiers créés.
+**Étape 1 — Lecture de l'alerte EDR :** l'alerte CrowdStrike montre le process tree complet. Karim identifie la chaîne `WINWORD.EXE → cmd.exe → certutil.exe → rundll32.exe`. Chaque processus est examiné : heure, compte, PID, ligne de commande, empreinte, connexions réseau, fichiers créés.
 
-**Étape 2 — Reconstitution du process tree complet dans le SIEM :** requête SPL sur les logs Sysmon Event 1 pour WKS-PROD-112 sur les dernières 24h :
+**Étape 2 — Reconstitution de l'arbre complet dans le SIEM.** L'EDR ne montre que ce qui a déclenché son alerte. Une requête sur les événements Sysmon 1 du poste, étendue aux trois derniers jours, donne le reste de l'histoire :
 
-```
-index=sysmon host="WKS-PROD-112" EventCode=1 
-| eval parent=ParentImage." (PID:".ParentProcessId.")"
-| eval child=Image." (PID:".ProcessId.")"
-| table _time parent child CommandLine User
-| sort _time
+```text
+index=sysmon host="WKS-PROD-112" EventCode=1 earliest=-72h
+| table _time ParentImage ParentProcessId Image ProcessId User CommandLine
+| sort 0 _time
 ```
 
-Le résultat montre la séquence complète avec les timestamps — et révèle un processus supplémentaire que l'alerte EDR n'avait pas mis en avant : après le rundll32, un `cmd.exe → whoami /all` puis un `cmd.exe → net group "Domain Admins" /domain` — reconnaissance post-exploitation.
 
-**Étape 3 — Analyse des connexions réseau du processus malveillant :** requête Sysmon Event 3 :
+Le résultat montre la séquence complète avec les heures, et révèle ce que l'alerte n'avait pas mis en avant : après `rundll32`, un `cmd.exe` lance `whoami /all`, puis `net group "Domain Admins" /domain`. Ce n'est plus un programme qui s'installe, c'est quelqu'un qui explore le réseau et cherche les comptes les plus puissants.
 
-```
-index=sysmon host="WKS-PROD-112" EventCode=3 
-  ProcessId=9284
-| table _time DestinationIp DestinationPort Protocol
-```
+Une précaution technique s'impose ici. Un numéro de processus est **réutilisé** par Windows : le PID 9284 d'aujourd'hui n'est pas forcément celui d'hier. Pour suivre un processus sans erreur sur plusieurs jours, mieux vaut le champ `ProcessGuid` de Sysmon, qui est unique.
 
-Résultat : connexion HTTPS vers `185.xx.xx.xx:443` toutes les 45 secondes — beaconing C2 confirmé.
+**Étape 3 — Analyse des connexions réseau du processus malveillant.** On interroge les événements Sysmon 3 :
 
-**Étape 4 — Scope assessment :** la compromission est-elle limitée à ce poste ? Requête EDR pour le hash de lib.dll sur tout le parc Norexia :
-
-```
-index=sysmon EventCode=7 SHA256="a7f3e2d8..." 
-| stats count by host
+```text
+index=sysmon host="WKS-PROD-112" EventCode=3 ProcessId=9284
+| table _time Image DestinationIp DestinationPort Protocol
+| sort 0 _time
 ```
 
-Résultat : 0 match sur les autres postes. Requête firewall pour les connexions vers le C2 :
 
-```
-index=firewall dest_ip="185.xx.xx.xx" 
-| stats count by src_ip
-| sort -count
+Résultat : une connexion HTTPS vers `185.xx.xx.xx` toutes les 45 secondes. Aucun humain ne travaille avec cette régularité ; c'est le battement d'un programme qui demande des ordres à son serveur.
+
+**Étape 4 — Recherche des fichiers et de la persistance.** Que laisse l'attaquant derrière lui, et comment compte-t-il revenir après un redémarrage ? Les événements 11 (fichiers créés) et 13 (registre) répondent en partie :
+
+```text
+index=sysmon host="WKS-PROD-112" (EventCode=11 OR EventCode=13) earliest=-72h
+| table _time EventCode Image TargetFilename TargetObject Details
 ```
 
-Résultat : 2 IP sources — `10.0.5.112` (WKS-PROD-112, connu) et `10.0.3.45` (WKS-IT-045, **nouveau** — mouvement latéral découvert).
+
+On ajoute les tâches planifiées (4698) et les services (7045) de la même période. Cette étape est tentante à sauter quand le reste paraît clair ; c'est pourtant elle qui évite de rendre à son utilisateur un poste encore piégé.
+
+**Étape 5 — Évaluation de l'étendue.** La compromission est-elle limitée à ce poste ? On cherche d'abord le même fichier ailleurs dans le parc :
+
+```text
+index=sysmon EventCode=7 Hashes="*a7f3e2d8*"
+| stats count min(_time) as premiere by host
+```
+
+
+Aucun résultat. Il serait facile de s'arrêter là et de conclure à un poste isolé. Karim pose la question autrement et cherche la même **destination** :
+
+```text
+index=firewall dest_ip="185.xx.xx.xx"
+| stats count min(_time) as premiere by src_ip
+| sort - count
+```
+
+
+Deux sources : WKS-PROD-112, déjà connu, et **WKS-IT-045**, le poste d'un administrateur. Le périmètre vient de doubler.
+
+**Leçon de l'étape 5.** L'empreinte ne donnait rien, l'adresse a tout changé. Toujours chercher l'étendue par **plusieurs** critères : empreinte, adresse, domaine, compte, technique.
+
+Le fichier peut avoir été recompilé pour chaque machine, le serveur de commande, lui, est resté le même. Un seul critère négatif ne prouve jamais que l'attaquant n'est pas ailleurs.
+
+Avant de conclure sur un poste, cinq questions doivent avoir une réponse, ou un « je ne sais pas » assumé :
+
+- [ ] Comment l'attaquant est-il entré ?
+- [ ] Qu'a-t-il exécuté, et avec quels droits ?
+- [ ] Comment reviendrait-il après un redémarrage ?
+- [ ] Quels identifiants étaient accessibles sur ce poste ?
+- [ ] Quelles autres machines sont liées ?
+
+**Remonter à la vraie origine.** L'arbre des processus ne monte pas toujours jusqu'au point de départ, parce que le premier maillon est parfois un composant normal de Windows. Le dernier parent visible donne alors la piste à suivre :
+
+| Dernier parent visible | Origine probable | Où chercher |
+|---|---|---|
+| `explorer.exe` | La personne a cliqué, ou collé une commande | Téléchargements, historique du navigateur, clé `RunMRU` |
+| `services.exe` | Un service, parfois lancé à distance | 7045, puis 4624 type 3 juste avant |
+| `svchost.exe` (Planificateur) | Une tâche planifiée | 4698, journal TaskScheduler |
+| `wmiprvse.exe` | Une commande WMI, souvent distante | 4624 type 3, journal WMI-Activity |
+| `outlook.exe`, `winword.exe` | Un message ou un document | Passerelle de messagerie, dossier temporaire |
+
+Pour les gestes sur le poste lui-même, voir [Traiter les alertes de sécurité au quotidien](../../traiter-les-alertes-de-securite-au-quotidien/index.md) et [Réponse à incident sous Windows (Windows Incident Response)](../../../../it/windows/reponse-a-incident-sous-windows-windows-incident-response/index.md).
 
 ---

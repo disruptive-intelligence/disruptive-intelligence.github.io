@@ -15,9 +15,16 @@ distinguer sévérité CVSS et gravité de l'incident
 
 Lorsqu'un incident trouve son origine dans l'exploitation d'une vulnérabilité identifiée par une CVE, l'analyste SOC ne doit pas confondre deux choses fondamentalement différentes : la **sévérité de la vulnérabilité** (mesurée par CVSS) et la **gravité de l'incident** (évaluée par les critères IR de l'organisation). Les deux se nourrissent mutuellement, mais elles ne répondent pas à la même question.
 
-La **gravité de l'incident** répond à : « à quel point l'incident est grave pour l'organisation ici et maintenant ? ». Elle est évaluée selon les critères IR propres : étendue de la compromission, privilèges obtenus par l'attaquant, propagation observée ou potentielle, exfiltration confirmée ou suspectée, impact métier (production arrêtée ? données critiques touchées ?), criticité des systèmes impactés, et obligations réglementaires (notification CNIL 72h, NIS2). C'est cette gravité qui détermine le niveau P1/P2/P3/P4 et déclenche les escalades.
+La **gravité de l'incident** répond à : « à quel point l'incident est grave pour l'organisation ici et maintenant ? ». Elle est évaluée selon les critères IR propres : étendue de la compromission, privilèges obtenus par l'attaquant, propagation observée ou potentielle, exfiltration confirmée ou suspectée, impact métier (production arrêtée ? données critiques touchées ?), criticité des systèmes impactés, et obligations réglementaires (notification à la CNIL sous 72 heures, NIS 2). C'est cette gravité qui détermine le niveau P1/P2/P3/P4 et déclenche les escalades.
 
 La **sévérité CVSS de la vulnérabilité** répond à : « à quel point cette vulnérabilité est sévère dans notre environnement ? ». C'est une information qui éclaire la qualification, mais qui ne la remplace pas.
+
+| | Sévérité de la vulnérabilité | Gravité de l'incident |
+|---|---|---|
+| **Question** | La faille est-elle grave ? | L'organisation est-elle gravement touchée, maintenant ? |
+| **Mesure** | CVSS | Grille P1 à P4 de l'organisation |
+| **Critères** | Vecteur, complexité, droits requis, impact technique | Étendue, privilèges obtenus, données, activité arrêtée, obligations légales (CNIL sous 72 heures, NIS 2) |
+| **Sert à** | Prioriser la correction | Mobiliser, escalader, communiquer |
 
 ## 12.2 Le problème du score CVSS Base brut
 
@@ -29,9 +36,18 @@ Le problème opérationnel est que beaucoup d'organisations traitent le score Ba
 
 CVSS v4.0 (FIRST, publié fin 2023, supporté par le NVD) apporte une structure de scoring en quatre groupes de métriques qui améliore significativement la contextualisation par rapport à v3.1 :
 
-Le groupe **Base** (la sévérité intrinsèque de la vulnérabilité — vecteur d'attaque, complexité, privilèges requis, interaction utilisateur, impacts CIA — ce qui existait déjà en v3.1). Le groupe **Threat** (remplace le « Temporal » de v3.1 — intègre l'état d'exploitation actif via Exploit Maturity : Unreported, PoC, Attacked — est-ce que cette vulnérabilité est exploitée in-the-wild ? si oui, la priorité monte). Le groupe **Environmental** (existait en v3.1 mais est mieux structuré en v4 — les Modified Base Metrics permettent de refléter les contrôles compensatoires et l'exposition réelle : Modified Attack Vector si le service n'est pas exposé sur Internet, Modified Privileges Required si un contrôle d'accès compense, les exigences de sécurité CIA adaptées à la criticité métier de l'actif). Le groupe **Supplemental** (nouveau en v4 — Safety, Automatable, Recovery, Value Density, Provider Urgency — des métriques qui enrichissent la contextualisation sans modifier le score numérique, mais en informant la décision opérationnelle).
+Le groupe **Base** (la sévérité intrinsèque de la vulnérabilité — vecteur d'attaque, complexité, privilèges requis, interaction utilisateur, impacts CIA — ce qui existait déjà en v3.1). Le groupe **Threat** (remplace le « Temporal » de v3.1 — intègre l'état d'exploitation actif via Exploit Maturity : Unreported, PoC, Attacked — la vulnérabilité est-elle exploitée dans le monde réel ? Ce groupe ne peut que faire **baisser** le score, puisque la base suppose déjà le pire cas). Le groupe **Environmental** (existait en v3.1 mais est mieux structuré en v4 — les Modified Base Metrics permettent de refléter les contrôles compensatoires et l'exposition réelle : Modified Attack Vector si le service n'est pas exposé sur Internet, Modified Privileges Required si un contrôle d'accès compense, les exigences de sécurité CIA adaptées à la criticité métier de l'actif). Le groupe **Supplemental** (nouveau en v4 — Safety, Automatable, Recovery, Value Density, Provider Urgency — des métriques qui enrichissent la contextualisation sans modifier le score numérique, mais en informant la décision opérationnelle).
 
 CVSS v4 produit des scores différenciés selon le niveau de contextualisation appliqué : **CVSS-B** (Base seul — le score générique), **CVSS-BT** (Base + Threat — intègre l'état d'exploitation), **CVSS-BE** (Base + Environmental — intègre le contexte de l'organisation), **CVSS-BTE** (Base + Threat + Environmental — le score le plus contextualisé). Cette nomenclature force à expliciter quel niveau de contextualisation est appliqué — un progrès par rapport au v3.1 où la distinction était souvent floue.
+
+Le tableau résume ce que contient chaque groupe, et s'il change le chiffre :
+
+| Groupe | Contenu | Change le score ? |
+|---|---|---|
+| **Base** | Vecteur, complexité, droits, interaction, impacts | Oui |
+| **Threat** | Maturité de l'exploitation : non signalée, preuve de concept, attaquée | Oui, il ne peut que baisser |
+| **Environmental** | Exposition réelle, protections, importance de l'actif | Oui |
+| **Supplemental** | Sûreté, automatisable, reprise, urgence de l'éditeur | Non, information seulement |
 
 ## 12.4 Le workflow de rescoring contextuel
 
@@ -44,6 +60,8 @@ En pratique, quand un incident est déclenché par l'exploitation d'une CVE conn
 (3) **Appliquer les métriques Environmental** : le service vulnérable est-il exposé sur Internet ou uniquement en interne ? (Modified Attack Vector). Des contrôles compensatoires sont-ils en place — WAF, segmentation, MFA, EDR ? (Modified Privileges Required, Modified User Interaction). Les données derrière le service sont-elles critiques pour le métier ? (Security Requirements CIA : High/Medium/Low). → Le score passe de CVSS-BT à CVSS-BTE.
 
 (4) **Comparer les trois lectures** : le score externe (ce que dit l'éditeur), le score contextuel interne (ce que dit la réalité de l'environnement), et la gravité IR de l'incident (ce que dit l'impact opérationnel). Les trois sont documentés dans la fiche d'incident.
+
+Un détail surprend souvent : tant que l'on ne renseigne rien sur l'exploitation, CVSS v4 retient le pire cas. Le score de base est donc déjà pessimiste, et la plupart des ajustements le feront baisser. Baisser un score n'a rien d'une négligence, à condition que la raison soit **écrite** et qu'elle reste vraie. Un pare-feu applicatif contourné ou une segmentation ouverte « temporairement », et le score doit remonter.
 
 ## 12.5 Ce que le rescoring contextuel NE fait PAS
 
@@ -62,5 +80,7 @@ En résumé : trois informations distinctes, trois usages distincts, documentée
 | Score CVSS-B externe (éditeur/NVD) | La vulnérabilité est-elle sévère en général ? | Référence, communication, comparaison |
 | Score CVSS-BTE contextuel interne | La vulnérabilité est-elle sévère CHEZ NOUS ? | Priorisation patching, hunting, remédiation |
 | Gravité IR de l'incident (P1-P4) | L'incident est-il grave pour l'organisation ? | Escalade, mobilisation, SLA, communication de crise |
+
+Voir aussi [Vulnerability management & intelligence](../../../vulnerabilites/vulnerability-management-intelligence/index.md).
 
 ---
