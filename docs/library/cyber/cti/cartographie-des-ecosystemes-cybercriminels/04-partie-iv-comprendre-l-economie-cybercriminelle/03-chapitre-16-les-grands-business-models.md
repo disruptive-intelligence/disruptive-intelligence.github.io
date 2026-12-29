@@ -13,12 +13,9 @@ up:
 
 Le modèle le plus structurant de la cybercriminalité actuelle. L'opérateur développe le ransomware, maintient l'infrastructure (builder, panel C2, leak site, serveur de négociation, infrastructure de paiement crypto), recrute des affiliés, et capte une commission sur chaque rançon payée, 10 à 20 % chez les plateformes en vue. L'affilié compromet les cibles, déploie le ransomware, et gère la négociation (parfois via un service de négociation externalisé).
 
-- **Produit vendu :** accès à la plateforme (builder, panel, leak site, support).
-- **Clientèle :** affiliés de niveau technique variable.
-- **Technicité requise :** modérée pour les affiliés (l'outil est fourni), élevée pour l'opérateur.
-- **Monétisation :** commission sur les rançons payées.
-- **Dépendances critiques :** infrastructure centralisée (panel, leak site), réputation de la marque (un opérateur dont les affiliés sont insatisfaits perd ses affiliés).
-- **Points faibles :** l'opérateur est un point de défaillance unique, la marque est vulnérable à la disruption réputationnelle (Conti Leaks), les affiliés peuvent être retournés (coopération avec les forces de l'ordre).
+L'opérateur vend un **accès à une plateforme** (builder, panel, leak site, support) à des affiliés de niveau technique variable. La technicité requise est modérée pour ces derniers, puisque l'outil est fourni, et élevée pour l'opérateur, qui se rémunère par une commission sur les rançons payées.
+
+Le modèle a deux **dépendances critiques** : une infrastructure centralisée (panel, leak site) et la réputation de la marque, car un opérateur dont les affiliés sont insatisfaits les perd. Ses **points faibles** en découlent. L'opérateur est un point de défaillance unique, la marque est vulnérable à la disruption réputationnelle (Conti Leaks), et les affiliés peuvent être retournés par les forces de l'ordre.
 
 **La concurrence se joue sur les services.** Pour attirer les affiliés, les plateformes ajoutent des prestations : conseil juridique aux affiliés chez Qilin,[^qilin-juridique] analyse des données volées pour trouver le bon levier chez DragonForce,[^europol-rancon-2] marque blanche, appels aux salariés et aux clients de la victime.
 
@@ -43,13 +40,9 @@ Le marché des portes d'entrée. Les IAB vendent des accès compromis — creden
 
 **Gamme de prix.** Le prix courant est bas et baisse : 439 dollars en moyenne début 2026, contre 1 427 trois ans plus tôt.[^chainalysis-rancon-3] L'éventail reste très large : quelques centaines de dollars pour un compte simple d'une PME, quelques milliers pour un VPN d'entreprise avec privilèges, des dizaines de milliers pour un accès administrateur de domaine dans une grande organisation. Les prix varient selon le pays, le secteur, le niveau d'accès, et le chiffre d'affaires estimé de la victime (les IAB font leur propre due diligence sur les cibles).
 
+**Mode opératoire typique :** campagnes de phishing déployant des infostealers (Lumma, ACRStealer, StealC, Vidar — les quatre familles dominantes début 2026 selon AhnLab ASEC), exploitation de vulnérabilités exposées (VPN, pare-feux, RDP), ou achat de credentials sur les marchés de logs pour les enrichir en accès de niveau supérieur.
+
 **Ce qu'une annonce d'IAB apprend.** Elle ne nomme presque jamais la victime, mais donne le pays, le secteur, l'effectif, le chiffre d'affaires, le type d'accès et l'antivirus en place. Recoupés, ces champs ne laissent parfois qu'une poignée d'entreprises possibles. Si la vôtre colle, traiter l'annonce comme une alerte : renouveler les identifiants exposés, couper les sessions ouvertes, chercher l'accès. Une annonce marquée « vendue » n'est pas un soulagement, c'est l'urgence. L'essentiel du marché se passe toutefois en privé, hors de vue.
-
-**Mode opératoire typique :** :
-
-- campagnes de phishing déployant des infostealers (Lumma, ACRStealer, StealC, Vidar — les quatre familles dominantes début 2026 selon AhnLab ASEC) ;
-- exploitation de vulnérabilités exposées (VPN, pare-feux, RDP) ;
-- ou achat de credentials sur les marchés de logs pour les enrichir en accès de niveau supérieur.
 
 ## 16.3 Infostealers et log markets
 
@@ -75,12 +68,13 @@ Les « logs » — les résultats de l'exfiltration — sont vendus sur des marc
 
 L'écosystème cybercriminel comprend de nombreux autres modèles économiques.
 
-- Le **Phishing-as-a-Service (PhaaS)** loue des pages imitant des services légitimes et un tableau de bord. Les kits actuels se placent entre la victime et le vrai site (*adversary-in-the-middle*) et volent la session une fois le second facteur validé. Tycoon2FA a représenté jusqu'à 76 % des campagnes à faux CAPTCHA vues par Microsoft, avant de retomber à 12 % en juin 2026.[^mddr-2] En octobre 2026, une action judiciaire visait trois plateformes chinoises, à l'origine de plus de 750 millions de messages depuis janvier.[^phaas-chine] Le **DDoS-for-hire** (ou « booter/stresser ») offre des attaques par déni de service à la demande pour quelques dizaines de dollars.
-- Les **botnets en location** fournissent un réseau de machines compromises utilisable pour la distribution de malware, le spam, ou le DDoS.
-- La **fraude BEC** (Business Email Compromise) repose sur l'ingénierie sociale pure : compromission d'un compte email d'entreprise (ou usurpation d'identité), puis envoi de faux ordres de virement.
-- Le **SIM swapping** permet de prendre le contrôle du numéro de téléphone d'une victime pour recevoir ses codes par SMS.
-- Les **fermes de cartes SIM** louent des numéros à la chaîne pour créer des comptes : celle démantelée en Lettonie en octobre 2025 avait servi à ouvrir 49 millions de comptes.[^iocta-5] Les **drainers** vident un portefeuille crypto dès que la victime signe une autorisation piégée ; leur développeur prend un pourcentage, comme un opérateur RaaS.
-- Le **carding** — l'utilisation frauduleuse de données de cartes bancaires — reste un marché actif mais en déclin relatif face au ransomware.
+Le **Phishing-as-a-Service** (PhaaS) loue des pages imitant des services légitimes et un tableau de bord. Les kits actuels se placent entre la victime et le vrai site (*adversary-in-the-middle*) et volent la session une fois le second facteur validé. Tycoon2FA a représenté jusqu'à 76 % des campagnes à faux CAPTCHA vues par Microsoft, avant de retomber à 12 % en juin 2026.[^mddr-2] En octobre 2026, une action judiciaire visait trois plateformes chinoises, à l'origine de plus de 750 millions de messages depuis janvier.[^phaas-chine]
+
+Deux services vendent de la puissance. Le **DDoS-for-hire** (ou « booter/stresser ») offre des attaques par déni de service à la demande pour quelques dizaines de dollars. Les **botnets en location** fournissent un réseau de machines compromises utilisable pour la distribution de malware, le spam ou le DDoS.
+
+D'autres s'attaquent aux personnes. La **fraude BEC** (*Business Email Compromise*) repose sur l'ingénierie sociale pure : compromission d'un compte email d'entreprise (ou usurpation d'identité), puis envoi de faux ordres de virement. Le **SIM swapping** permet de prendre le contrôle du numéro de téléphone d'une victime pour recevoir ses codes par SMS. Les **fermes de cartes SIM** louent des numéros à la chaîne pour créer des comptes : celle démantelée en Lettonie en octobre 2025 avait servi à ouvrir 49 millions de comptes.[^iocta-5]
+
+Les derniers visent directement l'argent. Les **drainers** vident un portefeuille crypto dès que la victime signe une autorisation piégée ; leur développeur prend un pourcentage, comme un opérateur RaaS. Le **carding**, l'utilisation frauduleuse de données de cartes bancaires, reste un marché actif mais en déclin relatif face au ransomware.
 
 ## 16.5 Fil rouge — NEXUS : le profil de l'IAB
 

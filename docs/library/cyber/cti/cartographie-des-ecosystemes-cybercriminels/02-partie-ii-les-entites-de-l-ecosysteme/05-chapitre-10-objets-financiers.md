@@ -21,11 +21,7 @@ Le **clustering** est la technique fondamentale de l'analyse blockchain. L'heuri
 
 Les limites du clustering sont réelles. L'heuristique CIO échoue quand les transactions utilisent des techniques de privacy (CoinJoin, PayJoin) qui mélangent les inputs de plusieurs utilisateurs. Elle peut aussi produire des faux positifs quand un service (exchange, mixer) utilise des inputs de plusieurs clients dans une même transaction. Les clusters ne sont pas des certitudes — ils sont des estimations probabilistes.
 
-**Fiabilité mesurée, enfin.** En 2026, des chercheurs ont comparé cette heuristique aux adresses réellement détenues par sept prestataires européens, qui les avaient déclarées aux autorités.[^mih-2026]
-
-- Entre services déclarés, aucune fusion à tort : le résultat paraît excellent.
-- Rapporté au contenu complet des clusters, il chute : précision de 0,36, rappel de 0,44. Les services sont souvent reconstitués en partie seulement, ou noyés dans un ensemble plus vaste.
-- L'erreur varie fortement d'un service à l'autre, jusqu'à l'échec presque complet pour certains.
+**Fiabilité mesurée, enfin.** En 2026, des chercheurs ont comparé cette heuristique aux adresses réellement détenues par sept prestataires européens, qui les avaient déclarées aux autorités.[^mih-2026] Entre services déclarés, aucune fusion à tort : le résultat paraît excellent. Rapporté au contenu complet des clusters, il chute, avec une précision de 0,36 et un rappel de 0,44. Les services sont souvent reconstitués en partie seulement, ou noyés dans un ensemble plus vaste. L'erreur varie en outre fortement d'un service à l'autre, jusqu'à l'échec presque complet pour certains.
 
 L'heuristique de l'**adresse de change** (repérer dans les sorties celle qui « rend la monnaie » à l'émetteur) est encore plus variable : 0,02 % d'erreurs pour la meilleure version étudiée, 12,7 % pour la suivante.[^kappos] Un éditeur commercial ne publie pas la sienne. Devant un tribunal américain, en 2024, Chainalysis Reactor a été admis comme preuve alors même qu'aucun taux d'erreur centralisé n'était tenu.[^sterlingov]
 
@@ -37,8 +33,7 @@ Les plateformes comme Chainalysis Reactor enrichissent le clustering brut avec d
 
 La cartographie des flux financiers d'un écosystème révèle les relations de pouvoir et de dépendance entre acteurs. Qui paie qui, dans quel sens, à quel volume, et à quelle fréquence — ces informations structurent l'analyse économique.
 
-- Les **flux entrants** d'un wallet révèlent ses sources de revenus : paiements de victimes (rançons), revenus de ventes (accès, données, services), transferts d'autres acteurs de l'écosystème.
-- Les **flux sortants** révèlent ses dépenses et ses relations : paiement de l'opérateur (commission RaaS), paiement du IAB (achat d'accès), achat de services (hébergement, crypter), et blanchiment (transfert vers mixers, exchanges, ou wallets intermédiaires).
+Les **flux entrants** d'un wallet révèlent ses sources de revenus : paiements de victimes (rançons), revenus de ventes (accès, données, services), transferts d'autres acteurs de l'écosystème. Les **flux sortants** révèlent ses dépenses et ses relations : paiement de l'opérateur (commission RaaS), paiement du IAB (achat d'accès), achat de services (hébergement, crypter), et blanchiment (transfert vers mixers, exchanges, ou wallets intermédiaires).
 
 Trois profils se dessinent :
 
@@ -46,33 +41,39 @@ Trois profils se dessinent :
 - **l'intermédiaire de transit** redistribue aussitôt ce qu'il reçoit : une mule, un service d'échange ;
 - **le hub** reçoit de sources nombreuses et variées : un exchange, un service de blanchiment.
 
+Ce profil n'est qu'un point de départ. Un même portefeuille peut changer de fonction au fil des mois, et un hub mal identifié est souvent l'adresse d'une plateforme, dont les flux ne disent rien d'un acteur précis.
+
 ## 10.3 Passerelles, mixers, bridges et exchanges
 
 Les points de conversion et d'obfuscation sont les nœuds critiques de l'analyse financière.
 
 Les **exchanges KYC** (qui appliquent les procédures de vérification d'identité) sont les points de désanonymisation potentielle. Si un wallet criminel envoie des fonds vers un exchange régulé, les forces de l'ordre peuvent théoriquement obtenir l'identité du titulaire du compte par réquisition judiciaire. C'est pourquoi les acteurs sophistiqués évitent les grands exchanges et passent par des OTC desks (transactions de gré à gré, souvent dans des juridictions peu coopératives) ou des exchanges non régulés.
 
-Les **mixers et tumblers** sont des services qui mélangent les fonds de plusieurs utilisateurs pour rompre le lien entre l'adresse d'origine et l'adresse de destination. Trois familles, trois points faibles :
+Les **mixers et tumblers** sont des services qui mélangent les fonds de plusieurs utilisateurs pour rompre le lien entre l'adresse d'origine et l'adresse de destination. Il en existe trois familles, et chacune a son point faible.
 
-- **Mixers centralisés** : ChipMixer (mars 2023), Sinbad (novembre 2023), Cryptomixer (novembre 2025, 1,3 milliard d'euros brassés depuis 2016).[^iocta-3] Une saisie livre les serveurs, donc parfois la correspondance entre entrées et sorties.
-- **CoinJoin**, une transaction commune à plusieurs utilisateurs. Le coordinateur de Wasabi, zkSNACKs, a cessé ce service en juin 2024 ; les fondateurs de Samourai Wallet ont été condamnés en novembre 2025 à cinq et quatre ans de prison.[^samourai] D'autres coordinateurs ont pris la suite, et JoinMarket, plus ancien, fonctionne sans coordinateur central.
-- **Contrats autonomes** comme Tornado Cash, que personne ne peut éteindre. Les sanctions américaines ont été levées en mars 2025. L'un des développeurs, condamné en août 2025 pour transmission de fonds sans licence, doit être rejugé en avril 2027 sur les autres chefs.[^tornado]
+Les **mixers centralisés** sont vulnérables aux saisies : ChipMixer en mars 2023, Sinbad en novembre 2023, Cryptomixer en novembre 2025, après 1,3 milliard d'euros brassés depuis 2016.[^iocta-3] Une saisie livre les serveurs, donc parfois la correspondance entre entrées et sorties.
+
+**CoinJoin** repose sur une transaction commune à plusieurs utilisateurs. Le coordinateur de Wasabi, zkSNACKs, a cessé ce service en juin 2024, et les fondateurs de Samourai Wallet ont été condamnés en novembre 2025 à cinq et quatre ans de prison.[^samourai] D'autres coordinateurs ont pris la suite, et JoinMarket, plus ancien, fonctionne sans coordinateur central.
+
+Les **contrats autonomes** comme Tornado Cash, enfin, ne peuvent être éteints par personne. Les sanctions américaines ont été levées en mars 2025. L'un des développeurs, condamné en août 2025 pour transmission de fonds sans licence, doit être rejugé en avril 2027 sur les autres chefs.[^tornado]
 
 Les **bridges cross-chain** permettent de transférer de la valeur d'une blockchain à une autre (de Bitcoin vers Ethereum, par exemple), ce qui complique le traçage. Les **DEX** (exchanges décentralisés) permettent d'échanger des tokens sans intermédiaire centralisé, rendant le traçage plus difficile mais pas impossible pour les plateformes d'analyse avancées. Europol fait de ce saut de blockchain en blockchain (*chain-hopping*) la première tendance du blanchiment crypto.[^iocta-3]
 
-**Les stablecoins, le grand absent des schémas classiques.** La plus grande part des flux illicites ne circule plus en bitcoin mais en jetons indexés sur le dollar, surtout l'USDT sur Tron : pas de volatilité, frais faibles, acceptation partout. Cela change l'enquête de deux façons :
+**Les stablecoins, le grand absent des schémas classiques.** La plus grande part des flux illicites ne circule plus en bitcoin mais en jetons indexés sur le dollar, surtout l'USDT sur Tron : pas de volatilité, frais faibles, acceptation partout. Cela change l'enquête de deux façons.
 
-- **l'émetteur peut geler.** Tether inscrit une adresse sur liste noire dans le contrat, et les fonds deviennent immobiles. L'unité T3, commune à Tether, Tron et TRM Labs, annonçait 450 millions de dollars gelés en mai 2026.[^t3-fcu] D'où l'intérêt d'un signalement **rapide** ;
-- **le modèle de compte simplifie la lecture.** Sur Tron ou Ethereum, une adresse conserve un solde, comme un compte : pas d'adresse de change, mais pas non plus d'heuristique des entrées communes. On suit des comportements (frais payés par une même adresse, dépôts réutilisés), pas des clusters « à la Bitcoin ».
+D'une part, **l'émetteur peut geler**. Tether inscrit une adresse sur liste noire dans le contrat, et les fonds deviennent immobiles. L'unité T3, commune à Tether, Tron et TRM Labs, annonçait 450 millions de dollars gelés en mai 2026.[^t3-fcu] D'où l'intérêt d'un signalement **rapide**.
+
+D'autre part, **le modèle de compte simplifie la lecture**. Sur Tron ou Ethereum, une adresse conserve un solde, comme un compte : pas d'adresse de change, mais pas non plus d'heuristique des entrées communes. On suit des comportements (frais payés par une même adresse, dépôts réutilisés), pas des clusters « à la Bitcoin ».
 
 ## 10.4 Wallets dormants, jetables et de transit
 
 Un wallet peut jouer différents rôles selon son pattern d'utilisation.
 
-- Un **wallet dormant** reçoit des fonds et ne les déplace pas pendant une longue période. Il peut s'agir d'un stockage long terme (l'acteur attend que l'attention se dissipe avant de blanchir) ou d'un wallet abandonné.
-- Un **wallet jetable** est utilisé une seule fois : il reçoit des fonds, les transfère immédiatement vers une autre adresse, et n'est plus jamais utilisé.
-- Une **chaîne d'épluchage** (*peeling chain*) en enchaîne des dizaines : une grosse somme passe d'adresse en adresse, et à chaque étape un petit montant s'en détache vers un exchange ou un service.
-- Un **wallet de transit** est un nœud intermédiaire qui ne « possède » pas les fonds mais les relaye — typiquement un wallet d'un service de mixing ou d'un exchange.
+Un **wallet dormant** reçoit des fonds et ne les déplace pas pendant une longue période. Il peut s'agir d'un stockage à long terme, l'acteur attendant que l'attention se dissipe avant de blanchir, ou d'un wallet abandonné.
+
+Un **wallet jetable** est utilisé une seule fois : il reçoit des fonds, les transfère immédiatement vers une autre adresse, et n'est plus jamais utilisé. Une **chaîne d'épluchage** (*peeling chain*) en enchaîne des dizaines. Une grosse somme passe d'adresse en adresse, et à chaque étape un petit montant s'en détache vers un exchange ou un service.
+
+Un **wallet de transit**, enfin, est un nœud intermédiaire qui ne « possède » pas les fonds mais les relaye. C'est typiquement le wallet d'un service de mixing ou d'un exchange.
 
 La distinction entre ces rôles est critique pour éviter les erreurs d'attribution. Attribuer un wallet de transit à un acteur parce que « des fonds de la rançon y sont passés » est une erreur fréquente : le wallet peut appartenir au service de mixing, pas à l'acteur criminel.
 

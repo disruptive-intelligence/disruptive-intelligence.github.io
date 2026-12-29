@@ -13,6 +13,8 @@ up:
 
 L'écosystème cybercriminel mature comprend au moins une douzaine de rôles spécialisés, chacun avec ses compétences, ses risques, et sa rémunération.
 
+Le tableau suivant les présente avec leur rémunération et leur exposition. Les montants sont des ordres de grandeur, tirés de fuites et d'enquêtes :
+
 | Rôle | Ce qu'il fait | Rémunération | Exposition |
 |---|---|---|---|
 | **Développeur** | Code ransomware, voleur, loader, builder, panel | Salaire (1 000 à 2 000 dollars par mois chez Conti, davantage pour les meilleurs) ou part des gains | Modérée |
@@ -27,17 +29,13 @@ L'écosystème cybercriminel mature comprend au moins une douzaine de rôles sp�
 | **Négociateur** | Échange avec les victimes | Forfait ou part | Modérée |
 | **Modérateur, arbitre** | Fait vivre la place de marché, tranche les litiges | Commission de séquestre | Élevée en cas de saisie |
 
+Deux enseignements s'en dégagent. La rémunération suit le contrôle, et non le risque : la mule, qui apparaît sous son vrai nom, est la moins payée de tous. Et le rôle de l'appelant, absent des descriptions d'il y a cinq ans, montre que la chaîne se réorganise autour de l'identité et non plus de la faille technique.
+
 **Le prestataire légitime qui bascule.** La sous-traitance criminelle recrute aussi dans nos métiers. En 2026, deux professionnels américains de la réponse à incident et de la négociation ont été condamnés à quatre ans de prison pour avoir eux-mêmes attaqué des entreprises avec le rançongiciel BlackCat ;[^pros-blackcat] un négociateur a pris près de six ans pour avoir renseigné l'attaquant sur ses propres clients.[^nego-blackcat] Pour l'entreprise : cloisonner ce que sait chaque prestataire (plafond d'assurance, montant acceptable) et ne jamais le lui écrire en clair.
 
 ## 17.2 L'acteur menaçant comme assemblage de services
 
-Dans la plupart des attaques, « l'attaquant » n'est pas une personne ou un groupe unique mais un assemblage temporaire de services spécialisés. L'attaque contre Énergis dans le fil rouge implique au moins cinq prestataires distincts :
-
-- l'opérateur PhantomCrypt (qui fournit le ransomware et l'infrastructure) ;
-- l'affilié kr0n0s_ops (qui mène l'opération) ;
-- l'IAB ghost_access (qui a vendu l'accès initial) ;
-- l'hébergeur bulletproof moldave (qui héberge le C2 et le blog) ;
-- le service de mixing (qui blanchira les fonds).
+Dans la plupart des attaques, «  l'attaquant » n'est pas une personne ou un groupe unique mais un assemblage temporaire de services spécialisés. L'attaque contre Énergis dans le fil rouge implique au moins cinq prestataires distincts : l'opérateur PhantomCrypt (qui fournit le ransomware et l'infrastructure), l'affilié kr0n0s_ops (qui mène l'opération), l'IAB ghost_access (qui a vendu l'accès initial), l'hébergeur bulletproof moldave (qui héberge le C2 et le blog), et le service de mixing (qui blanchira les fonds).
 
 Ces cinq prestataires n'ont pas besoin de se connaître personnellement. Ils n'ont pas besoin d'être dans le même pays. Ils n'ont pas besoin de partager une motivation commune au-delà du profit. Leur coopération est purement transactionnelle : chacun fournit son service, reçoit sa rémunération, et passe à l'opération suivante.
 
@@ -45,12 +43,11 @@ Ces cinq prestataires n'ont pas besoin de se connaître personnellement. Ils n'o
 
 Qui capte quelle part du profit, et qui supporte quel risque ? La répartition est inégale et révélatrice.
 
-L'affilié prend le plus de risque opérationnel (il interagit directement avec le réseau de la victime, déploie le malware, laisse des traces forensiques) mais capte la plus grande part du revenu (80 à 90 %).
+L'**affilié** prend le plus de risque opérationnel (il interagit directement avec le réseau de la victime, déploie le malware, laisse des traces forensiques) mais capte la plus grande part du revenu (80 à 90 %).
 
-- L'opérateur RaaS prend le moins de risque opérationnel (il ne touche jamais au réseau de la victime) mais un risque stratégique considérable (si la plateforme est compromise, tout l'édifice s'effondre) ; il capte 10 à 20 % de toutes les rançons payées par tous les affiliés.
-- L'IAB prend un risque modéré (il compromet les réseaux mais n'est pas directement lié à l'extorsion) pour un revenu plus faible mais régulier.
-- Le blanchisseur prend un risque judiciaire élevé (le blanchiment d'argent est sévèrement puni dans la plupart des juridictions) pour une commission.
-- La mule, enfin, prend le plus de risque pour le moins d'argent : c'est elle dont le nom figure sur le compte.
+L'**opérateur** RaaS prend le moins de risque opérationnel, puisqu'il ne touche jamais au réseau de la victime. Son risque stratégique est en revanche considérable : si la plateforme est compromise, tout l'édifice s'effondre. Il capte 10 à 20 % de toutes les rançons payées par tous les affiliés.
+
+L'**IAB** prend un risque modéré (il compromet les réseaux mais n'est pas directement lié à l'extorsion) pour un revenu plus faible mais régulier. Le **blanchisseur** prend un risque judiciaire élevé, le blanchiment d'argent étant sévèrement puni dans la plupart des juridictions, en échange d'une commission. La **mule**, enfin, prend le plus de risque pour le moins d'argent : c'est elle dont le nom figure sur le compte.
 
 ## 17.4 Fil rouge — NEXUS : le graphe des rôles
 

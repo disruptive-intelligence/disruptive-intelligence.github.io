@@ -41,12 +41,7 @@ Les sanctions internes — bannissement, exposition publique du pseudo ou parfoi
 
 ## 19.5 Service client criminel
 
-La professionnalisation de la cybercriminalité se manifeste aussi dans la qualité du « service client ». Certains opérateurs RaaS offrent :
-
-- un support technique aux affiliés (FAQ, tutoriels, assistance en direct) ;
-- des interfaces de négociation conviviales pour les victimes (portail web professionnel avec chat en direct, FAQ sur « comment acheter du Bitcoin », et même des « garanties » : si le déchiffreur ne fonctionne pas, l'opérateur le corrige).
-
-Cette professionnalisation n'est pas gratuite — elle reflète un calcul économique : un opérateur dont les affiliés sont satisfaits attire plus d'affiliés. Un opérateur dont les victimes croient que payer la rançon résoudra leur problème obtient plus de paiements.
+La professionnalisation de la cybercriminalité se manifeste aussi dans la qualité du « service client ». Certains opérateurs RaaS offrent un support technique aux affiliés (FAQ, tutoriels, assistance en direct), des interfaces de négociation conviviales pour les victimes (portail web professionnel avec chat en direct, FAQ sur « comment acheter du Bitcoin », et même des « garanties » : si le déchiffreur ne fonctionne pas, l'opérateur le corrige). Cette professionnalisation n'est pas gratuite — elle reflète un calcul économique : un opérateur dont les affiliés sont satisfaits attire plus d'affiliés. Un opérateur dont les victimes croient que payer la rançon résoudra leur problème obtient plus de paiements.
 
 **La garantie la plus vendue est la moins tenue.** « Payez, et nous supprimerons les données » est invérifiable. LockBit les conservait. En 2026, la fuite des échanges du Silent Ransom Group a révélé le nom de victimes qui avaient payé précisément pour rester discrètes.[^coveware-t3-2] C'est l'un des effets les plus utiles d'une cartographie : opposer des faits à la promesse.
 

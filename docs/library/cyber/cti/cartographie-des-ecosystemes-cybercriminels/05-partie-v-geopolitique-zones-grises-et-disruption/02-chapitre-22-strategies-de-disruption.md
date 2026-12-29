@@ -13,34 +13,25 @@ up:
 
 Une cartographie d'écosystème qui reste descriptive est un exercice intellectuel intéressant mais pas opérationnel. La question « et alors ? » est : à quoi sert cette cartographie concrètement ? La réponse est l'identification des points de fragilité exploitables pour la disruption.
 
-La cartographie révèle :
-
-- les dépendances critiques (quels nœuds sont indispensables) ;
-- les points de concentration (quels nœuds servent beaucoup d'acteurs) ;
-- les liens de confiance (quelles relations maintiennent la cohésion).
-
-Ces trois informations permettent de concevoir des stratégies de disruption ciblées.
+La cartographie révèle les dépendances critiques (quels nœuds sont indispensables), les points de concentration (quels nœuds servent beaucoup d'acteurs), et les liens de confiance (quelles relations maintiennent la cohésion). Ces trois informations permettent de concevoir des stratégies de disruption ciblées.
 
 ## 22.2 Disruption technique
 
-La disruption technique vise l'infrastructure :
+La disruption technique vise l'infrastructure. Elle prend quatre formes, de la plus visible à la plus insidieuse.
 
-- **la saisie** de serveurs C2, de leak sites ou de forums, qui suppose une coopération judiciaire internationale ;
-- **la copie silencieuse** : accéder à l'infrastructure, observer, puis frapper. Le FBI a ainsi passé des mois dans le réseau du groupe Hive et distribué ses clés de déchiffrement aux victimes avant de fermer le service, en janvier 2023 ;[^hive]
-- **le détournement** (*sinkhole*) des domaines vers un serveur contrôlé, qui coupe le malware et recense les machines infectées ;
-- **l'injection de méfiance** : montrer au groupe qu'il a été lu. L'opération Cronos a affiché sur le site même de LockBit le pseudonyme de ses affiliés.
+La **saisie** de serveurs C2, de leak sites ou de forums est la plus connue, et suppose une coopération judiciaire internationale. La **copie silencieuse** la précède souvent : accéder à l'infrastructure, observer, puis frapper. Le FBI a ainsi passé des mois dans le réseau du groupe Hive et distribué ses clés de déchiffrement aux victimes avant de fermer le service, en janvier 2023.[^hive]
+
+Le **détournement** (*sinkhole*) des domaines vers un serveur contrôlé coupe le malware et recense les machines infectées. L'**injection de méfiance**, enfin, consiste à montrer au groupe qu'il a été lu. L'opération Cronos a affiché sur le site même de LockBit le pseudonyme de ses affiliés.
 
 L'efficacité de la disruption technique dépend de la centralisation de l'écosystème visé. Un écosystème centralisé (une plateforme unique dont dépendent tous les affiliés) est vulnérable : la saisie de l'infrastructure paralyse les opérations. Un écosystème décentralisé (type affiliés utilisant des services mutualisés) est résilient : les acteurs migrent rapidement vers des alternatives.
 
 ## 22.3 Disruption financière
 
-La disruption financière vise les flux de valeur :
+La disruption financière vise les flux de valeur, et dispose de plusieurs leviers.
 
-- **la saisie de portefeuilles** : le FBI a récupéré environ 2,3 millions de dollars de la rançon de Colonial Pipeline en 2021 ; l'affaire du Prince Group porte sur 15 milliards ;
-- **le gel par l'émetteur** d'un stablecoin, rapide mais dépendant du bon vouloir d'une société privée ;
-- **la fermeture ou la sanction des mixers** : ChipMixer et Sinbad en 2023, Cryptomixer en 2025 ; Tornado Cash, sanctionné en 2022, a été retiré de la liste américaine en mars 2025 ;
-- **les sanctions contre des plateformes et leurs réseaux** : 73 désignations liées aux cryptomonnaies en 2026 par les États-Unis, le Royaume-Uni et l'Union européenne, un record ;[^trm-sanctions-3]
-- **le ciblage des mules et des sociétés écrans**.
+La **saisie de portefeuilles** est le plus spectaculaire. Le FBI a récupéré environ 2,3 millions de dollars de la rançon de Colonial Pipeline en 2021 ; l'affaire du Prince Group porte sur 15 milliards. Le **gel par l'émetteur** d'un stablecoin est plus rapide, mais dépend du bon vouloir d'une société privée.
+
+Les **mixers** ont été fermés ou sanctionnés l'un après l'autre : ChipMixer et Sinbad en 2023, Cryptomixer en 2025. Tornado Cash, sanctionné en 2022, a été retiré de la liste américaine en mars 2025. Les **sanctions contre des plateformes et leurs réseaux** prennent le relais, avec 73 désignations liées aux cryptomonnaies en 2026 par les États-Unis, le Royaume-Uni et l'Union européenne, un record.[^trm-sanctions-3] Le gel des comptes de sociétés écrans et le ciblage des réseaux de mules complètent l'ensemble.
 
 **Assécher la demande.** Le Royaume-Uni a annoncé le 3 décembre 2026 vouloir interdire le paiement de rançons aux organismes publics et aux opérateurs d'infrastructures critiques, et imposer un signalement aux entreprises privées moyennes et grandes. Ce n'est pas encore une loi.[^uk-rancon] Le pari : rendre la cible sans valeur. L'objection : la plupart des attaques sont opportunistes et ne trient pas leurs victimes à l'avance.
 

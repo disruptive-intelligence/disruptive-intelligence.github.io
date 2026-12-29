@@ -26,11 +26,11 @@ up:
 
 **Conclusions.** NovaCrypt est un écosystème fédéré de taille moyenne, avec un opérateur compétent et une dizaine d'affiliés actifs. Les points de fragilité sont l'hébergeur (un seul prestataire pour toute l'infrastructure) et le canal de recrutement (un seul forum ; s'il est saisi, comme RAMP en janvier 2026, le recrutement s'interrompt puis reprend ailleurs).
 
-**Cas réel : Black Basta, lu de l'intérieur.** En février 2025, environ 200 000 messages internes, de septembre 2023 à septembre 2024, sont publiés.[^blackbasta-3] Ils permettent de comparer ce que l'on supposait de l'extérieur et ce qui se passait :
+**Cas réel : Black Basta, lu de l'intérieur.** En février 2025, environ 200 000 messages internes, de septembre 2023 à septembre 2024, sont publiés.[^blackbasta-3] Ils permettent de comparer ce que l'on supposait de l'extérieur et ce qui se passait.
 
-- **Confirmé** : la spécialisation des tâches, l'achat d'accès et de loaders, l'existence probable de bureaux à Moscou, le tri des victimes par chiffre d'affaires.
-- **Révélé** : les rivalités, les liens personnels avec d'autres groupes, les protections dont le chef se vantait.
-- **À prendre avec recul** : une fuite est elle-même une source intéressée. Celui qui publie choisit la période, les extraits et le récit. L'accusation avancée pour la justifier (des attaques contre des banques russes) n'a pas été retrouvée dans les messages.
+Beaucoup d'hypothèses en sortent **confirmées** : la spécialisation des tâches, l'achat d'accès et de loaders, l'existence probable de bureaux à Moscou, le tri des victimes par chiffre d'affaires. D'autres éléments étaient invisibles du dehors et sont **révélés** : les rivalités, les liens personnels avec d'autres groupes, les protections dont le chef se vantait.
+
+Il faut pourtant garder du **recul**, car une fuite est elle-même une source intéressée. Celui qui publie choisit la période, les extraits et le récit. L'accusation avancée pour la justifier (des attaques contre des banques russes) n'a pas été retrouvée dans les messages.
 
 **Second cas : Akira.** En décembre 2026, l'enquête a visé la marque **et** son hébergeur présumé, comme le recommanderait une analyse des dépendances.[^dystopia-2] À vérifier dans six mois : où sont passés les affiliés ?
 
@@ -50,11 +50,13 @@ up:
 
 **Conclusions.** L'écosystème est centralisé (un noyau de 3-5 personnes contrôle l'ensemble), sa résilience est faible (la disparition du site met fin à l'opération), mais les acteurs se reconstitueront probablement sous une autre marque. Les points de fragilité sont les wallets de consolidation (traçables) et les sociétés écrans (identifiables dans les registres).
 
-**Cas réel : Prince Group.** En octobre 2025, la justice américaine inculpe le président de ce conglomérat cambodgien, accusé d'avoir dirigé des centres d'arnaque où des personnes étaient retenues de force, et demande la confiscation d'environ 127 271 bitcoins, alors évalués à 15 milliards de dollars.[^prince-doj-2] Trois leçons :
+**Cas réel : Prince Group.** En octobre 2025, la justice américaine inculpe le président de ce conglomérat cambodgien, accusé d'avoir dirigé des centres d'arnaque où des personnes étaient retenues de force. Elle demande la confiscation d'environ 127 271 bitcoins, alors évalués à 15 milliards de dollars.[^prince-doj-2] L'affaire corrige trois idées reçues.
 
-- **La victime est aussi dans les murs.** Une partie des « arnaqueurs » sont des personnes victimes de traite. Un graphe qui les classe comme acteurs se trompe de rôle.
-- **La façade est réelle.** Immobilier, banque, jeux : la société écran n'est pas toujours une boîte aux lettres. Elle peut employer des milliers de personnes et avoir pignon sur rue.
-- **La sortie est commune.** Ces centres utilisent les mêmes réseaux de blanchiment et places « de garantie » que d'autres crimes (voir Ch.20). C'est là que des écosystèmes sans rapport se touchent.
+**La victime est aussi dans les murs.** Une partie des « arnaqueurs » sont des personnes victimes de traite. Un graphe qui les classe comme acteurs se trompe de rôle.
+
+**La façade est réelle.** Immobilier, banque, jeux : la société écran n'est pas toujours une boîte aux lettres. Elle peut employer des milliers de personnes et avoir pignon sur rue.
+
+**La sortie est commune.** Ces centres utilisent les mêmes réseaux de blanchiment et places « de garantie » que d'autres crimes (voir Ch.20). C'est là que des écosystèmes sans rapport se touchent.
 
 [^prince-doj-2]: Département de la Justice, [inculpation du président du Prince Group](https://www.justice.gov/opa/pr/chairman-prince-group-indicted-operating-cambodian-forced-labor-scam-compounds-engaged), 14 octobre 2025.
 
@@ -73,9 +75,7 @@ up:
 
 **Cas réel : Jumpy Pisces et Play.** En septembre 2024, Unit 42 intervient sur une attaque du rançongiciel Play et remonte à un compte compromis en mai par Jumpy Pisces, un groupe étatique nord-coréen (aussi appelé Andariel).[^unit42-play]
 
-- **Ce qui relie les deux** : le même compte compromis, et un outil de commande resté actif jusqu'à l'arrivée du rançongiciel.
-- **Ce que l'éditeur affirme** : confiance élevée pour l'accès initial, confiance *modérée* pour la collaboration.
-- **Ce qu'il laisse ouvert** : affilié de Play, ou simple vendeur d'accès ? La question n'est pas tranchée, et le rapport le dit.
+Deux éléments **relient** les deux acteurs : le même compte compromis, et un outil de commande resté actif jusqu'à l'arrivée du rançongiciel. L'éditeur **affirme** l'accès initial avec une confiance élevée, mais ne donne à la collaboration qu'une confiance *modérée*. Et il **laisse ouverte** la question du rôle exact : affilié de Play, ou simple vendeur d'accès ? Elle n'est pas tranchée, et le rapport le dit.
 
 C'est le modèle à imiter : deux conclusions, deux niveaux de confiance, une question restée sans réponse.
 
@@ -94,10 +94,9 @@ C'est le modèle à imiter : deux conclusions, deux niveaux de confiance, une qu
 
 **Conclusions.** L'opération d'influence est un écosystème clandestin à part entière, avec ses prestataires, ses infrastructures, ses flux financiers, et ses mécanismes de résilience. Les mêmes outils de cartographie (Maltego, analyse de réseau, analyse financière) sont applicables.
 
-**Cas réel : Storm-1516.** VIGINUM a analysé 77 opérations de ce mode opératoire russe jusqu'en mars 2025 : faux témoignages, sites imitant des médias, comptes rémunérés pour la première diffusion, puis reprise par un réseau d'amplification.[^viginum-1516] On y retrouve la division du travail du cybercrime, avec deux différences de méthode :
+**Cas réel : Storm-1516.** VIGINUM a analysé 77 opérations de ce mode opératoire russe jusqu'en mars 2025 : faux témoignages, sites imitant des médias, comptes rémunérés pour la première diffusion, puis reprise par un réseau d'amplification.[^viginum-1516] On y retrouve la division du travail du cybercrime, avec deux différences de méthode.
 
-- **le succès ne se mesure pas en argent**, mais en reprises par des comptes authentiques ;
-- **le relais n'est pas un complice** : un élu ou un média qui reprend un faux est souvent une victime. Le graphe doit distinguer « a créé », « a été payé pour diffuser » et « a repris ».
+**Le succès ne se mesure pas en argent**, mais en reprises par des comptes authentiques. Et **le relais n'est pas un complice** : un élu ou un média qui reprend un faux est souvent une victime. Le graphe doit donc distinguer « a créé », « a été payé pour diffuser » et « a repris ».
 
 [^viginum-1516]: VIGINUM, [analyse du mode opératoire Storm-1516](https://www.sgdsn.gouv.fr/publications/analyse-du-mode-operatoire-informationnel-russe-storm-1516), 2025.
 
@@ -114,11 +113,11 @@ C'est le modèle à imiter : deux conclusions, deux niveaux de confiance, une qu
 
 **Conclusions.** Le forum fonctionne comme un marché structuré avec des mécanismes de gouvernance sophistiqués. Sa vulnérabilité principale est la concentration de pouvoir dans les admins : une compromission ou un exit scam détruirait instantanément la confiance accumulée. Sa résilience repose sur le capital réputationnel et les relations de confiance qui ne migreraient que partiellement vers un successeur.
 
-**Cas réel : la fin de RAMP.** Le forum, qui acceptait ouvertement le rançongiciel, est saisi par le FBI en janvier 2026.[^ramp-apres-4]
+**Cas réel : la fin de RAMP.** Le forum, qui acceptait ouvertement le rançongiciel, est saisi par le FBI en janvier 2026.[^ramp-apres-4] Sa chute vérifie ce que la cartographie laissait prévoir : **le pouvoir était bien concentré**. L'administrateur annonce qu'il ne reconstruira pas, et le lieu disparaît.
 
-- **Le pouvoir était bien concentré** : l'administrateur annonce qu'il ne reconstruira pas, et le lieu disparaît.
-- **La réputation ne se transporte pas**, mais elle se rachète : l'un des successeurs demande une preuve de réputation ailleurs, ou un droit d'entrée de quelques centaines de dollars.
-- **La communauté se scinde** au lieu de déménager en bloc : un espace fermé pour les uns, un espace ouvert pour les autres. Un analyste qui ne suit que le second voit la moitié du marché et croit voir tout.
+**La réputation ne se transporte pas**, mais elle se rachète. L'un des successeurs demande une preuve de réputation ailleurs, ou un droit d'entrée de quelques centaines de dollars.
+
+**La communauté se scinde**, enfin, au lieu de déménager en bloc : un espace fermé pour les uns, un espace ouvert pour les autres. Un analyste qui ne suit que le second voit la moitié du marché et croit voir tout.
 
 [^ramp-apres-4]: Rapid7, [l'après-RAMP](https://www.rapid7.com/blog/post/tr-post-ramp-allegations-fragmentation-ransomware-underground-rebuild/), 25 février 2026.
 

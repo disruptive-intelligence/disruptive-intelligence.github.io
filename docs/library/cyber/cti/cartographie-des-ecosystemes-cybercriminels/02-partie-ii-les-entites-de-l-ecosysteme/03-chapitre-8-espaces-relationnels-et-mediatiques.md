@@ -21,13 +21,11 @@ Les forums underground ne sont pas de simples « marchés noirs en ligne ». Ce 
 
 **Fonction de gouvernance.** Les admins et modérateurs du forum fixent et appliquent les règles : interdiction de certaines activités (la plupart des forums russophones interdisent la vente de données de victimes russes), résolution des litiges commerciaux (l'admin ou un arbitre désigné tranche les conflits entre vendeur et acheteur), et sanctions (bannissement, exposition publique du scammer).
 
-**Les forums qui comptent, et leur état fin 2026 :**
+**Les forums qui comptent, et leur état fin 2026.** Du côté russophone, **XSS et Exploit** restent les deux institutions, accessibles par cooptation ou paiement. Tous deux interdisent officiellement le recrutement pour les rançongiciels depuis mai 2021, après l'attaque de Colonial Pipeline. **RAMP** est né la même année de cette interdiction, comme lieu où le rançongiciel restait permis. Le FBI l'a saisi le 28 janvier 2026.
 
-- **XSS et Exploit** : les deux institutions russophones, accès par cooptation ou paiement. Tous deux interdisent officiellement le recrutement pour les rançongiciels depuis mai 2021, après l'attaque de Colonial Pipeline.
-- **RAMP** : né en 2021 de cette interdiction, comme lieu où le rançongiciel restait permis. Saisi par le FBI le 28 janvier 2026.
-- **T1erOne et Rehub** : les deux refuges de l'après-RAMP. Le premier est fermé (450 dollars ou une réputation vérifiable) et Qilin y recrute ; le second est ouvert, et accueille LockBit, The Gentlemen et DragonForce.[^ramp-apres-2]
-- **BreachForums** : forum anglophone de fuites, successeur de RaidForums (saisi en 2022). Son fondateur est arrêté en 2023, ses domaines saisis en 2024, puis en octobre 2025 ; plusieurs administrateurs présumés sont arrêtés en France en 2025. Le nom resservira ; DarkForums a récupéré une partie du public.[^iocta]
-- **Cracked et Nulled** : forums grand public (comptes volés, outils), plus de dix millions d'utilisateurs à eux deux, saisis en janvier 2025 (opération Talent).[^talent]
+Deux refuges se partagent l'après-RAMP. **T1erOne** est fermé (450 dollars ou une réputation vérifiable) et Qilin y recrute. **Rehub** est ouvert, et accueille LockBit, The Gentlemen et DragonForce.[^ramp-apres-2]
+
+Du côté anglophone, **BreachForums** est le forum des fuites de données, successeur de RaidForums saisi en 2022. Son histoire est une suite de coups d'arrêt : son fondateur est arrêté en 2023, ses domaines saisis en 2024, puis de nouveau en octobre 2025, et plusieurs administrateurs présumés sont arrêtés en France en 2025. Le nom resservira ; DarkForums a récupéré une partie du public.[^iocta] **Cracked et Nulled**, forums grand public de comptes volés et d'outils, comptaient plus de dix millions d'utilisateurs à eux deux quand ils ont été saisis en janvier 2025 (opération Talent).[^talent]
 
 **Les coups d'arrêt récents, en liens** : l'[arrestation à Kiev de l'administrateur présumé d'XSS](https://www.helpnetsecurity.com/2025/07/23/europol-cybercrime-operation-xss-is-admin-arrest/) et la saisie de son domaine (juillet 2025, le forum a reparu sur Tor), la [saisie des domaines de BreachForums](https://www.bitdefender.com/en-us/blog/hotforsecurity/breachforums-seized-hackers-will-leak-salesforce-data) (octobre 2025) et celle de [RAMP](https://therecord.media/notorious-russia-based-ramp-forum-seized) (janvier 2026). Le paysage évolue constamment : saisies, exit scams des administrateurs, migrations.
 
@@ -53,20 +51,17 @@ Les leak sites sont les plateformes sur lesquelles les opérateurs de ransomware
 
 *L’autre face du leak site, la page de paiement. Ici REvil en juillet 2021 : 5 millions de dollars en Monero, doublés à la fin du compte à rebours. Image : groupe REvil, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Revil-ransom-demand.png), domaine public.*
 
-L'analyse des leak sites est une source d'intelligence précieuse. Elle révèle :
+L'analyse des leak sites est une source d'intelligence précieuse. Elle révèle les cibles d'un opérateur (secteurs, pays, tailles d'entreprise), la fréquence des attaques (indicateur de l'activité et du nombre d'affiliés), le volume de données exfiltrées (indicateur de la sophistication de l'opération), les délais entre compromission et publication (indicateur du processus de négociation), et les patterns saisonniers ou géographiques.
 
-- les cibles d'un opérateur (secteurs, pays, tailles d'entreprise) ;
-- la fréquence des attaques (indicateur de l'activité et du nombre d'affiliés) ;
-- le volume de données exfiltrées (indicateur de la sophistication de l'opération) ;
-- les délais entre compromission et publication (indicateur du processus de négociation) ;
-- les patterns saisonniers ou géographiques.
+**Un leak site est une source biaisée, écrite par l'attaquant.** Quatre défauts sont à connaître avant de s'en servir.
 
-**Un leak site est une source biaisée, écrite par l'attaquant.**
+**Il ne montre pas tout.** Une victime qui paie vite n'y figure pas. À l'inverse, y figurer ne prouve pas qu'elle a refusé : dans le DBIR 2026, environ 9 % des victimes publiées, par groupe, avaient pourtant payé.[^dbir]
 
-- **Il ne montre pas tout.** Une victime qui paie vite n'y figure pas. À l'inverse, y figurer ne prouve pas qu'elle a refusé : dans le DBIR 2026, environ 9 % des victimes publiées, par groupe, avaient pourtant payé.[^dbir]
-- **Il ment.** Revendications recyclées d'un autre groupe, vieilles fuites, entreprise confondue avec un homonyme ou un sous-traitant.[^chainalysis-rancon]
-- **Il se compte mal.** Trente-huit victimes portuaires publiées d'un bloc par le même groupe suggèrent un prestataire commun compromis, pas trente-huit intrusions.[^n0n]
-- **Il se pirate.** En septembre 2026, ShinyHunters a défiguré le site de Clop, son rival.[^sh-clop]
+**Il ment.** On y trouve des revendications recyclées d'un autre groupe, de vieilles fuites, des entreprises confondues avec un homonyme ou un sous-traitant.[^chainalysis-rancon]
+
+**Il se compte mal.** Trente-huit victimes portuaires publiées d'un bloc par le même groupe suggèrent un prestataire commun compromis, pas trente-huit intrusions.[^n0n]
+
+**Il se pirate.** En septembre 2026, ShinyHunters a défiguré le site de Clop, son rival.[^sh-clop]
 
 Compter les victimes mesure donc l'activité **revendiquée**. L'écrire ainsi dans le rapport.
 
@@ -76,13 +71,7 @@ Les leak sites sont aussi des espaces de communication stratégique. Les opérat
 
 Certains écosystèmes — notamment les écosystèmes para-étatiques — utilisent des médias de façade pour amplifier leurs opérations. Un blog « journalistique » qui publie un « article d'investigation » sur une entreprise victime de ransomware, en réalité rédigé par les attaquants eux-mêmes ou leurs relais, sert à maximiser la pression médiatique et réputationnelle.
 
-Ces médias de façade sont identifiables par des indicateurs OSINT classiques :
-
-- domaine récent ;
-- pas d'historique de publication avant l'événement ;
-- pas d'identité vérifiable des « journalistes » ;
-- hébergement sur des infrastructures liées à l'écosystème criminel ;
-- contenu aligné exclusivement avec les intérêts de l'attaquant.
+Ces médias de façade sont identifiables par des indicateurs OSINT classiques : domaine récent, pas d'historique de publication avant l'événement, pas d'identité vérifiable des « journalistes », hébergement sur des infrastructures liées à l'écosystème criminel, et contenu aligné exclusivement avec les intérêts de l'attaquant.
 
 La convergence entre cyber-attaque et opération d'influence est une tendance de fond. Les groupes para-étatiques (et certains groupes purement criminels qui ont compris l'intérêt de la pression médiatique) orchestrent leurs attaques en combinant l'intrusion technique, l'exfiltration de données, la publication sur le leak site, et l'amplification via des canaux Telegram et des médias de façade — dans une séquence coordonnée qui maximise l'impact.
 

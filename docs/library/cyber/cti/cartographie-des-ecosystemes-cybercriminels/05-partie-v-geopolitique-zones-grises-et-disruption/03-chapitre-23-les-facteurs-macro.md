@@ -17,12 +17,13 @@ Limites durables : la vitesse de reconstitution, les juridictions qui ne coopèr
 
 ## 23.2 Sanctions et régulations crypto
 
-Le cadre s'est nettement durci, avec des textes qu'il faut distinguer :
+Le cadre réglementaire des cryptomonnaies s'est nettement durci, avec des textes qu'il faut distinguer.
 
-- **MiCA** : agrément et règles de conduite des prestataires crypto dans l'Union. La période transitoire est close depuis le 1er juillet 2026 : sans agrément, un prestataire ne peut plus servir de clients dans l'UE.
-- **TFR** (règlement sur les transferts de fonds, dit *travel rule*), applicable depuis décembre 2024 : l'identité de l'expéditeur et du bénéficiaire accompagne chaque transfert entre prestataires. C'est lui, et non MiCA, qui nourrit la traçabilité.
-- **AMLR**, le règlement antiblanchiment : à partir du 10 juillet 2027, les prestataires ne pourront plus tenir de comptes crypto anonymes ni proposer de cryptomonnaies à anonymat renforcé.[^amlr] Monero restera utilisable entre particuliers, mais pas à travers un prestataire européen.
-- **Les paquets de sanctions de l'UE** visent désormais des plateformes et des pays entiers : le 22e, adopté le 17 décembre 2026, touche KuCoin et étend au Kirghizistan l'interdiction des services crypto.[^trm-sanctions-4]
+**MiCA** fixe l'agrément et les règles de conduite des prestataires crypto dans l'Union. La période transitoire est close depuis le 1er juillet 2026 : sans agrément, un prestataire ne peut plus servir de clients dans l'UE. C'est pourtant un autre texte qui nourrit la traçabilité. Le **TFR**, règlement sur les transferts de fonds dit *travel rule*, impose depuis décembre 2024 que l'identité de l'expéditeur et du bénéficiaire accompagne chaque transfert entre prestataires.
+
+L'**AMLR**, le règlement antiblanchiment, ira plus loin. À partir du 10 juillet 2027, les prestataires ne pourront plus tenir de comptes crypto anonymes ni proposer de cryptomonnaies à anonymat renforcé.[^amlr] Monero restera utilisable entre particuliers, mais pas à travers un prestataire européen.
+
+Les **paquets de sanctions de l'UE**, enfin, visent désormais des plateformes et des pays entiers. Le 22e, adopté le 17 décembre 2026, touche KuCoin et étend au Kirghizistan l'interdiction des services crypto.[^trm-sanctions-4]
 
 **L'effet n'est pas l'extinction, mais le déplacement** : vers les stablecoins, les courtiers informels, les ponts et les juridictions restées ouvertes. D'où l'intérêt de suivre les flux après chaque mesure.
 
@@ -36,9 +37,11 @@ La tolérance étatique envers la cybercriminalité varie en fonction du context
 
 ## 23.5 Trois signaux à suivre en 2027
 
-- **L'interdiction de payer** au Royaume-Uni : premier test grandeur nature, si elle est votée.
-- **La recomposition après Akira** : nouvelle marque, départ des affiliés vers Qilin ou The Gentlemen, ou simple reconstruction.
-- **Le procès des moteurs de données volées** en France, prévu en janvier, et l'application de l'article 323-3-2 aux plateformes : aucune condamnation n'était connue en mars 2026.
+L'**interdiction de payer** au Royaume-Uni sera le premier test grandeur nature, si elle est votée. Il faudra regarder si les organismes publics britanniques disparaissent des leak sites, ou s'ils y restent sans payer.
+
+La **recomposition après Akira** dira si la disruption a porté : nouvelle marque, départ des affiliés vers Qilin ou The Gentlemen, ou simple reconstruction.
+
+Le **procès des moteurs de données volées** en France, prévu en janvier, et l'application de l'article 323-3-2 aux plateformes préciseront le droit. Aucune condamnation n'était connue en mars 2026.
 
 [^serengeti]: Clubic, [Interpol démantèle près de 11 000 réseaux en Afrique](https://www.clubic.com/actualite-635590-interpol-demantele-pres-de-11-000-reseaux-cybercriminels-en-afrique.html), octobre 2026.
 [^amlr]: [Règlement (UE) 2024/1624, article 79](https://www.springlex.eu/fr/packages/aml/amlr-regulation/article-79/).

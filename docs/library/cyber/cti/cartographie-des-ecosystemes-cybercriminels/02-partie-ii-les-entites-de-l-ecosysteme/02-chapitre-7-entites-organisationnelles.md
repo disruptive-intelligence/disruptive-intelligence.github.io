@@ -21,38 +21,21 @@ Les **prestataires** sont les acteurs externes qui fournissent des services à l
 
 Les **anciens affiliés et successeurs** constituent la mémoire et la continuité. Quand une marque est perturbée (comme Conti après les leaks de 2022, ou ALPHV/BlackCat après l'action du FBI en décembre 2023), les affiliés ne disparaissent pas — ils migrent vers d'autres plateformes. Les développeurs et opérateurs peuvent rebrandir sous un nouveau nom. La communauté CTI suit ces migrations en analysant les TTP, le code, et les infrastructures partagées. L'héritage dure des années : en novembre 2026, l'Ukraine et le FBI arrêtaient encore les membres présumés d'un réseau où figuraient d'anciens de Conti.[^conti-heritage]
 
-**Une marque n'est pas une preuve de continuité.** Un nom se reprend, s'achète ou se vole.
-
-- **Le nom sans les gens** : des forums sans lien avec l'original se présentent sous le nom de RaidForums.[^asec-homonymes]
-- **Les gens sans le nom** : après une saisie, la même équipe reparaît sous une autre marque.
-- **La marque comme franchise** : ShinyHunters est passé d'un petit groupe surtout français à un alias commun, utilisé par des équipes et des prestataires différents.[^sh-inculpation-2]
+**Une marque n'est pas une preuve de continuité.** Un nom se reprend, s'achète ou se vole. Il arrive que le nom survive sans les gens : des forums sans lien avec l'original se présentent sous le nom de RaidForums.[^asec-homonymes] Il arrive aussi que les gens survivent sans le nom, quand la même équipe reparaît sous une autre marque après une saisie. La marque peut enfin devenir une sorte de franchise. ShinyHunters est ainsi passé d'un petit groupe surtout français à un alias commun, utilisé par des équipes et des prestataires différents.[^sh-inculpation-2]
 
 Dans le graphe, créer un nœud « marque » et des nœuds « opérateur » séparés, reliés par une période : « opérée par X de telle date à telle date ».
 
 ## 7.2 Sociétés écrans et structures de façade
 
-De nombreux écosystèmes cybercriminels utilisent des structures juridiques légales comme couverture. Ces sociétés écrans peuvent servir :
+De nombreux écosystèmes cybercriminels utilisent des structures juridiques légales comme couverture. Ces sociétés écrans peuvent servir à enregistrer des domaines et louer de l'hébergement sans attirer l'attention, à ouvrir des comptes bancaires pour le blanchiment, à fournir une couverture d'emploi pour les participants (le développeur d'un ransomware peut être officiellement « consultant IT » dans une société écran), et à faciliter les transactions financières internationales.
 
-- à enregistrer des domaines et louer de l'hébergement sans attirer l'attention ;
-- à ouvrir des comptes bancaires pour le blanchiment ;
-- à fournir une couverture d'emploi pour les participants (le développeur d'un ransomware peut être officiellement « consultant IT » dans une société écran) ;
-- à faciliter les transactions financières internationales.
+L'identification des sociétés écrans passe par la consultation des registres d'entreprises (en France : Infogreffe, Societe.com, Pappers ; à l'international : OpenCorporates, Companies House au Royaume-Uni, registres locaux), le cross-référencement des dirigeants (un même individu qui apparaît comme directeur de 15 sociétés dans 5 juridictions est suspect), l'analyse des flux financiers (des sociétés sans activité économique visible mais avec des flux bancaires importants), et la vérification de la substance (la société a-t-elle des employés, des locaux, une activité réelle ?).
 
-L'identification des sociétés écrans passe par :
+**Où ?** Le choix de la juridiction dépend du service recherché, et la carte bouge. Les **Émirats arabes unis**, avec leurs sociétés en zone franche, servent à la conversion de cryptomonnaies et à l'immobilier. Les **îles Vierges britanniques** et les **Seychelles** offrent l'opacité de la propriété ; MEXC, plateforme exclue du système financier américain en novembre 2026, est basée aux Seychelles.[^mexc]
 
-- la consultation des registres d'entreprises (en France : Infogreffe, Societe.com, Pappers ; à l'international : OpenCorporates, Companies House au Royaume-Uni, registres locaux) ;
-- le cross-référencement des dirigeants (un même individu qui apparaît comme directeur de 15 sociétés dans 5 juridictions est suspect) ;
-- l'analyse des flux financiers (des sociétés sans activité économique visible mais avec des flux bancaires importants) ;
-- la vérification de la substance (la société a-t-elle des employés, des locaux, une activité réelle ?).
+L'Europe n'est pas épargnée. Au **Royaume-Uni**, sociétés et *partnerships* sont rapides et bon marché à créer, et l'ont longtemps été sans contrôle d'identité des dirigeants : une adresse à Londres n'est pas un gage de sérieux. Les **pays baltes**, longtemps recherchés pour leurs licences crypto faciles, ont nettement durci leur contrôle.
 
-**Où ?** Le choix dépend du service recherché, et la carte bouge :
-
-- **Émirats arabes unis** (sociétés en zone franche) : conversion de cryptomonnaies, immobilier.
-- **Îles Vierges britanniques, Seychelles** : opacité de la propriété. MEXC, plateforme exclue du système financier américain en novembre 2026, est basée aux Seychelles.[^mexc]
-- **Royaume-Uni** : sociétés et *partnerships* rapides et bon marché à créer, longtemps sans contrôle d'identité des dirigeants. Une adresse à Londres n'est pas un gage de sérieux.
-- **Kirghizistan** : devenu une place d'enregistrement de plateformes crypto liées au contournement des sanctions russes, au point d'être visé par l'Union européenne en décembre 2026.[^trm-sanctions]
-- **Hong Kong, Cambodge, Asie du Sud-Est** : façades des réseaux d'arnaque. La troisième vague de sanctions contre le Prince Group visait à elle seule 41 sociétés.[^prince-ecrans]
-- **Pays baltes** : longtemps recherchés pour leurs licences crypto faciles, ils ont nettement durci leur contrôle.
+Plus à l'est, le **Kirghizistan** est devenu une place d'enregistrement de plateformes crypto liées au contournement des sanctions russes, au point d'être visé par l'Union européenne en décembre 2026.[^trm-sanctions] **Hong Kong**, le **Cambodge** et le reste de l'Asie du Sud-Est abritent les façades des réseaux d'arnaque : la troisième vague de sanctions contre le Prince Group visait à elle seule 41 sociétés.[^prince-ecrans]
 
 Lire l'adresse avant le pays : des centaines de sociétés domiciliées au même numéro signalent un domiciliataire, pas un complice.
 
@@ -60,43 +43,21 @@ Lire l'adresse avant le pays : des centaines de sociétés domiciliées au même
 
 Tous les regroupements d'acteurs ne sont pas des organisations formelles. De nombreux écosystèmes gravitent autour de communautés informelles — forums spécialisés, canaux Telegram, serveurs Discord — qui fonctionnent comme des écosystèmes sociaux sans hiérarchie formelle.
 
-Ces communautés se caractérisent par :
-
-- une hiérarchie informelle (les membres les plus anciens, les plus actifs, ou les plus compétents ont plus d'influence sans titre officiel) ;
-- des codes d'entrée (certains canaux Telegram exigent un vouching, un paiement, ou une preuve de compétence technique) ;
-- des normes comportementales (les forums russophones ont des règles non écrites strictes : ne pas cibler la Russie, ne pas arnaquer les autres membres, ne pas coopérer avec les forces de l'ordre) ;
-- des mécanismes de sanction informels (bannissement, exposition publique, blacklisting).
+Ces communautés se caractérisent par une hiérarchie informelle (les membres les plus anciens, les plus actifs, ou les plus compétents ont plus d'influence sans titre officiel), des codes d'entrée (certains canaux Telegram exigent un vouching, un paiement, ou une preuve de compétence technique), des normes comportementales (les forums russophones ont des règles non écrites strictes : ne pas cibler la Russie, ne pas arnaquer les autres membres, ne pas coopérer avec les forces de l'ordre), et des mécanismes de sanction informels (bannissement, exposition publique, blacklisting).
 
 L'analyste doit éviter de traiter une communauté comme une organisation. Tous les membres d'un forum ne coopèrent pas entre eux. Deux personnes actives sur le même canal Telegram ne sont pas nécessairement complices. La communauté est un espace social dans lequel des transactions et des coopérations se forment, mais le fait d'y participer ne constitue pas en soi un lien opérationnel.
 
-**Cas à part : The Com.** Le FBI décrit un écosystème en ligne international, surtout anglophone, dont beaucoup de membres sont mineurs, en trois sous-ensembles : *Hacker Com* (intrusion, vol de cryptomonnaies), *In Real Life Com* (violences à la commande, *swatting*) et *Extortion Com* (chantage, y compris sexuel, sur des mineurs).[^fbi-com] Trois conséquences pour l'analyste :
+**Cas à part : The Com.** Le FBI décrit un écosystème en ligne international, surtout anglophone, dont beaucoup de membres sont mineurs. Il y distingue trois sous-ensembles : *Hacker Com* (intrusion, vol de cryptomonnaies), *In Real Life Com* (violences à la commande, *swatting*) et *Extortion Com* (chantage, y compris sexuel, sur des mineurs).[^fbi-com]
 
-- le **prestige** compte autant que l'argent : les vantardises publiques sont une source, et une source d'erreurs ;
-- la menace devient **physique** : *swatting* de dirigeants, intimidation des familles. Une cellule de crise doit prévoir la sécurité des personnes ;
-- l'appartenance est **revendiquée ou niée à volonté** : ShinyHunters a contesté tout lien avec The Com.[^sh-com]
+Ce milieu oblige l'analyste à changer ses habitudes. Le **prestige** y compte autant que l'argent : les vantardises publiques sont une source, et une source d'erreurs. La menace y devient **physique**, avec le *swatting* de dirigeants ou l'intimidation des familles, si bien qu'une cellule de crise doit prévoir la sécurité des personnes. L'appartenance, enfin, est **revendiquée ou niée à volonté** : ShinyHunters a contesté tout lien avec The Com.[^sh-com]
 
 ## 7.4 Franchises et affiliations — le modèle RaaS comme archétype
 
 Le Ransomware-as-a-Service est le modèle organisationnel le plus important de la cybercriminalité contemporaine, et il se réplique dans d'autres domaines.
 
-Le mécanisme est le suivant : un opérateur central :
+Le mécanisme est le suivant : un opérateur central développe le ransomware, fournit le builder (outil de génération de variants), met en place un panel de contrôle (interface web sécurisée pour gérer les victimes, suivre les paiements, accéder aux outils de négociation), opère un leak site (pour la double extorsion), et recrute des affiliés. Les affiliés paient un dépôt initial (typiquement quelques centaines de dollars pour les plateformes entrantes, plus pour les plateformes premium — LockBit 5.0 demande environ 500$ en Bitcoin) et s'engagent à verser un pourcentage de chaque rançon payée (10 à 20 % pour l'opérateur, davantage sur les programmes anciens). L'affilié gère autonomement la compromission, le déploiement, et la négociation.
 
-- développe le ransomware ;
-- fournit le builder (outil de génération de variants) ;
-- met en place un panel de contrôle (interface web sécurisée pour gérer les victimes, suivre les paiements, accéder aux outils de négociation) ;
-- opère un leak site (pour la double extorsion) ;
-- recrute des affiliés.
-
-Les affiliés paient un dépôt initial (typiquement quelques centaines de dollars pour les plateformes entrantes, plus pour les plateformes premium — LockBit 5.0 demande environ 500$ en Bitcoin) et s'engagent à verser un pourcentage de chaque rançon payée (10 à 20 % pour l'opérateur, davantage sur les programmes anciens).
-
-L'affilié gère autonomement la compromission, le déploiement, et la négociation.
-
-Ce modèle se réplique dans :
-
-- le Phishing-as-a-Service (kits de phishing pré-construits avec panels de récupération de credentials, vendus par abonnement mensuel) ;
-- le Malware-as-a-Service (infostealers comme Lumma, vendus entre 250 et 20 000$ selon le tier — voir Ch.16) ;
-- le DDoS-for-hire (plateformes de stress testing/booter qui sont en réalité des services de DDoS à la demande) ;
-- les botnets en location.
+Ce modèle se réplique dans le Phishing-as-a-Service (kits de phishing pré-construits avec panels de récupération de credentials, vendus par abonnement mensuel), le Malware-as-a-Service (infostealers comme Lumma, vendus entre 250 et 20 000$ selon le tier — voir Ch.16), le DDoS-for-hire (plateformes de stress testing/booter qui sont en réalité des services de DDoS à la demande), et les botnets en location.
 
 **Ouvert, semi-fermé, fermé.** Europol distingue les programmes selon leur recrutement : ouvert à qui paie, réservé à des candidats cooptés, ou limité à une équipe interne.[^europol-rancon] La distinction change l'analyse : plus le programme est ouvert, moins la marque renseigne sur l'attaquant, et plus il faut analyser l'intrusion elle-même.
 

@@ -13,11 +13,7 @@ up:
 
 L'Analysis of Competing Hypotheses (ACH) est une méthode structurée développée par Richards Heuer pour la CIA, conçue pour contrer le biais de confirmation. Le principe est de formuler plusieurs hypothèses mutuellement exclusives, puis de tester systématiquement chaque donnée disponible contre toutes les hypothèses — pas seulement contre l'hypothèse préférée. On cherche à **réfuter** : l'hypothèse retenue est celle qui a le moins d'éléments contre elle, pas celle qui en a le plus pour elle.
 
-Dans le contexte de la cartographie d'écosystèmes, les hypothèses concurrentes portent typiquement :
-
-- sur l'attribution (qui est derrière l'attaque ?) ;
-- la motivation (pourquoi cette cible ?) ;
-- la structure (quel est le lien entre les acteurs ?).
+Dans le contexte de la cartographie d'écosystèmes, les hypothèses concurrentes portent typiquement sur l'attribution (qui est derrière l'attaque ?), la motivation (pourquoi cette cible ?), et la structure (quel est le lien entre les acteurs ?).
 
 **Les huit étapes de Heuer :**[^heuer]
 
@@ -38,7 +34,7 @@ fiabilité de la source × crédibilité de l'information
 
 Le système standard de cotation du renseignement (dit « de l'Amirauté », repris par l'OTAN et par la communauté CTI)[^admiralty] évalue chaque information sur deux axes indépendants.
 
-**Fiabilité de la source (A à F) :**
+La **fiabilité de la source** se note de A à F. Elle juge l'émetteur, d'après ce que l'on sait de lui :
 
 - **A** — Source dont la fiabilité ne fait pas de doute (constat technique que l'on a fait soi-même, décision de justice)
 - **B** — Source généralement fiable (éditeur CTI reconnu, base commerciale de référence)
@@ -47,7 +43,7 @@ Le système standard de cotation du renseignement (dit « de l'Amirauté », rep
 - **E** — Source peu fiable (source déjà prise à mentir ou à fabriquer)
 - **F** — Fiabilité non évaluable (source inconnue ou première utilisation : c'est la note **par défaut** d'un pseudo ou d'un blog que l'on découvre)
 
-**Crédibilité de l'information (1 à 6) :**
+La **crédibilité de l'information** se note de 1 à 6. Elle juge le contenu, d'après ce que l'on peut recouper :
 
 - **1** — Confirmée par d'autres sources indépendantes
 - **2** — Probablement vraie (cohérente avec d'autres informations, logique)
@@ -56,19 +52,19 @@ Le système standard de cotation du renseignement (dit « de l'Amirauté », rep
 - **5** — Improbable (contredit par la majorité des autres sources)
 - **6** — Véracité non évaluable
 
-**Coter le fait, pas l'outil.** Une même source livre des informations de valeur inégale :
+**Coter le fait, pas l'outil.** Une même source livre des informations de valeur inégale, et c'est là que se commettent la plupart des erreurs.
 
-- **Un enregistrement RDAP ou WHOIS.** La date de création est fiable (A2). Le nom du titulaire est une simple *déclaration* : il peut être faux ou volé (F6 tant qu'on n'a rien recoupé).
-- **La blockchain.** Que la transaction ait eu lieu est certain (A1). Que cette adresse appartienne à tel groupe est l'opinion d'un éditeur (B3, rarement mieux).
-- **Un message de forum.** Que le message existe et ait été posté par ce compte : A1 si on l'a vu soi-même. Que son contenu soit vrai : F6, puis D3 quand on connaît le vendeur.
-- **Un rapport d'éditeur reconnu** : B2 pour ce qu'il a observé chez ses clients, B3 pour ce qu'il en déduit.
-- **Un article de blog anonyme** : F6, quel que soit son ton.
+Prenons un **enregistrement RDAP ou WHOIS**. La date de création est fiable (A2). Le nom du titulaire est une simple *déclaration* : il peut être faux ou volé, et reste en F6 tant qu'on n'a rien recoupé.
+
+La **blockchain** appelle la même distinction. Que la transaction ait eu lieu est certain (A1). Que cette adresse appartienne à tel groupe est l'opinion d'un éditeur (B3, rarement mieux).
+
+Pour un **message de forum**, que le message existe et ait été posté par ce compte vaut A1 si on l'a vu soi-même. Que son contenu soit vrai vaut F6, puis D3 quand on connaît le vendeur. Un **rapport d'éditeur reconnu** mérite B2 pour ce qu'il a observé chez ses clients, B3 pour ce qu'il en déduit. Un **article de blog anonyme** reste en F6, quel que soit son ton.
 
 **Les deux notes sont indépendantes.** Une source médiocre peut dire vrai (E2), une excellente source se tromper (A4). Si toutes les cotations d'un rapport sont sur la diagonale A1, B2, C3, l'analyste a coté une impression, deux fois.
 
 ## 13.3 Formulation prudente
 
-Trois choses distinctes, que les rapports mélangent sans cesse :
+Le vocabulaire de l'analyste reflète sa rigueur. Il doit surtout séparer trois choses que les rapports mélangent sans cesse :
 
 - **la cotation** (B2) juge une *information* ;
 - **la probabilité** (« probable », « très improbable ») juge un *événement* ou une hypothèse ;
@@ -76,19 +72,9 @@ Trois choses distinctes, que les rapports mélangent sans cesse :
 
 On peut donc écrire : « il est probable (55 à 75 %) que l'affilié ait agi seul ; confiance faible, car nous n'avons qu'une source ». Écrire « confiance élevée (B2) » mélange les deux échelles et ne veut rien dire. Voir [le cours CTI](../../cyber-threat-intelligence-analyser-et-reduire-l-incertitude/02-partie-ii-le-metier-d-analyste/04-chapitre-9-calibrer.md#91-confiance-probabilite-gravite-trois-axes-independants).
 
-**Formulations utiles :**
+Les **formulations utiles** annoncent leur degré de certitude. « Les données suggèrent que… » convient à une hypothèse encore fragile. « Il est probable que… » suppose que l'échelle de probabilité soit jointe au rapport. « Selon notre hypothèse principale… » oblige à citer les autres. « Nous n'avons pas pu établir si… » nomme un angle mort, ce que trop peu de rapports font.
 
-- « Les données suggèrent que… » pour une hypothèse encore fragile ;
-- « Il est probable que… », avec l'échelle de probabilité jointe au rapport ;
-- « Selon notre hypothèse principale… », en citant les autres ;
-- « Nous n'avons pas pu établir si… » pour un angle mort.
-
-Les formulations à proscrire :
-
-- « kr0n0s_ops est le cybercriminel X » (affirmation d'identité sans nuance) ;
-- « le groupe Y a attaqué Z » (attribution catégorique) ;
-- « les preuves montrent que... » (l'analyste CTI ne produit pas des preuves au sens judiciaire) ;
-- « il est certain que... » (réserver la certitude aux faits constatés, jamais à une attribution).
+Les formulations à proscrire incluent « kr0n0s_ops est le cybercriminel X » (affirmation d'identité sans nuance), « le groupe Y a attaqué Z » (attribution catégorique), « les preuves montrent que... » (l'analyste CTI ne produit pas des preuves au sens judiciaire), et « il est certain que... » (la certitude est réservée aux faits constatés, jamais à une attribution).
 
 La bonne formulation est : « Plusieurs indices indépendants (même adresse e-mail dans le WHOIS historique et dans une base de forum, pseudo peu courant, profil linguistique et horaires cohérents) rendent probable que les comptes kr0n0s_ops sur XSS, GitHub et Telegram soient contrôlés par la même entité. Confiance modérée : aucun message signé ne le confirme. L'identité réelle de cette entité n'a pas pu être établie dans le cadre de cette investigation. »
 

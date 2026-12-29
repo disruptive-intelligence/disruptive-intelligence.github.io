@@ -25,14 +25,13 @@ La chaîne de valeur complète d'une opération ransomware typique comprend les 
 - cash-out (exchange, OTC, mules) ;
 - réinvestissement (dans l'infrastructure, les outils, et les opérations suivantes).
 
+Toutes les étapes ne sont pas nécessaires. Dans une extorsion sans chiffrement, le déploiement du ransomware disparaît, et la négociation porte sur le seul silence de l'attaquant. L'ordre peut aussi varier, mais les deux extrémités restent les mêmes : un accès à obtenir, et de l'argent à rendre utilisable.
+
 ## 18.2 Points de concentration et points de fragilité
 
-La chaîne de valeur révèle les points où beaucoup de valeur transite par peu d'acteurs. Les principaux points de concentration sont, du plus au moins concentré :
+La chaîne de valeur révèle les points où beaucoup de valeur transite par peu d'acteurs.
 
-- les hébergeurs bulletproof dominants (une poignée de fournisseurs héberge une proportion significative de l'infrastructure malveillante mondiale) ;
-- les points de sortie vers la monnaie réelle (quelques plateformes et réseaux de courtiers) ;
-- les fournisseurs de loaders et de signature de code ;
-- les plateformes RaaS, dont la concentration a nettement reculé en 2026.
+Les plus concentrés sont les **hébergeurs bulletproof** dominants : une poignée de fournisseurs héberge une proportion significative de l'infrastructure malveillante mondiale. Viennent ensuite les **points de sortie vers la monnaie réelle**, où quelques plateformes et réseaux de courtiers sont utilisés de façon disproportionnée, puis les **fournisseurs de loaders et de signature de code**. Les **plateformes RaaS**, longtemps en tête de cette liste, ont vu leur concentration nettement reculer en 2026.
 
 Ces points de concentration sont aussi les points de fragilité : si un hébergeur bulletproof majeur est déconnecté, des dizaines d'opérations sont simultanément impactées. Si un mixer est saisi (comme Chipmixer en 2023 ou Sinbad fin 2023), les acteurs doivent trouver des alternatives, ce qui prend du temps et expose les flux à davantage de traçabilité pendant la transition.
 

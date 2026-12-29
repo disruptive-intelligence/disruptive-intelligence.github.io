@@ -11,15 +11,7 @@ up:
 
 ## 6.1 L'identité clandestine comme objet composite
 
-Dans le monde clandestin, un acteur n'a pas « un nom » — il a un faisceau d'identifiants fragmentés, distribués sur plusieurs plateformes, parfois contradictoires, parfois intentionnellement trompeurs. L'identité clandestine est un objet composite qui comprend :
-
-- un ou plusieurs pseudonymes (le handle utilisé sur les forums et canaux) ;
-- des adresses email (souvent multiples, certaines jetables, d'autres réutilisées par erreur) ;
-- des clés PGP ou de chiffrement (utilisées pour la communication sécurisée et parfois comme identifiant stable) ;
-- des avatars et photos de profil (parfois réutilisés d'une plateforme à l'autre) ;
-- des numéros de téléphone (pour les comptes Telegram, souvent des numéros VoIP) ;
-- des wallets crypto (qui peuvent servir d'identifiant stable si réutilisés) ;
-- un profil comportemental (horaires d'activité, style d'écriture, sujets d'intérêt, langues parlées).
+Dans le monde clandestin, un acteur n'a pas « un nom » — il a un faisceau d'identifiants fragmentés, distribués sur plusieurs plateformes, parfois contradictoires, parfois intentionnellement trompeurs. L'identité clandestine est un objet composite qui comprend un ou plusieurs pseudonymes (le handle utilisé sur les forums et canaux), des adresses email (souvent multiples, certaines jetables, d'autres réutilisées par erreur), des clés PGP ou de chiffrement (utilisées pour la communication sécurisée et parfois comme identifiant stable), des avatars et photos de profil (parfois réutilisés d'une plateforme à l'autre), des numéros de téléphone (pour les comptes Telegram, souvent des numéros VoIP), des wallets crypto (qui peuvent servir d'identifiant stable si réutilisés), et un profil comportemental (horaires d'activité, style d'écriture, sujets d'intérêt, langues parlées).
 
 La distinction fondamentale est celle entre l'individu réel (la personne physique derrière le clavier) et la persona (l'identité construite pour opérer dans l'espace clandestin). Un individu peut contrôler plusieurs personas distinctes pour compartimenter ses activités. Inversement, une persona peut être partagée entre plusieurs individus (un compte de forum peut changer de main, un pseudo peut être « vendu » avec son historique de réputation).
 
@@ -29,28 +21,23 @@ Pour l'analyste, l'objectif n'est pas d'identifier « qui est kr0n0s_ops dans la
 
 La sécurité opérationnelle (OPSEC) des acteurs clandestins varie considérablement, et c'est cette variation qui crée les opportunités d'investigation.
 
-Les acteurs sophistiqués compartimentent rigoureusement :
-
-- un pseudo par activité ;
-- des emails jetables créés pour chaque opération ;
-- des wallets à usage unique ;
-- des systèmes opérationnels différents pour chaque rôle ;
-- une discipline stricte sur les horaires de connexion (pour masquer le fuseau horaire réel) ;
-- l'utilisation systématique de VPN, Tor, et machines virtuelles.
-
-Face à un acteur parfaitement compartimenté, la cartographie identitaire est extrêmement difficile.
+Les acteurs sophistiqués compartimentent rigoureusement : un pseudo par activité, des emails jetables créés pour chaque opération, des wallets à usage unique, des systèmes opérationnels différents pour chaque rôle, une discipline stricte sur les horaires de connexion (pour masquer le fuseau horaire réel), et l'utilisation systématique de VPN, Tor, et machines virtuelles. Face à un acteur parfaitement compartimenté, la cartographie identitaire est extrêmement difficile.
 
 Les acteurs moins disciplinés — et c'est la majorité — réutilisent des identifiants d'une plateforme à l'autre. Le même pseudo sur un forum de carding et sur un profil GitHub personnel. Le même email ProtonMail pour enregistrer un domaine C2 et pour s'inscrire sur un site de jeu en ligne. Le même mot de passe (révélé dans une breach) sur un compte criminel et sur un compte personnel. C'est cette réutilisation qui crée les pivots permettant de relier les activités et, potentiellement, de remonter vers l'identité réelle.
 
 L'erreur OPSEC la plus fréquente est temporelle : un acteur qui commence ses activités avec une mauvaise OPSEC (utilisant des identifiants personnels, se connectant sans VPN) puis améliore sa sécurité au fil du temps. Les traces anciennes restent dans les bases de données historiques (WHOIS historique, breaches anciennes, caches de moteurs de recherche, archives web) et constituent des « fossiles numériques » exploitables par l'analyste.
 
-**Où la compartimentation casse, concrètement.** Les identifications publiques des dernières années reposent rarement sur une faille cryptographique, presque toujours sur un de ces points :
+**Où la compartimentation casse, concrètement.** Les identifications publiques des dernières années reposent rarement sur une faille cryptographique. Elles tiennent presque toujours à l'un de ces cinq points faibles.
 
-- **L'ancien e-mail de récupération.** Une adresse personnelle ouverte à l'adolescence, réutilisée pour enregistrer un domaine ou un compte de forum.
-- **Le paiement.** Un domaine, un serveur ou un VPN payé une seule fois avec un moyen de paiement nominatif, ou depuis un exchange KYC.
-- **L'infostealer retourné contre le criminel.** Beaucoup d'acteurs s'infectent eux-mêmes en testant des outils piratés. Le log de leur propre machine contient alors leurs sessions personnelles **et** criminelles, dans le même fichier : c'est le lien le plus fort qui soit entre deux identités.
-- **La base du forum elle-même.** Saisie ou piratée, elle livre e-mails d'inscription, adresses IP et messages privés. L'enquête sur l'administrateur présumé de XSS a ainsi fait ressortir une adresse réutilisée depuis le milieu des années 2000.[^xss-admin]
-- **Le conflit interne.** Les groupes se trahissent. En juin 2025, le canal Telegram de ShinyHunters publiait lui-même les photos et l'identité de deux de ses membres présumés.[^sh-inculpation]
+**L'ancien e-mail de récupération.** Une adresse personnelle ouverte à l'adolescence, réutilisée pour enregistrer un domaine ou un compte de forum.
+
+**Le paiement.** Un domaine, un serveur ou un VPN payé une seule fois avec un moyen de paiement nominatif, ou depuis un exchange KYC.
+
+**L'infostealer retourné contre le criminel.** Beaucoup d'acteurs s'infectent eux-mêmes en testant des outils piratés. Le log de leur propre machine contient alors leurs sessions personnelles **et** criminelles, dans le même fichier : c'est le lien le plus fort qui soit entre deux identités.
+
+**La base du forum elle-même.** Saisie ou piratée, elle livre e-mails d'inscription, adresses IP et messages privés. L'enquête sur l'administrateur présumé de XSS a ainsi fait ressortir une adresse réutilisée depuis le milieu des années 2000.[^xss-admin]
+
+**Le conflit interne.** Les groupes se trahissent. En juin 2025, le canal Telegram de ShinyHunters publiait lui-même les photos et l'identité de deux de ses membres présumés.[^sh-inculpation]
 
 ## 6.3 Analyse linguistique et comportementale
 
@@ -74,13 +61,13 @@ L'**usurpation** est un risque actif : un acteur peut délibérément utiliser l
 
 L'**identité reconstruite** désigne un acteur qui abandonne un pseudo compromis et en crée un nouveau, parfois en achetant un compte ancien sur le marché noir (avec son historique de réputation intact). Cette pratique complique le suivi longitudinal des acteurs.
 
-La règle fondamentale est que l'identification ne s'affirme jamais — elle se qualifie par convergence d'indices indépendants. Trois précautions :
+La règle fondamentale est que l'identification ne s'affirme jamais : elle se qualifie par convergence d'indices indépendants. Trois précautions évitent de se tromper soi-même.
 
-- **Compter les sources, pas les indices.** Le même pseudo, le même e-mail et la même clé PGP recopiés d'un seul profil de forum ne font qu'un indice : celui qui a copié l'un a pu copier les autres.
-- **Chercher ce qui exige un contrôle.** Un message *signé* avec la clé PGP, une connexion au compte, un paiement émis depuis le wallet : cela, un usurpateur ne peut pas l'imiter. Une clé *publique* affichée sur un profil, si.
-- **Chercher l'indice qui contredit.** Deux comptes actifs au même instant dans deux conversations différentes affaiblissent l'hypothèse d'une même personne.
+**Compter les sources, pas les indices.** Le même pseudo, le même e-mail et la même clé PGP recopiés d'un seul profil de forum ne font qu'un indice : celui qui a copié l'un a pu copier les autres.
 
-La convergence est détaillée au Ch.12.
+**Chercher ce qui exige un contrôle.** Un message *signé* avec la clé PGP, une connexion au compte, un paiement émis depuis le wallet : cela, un usurpateur ne peut pas l'imiter. Une clé *publique* affichée sur un profil, si.
+
+**Chercher l'indice qui contredit.** Deux comptes actifs au même instant dans deux conversations différentes affaiblissent l'hypothèse d'une même personne. La convergence est détaillée au Ch.12.
 
 ## 6.5 Fil rouge — NEXUS : la piste identitaire
 

@@ -17,26 +17,13 @@ Maltego est la plateforme de référence pour la cartographie relationnelle en C
 
 Les transforms disponibles dépendent des data partners intégrés : Maltego propose en standard des transforms pour DNS, WHOIS, Shodan, VirusTotal, Have I Been Pwned, et de nombreuses autres sources. Des transforms spécialisées sont disponibles pour des sources premium (DomainTools, Recorded Future, Censys, BuiltWith, etc.). En 2025-2026, Maltego a élargi sa plateforme vers un modèle intégré : Maltego Graph (le graphe desktop classique et sa version navigateur), Maltego Search (OSINT rapide), Maltego Monitor (surveillance de réseaux sociaux), et Maltego Evidence (collecte et préservation de preuves numériques).
 
-**Tarification** (décembre 2026, à revérifier).[^maltego-prix]
-
-- **Basic** : gratuit, Maltego Graph en édition communautaire, 200 crédits par mois.
-- **Basic+** : gratuit, 1 000 crédits, sur demande pour certains profils éligibles.
-- **Entry** : à partir de 3 000 euros par an.
-- **Professional** : à partir de 7 500 euros par an, avec un accès plus large aux données commerciales.
-- **Enterprise** : sur devis, pour les équipes.
+**Tarification** (décembre 2026, à revérifier).[^maltego-prix] Le plan *Basic* est gratuit et donne accès à Maltego Graph en édition communautaire, avec 200 crédits par mois. Une variante *Basic+*, gratuite elle aussi, monte à 1 000 crédits, sur demande, pour certains profils éligibles. Les plans payants commencent à 3 000 euros par an pour *Entry* et à 7 500 euros pour *Professional*, qui ouvre un accès plus large aux données commerciales. *Enterprise*, destiné aux équipes, est sur devis.
 
 Les anciennes licences Classic, XL et Pro qu'on trouve encore dans les tutoriels n'existent plus. Avant un usage professionnel de l'édition gratuite, relire ses conditions d'utilisation.
 
-**Forces :**
+**Forces :** automatisation de l'enrichissement, visualisation immédiate du graphe, écosystème de transforms extensible, collaboration entre analystes, intégration avec de nombreuses sources de données.
 
-- automatisation de l'enrichissement, visualisation immédiate du graphe, écosystème de transforms extensible, collaboration entre analystes, intégration avec de nombreuses sources de données.
-
-**Limites :**
-
-- les résultats des transforms sont bruts et nécessitent une validation humaine systématique (un transform peut retourner des faux positifs ou des données obsolètes) ;
-- les transforms premium sont coûteuses (chaque data partner a sa propre tarification) ;
-- la qualité du résultat dépend directement de la qualité des sources interrogées ;
-- le graphe peut devenir rapidement illisible avec trop d'entités sans nettoyage régulier.
+**Limites :** les résultats des transforms sont bruts et nécessitent une validation humaine systématique (un transform peut retourner des faux positifs ou des données obsolètes), les transforms premium sont coûteuses (chaque data partner a sa propre tarification), la qualité du résultat dépend directement de la qualité des sources interrogées, et le graphe peut devenir rapidement illisible avec trop d'entités sans nettoyage régulier.
 
 > **Bonne pratique :** Ne jamais lancer toutes les transforms d'un coup sur une entité (le « Run All Transforms » est le piège du débutant). Choisir les transforms pertinentes en fonction de la question analytique. Valider chaque résultat avant de pivoter dessus. Un graphe Maltego est un outil exploratoire, pas un verdict.
 
@@ -44,17 +31,9 @@ Les anciennes licences Classic, XL et Pro qu'on trouve encore dans les tutoriels
 
 Gephi est un logiciel open source d'analyse et de visualisation de réseaux, particulièrement adapté aux grands jeux de données que Maltego gère difficilement.
 
-**Quand utiliser Gephi plutôt que Maltego :**
+**Quand utiliser Gephi plutôt que Maltego :** lorsque le graphe dépasse plusieurs centaines de nœuds et que l'analyse visuelle dans Maltego devient confuse, lorsque l'objectif est de calculer des métriques de réseau formelles (centralité, betweenness, détection de communautés, densité), ou lorsque l'analyste veut produire des visualisations publication-ready avec un contrôle fin sur le layout et le style.
 
-- lorsque le graphe dépasse plusieurs centaines de nœuds et que l'analyse visuelle dans Maltego devient confuse ;
-- lorsque l'objectif est de calculer des métriques de réseau formelles (centralité, betweenness, détection de communautés, densité) ;
-- ou lorsque l'analyste veut produire des visualisations publication-ready avec un contrôle fin sur le layout et le style.
-
-**Fonctionnement.** Gephi importe des données structurées (fichiers CSV de nœuds et d'arêtes, fichiers GEXF, GraphML, ou export depuis Maltego) et permet :
-
-- d'appliquer des algorithmes de layout (ForceAtlas2 est le plus courant pour les réseaux sociaux et criminels, Yifan Hu pour les très grands graphes) ;
-- de calculer des métriques (degree centrality pour les hubs, betweenness centrality pour les brokers, modularity pour la détection de communautés) ;
-- de filtrer visuellement (par attribut, par métrique, par composante connectée).
+**Fonctionnement.** Gephi importe des données structurées (fichiers CSV de nœuds et d'arêtes, fichiers GEXF, GraphML, ou export depuis Maltego) et permet d'appliquer des algorithmes de layout (ForceAtlas2 est le plus courant pour les réseaux sociaux et criminels, Yifan Hu pour les très grands graphes), de calculer des métriques (degree centrality pour les hubs, betweenness centrality pour les brokers, modularity pour la détection de communautés), et de filtrer visuellement (par attribut, par métrique, par composante connectée).
 
 ![Grand graphe social : un noyau dense, des grappes périphériques et de nombreux nœuds isolés](../../../../assets/cartographie-des-ecosystemes-cybercriminels-reseau-gephi.webp)
 
@@ -72,12 +51,7 @@ L'avantage d'Obsidian pour l'investigation CTI est la flexibilité : l'analyste 
 
 **i2 Analyst's Notebook** (longtemps IBM, vendu à Harris Computer en 2022) est la référence historique dans les forces de l'ordre et les services de renseignement pour la production analytique formelle. Il permet de construire des graphes relationnels, des chronologies, et des analyses de flux financiers avec un formalisme rigoureux et une production de rapports « court-ready » (acceptables comme pièces dans une procédure judiciaire). L'outil est commercial et son coût est significatif (plusieurs milliers d'euros par licence), ce qui le réserve principalement aux organisations institutionnelles.
 
-**Alternatives et compléments :**
-
-- yEd (gratuit, pour des graphes simples et des organigrammes) ;
-- draw.io/diagrams.net (gratuit, en ligne, pour des schémas rapides) ;
-- Miro ou Excalidraw (pour le brainstorming visuel collaboratif) ;
-- les notebooks Jupyter avec NetworkX (pour l'analyse programmatique en Python).
+**Alternatives et compléments :** yEd (gratuit, pour des graphes simples et des organigrammes), draw.io/diagrams.net (gratuit, en ligne, pour des schémas rapides), Miro ou Excalidraw (pour le brainstorming visuel collaboratif), et les notebooks Jupyter avec NetworkX (pour l'analyse programmatique en Python).
 
 **OpenCTI et MISP** méritent une place à part : ils stockent entités et relations au format STIX 2.1, donc réutilisables et partageables, là où un graphe Maltego meurt souvent avec l'enquête. Le bon enchaînement : explorer dans Maltego, raisonner dans Obsidian, capitaliser dans OpenCTI.
 
@@ -85,13 +59,11 @@ L'avantage d'Obsidian pour l'investigation CTI est la flexibilité : l'analyste 
 
 L'analyse des flux financiers en cryptomonnaie est une composante essentielle de la cartographie d'écosystèmes criminels. Les outils se répartissent en deux catégories : les outils gratuits ou à faible coût accessibles aux analystes, et les plateformes professionnelles utilisées par les forces de l'ordre et les institutions financières.
 
-**Outils accessibles.**
+**Outils accessibles.** Pour Bitcoin, **mempool.space** est un explorateur libre qui signale en plus les défauts de confidentialité d'une transaction. Les autres blockchains ont chacune le leur : Etherscan pour Ethereum, BscScan, Polygonscan ou Solscan pour les suivantes, Blockchair pour en interroger plusieurs. **Tronscan** est devenu indispensable, l'USDT sur Tron étant le support de prédilection du blanchiment (voir Ch.20).
 
-- **mempool.space** : explorateur Bitcoin libre, qui signale les défauts de confidentialité d'une transaction.
-- **Blockchair, Etherscan et équivalents** (Tronscan, BscScan, Polygonscan, Solscan) : un explorateur par blockchain. **Tronscan** est devenu indispensable, l'USDT sur Tron étant le support de prédilection du blanchiment (voir Ch.20).
-- **Arkham** : attribution d'adresses à des entités connues, en accès gratuit avec options payantes. Ses étiquettes sont utiles comme pistes, pas comme preuves.
-- **Breadcrumbs, MetaSleuth** : dessin d'un graphe de transactions à partir d'une adresse.
-- **OXT.me** a longtemps été la référence gratuite pour Bitcoin. Il est hors ligne depuis avril 2024, disparu avec la saisie de l'infrastructure de Samourai Wallet, dont il dépendait.[^oxt-fin] Les tutoriels qui s'appuient sur lui sont périmés.
+Deux familles d'outils aident ensuite à interpréter. **Arkham** rattache des adresses à des entités connues, en accès gratuit avec options payantes ; ses étiquettes sont utiles comme pistes, pas comme preuves. **Breadcrumbs** et **MetaSleuth** dessinent un graphe de transactions à partir d'une adresse.
+
+**OXT.me** a longtemps été la référence gratuite pour Bitcoin. Il est hors ligne depuis avril 2024, disparu avec la saisie de l'infrastructure de Samourai Wallet, dont il dépendait.[^oxt-fin] Les tutoriels qui s'appuient sur lui sont périmés.
 
 **Plateformes professionnelles.** Chainalysis (Reactor), TRM Labs, Elliptic et Crystal Intelligence dominent le marché. Leur valeur n'est pas dans le graphe mais dans la base d'attribution : des adresses rattachées à des services, à des sanctions, à des groupes. Elles suivent les fonds à travers les ponts et les échanges décentralisés, coûtent plusieurs dizaines de milliers d'euros par an et s'adressent surtout aux institutions, aux banques et aux plateformes. Deux éditeurs peuvent attribuer différemment la même adresse : leurs chiffres ne se comparent pas, et ne s'additionnent pas.
 
@@ -101,12 +73,11 @@ L'analyse des flux financiers en cryptomonnaie est une composante essentielle de
 
 Sans reproduire le contenu d'un cours OSINT dédié, il est utile de rappeler les techniques OSINT spécifiquement pertinentes pour la cartographie d'écosystèmes cybercriminels.
 
-- **WHOIS historique** (DomainTools, SecurityTrails, WhoisXMLAPI) : les données courantes, servies par RDAP, sont presque toujours masquées, mais les données historiques peuvent révéler des erreurs OPSEC passées — un email réel, un nom, une organisation.
-- **Certificate Transparency** (crt.sh, Censys) : les certificats SSL/TLS émis pour un domaine sont publics et historisés. Ils peuvent révéler des sous-domaines cachés, des certificats multi-domaines qui listent plusieurs noms d'un même exploitant, et des patterns d'infrastructure.
-- **Recherche de pseudos** (Sherlock, Namechk, WhatsMyName) : vérifier si un pseudo apparaît sur d'autres plateformes (réseaux sociaux, GitHub, forums).
-- **Bases de données de breaches** (DeHashed, IntelX, Snusbase) : vérifier si un email ou un pseudo apparaît dans des fuites, avec le mot de passe ou l'adresse IP associés. Le risque juridique du Ch.4 s'applique : validation préalable, recherche limitée à l'indicateur, rien d'aspiré.
-- **Shodan/Censys** : scanner les IP identifiées pour trouver des services exposés (panels C2, interfaces d'administration, services mal configurés).
-- **Google Dorks** : recherches avancées sur le web visible pour trouver des fichiers, des configurations, ou des pages liées à l'infrastructure identifiée.
+Tout commence en général par le domaine. Le **WHOIS historique** (DomainTools, SecurityTrails, WhoisXMLAPI) reste précieux : les données courantes, servies par RDAP, sont presque toujours masquées, mais les données anciennes peuvent révéler des erreurs OPSEC passées, comme un email réel, un nom ou une organisation. **Certificate Transparency** (crt.sh, Censys) le complète, puisque les certificats SSL/TLS émis pour un domaine sont publics et historisés. Ils peuvent révéler des sous-domaines cachés, des certificats multi-domaines qui listent plusieurs noms d'un même exploitant, et des patterns d'infrastructure.
+
+Vient ensuite l'acteur. La **recherche de pseudos** (Sherlock, Namechk, WhatsMyName) vérifie si un pseudo apparaît sur d'autres plateformes : réseaux sociaux, GitHub, forums. Les **bases de données de breaches** (DeHashed, IntelX, Snusbase) indiquent si un email ou un pseudo figure dans des fuites, avec le mot de passe ou l'adresse IP associés. Le risque juridique du Ch.4 s'applique : validation préalable, recherche limitée à l'indicateur, rien d'aspiré.
+
+**Shodan** et **Censys** renseignent sur les adresses IP identifiées, en montrant les services exposés : panels C2, interfaces d'administration, services mal configurés. Les **Google Dorks**, enfin, sont des recherches avancées sur le web visible, pour trouver des fichiers, des configurations ou des pages liées à l'infrastructure.
 
 ## 5.6 Workflow type — le processus en 7 étapes
 

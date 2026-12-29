@@ -19,10 +19,11 @@ up:
 
 **Phase 4 : La fragmentation (depuis 2024).** Cronos, l'exit scam d'ALPHV et la chute de RansomHub cassent le règne des grandes marques.
 
-- **Plus d'acteurs, plus petits.** 117 marques ont revendiqué au moins une victime au troisième trimestre 2026, dont 42 pour la première fois. Les dix premières ne pèsent plus que 49 % des victimes publiées, contre 71 % au premier trimestre.[^cp-t3-3]
-- **Plus d'attaques, moins d'argent.** En 2025, les victimes revendiquées augmentent de 50 %, mais les rançons tracées reculent de 8 %, à 820 millions de dollars. Environ 28 % des victimes auraient payé, un plancher.[^chainalysis-rancon-2]
-- **Le vol sans chiffrement**, et l'identité comme porte d'entrée.
-- **Des équipes anglophones, jeunes et sociales**, à côté du monde russophone (voir Ch.7).
+Le premier effet est l'émiettement : **plus d'acteurs, plus petits**. Au troisième trimestre 2026, 117 marques ont revendiqué au moins une victime, dont 42 pour la première fois. Les dix premières ne pèsent plus que 49 % des victimes publiées, contre 71 % au premier trimestre.[^cp-t3-3]
+
+Le deuxième est économique : **plus d'attaques, moins d'argent**. En 2025, les victimes revendiquées augmentent de 50 %, mais les rançons tracées reculent de 8 %, à 820 millions de dollars. Environ 28 % des victimes auraient payé, un plancher.[^chainalysis-rancon-2]
+
+La méthode change aussi. Le **vol sans chiffrement** se répand, et l'identité devient la porte d'entrée principale. Des **équipes anglophones, jeunes et très présentes sur les réseaux** s'installent à côté du monde russophone (voir Ch.7).
 
 ![Courbe des pertes déclarées au FBI, de 17,8 millions de dollars en 2001 à 20,9 milliards en 2025](../../../../assets/cartographie-des-ecosystemes-cybercriminels-ic3-pertes-par-an.webp)
 
@@ -56,11 +57,13 @@ Chaque opération de disruption majeure révèle la structure de l'écosystème 
 
 **L'accès se dévalue.** Le DBIR situe la valeur médiane d'un accès simple autour de 700 dollars, celle d'un compte administrateur autour de 1 300.[^dbir-2] L'offre explose, les accès de qualité restent chers.
 
-**L'IA a changé d'échelle en dix-huit mois.** Trois usages à ne pas confondre :
+**L'IA a changé d'échelle en dix-huit mois.** Ses usages criminels sont souvent confondus, alors que trois phénomènes distincts se superposent.
 
-- **L'assistance**, généralisée : hameçonnage sans fautes, traduction, clonage de voix, tri des données volées, appui au développement. Certains programmes RaaS en font un argument commercial.[^iocta-4]
-- **L'automatisation d'une attaque entière**, encore rare : en juillet 2026, Sysdig a documenté JADEPUFFER, première extorsion par rançongiciel conduite par un agent. Microsoft voit depuis des intrusions comparables, en petit nombre, entrées par des services exposés aux vulnérabilités connues.[^mddr]
-- **Le vol d'IA** : des clés d'API et des comptes cloud volés servent à consommer des modèles aux frais de la victime (*LLMjacking*), parfois plus de 100 000 dollars par jour, puis sont revendus.[^llmjacking]
+L'**assistance** est généralisée : hameçonnage sans fautes, traduction, clonage de voix, tri des données volées, appui au développement. Certains programmes RaaS en font un argument commercial.[^iocta-4]
+
+L'**automatisation d'une attaque entière** reste rare. En juillet 2026, Sysdig a documenté JADEPUFFER, première extorsion par rançongiciel conduite par un agent. Microsoft voit depuis des intrusions comparables, en petit nombre, entrées par des services exposés aux vulnérabilités connues.[^mddr]
+
+Le **vol d'IA**, enfin, est un marché à part. Des clés d'API et des comptes cloud volés servent à consommer des modèles aux frais de la victime (*LLMjacking*), parfois plus de 100 000 dollars par jour, puis sont revendus.[^llmjacking]
 
 Pour la cartographie : l'IA supprime des rôles (traducteur, négociateur débutant, développeur moyen) et brouille les indices de langue et de style.
 

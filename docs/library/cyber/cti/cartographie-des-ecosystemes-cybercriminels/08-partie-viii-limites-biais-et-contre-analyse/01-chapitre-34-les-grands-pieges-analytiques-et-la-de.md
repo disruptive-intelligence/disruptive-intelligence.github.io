@@ -25,14 +25,9 @@ L'effet tunnel est la tendance à s'enfermer dans une piste au détriment des al
 
 ## 34.4 Déception et faux drapeaux
 
-L'adversaire peut façonner activement la perception de l'analyste :
+L'adversaire peut façonner activement la perception de l'analyste. Les techniques de déception les plus simples touchent à l'identité : créer de faux profils pour détourner l'investigation, ou signer du nom d'un acteur connu pour lui attribuer des activités.
 
-- **identités artificielles** : de faux profils pour détourner l'investigation ;
-- **indices plantés** : des éléments pointant vers un autre groupe ;
-- **mimétisme de TTP** : reprendre les techniques, ou la langue, d'un autre ;
-- **pseudo emprunté** : signer du nom d'un acteur connu ;
-- **confusion** : publier des versions contradictoires pour semer le doute ;
-- **fausse revendication** : s'attribuer une attaque, ou republier une vieille fuite comme neuve.
+D'autres touchent aux traces. L'attaquant peut **planter des indices** pointant vers un autre groupe, ou **imiter ses TTP**, jusqu'à la langue employée dans le code. D'autres enfin touchent au récit : publier des versions contradictoires sur les forums pour semer le doute, **revendiquer** une attaque que l'on n'a pas commise, ou republier une vieille fuite comme neuve.
 
 **Le cas d'école : Olympic Destroyer (2018).** Le malware qui a frappé l'ouverture des Jeux de Pyeongchang portait l'empreinte de compilation (*Rich header*) d'un outil nord-coréen. Kaspersky a montré que cet en-tête ne correspondait pas au code réel : il avait été copié pour tromper.[^rich-header] L'opération a ensuite été attribuée au GRU russe. Ne pas confondre avec NotPetya (2017), souvent cité à tort : c'était un sabotage *déguisé en rançongiciel*. Le leurre portait sur le **motif**, pas sur l'auteur.
 
@@ -40,13 +35,17 @@ L'adversaire peut façonner activement la perception de l'analyste :
 
 La défense contre la déception est la rigueur méthodologique : qualifier chaque lien, documenter les niveaux de confiance, maintenir les hypothèses alternatives, et ne jamais conclure sur la base d'un seul type de données. Une question suffit souvent : *cet indice était-il facile à fabriquer, et à qui profite-t-il que je le trouve ?* Un indice coûteux à falsifier (une signature, un flux financier, une habitude tenue des mois) vaut mieux que dix indices gratuits.
 
+---
+
 ## 34.5 L'IA dans la boucle d'analyse
 
-Résumer mille messages russes, extraire des entités, proposer des pivots : le gain est réel. Trois risques aussi :
+Résumer mille messages russes, extraire des entités, proposer des pivots : le gain est réel. Il s'accompagne de trois risques, qui demandent chacun une règle simple.
 
-- **l'invention** : une relation plausible, bien rédigée et fausse. Tout lien proposé par un modèle entre avec la mention « à vérifier » et une source ouverte par un humain ;
-- **l'injection** : un message de forum ou une page web peut contenir des consignes destinées à l'assistant qui les lira. Le contenu collecté reste une donnée, jamais une instruction ;
-- **la fuite** : coller des éléments d'enquête dans un service en ligne, c'est les transmettre à un tiers.
+Le premier est l'**invention** : une relation plausible, bien rédigée et fausse. Tout lien proposé par un modèle entre donc dans le graphe avec la mention « à vérifier », et une source ouverte par un humain.
+
+Le deuxième est l'**injection**. Un message de forum ou une page web peut contenir des consignes destinées à l'assistant qui les lira. Le contenu collecté reste une donnée, jamais une instruction.
+
+Le troisième est la **fuite** : coller des éléments d'enquête dans un service en ligne, c'est les transmettre à un tiers.
 
 [^rich-header]: Kaspersky, [The devil's in the Rich header](https://securelist.com/the-devils-in-the-rich-header/84348/), mars 2018.
 

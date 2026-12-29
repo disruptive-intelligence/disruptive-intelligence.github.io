@@ -17,9 +17,9 @@ Le cas russe est le mieux documenté. Les groupes de ransomware russophones int�
 
 **De la tolérance à la gestion.** Depuis 2023, Recorded Future décrit une « impunité contrôlée », en trois degrés de lien : direct, indirect, tacite.[^darkcov3-2]
 
-- **Ceux qu'on sacrifie** : les services financiers sans valeur stratégique, comme le réseau Cryptex et UAPS, démantelé par la police russe après des sanctions occidentales.
-- **Ceux qu'on protège** : les groupes utiles au renseignement. Le chef présumé de Black Basta, arrêté en Arménie en juin 2024, échappe au tribunal quelques jours plus tard. Les messages fuités suggèrent une aide de responsables russes : une allégation tirée de ses propres échanges, pas un fait établi.[^blackbasta-2]
-- **Ceux qu'on échange** : des cybercriminels détenus à l'Ouest ont été rendus à Moscou lors d'échanges de prisonniers.
+Tous les cybercriminels russophones ne sont donc pas logés à la même enseigne. Il y a **ceux que l'on sacrifie** : les services financiers sans valeur stratégique, comme le réseau Cryptex et UAPS, démantelé par la police russe après des sanctions occidentales.
+
+Il y a **ceux que l'on protège**, les groupes utiles au renseignement. Le chef présumé de Black Basta, arrêté en Arménie en juin 2024, échappe au tribunal quelques jours plus tard. Les messages fuités suggèrent une aide de responsables russes : une allégation tirée de ses propres échanges, pas un fait établi.[^blackbasta-2] Il y a enfin **ceux que l'on échange**, des cybercriminels détenus à l'Ouest ayant été rendus à Moscou lors d'échanges de prisonniers.
 
 La question utile n'est donc plus « la Russie protège-t-elle les cybercriminels ? » mais « *lesquels*, *jusqu'à quand* et *contre quoi* ? ». Une vérification de clavier russe dans un malware ne prouve d'ailleurs aucun lien avec l'État : c'est une précaution de tout acteur qui vit sur place.
 
@@ -37,14 +37,7 @@ Certains individus ou groupes combinent explicitement activité criminelle (pour
 
 ## 21.4 Porosité entre collecte, sabotage, influence et enrichissement
 
-Les mêmes infrastructures, compétences et acteurs peuvent servir alternativement ou simultanément :
-
-- à la collecte de renseignement (espionnage) ;
-- au sabotage (destruction de données, perturbation d'infrastructures) ;
-- à l'influence (désinformation, pression médiatique) ;
-- à l'enrichissement (ransomware, fraude).
-
-Le cas nord-coréen illustre parfaitement cette polyvalence : le Lazarus Group (RGB) mène des opérations de cyber-espionnage, des attaques destructrices (Sony Pictures 2014, WannaCry 2017), des vols de crypto à grande échelle (Ronin Bridge 2022 — 625 M$), et des opérations de fraude (faux profils LinkedIn de développeurs pour infiltrer des entreprises tech).
+Les mêmes infrastructures, compétences et acteurs peuvent servir alternativement ou simultanément à la collecte de renseignement (espionnage), au sabotage (destruction de données, perturbation d'infrastructures), à l'influence (désinformation, pression médiatique), et à l'enrichissement (ransomware, fraude). Le cas nord-coréen illustre parfaitement cette polyvalence : le Lazarus Group (RGB) mène des opérations de cyber-espionnage, des attaques destructrices (Sony Pictures 2014, WannaCry 2017), des vols de crypto à grande échelle (Ronin Bridge 2022 — 625 M$), et des opérations de fraude (faux profils LinkedIn de développeurs pour infiltrer des entreprises tech).
 
 ## 21.5 Fil rouge — NEXUS : la dimension géopolitique
 

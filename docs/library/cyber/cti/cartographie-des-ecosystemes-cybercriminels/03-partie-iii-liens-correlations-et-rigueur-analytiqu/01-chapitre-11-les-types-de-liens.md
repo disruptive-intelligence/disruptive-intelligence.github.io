@@ -32,32 +32,23 @@ La question utile : *combien d'autres entités partagent cet élément ?* Elle s
 
 Le lien financier est établi quand un flux de valeur (typiquement un transfert de cryptomonnaie) connecte deux entités. Les liens financiers sont généralement plus significatifs que les liens techniques, car un transfert d'argent implique une relation intentionnelle — on transfère rarement des fonds à un inconnu par accident. Rarement, pas jamais : voir les pièges plus bas.
 
-Les types de liens financiers incluent :
-
-- le paiement direct (A paie B pour un service — achat d'accès, commission RaaS, paiement de crypter) ;
-- le transfert via intermédiaire (A envoie des fonds à B via un wallet de transit — le lien est indirect mais traçable) ;
-- le partage de revenus (les fonds d'une rançon sont automatiquement répartis entre l'affilié et l'opérateur — la répartition révèle le modèle économique) ;
-- le blanchiment commun (deux acteurs utilisent le même service de mixing ou le même circuit de cash-out).
+Les types de liens financiers incluent le paiement direct (A paie B pour un service — achat d'accès, commission RaaS, paiement de crypter), le transfert via intermédiaire (A envoie des fonds à B via un wallet de transit — le lien est indirect mais traçable), le partage de revenus (les fonds d'une rançon sont automatiquement répartis entre l'affilié et l'opérateur — la répartition révèle le modèle économique), et le blanchiment commun (deux acteurs utilisent le même service de mixing ou le même circuit de cash-out).
 
 Les limites sont réelles : un transfert via un mixer ou un exchange centralisé rompt le lien traçable entre l'émetteur et le récepteur. Le mixer reçoit des fonds de centaines d'utilisateurs et redistribue des fonds mélangés — le fait que les fonds « ressortent » du mixer vers un wallet ne prouve pas qu'ils « proviennent » d'un wallet d'entrée spécifique (c'est un lien probabiliste, pas déterministe).
 
-**Les transferts qui ne veulent rien dire.** Une transaction entrante ne demande aucun consentement : n'importe qui peut envoyer des fonds à n'importe quelle adresse.
+**Les transferts qui ne veulent rien dire.** Une transaction entrante ne demande aucun consentement : n'importe qui peut envoyer des fonds à n'importe quelle adresse. Trois situations courantes fabriquent ainsi de faux liens.
 
-- **Le *dusting*** : des montants infimes envoyés à des milliers d'adresses, par publicité ou pour tenter de les relier entre elles.
-- **L'empoisonnement d'adresse** : le fraudeur fabrique une adresse dont le début et la fin ressemblent à celle d'un correspondant habituel, puis glisse une micro-transaction dans l'historique de la victime, en espérant un copier-coller. Une étude a compté 270 millions de tentatives visant 17 millions d'adresses, sur deux réseaux et en deux ans.[^cmu-poison]
-- **Le dépôt sur un exchange** : l'adresse de dépôt appartient à la plateforme, attribuée à un client. Au-delà, les fonds sont fondus dans une trésorerie commune : la « suite » du parcours n'est plus celle de l'acteur.
+Le ***dusting*** consiste à envoyer des montants infimes à des milliers d'adresses, par publicité ou pour tenter de les relier entre elles.
+
+L'**empoisonnement d'adresse** est plus retors. Le fraudeur fabrique une adresse dont le début et la fin ressemblent à celle d'un correspondant habituel, puis glisse une micro-transaction dans l'historique de la victime, en espérant un copier-coller. Une étude a compté 270 millions de tentatives visant 17 millions d'adresses, sur deux réseaux et en deux ans.[^cmu-poison]
+
+Le **dépôt sur un exchange**, enfin, trompe même les analystes avertis. L'adresse de dépôt appartient à la plateforme, qui l'attribue à un client. Au-delà, les fonds sont fondus dans une trésorerie commune : la « suite » du parcours n'est plus celle de l'acteur.
 
 **Conséquence :** comparer les adresses en entier, jamais sur les premiers et derniers caractères. Et ne tirer un lien que d'un flux **sortant** de l'acteur, ou d'un échange récurrent et d'un montant cohérent.
 
 ## 11.3 Lien identitaire
 
-Le lien identitaire relie des comptes ou des profils à une même personne (ou à une entité prétendant être la même). Les indices identitaires incluent :
-
-- le même pseudo utilisé sur plusieurs plateformes ;
-- le même email ;
-- la même clé PGP (un identifiant fort — la possession de la clé privée prouve le contrôle) ;
-- le même avatar ou photo de profil ;
-- le même numéro de téléphone (pour les comptes Telegram notamment).
+Le lien identitaire relie des comptes ou des profils à une même personne (ou à une entité prétendant être la même). Les indices identitaires incluent le même pseudo utilisé sur plusieurs plateformes, le même email, la même clé PGP (un identifiant fort — la possession de la clé privée prouve le contrôle), le même avatar ou photo de profil, et le même numéro de téléphone (pour les comptes Telegram notamment).
 
 La force d'un lien identitaire dépend de la spécificité de l'identifiant. Une clé PGP est un identifiant fort si l'acteur a **signé** quelque chose avec : la clé publique, elle, se copie sur n'importe quel profil. Un pseudo courant est un identifiant faible (des milliers de personnes peuvent utiliser le même pseudo). Un email ProtonMail unique est un identifiant modéré (il est probable, mais pas certain, qu'un seul acteur l'utilise).
 
