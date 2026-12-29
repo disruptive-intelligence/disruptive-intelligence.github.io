@@ -11,22 +11,25 @@ up:
 
 les compromis dangereux du quotidien
 
-*Les compromis entre confort et sécurité, faits consciemment ou non, et le moment où le confort coûte plus cher que prévu.*
+*Ce chapitre traite les compromis que les gens font consciemment ou inconsciemment entre confort et sécurité — et les moments où le confort coûte plus cher que prévu.*
 
-| Ce qu'on se dit | Ce que ça produit | Le compromis raisonnable |
-|---|---|---|
-| « Je retiens mes mots de passe » | 3 mots de passe pour 30 comptes | Un gestionnaire : un seul à retenir |
-| « Je reste connecté » | Un accès au navigateur = un accès à tout | Rester connecté, sauf banque et démarches, avec verrouillage automatique |
-| « J'accepte toutes les permissions » | Chaque application voit tout | Refuser par défaut, accorder si ça bloque |
-| « J'envoie par WhatsApp, c'est plus simple » | Des pièces d'identité dans dix téléphones | Lien qui expire (Ch.25) ou justificatif à usage unique (Ch.31) |
-| « C'est sur mon téléphone, ça suffit » | Un téléphone perdu, des années de photos perdues | Sauvegarde automatique |
-| « Je mettrai à jour demain » | La faille reste ouverte | Mise à jour automatique la nuit |
-| « Ça ne m'arrivera pas » | La garde baissée | Se demander « et si ? » une fois par an (Ch.45) |
+Ce sont des phrases que tout le monde a prononcées, et qui semblent raisonnables sur le moment.
 
-**La dette de sécurité personnelle**
+« **Je retiens mes mots de passe dans ma tête** » : en pratique, cela donne 3 mots de passe pour 30 comptes, donc une réutilisation massive. Un gestionnaire n'en demande qu'un seul à retenir.
 
-- Pris un par un, ces compromis coûtent peu. Accumulés, ils forment une surface d'attaque considérable, comme de petites dettes qui finissent par devenir ingérables.
-- Le cours ne demande pas d'être parfait, mais de faire les **quelques choix qui comptent le plus** : gestionnaire, MFA sur les comptes critiques, sauvegardes, mises à jour automatiques, verrouillage, localisation à distance, et « vérifier avant d'agir » (cf. Parcours Express).
+« **Je reste connecté** » : les sessions ouvertes sur tous les services font qu'un accès au navigateur devient un accès à tout. Le compromis raisonnable est de rester connecté, sauf pour la banque et les démarches, avec un verrouillage automatique de l'appareil.
+
+« **J'accepte toutes les permissions** » : chaque application voit tout. Mieux vaut refuser par défaut, et accorder si quelque chose bloque.
+
+« **J'envoie vite par WhatsApp, c'est plus simple** » : des pièces d'identité se retrouvent dans dix téléphones, pour des années. Un lien qui expire (Ch.25) ou un justificatif à usage unique (Ch.31) prend une minute de plus.
+
+« **C'est sur mon téléphone, ça suffit** » : un téléphone perdu, et ce sont des années de photos et de documents perdues. Une sauvegarde automatique règle la question une fois pour toutes.
+
+« **Je mets à jour demain** » : la faille reste ouverte, et demain n'arrive jamais. La mise à jour automatique se fait la nuit, sans que l'on s'en aperçoive.
+
+« **Ça ne peut pas m'arriver** » : c'est la condition préalable à tout incident. Se demander « et si ? » une fois par an (Ch.45) suffit à corriger cette idée.
+
+La **dette de sécurité personnelle** : chaque compromis crée une dette. Individuellement, chaque compromis est à faible risque. Accumulés, ils créent une surface d'attaque considérable — comme les petites dettes financières qui s'accumulent jusqu'à devenir ingérables. Le cours ne demande pas d'être parfait — il demande de faire les **quelques choix qui comptent le plus** : gestionnaire de mots de passe, MFA sur les comptes critiques, sauvegardes, mises à jour automatiques, verrouillage, localisation à distance, et le réflexe « vérifier avant d'agir » (cf. Parcours Express en début de cours).
 
 ---
 

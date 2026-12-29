@@ -9,54 +9,56 @@ up:
   - index.md
 ---
 
-*La surveillance numérique par un proche : partenaire ou ex-partenaire, parent contrôlant, employeur abusif. Les outils sont accessibles, et la victime ne sait souvent pas qu'elle est suivie.*
+*Ce chapitre traite un sujet sensible et en croissance : la surveillance numérique exercée par un proche — actuel ou ex-partenaire, parent contrôlant, employeur abusif. Les outils existent, sont accessibles, et la victime ne sait souvent pas qu'elle est suivie. Si vous lisez ce chapitre dans le contexte d'une relation conjugale violente, des ressources spécialisées sont en bas de chapitre.*
 
 > **Si vous vivez une situation de violence** : lisez d'abord 38.4. Consultez ce chapitre depuis un **appareil que l'autre personne ne peut pas voir** (celui d'une amie, d'une médiathèque, d'une association). **N'agissez pas seule.** Danger immédiat : **17**, **112**, ou **114 par SMS** si vous ne pouvez pas parler.
 
 ## 38.1 Le contexte
 
-Ce n'est pas une attaque ordinaire. L'auteur :
-
-- a un **accès physique** régulier au téléphone ;
-- connaît ou devine les codes ;
-- partage des comptes (famille Apple ou Google, streaming, opérateur) ;
-- vous connaît intimement.
-
-Son but peut être le contrôle, la jalousie, le harcèlement, la collecte d'éléments pour un divorce ou une garde d'enfants, ou la contrainte.
+La surveillance numérique d'un proche est différente d'une attaque externe. L'attaquant a un accès physique régulier au téléphone ou à l'ordinateur, connaît les mots de passe ou peut les voir être tapés, partage des comptes (famille Apple ou Google, streaming, opérateur), et a une connaissance intime de la victime qui rend l'ingénierie sociale très efficace. Le contexte typique : ex-conjoint contrôlant ou violent, séparation conflictuelle, parent intrusif d'un jeune adulte, employeur dépassant le cadre légal de la surveillance. L'objectif peut être le contrôle, la jalousie, le harcèlement, la collecte d'éléments pour une procédure (divorce, garde d'enfants), ou la coercition.
 
 ## 38.2 Les vecteurs concrets
 
-Le logiciel espion n'est pas le plus fréquent. Le plus simple marche très bien : **un code connu et des comptes partagés**.
+On pense d'abord au logiciel espion. Ce n'est pas le plus fréquent, parce que le plus simple marche très bien : **un code connu et des comptes partagés**.
 
-- **Accès physique** : le code a été vu ou donné dans un moment de confiance. L'autre lit les messages la nuit, ajoute son empreinte ou son visage.
-- **Comptes partagés** : compte Apple ou Google commun, photos synchronisées, messagerie restée ouverte sur la tablette familiale.
-- **Appareils liés** : WhatsApp ou Signal reliés à un ordinateur que vous ne voyez pas (cf. Ch.24).
-- **Partage de localisation** : Localiser, Google Maps, Snapchat, application de l'opérateur ou de la voiture.
-- **Balises** : un AirTag dans un sac, une doublure, un véhicule. iPhone et Android préviennent d'une balise inconnue. Une alerte qui revient n'est pas un hasard.
-- **Logiciel espion (*stalkerware*)** : vendu comme « contrôle parental », il transmet messages, appels, photos et position.
-    - Android : il faut en général quelques minutes avec le téléphone déverrouillé, et souvent désactiver Play Protect.
-    - iPhone : plus rare ; la surveillance passe surtout par le **compte Apple**, sans rien installer.
-- **Maison connectée** : caméras retournées vers l'intérieur, babyphone, historique de l'assistant vocal, thermostat ou lumières pilotés à distance pour faire peur.
-- **Les enfants** : une tablette ou une montre offerte à l'enfant peut servir à suivre l'autre parent.
+**Accès physique** : le partenaire connaît le code de déverrouillage (vu, deviné, ou donné dans un moment de confiance), accède au téléphone la nuit, lit les messages, ajoute son empreinte ou son visage, installe ce qu'il veut.
+
+**Comptes partagés** : compte Apple ou Google commun, photos synchronisées, gestionnaire de mots de passe partagé, messagerie restée ouverte sur la tablette familiale. Tout ce qui est partagé avec une personne dont la confiance est rompue devient un canal de surveillance.
+
+**Appareils liés** : WhatsApp ou Signal peuvent être reliés à un ordinateur que vous ne voyez pas, où tous vos messages s'affichent en même temps que chez vous (cf. Ch.24).
+
+**Partage de localisation** : Localiser, Google Maps, Snapchat, partage familial, mais aussi l'application de l'opérateur ou de la voiture. Vérifier qui a accès à votre localisation en permanence. Désactiver les partages anciens. Un partage peut avoir été activé sans que vous le sachiez si quelqu'un a eu votre téléphone déverrouillé quelques minutes.
+
+**Balises** : un AirTag glissé dans un sac, une voiture, une doublure de manteau permet de suivre les déplacements de la victime. iPhone et Android détectent les balises inconnues qui voyagent avec vous, et affichent une alerte. Prendre ces alertes très au sérieux. Une alerte qui revient régulièrement n'est pas un hasard.
 
 ![AirTag dans un étui bleu, accroché à un sac à dos](../../../../assets/cybersecurite-du-quotidien-airtag-sac.webp)
 
 *Un AirTag tient dans la paume : ici visible sur un sac, il peut aussi être glissé dans une doublure. Photo : [KKPCW](https://commons.wikimedia.org/wiki/File:Airtag_attached_to_the_backpack.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
+**Logiciel espion (*stalkerware*)** : applications de surveillance installées sur le téléphone de la victime, souvent vendues comme « contrôle parental » ou « contrôle conjugal » mais utilisées comme outils de surveillance. Elles transmettent SMS, appels, photos, localisation, frappes au clavier vers un compte distant. Sur Android, l'installation nécessite généralement un accès physique au téléphone et peut nécessiter de désactiver Play Protect. Sur iPhone, c'est plus rare : la surveillance passe surtout par le **compte Apple**. Celui qui le contrôle accède aux sauvegardes, aux photos, parfois aux messages et à la localisation, sans rien installer.
+
+**Maison connectée** : les caméras de surveillance domestique installées « pour la sécurité » peuvent être réorientées vers l'intérieur, les babyphones peuvent être utilisés comme micros, les assistants vocaux peuvent enregistrer et l'historique peut être consulté par qui a accès au compte du foyer. Le thermostat ou les lumières pilotés à distance servent parfois simplement à faire peur.
+
+**Les enfants** : une tablette ou une montre offerte à l'enfant peut servir à suivre l'autre parent. C'est un cadeau difficile à refuser, et c'est bien pour cela qu'il est choisi.
+
 ## 38.3 Le diagnostic : signes d'une surveillance possible
 
-- L'autre **sait** ce qu'il ne devrait pas savoir : vos lieux, vos messages, vos rendez-vous. C'est le signe le plus parlant.
-- Alertes de balise inconnue.
-- Sessions actives sur des appareils non reconnus.
-- Partage de localisation que vous n'avez pas activé.
-- Profil de gestion ou application d'administration inconnus.
-- Batterie, chaleur, données mobiles anormales : signes **faibles**, qui ont le plus souvent une autre cause.
+Le signe le plus parlant n'est pas technique. L'autre **sait** ce qu'il ne devrait pas savoir : vos lieux, vos messages, vos rendez-vous. Il le laisse parfois échapper, parfois il le montre volontairement.
 
-Aucun de ces signes ne prouve à lui seul une surveillance. C'est leur accumulation qui alerte.
+D'autres indices viennent le confirmer :
+
+- des alertes de balise inconnue ;
+- des sessions actives sur des appareils que vous ne reconnaissez pas ;
+- un partage de localisation que vous n'avez pas activé ;
+- un profil de gestion (MDM) ou une application d'administration inconnus dans les réglages.
+
+La batterie qui se vide, le téléphone qui chauffe ou les données mobiles qui filent sont des signes **faibles**. Ils ont le plus souvent une autre cause, et leur absence ne rassure pas davantage.
+
+Aucun de ces signes pris isolément ne prouve une surveillance — leur accumulation est ce qui doit alerter.
 
 ## 38.4 Que faire — avec précaution
 
-**Le piège** : supprimer brutalement l'outil de surveillance **prévient l'agresseur** et peut déclencher une escalade.
+**Le piège** : si vous êtes dans une situation de violence conjugale, supprimer brutalement l'outil de surveillance **prévient l'agresseur** et peut déclencher une escalade. Le silence soudain du téléphone lui apprend que vous avez compris.
 
 **Si la situation est dangereuse** :
 
@@ -65,6 +67,8 @@ Aucun de ces signes ne prouve à lui seul une surveillance. C'est leur accumulat
 3. Ne rien supprimer tout de suite. **Documenter** : photos de l'écran prises avec un autre appareil, dates, faits.
 4. Préparer la suite sur un **appareil et une adresse email neufs**, que l'autre ne connaît pas.
 5. Garder l'ancien téléphone en usage banal le temps d'être en sécurité.
+
+Ces étapes paraissent lentes, et il est difficile de garder un téléphone que l'on sait surveillé. Mais la sécurité physique passe avant la sécurité numérique. Les associations savent mettre à l'abri les comptes d'une victime sans alerter l'agresseur, et elles choisissent le moment avec elle.
 
 **Si la situation n'est pas dangereuse et que vous voulez reprendre le contrôle** :
 
@@ -78,13 +82,13 @@ Aucun de ces signes ne prouve à lui seul une surveillance. C'est leur accumulat
 8. **Balises** : sac, manteaux, voiture.
 9. **Partages familiaux** : en sortir au bon moment et dans le bon ordre.
 
-Pour un nettoyage complet (réinitialisation, nouvelle SIM, nouveaux comptes) : se faire accompagner. La précipitation peut détruire des preuves.
+Pour un nettoyage plus profond (ré-initialisation du téléphone, changement de SIM, nouveau compte) : se faire accompagner. La précipitation peut détruire des preuves utiles à une procédure judiciaire.
 
 **Ce que dit la loi** : intercepter les messages de quelqu'un, le localiser à son insu ou installer un logiciel espion sont des **délits**, y compris dans un couple marié.
 
 ## 38.5 Reconstruction numérique après séparation
 
-Une séparation est aussi une séparation numérique :
+Une séparation est aussi une séparation numérique. On pense aux clés de l'appartement, rarement à celles du Wi-Fi, de la voiture ou de l'album photo commun. Même quand tout se passe bien, ces accès croisés finissent par gêner tout le monde :
 
 - [ ] mots de passe changés : email, banque, cloud, réseaux, streaming, opérateur ;
 - [ ] ex-partenaire retiré du partage familial et des comptes communs ;
@@ -96,9 +100,13 @@ Une séparation est aussi une séparation numérique :
 - [ ] bénéficiaires des comptes et de l'assurance-vie relus ;
 - [ ] appareils des enfants vérifiés.
 
-C'est long. Le faire par étapes, avec une personne de confiance.
+Deux de ces points surprennent souvent. Le **contrat téléphonique** au nom de l'autre lui donne accès aux factures, et parfois à la ligne elle-même. Quant à la **voiture connectée**, elle peut continuer d'indiquer sa position à l'ancien conducteur, tant que son compte n'est pas retiré.
+
+La liste est longue. La traiter par étapes, idéalement avec une personne de confiance.
 
 ## 38.6 Ressources
+
+Ces services sont gratuits, et l'on peut les appeler simplement pour poser une question, sans avoir pris de décision ni de preuve à apporter.
 
 - **17**, **112**, **114** (SMS) : urgence.
 - **3919** : Violences Femmes Info, gratuit, anonyme, 24 h/24, écoute et orientation.

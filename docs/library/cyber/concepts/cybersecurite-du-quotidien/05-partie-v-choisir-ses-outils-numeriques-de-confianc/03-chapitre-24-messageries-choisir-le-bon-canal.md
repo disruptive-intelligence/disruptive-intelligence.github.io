@@ -9,7 +9,9 @@ up:
   - index.md
 ---
 
-*Le critère n'est pas seulement le chiffrement : c'est aussi le contexte d'usage et le destinataire.*
+*Toutes les messageries ne se valent pas. Le critère n'est pas seulement le chiffrement, c'est aussi le contexte d'usage et le destinataire.*
+
+Une messagerie très bien chiffrée ne protège pas un message envoyé à la mauvaise personne, et la plus sûre du monde ne sert à rien si votre correspondant ne l'installe pas. Le tableau suivant résume les forces et les limites de chaque canal :
 
 | Canal | Bon usage | Limites / vigilances |
 |-------|-----------|---------------------|
@@ -22,28 +24,30 @@ up:
 | **Tchap** | Messagerie souveraine du secteur public français, chiffrée de bout en bout, gérée par l'administration | À privilégier pour les agents publics dans le cadre d'échanges entre agents quand l'organisation l'a déployée |
 | **Email** | Documents formels, communications administratives | Non chiffré par défaut, pièces jointes potentiellement risquées, métadonnées exposées |
 
-**La règle** : le bon canal est celui qui correspond au **contexte**, au **destinataire** et à la **donnée échangée**. Un RIB ou une pièce d'identité ne s'envoient ni par SMS, ni par email ordinaire, ni par Telegram en mode normal.
+**La règle** : le bon canal n'est pas seulement celui qui chiffre, c'est celui qui correspond au **contexte**, au **destinataire** et à la **donnée échangée**. Un RIB ou une photo de pièce d'identité ne s'envoient pas par SMS, par email non chiffré, ou par Telegram en mode normal. Si c'est nécessaire, utiliser un canal chiffré (Signal, Olvid) ou un partage de fichier sécurisé (cf. Ch.25).
 
 ## Que choisir ?
 
-- **Conversations privées sensibles** : **Signal** ou **Olvid**.
-- **Échanges très sensibles, métadonnées à réduire** (personnalités exposées, journalisme, sources) : **Olvid**.
-- **Entre agents publics** : **Tchap**, messagerie de l'État, chiffrée de bout en bout, qui permet d'inviter des externes sous conditions. Olvid peut la compléter si l'organisation l'a validé.
-- **En entreprise** : l'outil de l'organisation (Teams, Slack…).
+Pour les **conversations privées sensibles** d'un particulier, **Signal** ou **Olvid** conviennent très bien. Signal est plus répandu ; c'est souvent ce qui décide, puisqu'il faut être deux.
 
-**À propos d'Olvid**
+Pour des **échanges très sensibles**, où l'on veut aussi cacher *qui parle à qui* (personnalités exposées, journalisme, sources), **Olvid** est mieux adapté.
 
-- Solution française, sans numéro de téléphone comme identifiant, qui cherche aussi à protéger les métadonnées (qui parle à qui, quand).
-- Elle a obtenu des certificats **CSPN** de l'ANSSI pour ses versions iOS (2020) et Android (2021). Ils figurent aujourd'hui parmi les certificats **archivés** du catalogue : c'est un signal de sérieux, pas une garantie sur la version que vous installez.[^q24-cat]
+Entre **agents publics**, **Tchap** est la messagerie de l'État. Elle est chiffrée de bout en bout, et permet d'inviter des personnes externes sous certaines conditions. Olvid peut la compléter pour des échanges plus sensibles, quand l'organisation l'a validé.
+
+En **entreprise**, on utilise l'outil de l'organisation (Teams, Slack, ou autre selon le contrat), avec ses conventions internes.
+
+**Note sur Olvid** : Olvid est une solution française de messagerie sécurisée qui ne s'appuie pas sur le numéro de téléphone comme identifiant principal — un point différenciant par rapport à Signal et WhatsApp. La protection vise non seulement le contenu mais aussi les métadonnées (qui parle à qui, quand). Olvid a obtenu des certificats **CSPN** de l'ANSSI pour ses versions iOS (2020) et Android (2021). Ils figurent aujourd'hui parmi les certificats **archivés** du catalogue : c'est un signal de sérieux, pas une garantie sur la version que vous installez.[^q24-cat]
 
 ## Le compte détourné par « appareil lié »
 
 *Le chiffrement ne sert à rien si l'escroc devient l'un de vos appareils.*
 
-- **En mars 2026, les autorités françaises ont alerté** sur des campagnes visant Signal et WhatsApp, avec deux méthodes :[^q24-c4]
-    1. un faux compte « **Support** » demande votre code de vérification ou votre PIN ;
-    2. une fausse invitation à un groupe fait **scanner un QR code**, qui relie en réalité l'appareil de l'attaquant à votre compte.
-- **Conséquence** : il lit vos messages et écrit à votre place, sans rien casser du chiffrement.
+WhatsApp et Signal permettent d'utiliser son compte sur un ordinateur, en scannant un QR code. Cette fonction très pratique est devenue une porte d'entrée. En mars 2026, **les autorités françaises ont alerté** sur des campagnes visant ces deux messageries, avec deux méthodes :[^q24-c4]
+
+1. un faux compte « **Support** » demande votre code de vérification ou votre PIN ;
+2. une fausse invitation à un groupe fait **scanner un QR code**, qui relie en réalité l'appareil de l'attaquant à votre compte.
+
+L'attaquant lit alors vos messages et écrit à votre place, sans avoir rien cassé du chiffrement. Votre téléphone continue de fonctionner normalement, et rien ne vous avertit vraiment.
 
 ```mermaid
 flowchart LR
@@ -64,9 +68,11 @@ flowchart LR
 
 ## Trois réglages utiles
 
-- **Sauvegardes** : sur WhatsApp, activer la sauvegarde **chiffrée de bout en bout**. Sinon, la copie dans le cloud n'a pas la même protection que la conversation.[^q24-wabk]
-- **Messages éphémères** pour ce qui n'a pas à durer. Ils n'empêchent pas une capture d'écran.
-- **Numéro masqué** : Signal permet de donner un nom d'utilisateur à la place de son numéro. Le numéro reste nécessaire à l'inscription.[^q24-sig]
+Le premier concerne les **sauvegardes**. Sur WhatsApp, il faut activer soi-même la sauvegarde **chiffrée de bout en bout**. Sinon, la copie dans le cloud n'a pas la même protection que la conversation, et quelqu'un qui accède au cloud lit tout l'historique.[^q24-wabk]
+
+Le deuxième est celui des **messages éphémères**, pour ce qui n'a pas à durer. Ils n'empêchent pas une capture d'écran, mais ils évitent qu'un code ou une photo de document reste des années dans deux téléphones.
+
+Le troisième est le **numéro masqué**. Signal permet de donner un nom d'utilisateur à la place de son numéro. Le numéro reste nécessaire à l'inscription.[^q24-sig]
 
 [^q24-cat]: ANSSI, [Catalogue des produits et services certifiés, qualifiés et agréés](https://messervices.cyber.gouv.fr/visas/catalogue-produits-services-profils-de-protection-sites-certifies-qualifies-agrees-anssi.pdf), édition de décembre 2026.
 [^q24-c4]: Centre de coordination des crises cyber (C4), [Ciblage des messageries instantanées](https://cert.cyber.gouv.fr/uploads/20260320_NP_C4_Alerte_Ciblage_messagerie_instantanee.pdf), 20 mars 2026.

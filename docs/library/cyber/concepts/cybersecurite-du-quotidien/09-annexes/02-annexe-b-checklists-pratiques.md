@@ -9,6 +9,8 @@ up:
   - index.md
 ---
 
+Ces listes reprennent les gestes du cours, sans les explications. Elles se cochent une fois, puis se relisent à la revue annuelle. Les points qui paraissent obscurs renvoient à un chapitre : mieux vaut le relire que cocher sans comprendre.
+
 ## Checklist téléphone
 
 - [ ] Code de 6 chiffres ou plus, non devinable ; biométrie activée

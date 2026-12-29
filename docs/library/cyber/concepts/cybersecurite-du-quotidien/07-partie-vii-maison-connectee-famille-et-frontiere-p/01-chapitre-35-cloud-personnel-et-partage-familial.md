@@ -9,34 +9,33 @@ up:
   - index.md
 ---
 
+Le cloud personnel est devenu l'armoire de la famille. On y range tout, on n'y retourne presque jamais, et personne ne sait exactement ce qu'il contient ni qui en a la clé. Le chapitre 26 expliquait comment choisir un cloud ; celui-ci s'occupe de celui que vous utilisez déjà.
+
 ## 35.1 Ce que le cloud fait sans vous le dire
 
-- **Il synchronise tout** : photos, mais aussi captures de conversations privées et photos de documents. Regarder de temps en temps ce qui y est monté.
-- **Il garde ce que vous supprimez** : corbeille pendant 30 jours ou plus, dossier « Supprimés récemment » pour les photos.
-    - Utile après une erreur, mais lisible par qui accède au compte. Vider ce dossier pour une suppression immédiate.
-- **Il propage les suppressions** : effacer sur le téléphone efface aussi dans le cloud. Ce n'est pas une sauvegarde (cf. Ch.9).
-- **Il garde les vieux liens** : le lien créé en 2021 pour un projet marche sans doute encore.
-    - Lister les partages actifs tous les 6 mois et révoquer.
-- **Un lien ouvert** n'a aucun contrôle d'accès : pour le sensible, partage nominatif, durée limitée, révocation (cf. Ch.25).
+Il commence par **tout synchroniser**. iCloud, Google Photos ou OneDrive envoient automatiquement les photos, mais aussi les captures de conversations privées, les photos de documents sensibles et les clichés pris par accident. Regarder de temps en temps ce qui y est monté réserve des surprises.
+
+Il **garde ensuite ce que vous supprimez**. Les fichiers effacés restent dans la corbeille 30 jours ou plus. Ils sont récupérables — pratique en cas de suppression accidentelle, mais aussi accessibles à un attaquant qui a accès au compte. Les photos suivent la même règle, dans un dossier « Supprimés récemment ». Pour une suppression réellement immédiate, il faut vider aussi ce dossier.
+
+À l'inverse, il **propage les suppressions**. Effacer une photo sur le téléphone l'efface également dans le cloud. C'est la raison pour laquelle une synchronisation n'est pas une sauvegarde (cf. Ch.9), et beaucoup le découvrent en faisant de la place sur leur téléphone.
+
+Il **garde enfin les vieux liens**. Celui que vous avez créé en 2021 pour un projet ponctuel est probablement encore actif. La majorité des comptes Google Drive / OneDrive contiennent des dizaines de partages oubliés. Tous les 6 mois, lister les partages actifs et révoquer ce qui n'est plus pertinent.
+
+Un lien ouvert à « toute personne ayant le lien » n'a aucun contrôle d'accès. Pour un document sensible, préférer un partage nominatif, limité dans le temps et révocable (cf. Ch.25).
 
 ## 35.2 L'erreur classique
 
-Un dossier « Administratif » avec carte d'identité, passeport, bulletins de salaire, RIB et avis d'imposition, dans un compte au mot de passe faible et sans MFA. Un seul accès, et c'est le **kit complet d'usurpation d'identité**.
+Presque tout le monde a un dossier « Administratif » dans son Drive : carte d'identité, passeport, bulletins de salaire, RIB, avis d'imposition. C'est une bonne idée de rangement, et une très mauvaise si le compte a un mot de passe faible et pas de MFA. Un seul accès suffit alors pour obtenir le **kit complet d'usurpation d'identité**, soigneusement classé.
 
-**À la place** :
-
-- un coffre **Cryptomator** dans le cloud, ou le coffre de documents du gestionnaire de mots de passe ;
-- ou un cloud séparé, réservé à ces documents, avec un MFA fort ;
-- dans tous les cas, supprimer les copies intermédiaires (photos, téléchargements, emails envoyés).
+Ces documents ne devraient pas se trouver en clair dans le cloud principal. On peut les placer dans un coffre **Cryptomator**, ou dans le coffre de documents du gestionnaire de mots de passe. On peut aussi leur réserver un cloud séparé, avec un MFA fort. Dans tous les cas, supprimer les copies intermédiaires : la photo prise avec le téléphone, le téléchargement, l'email envoyé à soi-même. Ce sont elles que l'on oublie, et elles annulent tout le reste.
 
 ## 35.3 Partage familial
 
-- Partage familial Apple ou groupe familial Google : achats, abonnements, localisation et parfois photos deviennent visibles des autres membres.
-- **Savoir qui voit quoi**, en particulier la localisation.
-- **L'organisateur** du groupe a des pouvoirs étendus, surtout sur les comptes d'enfants.
-- **Inadapté** aux relations conflictuelles ou en transition (cf. Ch.38).
+Avec un partage familial Apple ou un groupe familial Google, les achats, les abonnements, la localisation, et parfois les photos deviennent visibles des autres membres. Compartimenter ce qui doit l'être : si la localisation familiale est activée, savoir précisément qui voit quoi. Le partage familial n'est PAS adapté aux relations conflictuelles ou en transition (cf. Ch.38).
 
-> **🔵 Lina — Épisode 9 :** Lina partage un dossier Google Drive avec un ami pour un projet associatif. Le lien est en mode « toute personne ayant le lien ». Le dossier contient les documents du projet — mais aussi, dans un sous-dossier qu'elle a oublié, un scan de sa CNI et un RIB qu'elle avait stockés là « temporairement » il y a 6 mois. L'ami forward le lien par email à 5 autres personnes. Le scan de la CNI de Lina est maintenant accessible à des personnes qu'elle ne connaît pas. La leçon : un dossier partagé doit contenir UNIQUEMENT ce qu'on accepte de voir partagé. Les documents personnels n'y ont pas leur place, même temporairement.
+L'**organisateur** du groupe dispose de pouvoirs étendus, surtout sur les comptes d'enfants. Il vaut mieux savoir qui l'est, et le décider ensemble, que le découvrir au moment où l'on se sépare.
+
+> **🔵 Lina — Épisode 9 :** Lina partage un dossier Google Drive avec un ami pour un projet associatif. Le lien est en mode « toute personne ayant le lien ». Le dossier contient les documents du projet — mais aussi, dans un sous-dossier qu'elle a oublié, un scan de sa CNI et un RIB qu'elle avait stockés là « temporairement » il y a 6 mois. L'ami transfère le lien par email à 5 autres personnes. Le scan de la CNI de Lina est maintenant accessible à des personnes qu'elle ne connaît pas. La leçon : un dossier partagé doit contenir UNIQUEMENT ce qu'on accepte de voir partagé. Les documents personnels n'y ont pas leur place, même temporairement.
 
 ---
 

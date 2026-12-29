@@ -9,47 +9,35 @@ up:
   - index.md
 ---
 
-La plupart des incidents ne commencent pas par une attaque sophistiquée, mais par un **geste banal** :
-
-- un clic sur un lien reçu par SMS ;
-- un mot de passe réutilisé depuis 5 ans ;
-- une photo partagée sans réfléchir ;
-- un document envoyé sur le mauvais canal ;
-- un appel auquel on répond « oui » par politesse.
-
-La cybersécurité du quotidien n'est pas une version simplifiée de la cybersécurité technique : elle a ses propres risques, ses propres mécanismes et ses propres réflexes.
+La majorité des incidents numériques réels ne commencent pas par un exploit sophistiqué. Ils commencent par un geste banal : un clic sur un lien dans un SMS, un mot de passe réutilisé depuis 5 ans, une photo partagée sans réfléchir, un document envoyé sur le mauvais canal, un appel auquel on répond « oui » par politesse. La cybersécurité du quotidien n'est pas une version simplifiée de la cybersécurité technique. C'est une discipline à part entière, avec ses propres risques, ses propres mécanismes, et ses propres réflexes.
 
 ## Ce que disent les chiffres
 
-- **Cybermalveillance.gouv.fr / 17Cyber, 2025** : 504 000 demandes d'assistance, dont **471 798 de particuliers** (+47 % en un an).[^q1-cmv]
-    - L'**hameçonnage** reste la première menace : près d'un tiers des demandes (+71 %).
-    - Viennent ensuite le piratage de compte, les violations de données, le faux support technique et le cyberharcèlement.
-    - Les plus fortes hausses touchent les fraudes **par téléphone et par virement** : usurpation de numéro (+517 %), fraude au virement (+196 %), faux conseiller bancaire (+159 %).
-- **Banque de France, 2025** : les fraudes aux paiements où la victime est **manipulée** pour valider elle-même l'opération atteignent **516 millions d'euros** (+34 %), soit plus de 40 % de la fraude totale (1,2 milliard).[^q1-osmp]
+Les statistiques françaises confirment cette impression. En 2025, le service public Cybermalveillance.gouv.fr / 17Cyber a reçu 504 000 demandes d'assistance, dont **471 798 venaient de particuliers**, soit 47 % de plus en un an.[^q1-cmv] L'**hameçonnage** reste la première menace, avec près d'un tiers des demandes (+71 %). Viennent ensuite le piratage de compte, les violations de données, le faux support technique et le cyberharcèlement.
+
+Le détail des hausses est plus instructif encore que le total. Ce sont les fraudes **par téléphone et par virement** qui progressent le plus vite : usurpation de numéro (+517 %), fraude au virement (+196 %), faux conseiller bancaire (+159 %). Les virus, eux, augmentent à peine.
 
 ![Graphique : évolution des demandes d'assistance des particuliers entre 2024 et 2025, usurpation de numéro +517 %, fraude au virement +196 %, faux conseiller bancaire +159 %, cyberharcèlement +134 %, violation de données +107 %, fraude à la carte +96 %, hameçonnage +71 %, faux support technique +39 %, virus +8 %](../../../../assets/cybersecurite-du-quotidien-evolution-demandes-2025.webp)
 
 *Les virus progressent peu ; les fraudes où l'on manipule la victime explosent. Graphique réalisé pour ce cours d'après le rapport 2025 du GIP ACYMA.*
 
-La conclusion est la même des deux côtés : l'outil technique est souvent bon, c'est la personne qu'on attaque.
+La Banque de France observe la même chose du côté de l'argent. En 2025, les fraudes où la victime est **manipulée** pour valider elle-même l'opération ont atteint **516 millions d'euros** (+34 %), soit plus de 40 % de la fraude totale aux moyens de paiement (1,2 milliard).[^q1-osmp]
+
+La conclusion est la même des deux côtés : l'outil technique est souvent bon, c'est la personne qu'on attaque. Un antivirus ne raccroche pas le téléphone à votre place, et c'est pourquoi une grande partie de ce cours parle de réflexes plutôt que de logiciels.
 
 ## À qui s'adresse ce cours
 
-- À toute personne qui utilise un téléphone, un email, une messagerie, une application bancaire ou un objet connecté.
-- Aucune expertise technique n'est supposée.
-- Il ne s'agit pas de devenir paranoïaque, mais de comprendre les mécanismes pour faire les quelques choix qui réduisent la plus grande part du risque.
+Ce cours s'adresse à toute personne qui utilise un téléphone, un ordinateur, un email, une messagerie, des réseaux sociaux, une application bancaire, un cloud, ou un objet connecté — c'est-à-dire à peu près tout le monde. Il ne suppose aucune expertise technique. Il ne demande pas de devenir paranoïaque. Il demande de comprendre les mécanismes réels pour faire les quelques choix qui réduisent la grande majorité du risque.
 
 ## Ce que coûte vraiment un incident
 
-- **De l'argent** : souvent plusieurs milliers d'euros pour un faux conseiller bancaire, bien plus pour un faux placement.
-- **Du temps** : des semaines pour récupérer un compte, contester des opérations, recréer des accès.
-- **Du stress** : la perte de contrôle sur ses comptes, ses données, son identité.
-- **Des conséquences durables** : une usurpation d'identité peut mettre des mois, voire des années, à se résoudre (crédits souscrits à votre nom, fichage à la Banque de France, poursuites pour des faits commis avec votre identité).
+Le coût réel d'un incident pour un particulier n'est pas seulement financier (souvent plusieurs milliers d'euros pour un faux conseiller bancaire, bien plus pour un faux placement). C'est aussi du temps (des semaines de démarches pour récupérer un compte, contester des opérations, recréer des accès), du stress (la perte de contrôle sur ses comptes, ses données, son identité), et parfois des conséquences durables (une usurpation d'identité peut mettre des mois, voire des années, à être entièrement résolue — crédits souscrits au nom de la victime, fichage Banque de France, poursuites pour des infractions commises avec l'identité volée).
+
+Il faut y ajouter la honte, dont on parle peu. Beaucoup de victimes n'en disent rien à leurs proches ni à la police, parce qu'elles se reprochent d'avoir été naïves. Ce silence arrange l'escroc : il retarde l'appel à la banque, alors que les premières heures sont celles où l'argent peut encore être bloqué.
 
 ## Ce que le cours couvre
 
-- **Oui** : appareils et comptes, mobilité, arnaques et ingénierie sociale, vie privée, maison connectée, frontière pro/perso, réaction après incident.
-- **Non** : le hacking technique, l'administration réseau, la sécurité des serveurs, les menaces étatiques. Ce sont les sujets des autres cours de la bibliothèque.
+Ce que le cours couvre : la sécurisation des appareils et des comptes, la mobilité et les espaces publics, les arnaques et l'ingénierie sociale, la vie privée et la surexposition, la maison connectée et la frontière pro/perso, et la réaction quand un incident se produit. Ce qu'il ne couvre pas : le hacking technique, l'administration réseau, la sécurité des serveurs, ou les menaces étatiques — ce sont les sujets des autres cours de la bibliothèque.
 
 > **🔵 Lina — Épisode 1 :** Lina pense « faire attention ». Elle a un mot de passe « solide » (le même depuis 4 ans, utilisé sur 6 comptes), elle « ne clique pas sur n'importe quoi » (mais elle a cliqué sur un faux SMS de livraison le mois dernier), et elle « fait ses mises à jour » (quand elles deviennent trop insistantes pour être ignorées). Le cours va montrer que « faire attention » sans méthode, c'est comme « faire attention » en voiture sans ceinture de sécurité : ça aide, mais ça ne suffit pas.
 

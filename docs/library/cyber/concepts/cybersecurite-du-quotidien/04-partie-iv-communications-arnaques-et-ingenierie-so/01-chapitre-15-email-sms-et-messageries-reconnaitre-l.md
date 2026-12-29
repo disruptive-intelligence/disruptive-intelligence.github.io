@@ -9,14 +9,13 @@ up:
   - index.md
 ---
 
+La plupart des arnaques commencent par un message. Il peut être grossier ou parfaitement imité, mais il cherche toujours la même chose : vous faire cliquer, répondre ou appeler avant d'avoir réfléchi. Ce chapitre explique où il arrive, à quoi on le reconnaît, et quoi faire quand on a cliqué.
+
 ## 15.1 Les canaux
 
-- **Email (*phishing*)** : faux message de la banque, des impôts, de La Poste, de Netflix, de PayPal, d'Amazon.
-- **SMS (*smishing*)** : faux colis, fausse carte Vitale, faux CPF, fausse contravention, faux péage.
-- **Messageries** : « ton compte va être supprimé, vérifie-toi ici », ou « maman, j'ai changé de numéro ».
-- **Téléphone (*vishing*)** : cf. Ch.16.
-- **QR code (*quishing*)** : cf. Ch.12.
-- **Faux CAPTCHA** : cf. Ch.6.3.
+Les vecteurs : **phishing par email** (faux email d'un service légitime — banque, impôts, La Poste, Netflix, PayPal, Amazon), **smishing par SMS** (faux SMS de livraison — « votre colis est en attente de confirmation de livraison », faux Ameli — « votre carte Vitale arrive à expiration », faux CPF — « votre solde CPF expire le 31/12 », faux contravention — « vous avez un PV non payé », ou encore le faux péage), et **phishing par messagerie** (WhatsApp, Telegram, Instagram — « ton compte va être supprimé, vérifie-toi ici », ou le classique « maman, j'ai changé de numéro »).
+
+Le nom change avec le support, mais la mécanique reste identique. Trois autres canaux sont traités ailleurs dans ce cours : le **téléphone** (*vishing*, Ch.16), le **QR code** (*quishing*, Ch.12) et le **faux CAPTCHA** (Ch.6.3). Les escrocs les enchaînent volontiers. Un SMS de colis récupère votre numéro et votre banque, et un appel suit quelques jours plus tard.
 
 ![Mémo officiel sur l'hameçonnage : but, méthode et réactions conseillées](../../../../assets/cybersecurite-du-quotidien-memo-hameconnage.webp)
 
@@ -24,24 +23,31 @@ up:
 
 ## 15.2 Les signaux d'alerte
 
-- **Urgence** ou menace : « action requise immédiatement ».
-- **Adresse d'expéditeur** : regarder l'adresse complète, pas le nom affiché.
-- **Lien** qui ne mène pas au domaine officiel.
-    - Ordinateur : survoler sans cliquer. Mobile : appui long.
-    - Lire le domaine de droite à gauche depuis la première barre oblique (cf. Ch.8.3).
-- **Demande de code, de mot de passe ou de carte** : aucun service légitime ne le fait par message.
-- **Pièce jointe inattendue** : PDF, ZIP, HTML, fichier Office.
-- **Petite somme à payer** (1,99 € pour un colis) : le but n'est pas la somme, mais votre numéro de carte, puis l'appel du faux conseiller quelques jours plus tard.
+Aucun signe ne suffit à lui seul, mais ils arrivent rarement seuls. Le premier est l'**urgence** ou la menace : « action requise immédiatement », « votre compte sera fermé ».
+
+Le deuxième est l'**adresse de l'expéditeur**. Il faut regarder l'adresse complète, pas seulement le nom affiché, que chacun choisit librement : `service-client@banque-securite.com` n'est pas la banque, même si l'écran affiche « Service client ».
+
+Le troisième est le **lien** qui ne mène pas au domaine officiel. Sur ordinateur, survoler le lien sans cliquer affiche sa destination ; sur mobile, c'est un appui long. On lit ensuite le domaine à partir de la première barre oblique, comme expliqué au Ch.8.3.
+
+Vient enfin la **demande** elle-même. Aucune banque, aucune administration, aucun service légitime ne demande un code, un mot de passe ou un numéro de carte par message. Une **pièce jointe inattendue** (PDF, ZIP, HTML, fichier Office) mérite la même prudence : ne pas l'ouvrir sans avoir vérifié auprès de l'expéditeur.
+
+Un cas trompe beaucoup de monde, celui de la **petite somme à payer**, 1,99 € pour un colis. On paie sans réfléchir, parce que le risque semble minuscule. Mais le but n'est pas la somme : c'est votre numéro de carte, puis l'appel du faux conseiller quelques jours plus tard.
 
 ## 15.3 Ce qui n'est plus une preuve
 
-- **L'orthographe** : l'IA écrit et traduit proprement.
-- **Des informations exactes sur vous** : elles viennent souvent d'une fuite de données.
-- **Le fil de conversation** : un faux SMS peut s'afficher **dans la même conversation** que les vrais SMS de votre banque, car le nom d'expéditeur se falsifie.
-- **Le numéro affiché** : il se falsifie aussi (cf. Ch.16).
-- **HTTPS** : les faux sites l'ont également.
+Plusieurs repères que l'on enseignait il y a dix ans sont devenus trompeurs, et il est important de les abandonner.
+
+L'**orthographe** ne prouve plus rien : l'IA écrit et traduit proprement. Un message sans faute n'est pas un message honnête.
+
+Des **informations exactes sur vous** ne prouvent rien non plus. Votre nom, votre adresse, votre banque ou votre dernière commande viennent souvent d'une fuite de données. L'escroc les cite justement pour vous rassurer.
+
+Le **fil de conversation** est le piège le plus déroutant. Un faux SMS peut s'afficher **dans la même conversation** que les vrais SMS de votre banque, car le nom d'expéditeur se falsifie et le téléphone range les messages par nom. Le **numéro affiché** lors d'un appel se falsifie aussi (cf. Ch.16).
+
+Quant au **HTTPS**, les faux sites l'ont également. Le canal, en somme, n'est jamais une preuve de légitimité.
 
 ## 15.4 Les bons réflexes
+
+Les réflexes tiennent en une idée : ne jamais utiliser le chemin que le message vous propose, et en choisir un autre soi-même.
 
 1. Ne pas cliquer. Aller sur le site par un favori, l'application ou l'adresse tapée.
 2. Ne pas appeler le numéro indiqué. Utiliser celui du site officiel ou du dos de la carte.
@@ -52,7 +58,11 @@ up:
     - site d'hameçonnage : phishing-initiative.fr.
 5. Supprimer.
 
+Signaler prend moins d'une minute et sert réellement. Les adresses et les numéros remontés sont bloqués pour les autres, parfois en quelques heures.
+
 ## 15.5 J'ai cliqué : est-ce grave ?
+
+Cliquer sur un lien n'est pas forcément grave, et la panique fait souvent plus de dégâts que le clic. Tout dépend de ce que l'on a fait **ensuite** :
 
 | Situation | Que faire |
 |---|---|
@@ -63,7 +73,7 @@ up:
 | Installé une application | Couper le réseau, la supprimer, changer les mots de passe depuis un autre appareil (Ch.42) |
 | Collé une commande | Traiter l'ordinateur comme compromis (Ch.6.3) |
 
-**Limite** : les copies sont parfois parfaites et aucun réflexe ne protège à 100 %. D'où l'intérêt des passkeys, du MFA et des alertes bancaires, qui rattrapent l'erreur.
+**Limite :** le phishing est de plus en plus soigné — copies parfaites, domaines visuellement presque identiques (paypa1.com), messages personnalisés. Aucun réflexe ne garantit 100 % de protection. C'est pourquoi les passkeys, le MFA et les alertes bancaires sont des filets de sécurité complémentaires : ils rattrapent l'erreur que tout le monde finit par commettre un jour.
 
 [^q15-33700]: [33700](https://www.33700.fr/), plateforme de signalement des SMS et appels indésirables.
 

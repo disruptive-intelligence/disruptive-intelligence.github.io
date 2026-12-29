@@ -9,6 +9,8 @@ up:
   - index.md
 ---
 
+Voici le réglage de départ de chaque appareil et de chaque service. Il ne vise pas la perfection, mais un niveau que l'on peut atteindre en une soirée et conserver sans y penser.
+
 **iPhone**
 
 - Code de 6 chiffres ou plus et Face ID/Touch ID

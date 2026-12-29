@@ -11,36 +11,44 @@ up:
 
 *Ce que le fichier dit de vous sans que vous le sachiez.*
 
+Un fichier contient deux choses : ce que l'on voit, et ce qui l'accompagne. La seconde partie voyage sans prévenir, et elle est parfois plus instructive que la première.
+
 ## 34.1 Les photos (EXIF)
 
-- Une photo peut contenir les **coordonnées GPS** de prise de vue, la date, l'heure et le modèle d'appareil.
-- **Les réseaux sociaux** (Facebook, Instagram, X) les retirent de l'image publiée, mais **eux** les ont reçues.
-- **Conservées** : email, partage de fichier, WhatsApp en mode « document ».
-- **Les enlever à l'envoi** :
-    - iPhone : dans la feuille de partage, **Options** > désactiver **Position** ;
-    - Android (Google Photos) : Paramètres > Partage > **Supprimer la position géographique** ;
-    - à la source : retirer la localisation à l'appareil photo.
-- Une photo **sans** métadonnées peut quand même être localisée par ce qu'on y voit : voir le cours *OSINT*.
+Les **EXIF** des photos : coordonnées GPS (l'endroit exact où la photo a été prise — latitude/longitude au mètre près), date et heure, modèle de l'appareil, parfois le nom du propriétaire. La plupart des réseaux sociaux (Facebook, Instagram, X) retirent les EXIF de l'image publiée, même si **eux** les ont reçues — mais l'envoi par email, par messagerie en mode « document » (WhatsApp permet d'envoyer des photos en pièce jointe/document, ce qui conserve les EXIF), ou par partage de fichier (Google Drive, WeTransfer) les conserve.
+
+Pour les enlever à l'envoi, les deux systèmes proposent un réglage :
+
+- iPhone : dans la feuille de partage, **Options** > désactiver **Position** ;
+- Android (Google Photos) : Paramètres > Partage > **Supprimer la position géographique**.
+
+On peut aussi traiter la question à la source, en retirant la localisation à l'appareil photo. On y perd le classement de ses souvenirs par lieu ; à chacun de voir. Et une photo **sans** métadonnées peut quand même être localisée par ce qu'on y voit : une enseigne, une montagne, la forme d'un lampadaire. Le cours *OSINT* montre comment.
 
 ## 34.2 Les documents
 
-- **Word, Excel, PowerPoint** : auteur, organisation, commentaires, **modifications suivies**, feuilles et lignes masquées.
-    - Fichier > Informations > Vérifier la présence de problèmes > **Inspecter le document**.
-- **PDF** : auteur, logiciel, annotations, calques, texte caché.
+Les **métadonnées des documents** : un fichier Word contient le nom de l'auteur, l'organisation, la date de création, l'historique des modifications, et parfois les commentaires et les révisions « supprimées » (qui sont en réalité masquées mais toujours présentes dans le fichier). Un classeur Excel peut garder des feuilles et des lignes masquées. Un PDF peut contenir l'historique des annotations, le nom du logiciel qui l'a créé, et des calques masqués.
+
+Le nettoyage dépend du logiciel et du système :
+
+- **Word, Excel, PowerPoint** : Fichier > Informations > Vérifier la présence de problèmes > **Inspecter le document**.
 - **Windows** : clic droit > Propriétés > Détails > *Supprimer les propriétés et informations personnelles*.
 - **Mac** : Aperçu > Outils > Afficher l'inspecteur permet de **voir** les métadonnées et de retirer la position GPS d'une photo.
 
+L'inspection de Word est la plus utile des trois. C'est elle qui trouve les modifications suivies, c'est-à-dire la phrase que l'on avait écrite avant de se raviser.
+
 ## 34.3 Le faux caviardage
 
-- Un **rectangle noir posé sur le texte** ne supprime rien : le texte se copie-colle dessous.
-- **La bonne méthode** : supprimer ou remplacer le texte dans l'original, puis réexporter, ou utiliser l'outil de **biffure** d'un logiciel PDF.
-- **Le test** : ouvrir le PDF final, tout sélectionner (Ctrl+A), copier, coller dans un éditeur de texte. Si le nom apparaît, il est encore là.
+Un **rectangle noir posé sur le texte** ne supprime rien : le texte est toujours dessous, et se copie-colle. Des organismes très sérieux s'y sont laissé prendre, parce que le document semble parfaitement propre à l'écran comme à l'impression.
+
+La bonne méthode consiste à supprimer ou remplacer le texte dans l'original, puis à le réexporter, ou à utiliser l'outil de **biffure** d'un logiciel PDF, qui efface réellement le contenu.
+
+Un test de dix secondes tranche : ouvrir le PDF final, tout sélectionner (Ctrl+A), copier, coller dans un éditeur de texte. Si le nom apparaît, il est encore là.
 
 ## 34.4 Le contexte
 
-- Une photo d'intérieur montre le niveau de vie, les équipements, l'agencement.
-- Une capture montre les applications, l'heure, l'opérateur, les notifications.
-- Un **nom de fichier** parle aussi : `CV_Lina_v7_pour_concurrent.pdf`.
+Même un fichier parfaitement nettoyé raconte quelque chose. Une photo d'intérieur révèle le niveau de vie, les habitudes, les équipements, l'agencement des pièces. Une capture d'écran montre les applications installées, l'heure, le réseau, et les notifications (un SMS bancaire, un message, un rappel de rendez-vous).
+
+Le **nom du fichier** parle aussi : `CV_Lina_v7_pour_concurrent.pdf` dit exactement ce que l'on aurait préféré taire.
 
 **Avant un envoi sensible** : inspecter, nettoyer, renommer, puis rouvrir la copie envoyée.
 

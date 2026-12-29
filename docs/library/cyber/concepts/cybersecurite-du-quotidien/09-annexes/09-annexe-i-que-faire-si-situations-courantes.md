@@ -13,7 +13,7 @@ up:
 
 ## J'ai cliqué sur un lien suspect mais je n'ai rien saisi
 
-**Gravité : faible.** Un clic suffit rarement à compromettre un appareil à jour.
+**Gravité : faible.** Un simple clic sur un lien malveillant suffit rarement à compromettre un appareil moderne à jour. Le danger commence en général avec ce que l'on saisit, ce que l'on installe ou ce que l'on autorise ensuite.
 
 1. Fermer l'onglet. Ne rien saisir, ne rien télécharger, refuser les notifications.
 2. Un fichier s'est téléchargé ? Le supprimer **sans l'ouvrir**.
@@ -24,7 +24,7 @@ up:
 
 *(« je ne suis pas un robot »)*
 
-**Gravité : critique.** C'est la technique *ClickFix* : un voleur de mots de passe est probablement installé.
+**Gravité : critique.** C'est la technique *ClickFix* : un voleur de mots de passe est probablement installé, et il a pu tout copier en quelques secondes. L'ordre compte : changer ses mots de passe depuis l'ordinateur infecté reviendrait à les donner une seconde fois.
 
 1. Couper le réseau de l'ordinateur.
 2. Depuis un **autre** appareil : changer l'email maître, puis tous les mots de passe enregistrés dans le navigateur, et fermer toutes les sessions.
@@ -33,7 +33,7 @@ up:
 
 ## J'ai saisi mon mot de passe sur un site suspect
 
-**Gravité : élevée.**
+**Gravité : élevée.** Le mot de passe est probablement compromis, et il sera essayé très vite, souvent par un programme, sur le vrai site et sur beaucoup d'autres.
 
 1. Le changer sur le vrai site.
 2. Le changer partout où il était réutilisé.
@@ -41,9 +41,11 @@ up:
 4. Vérifier les réglages : email de récupération, transferts, filtres.
 5. Si un code a aussi été saisi : agir dans la minute, l'attaquant est peut-être déjà connecté.
 
+Surveiller le compte dans les jours qui suivent, même si tout paraît normal.
+
 ## J'ai donné un code SMS à quelqu'un qui m'appelait
 
-**Gravité : critique.** Une opération a probablement été validée à votre place.
+**Gravité : critique.** L'attaquant a très probablement validé une opération à votre place. Il va chercher à vous garder en ligne, pour gagner du temps : raccrocher est la première mesure de protection.
 
 1. Raccrocher, appeler la banque sur le vrai numéro : opposition, blocage, demande de rappel des virements.
 2. Relever les opérations anormales.
@@ -51,9 +53,11 @@ up:
 4. Porter plainte, en décrivant précisément l'appel.
 5. Remboursement refusé : voir Ch.17.2 et Ch.44.3.
 
+Conserver tous les éléments : numéro affiché, heure de l'appel, SMS et notifications reçus.
+
 ## J'ai donné ma carte ou mon code à un « coursier » de la banque
 
-**Gravité : critique.**
+**Gravité : critique.** La carte et le code sont ensemble dans les mains de l'escroc : elle peut servir dans les minutes qui suivent.
 
 1. Opposition immédiate.
 2. **17** si la personne est encore proche, puis plainte.
@@ -61,13 +65,15 @@ up:
 
 ## J'ai envoyé une photo de ma CNI / passeport
 
-**Gravité : élevée à critique** selon le destinataire.
+**Gravité : élevée à critique** selon le destinataire. Une copie de pièce d'identité peut servir des mois plus tard, et la surveillance doit donc durer.
 
 1. Garder la preuve de l'envoi et l'identité du destinataire.
 2. Destinataire frauduleux : porter plainte.
 3. Demander conseil sur le renouvellement du titre.
 4. Surveiller : comptes ouverts (**FICOBA**, sur impots.gouv.fr), incidents (**FICP** et **FCC**, Banque de France), courriers inconnus.
 5. La prochaine fois : justificatif à usage unique (cf. Ch.31.2).
+
+En cas de plainte, en garder une copie : chaque organisme la demandera.
 
 ## Un organisme m'annonce une fuite de mes données
 
@@ -79,7 +85,7 @@ up:
 
 ## J'ai perdu mon téléphone
 
-**Gravité : élevée si non préparé, faible si préparé.**
+**Gravité : élevée si rien n'est préparé, faible sinon.** Il faut agir tant que le téléphone est encore allumé et connecté au réseau.
 
 1. Verrouiller et localiser à distance depuis un autre appareil.
 2. Bloquer la SIM.
@@ -89,7 +95,7 @@ up:
 
 ## Je reçois une menace de sextorsion
 
-**Gravité : forte pression, mais des solutions existent.**
+**Gravité : forte pression, mais des solutions existent.** Payer entraîne presque toujours de nouvelles demandes, alors que beaucoup de maîtres chanteurs passent à quelqu'un d'autre quand ils n'obtiennent rien. La victime n'est pas en faute.
 
 1. Ne pas payer, ne plus répondre.
 2. Conserver les preuves : captures, identifiant et adresse du profil. **Puis** bloquer.
@@ -100,7 +106,7 @@ up:
 
 ## Une opération bancaire inconnue apparaît sur mon compte
 
-**Gravité : élevée.**
+**Gravité : élevée.** Même un petit montant compte : les fraudeurs testent souvent une carte avec quelques euros avant d'aller plus loin.
 
 1. Opposition si la carte est concernée ; opposition au prélèvement sinon.
 2. Contestation écrite et demande de remboursement (art. L133-18 et L133-24 du Code monétaire et financier).
@@ -109,7 +115,7 @@ up:
 
 ## Je pense être surveillé(e) par un proche
 
-**Gravité : variable, parfois critique. NE PAS AGIR SEULE** si le contexte est violent : supprimer l'outil prévient l'agresseur.
+**Gravité : variable, parfois critique. NE PAS AGIR SEULE** si le contexte est violent ou conflictuel. Supprimer brutalement l'outil de surveillance prévient l'agresseur, et peut déclencher une escalade.
 
 1. Danger immédiat : **17**, **112**, **114** par SMS.
 2. Violence ou crainte : **3919** (écoute, 24 h/24) ou **116 006**, depuis un appareil sûr.
@@ -118,7 +124,7 @@ up:
 
 ## J'ai mis un fichier pro / sensible dans une IA publique (ChatGPT, Gemini, etc.)
 
-**Gravité : variable.**
+**Gravité : variable.** Le contenu est sorti de l'espace maîtrisé par l'organisation. Le dire vite est toujours mieux accueilli que d'être découvert plus tard, et cela laisse à l'organisation le temps de réagir.
 
 1. Supprimer la conversation, le fichier et tout lien de partage. Cela limite, sans garantir l'effacement.
 2. Désactiver l'utilisation des conversations pour l'entraînement.
@@ -127,7 +133,7 @@ up:
 
 ## J'ai reçu une notification MFA que je n'ai pas déclenchée
 
-**Gravité : critique.** Quelqu'un a probablement votre mot de passe.
+**Gravité : critique.** Quelqu'un a probablement votre mot de passe, et il ne lui manque plus que votre accord. Des demandes répétées en pleine nuit visent à vous faire accepter par lassitude.
 
 1. **Refuser.**
 2. Changer le mot de passe du compte, depuis le site officiel.
@@ -136,7 +142,7 @@ up:
 
 ## Mon compte WhatsApp ou Signal envoie des messages sans moi
 
-**Gravité : élevée.**
+**Gravité : élevée.** Un appareil inconnu est sans doute relié à votre compte (cf. Ch.24). Il lit vos conversations, et vos contacts risquent d'être piégés à leur tour.
 
 1. Ouvrir **Appareils liés** et tout déconnecter.
 2. Plus d'accès : réinstaller l'application et se réenregistrer avec son numéro.
@@ -145,7 +151,7 @@ up:
 
 ## Mon SIM ne capte plus subitement et je reçois des SMS de mon opérateur
 
-**Gravité : critique** si l'opérateur confirme un changement de SIM (*SIM swap*).
+**Gravité : critique** si l'opérateur confirme un changement de SIM (*SIM swap*). Une panne de réseau est l'explication la plus fréquente, mais elle se vérifie en un appel. Si la ligne a été détournée, l'attaquant reçoit désormais vos SMS, et donc vos codes de validation.
 
 1. Appeler l'opérateur depuis un autre téléphone : bloquer la nouvelle SIM, récupérer le numéro.
 2. Prévenir la banque.

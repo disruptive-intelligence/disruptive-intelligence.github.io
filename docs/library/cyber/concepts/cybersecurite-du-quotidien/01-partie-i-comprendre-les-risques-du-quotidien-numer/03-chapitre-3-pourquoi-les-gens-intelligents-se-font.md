@@ -11,33 +11,48 @@ up:
 
 la psychologie de l'arnaque
 
-*Les outils et les scénarios changent, les leviers psychologiques restent les mêmes depuis des siècles.*
+*Ce chapitre est le fondement de tout le cours — les outils et les techniques d'arnaque changent, les leviers psychologiques restent les mêmes depuis des siècles.*
 
-Les escrocs exploitent d'abord des **réactions humaines**, et elles sont universelles. Un ingénieur, un médecin ou un avocat se font piéger comme tout le monde.
+Les escrocs exploitent parfois une faille technique, mais presque toujours une **réaction humaine**. Et ces réactions sont universelles. Un ingénieur, un médecin, un avocat, un professeur se font piéger exactement comme n'importe qui d'autre, parce que les leviers utilisés font partie du fonctionnement normal du cerveau. Obéir à une urgence ou faire confiance à un visage connu nous rend service tous les jours ; l'escroc ne fait que détourner ces automatismes.
 
 ## Les 6 leviers
 
-| Levier | Ce qu'on vous dit | Pourquoi ça marche |
-|---|---|---|
-| **Urgence** | « Votre compte sera fermé dans 2 heures », « virement suspect en cours » | La pression du temps court-circuite la réflexion |
-| **Autorité** | « Ici le service fraude », « la police vous contacte » | On obéit à un titre, un uniforme, un numéro qui semble officiel |
-| **Peur** | « Votre ordinateur est infecté », « vos photos ont fuité » | On veut régler le problème avant de vérifier qu'il existe |
-| **Récompense** | « Vous avez gagné un téléphone », « votre CPF expire » | L'appât du gain désactive le doute |
-| **Familiarité** | Un SMS dans le fil de La Poste, un message d'un collègue | On fait confiance à ce qu'on reconnaît |
-| **Fatigue** | Un faux SMS de colis à 22 h | La vigilance baisse le soir, en vacances, après un choc |
+L'**urgence** : « votre compte sera fermé dans 2 heures », « un virement suspect est en cours, agissez maintenant », « votre colis sera renvoyé si vous ne confirmez pas dans 30 minutes ». La pression temporelle court-circuite la réflexion rationnelle. Le cerveau passe en mode réactif : agir d'abord, réfléchir ensuite. C'est exactement ce que veut l'attaquant.
 
-- Les bons escrocs en combinent **plusieurs** : le faux conseiller bancaire joue l'autorité, la peur et l'urgence dans la même phrase.
-- L'offre n'a pas besoin d'être incroyable, seulement **plausible**. C'est ce qui a fait le succès de l'arnaque au CPF. Un « solde qui expire à la fin du mois » est un mensonge, et le démarchage au sujet du CPF est interdit.[^q3-cpf]
-- L'IA rend les messages plus soignés et mieux traduits. La faute d'orthographe n'est plus un critère fiable.
+L'**autorité** : « ici le service fraude de votre banque », « la police nationale vous contacte suite à une infraction », « le service informatique de votre entreprise a besoin de vos identifiants ». On obéit à l'autorité perçue — un uniforme, un titre, un numéro qui semble officiel. L'attaquant emprunte l'autorité d'une institution de confiance pour désarmer la méfiance.
+
+La **peur** : « votre ordinateur est infecté par un virus dangereux », « vos photos personnelles ont été compromises », « un accès non autorisé a été détecté sur votre compte ». La peur déclenche l'action immédiate — on veut résoudre le problème TOUT DE SUITE, sans prendre le temps de vérifier si le problème est réel.
+
+La **récompense** : « vous avez gagné un téléphone », « votre CPF expire — récupérez 5 000 € de formation », « offre exclusive réservée aux 100 premiers ». L'appât du gain, même modeste, désactive le scepticisme. L'offre n'a pas besoin d'être incroyable, seulement **plausible**. C'est ce qui a fait le succès de l'arnaque au CPF : les victimes n'étaient pas naïves, l'offre ressemblait à un droit. Un « solde qui expire à la fin du mois » est pourtant un mensonge, et le démarchage au sujet du CPF est interdit.[^q3-cpf]
+
+La **familiarité** : l'email semble venir de La Poste, le SMS semble venir d'Ameli, le message WhatsApp semble venir d'un collègue. On fait confiance à ce qu'on reconnaît. Les attaquants reproduisent les codes visuels, le ton, et le contexte des communications légitimes avec une précision croissante — l'IA rend les messages plus soignés et mieux traduits, et la faute d'orthographe n'est plus un critère fiable.
+
+La **fatigue décisionnelle** : à 22h après une longue journée, un faux SMS de livraison semble parfaitement normal. On commande tellement en ligne qu'un « votre colis est en attente » ne déclenche aucune alerte. Les attaquants ciblent les moments de moindre vigilance — le soir, le weekend, pendant les vacances, après un événement stressant.
+
+Les bons escrocs combinent **plusieurs** leviers à la fois. Le faux conseiller bancaire joue l'autorité (« service fraude »), la peur (« un virement suspect ») et l'urgence (« il faut agir maintenant ») dans la même phrase, de préférence à l'heure où l'on prépare le dîner. Ce tableau aide à les reconnaître :
+
+| Levier | Ce qu'on vous dit | Le signe à repérer |
+|---|---|---|
+| **Urgence** | « Votre compte sera fermé dans 2 heures » | Un délai très court, fixé par l'autre |
+| **Autorité** | « Ici le service fraude », « la police vous contacte » | Un titre que l'on ne peut pas vérifier |
+| **Peur** | « Votre ordinateur est infecté » | Un problème que l'on ignorait il y a une minute |
+| **Récompense** | « Vous avez gagné », « votre CPF expire » | Un gain que l'on n'a pas demandé |
+| **Familiarité** | Un SMS dans le fil de La Poste | Une apparence connue, une demande inhabituelle |
+| **Fatigue** | Un faux SMS de colis à 22 h | On répond pour s'en débarrasser |
 
 ## Pourquoi personne n'est immunisé
 
-- **Biais de confirmation** : on voit ce qu'on s'attend à voir. Un message qui ressemble à un vrai est traité comme un vrai.
-- **Effet de cadrage** : la même information déclenche une autre réaction selon qu'elle est présentée comme une « urgence de sécurité » ou une « offre commerciale ».
-- **« Ça ne m'arrivera pas »** : le sentiment de supériorité fait baisser la garde. Des experts en cybersécurité se font piéger aussi.
-- **Engagement progressif** : une fois qu'on a dit oui à une petite demande, on dit plus facilement oui à la suivante.
+Plusieurs mécanismes bien connus expliquent que la connaissance ne suffise pas à protéger.
+
+Le premier est le **biais de confirmation** : on voit ce qu'on s'attend à voir. Un email qui ressemble à un email légitime est traité comme légitime, sans vérification, surtout si l'on attendait justement un colis. L'**effet de cadrage** joue aussi : la même information présentée comme une « urgence de sécurité » déclenche une réaction différente que si elle est présentée comme une « offre commerciale ».
+
+L'**engagement progressif** est plus sournois. Une fois qu'on a dit oui à une petite demande, confirmer son nom par exemple, on dit plus facilement oui à la suivante. À la dixième, on dicte un code, alors qu'on aurait refusé net si c'était arrivé en premier.
+
+Reste le « **ça ne peut pas m'arriver à moi** », ce sentiment de supériorité qui fait baisser la garde. Des experts en cybersécurité se font piéger eux aussi, un jour de fatigue ou de précipitation. Savoir que l'on est vulnérable est, paradoxalement, l'une des meilleures protections.
 
 ## Le contre-réflexe : ralentir
+
+Tous ces leviers ont un point commun : ils cherchent à vous faire agir **avant** de réfléchir. La parade est donc la même pour tous, et elle tient en un mot, ralentir. En pratique, cela se fait en quatre temps :
 
 1. **Nommer** l'émotion : « on me presse », « j'ai peur », « c'est trop beau ».
 2. **Couper** le canal : raccrocher, fermer la page, ne pas répondre.

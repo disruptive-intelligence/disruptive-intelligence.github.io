@@ -2,7 +2,7 @@
 title: Cybersécurité du quotidien
 source: Cyber/11 Concepts/Au quotidien/Cybersécurité du quotidien.md
 format: cours
-revue: '2026-12-27'
+revue: '2026-12-29'
 ---
 
 *Se protéger • Détecter • Éviter • Réagir*
@@ -17,15 +17,19 @@ revue: '2026-12-27'
 
 Ce cours peut se lire de **deux façons**.
 
-- **Parcours express (1 heure)** : la première section ci-dessous, *Les 10 actions prioritaires*. C'est le minimum vital, avec le meilleur rapport effort/protection pour un particulier. Si vous ne lisez rien d'autre, lisez-la et appliquez-la ce soir.
-- **Parcours complet (45 chapitres)** : une référence à laquelle revenir selon la question du moment.
-    - « Comment je sécurise mon téléphone ? » → Ch.5
-    - « Mes données ont fuité, que faire ? » → Ch.31 et Ch.41
-    - « Comment partager un document sensible ? » → Ch.25
-    - « Mon compte est piraté » → Ch.41
-    - « Mon enfant utilise une tablette » → Ch.37
+**Parcours express (1 heure)** : la première section ci-dessous — *Les 10 actions prioritaires* — réunit les gestes qui protègent le plus pour le moins d'effort. C'est le minimum vital, configuré une fois pour toutes. Si vous ne lisez rien d'autre, lisez ça et appliquez-le ce soir.
 
-À la fin de chaque grande partie, un **encadré « Réflexes »** résume ce qu'il faut configurer, éviter, vérifier régulièrement et faire en cas d'incident.
+**Parcours complet (45 chapitres)** : la suite du cours. Chaque chapitre approfondit un risque, un usage ou une situation de vie courante. Le but n'est pas de tout lire d'un trait — c'est d'avoir une référence à laquelle revenir : « comment je sécurise mon téléphone », « que faire si mon compte est compromis », « comment partager un document sensible », « mon enfant utilise une tablette, à quoi je dois faire attention ».
+
+Pour aller droit au but, voici où trouver les questions les plus courantes :
+
+- « Comment je sécurise mon téléphone ? » → Ch.5
+- « Comment partager un document sensible ? » → Ch.25
+- « Mes données ont fuité, que faire ? » → Ch.31 et Ch.41
+- « Mon enfant utilise une tablette » → Ch.37
+- « Mon compte est piraté » → Ch.41
+
+À la fin de chaque grande partie, un **encadré « Réflexes »** résume les actions à configurer, à éviter, à vérifier régulièrement, et à connaître en cas d'incident.
 
 *Chiffres, réglages et règles de droit vérifiés en décembre 2026. Les menus des téléphones changent d'une version à l'autre : si un chemin a bougé, cherchez le mot-clé dans la barre de recherche des réglages.*
 
@@ -33,80 +37,70 @@ Ce cours peut se lire de **deux façons**.
 
 ## ⚡ PARCOURS EXPRESS — 10 actions prioritaires en 1 heure
 
-> *Si vous ne lisez rien d'autre, lisez ceci. Ces 10 actions ferment les portes les plus utilisées par les escrocs. Comptez environ 1 heure au total, dont 20 minutes pour le gestionnaire de mots de passe.*
+> *Si vous ne lisez rien d'autre, lisez ceci. Ces 10 actions, configurées une fois, ferment les portes les plus utilisées par les escrocs. Comptez environ 1 heure au total — quelques minutes pour la plupart, 20 minutes pour le gestionnaire de mots de passe. Une fois fait, c'est fait.*
 
 **1. Mettre un code à 6 chiffres minimum sur le téléphone (5 min)**
 
-- Pas de date de naissance, pas de 123456, pas de 000000.
-- Un code à 4 chiffres a 10 000 combinaisons, un code à 6 chiffres en a 1 million.
-- Activer Face ID, Touch ID ou l'empreinte **en complément** : le code reste le vrai verrou, c'est lui qui déchiffre le téléphone au démarrage.
-- Cacher l'écran quand on le tape en public : un code observé puis un téléphone arraché, c'est le scénario classique du vol.
+Pas de date de naissance, pas de 123456, pas de 000000. Un code à 4 chiffres a 10 000 combinaisons — observable par-dessus l'épaule en 2 secondes ; un code à 6 chiffres en a 1 million. Activer Face ID, Touch ID ou l'empreinte en complément (pas en remplacement). Le code est le vrai verrou — c'est lui qui déchiffre le téléphone au démarrage.
+
+Prendre aussi l'habitude de cacher l'écran quand on tape ce code en public : un code observé par-dessus une épaule, puis un téléphone arraché, c'est le scénario classique du vol. Le voleur n'a alors plus rien à forcer.
 
 **2. Activer la localisation et la protection contre le vol (5 min)**
 
-- **iPhone** : Réglages > [votre nom] > Localiser > Localiser mon iPhone. Puis Réglages > Face ID et code > **Protection en cas de vol de l'appareil**.
-- **Android** : Paramètres > Google > Localiser mon appareil (service *Localiser*, ex-« Find My Device »), puis **Protection contre le vol**.
-- À configurer maintenant : après la perte, il est trop tard.
+Sur iPhone, tout se trouve dans Réglages > [votre nom] > Localiser > Localiser mon iPhone (activer tout), puis dans Réglages > Face ID et code > **Protection en cas de vol de l'appareil**. Sur Android, aller dans Paramètres > Google > Localiser mon appareil (le service *Localiser*, ex-« Find My Device »), puis **Protection contre le vol**.
+
+La localisation permet de retrouver ou d'effacer l'appareil ; la protection contre le vol empêche celui qui a vu votre code de changer aussitôt vos mots de passe. À configurer MAINTENANT, pas le jour de la perte : sans cela, un téléphone perdu est un téléphone impossible à effacer.
 
 **3. Installer un gestionnaire de mots de passe (20 min)**
 
-- Bitwarden (gratuit, open source) ou 1Password (payant, très ergonomique).
-- Mot de passe maître **long, mémorisable et unique** : une suite de mots **tirés au hasard**, jamais une citation ni une phrase qui parle de vous (cf. Ch.7).
-- Ne jamais le réutiliser ailleurs, ne jamais le noter dans le téléphone.
-- Importer les mots de passe du navigateur, puis générer un mot de passe unique pour chaque compte.
+Bitwarden (gratuit, open source) ou 1Password (payant, très ergonomique). Créer un compte, puis choisir un mot de passe maître **long, mémorisable et unique** : une suite de mots **tirés au hasard**, jamais une citation ni une phrase qui parle de vous (cf. Ch.7). Ce mot de passe ne doit JAMAIS être utilisé ailleurs et JAMAIS être stocké dans le téléphone. Importer les mots de passe enregistrés dans le navigateur, puis générer un mot de passe unique pour chaque nouveau compte. C'est l'investissement le plus rentable de toute la cybersécurité personnelle.
 
 **4. Changer le mot de passe de l'email principal (5 min)**
 
-- L'email maître reçoit les réinitialisations de tous les autres comptes : le perdre, c'est tout perdre.
-- Mot de passe unique, long, généré par le gestionnaire et stocké dedans.
+L'email maître est le compte le plus critique — c'est lui qui reçoit les réinitialisations de mot de passe de tous les autres comptes. Le perdre, c'est risquer de tout perdre. Mot de passe unique, long, généré par le gestionnaire et stocké dedans.
 
 **5. Activer le MFA sur les 5 comptes critiques (10 min)**
 
-- Lesquels : email principal, banque, gestionnaire de mots de passe, cloud principal (iCloud/Google), messagerie principale.
-- Le mieux : une **clé d'accès (passkey)** ou une clé physique, qui résistent à l'hameçonnage.
-- Sinon : une **application de codes** (Aegis, 2FAS, Ente Auth, Proton Authenticator).
-- Banque française : l'authentification forte de l'application bancaire.
-- Le SMS reste mieux que rien, mais il est vulnérable au SIM swap (cf. Ch.7).
+Les cinq comptes à protéger d'abord sont l'email principal, la banque, le gestionnaire de mots de passe lui-même, le cloud principal (iCloud ou Google) et la messagerie principale. Le mieux est une **clé d'accès (passkey)** ou une clé physique, parce qu'elles refusent de fonctionner sur un faux site. À défaut, utiliser une **application de codes dédiée** (Aegis, 2FAS, Ente Auth, Proton Authenticator).
+
+Stocker ces codes dans le gestionnaire de mots de passe est pratique et acceptable pour des comptes secondaires, mais moins idéal pour l'email maître ou le gestionnaire lui-même : si le gestionnaire est compromis, l'attaquant aurait à la fois le mot de passe et le second facteur. Pour la banque française, utiliser l'authentification forte de l'application bancaire. Le SMS reste mieux que rien, mais il est vulnérable au SIM swap (cf. Ch.7).
 
 **6. Imprimer les codes de récupération MFA (5 min)**
 
-- À chaque activation, le service propose des codes de secours à usage unique.
-- Les imprimer et les ranger à la maison ou chez un proche de confiance.
-- **Pas uniquement dans le téléphone** : c'est le téléphone qu'on perd.
+À chaque activation de MFA, le service propose des codes de récupération à usage unique. Les imprimer, les noter sur papier, les stocker dans un tiroir à la maison ou chez un proche de confiance. **Ne PAS les stocker uniquement dans le téléphone** — c'est le téléphone qu'on perd.
 
 **7. Activer les mises à jour automatiques sur tous les appareils (3 min)**
 
-- Téléphone, ordinateur, navigateur, applications, et aussi la box et les objets connectés.
-- Elles corrigent des failles déjà exploitées par les attaquants.
+Téléphone, ordinateur, navigateur, applications, mais aussi la box et les objets connectés que l'on oublie toujours. Les mises à jour corrigent des failles que des attaquants exploitent déjà. Un appareil qui n'est pas à jour, c'est une serrure dont le défaut a été publié dans le journal. L'activation automatique évite d'avoir à y penser.
 
 **8. Vérifier les sessions actives et déconnecter les inconnues (5 min)**
 
-- Email, cloud, réseaux sociaux, **messageries** : ouvrir « Sessions actives », « Appareils connectés » ou « Appareils liés ».
-- Déconnecter tout ce qui n'est pas reconnu : vieux téléphone vendu, ancien ordinateur, connexion suspecte.
-- À refaire tous les 6 mois.
+Email, cloud, réseaux sociaux, **messageries** : chaque service a une page « Sessions actives », « Appareils connectés » ou « Appareils liés ». La consulter, déconnecter tout ce qui n'est pas reconnu (un vieux téléphone vendu, un ordinateur de bureau qui n'existe plus, une connexion suspecte). Un intrus discret peut rester des mois sur un compte sans que rien ne se voie, sauf sur cette page. Faire ce nettoyage une fois maintenant, puis tous les 6 mois.
 
 **9. Configurer une sauvegarde automatique des photos et des documents critiques (5 min)**
 
-- Photos : iCloud Photos (iPhone) ou Google Photos (Android).
-- Documents critiques (pièce d'identité numérisée, justificatifs, codes MFA) : un cloud chiffré (cf. Ch.35) **et** un disque externe rangé débranché.
+Photos : iCloud Photos (iPhone) ou Google Photos (Android), activé. Documents critiques (CNI numérisée, justificatifs, codes MFA) : sur un cloud chiffré (cf. Ch.35) ET sur un disque externe rangé hors ligne. Les photos irremplaçables ne se recréent pas.
 
 **10. Préparer le mini-plan « téléphone perdu » (5 min)**
 
-- Sur un papier rangé chez vous :
-    - le numéro de blocage SIM de votre opérateur ;
-    - le numéro d'opposition de votre banque ;
-    - l'adresse de récupération de votre email maître ;
-    - les adresses icloud.com/find ou google.com/android/find ;
-    - le numéro IMEI du téléphone (taper `*#06#`), demandé pour la plainte et le blocage.
-- Ces informations font gagner 30 minutes de panique le jour où ça arrive.
+Sur un papier rangé chez vous, noter :
 
-> **Bonus — Le mot de sécurité familial (5 min, à faire en famille)** : convenir avec ses proches d'un mot ou d'une phrase à demander dans toute urgence où l'identité doit être confirmée. C'est la parade à la voix clonée : l'IA imite une voix, elle ne connaît pas le mot convenu.
+- le numéro de blocage SIM de votre opérateur ;
+- le numéro d'opposition de votre banque ;
+- l'adresse de récupération secondaire de votre email maître ;
+- les adresses de localisation à distance : icloud.com/find ou google.com/android/find ;
+- le numéro IMEI du téléphone (taper `*#06#`), demandé pour la plainte et le blocage.
 
-**Une fois ces 10 actions faites, vous avez fait l'essentiel.** La suite du cours approfondit et prépare aux situations spécifiques.
+Ces informations vous font gagner 30 minutes de panique le jour où ça arrive — et 30 minutes peuvent être la différence entre un désagrément et un désastre.
+
+> **Bonus — Le mot de sécurité familial (5 min, à faire en famille)** : convenir avec ses proches (parents, conjoint, enfants) d'un mot ou d'une phrase à demander dans toute situation d'urgence où l'identité doit être confirmée. Protection contre le deepfake vocal — l'IA peut imiter une voix, elle ne peut pas répondre à une question convenue d'avance.
+
+**Une fois ces 10 actions faites, vous avez fait l'essentiel.** La suite du cours approfondit, contextualise, et vous prépare aux situations spécifiques. Mais l'ossature de protection est en place.
 
 ---
 
 <a id="fil-rouge--opération-vie-numérique"></a>
+
 ## Fil rouge : Opération VIE NUMÉRIQUE
 
 > **Lina**, 28 ans, consultante en gestion de projet, vit à Lyon. Connectée, mobile, active — smartphone personnel (iPhone), MacBook perso, téléphone pro Android (BYOD partiel), 4 messageries (iMessage, WhatsApp, Signal, Teams), comptes sur une dizaine de plateformes (banque en ligne, Vinted, Booking, Doctolib, Spotify, Netflix, Amazon), un cloud iCloud pour les photos et Google Drive pour les documents, des réseaux sociaux (Instagram, LinkedIn), et un assistant vocal à la maison.

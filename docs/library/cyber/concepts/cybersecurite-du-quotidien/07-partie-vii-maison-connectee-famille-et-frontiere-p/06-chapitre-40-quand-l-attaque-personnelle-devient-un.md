@@ -9,29 +9,38 @@ up:
   - index.md
 ---
 
+Les entreprises investissent dans leurs défenses, et les attaquants le savent. Il est souvent plus simple de passer par un salarié, chez lui, un dimanche soir. Ce n'est pas lui la cible finale, mais c'est par lui que l'on entre.
+
 ## 40.1 Quatre chemins de la vie privée vers l'entreprise
 
-- **Le mot de passe réutilisé** : une fuite d'un site de loisirs ouvre le VPN ou la messagerie de l'entreprise, s'il n'y a pas de MFA.
-- **L'ordinateur familial infecté** : un voleur de mots de passe récupère les identifiants et les sessions pro enregistrés dans le navigateur.
-- **Le profil usurpé** : un faux compte LinkedIn à votre nom contacte collègues et clients (« je suis nouveau, tu peux m'envoyer le fichier ? »).
-- **L'hameçonnage sur mesure** : ce que vous publiez rend l'email crédible (« j'ai vu que vous étiez au salon X la semaine dernière »).
+Le **mot de passe réutilisé** est le chemin le plus court. La fuite d'un site de loisirs ouvre le VPN ou la messagerie de l'entreprise, s'il n'y a pas de MFA. L'attaquant ne pirate rien : il se connecte.
+
+L'**ordinateur familial infecté** est plus discret. Un voleur de mots de passe, arrivé avec un jeu téléchargé, récupère les identifiants et les sessions professionnelles enregistrés dans le navigateur. Ils sont ensuite revendus, parfois des semaines avant l'attaque elle-même.
+
+Le **profil usurpé** exploite la confiance entre collègues. Un faux compte LinkedIn à votre nom contacte l'équipe ou les clients : « bonjour, je suis X, nouveau chez Y, est-ce que tu peux m'envoyer le fichier Z ? ».
+
+L'**hameçonnage sur mesure**, enfin, se nourrit de ce que vous publiez. « Bonjour, j'ai vu que vous étiez au salon X la semaine dernière… » : le détail est exact, et le message paraît donc légitime.
 
 ## 40.2 La fraude au président, version IA
 
-- L'attaquant imite la voix ou l'image d'un dirigeant à partir d'interviews et de conférences, et demande un virement « urgent et confidentiel ».
-- L'affaire **Arup** (2024) : environ 25 millions de dollars virés après une visioconférence entièrement truquée (cf. Ch.20).
-- **La défense** :
-    - aucun virement sur un seul canal : rappel sur un numéro **déjà connu** ;
-    - double validation au-delà d'un seuil, **sans exception** pour l'urgence ou la hiérarchie ;
-    - même règle pour un **changement de RIB** de fournisseur ou de salarié ;
-    - former les personnes qui paient, et leur garantir qu'on ne leur reprochera jamais d'avoir vérifié.
+L'attaquant clone la voix ou l'image d'un dirigeant à partir de ses interventions publiques (interviews, podcasts, conférences sur YouTube) et appelle un comptable pour autoriser un virement « urgent et confidentiel ». Dans l'affaire **Arup**, en 2024, environ 25 millions de dollars ont été virés après une visioconférence entièrement truquée (cf. Ch.20).
+
+La défense ne consiste pas à reconnaître la fausse voix, mais à rendre la demande inefficace, même si elle paraît vraie :
+
+- aucun virement sur un seul canal : rappel sur un numéro **déjà connu** ;
+- double validation au-delà d'un seuil, **sans exception** pour l'urgence ou la hiérarchie ;
+- même règle pour un **changement de RIB** de fournisseur ou de salarié ;
+- formation des personnes qui paient, avec la garantie qu'on ne leur reprochera jamais d'avoir vérifié.
+
+Le dernier point décide souvent de l'issue. Un comptable qui craint de déplaire à son directeur ne le rappellera pas, quelle que soit la procédure affichée au mur.
 
 ## 40.3 Les bons réflexes du salarié
 
-- Mots de passe différents, MFA partout.
-- **Signaler vite** tout incident personnel qui peut toucher le travail : compte piraté, téléphone volé, hameçonnage réussi. Une heure gagnée peut éviter la propagation.
-- Connaître **avant** l'adresse ou le numéro de signalement de son entreprise.
-- **Ne pas avoir honte.** La honte fait taire, et le silence est l'allié de l'attaquant.
+Des mots de passe différents et le MFA partout règlent déjà les deux premiers chemins. Le reste est une affaire de vitesse.
+
+**Signaler vite** à l'employeur tout incident personnel qui peut toucher le travail : compte piraté, téléphone volé, hameçonnage réussi. Une heure gagnée peut éviter la propagation, alors qu'un signalement tardif laisse à l'attaquant le temps de s'installer. Pour cela, il faut connaître **avant** l'adresse ou le numéro à utiliser ; on ne les cherche pas sereinement le jour où l'on en a besoin.
+
+Et **ne pas avoir honte** de signaler un hameçonnage dans lequel on est tombé. La honte fait taire, et le silence est l'allié de l'attaquant.
 
 ---
 
