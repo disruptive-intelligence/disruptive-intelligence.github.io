@@ -11,15 +11,17 @@ up:
 
 attaque, défense et contre-offensive
 
+Une entreprise peut être attaquée par ce que l'on dit d'elle. L'attaque coûte peu, se prépare vite et laisse peu de traces, tandis que la défense mobilise la direction pendant des semaines. Ce chapitre montre comment reconnaître une opération organisée, comment se défendre, et jusqu'où contre-attaquer.
+
 ## 21.1 Les trois logiques
 
-- **La tromperie** : désinformation, faux documents, identités empruntées.
-- **La contre-information** : exploiter les contradictions **réelles** de l'adversaire. Vraie, sourcée, souvent la plus dévastatrice.
-- **La résonance** : faire reprendre un message par des relais jusqu'à ce qu'il paraisse venir de partout.
+La guerre informationnelle suit trois logiques. **La tromperie** repose sur la désinformation, les faux documents et les identités empruntées. **La contre-information** exploite les contradictions **réelles** de l'adversaire. Vraie et sourcée, elle est souvent la plus dévastatrice, parce qu'on ne peut pas la démentir. **La résonance** consiste à faire reprendre un message par des relais, jusqu'à ce qu'il paraisse venir de partout.
 
-Le cours sur la lutte informationnelle traite les opérations d'États. Ici, la cible est une entreprise.
+Une même opération les combine volontiers : un fait exact, un document douteux, et cent comptes pour les répéter. Le cours sur la lutte informationnelle traite les opérations d'États. Ici, la cible est une entreprise.
 
 ## 21.2 Cinq modes opératoires, cinq cas
+
+Cinq modes opératoires reviennent, et chacun a son cas d'école :
 
 | Mode | Cas | Ce qui s'est passé |
 |---|---|---|
@@ -29,32 +31,27 @@ Le cours sur la lutte informationnelle traite les opérations d'États. Ici, la 
 | **Activisme** | Danone, mars 2021 | Des fonds minoritaires obtiennent le départ du PDG |
 | **Contentieux bruyant** | Procédures-bâillons | Le but n'est pas de gagner, mais d'épuiser |
 
-**Ce que chaque cas enseigne**
+**Vinci** montre que la cible n'est pas toujours celle que l'on croit. L'attaque visait les **agences de presse**, pas l'entreprise : un faux communiqué repris par une dépêche, et un cours qui décroche en quelques minutes. Bloomberg a été sanctionné pour avoir diffusé sans vérifier : 5 millions d'euros, réduits à 3 millions en appel.[^ie-vinci] La parade est simple : une page de presse authentifiée, et un numéro que les agences connaissent.
 
-- **Vinci** : l'attaque visait les **agences de presse**, pas l'entreprise. Bloomberg a été sanctionné pour avoir diffusé sans vérifier : 5 M€, réduits à 3 M€ en appel.[^ie-vinci] La parade : une page de presse authentifiée et un numéro que les agences connaissent.
-- **Casino** : l'AMF a enquêté quatre ans, puis adressé une **lettre d'observations aux deux camps** : au fonds pour sa manière de publier, à Casino pour la qualité de son information financière.[^ie-casino] L'attaque était intéressée, et une partie de la critique fondée.
-- **Faux articles** : une enquête du journal *Fakir* a décrit des centaines d'articles commandés à des rédacteurs sous pseudonyme pour servir ou noircir des entreprises. La société mise en cause conteste toute manipulation.[^ie-avisa] Une « tribune d'expert » n'est donc jamais une source en soi.
-- **Danone** : quelques pour cent du capital ont suffi, car le malaise existait déjà.[^ie-danone]
+**Casino** interdit les conclusions rapides. L'AMF a enquêté quatre ans, puis adressé une **lettre d'observations aux deux camps** : au fonds pour sa manière de publier, à Casino pour la qualité de son information financière.[^ie-casino] L'attaque était intéressée, et une partie de la critique fondée. Les deux peuvent être vrais en même temps.
+
+**Les faux articles** ont été décrits par une enquête du journal *Fakir* : des centaines de textes commandés à des rédacteurs sous pseudonyme pour servir ou noircir des entreprises. La société mise en cause conteste toute manipulation.[^ie-avisa] Une « tribune d'expert » n'est donc jamais une source en soi.
+
+**Danone** rappelle enfin que l'attaquant n'a pas besoin d'être puissant. Quelques pour cent du capital ont suffi, car le malaise existait déjà.[^ie-danone]
 
 ## 21.3 Reconnaître une attaque organisée
 
-- **Le calendrier** : la publication tombe avant un appel d'offres, une levée de fonds, une assemblée générale.
-- **L'auteur** : pas de passé vérifiable, photo générée, une seule obsession.
-- **La reprise** : des comptes créés récemment, actifs aux mêmes heures, aux formules voisines.
-- **Le bénéficiaire** : à qui profite la baisse, et a-t-il pris position ? Les positions courtes importantes sont publiées par l'AMF.
+Quatre indices permettent de soupçonner une opération organisée.
+
+**Le calendrier**, d'abord : la publication tombe avant un appel d'offres, une levée de fonds, une assemblée générale. **L'auteur**, ensuite : pas de passé vérifiable, une photo générée, une seule obsession. **La reprise** : des comptes créés récemment, actifs aux mêmes heures, aux formules voisines. **Le bénéficiaire**, enfin : à qui profite la baisse, et a-t-il pris position ? Les positions courtes importantes sont publiées par l'AMF.
 
 > **L'hypothèse à toujours tester : et si la critique était fondée ?** Un article gênant n'est pas une attaque. Vérifier le fond **avant** de chercher l'auteur. Crier au complot sur un fait vrai détruit la crédibilité pour longtemps.
 
 ## 21.4 Se défendre
 
-**Avant**
+**La défense se prépare avant l'attaque.** Elle suppose une veille réputationnelle continue, avec des seuils d'alerte, et une cellule constituée à l'avance : direction, communication, juridique, IE, cybersécurité. Des faits **déjà publiés** valent mieux qu'un démenti, car une entreprise transparente laisse moins de prise. Une page « démentis » prête et un canal vérifié pour les agences et le régulateur font gagner les premières minutes, celles qui comptent.
 
-- Veille réputationnelle continue, avec des seuils d'alerte.
-- Une cellule prête : direction, communication, juridique, IE, cybersécurité.
-- Des faits **déjà publiés** : une entreprise transparente laisse moins de prise.
-- Une page « démentis » prête, un canal vérifié pour les agences et le régulateur.
-
-**Pendant**
+**Pendant l'attaque**, l'ordre des gestes importe autant que les gestes :
 
 1. **Vérifier** : vrai, faux, trompeur ? Répondre séparément à chaque point.
 2. **Doser** : une réponse donne de l'écho. Sous un certain seuil, se taire et surveiller.
@@ -62,15 +59,19 @@ Le cours sur la lutte informationnelle traite les opérations d'États. Ici, la 
 4. **Faire parler les autres** : clients, experts, syndicats sont plus crus que la direction.
 5. **Agir en droit** : droit de réponse et diffamation (**3 mois** pour agir), dénigrement, signalement à la plateforme, saisine de l'AMF si le cours est visé.
 
-**Après** : qui a cru, qui a relayé, qui s'est tu ?
+Le deuxième point est le plus difficile à tenir. Une direction attaquée veut répondre, et répondre tout de suite. Or un démenti solennel à un article que personne n'avait lu lui offre son premier public.
+
+**Après l'attaque**, trois questions nourrissent la suite : qui a cru, qui a relayé, qui s'est tu ? Les silences des partenaires en disent souvent long.
 
 ## 21.5 Contre-attaquer sans se perdre
 
-- **Licite et efficace** : publier la preuve de la coordination, exposer un conflit d'intérêts réel, opposer des chiffres, mobiliser ses alliés.
-- **Illicite, et toujours découvert** : faux comptes, faux articles, enquête sur la vie privée d'un journaliste.
-- **Contre-productif** : attaquer un média pour le faire taire. Depuis mai 2026, un décret transpose en France la directive contre les procédures-bâillons.[^ie-slapp] L'effet Streisand reste la première sanction.
+**Ce qui est licite est aussi ce qui marche** : publier la preuve de la coordination, exposer un conflit d'intérêts réel, opposer des chiffres, mobiliser ses alliés. On frappe la crédibilité de l'attaquant, pas sa personne.
 
-**Communication stratégique et communication d'entreprise.** La seconde entretient l'image ; la première sert un objectif précis face à un adversaire. Elles ne se pilotent pas de la même façon, mais ne doivent jamais se contredire.
+**Ce qui est illicite finit par être découvert** : faux comptes, faux articles, enquête sur la vie privée d'un journaliste. L'entreprise passe alors du statut de victime à celui de coupable, et l'attaque initiale est oubliée.
+
+**Ce qui est contre-productif** est d'attaquer un média pour le faire taire. Depuis mai 2026, un décret transpose en France la directive contre les procédures-bâillons.[^ie-slapp] Mais l'effet Streisand reste la première sanction : l'information que l'on veut cacher devient celle que tout le monde cherche.
+
+Il faut enfin distinguer **communication stratégique et communication d'entreprise**. La seconde entretient l'image ; la première sert un objectif précis face à un adversaire. Elles ne se pilotent pas de la même façon, mais ne doivent jamais se contredire.
 
 > **📋 SENTINELLE — Épisode 16**
 >

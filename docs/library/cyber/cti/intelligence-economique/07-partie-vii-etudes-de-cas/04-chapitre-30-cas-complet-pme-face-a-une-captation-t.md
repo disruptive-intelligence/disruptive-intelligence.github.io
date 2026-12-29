@@ -13,7 +13,11 @@ up:
 
 **L'entreprise.** Une PME de robotique chirurgicale : 45 personnes, 8 M€ de chiffre d'affaires, forte croissance, un brevet clé sur un mécanisme de micromanipulation.
 
+L'équipe est jeune, soudée, fière de ses publications. Elle n'a ni responsable IE, ni juriste, ni sensibilisation, et une grande confiance dans les partenariats académiques. C'est le profil de beaucoup de PME innovantes.
+
 ## 30.1 Trois étapes, chacune raisonnable
+
+La captation se déroule en trois étapes, étalées sur deux ans. À chacune, la réponse positive de la direction paraît raisonnable.
 
 | Étape | L'offre | Ce qui part |
 |---|---|---|
@@ -25,23 +29,25 @@ L'étape 1 donne **accès au savoir-faire**, l'étape 2 **à la stratégie**, l'
 
 ## 30.2 Ce que le contrôle de l'État peut, et ne peut pas
 
-- **15 % d'une société non cotée** : sous le seuil de 25 %, l'autorisation préalable n'est **pas requise** (14.5), même si la robotique figure parmi les technologies critiques.
-- **Le siège au conseil** ne suffit pas non plus, sauf si le pacte donne le contrôle de fait.
-- **Ce qui reste possible** :
-    - refuser, ou négocier un siège d'observateur sans accès aux données techniques ;
-    - prévenir le SISSE, qui peut aider à trouver un autre investisseur, dont Bpifrance ;
-    - prévoir dans le pacte qu'une montée au-delà de 25 % suppose l'accord des fondateurs **et** l'autorisation de l'État.
-- **L'exportation de savoir-faire** : si la technologie est à double usage, une assistance technique ou un partage de fichiers peut exiger une **licence** (17.4).
-- **Le laboratoire public partenaire** peut relever de la protection du potentiel scientifique et technique (PPST) : l'accès des visiteurs aux zones à régime restrictif y est soumis à autorisation.
+Le réflexe de la direction, quand elle comprend, est de se tourner vers l'État. Il peut aider, mais moins qu'elle ne l'espère.
+
+**L'autorisation préalable n'est pas requise.** Une prise de 15 % dans une société non cotée reste sous le seuil de 25 % (14.5), même si la robotique figure parmi les technologies critiques. Le siège au conseil ne suffit pas non plus, sauf si le pacte donne le contrôle de fait.
+
+**Il reste pourtant de quoi agir.** L'entreprise peut refuser, ou négocier un siège d'observateur sans accès aux données techniques. Elle peut prévenir le SISSE, qui aide parfois à trouver un autre investisseur, dont Bpifrance. Elle peut aussi prévoir dans le pacte qu'une montée au-delà de 25 % suppose l'accord des fondateurs **et** l'autorisation de l'État.
+
+**Deux autres régimes** peuvent s'appliquer. Si la technologie est à double usage, une assistance technique ou un partage de fichiers peut exiger une **licence** d'exportation (17.4). Et le laboratoire public partenaire peut relever de la protection du potentiel scientifique et technique (PPST), auquel cas l'accès des visiteurs aux zones à régime restrictif est soumis à autorisation.
 
 ## 30.3 La chronologie réelle
 
-- Le signalement au SISSE et à la DGSI part **après** le départ du directeur technique : trop tard pour lui.
-- Sa clause de non-concurrence n'avait **aucune contrepartie financière** : elle est nulle.
-- L'investissement, lui, n'est pas signé. La direction refuse, et lève la même somme auprès de Bpifrance et d'un industriel européen.
-- Une analyse des journaux montre 4 000 fichiers copiés pendant le préavis. Une plainte est déposée pour violation du secret des affaires et abus de confiance.
+Dans les faits, tout s'est joué dans le désordre.
+
+Le signalement au SISSE et à la DGSI part **après** le départ du directeur technique : trop tard pour lui. Sa clause de non-concurrence n'avait **aucune contrepartie financière**, elle est donc nulle. Une analyse des journaux montre 4 000 fichiers copiés pendant le préavis. Une plainte est déposée pour abus de confiance, et une action civile engagée pour violation du secret des affaires.
+
+L'investissement, lui, n'est pas signé. La direction refuse, et lève la même somme auprès de Bpifrance et d'un industriel européen. L'entreprise a perdu un homme et une partie de son avance, mais elle a gardé son capital.
 
 ## 30.4 Ce qu'il fallait faire, étape par étape
+
+Aucune des mesures qui auraient changé l'issue n'était hors de portée d'une PME :
 
 | Moment | Mesure | Coût |
 |---|---|---|
@@ -51,10 +57,14 @@ L'étape 1 donne **accès au savoir-faire**, l'étape 2 **à la stratégie**, l'
 | **Avec les personnes clés** | Capital ou intéressement, clause de non-concurrence **payée**, savoir réparti sur deux têtes | Le plus cher, et le plus rentable |
 | **Au départ** | Coupure des accès le jour même, revue des journaux, rappel écrit des obligations | Une journée |
 
+Le tableau se lit aussi en colonne. Les mesures du début coûtent quelques jours, celles de la fin réparent mal. La seule qui soit réellement chère, intéresser les personnes clés, est celle qui aurait gardé le directeur technique.
+
 ## 30.5 La leçon
 
-- La PME n'a pas péché par naïveté envers la Chine, mais par **absence de regard d'ensemble** : le laboratoire connaissait l'étape 1, le directeur financier l'étape 2, les RH l'étape 3.
-- Il n'était pas nécessaire d'avoir une direction IE. Une personne qui pose chaque mois la question « qui s'intéresse à nous ? » aurait suffi.
-- **La coopération internationale reste indispensable** à la recherche. L'objectif n'est pas de fermer la porte, mais de savoir ce qui la franchit.
+La PME n'a pas péché par naïveté envers la Chine, mais par **absence de regard d'ensemble**. Le laboratoire connaissait l'étape 1, le directeur financier l'étape 2, les ressources humaines l'étape 3. Personne n'a mis les trois sur la même table.
+
+Il n'était pas nécessaire d'avoir une direction IE. Une personne qui pose chaque mois la question « qui s'intéresse à nous ? » aurait suffi. Le dispositif IE n'est pas un luxe de grand groupe, c'est une nécessité pour toute entreprise qui a de la valeur à protéger.
+
+**La coopération internationale reste indispensable** à la recherche. L'objectif n'est pas de fermer la porte, mais de savoir ce qui la franchit.
 
 ---

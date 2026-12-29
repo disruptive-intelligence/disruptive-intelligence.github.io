@@ -9,35 +9,35 @@ up:
   - index.md
 ---
 
+Le lobbying a mauvaise réputation, et beaucoup d'entreprises moyennes s'en abstiennent par principe ou par ignorance. Elles laissent alors d'autres écrire à leur place les règles qu'elles devront appliquer. Ce chapitre décrit le cadre légal, la méthode, puis le terrain où se décide l'essentiel de la réglementation industrielle : Bruxelles.
+
 ## 19.1 Le cadre et la ligne rouge
 
-**En France**
+**En France**, le répertoire des représentants d'intérêts, créé par la loi Sapin II, est tenu par la **HATVP**. Il compte 3 526 entités fin 2025, contre 3 215 un an plus tôt.[^ie-hatvp] Doivent s'y inscrire les organisations dont un salarié ou un dirigeant fait du lobbying de façon principale ou régulière auprès de responsables publics. Les actions sont déclarées une fois par an : une démarche de janvier n'est visible que l'année suivante. C'est une source de veille, mais avec retard.
 
-- Le répertoire des représentants d'intérêts, créé par la loi Sapin II, est tenu par la **HATVP**. Il compte 3 526 entités fin 2025, contre 3 215 un an plus tôt.[^ie-hatvp]
-- S'y inscrivent les organisations dont un salarié ou un dirigeant fait du lobbying de façon principale ou régulière auprès de responsables publics.
-- Les actions sont déclarées une fois par an : une démarche de janvier n'est visible que l'année suivante. C'est une source de veille, avec retard.
+**À Bruxelles**, le **registre de transparence** est commun à la Commission, au Parlement et au Conseil. Sans inscription, pas de rendez-vous avec les commissaires et leurs cabinets. Ces rendez-vous sont publiés, et c'est une mine : chercher un concurrent dans cette liste dit **quels dossiers il suit**.
 
-**À Bruxelles**
+**La ligne rouge** sépare deux mondes. Le lobbying **informe et argumente**, à visage découvert. Donner ou promettre un avantage pour obtenir une décision, c'est de la **corruption**. Payer quelqu'un pour qu'il use de son influence réelle ou supposée, c'est du **trafic d'influence**.
 
-- Le **registre de transparence** est commun à la Commission, au Parlement et au Conseil. Sans inscription, pas de rendez-vous avec les commissaires et leurs cabinets.
-- Les rendez-vous sont publiés. Chercher un concurrent dans cette liste dit **quels dossiers il suit**.
-
-**La ligne rouge**
-
-- Le lobbying **informe et argumente**, à visage découvert.
-- Donner ou promettre un avantage pour obtenir une décision, c'est de la **corruption**. Payer quelqu'un pour qu'il use de son influence réelle ou supposée, c'est du **trafic d'influence**.
-- En mars 2025, la justice belge a ouvert une enquête sur des soupçons de corruption d'eurodéputés au profit de **Huawei**, sous couvert de lobbying commercial. Les lobbyistes du groupe ont perdu l'accès au Parlement. L'affaire n'est pas jugée et l'entreprise affirme sa tolérance zéro.[^ie-huawei]
-- La **directive (UE) 2026/1021** harmonise ces infractions et renforce les amendes des entreprises. Transposition attendue pour juin 2028.[^ie-dircorr]
+L'affaire **Huawei** montre que la frontière se franchit au cœur des institutions. En mars 2025, la justice belge a ouvert une enquête sur des soupçons de corruption d'eurodéputés au profit du groupe, sous couvert de lobbying commercial. Ses lobbyistes ont perdu l'accès au Parlement. L'affaire n'est pas jugée, et l'entreprise affirme sa tolérance zéro.[^ie-huawei] Le cadre se durcit en parallèle : la **directive (UE) 2026/1021** harmonise ces infractions et renforce les amendes des entreprises, avec une transposition attendue pour juin 2028.[^ie-dircorr]
 
 ## 19.2 La méthode
 
-1. **Cartographier la décision** : quel texte, quel service, quel calendrier, qui tient la plume ?
-2. **Écrire l'argumentaire** : des faits, des chiffres, des emplois, des exemples. Puis la **rédaction proposée** : un amendement prêt vaut dix pages.
-3. **Anticiper l'argument adverse** et y répondre soi-même.
-4. **Former une coalition** : une filière pèse plus qu'une entreprise. Une ETI passe par sa fédération, ou par ses clients.
-5. **Choisir le moment** : plus on intervient tôt, plus c'est facile et discret.
+Le lobbying efficace est un travail de préparation, pas un carnet d'adresses.
+
+On commence par **cartographier la décision** : quel texte, quel service, quel calendrier, qui tient la plume ? Beaucoup d'entreprises écrivent au ministre quand il faudrait appeler le rédacteur.
+
+On **écrit ensuite l'argumentaire**, avec des faits, des chiffres, des emplois, des exemples. Puis vient la **rédaction proposée**, car un amendement prêt vaut dix pages. Le décideur manque de temps, et celui qui lui apporte une phrase utilisable a une longueur d'avance.
+
+Il faut aussi **anticiper l'argument adverse** et y répondre soi-même. Le fonctionnaire qui découvre l'objection par votre concurrent se sentira trompé.
+
+On **forme une coalition**, parce qu'une filière pèse plus qu'une entreprise. Une ETI passe par sa fédération, ou par ses clients. NovaTech n'intéresse pas grand monde à Bruxelles ; Airbus, qui dépend d'elle, est écouté.
+
+On **choisit enfin le moment**. Plus on intervient tôt, plus c'est facile et discret.
 
 ## 19.3 Le processus européen, et ses fenêtres
+
+Une loi européenne naît dans une unité de la Commission, passe devant le Parlement et le Conseil, se négocie en trilogue, puis se précise dans des textes techniques. À chaque étape correspondent des interlocuteurs et une marge de manœuvre.
 
 ```mermaid
 flowchart LR
@@ -64,10 +64,15 @@ La dernière ligne est la plus rentable : le texte fixe le principe, l'acte d'ex
 
 ## 19.4 Comment les géants du numérique influencent Bruxelles
 
-- **Le budget** : 151 M€ par an pour l'ensemble du secteur en 2025, contre 113 en 2023, selon les ONG Corporate Europe Observatory et LobbyControl.[^ie-ceo] Dans leur relevé de 2026, Meta arrive en tête avec 10 M€.[^ie-ceo26]
-- **Les personnes** : recrutement d'anciens fonctionnaires et assistants parlementaires (*revolving door*).
-- **La voix des autres** : think tanks, associations de PME, instituts financés. Toujours demander : **qui paie l'étude ?**
-- **Le nombre** : des dizaines de rendez-vous, plusieurs associations qui portent le même message.
+Les géants du numérique donnent une leçon de méthode, que l'on approuve ou non leurs buts.
+
+**Le budget** impressionne d'abord : 151 millions d'euros par an pour l'ensemble du secteur en 2025, contre 113 en 2023, selon les ONG Corporate Europe Observatory et LobbyControl.[^ie-ceo] Dans leur relevé de 2026, Meta arrive en tête avec 10 millions.[^ie-ceo26]
+
+**Les personnes** comptent davantage encore. Le recrutement d'anciens fonctionnaires et assistants parlementaires, ce que l'on appelle le *revolving door*, apporte à la fois des relations et la connaissance intime de la procédure.
+
+**La voix des autres** est le levier le plus subtil : think tanks, associations de PME, instituts financés. L'argument semble venir de l'intérêt général. D'où un réflexe à garder devant toute publication : **qui paie l'étude ?**
+
+**Le nombre**, enfin, produit un effet de masse. Des dizaines de rendez-vous et plusieurs associations portent le même message, jusqu'à ce qu'il paraisse faire consensus.
 
 > **📋 SENTINELLE — Épisode 14**
 >

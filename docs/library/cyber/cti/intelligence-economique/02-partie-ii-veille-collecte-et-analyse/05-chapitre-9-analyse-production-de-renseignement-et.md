@@ -17,24 +17,17 @@ la valeur ajoutée de l'analyste
 
 L'information est une donnée brute (« GlobalComposites a déposé un brevet sur les composites haute température »). Le renseignement est une information traitée, analysée, contextualisée, et orientée vers la décision (« GlobalComposites mène un programme concurrent depuis plus de deux ans. Sa dernière demande de brevet reprend un paramètre divulgué par notre directeur R&D à Houston. Nous recommandons de saisir l'office américain avant la date limite et d'informer le SISSE. Confiance : élevée sur l'antériorité du programme, modérée sur la fuite »).
 
-La différence est le **traitement analytique**, en cinq gestes :
+La différence est le **traitement analytique**. Il consiste à contextualiser (est-ce pertinent pour notre situation ?), à corréler (est-ce cohérent avec les autres signaux que nous observons ?), à évaluer (quelle confiance accorder à la source et à l'information ?), à interpréter (qu'est-ce que cela change pour nos intérêts ?) et à recommander (que faire, et avant quand ?).
 
-- **Contextualiser** : est-ce pertinent pour nous ?
-- **Corréler** : est-ce cohérent avec les autres signaux ?
-- **Évaluer** : quelle confiance dans la source et dans l'information ?
-- **Interpréter** : qu'est-ce que cela change pour nos intérêts ?
-- **Recommander** : que faire, et avant quand ?
+Ces cinq gestes sont à faire dans l'ordre. La faute la plus fréquente est de sauter du premier au dernier, c'est-à-dire de recommander sur la foi d'une information que l'on n'a ni corrélée ni évaluée.
 
 ## 9.2 L'échiquier : l'outil signature de l'IE française
 
-L'échiquier résume un problème complexe en une seule image, que le dirigeant peut lire en une minute.
+L'échiquier est l'outil d'analyse et de communication le plus caractéristique de l'IE française. Il structure un problème complexe en une image unique, que le dirigeant peut lire en une minute pour comprendre les rapports de force et décider.
 
-**La construction.** On place les acteurs dans une matrice 3 × 3 :
+La construction : pour un sujet stratégique donné, positionner les acteurs sur 3 niveaux (politique/institutionnel, économique/concurrentiel, sociétal/médiatique) et 3 colonnes (alliés — qui partage nos intérêts, neutres — qui peut basculer, adversaires — qui s'oppose à nos intérêts). Le résultat est une matrice 3×3 qui montre immédiatement : où sont les alliés à mobiliser, où sont les neutres à convaincre (c'est là que se joue la partie — un neutre qui bascule vers l'adversaire est perdu, un neutre qui bascule vers l'allié renforce la position), et où sont les adversaires à contenir.
 
-- **3 lignes** : politique et institutionnel, économique et concurrentiel, sociétal et médiatique.
-- **3 colonnes** : alliés (intérêts communs), neutres (peuvent basculer), adversaires.
-
-L'échiquier SENTINELLE :
+Voici l'échiquier de SENTINELLE :
 
 | | **Alliés** | **Neutres** | **Adversaires** |
 |---|---|---|---|
@@ -42,17 +35,15 @@ L'échiquier SENTINELLE :
 | **Économique** | Airbus, Safran, Bpifrance | Banques, petits actionnaires | GlobalComposites, Meridian et AVIC |
 | **Sociétal** | Pôle de compétitivité, syndicats | Presse sectorielle, université du « professeur » | Auteur de l'article, comptes qui l'amplifient |
 
-**Comment le lire :**
+Deux lectures s'en dégagent. D'abord, la partie se joue dans la colonne du milieu : ce sont les neutres qu'il faut aller voir en premier, avant que l'autre camp ne le fasse. Ensuite, deux adversaires dans la même case ne sont pas forcément alliés entre eux. GlobalComposites et AVIC sont côte à côte sur ce tableau, et rien ne dit qu'ils se parlent.
 
-- La partie se joue dans la colonne du milieu. Un neutre qui bascule compte double.
-- Deux adversaires dans la même case ne sont pas forcément alliés entre eux.
-- **La limite** : l'échiquier est une photo. Il ne dit ni l'intensité du conflit, ni le calendrier. Le dater et le refaire.
+**L'outil a ses limites.** L'échiquier est une photo. Il ne dit ni l'intensité du conflit, ni son calendrier. Il faut le dater, et le refaire quand la situation change.
 
 ## 9.3 Méthodes d'analyse structurées
 
-**ACH (*Analysis of Competing Hypotheses*).** La méthode de Richards Heuer (CIA). On cherche ce qui **contredit** chaque hypothèse, pas ce qui la confirme. C'est l'antidote au biais de confirmation.
+**L'ACH** (*Analysis of Competing Hypotheses*) est la méthode de Richards Heuer, conçue à la CIA. On formule les hypothèses concurrentes, on liste les indices, puis on construit une matrice où l'on note si chaque indice est cohérent ou non avec chaque hypothèse. L'originalité est de chercher ce qui **contredit** une hypothèse, pas ce qui la confirme, et d'éliminer les plus incohérentes. C'est l'antidote au biais de confirmation, parce qu'elle force à tester les alternatives.
 
-Les hypothèses SENTINELLE :
+Pour SENTINELLE, Camille pose quatre hypothèses :
 
 - **H1** : une seule manœuvre coordonnée relie les 4 signaux.
 - **H2** : quatre coïncidences.
@@ -73,16 +64,15 @@ Les hypothèses SENTINELLE :
 
 **Le résultat surprend.** L'hypothèse la plus séduisante, la grande manœuvre unique, n'est **pas** la meilleure. Les données racontent deux affaires : une captation par le capital et par les talents, liée à AVIC, et une appropriation opportuniste par un concurrent américain. L'article reste sans auteur identifié.
 
-**Pourquoi c'est important :** les deux affaires n'appellent ni les mêmes interlocuteurs, ni les mêmes armes, ni le même calendrier. Un récit unique aurait envoyé le mauvais dossier au mauvais guichet.
+**Pourquoi c'est important.** Les deux affaires n'appellent ni les mêmes interlocuteurs, ni les mêmes armes, ni le même calendrier. Un récit unique aurait envoyé le mauvais dossier au mauvais guichet. C'est aussi une leçon sur l'analyse elle-même : l'hypothèse la plus séduisante est celle qui relie tout, et c'est justement pour cela qu'il faut la malmener en premier.
 
-**Le garde-fou :** un total de zéro ne prouve pas H3. Se demander quel indice, s'il apparaissait demain, ferait tomber la conclusion. Ici, un contrat entre GlobalComposites et une société du groupe AVIC.
+**Le garde-fou.** Un total de zéro ne prouve pas H3. Il faut se demander quel indice, s'il apparaissait demain, ferait tomber la conclusion. Ici, ce serait un contrat entre GlobalComposites et une société du groupe AVIC.
 
-**Signaux faibles.** Un micro-indice banal qui prend sens une fois relié à d'autres. Les 4 signaux de SENTINELLE en sont : chacun, seul, est ordinaire.
+**Les signaux faibles** sont l'art de détecter un changement stratégique avant qu'il ne devienne évident. Un signal faible est un micro-indice qui, isolément, ne signifie rien, mais qui, relié à d'autres, révèle une tendance ou une intention. Les 4 signaux de SENTINELLE en sont : pris un par un, chacun est banal. La capacité à les détecter et à les relier distingue l'analyste du veilleur.
 
-- **Le bon usage** : noter les indices avant d'avoir une théorie, avec leur date.
-- **Le piège** : à force de relier, on trouve toujours un motif. Relier est une hypothèse, que l'ACH doit ensuite éprouver.
+Le bon usage est de noter les indices avec leur date, avant d'avoir une théorie. Le piège est symétrique : à force de relier, on trouve toujours un motif. Relier est une hypothèse, que l'ACH doit ensuite éprouver.
 
-**Analyse de scénarios.** Projeter à 6, 12 et 24 mois, avec pour chacun un **indicateur** qui dit qu'on y va.
+**L'analyse de scénarios** projette les évolutions possibles à 6, 12 et 24 mois. Dans le scénario favorable, NovaTech détecte la manœuvre, protège ses brevets, repousse le fonds et retient ses ingénieurs : sa position en sort renforcée. Dans le scénario défavorable, la prise de participation et la fuite de savoir-faire aboutissent. Entre les deux, certains signaux sont neutralisés et d'autres non. Un scénario ne vaut que s'il est accompagné d'un **indicateur**, c'est-à-dire d'un fait observable qui dit que l'on y va.
 
 | Scénario | Ce qui se passe | L'indicateur à surveiller |
 |---|---|---|
@@ -92,35 +82,29 @@ Les hypothèses SENTINELLE :
 
 ## 9.4 Restituer au dirigeant : la compétence qui fait la différence
 
-« Parler dirigeant » est une compétence décisive de l'IE. Un renseignement brillant mais mal restitué ne sert à rien. Le dirigeant a 5 minutes, pas 50.
+La capacité à « parler dirigeant » est la compétence la plus sous-estimée et la plus déterminante de l'IE. Un renseignement brillant mais mal restitué est un renseignement inutile. Le dirigeant a 5 minutes, pas 50.
 
 **La note de renseignement — format 1 page :**
 
 **Contexte** (3 lignes maximum) : pourquoi cette note, quel est le problème. « Quatre signaux convergents en 3 semaines ciblent simultanément notre technologie, notre capital, nos compétences, et notre réputation. »
 
-**Faits clés** (5-7 points) : les observations vérifiées, sourcées, horodatées. Pas d'hypothèses mélangées aux faits.
+**Faits clés** (5 à 7 points) : les observations vérifiées, sourcées, horodatées. Pas d'hypothèses mélangées aux faits. Le lecteur doit pouvoir s'arrêter là et se faire sa propre opinion.
 
 **Analyse** (1 paragraphe + échiquier visuel) : l'interprétation, les hypothèses testées, la conclusion avec le niveau de confiance. L'échiquier en illustration montre les rapports de force en un coup d'œil.
 
 **Options** (2-3) : les actions possibles, chacune avec ses avantages, ses risques, son coût, et son calendrier. Jamais une seule option (le dirigeant décide, l'analyste éclaire). Jamais plus de 3 (au-delà, c'est de l'indécision).
 
-**Recommandation** : l'option que l'analyste recommande, avec sa justification. Le dirigeant peut la suivre ou choisir une autre option — mais il décide avec un éclairage structuré.
+**Recommandation** : l'option que l'analyste recommande, avec sa justification. Le dirigeant peut la suivre ou choisir une autre option, mais il décide avec un éclairage structuré.
 
-**Niveau de confiance** : à donner **par conclusion**, pas pour toute la note.
+**Niveau de confiance** : il se donne **par conclusion**, pas pour toute la note. Il est élevé quand les indices convergent, que les sources sont fiables et indépendantes et que les alternatives ont été écartées ; modéré quand les indices sont partiels et que des alternatives restent plausibles ; faible quand ils sont fragmentaires. La confiance, qui mesure la solidité de l'analyse, n'est pas la probabilité, qui mesure la chance que l'événement arrive. Le cours CTI détaille cette distinction.
 
-- **Élevé** : indices convergents, sources fiables et indépendantes, alternatives écartées.
-- **Modéré** : indices partiels, des alternatives restent plausibles.
-- **Faible** : indices fragmentaires.
+**Les pièges de la restitution** sont connus, et l'on y retombe pourtant à chaque fois :
 
-La confiance (la solidité de l'analyse) n'est pas la probabilité (la chance que l'événement arrive). Le cours CTI détaille cette distinction.
-
-**Les pièges de la restitution :**
-
-- **Le jargon** : le CEO n'a pas à savoir ce qu'est un « signal faible » ou une « ACH ».
-- **Le rapport de 30 pages** : une page, et des annexes pour qui veut creuser.
-- **La certitude affichée** : « c'est une manœuvre chinoise » engage votre crédibilité ; « le fonds remonte à AVIC, confiance élevée » la protège.
-- **L'absence de recommandation** : le dirigeant attend une orientation, pas un diagnostic.
-- **La recommandation sans date** : dire ce qui est perdu si l'on attend.
+- **Le jargon.** Le CEO n'a pas à savoir ce qu'est un « signal faible », une « ACH » ou un « échiquier Harbulot ». Il faut le langage de l'entreprise : un marché, un délai, un montant.
+- **Le rapport de 30 pages.** Personne ne le lit. La note fait 1 page, les annexes sont en dessous pour qui veut creuser.
+- **La certitude affichée.** « C'est une manœuvre chinoise » engage votre crédibilité ; « le fonds remonte à AVIC, confiance élevée » la protège.
+- **L'absence de recommandation.** Le dirigeant attend une orientation, pas seulement un diagnostic.
+- **La recommandation sans date.** Il faut dire ce qui est perdu si l'on attend.
 
 ## 9.5 Fil rouge — SENTINELLE : la note au CEO
 

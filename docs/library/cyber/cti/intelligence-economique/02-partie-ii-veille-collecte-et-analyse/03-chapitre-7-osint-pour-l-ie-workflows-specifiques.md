@@ -13,19 +13,13 @@ up:
 
 ## 7.1 La veille brevets comme outil de renseignement concurrentiel
 
-Les brevets sont une des sources les plus riches et les plus négligées en IE. Un brevet publié révèle :
+Les brevets sont une des sources ouvertes les plus sous-estimées en IE, et pourtant l'une des plus riches. Un brevet publié révèle l'orientation de la R&D du déposant (dans quelle direction innove-t-il ?), ses marchés visés (dans quels pays dépose-t-il ?), ses partenariats (qui sont les codéposants et les inventeurs ?) et son rythme d'innovation. Il parle aussi en creux : ce qui n'est pas breveté est soit gardé secret, soit inexistant.
 
-- l'orientation de la R&D du déposant ;
-- ses marchés visés, par les pays de dépôt ;
-- ses partenaires, par les codéposants et les inventeurs ;
-- son rythme d'innovation ;
-- en creux, ce qui n'est pas breveté : gardé secret, ou inexistant.
+**Le piège est le retard.** Une demande n'est en principe publiée que 18 mois après le premier dépôt. Un pic de publications aujourd'hui décrit donc un programme lancé **il y a au moins un an et demi**. Ne jamais dater une intention par la date de publication : c'est la **date de priorité** qui compte. Confondre les deux suffit à fausser toute une analyse.
 
-**Le piège : 18 mois de retard.** Une demande n'est en principe publiée que 18 mois après le premier dépôt. Un pic de publications aujourd'hui décrit donc un programme lancé **il y a au moins un an et demi**. Ne jamais dater une intention par la date de publication : regarder la **date de priorité**.
+Les bases gratuites suffisent pour commencer. **Espacenet** (OEB) offre une couverture mondiale, l'**USPTO** les dépôts américains, **PATENTSCOPE** (WIPO) les demandes internationales, et **Google Patents** une interface simple avec traduction automatique.
 
-**Les bases gratuites** : Espacenet (OEB, couverture mondiale), USPTO, PATENTSCOPE (WIPO, demandes internationales), Google Patents (interface simple, traduction).
-
-**La méthode :**
+L'analyse suit toujours le même chemin :
 
 1. Suivre les dépôts d'un concurrent sur plusieurs années. Une accélération dans un domaine signale un programme.
 2. Comparer les **revendications**, pas les titres : elles seules définissent la protection.
@@ -36,19 +30,19 @@ Les brevets sont une des sources les plus riches et les plus négligées en IE. 
 
 ## 7.2 L'analyse des recrutements comme signal stratégique
 
-Les offres d'emploi annoncent les projets. Un concurrent qui recrute 15 ingénieurs en composites haute température prépare un programme ; le signal est public et gratuit.
+Les offres d'emploi révèlent les projets futurs d'une organisation. Un concurrent qui recrute 15 ingénieurs en composites haute température prépare un programme dans ce domaine, et le signal est public et gratuit : LinkedIn, sites d'emploi, Glassdoor.
 
-- **Volume** : un pic dans un domaine précède souvent un lancement.
-- **Profils** : les compétences demandées dessinent la solution technique retenue.
-- **Lieux** : un nouveau site, une nouvelle région.
-- **Départs** : vers qui partent les seniors ? Un départ groupé est un signal d'alerte.
-- **Prudence** : des annonces sont publiées pour constituer un vivier, ou pour impressionner. Croiser avec les brevets et les investissements.
+L'analyse porte sur quatre dimensions. Le **volume** d'abord : un pic de recrutement dans un domaine précède souvent un lancement. Les **profils** ensuite, car les compétences demandées dessinent la solution technique retenue. Les **lieux** : un nouveau site annonce une expansion. Les **départs** enfin : vers qui partent les seniors ? Un départ groupé, chez vous comme chez un autre, est un signal d'alerte.
+
+Il faut garder une certaine prudence. Des annonces sont publiées pour constituer un vivier, ou simplement pour impressionner. On croise donc avec les brevets et les investissements avant de conclure.
 
 Le piège : LinkedIn est aussi un terrain d'approche pour l'adversaire. Les « connexions spontanées » de profils inconnus dans un secteur sensible peuvent être des démarches de renseignement. La DGSI a décrit en novembre 2025 le cas d'une start-up approchée par un cabinet de conseil et un fonds d'investissement **sans aucune existence légale**.[^ie-f116] L'HUMINT défensif (Ch.8) traite ce risque.
 
 ## 7.3 La cartographie capitalistique
 
-La question est simple : qui possède réellement quoi ?
+L'investigation des structures de propriété est une compétence fondamentale de l'IE. Elle répond à une question simple à poser, rarement simple à résoudre : qui possède réellement quoi ?
+
+La base la plus complète pour les liens de capital internationaux est **Orbis** (Moody's), payante. Pour la France, **Diane** (Moody's) et **Ellisphere**, deux produits distincts, sont payants aussi, mais **Pappers, Infogreffe, le BODACC et data.inpi.fr** donnent gratuitement une grande partie des statuts, comptes et annonces. À l'étranger, l'accès varie beaucoup d'un registre à l'autre.
 
 | Source | Couverture | Accès |
 |---|---|---|
@@ -60,9 +54,9 @@ La question est simple : qui possède réellement quoi ?
 | **ACRA (Singapour), Companies Registry (Hong Kong)** | Actionnaires déclarés, dirigeants | Payant à l'unité, quelques euros |
 | **Offshore Leaks** (ICIJ) | Fuites sur les sociétés écrans | Gratuit |
 
-**Les bénéficiaires effectifs ne sont plus publics en France.** Le registre est fermé au grand public depuis le 31 juillet 2024. Depuis 2026, il faut justifier d'un **intérêt légitime** ; la réponse est due sous 12 jours et le certificat d'accès vaut 3 ans.[^ie-rbe] Un partenaire peut en revanche **fournir lui-même** son extrait : le demander est devenu le premier test de bonne foi.
+**Les bénéficiaires effectifs ne sont plus publics en France.** Le registre est fermé au grand public depuis le 31 juillet 2024. Depuis 2026, il faut justifier d'un **intérêt légitime** ; la réponse est due sous 12 jours et le certificat d'accès vaut 3 ans.[^ie-rbe] Un partenaire peut en revanche **fournir lui-même** son extrait. Le lui demander est devenu le premier test de bonne foi : celui qui n'a rien à cacher l'envoie dans la journée.
 
-**La méthode :**
+La méthode consiste à remonter la chaîne, maillon par maillon, sans se contenter du premier nom trouvé :
 
 1. **Remonter la chaîne** : société, holding, fonds, puis bénéficiaires effectifs (personnes physiques).
 2. **Repérer les écrans** : sociétés interposées sans activité, juridictions opaques (îles Vierges britanniques, Caïmans, Guernesey), administrateurs professionnels.
@@ -71,7 +65,7 @@ La question est simple : qui possède réellement quoi ?
 5. **Relier les dirigeants** : mêmes noms, mêmes adresses, mêmes dates de création.
 6. **Noter la force de chaque lien.** « Détient 60 % » et « a siégé au même conseil en 2019 » ne se valent pas.
 
-**Appliqué à Meridian** (épisode ci-dessous) :
+Le schéma ci-dessous applique cette méthode à Meridian, dont l'épisode suivant raconte l'enquête.
 
 ```mermaid
 flowchart LR

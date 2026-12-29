@@ -9,15 +9,19 @@ up:
   - index.md
 ---
 
-Comprendre comment on capte un patrimoine, pour le détecter et s'en protéger.
+Il faut comprendre comment un patrimoine se capte pour détecter la manœuvre et s'en protéger. L'image de l'espion qui photographie des plans la nuit est trompeuse. L'essentiel passe par des voies ordinaires : un recrutement, un contrat, une prise de participation.
 
 ## 11.1 Ce que disent les chiffres
 
-- **Dans l'économie civile** : en 2025, plus de la moitié des quelque 800 alertes traitées par le SISSE concernaient un rachat ou une prise de participation, un tiers une captation de savoir-faire.[^ie-alertes]
-- **Dans la défense** : 500 à 550 atteintes par an relevées par la DRSD ; plus d'un tiers sont **humaines**, un tiers touchent l'aéronautique et le spatial.[^ie-drsd]
-- **La leçon** : l'attaque informatique attire l'attention, mais le carnet de chèques et la conversation font une grande part du travail.
+**Dans l'économie civile**, plus de la moitié des quelque 800 alertes traitées par le SISSE en 2025 concernaient un rachat ou une prise de participation, et un tiers une captation de savoir-faire.[^ie-alertes]
+
+**Dans la défense**, la DRSD relève 500 à 550 atteintes par an. Plus d'un tiers sont **humaines**, et un tiers touchent l'aéronautique et le spatial.[^ie-drsd]
+
+**La leçon** vaut pour toutes les entreprises. L'attaque informatique attire l'attention, et les budgets, mais le carnet de chèques et la conversation font une grande part du travail. Un dispositif de protection qui se limite au système d'information laisse donc ouvertes les portes les plus empruntées.
 
 ## 11.2 Les sept voies
+
+On peut ranger les modes opératoires en sept voies. Chacune a sa méthode, et chacune laisse un signal qu'il est possible d'apprendre à voir.
 
 | Voie | Comment | Signal d'alerte |
 |---|---|---|
@@ -29,31 +33,17 @@ Comprendre comment on capte un patrimoine, pour le détecter et s'en protéger.
 | **Capital** | Participation, rachat, créances, activisme | Investisseur pressé, bénéficiaire flou |
 | **Droit** | Audit, contentieux, enquête étrangère (Ch.22) | Demande de documents sans rapport avec l'objet |
 
-**Espionnage industriel**
+**L'espionnage industriel** recouvre les trois premières. Sa forme **cyber** est l'intrusion : des groupes comme APT10, APT40 ou APT41 visent la recherche et l'industrie, souvent en passant par un prestataire moins bien défendu que sa cible. Les cours CTI et APT leur sont consacrés. Sa forme **humaine** passe par l'approche d'employés clés par un service étranger, les programmes de recrutement de talents, les collaborations académiques instrumentalisées, les stagiaires positionnés ou les visiteurs trop intéressés. Sa forme **physique** existe toujours : écoute de réunions, vol de documents, photos d'installations, intrusion dans les locaux.
 
-- **Cyber** : des groupes comme APT10, APT40 ou APT41 visent la recherche et l'industrie, souvent en passant par un prestataire. Voir les cours CTI et APT.
-- **Humain** : approche par un service étranger, programmes de recrutement de talents, collaborations académiques instrumentalisées, stagiaires positionnés, visiteurs trop intéressés.
-- **Physique** : écoute de réunions, vol de documents, photos d'installations, intrusion.
-- **Interne** : dans l'affaire du motoriste français (2.4), un salarié du site chinois est accusé d'avoir branché lui-même le maliciel, et le responsable informatique local d'avoir protégé l'opération. La confiance accordée à une filiale fait partie du périmètre à défendre.
+La menace peut aussi venir de l'**intérieur**. Dans l'affaire du motoriste français (2.4), un salarié du site chinois est accusé d'avoir branché lui-même le maliciel, et le responsable informatique local d'avoir protégé l'opération. La confiance accordée à une filiale fait partie du périmètre à défendre.
 
-**Débauchage ciblé**
+**Le débauchage ciblé** est le recrutement coordonné d'experts clés par un concurrent ou par un État. Recruter chez un concurrent n'est pas illégal en soi, puisque la liberté du travail est un principe fondamental. Le débauchage devient fautif s'il est **massif ou déloyal** et désorganise l'entreprise, ou s'il sert à récupérer un secret. La DGSI a décrit le cas d'une entreprise française qui, après avoir refusé **deux offres de rachat** d'un concurrent étranger, a subi une campagne de débauchage par cabinets interposés.[^ie-debauchage] Ce qui ne s'achète pas en bloc s'achète par morceaux.
 
-- Recruter chez un concurrent est licite : la liberté du travail est un principe fondamental.
-- Le débauchage devient fautif s'il est **massif ou déloyal** et désorganise l'entreprise, ou s'il sert à récupérer un secret.
-- La DGSI a décrit le cas d'une entreprise française qui, après avoir refusé **deux offres de rachat** d'un concurrent étranger, a subi une campagne de débauchage par cabinets interposés.[^ie-debauchage] Ce qui ne s'achète pas en bloc s'achète par morceaux.
+**La captation par les partenariats** est plus lente et plus difficile à reconnaître, parce qu'elle commence par une bonne nouvelle. Dans une coentreprise, le partenaire apprend, puis reproduit. Dans un codéveloppement, les résultats sont communs, mais l'un des deux les exploite plus vite et plus agressivement. Le sous-traitant réutilise le savoir-faire pour un concurrent. La publication commune d'une collaboration de recherche divulgue ce qui aurait dû être breveté. L'acquisition, enfin, permet de racheter l'entreprise, de transférer la technologie, puis de fermer le site.
 
-**Captation par les partenariats**
+**Le capital** est la voie la plus fréquente. L'OPA hostile en est la forme visible, et la plus rare (Ch.29). D'autres sont plus discrètes : une participation minoritaire avec un siège au conseil, un prêt convertible, le rachat de la **dette**, l'entrée chez un fournisseur unique. Le siège au conseil mérite une attention particulière, car il donne accès à toute la stratégie sans donner le contrôle, donc sans alerter.
 
-- **Coentreprise** : le partenaire apprend, puis reproduit.
-- **Codéveloppement** : les résultats sont communs, l'un les exploite plus vite.
-- **Sous-traitance** : le savoir-faire est réutilisé pour un concurrent.
-- **Acquisition** : on rachète l'entreprise, puis on transfère la technologie et on ferme le site.
-- **Collaboration de recherche** : la publication commune divulgue ce qui aurait dû être breveté.
-
-**Capital**
-
-- L'OPA hostile est la forme visible, et la plus rare (Ch.29).
-- Plus discrets : une participation minoritaire avec un siège au conseil, un prêt convertible, le rachat de la **dette**, l'entrée chez un fournisseur unique.
+**Le droit**, enfin, sert aussi à obtenir des documents. Un audit, un contentieux ou une enquête étrangère obligent à communiquer ce qu'aucun concurrent n'aurait osé demander. Le chapitre 22 traite de ce *lawfare*.
 
 ## 11.3 Une manœuvre combine les voies
 
@@ -66,9 +56,9 @@ flowchart LR
 ```
 
 
-- Aucune étape n'est forcément illégale. C'est **l'enchaînement** qui fait la captation.
-- Plus on détecte à gauche, moins cela coûte. À la dernière étape, il ne reste que le contentieux.
-- **Guerre informationnelle** : la déstabilisation de la réputation est traitée au Ch.21.
+Aucune de ces étapes n'est forcément illégale. C'est **l'enchaînement** qui fait la captation, et c'est pour cela qu'elle échappe à ceux qui regardent les événements un par un : le service juridique voit un litige, les ressources humaines voient deux départs, la direction financière voit un investisseur. Personne ne voit la manœuvre.
+
+Plus on détecte à gauche du schéma, moins cela coûte. Une approche repérée sur un salon se règle par une conversation. À la dernière étape, il ne reste que le contentieux. La guerre informationnelle, qui sert souvent à fragiliser la cible avant l'entrée au capital, est traitée au chapitre 21.
 
 [^ie-alertes]: SISSE, [Présentation de la doctrine de sécurité économique](https://www.entreprises.gouv.fr/files/files/Publications/2026/autres-publications/202609-doctrine-securite-economique.pdf), septembre 2026.
 [^ie-drsd]: Assemblée nationale, [rapport d'information n° 1757](https://questions.assemblee-nationale.fr/dyn/docs/RINFANR5L17B1757.raw), juillet 2025.

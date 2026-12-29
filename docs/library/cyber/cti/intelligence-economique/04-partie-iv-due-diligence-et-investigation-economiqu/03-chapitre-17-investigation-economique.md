@@ -11,17 +11,19 @@ up:
 
 fraude, compliance et IE défensive
 
-L'enquête défensive s'ouvre sur un soupçon : un salarié détourne du savoir-faire, un partenaire contourne des sanctions, une fuite est constatée. Mal menée, elle fait plus de dégâts que la fuite.
+L'investigation défensive s'ouvre sur un soupçon : un salarié détourne du savoir-faire, un partenaire contourne des sanctions, une fuite est constatée. Elle vise à établir les faits avant de décider, et avant de saisir les autorités si nécessaire. Mal menée, elle fait plus de dégâts que la fuite.
 
 ## 17.1 La leçon Renault
 
-- **Janvier 2011** : trois cadres dirigeants sont mis à pied puis licenciés, accusés d'espionnage sur la voiture électrique. La base : une dénonciation anonyme et une « source » que le service de sécurité refuse de nommer.
-- **Mars 2011** : l'accusation s'effondre. La direction présente ses excuses ; le numéro deux du groupe y laissera son poste.
-- **Mars 2024** : l'ancien salarié de la sécurité qui vendait ces « informations » est condamné pour **escroquerie** à trois ans de prison, dont un ferme.[^ie-renault]
+L'affaire Renault devrait être racontée à tous ceux qui prennent leurs fonctions dans la sécurité d'une entreprise.
 
-**Les fautes de méthode** : une source unique, invérifiable et payée ; aucune hypothèse alternative ; une décision prise avant l'enquête ; des autorités prévenues trop tard. Une ACH de dix lignes (9.3) aurait posé la bonne question : et si la source mentait ?
+En **janvier 2011**, trois cadres dirigeants sont mis à pied puis licenciés, accusés d'espionnage sur la voiture électrique. Le dossier repose sur une dénonciation anonyme et sur une « source » que le service de sécurité refuse de nommer. En **mars 2011**, l'accusation s'effondre. La direction présente ses excuses, et le numéro deux du groupe y laissera son poste. En **mars 2024**, l'ancien salarié de la sécurité qui vendait ces « informations » est condamné pour **escroquerie** à trois ans de prison, dont un ferme.[^ie-renault]
+
+Les **fautes de méthode** sont celles que ce cours cherche à éviter : une source unique, invérifiable et payée ; aucune hypothèse alternative ; une décision prise avant l'enquête ; des autorités prévenues trop tard. Une ACH de dix lignes (9.3) aurait posé la bonne question : et si la source mentait ?
 
 ## 17.2 Conduire l'enquête
+
+Une enquête interne suit un ordre, et chaque étape protège la suivante :
 
 1. **Cadrer** par écrit : les faits, le périmètre, qui est informé. Trois à cinq personnes, dont un juriste.
 2. **Préserver** avant de comprendre : copies conformes, journaux, empreintes numériques. Voir le cours Forensic.
@@ -30,9 +32,13 @@ L'enquête défensive s'ouvre sur un soupçon : un salarié détourne du savoir-
 5. **Entendre** la personne en fin d'enquête, avec ses droits.
 6. **Décider** : clore, sanctionner, porter plainte. Et corriger la faille.
 
-**Quand appeler l'État ?** Dès qu'un intérêt étranger est plausible, et **avant** toute confrontation : DGSI, ou DRSD si l'activité touche la défense. Une confrontation prématurée prévient aussi l'officier traitant.
+La quatrième étape est celle que l'on saute le plus volontiers. Elle protège pourtant l'entreprise autant que le salarié : une accusation qui s'effondre devant le conseil de prud'hommes coûte plus cher que quelques jours de vérification.
+
+**Quand appeler l'État ?** Dès qu'un intérêt étranger est plausible, et **avant** toute confrontation. L'interlocuteur est la DGSI, ou la DRSD si l'activité touche la défense. Une confrontation prématurée ne prévient pas seulement le salarié : elle prévient aussi celui pour qui il travaille.
 
 ## 17.3 Ce que l'entreprise peut faire, et ne pas faire
+
+L'employeur a un pouvoir de contrôle, encadré par le droit du travail, le RGPD et le secret des correspondances. Voici les situations les plus courantes :
 
 | Acte | Règle |
 |---|---|
@@ -45,14 +51,19 @@ L'enquête défensive s'ouvre sur un soupçon : un salarié détourne du savoir-
 | Mandater un enquêteur | Un professionnel **agréé** (CNAPS), avec un contrat et des moyens licites |
 | Sanctionner | Engager la procédure dans les **2 mois** suivant la connaissance des faits |
 
-- **La preuve déloyale n'est plus écartée d'office** au civil. Depuis un arrêt du 22 décembre 2023, le juge peut l'admettre si elle est **indispensable** et l'atteinte proportionnée.[^ie-preuve] Ce n'est pas une permission : l'acte reste une faute, parfois un délit.
-- **Le lanceur d'alerte est protégé.** Avant de chercher « la fuite », vérifier qu'il ne s'agit pas d'un signalement légitime.
+Deux évolutions sont à connaître. D'abord, **la preuve déloyale n'est plus écartée d'office** au civil. Depuis un arrêt du 22 décembre 2023, le juge peut l'admettre si elle est **indispensable** et l'atteinte proportionnée.[^ie-preuve] Ce n'est pas une permission : l'acte reste une faute, parfois un délit, et l'admission de la preuve n'efface pas la responsabilité de celui qui l'a obtenue.
+
+Ensuite, **le lanceur d'alerte est protégé**. Avant de chercher « la fuite », il faut vérifier qu'il ne s'agit pas d'un signalement légitime. Traquer l'auteur d'une alerte justifiée transforme un problème interne en affaire publique.
 
 ## 17.4 La conformité, versant préventif
 
-- **Sanctions** : filtrer clients, banques, navires, et surtout les **réexportations** par un pays tiers.
-- **Double usage** : une technologie s'exporte aussi par courriel, par un partage de fichiers ou par une assistance technique. Les composites de haute performance figurent dans les listes européennes (règlement 2021/821).
-- **Anticorruption** : intermédiaires, cadeaux, invitations.
+La conformité est l'autre face de l'investigation. Elle évite d'avoir à enquêter, et elle retire à l'adversaire une prise juridique.
+
+Sur les **sanctions**, il s'agit de filtrer clients, banques et navires, et surtout de surveiller les **réexportations** par un pays tiers. Un client nouveau, dans un pays voisin d'un pays sous embargo, qui commande soudain de gros volumes, mérite une question.
+
+Sur le **double usage**, le piège est l'immatériel. Une technologie s'exporte aussi par courriel, par un partage de fichiers ou par une assistance technique. Les composites de haute performance figurent dans les listes européennes (règlement 2021/821), et beaucoup d'ingénieurs l'ignorent.
+
+L'**anticorruption**, enfin, porte sur les intermédiaires, les cadeaux et les invitations. L'agent commercial payé au pourcentage dans un pays à risque reste la situation à surveiller en premier.
 
 > **📋 SENTINELLE — Épisode 12 : négligence ou approche ciblée ?**
 >

@@ -9,19 +9,21 @@ up:
   - index.md
 ---
 
+Une entreprise n'évolue pas seulement sur un marché. Elle évolue dans un monde où des États défendent leur industrie avec leurs lois, leurs services et leurs normes. Ce chapitre donne la grille de lecture, puis décrit les moyens des trois grands ensembles qui comptent pour une entreprise européenne : les États-Unis, la Chine et l'Union européenne elle-même.
+
 ## 2.1 La guerre économique existe — refus du déni
 
-La guerre économique est l'utilisation de moyens économiques, juridiques, informationnels et normatifs pour affaiblir ou dominer des concurrents ou des nations. Des cas publics la documentent, mais ils ne prouvent pas tous la même chose. Un bon analyste sépare le fait établi de l'interprétation.
+La guerre économique est l'utilisation de moyens économiques, juridiques, informationnels et normatifs pour affaiblir ou dominer des concurrents ou des nations. Ce n'est ni une théorie du complot ni une exagération : des cas publics la documentent. Mais ils ne prouvent pas tous la même chose, et un bon analyste sépare le fait établi de l'interprétation.
 
-| Cas | Ce qui est établi | Ce qui reste discuté |
-|---|---|---|
-| **Alstom** (2014) | Plaidoyer de culpabilité pour corruption, 772 M$, puis branche énergie vendue à GE | Que l'enquête ait servi à provoquer la vente (Ch.27) |
-| **Gemplus** (2000-2006) | Entrée du fonds américain TPG, puis un DG passé par In-Q-Tel, le fonds de la CIA | La « perte » de la technologie : Gemplus devient Gemalto, que Thales rachète en 2019 |
-| **Technip** (2010) | 338 M$ versés aux autorités américaines pour corruption au Nigeria | L'intention de fragiliser l'entreprise |
-| **Airbus** (2020) | 3,6 Mrd € d'amendes, enquête franco-britannique puis américaine | Le mot « lawfare » : la France a touché la plus grosse part (2.3) |
+**Alstom** est le cas le plus cité. L'entreprise a plaidé coupable de corruption en 2014 et accepté de payer 772 millions de dollars, puis sa branche énergie a été vendue à General Electric. La succession des faits est établie. Que l'enquête ait servi à provoquer la vente reste discuté, et le chapitre 27 y est entièrement consacré.
 
+**Gemplus**, pionnier français de la carte à puce, voit entrer à son capital en 2000 le fonds américain TPG, puis arriver un directeur général passé par In-Q-Tel, le fonds lié à la CIA. L'épisode a servi d'électrochoc à toute la réflexion française. La « perte » de la technologie, en revanche, est moins nette qu'on ne le dit : Gemplus devient Gemalto, que Thales rachète en 2019.
 
-**Un métier ancien, et la France n'y a pas toujours été victime.** En 1712, le père d'Entrecolles, missionnaire jésuite, décrit dans une longue lettre la fabrication de la porcelaine à Jingdezhen : matières, dosages, organisation des fours. Une seconde lettre suit en 1722. Ses informations viennent en partie de convertis employés dans les ateliers. Elles ont nourri les recherches européennes, jusqu'à Sèvres.[^ie-porcelaine]
+**Technip** verse en 2010 338 millions de dollars aux autorités américaines pour des faits de corruption au Nigeria. Les faits et l'amende sont établis ; l'intention de fragiliser l'entreprise ne l'est pas.
+
+**Airbus**, enfin, paie 3,6 milliards d'euros en 2020, au terme d'une enquête franco-britannique puis américaine. Parler ici de *lawfare* américain résiste mal aux chiffres, puisque c'est la France qui a touché la plus grosse part (2.3).
+
+La guerre économique est aussi un métier ancien, et **la France n'y a pas toujours été victime**. En 1712, le père d'Entrecolles, missionnaire jésuite, décrit dans une longue lettre la fabrication de la porcelaine à Jingdezhen : matières, dosages, organisation des fours. Une seconde lettre suit en 1722. Ses informations viennent en partie de convertis employés dans les ateliers. Elles ont nourri les recherches européennes, jusqu'à Sèvres.[^ie-porcelaine]
 
 ![Page imprimée ancienne : début de la lettre du père d’Entrecolles sur la porcelaine](../../../../assets/intelligence-economique-entrecolles-1712.webp)
 
@@ -29,11 +31,19 @@ La guerre économique est l'utilisation de moyens économiques, juridiques, info
 
 Le terme lui-même est débattu. Le rapport parlementaire de 2025 sur le sujet note que certains lui préfèrent « ingérence » ou « compétition », car la rivalité oppose aussi des alliés.[^ie-plassard]
 
-La naïveté reste une vulnérabilité. Une entreprise qui ignore que des États mettent le droit, le renseignement et les normes au service de leur industrie est une proie, pas un acteur. L'excès inverse existe aussi : voir une manœuvre dans chaque revers empêche de corriger ses propres fautes.
+La naïveté face à la guerre économique n'est pas de la bienveillance, c'est une vulnérabilité. L'entreprise qui ne comprend pas qu'elle opère dans un environnement où des États mettent le droit, le renseignement et les normes au service de leur industrie est une proie, pas un acteur.
+
+L'excès inverse existe aussi. Voir une manœuvre dans chaque revers empêche de corriger ses propres fautes : un appel d'offres perdu l'est le plus souvent parce que l'offre était moins bonne. L'analyste doit savoir tenir les deux positions à la fois, prendre la menace au sérieux et exiger des preuves.
 
 ## 2.2 Les 3 échiquiers
 
 L'analyste IE lit le monde à travers 3 échiquiers superposés qui structurent les rapports de force.
+
+L'**échiquier politique** : les acteurs sont les États, les institutions internationales, les armées. Les enjeux sont la souveraineté, la puissance, l'influence géopolitique. Les instruments sont les traités, les sanctions, les alliances militaires, le renseignement. Exemples : les sanctions contre la Russie et leurs effets sur les entreprises européennes qui y commerçaient, les tensions autour de Taïwan et le risque qu'elles font peser sur la chaîne des semi-conducteurs, la guerre en Ukraine et la reconfiguration des flux énergétiques, les droits de douane américains de 2025-2026.
+
+L'**échiquier économique** : les acteurs sont les entreprises, les banques, les investisseurs, les fonds souverains. Les enjeux sont les marchés, les technologies, les ressources. Les instruments sont les acquisitions, les brevets, les normes, les investissements, le lobbying. Exemples : la rivalité technologique sino-américaine (semi-conducteurs, IA, 5G), la compétition entre GAFAM et BATX, le contrôle des ressources critiques (terres rares, lithium, cobalt).
+
+L'**échiquier sociétal** : les acteurs sont les ONG, les médias, les syndicats, l'opinion publique, les réseaux sociaux. Les enjeux sont la légitimité, la mobilisation, le narratif. Les instruments sont les campagnes médiatiques, les pétitions, l'activisme actionnarial, le boycott. Exemples : les campagnes contre le glyphosate et leur effet sur Bayer-Monsanto, l'activisme climatique contre les majors pétrolières, les boycotts à motif géopolitique.
 
 | Échiquier | Acteurs | Enjeux | Instruments |
 |---|---|---|---|
@@ -41,13 +51,7 @@ L'analyste IE lit le monde à travers 3 échiquiers superposés qui structurent 
 | **Économique** | Entreprises, banques, investisseurs, fonds souverains | Marchés, technologies, ressources | Acquisitions, brevets, normes, lobbying |
 | **Sociétal** | ONG, médias, syndicats, opinion | Légitimité, récit, mobilisation | Campagnes, pétitions, activisme actionnarial, boycott |
 
-Des exemples pour chacun :
-
-- **Politique** : sanctions contre la Russie et leurs effets sur les entreprises européennes, tensions autour de Taïwan et chaîne des semi-conducteurs, droits de douane américains de 2025-2026.
-- **Économique** : rivalité sino-américaine (semi-conducteurs, IA, 5G), GAFAM contre BATX, contrôle des ressources critiques (terres rares, lithium, cobalt).
-- **Sociétal** : campagnes contre le glyphosate et leur effet sur Bayer-Monsanto, activisme climatique contre les majors pétrolières, boycotts géopolitiques.
-
-**Un cas qui traverse les trois : les terres rares.** La Chine a étendu ses contrôles à l'exportation en avril puis en octobre 2025. Le second volet est suspendu, et la suspension court jusqu'au 10 janvier 2027 ; les contrôles d'avril 2025 s'appliquent toujours.[^ie-terres] Une décision politique devient en quelques semaines une rupture d'approvisionnement pour un industriel (Ch.14).
+**Un cas traverse les trois échiquiers : les terres rares.** La Chine a étendu ses contrôles à l'exportation en avril puis en octobre 2025. Le second volet est suspendu, et la suspension court jusqu'au 10 janvier 2027 ; les contrôles d'avril 2025 s'appliquent toujours.[^ie-terres] Une décision politique, prise dans une négociation commerciale entre États, devient ainsi en quelques semaines une rupture d'approvisionnement pour un industriel qui n'y est pour rien (Ch.14). Elle relance au passage un débat de société, celui de l'ouverture de mines en Europe.
 
 ![Vue satellite annotée d’une mine à ciel ouvert, de ses terrils et de son bassin de résidus dans le désert](../../../../assets/intelligence-economique-mine-bayan-obo.webp)
 
@@ -57,62 +61,69 @@ L'entreprise est positionnée sur les 3 échiquiers simultanément — et une me
 
 ## 2.3 L'extraterritorialité du droit américain
 
-Les États-Unis appliquent une partie de leur droit hors de leurs frontières. Le lien exigé peut être mince : paiement en dollars, serveur ou filiale aux États-Unis, cotation, composant américain. Deux familles d'infractions sont souvent confondues :
+Les États-Unis ont développé un arsenal juridique qui leur permet de projeter une partie de leur droit au-delà de leurs frontières. Le lien exigé avec leur territoire peut être mince : un paiement en dollars, un serveur ou une filiale aux États-Unis, une cotation, un composant américain dans un produit. Deux familles d'infractions sont souvent confondues.
 
-- **La corruption : le FCPA** (*Foreign Corrupt Practices Act*, 1977). Il punit la corruption d'agents publics étrangers. Cas : Alstom (772 M$), Technip (338 M$), volet américain d'Airbus.
-- **Les sanctions : OFAC, IEEPA, TWEA.** Elles interdisent les transactions avec des pays ou personnes listés. C'est ce texte, **et non le FCPA**, qui a frappé **BNP Paribas** en 2014 : 8,97 Mrd $ pour des paiements en dollars liés au Soudan, à l'Iran et à Cuba.[^ie-bnp]
+La première est la **corruption**. Le **FCPA** (*Foreign Corrupt Practices Act*, 1977) punit la corruption d'agents publics étrangers. Le ministère américain de la Justice (DOJ) l'a appliqué avec énergie à des entreprises non américaines : Alstom (772 millions de dollars), Technip (338 millions), le volet américain d'Airbus.
 
-Le mécanisme est redoutable :
+La seconde est la **violation des sanctions**. D'autres textes (IEEPA, TWEA), mis en œuvre avec l'Office of Foreign Assets Control (OFAC), interdisent les transactions avec des pays ou des personnes listés. Ce sont eux, **et non le FCPA**, qui ont frappé **BNP Paribas** en 2014 : 8,97 milliards de dollars pour des paiements en dollars liés au Soudan, à l'Iran et à Cuba.[^ie-bnp]
 
-1. Enquête du ministère de la Justice (DOJ), souvent nourrie par l'enquête interne que l'entreprise paie elle-même.
-2. Menace de poursuites, avec le risque de perdre l'accès au marché américain.
-3. Négociation : plaidoyer de culpabilité, ou accord de poursuites différées (*deferred prosecution agreement*, DPA).
-4. Amende, programme de conformité, parfois un **moniteur** : un contrôleur extérieur placé dans l'entreprise pendant plusieurs années.
-5. Coopération : livraison de documents internes, d'où l'intérêt de la loi de blocage (Ch.22).
+Dans les deux cas, le mécanisme est redoutable, parce que l'entreprise y participe elle-même :
 
-**Le rapport de force a bougé.** Depuis la loi Sapin II (2016), la France poursuit elle-même et peut conclure une convention judiciaire d'intérêt public (CJIP). Dans l'affaire Airbus, sur 3,6 Mrd €, **2,08 Mrd € sont allés à la France**, environ 1 Mrd au Royaume-Uni, le reste aux États-Unis.[^ie-airbus] Juger chez soi est devenu la meilleure défense contre l'extraterritorialité.
+1. Le DOJ ouvre une enquête, souvent nourrie par l'enquête interne que l'entreprise conduit et paie.
+2. Il menace de poursuites, avec en toile de fond le risque de perdre l'accès au marché américain.
+3. Une négociation s'engage. Elle débouche sur un plaidoyer de culpabilité ou sur un accord de poursuites différées (*deferred prosecution agreement*, DPA).
+4. L'entreprise paie une amende et s'engage sur un programme de conformité. Elle accepte parfois un **moniteur**, c'est-à-dire un contrôleur extérieur installé chez elle pendant plusieurs années.
+5. Elle coopère enfin, en livrant des documents internes. C'est là que la loi de blocage prend tout son intérêt (Ch.22).
+
+Peu d'entreprises vont au procès. L'issue est incertaine, les délais sont longs, et l'exclusion du marché américain coûterait plus cher que l'amende. La force du dispositif tient moins à la sanction qu'à cette asymétrie.
+
+**Le rapport de force a pourtant bougé.** Depuis la loi Sapin II (2016), la France poursuit elle-même et peut conclure une convention judiciaire d'intérêt public (CJIP). Dans l'affaire Airbus, sur 3,6 milliards d'euros, **2,08 milliards sont allés à la France**, environ 1 milliard au Royaume-Uni, le reste aux États-Unis.[^ie-airbus] Juger chez soi est devenu la meilleure défense contre l'extraterritorialité.
 
 ![Barres : France 2 083 millions d’euros, Royaume-Uni 984, États-Unis 526](../../../../assets/intelligence-economique-airbus-repartition.webp)
 
 *Cinq ans après le plaidoyer d’Alstom, l’argent va d’abord à la France. Graphique du cours, d’après le communiqué du groupe du 31 janvier 2020 ; le département d’État américain a reçu en plus 9 M€, en partie déduits.*
 
-**Où en est le FCPA fin 2026 ?**
+**Où en est le FCPA fin 2026 ?** En février 2025, le président américain suspend les nouvelles enquêtes. Elles reprennent le 9 juin 2025, avec des lignes directrices qui demandent aux procureurs de regarder si les faits ont **privé des entreprises américaines** d'un marché équitable.[^ie-fcpa] La dimension économique est désormais écrite noir sur blanc. En mars 2026, une politique unique de coopération est adoptée pour tout le DOJ, puis une reprise de l'activité est annoncée à l'automne.[^ie-fcpa26] Une entreprise aurait tort de se rassurer avec la pause de 2025 : la prescription dure plusieurs années, et une décision politique n'efface pas les faits.
 
-- Février 2025 : le président américain suspend les nouvelles enquêtes.
-- 9 juin 2025 : reprise, avec des lignes directrices qui demandent aux procureurs de regarder si les faits ont **privé des entreprises américaines** d'un marché équitable.[^ie-fcpa] La dimension économique est désormais écrite noir sur blanc.
-- 2026 : une politique unique de coopération pour tout le DOJ en mars, puis une reprise de l'activité annoncée à l'automne.[^ie-fcpa26]
-- La prescription dure plusieurs années : une pause politique n'efface pas les faits.
+Quatre autres instruments complètent cet arsenal.
 
-Quatre autres instruments à connaître :
+Le **Cloud Act** (2018) oblige un prestataire soumis à la juridiction américaine à remettre les données qu'il contrôle, **où qu'elles soient stockées**, sur mandat ou ordonnance. Des données hébergées en Europe par un fournisseur américain sont donc concernées. Le critère est la juridiction, pas la nationalité : une filiale ou une activité aux États-Unis peut suffire. L'accès n'est cependant ni automatique ni massif.
 
-- **Cloud Act** (2018) : un prestataire soumis à la juridiction américaine doit remettre les données qu'il contrôle, **où qu'elles soient stockées**, sur mandat ou ordonnance. Le critère est la juridiction, pas la nationalité : une filiale ou une activité aux États-Unis peut suffire. L'accès n'est ni automatique ni massif.
-- **FISA 702** : surveillance, à des fins de renseignement, de personnes non américaines situées hors des États-Unis, avec le concours des fournisseurs américains. Cette base légale a été prolongée jusqu'au **17 juin 2027**.[^ie-fisa]
-- **Sanctions OFAC** : listes, gels d'actifs, embargos. Les sanctions dites secondaires visent même des acteurs sans lien avec les États-Unis.
-- **ITAR et EAR** : contrôle des exportations de défense (ITAR) et des biens à double usage (EAR). Un composant américain dans un produit français peut soumettre sa réexportation à une licence de Washington, même entre alliés. D'où la recherche de produits « ITAR-free ».
+Le **FISA 702** permet la surveillance, à des fins de renseignement, de personnes non américaines situées hors des États-Unis, avec le concours des fournisseurs américains. Cette base légale a été prolongée jusqu'au **17 juin 2027**.[^ie-fisa]
+
+Les **sanctions de l'OFAC** prennent la forme de listes, de gels d'actifs et d'embargos. Les sanctions dites secondaires vont plus loin encore, puisqu'elles visent des acteurs sans lien avec les États-Unis, à qui l'on demande en somme de choisir leur marché.
+
+L'**ITAR** et l'**EAR** contrôlent les exportations de matériels de défense (ITAR) et de biens à double usage (EAR). Un composant américain dans un produit français peut soumettre sa réexportation à une licence de Washington, même entre alliés. D'où la recherche de produits « ITAR-free », conçus sans aucun composant de ce type.
 
 ## 2.4 La captation technologique chinoise
 
-La Chine combine plusieurs voies, légales et illégales :
+La Chine déploie une stratégie de puissance sur plusieurs axes à la fois, et combine des voies légales et illégales.
 
-- **Recrutement de talents.** Le programme *Mille Talents* a disparu des annonces officielles après sa médiatisation. Selon une enquête de Reuters (2023), son principal successeur s'appelle *Qiming*, dépend du ministère de l'Industrie (MIIT) et vise notamment les semi-conducteurs, avec des primes de 3 à 5 millions de yuans.[^ie-qiming]
-- **Coentreprises.** Longtemps condition d'accès au marché dans de nombreux secteurs, elles donnaient au partenaire chinois l'accès au savoir-faire. La loi sur l'investissement étranger, en vigueur depuis 2020, interdit les transferts de technologie forcés ; des secteurs restent restreints et la pression informelle n'a pas disparu.
-- **Acquisitions.** Kuka racheté par Midea (2016), Aixtron bloqué par Washington la même année. En 2025, le français Vencorex a été repris en partie par BorsodChem, filiale du chinois Wanhua.[^ie-vencorex] À l'inverse, les Pays-Bas ont pris en 2025 le contrôle des décisions de **Nexperia**, filiale de Wingtech ; le dossier n'est toujours pas soldé fin 2026.[^ie-nexperia]
-- **Nouvelles routes de la soie.** Infrastructures, prêts souverains et influence dans les pays bénéficiaires.
-- **Leviers d'exportation.** Terres rares, graphite, gallium : la dépendance devient un moyen de pression (2.2).
-- **Espionnage humain et cyber.** Le renseignement (MSS) et des groupes comme APT10, APT41 ou APT40 visent la recherche et la propriété intellectuelle. **Volt Typhoon** est d'une autre nature : il se prépositionne dans des infrastructures critiques, il ne vole pas de brevets. Voir les cours CTI et APT.
+Le **recrutement de talents** est la voie la plus connue. Le programme *Mille Talents* attirait des chercheurs étrangers avec des conditions financières exceptionnelles, en échange du transfert de leur savoir-faire. Il a disparu des annonces officielles après sa médiatisation. Selon une enquête de Reuters (2023), son principal successeur s'appelle *Qiming*, dépend du ministère de l'Industrie (MIIT) et vise notamment les semi-conducteurs, avec des primes de 3 à 5 millions de yuans.[^ie-qiming]
 
-**Le cas à connaître : Xu Yanjun.** C'est le SENTINELLE de la vie réelle, dans le même métier.
+Les **coentreprises** (*joint-ventures*) ont longtemps été la condition d'accès au marché chinois dans de nombreux secteurs, et le partenaire local y gagnait l'accès au savoir-faire. La loi sur l'investissement étranger, en vigueur depuis 2020, interdit les transferts de technologie forcés. Des secteurs restent restreints, et la pression informelle n'a pas disparu.
 
-- Officier du MSS dans la province du Jiangsu, il approchait des ingénieurs de l'aéronautique par des **invitations à donner une conférence** dans une université chinoise, voyage payé.
-- Sa cible : les aubes de soufflante en **composite** de GE Aviation, une technologie que peu d'industriels maîtrisent.
-- Un ingénieur approché a coopéré avec le FBI. Xu est arrêté en Belgique en 2018, extradé, puis condamné à **20 ans de prison** en novembre 2022.[^ie-xu]
-- En parallèle, une autre procédure américaine vise la même antenne du MSS pour des intrusions de 2010 à 2015 chez des motoristes et leurs fournisseurs. Deux **employés du site chinois** d'un motoriste français y sont accusés : l'un d'avoir installé un maliciel, l'autre, responsable informatique, d'avoir prévenu les pirates quand l'enquête approchait.[^ie-jssd] Dans cette seconde affaire, les accusés n'ont pas été jugés.
+Les **acquisitions** ciblent des entreprises technologiques. En 2016, Midea rachète l'allemand Kuka, champion de la robotique, tandis que Washington bloque la même année le rachat d'Aixtron. En 2025, le français Vencorex a été repris en partie par BorsodChem, filiale du chinois Wanhua.[^ie-vencorex] À l'inverse, les Pays-Bas ont pris en 2025 le contrôle des décisions de **Nexperia**, filiale de Wingtech ; le dossier n'est toujours pas soldé fin 2026.[^ie-nexperia]
 
-**La Chine n'a pas le monopole.** Le taïwanais TSMC a vu des salariés condamnés pour des secrets passés à un équipementier japonais, donc allié.[^ie-tsmc] Et un dossier peut se dégonfler : un ancien ingénieur de Google poursuivi pour des secrets d'IA a finalement été condamné, en septembre 2026, à douze mois moins un jour, les chefs d'espionnage économique ayant été annulés par le juge.[^ie-ding]
+Les **nouvelles routes de la soie** combinent investissements d'infrastructures, prêts souverains et influence dans les pays bénéficiaires. Les **leviers d'exportation** forment un axe plus récent : terres rares, graphite, gallium. La dépendance patiemment construite devient un moyen de pression (2.2).
+
+Vient enfin l'**espionnage, humain et cyber**. Le ministère de la Sécurité d'État (MSS) et des groupes comme APT10, APT41 ou APT40 visent la recherche et la propriété intellectuelle. **Volt Typhoon**, souvent cité dans la même phrase, est d'une autre nature : il se prépositionne dans des infrastructures critiques, il ne vole pas de brevets. Ces groupes sont traités dans les cours CTI et APT de la bibliothèque.
+
+**Le cas à connaître est celui de Xu Yanjun.** C'est le SENTINELLE de la vie réelle, dans le même métier. Officier du MSS dans la province du Jiangsu, Xu approchait des ingénieurs de l'aéronautique en les **invitant à donner une conférence** dans une université chinoise, voyage payé. L'offre est flatteuse, banale dans le milieu, et n'a rien d'illégal en apparence. Sa cible était les aubes de soufflante en **composite** de GE Aviation, une technologie que peu d'industriels maîtrisent. Un ingénieur approché a coopéré avec le FBI. Xu est arrêté en Belgique en 2018, extradé, puis condamné à **20 ans de prison** en novembre 2022.[^ie-xu]
+
+Une autre procédure américaine vise la même antenne du MSS, pour des intrusions menées de 2010 à 2015 chez des motoristes et leurs fournisseurs. Deux **employés du site chinois** d'un motoriste français y sont accusés : l'un d'avoir installé un maliciel, l'autre, responsable informatique, d'avoir prévenu les pirates quand l'enquête approchait.[^ie-jssd] Dans cette seconde affaire, les accusés n'ont pas été jugés. Elle montre tout de même que l'humain et le cyber ne sont pas deux menaces séparées, mais les deux mains d'une même opération.
+
+**La Chine n'a pas le monopole de ces pratiques.** Le taïwanais TSMC a vu des salariés condamnés pour des secrets passés à un équipementier japonais, donc allié.[^ie-tsmc] Et un dossier peut se dégonfler : un ancien ingénieur de Google poursuivi pour des secrets d'IA a finalement été condamné, en septembre 2026, à douze mois moins un jour, les chefs d'espionnage économique ayant été annulés par le juge.[^ie-ding]
 
 ## 2.5 La souveraineté européenne en construction
 
-L'Europe construit peu à peu ses instruments. L'état fin 2026 :
+L'Europe construit peu à peu ses instruments de souveraineté économique, longtemps restés en retrait derrière la politique de concurrence et l'ouverture des marchés.
+
+Le **RGPD** en est l'exemple le plus connu. Il est devenu un standard mondial de protection des données, et un instrument de souveraineté, puisque les entreprises non européennes doivent s'y conformer pour accéder au marché européen. L'**AI Act** (2024) reprend cette logique pour l'intelligence artificielle, tandis que le **Chips Act** joue sur un autre registre : financer la production de semi-conducteurs en Europe pour réduire la dépendance envers l'Asie.
+
+Le **filtrage des investissements étrangers** vient d'être refondu. Le règlement de 2019 organisait la coopération entre les États qui filtraient, sans obliger les autres à le faire. Le nouveau, adopté en juin 2026 et applicable le 17 janvier 2028, oblige **tous** les États à filtrer, avec un socle commun de secteurs.[^ie-fdi] Il rend le contrôle possible de 15 mois à 5 ans après l'opération, pour celles qui y ont échappé. Il couvre aussi les achats faits par une société européenne **contrôlée depuis un pays tiers**, un angle mort de l'ancien texte : il suffisait de passer par une filiale installée dans l'Union.
+
+Le **règlement sur les subventions étrangères** permet à la Commission de bloquer un rachat, ou l'attribution d'un marché public, dopé par l'argent d'un État tiers. L'**instrument anti-coercition** l'autorise à riposter à un chantage économique par des droits de douane, des restrictions d'accès aux marchés publics ou aux investissements. La **loi de blocage européenne**, plus ancienne, vise à neutraliser certaines sanctions extraterritoriales.
 
 | Instrument | Ce qu'il permet | État |
 |---|---|---|
@@ -123,9 +134,9 @@ L'Europe construit peu à peu ses instruments. L'état fin 2026 :
 | **RGPD** (2016/679) | Imposer ses règles à qui vise le marché européen | En vigueur |
 | **Chips Act, AI Act** | Financer les puces, encadrer l'IA | En vigueur ; calendriers en cours de révision |
 
-- **Ce que change le nouveau filtrage.**[^ie-fdi] Le contrôle devient possible de 15 mois à 5 ans après l'opération pour celles qui y ont échappé. Il couvre aussi les achats faits par une société européenne **contrôlée depuis un pays tiers**, un angle mort de l'ancien texte.
-- **La doctrine.** La Commission a publié une stratégie de sécurité économique en 2023, puis une communication en décembre 2025. Six domaines à haut risque : dépendances d'approvisionnement, investissements entrants, base industrielle de défense et spatiale, technologies critiques, données sensibles, infrastructures critiques.[^ie-join]
-- **La limite.** L'instrument anti-coercition a été réclamé en janvier 2026, lors des menaces de droits de douane liées au Groenland, sans être déclenché.[^ie-iac] Un outil de dissuasion ne vaut que si l'adversaire croit à son usage.
+La **doctrine** suit. La Commission a publié une stratégie de sécurité économique en 2023, puis une communication en décembre 2025. Celle-ci désigne six domaines à haut risque : dépendances d'approvisionnement, investissements entrants, base industrielle de défense et spatiale, technologies critiques, données sensibles, infrastructures critiques.[^ie-join]
+
+Reste la question de la **volonté politique**. L'instrument anti-coercition a été réclamé en janvier 2026, lors des menaces de droits de douane liées au Groenland, sans être déclenché.[^ie-iac] Or un outil de dissuasion ne vaut que si l'adversaire croit à son usage.
 
 ## 2.6 Fil rouge — SENTINELLE : le cadre géopolitique
 

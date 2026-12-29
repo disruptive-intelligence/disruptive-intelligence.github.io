@@ -9,7 +9,11 @@ up:
   - index.md
 ---
 
+Une crise IE commence rarement par une alarme. Elle commence par un détail qui ne colle pas : un article que personne n'a sollicité, un investisseur trop pressé, un expert qui démissionne sans raison, une lettre d'avocat étranger. Ce chapitre décrit comment la reconnaître, qui réunir, et quoi faire dans les trois premiers jours.
+
 ## 24.1 Reconnaître une crise IE
+
+Six types de crises reviennent, chacune avec son premier signe et son premier réflexe :
 
 | Type | Premier signe | Premier réflexe |
 |---|---|---|
@@ -20,37 +24,42 @@ up:
 | **Partenaire compromis** | Sanctions, rachat, incident cyber | Couper les accès, revoir les contrats |
 | **Débauchage massif** | Deux départs dans la même équipe | Parler aux autres le jour même |
 
-**La crise n'est pas l'incident.** Un incident se traite avec les procédures. C'est une crise quand il faut décider **vite, avec peu d'informations, sur ce qui engage l'entreprise**.
+**La crise n'est pas l'incident.** Un incident se traite avec les procédures. C'est une crise quand il faut décider **vite, avec peu d'informations, sur ce qui engage l'entreprise**. Déclarer une crise trop tôt fatigue l'organisation. La déclarer trop tard laisse chaque service agir de son côté. En cas de doute, on réunit la cellule une heure, et elle tranche.
 
 ## 24.2 La cellule
 
-- **Qui** : un décideur (direction générale), IE, juridique, communication, sécurité des systèmes, ressources humaines. Six à huit personnes, chacune avec un suppléant.
-- **Un secrétaire** tient la main courante : heure, fait, source, décision. C'est la mémoire de la crise, et une preuve.
-- **Un canal de secours** : si la messagerie est compromise, la cellule ne s'écrit pas dessus.
-- **Une règle** : une seule voix vers l'extérieur.
+La cellule réunit un **décideur** de la direction générale, l'IE, le juridique, la communication, la sécurité des systèmes et les ressources humaines. Six à huit personnes suffisent, chacune avec un suppléant. Au-delà, on ne décide plus, on commente.
+
+**Un secrétaire** tient la main courante : heure, fait, source, décision. C'est la mémoire de la crise, et une preuve. Trois semaines plus tard, personne ne se souvient de ce que l'on savait au moment de décider, et c'est précisément ce qu'un juge ou un actionnaire demandera.
+
+**Un canal de secours** est prêt à l'avance. Si la messagerie est compromise, la cellule ne s'écrit pas dessus.
+
+**Une seule voix** parle vers l'extérieur. Deux versions sincères mais différentes suffisent à fabriquer un second article.
 
 ## 24.3 Les premières 72 heures
+
+Les trois premiers jours fixent le cours de la crise. Leur déroulement gagne à être écrit à froid :
 
 1. **Heure 0 à 4.** Qualifier : que sait-on, que croit-on, qu'ignore-t-on ? Convoquer la cellule.
 2. **Heure 4 à 24.** Contenir : accès, documents, prises de parole. Préserver les preuves. Prévenir la DGSI ou la DRSD si un intérêt étranger est plausible.
 3. **Jour 2.** Vérifier les délais légaux : **72 heures** pour notifier la CNIL si des données personnelles sont touchées ; information du marché si la société est cotée ; assureur.
 4. **Jour 3.** Choisir une ligne et s'y tenir : version courte des faits, porte-parole, ordre des destinataires.
 
-**Dans quel ordre informer ?** Les salariés concernés, les clients touchés, les autorités, puis la presse. Un salarié qui apprend la nouvelle par un journaliste devient lui-même une source.
+**Dans quel ordre informer ?** Les salariés concernés, les clients touchés, les autorités, puis la presse. Un salarié qui apprend la nouvelle par un journaliste devient lui-même une source, et rarement une source bienveillante.
 
 ## 24.4 Répondre sur cinq fronts
 
-- **Informationnel** : corriger, sans suramplifier.
-- **Preuve** : conserver, dater, faire constater.
-- **Juridique** : mise en demeure, référé, plainte.
-- **Étatique** : SISSE, DGSI, DRSD, ANSSI selon le cas.
-- **Humain** : protéger les personnes visées. Une crise IE désigne souvent un salarié, parfois à tort (17.1).
+La réponse se mène sur cinq fronts en même temps, ce qui explique la composition de la cellule.
+
+Sur le front **informationnel**, il s'agit de corriger sans suramplifier (21.4). Sur celui de la **preuve**, de conserver, dater et faire constater, avant que les pages ne disparaissent. Le front **juridique** ouvre la mise en demeure, le référé ou la plainte. Le front **étatique** mobilise le SISSE, la DGSI, la DRSD ou l'ANSSI selon le cas.
+
+Le front **humain** est le plus négligé. Une crise IE désigne souvent un salarié, parfois à tort (17.1). Il faut protéger les personnes visées, les tenir informées, et se souvenir que l'on travaillera encore avec elles une fois la crise passée.
 
 ## 24.5 Après
 
-- **Retour d'expérience à froid**, sous 30 jours, sans chercher de coupable.
-- Trois questions : quel signal avions-nous déjà ? Qui l'avait ? Pourquoi n'est-il pas arrivé ?
-- Un **exercice par an** : deux heures, un scénario, la vraie direction. Le premier révèle toujours la même chose : les numéros de téléphone sont faux.
+Le **retour d'expérience** se fait à froid, sous 30 jours, sans chercher de coupable. Trois questions suffisent : quel signal avions-nous déjà ? Qui l'avait ? Pourquoi n'est-il pas arrivé ? On découvre presque toujours qu'un signal existait, et c'est la troisième question qui fait progresser.
+
+Un **exercice par an** entretient les réflexes : deux heures, un scénario, la vraie direction. Le premier exercice révèle toujours la même chose, des numéros de téléphone qui ne répondent plus.
 
 > **📋 SENTINELLE — Épisode 18 : la cellule est activée**
 >

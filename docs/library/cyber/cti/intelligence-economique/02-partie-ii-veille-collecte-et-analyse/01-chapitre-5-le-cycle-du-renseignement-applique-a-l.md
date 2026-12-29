@@ -9,6 +9,8 @@ up:
   - index.md
 ---
 
+Entre une question posée par un dirigeant et une note qui l'aide à décider, il y a une méthode. Elle vient du monde du renseignement et s'applique presque sans changement à l'entreprise.
+
 ## 5.1 Les 6 phases
 
 Toute mission IE suit un cycle structuré. Ce n'est pas une improvisation — c'est une mécanique répétable qui garantit la rigueur et la traçabilité.
@@ -20,26 +22,21 @@ flowchart LR
 ```
 
 
-**Phase 1 — Cadrage.** Définir la question stratégique. Pas « tout surveiller », mais « répondre à quoi, et pour quelle décision ».
+**Phase 1 — Cadrage :** définir la question stratégique. Pas « tout surveiller » mais « répondre à quoi ».
 
-- La bonne formule : QUI menace QUOI, avec QUELS moyens, et QUAND dois-je décider ?
-- Mauvaise question : « surveiller l'environnement ».
-- Bonne question : « GlobalComposites prépare-t-il un produit concurrent de notre procédé XR-7 ? Dans quel délai, avec quel positionnement ? »
-- Livrable : une **fiche de cadrage** (question, périmètre, contraintes légales, budget, temps, livrables, date de la décision).
+La question doit être formulée de manière à appeler une réponse : QUI menace QUOI avec QUELS moyens, et QUAND dois-je décider ? Plus la question est précise, plus la collecte est économe et l'analyse pertinente. Mauvaise question : « surveiller l'environnement ». Bonne question : « le concurrent GlobalComposites prépare-t-il un produit concurrent à notre brevet XR-7 sur les composites haute température, et si oui, dans quel délai et avec quel positionnement marché ? ». Le cadrage produit une **fiche de cadrage** qui formalise la question, le périmètre, les contraintes (légales, budget, temps), les livrables attendus et, surtout, la date de la décision : une réponse excellente arrivée après n'a plus de valeur.
 
-**Phase 2 — Plan de collecte.** Pour chaque question : les sources, leur fiabilité estimée, leur accès, leur coût, les limites légales. Y ajouter **ce qui ferait changer d'avis** : l'indice attendu si l'hypothèse est vraie, et celui attendu si elle est fausse. C'est un document écrit, pas une liste mentale.
+**Phase 2 — Plan de collecte :** pour chaque question, identifier les sources à mobiliser, leur fiabilité estimée, leur accessibilité, leur coût et les limites légales. Y ajouter **ce qui ferait changer d'avis**, c'est-à-dire l'indice attendu si l'hypothèse est vraie, et celui attendu si elle est fausse. Sans cela, on ne cherche que ce qui confirme. Le plan de collecte est un document écrit, pas une liste mentale.
 
-**Phase 3 — Collecte.** Sources ouvertes, renseignement humain légal, sources payantes (Ch.6 à 8). Chaque élément est tracé : qui l'a collecté, quand, où, sous quel format. Conserver une capture datée : les pages et les profils disparaissent.
+**Phase 3 — Collecte :** rassembler l'information depuis les sources identifiées, qu'elles soient ouvertes, humaines ou payantes. La collecte est documentée : qui a collecté quoi, quand, depuis quelle source, dans quel format. Conserver une capture datée de chaque élément, car les pages et les profils disparaissent, souvent au moment où l'on en a besoin. Les chapitres 6, 7 et 8 détaillent cette phase.
 
-**Phase 4 — Validation.** Chaque information reçoit une cote Admiralty : fiabilité de la source (A à F) et crédibilité de l'information (1 à 6), deux notes **indépendantes**.
+**Phase 4 — Validation :** chaque information est cotée selon le système Admiralty, qui croise la fiabilité de la source (A à F) et la crédibilité de l'information (1 à 6). Les deux notes sont **indépendantes** : une source excellente peut transmettre une information douteuse, et l'inverse arrive aussi.
 
-- **Recoupement** : exiger des sources réellement distinctes. Dix articles qui reprennent la même dépêche font une source.
-- **Intoxication** : qui a intérêt à ce que je croie cela ?
-- **Contenus générés par IA** : faux profils, faux sites de fonds et faux rapports coûtent désormais presque rien. Vérifier l'existence légale et physique, pas l'apparence.
+Le **recoupement** est obligatoire pour toute information sensible, et il exige des sources réellement distinctes. Dix articles qui reprennent la même dépêche font une source, pas dix. La **recherche d'intoxication** est systématique : qui a intérêt à ce que je croie cette information ? Il faut y ajouter une question récente, celle des **contenus générés par IA**. Faux profils, faux sites de fonds et faux rapports ne coûtent presque plus rien à produire. On vérifie donc l'existence légale et physique d'un interlocuteur, pas son apparence.
 
-**Phase 5 — Analyse.** Transformer l'information validée en renseignement. C'est ce qui sépare le veilleur de l'analyste (Ch.9).
+**Phase 5 — Analyse :** transformer l'information validée en renseignement exploitable. C'est la phase qui fait la différence entre un veilleur et un analyste. Le chapitre 9 lui est consacré.
 
-**Phase 6 — Diffusion et décision.** Le bon format, au bon public, au bon moment. Puis le retour : la note a-t-elle servi à décider ? Sinon, reprendre au cadrage.
+**Phase 6 — Décision et diffusion :** produire le livrable final (note de renseignement, point oral, alerte) au bon format, pour le bon public, au bon moment. Le retour du lecteur ferme le cycle : la note a-t-elle été utile à la décision ? Si non, on reprend au cadrage, car c'est presque toujours là que l'erreur s'est glissée.
 
 ## 5.2 Fil rouge — SENTINELLE : le cadrage
 

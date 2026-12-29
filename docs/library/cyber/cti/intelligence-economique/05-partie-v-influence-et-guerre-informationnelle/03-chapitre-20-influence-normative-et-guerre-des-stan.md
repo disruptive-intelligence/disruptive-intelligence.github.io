@@ -9,16 +9,19 @@ up:
   - index.md
 ---
 
-Qui écrit la norme écrit le marché. Une norme fixe ce qu'on mesure, comment, et donc quels produits passent.
+Qui contrôle la norme contrôle le marché. Une norme fixe ce que l'on mesure, comment on le mesure, et donc quels produits passent. C'est la forme d'influence la plus durable et la moins visible : personne ne manifeste contre une méthode d'essai.
 
 ## 20.1 Norme, règlement, brevet : trois choses
 
-- **La norme** est volontaire, écrite par consensus entre industriels, laboratoires et administrations.
-- **Le règlement** est obligatoire. Mais il renvoie souvent à une norme : respecter une **norme harmonisée** européenne donne une présomption de conformité. Le volontaire devient alors quasi obligatoire.
-- **Le brevet essentiel** protège une technologie qu'on ne peut éviter pour respecter la norme. Son titulaire touche une redevance de tout le marché, à des conditions « équitables, raisonnables et non discriminatoires ».
-- **À l'échelle mondiale**, l'accord de l'OMC sur les obstacles techniques demande aux États de fonder leurs règles sur les normes internationales existantes. Une norme ISO entre ainsi dans des dizaines de droits nationaux.
+**La norme** est volontaire, écrite par consensus entre industriels, laboratoires et administrations. **Le règlement** est obligatoire, voté par une autorité publique. La différence paraît nette, mais le règlement renvoie souvent à une norme : respecter une **norme harmonisée** européenne donne une présomption de conformité. Le volontaire devient alors quasi obligatoire, et ceux qui ont écrit la norme ont en pratique écrit la règle.
+
+**Le brevet essentiel** est la troisième pièce. Il protège une technologie que l'on ne peut éviter pour respecter la norme. Son titulaire touche une redevance de tout le marché, à des conditions « équitables, raisonnables et non discriminatoires ». Faire entrer sa technologie dans une norme, c'est donc transformer ses concurrents en clients.
+
+**À l'échelle mondiale**, l'accord de l'OMC sur les obstacles techniques demande aux États de fonder leurs règles sur les normes internationales existantes. Une norme ISO entre ainsi dans des dizaines de droits nationaux.
 
 ## 20.2 Qui normalise
+
+La normalisation s'organise en trois étages, avec à chaque niveau une spécialisation :
 
 | Niveau | Généraliste | Électrique | Télécoms |
 |---|---|---|---|
@@ -30,12 +33,17 @@ S'y ajoutent des consortiums (IEEE, 3GPP, IETF, W3C), plus rapides, souvent domi
 
 ## 20.3 Le rapport de force
 
-- **La France n'est pas absente** : 82 comités de l'ISO pilotés en 2025, troisième ou quatrième rang mondial selon la façon de compter les ex æquo.[^ie-afnor]
-- **La Chine a pris de l'avance** : quasi absente il y a vingt ans, elle partage désormais la **deuxième place** avec les États-Unis, derrière l'Allemagne. C'est une politique d'État, dans la durée.
-- **La faiblesse française** est ailleurs : peu de PME et d'ETI, des experts qui partent à la retraite, une présence inégale dans le numérique. Une stratégie nationale couvre 2025-2030.[^ie-strat]
-- **Le pouvoir est au secrétariat** : celui qui tient la plume organise l'ordre du jour, propose le texte, choisit le rythme.
+**La France n'est pas absente** des instances. Elle pilote 82 comités de l'ISO en 2025, soit le troisième ou quatrième rang mondial selon la façon de compter les ex æquo.[^ie-afnor]
+
+**La Chine a pris de l'avance.** Quasi absente il y a vingt ans, elle partage désormais la **deuxième place** avec les États-Unis, derrière l'Allemagne. C'est le résultat d'une politique d'État menée dans la durée.
+
+**La faiblesse française est ailleurs** : peu de PME et d'ETI, des experts qui partent à la retraite, une présence inégale dans le numérique. Une stratégie nationale couvre la période 2025-2030.[^ie-strat]
+
+**Le pouvoir, dans un comité, est au secrétariat.** Celui qui tient la plume organise l'ordre du jour, propose le texte et choisit le rythme. Compter les sièges ne suffit donc pas ; il faut regarder qui rédige.
 
 ## 20.4 Comment entrer
+
+Entrer dans la normalisation demande moins d'argent que de constance :
 
 1. **Repérer le comité.** Pour les composites polymères, c'est l'ISO/TC 61/SC 13, dont le secrétariat est tenu par le **Japon**.[^ie-sc13]
 2. **Rejoindre la commission miroir d'AFNOR.** On ne siège pas seul à l'ISO ou au CEN : ce sont les **organismes nationaux** qui y votent. L'entreprise pèse par l'AFNOR.
@@ -43,15 +51,19 @@ S'y ajoutent des consortiums (IEEE, 3GPP, IETF, W3C), plus rapides, souvent domi
 4. **Proposer un texte.** Le premier projet sert de base à toute la discussion.
 5. **Tenir trois à cinq ans.** Le coût principal est le temps d'un bon ingénieur.
 
+Le deuxième point surprend souvent. Une entreprise ne représente jamais qu'elle-même dans la commission nationale, où elle doit convaincre ses concurrents français avant de porter une position à l'international.
+
 **Le piège** : ce qu'on dit en comité est divulgué. Déposer le brevet **avant** de proposer la méthode.
 
 ## 20.5 Trois batailles
 
-- **La 5G.** En 2016, l'organisme 3GPP choisit les codes *polar*, poussés par Huawei, pour les canaux de contrôle, et les codes LDPC pour les données.[^ie-polar] Aucun camp n'emporte tout ; chacun place ses brevets.
-- **La comptabilité.** IFRS, adoptées par l'Europe, contre US GAAP. Celui qui définit le bénéfice influence les investisseurs.
-- **La durabilité.** Normes européennes (ESRS) contre normes internationales (ISSB) : la première demande aussi l'effet de l'entreprise sur le monde, la seconde l'effet du monde sur l'entreprise. L'Europe a depuis réduit ses exigences.
+**La 5G** est la bataille la plus commentée. En 2016, l'organisme 3GPP choisit les codes *polar*, poussés par Huawei, pour les canaux de contrôle, et les codes LDPC pour les données.[^ie-polar] Aucun camp n'emporte tout ; chacun place ses brevets.
 
-**L'effet Bruxelles.** Un marché de 450 millions d'habitants exporte ses règles : il est plus simple de fabriquer partout au standard européen. L'effet joue si le marché est indispensable et la règle applicable. Il s'use quand l'Europe recule sur ses propres textes.
+**La comptabilité** en est une autre, plus feutrée. L'Europe a adopté les normes IFRS, les États-Unis conservent les US GAAP. L'enjeu n'est pas technique : celui qui définit le bénéfice influence les investisseurs.
+
+**La durabilité** oppose les normes européennes (ESRS) aux normes internationales (ISSB). Les premières demandent aussi l'effet de l'entreprise sur le monde, les secondes seulement l'effet du monde sur l'entreprise. L'Europe a depuis réduit ses exigences.
+
+**L'effet Bruxelles** explique pourquoi ces batailles se jouent souvent en Europe. Un marché de 450 millions d'habitants exporte ses règles, car il est plus simple de fabriquer partout au standard européen. L'effet joue si le marché est indispensable et la règle applicable. Il s'use quand l'Europe recule sur ses propres textes.
 
 > **📋 SENTINELLE — Épisode 15**
 >

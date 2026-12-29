@@ -9,9 +9,11 @@ up:
   - index.md
 ---
 
-La due diligence est l'enquête structurée sur un acteur économique avant de s'engager avec lui. L'audit financier vérifie des comptes ; la due diligence **IE** répond à trois autres questions : qui est-ce vraiment, d'où vient l'argent, que veut-il ?
+La due diligence IE est l'investigation structurée d'un acteur économique avant de s'engager avec lui, pour évaluer sa fiabilité, ses intentions et ses risques. Elle ne remplace pas l'audit financier, elle le complète. L'audit vérifie des comptes ; la due diligence **IE** répond à trois autres questions : qui est-ce vraiment, d'où vient l'argent, que veut-il ?
 
 ## 15.1 Doser l'effort
+
+On n'enquête pas trois semaines sur un fournisseur de papier. L'effort se dose selon l'enjeu, et trois niveaux suffisent à la plupart des entreprises :
 
 | Niveau | Quand | Contenu | Durée |
 |---|---|---|---|
@@ -19,29 +21,39 @@ La due diligence est l'enquête structurée sur un acteur économique avant de s
 | **2. Standard** | Fournisseur critique, agent commercial, pays à risque | Structure, dirigeants, contentieux, comptes | 2 à 5 jours |
 | **3. Approfondi** | Investisseur, coentreprise, acquisition | Bénéficiaires, financement, réseau, terrain | 3 à 8 semaines |
 
-Ce n'est pas qu'une bonne pratique. Une société d'au moins **500 salariés** avec plus de **100 M€ de chiffre d'affaires** doit évaluer ses clients, fournisseurs de premier rang et intermédiaires : article 17 de la loi Sapin II.[^ie-sapin] NovaTech (850 salariés, 180 M€) est concernée.
+Le premier niveau est le plus important, parce qu'il s'applique à tout le monde. Une heure de vérification suffit à écarter une société qui n'existe pas, ou qui figure sur une liste de sanctions. Le passage au niveau supérieur doit être déclenché par un critère écrit (montant, pays, accès à nos données), et non par l'intuition de l'acheteur.
+
+Ce n'est pas seulement une bonne pratique, c'est parfois une obligation. Une société d'au moins **500 salariés** avec plus de **100 M€ de chiffre d'affaires** doit évaluer ses clients, fournisseurs de premier rang et intermédiaires : article 17 de la loi Sapin II.[^ie-sapin] NovaTech (850 salariés, 180 M€) est concernée.
 
 ## 15.2 Les cinq volets
 
-1. **Identité et structure** : registre, bénéficiaires effectifs, écrans, liens avec un État.
-2. **Historique et réputation** : contentieux, presse **dans la langue du pays**, références vérifiées en direct.
-3. **Solidité financière** : comptes publiés, ratios, tendance. Un fonds sans investisseur identifiable est un cas à part : l'absence de réponse est la réponse.
-4. **Réseau** : dirigeants, mandats, affiliations politiques ou militaires.
-5. **Intentions** : ses investissements passés. Qu'est devenue l'entreprise achetée trois ans plus tôt ? Le site a-t-il fermé ? Les brevets ont-ils changé de titulaire ?
+Une due diligence complète explore cinq volets.
 
-Le cinquième volet est le plus négligé et le plus instructif.
+Le premier est l'**identité et la structure** : existence au registre, bénéficiaires effectifs, sociétés écrans, liens avec un État. C'est le socle, et la méthode est celle du chapitre 7.
+
+Le deuxième est l'**historique et la réputation**. On regarde les contentieux, la presse **dans la langue du pays** et les références, vérifiées en direct. Une recherche menée seulement en anglais ou en français passe à côté de l'essentiel : c'est la presse régionale qui raconte la faillite précédente.
+
+Le troisième est la **solidité financière** : comptes publiés, ratios, tendance sur plusieurs années. Un fonds sans investisseur identifiable est un cas à part. Quand la question reste sans réponse, l'absence de réponse est la réponse.
+
+Le quatrième est le **réseau** : dirigeants, mandats, affiliations politiques ou militaires, intérêts croisés.
+
+Le cinquième, les **intentions**, est le plus négligé et le plus instructif. On les lit dans les investissements passés. Qu'est devenue l'entreprise achetée trois ans plus tôt ? Le site a-t-il fermé ? Les brevets ont-ils changé de titulaire ? Un investisseur annonce rarement ses intentions, mais il les a souvent déjà mises en œuvre ailleurs.
 
 ## 15.3 Les sources
 
-- **Registres** : Infogreffe, Companies House, EDGAR, registres du pays (7.3).
-- **Bases payantes** : Orbis, Diane, Dun & Bradstreet.
-- **Presse** : Factiva, Nexis, presse locale.
-- **Sanctions et exclusions** : OFAC, listes de l'UE, registre français des gels d'avoirs, liste noire de la Banque mondiale.
-- **Justice** : décisions publiées, PACER aux États-Unis.
-- **Terrain** : visiter les locaux, rencontrer les équipes. Un fonds sans bureau est un signal d'alerte.
-- **Le tiers lui-même** : un questionnaire signé. Une réponse fausse devient un motif de rupture.
+Les sources se superposent, de la plus formelle à la plus concrète.
+
+Les **registres légaux** (Infogreffe, Companies House, EDGAR, registres du pays) donnent la base, décrite au point 7.3. Les **bases payantes** (Orbis, Diane, Dun & Bradstreet) font gagner du temps sur les groupes complexes. La **presse** se consulte par Factiva et Nexis, sans oublier la presse locale. Les **décisions de justice** publiées, et PACER aux États-Unis, révèlent les litiges que l'intéressé ne mentionne pas.
+
+Les **listes de sanctions et d'exclusion** se vérifient toujours : OFAC, listes de l'UE, registre français des gels d'avoirs, liste noire de la Banque mondiale.
+
+Le **terrain** complète ce que les bases ne montrent pas. On visite les locaux, on rencontre les équipes, on vérifie l'existence physique. Un fonds d'investissement sans bureau est un signal d'alerte, et une adresse partagée avec deux cents sociétés en est un autre.
+
+Reste **le tiers lui-même**, à qui l'on adresse un questionnaire signé. La démarche paraît naïve, elle ne l'est pas : une réponse fausse devient un motif de rupture.
 
 ## 15.4 Les signaux d'alerte
+
+Aucun de ces signaux n'est une preuve. Deux ou trois réunis justifient de passer au niveau supérieur :
 
 - Bénéficiaire effectif « confidentiel », ou réponse retardée trois fois.
 - Société récente, capital faible, promesse élevée.
@@ -53,10 +65,11 @@ Le cinquième volet est le plus négligé et le plus instructif.
 
 ## 15.5 Le rapport
 
-- Une page de conclusion : **oui**, **oui sous conditions**, ou **non**.
-- Une note par volet (vert, orange, rouge), avec son niveau de confiance.
-- Ce qu'on n'a **pas** pu vérifier, écrit noir sur blanc.
-- Les conditions : garanties, clause de sortie, réexamen annuel. Une due diligence est une photo ; un changement de contrôle la périme.
+Le rapport s'ouvre sur une page de conclusion, qui dit **oui**, **oui sous conditions** ou **non**. Le corps du document donne une note par volet (vert, orange, rouge), avec son niveau de confiance.
+
+Il doit aussi écrire noir sur blanc ce qu'on n'a **pas** pu vérifier. C'est la partie que les rapports omettent le plus volontiers, alors qu'elle dit au dirigeant où il prend un risque. Un « rien trouvé » n'a pas le même sens selon que l'on a cherché partout ou qu'une porte est restée fermée.
+
+Il fixe enfin les conditions : garanties, clause de sortie, réexamen annuel. Une due diligence est une photo, et un changement de contrôle la périme.
 
 > **📋 SENTINELLE — Épisode 10**
 >
