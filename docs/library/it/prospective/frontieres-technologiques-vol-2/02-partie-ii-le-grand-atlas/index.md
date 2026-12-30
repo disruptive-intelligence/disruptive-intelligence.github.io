@@ -56,4 +56,5 @@ up:
 - [Chapitre 30 — Sûreté des systèmes autonomes](45-chapitre-30-surete-des-systemes-autonomes.md)
 - [Clôture de la couche H — Vérifier](46-cloture-de-la-couche-h-verifier.md)
 - [Chapitre 31 — Interfaces humain-machine](47-chapitre-31-interfaces-humain-machine.md)
-- [Clôture de l'atlas](48-cloture-de-l-atlas.md)
+- [Clôture de la couche I — Interagir](48-cloture-de-la-couche-i-interagir.md)
+- [Clôture de l'atlas](49-cloture-de-l-atlas.md)

@@ -15,7 +15,7 @@ up:
 
 **Deux. Le déplacement conceptuel majeur de la couche est de renoncer à prouver le système pour prouver son enveloppe.** C'est ce que fait l'architecture de sûreté, et c'est ce qui rend déployable un système dont on ne peut démontrer le comportement. **La garantie ne porte pas sur ce que le système fera, mais sur ce qu'il ne pourra pas faire.**
 
-**Trois. Le verrou est institutionnel dans cinq entrées sur quinze.** Architecture de sûreté, dossiers de sûreté, dégradation maîtrisée, sûreté mémoire, crypto-agilité : dans chaque cas, les dispositifs techniques existent et **leur reconnaissance par un référentiel est le facteur limitant**.
+**Trois. Le verrou est institutionnel dans cinq entrées sur quinze.** Architecture de sûreté, dossiers de sûreté, dégradation maîtrisée, sûreté mémoire, crypto-agilité : dans chaque cas, les dispositifs techniques existent et **leur reconnaissance par un référentiel est le facteur limitant**. L'année 2026 montre ce que produit cette reconnaissance quand elle arrive : des règles mondiales font désormais du dossier de sûreté la condition d'autorisation d'un véhicule sans conducteur, et le règlement européen sur l'IA rend obligatoire le marquage des contenus générés. L'outil existait dans les deux cas ; l'obligation l'a rendu courant.
 
 **Quatre. Une signature n'atteste jamais la véracité.** Cette limite apparaît dans trois entrées — provenance, attestation, identité machine — et elle avait été posée à la couche *percevoir*. **C'est probablement la formulation la plus utile de tout l'atlas pour un lecteur venant de la sécurité des systèmes d'information.**
 

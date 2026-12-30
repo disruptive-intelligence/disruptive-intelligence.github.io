@@ -2,7 +2,7 @@
 title: Frontières technologiques (vol. 2)
 source: IT/09 Technologies & prospective/Frontières technologiques (vol. 2).md
 format: cours
-revue: '2026-10-01'
+revue: '2026-12-30'
 ---
 
 ## *Atlas raisonné des technologies émergentes, de leurs convergences et de leurs implications*
@@ -66,7 +66,8 @@ revue: '2026-10-01'
     - [Chapitre 30 — Sûreté des systèmes autonomes](02-partie-ii-le-grand-atlas/45-chapitre-30-surete-des-systemes-autonomes.md)
     - [Clôture de la couche H — Vérifier](02-partie-ii-le-grand-atlas/46-cloture-de-la-couche-h-verifier.md)
     - [Chapitre 31 — Interfaces humain-machine](02-partie-ii-le-grand-atlas/47-chapitre-31-interfaces-humain-machine.md)
-    - [Clôture de l'atlas](02-partie-ii-le-grand-atlas/48-cloture-de-l-atlas.md)
+    - [Clôture de la couche I — Interagir](02-partie-ii-le-grand-atlas/48-cloture-de-la-couche-i-interagir.md)
+    - [Clôture de l'atlas](02-partie-ii-le-grand-atlas/49-cloture-de-l-atlas.md)
 - [Partie III — La taxonomie des grands courants](03-partie-iii-la-taxonomie-des-grands-courants/index.md)
     - [Ouverture de la Partie III](03-partie-iii-la-taxonomie-des-grands-courants/01-ouverture-de-la-partie-iii.md)
     - [Chapitre 32 — Intelligence artificielle : les grands récits](03-partie-iii-la-taxonomie-des-grands-courants/02-chapitre-32-intelligence-artificielle-les-grands-r.md)
