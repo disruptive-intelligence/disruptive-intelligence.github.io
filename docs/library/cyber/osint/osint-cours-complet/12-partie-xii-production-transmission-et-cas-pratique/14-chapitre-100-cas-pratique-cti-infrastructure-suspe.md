@@ -14,6 +14,7 @@ up:
 Un SOC détecte des tentatives de connexion suspectes depuis une IP particulière vers l'infrastructure de l'organisation. L'analyste OSINT est mandaté pour caractériser l'infrastructure adverse en sources ouvertes : qui possède cette IP, quelle infrastructure y est associée, quel acteur potentiel.
 
 Le domaine, le pseudonyme et les sociétés de ce cas sont inventés.
+
 ## 100.2 Étape 1 — IP de départ
 
 **IP.** `185.XXX.XXX.XXX`.

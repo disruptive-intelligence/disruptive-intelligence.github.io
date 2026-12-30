@@ -25,11 +25,7 @@ Le beaconing est le pattern de communication le plus courant des malwares C2 : l
 
 L'estimation du volume exfiltré est une question à laquelle le network forensics doit répondre. L'analyse des logs proxy (user-agent `rclone/v1.65.0`, volume cumulé vers des endpoints S3), des NetFlow (volume de données sortantes par destination), et des PCAP (si disponibles — extraction des fichiers transférés) permet de quantifier l'exfiltration. Le DNS tunneling est une technique d'exfiltration plus discrète — les données sont encodées dans les sous-domaines des requêtes DNS (`encoded-data.c2-domain.com`). La détection repose sur la longueur anormale des requêtes, l'entropie élevée des sous-domaines, et le volume de requêtes vers un même domaine.
 
-**Trois pièges dans le calcul du volume :**
-
-- **Compression** : 180 Go d'archives peuvent représenter bien plus de données d'origine. Donner le volume **transféré**, et estimer séparément le contenu.
-- **Sens** : compter les octets **sortants**. Beaucoup de tableaux de bord affichent le total des deux sens.
-- **Double compte** : le même flux apparaît dans le proxy, le pare-feu et l'EDR. On les compare, on ne les additionne pas.
+**Le calcul du volume** cache trois pièges. Le premier est la **compression** : 180 Go d'archives peuvent représenter bien plus de données d'origine. On donne donc le volume **transféré**, et l'on estime séparément le contenu. Le deuxième est le **sens** : il faut compter les octets **sortants**, alors que beaucoup de tableaux de bord affichent le total des deux sens. Le troisième est le **double compte**, puisque le même flux apparaît dans le proxy, le pare-feu et l'EDR. On les compare, on ne les additionne pas.
 
 ## 19.5 Outils complémentaires
 

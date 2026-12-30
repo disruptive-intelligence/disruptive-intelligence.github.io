@@ -2,7 +2,7 @@
 title: Cyber Threat Intelligence — analyser et réduire l'incertitude
 source: Cyber/01 CTI & renseignement/Menace cyber/Cyber Threat Intelligence — analyser et réduire l'incertitude.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-30'
 ---
 
 *Analyser, évaluer et réduire l'incertitude avant de décider*

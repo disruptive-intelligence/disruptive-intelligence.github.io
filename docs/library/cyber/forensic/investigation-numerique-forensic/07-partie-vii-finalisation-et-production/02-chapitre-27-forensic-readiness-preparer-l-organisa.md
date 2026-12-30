@@ -25,16 +25,11 @@ Le forensic readiness est la capacité de l'organisation à mener une investigat
 
 Ces objectifs sont des ordres de grandeur. La CNIL recommande en général de garder les journaux de **six mois à un an** : aller plus loin doit être justifié par un risque précis et inscrit au registre des traitements.[^fo-cnil-log]
 
-**Les autres composantes :**
+**Les autres composantes** portent moins sur les durées que sur la confiance que l'on pourra accorder aux données. L'**intégrité** d'abord : les journaux sont centralisés hors de portée d'un administrateur du domaine, dans un stockage non modifiable, car les logs locaux peuvent être effacés par l'attaquant. L'**heure** ensuite : une même source NTP partout, et des journaux en UTC.
 
-- **Intégrité** : journaux centralisés hors de portée d'un administrateur du domaine, stockage non modifiable.
-- **Heure** : une même source NTP partout, et des journaux en UTC.
-- **Outils prêts** : KAPE, UAC, un outil de dump mémoire et Velociraptor, déjà autorisés par l'antivirus, à jour, avec un stockage chiffré de taille suffisante.
-- **Clés de récupération** BitLocker et FileVault réellement enregistrées, et testées.
-- **Documentation** : schéma réseau, inventaire, comptes à privilèges, propriétaire de chaque application cloud.
-- **Contrats** : prestataire d'investigation choisi **avant**, accès aux journaux prévu dans les contrats cloud et d'infogérance.
-- **Droit** : charte et registre qui couvrent l'enquête interne (voir 2.8).
-- **Réflexes** : les équipes IT savent qu'on n'éteint pas, qu'on ne nettoie pas, et qui appeler.
+Il faut aussi pouvoir agir vite. Les **outils sont prêts** (KAPE, UAC, un outil de dump mémoire et Velociraptor), à jour, déjà autorisés par l'antivirus, avec un stockage chiffré de taille suffisante. Les **clés de récupération** BitLocker et FileVault sont réellement enregistrées, et testées. La **documentation** comprend le schéma réseau, l'inventaire, les comptes à privilèges et le propriétaire de chaque application cloud.
+
+Le reste relève de l'organisation. Côté **contrats**, le prestataire d'investigation est choisi **avant**, et l'accès aux journaux est prévu dans les contrats cloud et d'infogérance. Côté **droit**, la charte et le registre couvrent l'enquête interne (voir 2.8). Côté **réflexes**, enfin, les équipes IT savent qu'on n'éteint pas, qu'on ne nettoie pas, et qui appeler.
 
 > **Le test qui compte.** Une fois par an, choisir un poste au hasard et demander : « que faisait-il il y a 60 jours à 15 h ? » Le temps passé et les réponses manquantes donnent la vraie liste de travaux.
 

@@ -192,7 +192,7 @@ Il faut le dire explicitement, parce que le mot « renseignement » recouvre des
 **Le droit s'est rapproché de l'analyste**
 
 - **Règlement sur la cyberrésilience (CRA)** : depuis le 11 septembre 2026, un fabricant signale une vulnérabilité activement exploitée de son produit en 24 heures. Le renseignement déclenche donc une obligation légale (§33.5).[^cra]
-- **NIS2 en France** : la loi Résilience a été adoptée définitivement le 15 décembre 2026. La promulgation et les décrets sont attendus.[^resilience]
+- **NIS2 en France** : la loi Résilience a été promulguée le 23 décembre 2026 et publiée au Journal officiel le lendemain. Ses décrets sont attendus.[^resilience]
 - **États-Unis** : la loi de 2015 qui protège le partage d'indicateurs a expiré le 30 septembre 2025, puis a survécu de prolongation en prolongation. L'échéance actuelle est le 19 mars 2027 (§20.4).[^cisa2015]
 
 **Ce que disent les praticiens** (enquête SANS 2026, 401 répondants et 67 dirigeants) : 91 % des RSSI jugent le CTI utile, 26 % disent qu'il influence nettement leurs décisions. L'écart entre les deux est le sujet de ce cours.[^sans26]
@@ -293,7 +293,7 @@ Le problème du renseignement n'est pas la rareté de l'information mais son abo
 [^attack19]: MITRE ATT&CK, notes de version d'avril 2026 (v19). [Lire](https://attack.mitre.org/resources/updates/updates-april-2026/)
 [^attack20]: MITRE ATT&CK, notes de version d'octobre 2026 (v20). [Lire](https://attack.mitre.org/resources/updates/updates-october-2026/)
 [^cra]: Règlement (UE) 2024/2847, articles 2 et 14. [EUR-Lex](https://eur-lex.europa.eu/eli/reg/2024/2847/2024-11-20/eng)
-[^resilience]: Adoption définitive de la loi Résilience au Sénat le 15 décembre 2026. [Presse Agence](https://presseagence.fr/paris-cybersecurite-le-parlement-adopte-definitivement-la-loi-resilience-et-la-directive-nis-2/)
+[^resilience]: [Loi n° 2026-1234 du 23 décembre 2026](https://www.senat.fr/dossier-legislatif/pjl24-033.html) relative à la résilience des infrastructures critiques et au renforcement de la cybersécurité, JO du 24 décembre 2026 (dossier du Sénat).
 [^cisa2015]: Hall Render, *Looking ahead to 2027*, 22 décembre 2026. [Lire](https://hallrender.com/2026/12/22/looking-ahead-to-2027-what-health-care-leaders-need-to-know-about-privacy-cybersecurity-and-ai/)
 [^sans26]: SANS Institute, *2026 Cyber Threat Intelligence Survey*. [Principaux résultats](https://www.sans.org/research/cyber-threat-intelligence-report)
 

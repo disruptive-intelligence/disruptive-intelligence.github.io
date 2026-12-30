@@ -19,7 +19,7 @@ up:
 
 **Mission** : collecte SIGINT mondiale, analyse cyber, soutien aux opérations militaires britanniques, protection de la sécurité nationale.
 
-**Structure** : GCHQ dispose d’une branche cyber offensive intégrée au **National Cyber Force** (voir 17.3) et d’une branche défensive dans le **NCSC** (voir 17.2). 
+**Structure** : GCHQ dispose d’une branche cyber offensive intégrée au **National Cyber Force** (voir 17.3) et d’une branche défensive dans le **NCSC** (voir 17.2).
 
 **Publications** : GCHQ publie occasionnellement des analyses techniques, en coordination avec le NCSC. Les attributions GCHQ-NCSC sont parmi les premières dans les attributions coordonnées Five Eyes (NotPetya, SolarWinds, Volt Typhoon).
 

@@ -117,13 +117,9 @@ Deux questions séparées : **à quel point est-ce probable ?** et **sur quoi re
 
 **Confiance** (faible, modérée, élevée) : qualité, indépendance et accord des sources. « Probable, confiance faible » est une phrase normale.
 
-**Repères appliqués à un pseudonyme** :
+**Appliquée à un pseudonyme**, cette échelle donne des repères concrets. **Quasi certain** suppose une preuve directe : même clé privée démontrée sur deux comptes, aveu corroboré, matériel saisi. Même une donnée KYC ne suffit pas seule, car il existe des comptes prêtés, des identités volées et des mules.
 
-- **Quasi certain** : même clé privée démontrée sur deux comptes, aveu corroboré, matériel saisi. Même une donnée KYC ne suffit pas seule : comptes prêtés, identités volées et mules existent.
-- **Très probable** : plusieurs indices **indépendants** (paiement, infrastructure, erreur personnelle) convergent.
-- **Probable** : convergence incomplète ; plusieurs candidats restent.
-- **Possibilité réaliste** : piste à travailler, pas à écrire en titre.
-- **Indéterminé** : le dire, sans remplir le vide.
+On écrit **très probable** quand plusieurs indices **indépendants** convergent, par exemple un paiement, une infrastructure et une erreur personnelle. **Probable** correspond à une convergence incomplète, où plusieurs candidats restent plausibles. La **possibilité réaliste** est une piste à travailler, pas à écrire en titre. Et quand les données ne permettent même pas de formuler une hypothèse crédible, on dit que c'est **indéterminé**, sans remplir le vide.
 
 **Piège** : style, fuseau et langue ne sont **pas** trois indices indépendants. Un russophone les réunit tous, comme des millions de personnes.
 

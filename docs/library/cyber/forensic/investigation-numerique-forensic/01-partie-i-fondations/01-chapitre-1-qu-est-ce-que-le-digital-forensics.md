@@ -21,10 +21,7 @@ La particularité du numérique est la volatilité : contrairement à une emprei
 
 Le forensic s'inscrit dans un écosystème plus large de cybersécurité, et les confusions de posture entre disciplines sont fréquentes et dommageables.
 
-- **Digital forensics** : comprendre ce qui s'est passé et produire des preuves. Tempo long (jours à semaines). Contrainte : l'intégrité et la méthode.
-- **Incident response** : contenir, éradiquer, restaurer. Tempo court (heures à jours). Contrainte : la vitesse et la continuité d'activité.
-- **Pentest / red team** : trouver les failles avant l'attaquant. Tempo planifié. Contrainte : le périmètre autorisé.
-- **Threat intelligence** : comprendre les acteurs et les tendances. Tempo continu. Contrainte : la qualité des sources et la prudence dans l'attribution.
+Le **digital forensics** cherche à comprendre ce qui s'est passé et à produire des preuves exploitables. Son tempo est long (jours à semaines), sa contrainte clé est l'intégrité des preuves et la rigueur méthodologique. L'**incident response** cherche à contenir l'attaque, éradiquer la menace, et restaurer le service. Son tempo est court (heures à jours), sa contrainte clé est la rapidité et la continuité d'activité. Le **pentest / red team** cherche à trouver les vulnérabilités avant les attaquants. Son tempo est planifié (semaines), sa contrainte est le périmètre autorisé. La **threat intelligence** cherche à comprendre les menaces, les acteurs, et les tendances. Son tempo est continu, sa contrainte est la qualité des sources et la prudence de l'attribution.
 
 En pratique, ces disciplines interagissent constamment. Le SOC détecte une alerte, l'IR qualifie et contient, le forensic investigue en profondeur, et la CTI contextualise (quel groupe, quelles TTP, quel objectif). Le forensic peut aussi intervenir hors incident : investigation sur un employé suspect (insider threat), due diligence lors d'une acquisition d'entreprise, analyse d'un litige commercial (preuve de suppression de fichiers), ou expertise judiciaire ordonnée par un magistrat.
 
@@ -52,18 +49,13 @@ Trois axes de tension traversent toute investigation : rapidité vs exhaustivit�
 
 ## 1.5 Qui fait du forensic
 
-| Acteur | Rôle | En France |
-|---|---|---|
-| **CERT / CSIRT** | Réponse et investigation | CERT-FR (ANSSI), CSIRT régionaux et sectoriels, CERT d'entreprise |
-| **SOC** | Triage de premier niveau | Interne ou prestataire (PDIS) |
-| **Police** | Enquête judiciaire | OFAC, BL2C à Paris |
-| **Gendarmerie** | Enquête judiciaire | Unité nationale cyber (UNC) et ses antennes, enquêteurs NTECH |
-| **Prestataires** | Investigation privée | PRIS qualifiés par l'ANSSI, cabinets |
-| **Experts judiciaires** | Avis technique au juge | Inscrits sur la liste d'une cour d'appel |
+Les acteurs du forensic sont variés, et chacun intervient avec un cadre différent. Les **CERT et CSIRT** (*Computer Emergency Response Teams*) combinent réponse à incident et investigation : en France, le CERT-FR de l'ANSSI pour l'État et les opérateurs critiques, les CSIRT régionaux et sectoriels (santé, finance), et ceux des grandes entreprises. Les **SOC**, internes ou confiés à un prestataire, font le triage de premier niveau : qualification d'alertes et collecte initiale d'artefacts.
 
-- **OFAC** : l'Office anti-cybercriminalité a remplacé l'OCLCTIC et la sous-direction de lutte contre la cybercriminalité fin 2023.[^fo-ofac] Les anciens sigles (OCLCTIC, C3N) circulent encore dans beaucoup de documents.
-- **Parquet de Paris** : sa section spécialisée en cybercriminalité a une compétence nationale pour les attaques les plus graves.
-- **PRIS** : la qualification distingue plusieurs activités (pilotage, analyse système, analyse réseau, analyse de codes malveillants). Vérifier que le prestataire est qualifié pour celle dont on a besoin.
+Les **forces de l'ordre spécialisées** mènent les investigations judiciaires. Côté police, il s'agit de l'OFAC et, à Paris, de la BL2C. Côté gendarmerie, c'est l'Unité nationale cyber (UNC), ses antennes et les enquêteurs NTECH. Le vocabulaire a changé récemment : l'Office anti-cybercriminalité (OFAC) a remplacé fin 2023 l'OCLCTIC et la sous-direction de lutte contre la cybercriminalité.[^fo-ofac] Les anciens sigles (OCLCTIC, C3N) circulent encore dans beaucoup de documents. Le **parquet de Paris** complète le dispositif, avec une section spécialisée qui a une compétence nationale pour les attaques les plus graves.
+
+Les **cabinets privés** et prestataires qualifiés PRIS interviennent pour des investigations internes, des audits préalables à une acquisition, ou en appui des entreprises victimes. La qualification distingue plusieurs activités : pilotage, analyse système, analyse réseau, analyse de codes malveillants. Il faut donc vérifier que le prestataire est qualifié pour celle dont on a besoin.
+
+Les **experts judiciaires**, enfin, inscrits sur la liste d'une cour d'appel, sont mandatés par les magistrats pour donner un avis technique, dans le cadre d'expertises contradictoires (voir 2.3).
 
 ## 1.6 Le forensic dans la chaîne cybersécurité
 

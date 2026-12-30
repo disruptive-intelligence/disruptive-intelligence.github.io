@@ -8,11 +8,11 @@ up:
 ---
 
 > **Ce que cette partie apprend.** Comprendre les doctrines cyber des puissances occidentales majeures (US, UK/Five Eyes, Israël, Ukraine en miroir), cartographier les agences qui les exécutent, connaître les opérations documentées publiquement, et saisir comment ces acteurs utilisent le droit et l’attribution publique comme instruments de dissuasion.
-> 
+>
 > **Ce qu’elle ne couvre pas.** Les cadres juridiques détaillés (Annexe G), l’analyse comparée des doctrines comme grille d’analyse (Ch.25), les mercenaires cyber d’origine israélienne en tant qu’entreprises (Ch.15).
-> 
+>
 > **Ce que vous saurez faire après cette partie.** Distinguer defend forward américain, « effet cognitif » britannique et préemption israélienne, situer une opération offensive alliée dans son cadre doctrinal, et comprendre pourquoi l’Ukraine est le laboratoire de référence de la cyberdéfense moderne.
-> 
+>
 > **Une précaution méthodologique.** Cette partie n’est pas une symétrisation morale entre blocs. Les acteurs présentés ici ont des doctrines, des cadres juridiques, des contrôles démocratiques, et des pratiques de responsabilité publique qui diffèrent substantiellement de ceux de la Russie, de la Chine, de la DPRK ou de l’Iran. Les présenter au même titre (cartographie des acteurs étatiques cyber) est une exigence analytique ; le faire sans discernement doctrinal ni contextuel serait trompeur.
 
 **Le regard inverse.** Pékin, Moscou et Téhéran publient leurs propres attributions contre les services occidentaux. Exemples :

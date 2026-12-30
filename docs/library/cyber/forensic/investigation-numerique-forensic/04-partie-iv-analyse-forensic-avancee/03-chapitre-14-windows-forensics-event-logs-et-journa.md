@@ -218,7 +218,7 @@ Sysmon
 
 ## 14.3 Corrélation des Event Logs entre machines
 
-Reconstituer le mouvement latéral exige de lire les deux côtés :
+Reconstituer le mouvement latéral exige de corréler les Event Logs de plusieurs machines, et de lire les deux côtés. La machine source montre l'intention : des identifiants explicites utilisés vers un autre serveur, et l'outil lancé. La machine de destination montre l'effet : une ouverture de session, puis un service ou un processus créé.
 
 | | Machine source | Machine destination |
 |---|---|---|

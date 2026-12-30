@@ -2,7 +2,7 @@
 title: OPSEC & privacy
 source: Cyber/01 CTI & renseignement/OPSEC/OPSEC & privacy.md
 format: cours
-revue: '2026-12-27'
+revue: '2026-12-30'
 ---
 
 *Manuel de sécurité numérique défensive pour journalistes d’investigation, sources, activistes, dirigeants, professionnels exposés et particuliers exigeants (édition de décembre 2026)*

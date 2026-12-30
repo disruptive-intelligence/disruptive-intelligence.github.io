@@ -8,9 +8,9 @@ up:
 ---
 
 > **Ce que cette partie apprend.** Comprendre ce qu’est une APT comme objet d’analyse (pas juste une attaque sophistiquée), maîtriser le vocabulaire de la discipline, reconnaître la structure d’une intrusion de bout en bout, connaître les techniques de tradecraft qui distinguent l’opérateur étatique, et saisir pourquoi les États utilisent le cyberespace comme instrument de puissance.
-> 
+>
 > **Ce qu’elle ne couvre pas.** Les profils d’acteurs par pays (Parties II à V), les spécificités OT (Partie VI), les enjeux d’attribution et de droit international (Partie VII).
-> 
+>
 > **Ce que vous saurez faire après cette partie.** Distinguer une APT d’autres classes de menaces, lire une matrice ATT&CK, comprendre un rapport CTI d’incident, et situer n’importe quelle cyberopération étatique dans le cadre doctrinal d’un État.
 
 -----

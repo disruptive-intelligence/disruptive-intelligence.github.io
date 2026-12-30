@@ -21,7 +21,6 @@ Le **réseau du lab** est isolé du réseau de production (on ne connecte jamais
 
 *Un duplicateur autonome : il lit le disque source en écriture bloquée, écrit l’image et calcule les empreintes, sans ordinateur. Image : The wub, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Forensic_disk_imager.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
-
 ## 4.2 Distributions forensic
 
 Plusieurs distributions Linux pré-configurées facilitent le travail forensic. **SIFT Workstation** (SANS Investigative Forensic Toolkit), maintenue par le SANS Institute, est la référence pédagogique et professionnelle — basée sur Ubuntu, elle contient Autopsy, Volatility, Plaso, RegRipper, les outils Eric Zimmerman (via Wine ou natifs), et des centaines d'outils spécialisés. **Tsurugi Linux** est une distribution très complète d'origine japonaise/italienne. **CSI Linux** est orientée investigation et OSINT. **Kali Linux**, connue pour le pentest, inclut un méta-paquet forensic (`kali-tools-forensics`). **REMnux** est spécialisée dans l'analyse de malware.
@@ -32,12 +31,9 @@ Le choix de la distribution est moins important que la maîtrise des outils qu'e
 
 Les outils forensic se répartissent en deux catégories. Les **outils open source** (Autopsy/The Sleuth Kit pour le disk forensics, Volatility 3 pour le memory forensics, Wireshark/Zeek pour le network forensics, Plaso pour la Super Timeline, RegRipper pour le registre Windows) sont gratuits, auditables (leur code source est vérifiable — argument important pour le contradictoire), et largement utilisés tant par les forces de l'ordre que par les cabinets privés. Les **outils commerciaux** (EnCase d'OpenText, FTK d'Exterro, X-Ways Forensics, Magnet AXIOM, Cellebrite UFED pour le mobile) offrent des interfaces intégrées, un support commercial, et sont parfois requis ou préférés par certaines juridictions ou certains clients institutionnels.
 
-**Où en sont les outils libres fin 2026 :**
+En 2026, les outils libres couvrent l'essentiel d'une enquête. **Autopsy** 4.23 (mai 2026) reste la plateforme graphique libre de référence pour le disque. **Volatility 3** joue ce rôle pour la mémoire. Il a atteint la parité avec Volatility 2 en mai 2025 ; Volatility 2 est abandonné et son dépôt archivé.[^fo-vol] Un tutoriel qui utilise `--profile` est donc périmé.
 
-- **Autopsy** 4.23 (mai 2026) reste la plateforme graphique libre de référence pour le disque.
-- **Volatility 3** a atteint la parité avec Volatility 2 en mai 2025. Volatility 2 est abandonné et son dépôt archivé.[^fo-vol] Un tutoriel qui utilise `--profile` est périmé.
-- **Plaso**, **Timesketch**, **Hayabusa** et **Velociraptor** publient plusieurs versions par an.
-- **MemProcFS** présente un dump mémoire comme un dossier que l'on parcourt : pratique pour un premier regard.
+Autour d'eux, **Plaso**, **Timesketch**, **Hayabusa** et **Velociraptor** publient plusieurs versions par an. **MemProcFS** mérite aussi d'être connu : il présente un dump mémoire comme un dossier que l'on parcourt, ce qui est pratique pour un premier regard. Les outils d'Eric Zimmerman, enfin, ont transformé le forensic Windows en fournissant gratuitement des analyseurs spécialisés de qualité professionnelle (4.4).
 
 > **Tester avant de faire confiance.** Un analyseur peut ignorer un format nouveau sans afficher d'erreur. Pour une conclusion qui compte, vérifier avec un second outil ou à la main dans la donnée brute. Le programme CFTT du NIST publie des tests d'outils, utiles à citer dans un rapport.
 
@@ -49,9 +45,9 @@ Eric Zimmerman est un ancien agent du FBI devenu formateur SANS, qui a développ
 
 Ces outils sont gratuits, sur le site d'Eric Zimmerman[^fo-ez], et pré-installés dans SIFT Workstation.
 
-- **Version** : ils tournent sur **.NET 10** depuis 2026. Les outils en ligne de commande fonctionnent aussi sous Linux et macOS avec `dotnet` ; les interfaces graphiques restent sous Windows.
-- **Mise à jour** : `Get-ZimmermanTools` télécharge et met à jour l'ensemble. Le faire avant chaque enquête sur un Windows récent : la version 26H2 a changé le format de l'Amcache (voir 12.2), et un ancien AmcacheParser n'y voit presque rien.
-- **À noter dans le rapport** : le nom et la version exacte de chaque outil utilisé.
+Deux points pratiques évitent des erreurs. Ces outils tournent sur **.NET 10** depuis 2026. Ceux en ligne de commande fonctionnent aussi sous Linux et macOS avec `dotnet`, tandis que les interfaces graphiques restent sous Windows.
+
+La **mise à jour** se fait avec `Get-ZimmermanTools`, qui télécharge l'ensemble. Il faut la lancer avant chaque enquête sur un Windows récent : la version 26H2 a changé le format de l'Amcache (voir 12.2), et un ancien AmcacheParser n'y voit presque rien. Pour la même raison, le rapport mentionne le nom et la version exacte de chaque outil utilisé.
 
 ## 4.5 Hashing et vérification d'intégrité
 

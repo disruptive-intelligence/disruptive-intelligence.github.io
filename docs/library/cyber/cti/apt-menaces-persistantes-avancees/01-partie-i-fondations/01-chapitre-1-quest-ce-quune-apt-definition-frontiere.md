@@ -17,10 +17,11 @@ Le terme **APT** (Advanced Persistent Threat) désigne un adversaire qui mène d
 
 **Persistent** signifie que l’objectif n’est pas un coup unique. L’adversaire investit dans la persistence — backdoors multiples, accès redondants, mécanismes de réinfection si éjecté. Le **dwell time** est le temps écoulé entre la compromission initiale et la détection.
 
-- **Médiane générale** : 205 jours en 2014, 10 jours en 2023, 11 en 2024, 14 en 2025.[^mtrends]
-- **Pourquoi elle trompe** : les rançongiciels se signalent d’eux-mêmes et tirent la médiane vers le bas. Une intrusion d’espionnage reste bien plus longtemps invisible.
-- **Repère pour l’espionnage** : 393 jours en moyenne pour les intrusions liées à la porte dérobée BRICKSTORM ; plus de 300 jours dans la compagnie d’électricité de Littleton (Massachusetts) occupée par Volt Typhoon ; au moins cinq ans dans certains réseaux américains visés par le même groupe.
-- **Conséquence pratique** : beaucoup d’organisations conservent 90 jours de journaux. L’accès initial est alors hors de portée de l’enquête.
+La **médiane générale** du dwell time est passée de 205 jours en 2014 à 10 jours en 2023, puis 11 en 2024 et 14 en 2025.[^mtrends] Elle trompe pourtant, parce que les rançongiciels se signalent d’eux-mêmes et la tirent vers le bas. Une intrusion d’espionnage reste bien plus longtemps invisible.
+
+Les cas documentés donnent un meilleur ordre de grandeur. Les intrusions liées à la porte dérobée BRICKSTORM ont duré 393 jours en moyenne. Volt Typhoon a occupé plus de 300 jours la compagnie d’électricité de Littleton (Massachusetts), et au moins cinq ans certains autres réseaux américains.
+
+La conséquence est très pratique : beaucoup d’organisations conservent 90 jours de journaux. L’accès initial est alors hors de portée de l’enquête.
 
 **Threat** rappelle qu’on parle d’une menace intentionnelle, dirigée par des humains. Des opérateurs prennent des décisions en temps réel, adaptent leur approche aux contre-mesures de la victime, et ont des objectifs stratégiques définis par un commanditaire — un service de renseignement, un état-major militaire, ou un appareil gouvernemental. Cette dimension humaine distingue l’APT d’un malware automatisé ou d’un ransomware opportuniste.
 
@@ -43,12 +44,13 @@ Les différences structurantes entre les classes de menaces sont résumées dans
 
 Les frontières sont floues, et c’est ce qui rend l’analyse intéressante.
 
-- **APT41** (Chine) mène des opérations d’espionnage au profit du MSS et des opérations criminelles pour le compte personnel de ses membres (inculpations américaines de 2020).
-- **Groupes de rançongiciel russophones** : ils bénéficient d’une tolérance tant qu’ils épargnent la CEI. Certains liens avec les services sont documentés : messages internes de Conti évoquant le FSB (2022), relations d’Evil Corp avec le FSB, le SVR et le GRU décrites par la NCA britannique (2024). Conti (2022) puis BlackBasta (2025) ont disparu ; leurs membres se sont redéployés ailleurs.
-- **Lazarus** (DPRK) vole des cryptomonnaies pour l’État : la méthode est criminelle, la finalité et l’opérateur sont étatiques.
-- **Hacktivistes pro-russes** : le lien n’est plus une simple hypothèse pour deux d’entre eux. En décembre 2025, la justice américaine décrit **Cyber Army of Russia Reborn / Z-Pentest** comme fondé, financé et dirigé par le GRU, et **NoName057(16)** comme le projet d’un organisme créé par le Kremlin (CISM).[^doj-hacktivistes]
-- **Faux hacktivistes iraniens** : Handala, Homeland Justice ou CyberAv3ngers sont des **personas**, c’est-à-dire des façades tenues par le MOIS ou les Gardiens de la révolution (Ch.13).
-- **Étatique et rançongiciel** : des outils d’espionnage chinois ont été vus dans des attaques par rançongiciel (NailaoLocker, RA World) ; Andariel et Moonstone Sleet (DPRK) ont coopéré avec Play et Qilin.
+**APT41** (Chine) mène à la fois des opérations d’espionnage au profit du MSS et des opérations criminelles pour le compte personnel de ses membres, ce que documentent les inculpations américaines de 2020. **Lazarus** (DPRK) brouille la frontière autrement : il vole des cryptomonnaies pour l’État. La méthode est criminelle, la finalité et l’opérateur sont étatiques.
+
+Les **groupes de rançongiciel russophones** bénéficient d’une tolérance tant qu’ils épargnent la CEI. Certains liens avec les services sont documentés : des messages internes de Conti évoquent le FSB (2022), et la NCA britannique a décrit les relations d’Evil Corp avec le FSB, le SVR et le GRU (2024). Conti (2022) puis BlackBasta (2025) ont disparu, mais leurs membres se sont redéployés ailleurs.
+
+Pour les **hacktivistes pro-russes**, le lien n’est plus une simple hypothèse dans deux cas. En décembre 2025, la justice américaine a décrit **Cyber Army of Russia Reborn / Z-Pentest** comme fondé, financé et dirigé par le GRU, et **NoName057(16)** comme le projet d’un organisme créé par le Kremlin (CISM).[^doj-hacktivistes] Côté iranien, Handala, Homeland Justice ou CyberAv3ngers sont des **personas**, c’est-à-dire des façades tenues par le MOIS ou les Gardiens de la révolution (Ch.13).
+
+Les **outils circulent** aussi d’un monde à l’autre. Des outils d’espionnage chinois ont été vus dans des attaques par rançongiciel (NailaoLocker, RA World), tandis qu’Andariel et Moonstone Sleet (DPRK) ont coopéré avec Play et Qilin.
 
 Ces zones grises sont traitées au Ch.15 et analysées au Ch.25. Pour l’analyste opérationnel, la règle est simple : **ne pas confondre méthode et finalité**. Un ransomware qui chiffre un hôpital peut être motivé par le profit, l’influence, ou la déstabilisation — la méthode ne détermine pas l’intention.
 
@@ -84,10 +86,9 @@ Le vocabulaire APT a des nuances que les débutants confondent régulièrement. 
 
 Un **intrusion set** est un ensemble d’activités malveillantes regroupées par TTP, infrastructure et victimologie communes. L’ANSSI parle de **mode opératoire d’attaque (MOA)**. C’est ce que les vendors appellent un « groupe APT » (APT29, Sandworm, etc.), mais c’est un **regroupement analytique**, pas forcément une seule équipe.
 
-- **MOA ≠ organisation** : Turla est un MOA ; le Centre 16 du FSB est l’organisation qui l’opère, et elle en opère d’autres.
-- **Une organisation, plusieurs MOA** : le même Centre 16 est aussi derrière Berserk Bear / Static Tundra.
-- **Un MOA, plusieurs organisations** : Salt Typhoon recouvre l’activité de plusieurs entreprises chinoises au service du MSS et de l’armée.
-- **Outils partagés** : PlugX ou ShadowPad circulent entre de nombreux groupes chinois. Retrouver l’outil ne désigne pas le groupe.
+La différence entre le mode opératoire et l’organisation mérite un exemple. Turla est un MOA ; le Centre 16 du FSB est l’organisation qui l’opère. Or **une organisation peut avoir plusieurs MOA** : le même Centre 16 est aussi derrière Berserk Bear / Static Tundra. L’inverse existe : **un MOA peut recouvrir plusieurs organisations**, comme Salt Typhoon, qui regroupe l’activité de plusieurs entreprises chinoises au service du MSS et de l’armée.
+
+Les **outils partagés** ajoutent une difficulté. PlugX ou ShadowPad circulent entre de nombreux groupes chinois : retrouver l’outil ne désigne pas le groupe.
 
 Un **cluster** est un regroupement préliminaire, pas encore attribué ou pas encore formellement promu au rang de groupe nommé. Mandiant utilise le préfixe **UNC** (Uncategorized) : UNC2452 était le cluster initial avant son identification comme APT29 dans l’affaire SolarWinds. Microsoft utilise **Storm-xxxx** (autrefois **DEV**) pour la même idée. Promouvoir un cluster en groupe nommé exige une convergence suffisante de TTP, d’infrastructure et d’objectifs dans le temps.
 
@@ -146,21 +147,21 @@ Deux implications pour l’analyste. La première : même un expert ne peut pas 
 ## 1.7 Fil rouge — BLACKOUT Épisode 1
 
 > **⚡ BLACKOUT — Épisode 1 : la détection**
-> 
+>
 > **J+42** depuis la compromission initiale (inconnue à ce stade).
-> 
+>
 > Le SOC de l’opérateur énergie européen reçoit une alerte de l’EDR sur un **poste d’ingénierie OT** situé sur un site de supervision en France. L’alerte indique un comportement anormal : `rundll32.exe` exécute une DLL non signée située dans `C:\ProgramData\Supervision\plugins\`, et un beaconing HTTPS régulier (toutes les 27 minutes, avec un jitter de ±3 minutes) vers un domaine hébergé derrière Cloudflare.
-> 
+>
 > Le poste en question est un **double-connecté** : interface 1 sur le réseau IT bureautique (pour les mises à jour, les sessions administrateur), interface 2 sur le réseau de supervision SCADA. C’est un jump host typique — le point le plus sensible de l’architecture, par construction.
-> 
+>
 > L’ingénieur SOC monte l’incident au CERT mandaté (un CERT privé français, qualifié PRIS par l’ANSSI, la qualification des prestataires de réponse aux incidents). Les premières observations du CERT en triage rapide :
-> 
+>
 > - Persistence via DLL sideloading d’une application de supervision légitime (`SupervisionCenter.exe` charge `plugin_common.dll` à chaque démarrage — la DLL est normalement signée, celle-ci ne l’est pas).
 > - Pas de malware custom identifié après un scan initial — le C2 passe par HTTPS vers un domaine d’apparence légitime.
 > - Pas de ransomware, pas d’exfiltration massive visible dans les logs réseau encore disponibles, pas de modification détectée sur les automates eux-mêmes.
-> 
+>
 > **Premier diagnostic du CERT** : « Rien n’oriente à ce stade vers un cybercriminel, un hacktiviste ou un incident opportuniste. Le ciblage d’un poste OT, la persistence discrète, l’absence d’action visible, la patience — tous les signaux évoquent une APT en phase de reconnaissance ou de pré-positionnement. La question est : lequel, et pour quoi faire ? »
-> 
+>
 > Le dossier BLACKOUT commence. Il faudra traverser les six parties suivantes pour le comprendre.
 
 [^mtrends]: Mandiant, [M-Trends 2024](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2024) et [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026).

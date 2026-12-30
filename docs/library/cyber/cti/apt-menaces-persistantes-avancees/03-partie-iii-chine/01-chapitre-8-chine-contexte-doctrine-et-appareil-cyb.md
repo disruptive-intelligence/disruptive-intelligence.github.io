@@ -84,7 +84,7 @@ Plus de 500 fichiers ont été publiés sur GitHub par un contributeur anonyme (
 
 **Victimes documentées** : ciblage de gouvernements asiatiques (Mongolie, Népal, Pakistan, Malaisie, Thaïlande, Vietnam, Cambodge, Laos), d’organisations des droits humains, de médias, de militants Hong Kong, et de la diaspora ouïghoure.
 
-**Impact analytique** : confirmation directe de l’écosystème contractor, des relations client-fournisseur entre entités étatiques chinoises et entreprises privées, et de l’ampleur du ciblage de dissidents et de minorités. L’analyse détaillée du leak a été publiée par SentinelOne, Sekoia, Harfang Lab, et plusieurs chercheurs indépendants. 
+**Impact analytique** : confirmation directe de l’écosystème contractor, des relations client-fournisseur entre entités étatiques chinoises et entreprises privées, et de l’ampleur du ciblage de dissidents et de minorités. L’analyse détaillée du leak a été publiée par SentinelOne, Sekoia, Harfang Lab, et plusieurs chercheurs indépendants.
 
 **Suites** : huit employés d’i-Soon et deux policiers inculpés aux États-Unis (mars 2025) ; la société et ses cofondateurs sanctionnés par l’UE en mars 2026, avec Integrity Technology Group.[^ue-isoon] D’autres fuites ont suivi : VenusTech et un prestataire lié à Salt Typhoon (mai 2025), KnownSec (novembre 2025), avec outils, listes de cibles et contrats.
 
@@ -113,26 +113,26 @@ Les priorités de ciblage chinoises révèlent les priorités stratégiques.
 ## 8.7 Fil rouge — BLACKOUT Épisode 4
 
 > **⚡ BLACKOUT — Épisode 4 : la compatibilité avec le profil chinois**
-> 
+>
 > Le CERT examine si les TTP observées sur BLACKOUT sont compatibles avec les acteurs chinois documentés, notamment Volt Typhoon et clusters similaires.
-> 
+>
 > **Cohérences** :
-> 
+>
 > - **Exploitation d’appliance edge (Ivanti)** : cette chaîne a d’abord été exploitée, avant correctif, par **UNC5221**, un acteur chinois ; de nombreux autres ont suivi après publication. **Cohérence réelle, mais peu discriminante** : la date précise de l’exploitation compte plus que la faille.
 > - **Living off the Land** : Volt Typhoon se caractérise par un LotL dominant. BLACKOUT montre PsExec et Kerberoasting, mais aussi une DLL malveillante chargée par sideloading : une technique répandue chez les groupes chinois d’espionnage, plutôt **atypique pour Volt Typhoon**. **Cohérence moyenne**.
 > - **Pré-positionnement OT sans action** : le comportement décrit pour Volt Typhoon. Mais Berserk Bear a fait de même pendant dix ans. **Cohérence forte, pouvoir de discrimination faible**.
 > - **Patience opérationnelle** : 42 jours sans action visible. C’est court pour un pré-positionnement, et compatible avec presque tous les acteurs.
-> 
+>
 > **Décalages** :
-> 
+>
 > - **Géographie** : Volt Typhoon a été principalement documenté aux US et dans le Pacifique (Guam). Un opérateur énergie européen est une cible inhabituelle pour ce cluster spécifique, même si des cibles européennes ne sont pas exclues et que des clusters chinois similaires peuvent être actifs en Europe.
 > - **Beaconing régulier (27 min ± 3 min)** : Volt Typhoon a plutôt des patterns d’activité très irréguliers (accès ponctuels via les routeurs SOHO compromis). Un beaconing régulier serait plus atypique. Mais d’autres clusters chinois utilisent bien du beaconing classique.
 > - **Contexte géopolitique immédiat** : pas de tension Taïwan aiguë à la date de l’incident, ce qui rend un déclenchement de pré-positionnement chinois à ce moment précis moins « naturel » que le pré-positionnement russe (conflit ukrainien actif).
-> 
+>
 > **Diagnostic CERT** : un **acteur chinois** reste plausible, sans que Volt Typhoon soit le meilleur candidat. Confiance faible.
-> 
+>
 > **Leçon de méthode** : beaucoup d’indices « cohérents » le sont avec toutes les hypothèses. Ils rassurent sans rien trancher. Au Ch.24, seuls compteront les indices qui **distinguent** les hypothèses entre elles.
-> 
+>
 > L’incertitude demeure. Le CERT continue l’investigation — notamment pour identifier des artefacts techniques additionnels qui pourraient trancher entre profil russe et profil chinois.
 
 [^isoon]: SentinelLabs, [la fuite i-Soon](https://www.sentinelone.com/labs/unmasking-i-soon-the-leak-that-revealed-chinas-cyber-operations/), février 2024.

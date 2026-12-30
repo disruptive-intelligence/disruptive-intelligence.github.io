@@ -13,13 +13,11 @@ up:
 
 ## 21.1 Investigation des accès VPN
 
-Les logs VPN sont une source critique pour identifier l'accès initial et le mouvement latéral inter-sites. Les indicateurs à chercher :
+Les logs VPN sont une source critique pour identifier l'accès initial et le mouvement latéral inter-sites. L'indicateur le plus connu est le **voyage impossible** : le même utilisateur à Paris et à Hong Kong à une heure d'intervalle. Il a ses faux positifs (VPN personnel, opérateur mobile, proxy d'entreprise).
 
-- **Voyage impossible** : le même utilisateur à Paris et à Hong Kong à une heure d'intervalle. Faux positifs : VPN personnel, opérateur mobile, proxy d'entreprise.
-- **Hébergeur ou réseau résidentiel** : une connexion venue d'un centre de données n'est pas un salarié en déplacement. À l'inverse, un attaquant sérieux loue une adresse résidentielle dans la bonne ville.
-- **Nom de machine inconnu**, système différent, horaires inhabituels.
-- **Comptes rarement actifs** (le compte `admin_rh_ext` du sous-traitant GestPaie dans le cours IR, le compte `svc-backup` dans MUSIC BOX).
-- **Deux sessions simultanées** pour un seul compte.
+L'**origine de la connexion** apprend souvent davantage. Une connexion venue d'un centre de données n'est pas un salarié en déplacement. À l'inverse, un attaquant sérieux loue une adresse résidentielle dans la bonne ville, et l'adresse seule ne suffit plus à l'écarter.
+
+On regarde alors le reste : un **nom de machine inconnu**, un système différent, des horaires inhabituels, ou **deux sessions simultanées** pour un seul compte. Les **comptes rarement actifs** sont à examiner en premier, comme `admin_rh_ext`, du sous-traitant GestPaie dans le cours IR, ou `svc-backup` dans MUSIC BOX.
 
 > **L'équipement VPN est lui-même un suspect.** Les exploits étaient le premier vecteur initial en 2025 (32 % des cas étudiés par Mandiant), et les équipements en bordure de réseau en sont une cible favorite.[^fo-mtrends-2] Un équipement compromis produit des journaux qui ne valent plus rien. Il a rarement un EDR : exporter la configuration, l'image du système et un dump mémoire si l'éditeur le permet, **avant** la mise à jour qui efface tout, puis utiliser l'outil de vérification d'intégrité de l'éditeur.
 
@@ -53,11 +51,7 @@ Les sources forensic AWS incluent **CloudTrail** (appels API de gestion enregist
 
 L'investigation AWS se concentre sur les questions d'identité : quel utilisateur IAM ou quel rôle a été utilisé ? depuis quelle IP ? les access keys sont-elles les mêmes que celles présentes sur un serveur compromis ? (corrélation on-premise → cloud). L'historique par défaut de CloudTrail couvre 90 jours d'événements de gestion[^cloudtrail-2] — au-delà, ou pour les *data events*, il faut un trail configuré vers S3 ou CloudWatch, mis en place avant l'incident.
 
-**Lire un identifiant de clé AWS :**
-
-- `AKIA…` : clé **permanente** d'un utilisateur IAM. Ne s'éteint que si on la désactive.
-- `ASIA…` : clé **temporaire**, issue d'un rôle ou d'une session. Pour savoir qui l'a obtenue, chercher l'événement `AssumeRole` qui précède.
-- Désactiver la clé permanente **ne coupe pas** les sessions temporaires déjà ouvertes : il faut aussi révoquer les sessions du rôle.
+**L'identifiant de clé donne déjà une information.** Une clé qui commence par `AKIA` est **permanente** et appartient à un utilisateur IAM : elle ne s'éteint que si on la désactive. Une clé qui commence par `ASIA` est **temporaire**, issue d'un rôle ou d'une session. Pour savoir qui l'a obtenue, on cherche l'événement `AssumeRole` qui précède. Attention, désactiver la clé permanente **ne coupe pas** les sessions temporaires déjà ouvertes : il faut aussi révoquer les sessions du rôle.
 
 **Actions de l'attaquant à rechercher en premier** : `GetCallerIdentity` (il vérifie ce qu'il a volé), `CreateAccessKey`, `CreateUser`, `UpdateAssumeRolePolicy`, `StopLogging` et `DeleteTrail`, partage de snapshots vers un autre compte.
 

@@ -2,7 +2,7 @@
 title: Dark Web
 source: Cyber/01 CTI & renseignement/Menace cyber/Dark Web.md
 format: cours
-revue: '2026-12-24'
+revue: '2026-12-30'
 ---
 
 *Architecture • Écosystèmes • OPSEC • Investigation • Renseignement*

@@ -17,9 +17,9 @@ Chaque priorité génère des cyberopérations cohérentes. Le maintien de puiss
 
 Le cadre intégrateur est la **confrontation informationnelle** (*informatsionnoïe protivoborstvo*) : pour la doctrine russe, l’information, les réseaux et la psychologie de l’adversaire forment un seul terrain. Le mot « cyberguerre » y est d’ailleurs rare.
 
-- **« Doctrine Gerasimov »** : expression forgée en 2013-2014 par le chercheur Mark Galeotti à partir d’un article du chef d’état-major russe. Son auteur a regretté publiquement la formule : Gerasimov décrivait ce que, selon lui, l’Occident faisait.
-- **« Guerre hybride »** : terme surtout occidental. Commode pour décrire le mélange de sabotage, de cyber et d’influence, il ne désigne pas une doctrine russe officielle.
-- **Ce qui reste solide** : les textes russes placent les moyens non militaires au même rang que les moyens militaires, avant et pendant un conflit.
+L’expression **« doctrine Gerasimov »**, très répandue, est à manier avec prudence. Elle a été forgée en 2013-2014 par le chercheur Mark Galeotti, à partir d’un article du chef d’état-major russe. Son auteur a regretté publiquement la formule : Gerasimov décrivait ce que, selon lui, l’Occident faisait. **« Guerre hybride »** est de même un terme surtout occidental. Commode pour décrire le mélange de sabotage, de cyber et d’influence, il ne désigne pas une doctrine russe officielle.
+
+Ce qui reste solide est le fond : les textes russes placent les moyens non militaires au même rang que les moyens militaires, avant et pendant un conflit.
 
 La conséquence opérationnelle majeure : **pas de séparation nette entre espionnage et action**. Un même service (le GRU notamment) mène simultanément de la collecte de renseignement, de la destruction, et de l’influence. Le renseignement collecté est utilisé pour des opérations d’influence (hack-and-leak — DNC 2016), pour du sabotage ciblé, ou pour préparer des opérations conventionnelles. Cette intégration est le trait le plus distinctif de la doctrine russe, comparée à la doctrine américaine où renseignement (NSA), militaire offensif (USCYBERCOM) et law enforcement (FBI) sont plus nettement séparés.
 
@@ -59,25 +59,25 @@ Deux centres du FSB conduisent des cyberopérations publiquement attribuées. Ch
 
 *Qui est rattaché à qui, selon le gouvernement britannique : FSB, SVR (APT29) et GRU (APT28, Sandworm). Le schéma ne montre que le Centre 16 du FSB. Image : ministère britannique des Affaires étrangères, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Russian_Intelligence_Services_Cyber_Structure.jpg), [Open Government Licence](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/).*
 
-**Centre 16** (unité militaire 71330) est le centre de renseignement technique du FSB : interception radio et opérations cyber. Il opère au moins deux modes opératoires très différents :
+**Centre 16** (unité militaire 71330) est le centre de renseignement technique du FSB, qui combine interception radio et opérations cyber. Il opère au moins deux modes opératoires très différents.
 
-- **Turla** / **Secret Blizzard** / **Venomous Bear** : espionnage diplomatique et gouvernemental. Actif depuis au moins 2004 selon l’ANSSI, avec des parentés techniques qui remontent à la fin des années 1990 (Moonlight Maze). Son outil emblématique, **Snake** (ou **Uroburos**), est un implant noyau présent sur Windows, Linux et macOS.[^snake]
-- **Berserk Bear** / **Static Tundra** / **Ghost Blizzard** (l’ancien Dragonfly / Energetic Bear) : énergie et équipements réseau. Quatre agents russes ont été inculpés en mars 2022, dont trois officiers de ce centre pour ces campagnes.[^doj-fsb16]
+Le premier est **Turla** / **Secret Blizzard** / **Venomous Bear**, tourné vers l’espionnage diplomatique et gouvernemental. C’est l’un des plus anciens groupes encore opérationnels : actif depuis au moins 2004 selon l’ANSSI, il a des parentés techniques qui remontent à la fin des années 1990 (Moonlight Maze). Son outil emblématique, **Snake** (ou **Uroburos**), est un implant noyau présent sur Windows, Linux et macOS.[^snake]
+
+Le second est **Berserk Bear** / **Static Tundra** / **Ghost Blizzard** (l’ancien Dragonfly / Energetic Bear), qui vise l’énergie et les équipements réseau. Quatre agents russes ont été inculpés en mars 2022, dont trois officiers de ce centre pour ces campagnes.[^doj-fsb16]
 
 **Ce que la France a révélé en juillet 2026.** Le C4 (ANSSI, COMCYBER, DGA, DGSE, DGSI) a publié un rapport sur Turla, le jour d’une attribution officielle par la France et l’UE.[^c4-turla][^fr-fsb16]
 
-- Le Centre 16 s’appuie sur **onze centres d’interception** répartis en Russie. L’orientation de leurs antennes suggère un partage géographique des cibles.
-- L’**unité 61240**, près de Saint-Pétersbourg, est chargée de la France, à la fois en interception et en cyber.
-- Elle entretient des liens avec des entreprises russes, dont AO AST et NPP Gamma.
+Ce rapport décrit une organisation très matérielle. Le Centre 16 s’appuie sur **onze centres d’interception** répartis en Russie, et l’orientation de leurs antennes suggère un partage géographique des cibles. L’**unité 61240**, près de Saint-Pétersbourg, est chargée de la France, à la fois en interception et en cyber. Elle entretient des liens avec des entreprises russes, dont AO AST et NPP Gamma.
 
 Turla est également connu pour deux signatures opérationnelles remarquables. Premièrement, l’utilisation de **communications C2 par satellite** — détournement de liaisons satellite de FAI commerciaux pour masquer l’origine réelle du C2 (documenté par Kaspersky en 2015). Deuxièmement, le **détournement d’infrastructure d’autres groupes** — Turla a été observé en train d’utiliser l’infrastructure de groupes iraniens (OilRig) pour mener ses propres opérations, technique appelée « piggybacking » qui complique beaucoup l’attribution.
 
 **Snake a été démantelé par le FBI en mai 2023** dans le cadre de l’**opération Medusa**. Le FBI a développé un outil qui, exploitant des fonctionnalités du malware lui-même, a pu envoyer des commandes aux implants Snake sur les machines infectées pour les rendre inopérants — sans interagir avec les systèmes eux-mêmes au-delà de la neutralisation du malware. Opération remarquable par sa technicité et par sa portée (machines infectées dans plus de 50 pays). Turla a continué ses opérations avec d’autres outils post-Snake.
 
-**Centre 18** (Centre de sécurité de l’information, unité 64829) opère deux ensembles sans rapport technique entre eux :
+**Centre 18** (Centre de sécurité de l’information, unité 64829) opère lui aussi deux ensembles, sans rapport technique entre eux.
 
-- **Gamaredon** / **Primitive Bear** / **Aqua Blizzard** : ciblage massif de l’Ukraine depuis 2013-2014, attribué par le SBU à des officiers du FSB installés en Crimée. Tradecraft peu soigné, volume énorme, réinfection rapide, Telegram et tunnels Cloudflare pour le C2. Gamaredon est le marteau là où Turla est le scalpel.
-- **Star Blizzard** / **COLDRIVER** / **Callisto** : vol de comptes de personnalités (parlementaires, chercheurs, journalistes, anciens du renseignement), parfois suivi de fuites orchestrées. Deux membres ont été inculpés en décembre 2023, dont un officier du Centre 18.[^star-doj]
+**Gamaredon** / **Primitive Bear** / **Aqua Blizzard** cible massivement l’Ukraine depuis 2013-2014. Le SBU l’attribue à des officiers du FSB installés en Crimée. Son tradecraft est peu soigné, mais son volume énorme : phishing de masse, réinfection rapide après éradication, Telegram et tunnels Cloudflare pour le C2. C’est un bruit de fond continu plus qu’un opérateur furtif. Gamaredon est le marteau là où Turla est le scalpel.
+
+**Star Blizzard** / **COLDRIVER** / **Callisto** vole les comptes de personnalités (parlementaires, chercheurs, journalistes, anciens du renseignement), avec parfois des fuites orchestrées ensuite. Deux membres ont été inculpés en décembre 2023, dont un officier du Centre 18.[^star-doj]
 
 **Les cloisons bougent.** En 2025, ESET a vu des outils de Gamaredon relancer puis installer Kazuar, l’implant de Turla, sur des machines ukrainiennes : premier indice technique d’une coopération entre les deux centres.[^gamaredon-turla]
 
@@ -140,11 +140,11 @@ La réponse occidentale a aussi changé d’échelle : en juillet 2026, l’UE e
 ## 5.8 Fil rouge — BLACKOUT Épisode 3
 
 > **⚡ BLACKOUT — Épisode 3 : le profil observé est-il compatible avec un service russe ?**
-> 
+>
 > Le CERT, après la phase de triage initial, confronte les TTP observées aux deux profils russes qui visent l’énergie : Sandworm (GRU) et Berserk Bear / Static Tundra (Centre 16 du FSB).
-> 
+>
 > **TTP observées sur BLACKOUT** :
-> 
+>
 > 1. Accès initial via exploitation d’appliance Ivanti (CVE-2023-46805 puis CVE-2024-21887).
 > 1. Persistence via DLL sideloading dans une application de supervision.
 > 1. Mouvement latéral via PsExec et Kerberoasting (credentials de compte de service avec SPN faible).
@@ -152,9 +152,9 @@ La réponse occidentale a aussi changé d’échelle : en juillet 2026, l’UE e
 > 1. C2 par beaconing HTTPS avec jitter (27 min ± 3 min).
 > 1. Pas de malware custom identifié à ce stade.
 > 1. Aucune action destructive ou exfiltration visible.
-> 
+>
 > **Profil Sandworm typique** (campagnes documentées 2015-2026) :
-> 
+>
 > - Accès initial : mix supply chain, exploitation edge, phishing ciblé — l’exploitation Ivanti est plausible.
 > - Persistence : services Windows, tâches planifiées, parfois DLL sideloading — compatible.
 > - Mouvement latéral : PsExec, WMI, Mimikatz, Kerberoasting — compatible.
@@ -162,20 +162,20 @@ La réponse occidentale a aussi changé d’échelle : en juillet 2026, l’UE e
 > - C2 : HTTPS avec beaconing — compatible, mais les patterns spécifiques de Sandworm (jitter, intervalles) varient selon les campagnes.
 > - Malware custom : **Sandworm utilise typiquement du malware custom** (Industroyer, CaddyWiper, HermeticWiper, wipers, backdoors). L’absence de malware custom est un **léger décalage** avec le profil Sandworm classique.
 > - Action destructive : signature Sandworm, mais absent ici (ce qui serait compatible avec une phase de pré-positionnement préalable à l’activation).
-> 
+>
 > **Profil Berserk Bear / Static Tundra** (Centre 16 du FSB) :
-> 
+>
 > - Accès par équipements réseau et pare-feu (Cisco Smart Install, FortiGate), vol de configurations — **cohérent avec une porte d’entrée edge**.
 > - Accès conservés des années dans l’énergie sans action — **très cohérent avec le silence observé**.
 > - Peu de code propre, outils publics, comptes valides — **cohérent**.
 > - Passage au sabotage en Pologne fin 2025 : l’absence d’effet aujourd’hui ne garantit rien pour demain.
-> 
+>
 > **Cohérences fortes** : ciblage énergie, pivot OT, patience opérationnelle, contexte géopolitique (conflit ukrainien en cours, tensions énergétiques).
-> 
+>
 > **Décalages notables** : pas de malware custom Sandworm identifié, exploitation Ivanti surtout documentée chez des acteurs chinois, C2 relativement standard.
-> 
+>
 > **Diagnostic intermédiaire CERT** : l’hypothèse russe est **plausible**, et elle recouvre **deux services** aux intentions différentes. L’erreur serait d’écrire « Sandworm » par réflexe dès qu’un incident touche l’énergie. Il faut tester les autres hypothèses, notamment chinoises (Volt Typhoon).
-> 
+>
 > Le CERT passe à l’examen du profil chinois (Partie III).
 
 [^midnight]: Microsoft, [attaque de Midnight Blizzard contre Microsoft](https://www.microsoft.com/en-us/msrc/blog/2024/01/microsoft-actions-following-attack-by-nation-state-actor-midnight-blizzard), 19 janvier 2024.

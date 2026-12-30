@@ -99,6 +99,7 @@ Un signal isolé peut sembler anodin. Mais une répétition de signaux permet de
 - déplacements réguliers.
 
 L’AdTech ne produit donc pas seulement de la publicité ciblée. Elle produit des profils.
+
 ## 23.5 Cycle de vie d’une impression et bidstream data
 
 Voici ce qui se passe à chaque chargement de page financée par la publicité :
@@ -368,17 +369,13 @@ Annoncée en 2019, la **Privacy Sandbox** de Google se présentait comme la rép
 
 **La trajectoire 2024-2025 est celle d’un abandon partiel de l’ambition initiale** :
 
-- **Juillet 2024** : Google annonce que Chrome **ne déprécie plus les cookies tiers par défaut**. La proposition est de basculer vers un choix utilisateur, sans précision sur la forme exacte.
-- **Avril 2025** : Google confirme officiellement le maintien de cette approche « choix utilisateur ». Aucune dépréciation des cookies tiers n’est planifiée. Les API Privacy Sandbox restent disponibles en coexistence.
-- **Octobre 2025** : Google annonce le **retrait progressif de plusieurs API Privacy Sandbox** — notamment Topics, Protected Audience et Attribution Reporting — pour faible adoption industrielle. D’autres briques de la Sandbox (notamment **CHIPS** pour les cookies partitionnés et **FedCM** pour la fédération d’identité) restent maintenues. La transition annoncée en 2019 comme une refondation de la publicité web se solde donc en abandon partiel de son ambition initiale, plutôt qu’en démantèlement complet.
+En **juillet 2024**, Google annonce que Chrome **ne déprécie plus les cookies tiers par défaut**. La proposition est de basculer vers un choix utilisateur, sans précision sur la forme exacte. En **avril 2025**, l’entreprise confirme cette approche : aucune dépréciation n’est planifiée, et les API Privacy Sandbox restent disponibles en coexistence.
+
+En **octobre 2025**, elle annonce le **retrait progressif de plusieurs API**, notamment Topics, Protected Audience et Attribution Reporting, pour faible adoption industrielle. D’autres briques restent maintenues, en particulier **CHIPS** pour les cookies partitionnés et **FedCM** pour la fédération d’identité. La transition annoncée en 2019 comme une refondation de la publicité web se solde donc par un abandon partiel de son ambition initiale, plutôt que par un démantèlement complet.
 
 Cette trajectoire est instructive en soi. Elle montre que **les standards de privacy poussés par les acteurs dominants restent dépendants de leurs intérêts commerciaux**. L’industrie publicitaire a refusé d’adopter massivement Privacy Sandbox, jugée trop limitante ; les autorités antitrust (notamment la CMA britannique) ont par ailleurs maintenu une pression critique sur le risque de renforcement du monopole Google. Résultat net : les cookies tiers persistent sur Chrome (environ deux tiers des usages mondiaux), l’identity resolution par hashed email progresse (cf. 23.7), et le fingerprinting reste un vecteur structurel.
 
-**Critiques permanentes de la Privacy Sandbox** :
-
-- **EFF, Brave, Mozilla** : Topics API peut servir de signal supplémentaire dans le fingerprint, et la catégorisation n’est pas anonyme à l’usage. Brave et Mozilla n’ont jamais implémenté Topics côté navigateur.
-- **CMA (Competition and Markets Authority, UK)** : enquête ouverte en 2021 sur le risque que Privacy Sandbox renforce la position dominante de Google ; les engagements de Google ont été levés en octobre 2025, une fois le projet abandonné.
-- **Apple** : a refusé d’adopter ces standards, préférant son propre modèle (ITP, ATT, Private Relay).
+**Les critiques** n’ont jamais cessé, et venaient de plusieurs bords. Pour l’**EFF, Brave et Mozilla**, Topics API pouvait servir de signal supplémentaire dans le fingerprint, et la catégorisation n’était pas anonyme à l’usage. Brave et Mozilla ne l’ont jamais implémentée. La **CMA** (*Competition and Markets Authority*, Royaume-Uni) a ouvert en 2021 une enquête sur le risque de renforcer la position dominante de Google ; les engagements de Google ont été levés en octobre 2025, une fois le projet abandonné. **Apple** a refusé d’adopter ces standards, préférant son propre modèle (ITP, ATT, Private Relay).
 
 **Pour l’utilisateur** : les API Privacy Sandbox encore actives peuvent être désactivées dans les paramètres Chrome (Paramètres → Confidentialité et sécurité → Confidentialité des publicités). Sur Brave, désactivées par défaut. Sur Firefox et Safari, non implémentées.
 
@@ -561,32 +558,15 @@ Aucune mesure isolée ne neutralise l’AdTech. La défense réaliste opère par
 - Désinstaller les apps gratuites « pourries de SDK » : météo, lampe torche, jeux gratuits, applications de prière, applications de rencontre — toutes catégories sur-représentées dans les fuites Gravy Analytics et autres.
 - Limiter strictement la géolocalisation en arrière-plan.
 
-**Couche réseau** :
+**Couche réseau.** Un DNS chiffré avec filtre publicitaire coupe une bonne partie du pistage avant même qu’il n’atteigne l’appareil : **NextDNS** (configurable), **AdGuard DNS**, ou **AdGuard Home** / **Pi-hole** auto-hébergé (19.10). Un VPN ponctuel masque l’adresse IP sur les sessions sensibles, mais il ne bloque ni le tracking applicatif ni le fingerprinting.
 
-- DNS chiffré avec filtre adtech : **NextDNS** (configurable), **AdGuard DNS**, ou **AdGuard Home** / **Pi-hole** auto-hébergé (19.10).
-- VPN ponctuel pour masquer l’IP sur sessions sensibles (mais le VPN ne bloque pas le tracking applicatif ni le fingerprinting).
+**Couche compartimentation.** On sépare les profils de navigateur par usage et, au Niveau 2-3, les comptes Apple ou Google entre identités. Les services gratuits financés par la publicité reçoivent une adresse distincte, de préférence un alias (SimpleLogin, Addy.io).
 
-**Couche compartimentation** :
+**Couche physique / lieux sensibles.** La règle de départ est qu’un téléphone n’a pas besoin d’être compromis pour trahir une présence, une routine ou un lieu sensible. Les profils exposés n’emportent donc pas leur téléphone personnel dans les lieux sensibles lorsque ce n’est pas strictement nécessaire. Ils le laissent de préférence allumé à son endroit habituel : un téléphone qui disparaît du réseau à l’heure du rendez-vous est un signal.
 
-- Profils navigateur séparés par usage.
-- Comptes Apple/Google séparés entre identités si Niveau 2-3.
-- Email distinct pour les services gratuits financés par la publicité — usage d’alias (SimpleLogin, Addy.io).
+Au Niveau 3, on utilise un téléphone dédié, sans compte personnel, sans applications publicitaires, sans MAID actif ni géolocalisation en arrière-plan non indispensable. Les organisations institutionnelles, militaires, industrielles ou journalistiques, elles, définissent explicitement quels appareils sont autorisés dans quels lieux. Elles s’appuient sur un MDM/EMM et une liste blanche applicative, et interdisent les applications gratuites financées par la publicité sur les appareils opérationnels. Voir aussi le Capstone 1 (compartimentation), Ch 15 (mobile), Ch 22 (Wi-Fi, Bluetooth, cellulaire) et Ch 38 (architectures par profil).
 
-**Couche physique / lieux sensibles** :
-
-- Pour les profils exposés : ne pas emporter le téléphone personnel dans les lieux sensibles lorsque ce n’est pas strictement nécessaire.
-- Pour les environnements institutionnels, militaires, industriels ou journalistiques sensibles : définir explicitement quels appareils sont autorisés dans quels lieux.
-- Pour le Niveau 3 : téléphone dédié ou burner sans compte personnel, sans applications publicitaires, sans MAID actif, sans géolocalisation en arrière-plan non indispensable.
-- Téléphone principal laissé hors zone sensible, de préférence allumé à son endroit habituel : un téléphone qui disparaît du réseau à l’heure du rendez-vous est un signal.
-- Pour les organisations : MDM/EMM, liste blanche applicative, interdiction des applications gratuites financées par la publicité sur les appareils opérationnels.
-- Règle OPSEC : un téléphone n’a pas besoin d’être compromis pour trahir une présence, une routine ou un lieu sensible.
-- Cf. Capstone 1 (compartimentation), Ch 15 (mobile), Ch 22 (Wi-Fi, Bluetooth, cellulaire) et Ch 38 (architectures par profil).
-
-**Couche carte de fidélité / retail** :
-
-- Pas de carte de fidélité au nom civil pour les achats à isoler.
-- Cash pour les achats sensibles (Ch 32).
-- Si carte indispensable, pseudonyme et adresse de domiciliation alternative (cf. Ch 7).
+**Couche carte de fidélité / retail.** Pour les achats à isoler, pas de carte de fidélité au nom civil, et du liquide pour les achats sensibles (Ch 32). Si une carte est indispensable, on utilise un pseudonyme et une adresse de domiciliation alternative (cf. Ch 7).
 
 ## 23.20 Contre-mesures réalistes
 

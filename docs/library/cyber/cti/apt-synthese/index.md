@@ -2,7 +2,7 @@
 title: APT — synthèse
 source: Cyber/01 CTI & renseignement/Menace cyber/APT — synthèse.md
 format: synthese
-revue: '2026-12-23'
+revue: '2026-12-30'
 ---
 
 *Advanced Persistent Threats — Acteurs étatiques, campagnes et géopolitique cyber. À jour au 23 décembre 2026. Les sources sont dans le cours complet.*

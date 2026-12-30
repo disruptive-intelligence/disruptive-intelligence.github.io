@@ -13,7 +13,7 @@ up:
 
 | Texte | Qui est concerné | Exigence MCS principale | Preuve attendue | Statut au 24/12/2026 |
 |---|---|---|---|---|
-| **NIS2** (directive UE) | Entités essentielles et importantes, par secteur et taille | Gestion des risques, dont vulnérabilités et correctifs | Politique, inventaire, mesure, incidents | Loi Résilience **définitivement adoptée le 15/12/2026** ; promulgation et décrets à venir |
+| **NIS2** (directive UE) | Entités essentielles et importantes, par secteur et taille | Gestion des risques, dont vulnérabilités et correctifs | Politique, inventaire, mesure, incidents | Loi Résilience **promulguée le 23/12/2026** ; décrets à venir |
 | **Règlement d'exécution (UE) 2024/2690** (NIS2) | Fournisseurs de cloud, centres de données, services managés, DNS, places de marché… | **Point 6.6** : correctifs appliqués dans un délai raisonnable, testés, de source fiable ; exceptions documentées | Procédure écrite, preuves de test, registre des exceptions | **En vigueur**, directement applicable |
 | **ReCyF** (ANSSI) | Entités visées par la transposition | Une vingtaine d'objectifs, avec moyens acceptables de conformité et proportionnalité | Analyse d'écart, preuve par objectif | **Version de travail** v2.5 du 17/03/2026 — non obligatoire |
 | **Cyber Resilience Act** — règlement (UE) 2024/2847 | **Fabricants** de produits à éléments numériques (voir aussi importateurs, distributeurs, art. 19-20) | **Art. 13** : gestion des vulnérabilités, période de support, inventaire des composants · **Art. 14** : signalement · **Art. 16** : plateforme unique · **Art. 69** : régime transitoire | Documentation technique, avis publiés, notifications via la plateforme | En vigueur (10/12/2024) · chapitre relatif aux organismes d'évaluation depuis le 11/06/2026 · **art. 14 applicable depuis le 11/09/2026** · application générale au 11/12/2027 [S-04] [S-05] [S-06] |
@@ -26,7 +26,7 @@ up:
 | **RGPD art. 32** | Tout responsable de traitement | Mesures appropriées à l'état de l'art | Traçabilité des décisions et des écarts | En vigueur |
 | **BOD 26-04 (CISA)** | **Agences civiles fédérales américaines uniquement** | Priorisation par le risque, délais différenciés | — | Publiée le 10/06/2026, délais applicables depuis décembre 2026. **Modèle méthodologique, aucune obligation en Europe** |
 
-**Ce qui reste incertain au 24/12/2026** : la date de promulgation de la loi Résilience et le calendrier de ses décrets · la version définitive du ReCyF et l'éventuelle évolution de ses objectifs.
+**Ce qui reste incertain au 30/12/2026** : le calendrier des décrets de la loi Résilience · la version définitive du ReCyF et l'éventuelle évolution de ses objectifs.
 
 ---
 

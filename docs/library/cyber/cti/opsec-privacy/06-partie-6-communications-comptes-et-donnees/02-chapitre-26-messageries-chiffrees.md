@@ -187,10 +187,9 @@ La proposition de règlement « Chat Control » (CSAR — Child Sexual Abuse Reg
 
 **Position des cryptographes** : l’analyse côté client (*client-side scanning*) laisse le chiffrement en place mais le vide de son sens. L’appareil lit le message avant l’envoi, selon une liste que quelqu’un d’autre contrôle et peut étendre. Signal a indiqué qu’il se retirerait de l’UE plutôt que d’introduire un tel scanning. ProtonMail, Threema et la plupart des fournisseurs E2EE européens ont des positions similaires.
 
-**État fin décembre 2026.** Deux textes à ne pas confondre :
+**État fin décembre 2026.** Deux textes circulent sous le même nom, et il ne faut pas les confondre. **La dérogation temporaire** autorise les fournisseurs à détecter *volontairement* ces contenus. Elle a expiré le 3 avril 2026, après un vote négatif du Parlement le 26 mars. Le règlement (UE) 2026/1881 l’a rétablie le 31 juillet 2026, jusqu’au 3 avril 2028. Il **exclut les communications chiffrées de bout en bout**[^chatctl].
 
-- **La dérogation temporaire** autorise les fournisseurs à détecter *volontairement* ces contenus. Elle a expiré le 3 avril 2026, après un vote négatif du Parlement le 26 mars. Le règlement (UE) 2026/1881 l’a rétablie le 31 juillet 2026, jusqu’au 3 avril 2028. Il **exclut les communications chiffrées de bout en bout**[^chatctl].
-- **Le règlement permanent**, le vrai « Chat Control » : le Conseil a arrêté sa position en novembre 2025, sans analyse obligatoire mais avec une détection « volontaire » pérenne et des obligations de réduction des risques. Les négociations avec le Parlement ont de nouveau échoué le 8 décembre 2026. Rien n’est adopté.
+**Le règlement permanent** est le vrai « Chat Control ». Le Conseil a arrêté sa position en novembre 2025, sans analyse obligatoire, mais avec une détection « volontaire » pérenne et des obligations de réduction des risques. Les négociations avec le Parlement ont de nouveau échoué le 8 décembre 2026. Rien n’est adopté.
 
 **Implication pratique pour le lecteur** :
 
@@ -203,11 +202,9 @@ La proposition de règlement « Chat Control » (CSAR — Child Sexual Abuse Reg
 
 Léa reçoit, via une rédaction tierce, un signal que Karim B. veut entrer en contact. Premier échange par une adresse Proton que Karim a créée depuis Tails. Léa propose SimpleX : ni l’un ni l’autre ne révèle de numéro.
 
-1. Karim installe SimpleX sur un téléphone d’occasion payé en espèces, jamais allumé chez lui ni au travail.
-1. Léa envoie un lien d’invitation **à usage unique** par l’adresse Proton.
-1. La connexion s’établit. Ils comparent le **code de sécurité** SimpleX à voix haute, pendant un appel.
-1. Ils activent les messages éphémères de 24 heures et coupent le contenu des notifications des deux côtés.
-1. Léa note qu’elle a vérifié le **canal**. Qui est vraiment Karim, elle l’établira par les documents et par recoupement.
+Karim installe SimpleX sur un téléphone d’occasion payé en espèces, jamais allumé chez lui ni au travail. Léa lui envoie un lien d’invitation **à usage unique** par l’adresse Proton, et la connexion s’établit. Ils s’appellent alors pour comparer à voix haute le **code de sécurité** SimpleX, puis activent les messages éphémères de 24 heures et coupent le contenu des notifications des deux côtés.
+
+Léa note une dernière chose dans son carnet : elle a vérifié le **canal**. Qui est vraiment Karim, elle l’établira par les documents et par recoupement.
 
 [^sigphish]: BleepingComputer, [FBI: Russian hackers now target Signal backup recovery keys](https://www.bleepingcomputer.com/news/security/fbi-russian-hackers-now-target-signal-backup-recovery-keys/), juin 2026 ; ComplexDiscovery, [Finland’s Signal warnings](https://complexdiscovery.com/finlands-signal-warnings-put-recovery-keys-backups-and-linked-devices-in-scope/), décembre 2026.
 [^sigbackup]: Signal, [Introducing secure backups](https://signal.org/blog/introducing-secure-backups/) ; [Automatic key verification](https://signal.org/blog/automatic-key-verification/), août 2026.

@@ -46,7 +46,7 @@ Les **logs Apache/Nginx** (`/var/log/apache2/access.log`, `/var/log/nginx/access
 
 Les **conteneurs Docker** posent des défis spécifiques : l'éphémérité des conteneurs (un conteneur détruit emporte ses données), la superposition des layers (le filesystem du conteneur est une superposition de couches en lecture seule + une couche en lecture/écriture), et l'absence de logs centralisés par défaut. L'investigation de conteneurs passe par l'examen des layers (`docker history`, `docker inspect`), des modifications par rapport à l'image (`docker diff`), des logs (`docker logs`), et des volumes montés. Un conteneur **arrêté** garde sa couche en écriture ; un conteneur **supprimé** la perd. Sans logs externalisés vers un SIEM ou un système de log centralisé, le forensic de conteneurs est souvent impossible.
 
-**Dans Kubernetes**, l'orchestrateur est le premier ennemi de la preuve : il remplace un pod défaillant sans rien demander.
+**Dans Kubernetes**, l'orchestrateur est le premier ennemi de la preuve : il remplace un pod défaillant sans rien demander. L'ordre des gestes en découle :
 
 1. **Empêcher la disparition** : retirer le pod du service en changeant ses étiquettes, bloquer son trafic par une règle réseau, empêcher tout nouveau déploiement sur le nœud.
 2. **Capturer** : l'API de checkpoint du kubelet écrit sur le nœud l'état d'un conteneur, mémoire comprise, sans l'arrêter. Elle est active par défaut depuis la version 1.30.[^fo-kubelet] L'archive contient les secrets présents en mémoire : la protéger comme un dump.

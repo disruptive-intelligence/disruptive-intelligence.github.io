@@ -33,10 +33,9 @@ PowerShell est l'outil natif pour la collecte et l'analyse sur Windows. `Get-Win
 
 **Comme outil.** Un assistant est utile pour écrire un analyseur, traduire une requête, expliquer un script obfusqué ou résumer un long journal. Il est dangereux dès qu'il **conclut** : il peut inventer un horodatage ou un événement parfaitement plausible.
 
-- Ne jamais envoyer de pièces dans un service public. Modèle local ou offre contractuelle, avec accord écrit.
-- Tout fait cité dans le rapport est vérifié dans la donnée d'origine, par une personne.
-- Noter l'usage : modèle, version, question, réponse. Un résultat qu'on ne peut pas reproduire se défend mal.
-- **Les journaux sont écrits par l'attaquant.** Un user-agent ou un nom de fichier peut contenir une consigne destinée à l'IA de l'analyste. Le texte analysé est une donnée, pas un ordre.
+Quelques règles permettent d'en tirer parti sans fragiliser l'enquête. Aucune pièce ne part dans un service public : on utilise un modèle local ou une offre contractuelle, avec accord écrit. Tout fait cité dans le rapport est vérifié dans la donnée d'origine, par une personne. L'usage est noté (modèle, version, question, réponse), car un résultat qu'on ne peut pas reproduire se défend mal.
+
+Le dernier risque est moins intuitif : **les journaux sont écrits par l'attaquant**. Un user-agent ou un nom de fichier peut contenir une consigne destinée à l'IA de l'analyste. Le texte analysé est une donnée, pas un ordre.
 
 Aux États-Unis, un projet de règle (FRE 707) voulait soumettre les preuves produites par une machine aux mêmes exigences qu'un expert humain. Il n'a pas été adopté.[^fo-fre707] La question sera posée partout : « qui a fait cette analyse, et comment la vérifier ? »
 

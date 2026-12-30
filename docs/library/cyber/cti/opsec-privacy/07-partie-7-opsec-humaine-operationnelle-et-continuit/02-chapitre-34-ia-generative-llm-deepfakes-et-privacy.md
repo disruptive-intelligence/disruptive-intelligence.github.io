@@ -196,10 +196,9 @@ Ce cours postule un usage IA éthique : compréhension, rédaction, analyse, for
 
 Au neuvième mois de l’enquête, Léa reçoit un appel vidéo Signal d’un **nouveau numéro**. Le visage et la voix sont ceux de Karim, ton paniqué : « Léa, j’ai besoin que tu rendes les documents, ils savent, c’est dangereux pour ma famille. »
 
-1. Deux anomalies avant même le contenu : Karim n’a jamais utilisé Signal avec elle, et il réclame une action urgente.
-1. Elle pose la question convenue entre eux au début de l’enquête. Silence, puis l’appel est coupé.
-1. Elle écrit à Karim sur leur canal SimpleX, déjà vérifié : il n’a pas appelé.
-1. La conclusion la plus grave n’est pas le deepfake : **quelqu’un sait que Karim est sa source, et connaît le numéro de Léa.** Elle prévient l’avocate et la rédaction, suspend les échanges, puis cherche d’où vient la fuite.
+Léa ressent le malaise avant même le contenu. Karim n’a jamais utilisé Signal avec elle, et il réclame une action urgente : deux anomalies d’un coup. Elle pose la question convenue entre eux au début de l’enquête. Silence, puis l’appel est coupé. Elle écrit aussitôt à Karim sur leur canal SimpleX, déjà vérifié. Il répond : il n’a pas appelé.
+
+La conclusion la plus grave n’est pas le deepfake. **Quelqu’un sait que Karim est sa source, et connaît le numéro de Léa.** Elle prévient l’avocate et la rédaction, suspend les échanges, puis cherche d’où vient la fuite.
 
 [^oaiord]: OpenAI, [How we’re responding to The New York Times' data demands](https://openai.com/index/response-to-nyt-data-demands/).
 [^anthropic]: Anthropic, [How long do you store my data?](https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data), juillet 2026.

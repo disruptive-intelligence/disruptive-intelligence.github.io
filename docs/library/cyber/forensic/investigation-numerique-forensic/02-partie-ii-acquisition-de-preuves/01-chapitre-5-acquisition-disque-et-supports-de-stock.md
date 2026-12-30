@@ -21,7 +21,6 @@ La **vérification d'intégrité par double hash** (MD5 + SHA-256) est obligatoi
 
 *Un bloqueur en écriture portable, entre le disque et la station d’analyse. Il laisse passer les lectures et refuse toute écriture. Image : ErrantX, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Portable_forensic_tableau.JPG), domaine public.*
 
-
 ## 5.2 Acquisition physique vs logique
 
 L'**acquisition physique** copie l'intégralité du support au niveau des secteurs — c'est la méthode privilégiée car elle capture tout, y compris les données supprimées et les zones cachées. Commande type sous Linux avec dc3dd :
@@ -61,13 +60,11 @@ Le **wear leveling** distribue les écritures sur toutes les cellules NAND pour 
 
 **Ce que voit l'analyste après un TRIM.** La plupart des SSD actuels renvoient des **zéros** pour un secteur libéré, même si les cellules contiennent encore la donnée pendant un moment. Le pont en écriture n'y change rien : la lecture normale ne donne plus accès au contenu.[^fo-trim]
 
-**En pratique :**
+**En pratique**, l'acquisition doit être faite le plus vite possible, car le nettoyage interne continue dès que le disque est sous tension. Il ne faut jamais promettre de récupérer un fichier supprimé sur un SSD : c'est souvent impossible.
 
-- Acquérir vite : le nettoyage interne continue dès que le disque est sous tension.
-- Ne jamais promettre de récupérer un fichier supprimé sur un SSD.
-- Chercher la donnée **ailleurs** : copies de volume (VSS), sauvegardes, corbeille, cloud, fichiers temporaires, mémoire vive.
-- Chercher la **trace** plutôt que le contenu : $MFT, $UsnJrnl et journaux prouvent que le fichier a existé.
-- Deux acquisitions successives d'un même SSD peuvent donner deux empreintes différentes. L'expliquer dans le procès-verbal évite une contestation.
+La donnée peut toutefois exister **ailleurs** : copies de volume (VSS), sauvegardes, corbeille, cloud, fichiers temporaires, mémoire vive. Et si le contenu est perdu, la **trace** reste souvent, puisque $MFT, $UsnJrnl et journaux prouvent que le fichier a existé.
+
+Un dernier point surprend devant un tribunal. Deux acquisitions successives d'un même SSD peuvent donner deux empreintes différentes, à cause de ce nettoyage. L'expliquer dans le procès-verbal évite une contestation.
 
 ## 5.5 Stockage chiffré
 
@@ -79,11 +76,9 @@ La **recovery key** BitLocker est souvent stockée dans Active Directory ou Entr
 
 Le **TPM** (Trusted Platform Module) protège la clé BitLocker sur les machines modernes, mais il la libère automatiquement au boot normal — une acquisition à chaud (machine allumée avec le volume déverrouillé) contourne cette protection.
 
-**Trois points à jour :**
+**Le chiffrement est devenu la règle.** Depuis Windows 11 24H2, une installation neuve active le chiffrement de l'appareil sur la plupart des PC, parfois sans que l'utilisateur le sache. Il faut donc demander la clé de récupération **avant** d'éteindre. La méthode la plus sûre reste administrative : on la récupère dans l'annuaire, et l'on vérifie qu'elle correspond à l'identifiant affiché par le volume.
 
-- **Le chiffrement est devenu la règle.** Depuis Windows 11 24H2, une installation neuve active le chiffrement de l'appareil sur la plupart des PC, parfois sans que l'utilisateur le sache. Demander la clé de récupération **avant** d'éteindre.
-- **La méthode la plus sûre reste administrative** : récupérer la clé de récupération dans l'annuaire, et vérifier qu'elle correspond à l'identifiant affiché par le volume.
-- **Le TPM seul n'est pas infranchissable.** Plusieurs contournements ont été publiés, dont YellowKey en mai 2026 (CVE-2026-45585), qui passe par l'environnement de récupération de Windows.[^fo-yellowkey] C'est une information de défense avant tout : un code PIN au démarrage protège les postes sensibles.
+**Le TPM seul n'est pas infranchissable.** Plusieurs contournements ont été publiés, dont YellowKey en mai 2026 (CVE-2026-45585), qui passe par l'environnement de récupération de Windows.[^fo-yellowkey] C'est une information de défense avant tout : un code PIN au démarrage protège les postes sensibles.
 
 ## 5.6 RAID, NAS et serveurs virtualisés
 
@@ -93,10 +88,9 @@ Les **NAS** et serveurs de fichiers en production posent la question de l'acquis
 
 Les **machines virtuelles** sont un cas favorable : le fichier VMDK (VMware), VHDX (Hyper-V) ou QCOW2 (KVM/QEMU) **est** le disque.
 
-- **Suspendre** la VM écrit sa mémoire sur le disque et fige tout : souvent le meilleur choix si le service peut s'arrêter.
-- **Prendre un snapshot avec la mémoire**, puis copier le disque de base **et** toute la chaîne de fichiers différentiels. Oublier un fichier delta rend l'image incomplète.
-- Un snapshot sans mémoire donne un disque dans l'état d'une coupure de courant : exploitable, mais des écritures en attente peuvent manquer.
-- Hasher les fichiers **après** la copie, et noter l'heure de l'hyperviseur : elle peut différer de celle de la VM.
+**Suspendre** la VM écrit sa mémoire sur le disque et fige tout. C'est souvent le meilleur choix si le service peut s'arrêter. Sinon, on **prend un snapshot avec la mémoire**, puis on copie le disque de base **et** toute la chaîne de fichiers différentiels : oublier un fichier delta rend l'image incomplète. Un snapshot sans mémoire donne un disque dans l'état d'une coupure de courant. Il est exploitable, mais des écritures en attente peuvent manquer.
+
+Les fichiers se hashent **après** la copie. On note aussi l'heure de l'hyperviseur, qui peut différer de celle de la VM.
 
 ## 5.7 Fil rouge — MUSIC BOX : l'acquisition disque
 

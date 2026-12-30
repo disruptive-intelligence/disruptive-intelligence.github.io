@@ -244,9 +244,7 @@ Cette série de cas n’a pas de transposition défensive directe pour un usage 
 
 Roman Storm, co-développeur de Tornado Cash (un *mixer* Ethereum d’anonymisation), arrêté en août 2023 par les autorités américaines pour conspiration de blanchiment et violation de sanctions.
 
-- **Août 2025** : reconnu coupable de complot en vue d’exploiter une activité de transmission d’argent sans licence. Le jury ne s’accorde pas sur le blanchiment ni sur la violation de sanctions.
-- **Suite** : [nouveau procès fixé au 26 avril 2027](https://decrypt.co/376577/roman-storms-tornado-cash-retrial-pushed-to-april-2027) sur ces deux chefs ; sa demande d’acquittement n’était pas tranchée fin août 2026.
-- **Sanctions** : Tornado Cash lui-même a été [retiré de la liste de l’OFAC le 21 mars 2025](https://www.venable.com/insights/publications/2025/04/a-legal-whirlwind-settles-treasury-lifts-sanctions).
+En **août 2025**, il est reconnu coupable de complot en vue d’exploiter une activité de transmission d’argent sans licence. Le jury ne s’accorde pas sur le blanchiment ni sur la violation de sanctions. Un [nouveau procès est fixé au 26 avril 2027](https://decrypt.co/376577/roman-storms-tornado-cash-retrial-pushed-to-april-2027) sur ces deux chefs ; sa demande d’acquittement n’était pas tranchée fin août 2026. Tornado Cash lui-même avait entre-temps été [retiré de la liste de l’OFAC le 21 mars 2025](https://www.venable.com/insights/publications/2025/04/a-legal-whirlwind-settles-treasury-lifts-sanctions).
 
 **Particularité du cas**
 

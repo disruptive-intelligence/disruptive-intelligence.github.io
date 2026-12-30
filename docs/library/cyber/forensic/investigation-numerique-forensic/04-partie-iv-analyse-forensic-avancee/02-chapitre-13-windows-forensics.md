@@ -44,13 +44,11 @@ Les navigateurs web sont une source d'évidence massive et souvent sous-exploit�
 
 L'historique de navigation peut révéler la préparation de l'attaque (l'attaquant a recherché des informations sur l'infrastructure de NovaPharma depuis le poste compromis), l'accès à des services de transfert de fichiers (mega.nz, transfer.sh), ou la consultation de forums underground.
 
-**Limites à connaître :**
+**Les limites** de ces artefacts doivent apparaître dans l'analyse. Chrome ne garde l'historique que **90 jours**, Firefox plus longtemps, selon la taille. Depuis 2024, Chrome lie aussi le chiffrement des cookies à l'application elle-même (*App-Bound Encryption*) : la clé DPAPI de l'utilisateur ne suffit plus hors ligne.
 
-- Chrome ne garde l'historique que **90 jours** ; Firefox le garde plus longtemps, selon la taille.
-- Depuis 2024, Chrome lie le chiffrement des cookies à l'application elle-même (*App-Bound Encryption*). La clé DPAPI de l'utilisateur ne suffit plus hors ligne.
-- Un profil synchronisé contient des visites faites **sur un autre appareil**. Vérifier l'origine avant de dire « l'utilisateur a consulté ce site depuis ce poste ».
-- La navigation privée laisse peu de traces dans le profil. Chercher dans la mémoire, le cache DNS, le proxy et l'EDR.
-- Chercher aussi les **extensions** : une extension malveillante lit les pages et les cookies sans aucun exécutable sur le disque.
+Un profil synchronisé contient des visites faites **sur un autre appareil**. On vérifie donc l'origine avant de dire « l'utilisateur a consulté ce site depuis ce poste ». La navigation privée, elle, laisse peu de traces dans le profil ; il faut chercher dans la mémoire, le cache DNS, le proxy et l'EDR.
+
+Les **extensions** méritent un examen à part : une extension malveillante lit les pages et les cookies sans aucun exécutable sur le disque.
 
 ## 13.3 Artefacts de mouvement latéral
 

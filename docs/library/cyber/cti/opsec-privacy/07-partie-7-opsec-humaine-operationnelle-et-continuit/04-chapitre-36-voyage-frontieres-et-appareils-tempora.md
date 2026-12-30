@@ -13,10 +13,11 @@ up:
 
 La frontière est un lieu particulier : l’État y a des pouvoirs de contrôle plus larges qu’ailleurs, variables selon les pays.
 
-- **États-Unis** : les douanes (CBP) peuvent examiner un appareil sans mandat et le retenir. 55 424 fouilles sur l’exercice 2025, et déjà 52 080 sur les neuf premiers mois de 2026, en hausse de 32 %[^cbp]. Cela reste une très petite part des voyageurs. Un visiteur étranger qui refuse de donner son code peut se voir refuser l’entrée. L’indication des comptes de réseaux sociaux dans l’ESTA est **facultative** fin 2026 ; un projet de la rendre obligatoire a été réduit en mai.
-- **Hong Kong** : depuis le 23 mars 2026, refuser son mot de passe à la police dans une affaire de sécurité nationale est un délit (jusqu’à un an de prison), **y compris en transit**[^hk].
-- **Royaume-Uni** : à la frontière, l’annexe 7 de la loi antiterroriste de 2000 permet d’interroger et d’exiger un code sans soupçon préalable ; le refus est un délit. Des journalistes y ont été soumis.
-- **Chine, Russie, Émirats, Israël** et d’autres : contrôles d’appareils documentés, installation de logiciels parfois.
+**Aux États-Unis**, les douanes (CBP) peuvent examiner un appareil sans mandat et le retenir. Elles ont mené 55 424 fouilles sur l’exercice 2025, et déjà 52 080 sur les neuf premiers mois de 2026, en hausse de 32 %[^cbp]. Cela reste une très petite part des voyageurs. Un visiteur étranger qui refuse de donner son code peut toutefois se voir refuser l’entrée. L’indication des comptes de réseaux sociaux dans l’ESTA est **facultative** fin 2026 ; un projet de la rendre obligatoire a été réduit en mai.
+
+**À Hong Kong**, depuis le 23 mars 2026, refuser son mot de passe à la police dans une affaire de sécurité nationale est un délit (jusqu’à un an de prison), **y compris en transit**[^hk]. **Au Royaume-Uni**, à la frontière, l’annexe 7 de la loi antiterroriste de 2000 permet d’interroger et d’exiger un code sans soupçon préalable. Le refus est un délit, et des journalistes y ont été soumis.
+
+**La Chine, la Russie, les Émirats, Israël** et d’autres pratiquent aussi des contrôles d’appareils documentés, avec parfois l’installation de logiciels.
 
 Pour les voyages en pays à forte censure ou à DPI agressif, le choix du VPN doit être fait **avant le départ**. Installer un outil de contournement une fois sur place peut être impossible si les sites officiels, stores ou dépôts sont bloqués.
 
@@ -78,26 +79,15 @@ Pour voyages sensibles (frontière hostile, pays à risque) : appareils dédiés
 
 ## 36.8 *Fil rouge* — Léa voyage à Kyiv pour enquête terrain
 
-Préparation :
+**La préparation** commence par ce que Léa n’emporte pas. Son iPhone personnel reste à Bruxelles. Elle part avec un Pixel 8a sous GrapheneOS, préparé pour ce voyage, qui contient Signal, OnionShare et Vanadium, rien d’autre. **Le SimpleX de Karim reste à Bruxelles** lui aussi : un contact qui n’est pas dans l’appareil ne peut pas y être trouvé. Comme SimpleX n’a pas de compte en ligne et que sa base vit dans le téléphone, Léa a prévenu Karim de son absence et convenu d’une date de reprise.
 
-- iPhone perso laissé à Bruxelles.
-- Pixel 8a sous GrapheneOS, préparé pour ce voyage, contenant : Signal, OnionShare, Vanadium, rien d’autre. **Le SimpleX de Karim reste à Bruxelles** : un contact qui n’est pas dans l’appareil ne peut pas y être trouvé.
-- PC portable dédié (Linux, disque chiffré par phrase de passe), Mullvad VPN, clé Tails de secours déjà testée sur cette machine.
-- Sauvegarde chiffrée de l’enquête sur Proton Drive avant départ.
-- SimpleX n’a pas de compte en ligne : la base vit dans le téléphone. Léa a donc prévenu Karim de son absence et convenu d’une date de reprise.
-- Numéro Signal communiqué à 3 contacts d’urgence : avocate, rédaction, ami de confiance.
-- Géolocalisation coupée, aucune publication pendant le séjour : dans une zone de guerre, une position ou une photo datée met en danger ceux qui l’accompagnent.
+Son PC portable est dédié lui aussi : Linux, disque chiffré par phrase de passe, Mullvad VPN, et une clé Tails de secours déjà testée sur cette machine. Avant le départ, elle dépose une sauvegarde chiffrée de l’enquête sur Proton Drive et communique son numéro Signal à trois contacts d’urgence : l’avocate, la rédaction, un ami de confiance.
 
-À l’arrivée :
+Sur place, la géolocalisation est coupée et rien n’est publié pendant le séjour. Dans une zone de guerre, une position ou une photo datée met en danger ceux qui l’accompagnent.
 
-- Vérification matérielle : pas de manipulation visible.
-- Premier contact local par Signal, lieu choisi par sa source locale, téléphones laissés hors de la pièce.
+**À l’arrivée**, elle vérifie le matériel : pas de manipulation visible. Le premier contact local se fait par Signal, dans un lieu choisi par sa source, téléphones laissés hors de la pièce.
 
-Au retour :
-
-- Documents copiés, puis réinitialisation complète du téléphone et du PC.
-- Audit des comptes : aucune connexion suspecte.
-- Documents rapatriés via Proton Drive en mode E2EE.
+**Au retour**, les documents ont été rapatriés par Proton Drive, chiffrés de bout en bout. Léa en vérifie les copies, puis réinitialise complètement le téléphone et le PC. L’audit de ses comptes ne montre aucune connexion suspecte.
 
 [^cbp]: Freedom of the Press Foundation, [US border device searches near record high](https://freedom.press/digisec/blog/us-border-device-searches-near-record-high/), 2026.
 [^hk]: Al Jazeera, [Hong Kong grants police power to demand phone and computer passwords](https://www.aljazeera.com/news/2026/3/24/hong-kong-grants-police-power-to-demand-phone-and-computer-passwords), mars 2026.

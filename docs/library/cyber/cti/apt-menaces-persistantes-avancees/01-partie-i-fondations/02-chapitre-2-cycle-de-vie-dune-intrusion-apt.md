@@ -41,18 +41,17 @@ Le **Resource Development** (TA0042) est la phase où l’attaquant prépare son
 
 ## 2.3 Accès initial : les vecteurs dominants 2024-2026
 
-L’**Initial Access** (TA0001) est la phase où l’attaquant obtient son premier foothold. Dans les enquêtes de Mandiant, l’exploitation de vulnérabilités est le premier vecteur identifié, avec 32 % des cas en 2025, devant l’hameçonnage vocal et le phishing par e-mail.[^mtrends26] Pour une APT, les vecteurs suivants comptent le plus.
+L’**Initial Access** (TA0001) est la phase où l’attaquant obtient son premier foothold. Dans les enquêtes de Mandiant, l’exploitation de vulnérabilités est le premier vecteur identifié, avec 32 % des cas en 2025, devant l’hameçonnage vocal et le phishing par e-mail.[^mtrends26] Pour une APT, les vecteurs suivants comptent le plus, et chacun a changé de visage depuis 2024.
 
-**Phishing** (T1566). Le spear-phishing APT est très différent du phishing de masse : message personnalisé, prétexte crédible, relation parfois entretenue des semaines avant le premier lien. Les leurres ont changé, car Microsoft bloque les macros des fichiers venus d’Internet depuis 2022 :
+**Phishing** (T1566). Le spear-phishing APT est très différent du phishing de masse. Le message est personnalisé (fonction, projet en cours, relations), le prétexte crédible (invitation à une conférence, message d’un faux collègue, notification d’un service légitime), et la relation parfois entretenue des semaines avant le premier lien. Les leurres ont changé, car Microsoft bloque les macros des fichiers venus d’Internet depuis 2022.
 
-- **Code d’appareil OAuth** : la victime saisit sur la vraie page Microsoft un code fourni par l’attaquant. Elle s’authentifie elle-même, MFA comprise, et l’attaquant reçoit les jetons. Usage russe documenté depuis 2024-2025.
-- **Mot de passe d’application** : APT29 a convaincu des universitaires de créer puis de transmettre un mot de passe d’application Google, qui échappe à la MFA (2025).
-- **Fichier RDP signé** : en octobre 2024, APT29 a envoyé des fichiers `.rdp` qui ouvrent une session vers son serveur et lui exposent les disques et le presse-papiers.
-- **ClickFix** (T1204.004) : une fausse page d’erreur fait copier-coller une commande par la victime. Technique criminelle reprise par des groupes russes, iraniens et nord-coréens.
-- **Messageries** : codes QR piégés pour lier l’appareil de l’attaquant à un compte Signal ou WhatsApp ; appels Teams ; faux recruteurs LinkedIn.
-- **Consentement OAuth** : une application piégée obtient un accès durable à la boîte aux lettres sans voler de mot de passe.
+Une première famille détourne **l’authentification elle-même**. Avec le code d’appareil OAuth, la victime saisit sur la vraie page Microsoft un code fourni par l’attaquant. Elle s’authentifie elle-même, MFA comprise, et l’attaquant reçoit les jetons ; l’usage russe est documenté depuis 2024-2025. APT29 a aussi convaincu des universitaires de créer puis de transmettre un mot de passe d’application Google, qui échappe à la MFA (2025). Le consentement OAuth relève de la même logique : une application piégée obtient un accès durable à la boîte aux lettres, sans voler de mot de passe.
 
-**Exploitation d’appliances edge** (T1190) : VPN, pare-feu et passerelles sont exposés sur Internet, n’acceptent en général pas d’EDR, gardent peu de journaux et ouvrent directement sur le réseau interne. Les principales vagues :
+Une deuxième famille fait **agir la victime sur son poste**. En octobre 2024, APT29 a envoyé des fichiers `.rdp` signés, qui ouvrent une session vers son serveur et lui exposent les disques et le presse-papiers. ClickFix (T1204.004) affiche une fausse page d’erreur et fait copier-coller une commande par la victime. Cette technique criminelle a été reprise par des groupes russes, iraniens et nord-coréens.
+
+Les **messageries** forment la troisième : codes QR piégés pour lier l’appareil de l’attaquant à un compte Signal ou WhatsApp, appels Teams, faux recruteurs LinkedIn.
+
+**Exploitation d’appliances edge** (T1190). VPN, pare-feu et passerelles sont exposés sur Internet, n’acceptent en général pas d’EDR, gardent peu de journaux et ouvrent directement sur le réseau interne. Les principales vagues :
 
 - **Ivanti Connect Secure** : CVE-2023-46805 (contournement d’authentification) enchaînée avec CVE-2024-21887 (exécution de commandes), exploitées dès décembre 2023 par UNC5221 (Chine), avant correctif. Puis CVE-2025-0282 et CVE-2025-22457 en 2025.
 - **Palo Alto GlobalProtect** : CVE-2024-3400, exploitée avant correctif.
@@ -62,20 +61,15 @@ L’**Initial Access** (TA0001) est la phase où l’attaquant obtient son premi
 
 Deux temps à distinguer : l’acteur étatique exploite souvent la faille **avant** le correctif ; après publication, tout le monde s’y met. Fin 2026, ce second délai se compte en heures (Ch.27).
 
-**Supply chain compromise** (T1195) a plusieurs variantes, à ne pas confondre :
+**Supply chain compromise** (T1195). Cette catégorie, la plus sophistiquée, a plusieurs variantes à ne pas confondre. La première vise **l’éditeur logiciel**, avec une porte dérobée dans une mise à jour signée : SolarWinds par APT29 (Ch.29), 3CX par un acteur nord-coréen en 2023. La deuxième vise **le dépôt de code**, avec un paquet npm ou PyPI piégé. En mars 2026, un acteur nord-coréen a pris le compte d’un mainteneur d’**axios** ; les versions piégées sont restées en ligne environ trois heures, pour un paquet téléchargé près de 100 millions de fois par semaine.
 
-- **Éditeur logiciel** : porte dérobée dans une mise à jour signée (SolarWinds par APT29, Ch.29 ; 3CX par un acteur nord-coréen en 2023).
-- **Dépôt de code** : paquet npm ou PyPI piégé. En mars 2026, un acteur nord-coréen a pris le compte d’un mainteneur d’**axios** ; les versions piégées sont restées en ligne environ trois heures, pour un paquet téléchargé près de 100 millions de fois par semaine.
-- **Prestataire** : passer par un infogérant pour atteindre ses clients (Cloud Hopper, APT10). C’est la **relation de confiance** (T1199) d’ATT&CK, pas une compromission de logiciel.
-- **Service en ligne** : modifier le code d’une interface web utilisée par la cible (Safe{Wallet} contre Bybit, Ch.30).
+La troisième passe par **un service en ligne**, en modifiant le code d’une interface web utilisée par la cible (Safe{Wallet} contre Bybit, Ch.30). Passer par **un prestataire** pour atteindre ses clients (Cloud Hopper, APT10) est un cas voisin : c’est la **relation de confiance** (T1199) d’ATT&CK, pas une compromission de logiciel.
 
 **Credential abuse** (T1078) exploite des credentials volés ou réutilisés. Les sources : breaches publiques (un employé utilise le même mot de passe sur un site compromis et sur son compte professionnel), **infostealers** (Lumma, RedLine, Vidar — qui volent les credentials stockés dans les navigateurs), password spray (essais automatisés de mots de passe faibles sur des comptes M365/Azure AD), **AitM** (Adversary-in-the-Middle phishing, avec outils comme Evilginx, qui capture aussi les cookies de session — permettant de contourner la MFA).
 
-**Services web internes exposés** (T1190 aussi) : messagerie et portails collaboratifs.
+**Services web internes exposés** (T1190 aussi). Messagerie et portails collaboratifs restent un vecteur massif. **ProxyLogon** (CVE-2021-26855) a touché Exchange, exploité par Hafnium avant le correctif de mars 2021. **ToolShell** (CVE-2025-53770 et suivantes) a visé en juillet 2025 les serveurs SharePoint sur site, exploités par Linen Typhoon, Violet Typhoon et Storm-2603. Les attaquants volaient les **clés de machine** ASP.NET : sans rotation de ces clés, l’accès survivait au correctif.
 
-- **ProxyLogon** (CVE-2021-26855) : Exchange, exploité par Hafnium avant le correctif de mars 2021.
-- **ToolShell** (CVE-2025-53770 et suivantes) : SharePoint sur site, juillet 2025, exploité par Linen Typhoon, Violet Typhoon et Storm-2603. Les attaquants volaient les **clés de machine** ASP.NET : sans rotation de ces clés, l’accès survivait au correctif.
-- **Webmails** : APT28 et d’autres groupes russes exploitent des failles XSS dans Roundcube, Zimbra ou MDaemon : ouvrir le message suffit à livrer la boîte.
+Les **webmails** sont une cible plus discrète. APT28 et d’autres groupes russes exploitent des failles XSS dans Roundcube, Zimbra ou MDaemon : ouvrir le message suffit à livrer la boîte.
 
 **Accès par le voisin** : en 2022, APT28 a compromis des organisations proches physiquement de sa cible pour atteindre son Wi-Fi depuis un poste voisin (« Nearest Neighbor »). Le Wi-Fi d’entreprise sans MFA est aussi un accès distant.
 

@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-L'email reste un vecteur d'intrusion majeur, à côté des exploits et de l'hameçonnage par téléphone. L'examen suit toujours le même ordre :
+L'email reste un vecteur d'intrusion majeur (phishing, spearphishing), à côté des exploits et de l'hameçonnage par téléphone. Son examen cherche à répondre à trois questions : d'où vient vraiment le message, que contient-il, et qui d'autre l'a reçu ? Il suit toujours le même ordre :
 
 1. **Obtenir l'original**, au format EML ou MSG. Un message transféré perd ses en-têtes.
 2. **Lire les `Received` de bas en haut.** Seules les lignes ajoutées par vos propres serveurs sont sûres ; celles d'avant peuvent être inventées.
@@ -30,11 +30,11 @@ L'email reste un vecteur d'intrusion majeur, à côté des exploits et de l'hame
 | **MBOX** | Thunderbird, export Gmail | `mbox-viewer`, Python (`mailbox`) |
 | **Export Purview** | Microsoft 365 | Recherche eDiscovery, avec conservation légale |
 
-Un OST contient parfois des messages supprimés du serveur. Sur des dizaines de milliers de messages, indexer d'abord, puis chercher par mots, dates et participants.
+Un OST contient parfois des messages supprimés du serveur : c'est une source à ne pas négliger quand la boîte en ligne a été nettoyée. Sur des dizaines de milliers de messages, on indexe d'abord, puis on cherche par mots, dates et participants.
 
-**Compromission de boîte (BEC)** : vérifier les règles de réception, les délégations, le transfert automatique, les applications autorisées et les messages envoyés puis supprimés (dossier *Éléments récupérables*).
+**Compromission de boîte (BEC).** Quand la boîte elle-même a été prise, l'enquête se déplace du message vers la configuration. On vérifie les règles de réception, les délégations, le transfert automatique et les applications autorisées. On cherche aussi les messages envoyés puis supprimés, dans le dossier *Éléments récupérables*.
 
-**Messageries instantanées :**
+**Messageries instantanées.** Elles sont devenues une source aussi importante que l'email, mais chaque application range ses données à sa façon.
 
 | Application | Où sont les données | Difficulté |
 |---|---|---|

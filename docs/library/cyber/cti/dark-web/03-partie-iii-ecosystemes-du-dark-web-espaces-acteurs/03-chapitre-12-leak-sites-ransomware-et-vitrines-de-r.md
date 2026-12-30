@@ -44,23 +44,17 @@ Certains leak sites permettent des **interactions** : vote de la communauté pou
 
 **La carte change chaque trimestre.** Au troisième trimestre 2026, Check Point compte 2 830 victimes publiées par **117 marques**, dont 42 nouvelles ; les dix premières ne font plus que 49 % du total, contre 71 % au premier trimestre[^cp-t3]. Suivre « les cinq grands » ne suffit plus.
 
-**Actifs ou à surveiller fin 2026** :
+**Actifs ou à surveiller fin 2026.** **Qilin** est russophone malgré son nom chinois. Apparu en 2022 sous le nom d'Agenda, il publie un très gros volume de victimes, en recul fin 2026. **The Gentlemen** a connu une montée très rapide en 2026. **INC Ransom** et **Play**, actifs depuis 2023 et 2022, gardent un ciblage varié.
 
-- **Qilin** : russophone malgré son nom chinois, apparu en 2022 (Agenda). Très gros volume, en recul fin 2026.
-- **The Gentlemen** : montée très rapide en 2026.
-- **INC Ransom**, **Play** : actifs depuis 2023 et 2022, ciblage varié.
-- **Akira** : actif depuis mars 2023. L'opération « Dystopia » du 9 décembre 2026 a touché environ 300 serveurs[^dystopia] : surveiller les affiliés autant que la marque.
-- **LockBit** : infrastructure saisie en février 2024 (Cronos), opérateur nommé en mai, panneau piraté en mai 2025, version 5.0 en septembre 2025[^lockbit5], puis recul.
-- **Cl0p** : campagnes de masse contre des **logiciels de transfert de fichiers et de gestion** (GoAnywhere, MOVEit, Cleo, Oracle EBS), le plus souvent sans chiffrer.
-- **N0n** : en tête de plusieurs classements de novembre 2026, avec des chiffres du simple au double selon les sources et des revendications jugées douteuses[^bitdef].
+**Akira** est actif depuis mars 2023. L'opération « Dystopia » du 9 décembre 2026 a touché environ 300 de ses serveurs[^dystopia] : il faut désormais surveiller les affiliés autant que la marque, car ils se redéploieront ailleurs.
 
-**Disparus ou dissous** :
+**LockBit**, historiquement le plus prolifique, illustre l'usure d'une marque. Son infrastructure a été saisie en février 2024 (opération Cronos), son opérateur nommé en mai, son panneau piraté en mai 2025. Une version 5.0 est sortie en septembre 2025[^lockbit5], sans empêcher le recul.
 
-- **ALPHV / BlackCat** : fuite avec la caisse en mars 2024, après les 22 millions de dollars de Change Healthcare.
-- **RansomHub** : apparu en février 2024, premier du classement cette année-là, disparu en avril 2025.
-- **Black Basta** : éteint début 2025 après la **fuite de ses échanges internes**[^blackbasta]. Ses anciens membres travaillent ailleurs.
-- **8Base** : démantelé en février 2025. **Hunters International** : fermeture annoncée en juillet 2025, équipe liée à World Leaks.
-- **BianLian** : passé à l'extorsion sans chiffrement en 2023, silencieux depuis 2025.
+**Cl0p** suit un autre modèle : des campagnes de masse contre des **logiciels de transfert de fichiers et de gestion** (GoAnywhere, MOVEit, Cleo, Oracle EBS), le plus souvent sans chiffrer. **N0n**, enfin, était en tête de plusieurs classements de novembre 2026, avec des chiffres du simple au double selon les sources et des revendications jugées douteuses[^bitdef].
+
+**Disparus ou dissous.** **ALPHV / BlackCat**, connu pour son malware écrit en Rust, est parti avec la caisse en mars 2024, après les 22 millions de dollars de Change Healthcare. **RansomHub**, apparu en février 2024, a semblé absorber une partie de ses affiliés ; premier du classement cette année-là, il a disparu en avril 2025.
+
+**Black Basta** s'est éteint début 2025 après la **fuite de ses échanges internes**[^blackbasta]. Ses anciens membres travaillent ailleurs. **8Base** a été démantelé en février 2025, et **Hunters International** a annoncé sa fermeture en juillet 2025, avec une équipe liée à World Leaks. **BianLian**, passé à l'extorsion sans chiffrement en 2023, est silencieux depuis 2025.
 
 Pour l'état des lieux détaillé, voir le cours *Cartographie des écosystèmes cybercriminels*.
 

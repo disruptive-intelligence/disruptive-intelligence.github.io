@@ -11,11 +11,7 @@ up:
 
 Ce chapitre est une référence transversale : l'éradication post-incident (cours IR, Ch.27) nécessite d'avoir identifié TOUS les mécanismes de persistance de l'attaquant. En oublier un seul, c'est le revoir trois semaines plus tard, prévenu et plus discret.
 
-**Trois règles :**
-
-- **Collecter avant de supprimer** : le fichier, la clé, le XML de la tâche, avec leur date et leur empreinte.
-- **Supprimer partout en même temps.** Une éradication au fil de l'eau avertit l'attaquant et lui laisse le temps de changer d'accès.
-- **Comparer à une référence** : un poste sain du même modèle fait ressortir ce qui est en trop.
+Trois règles guident ce travail. La première est de **collecter avant de supprimer** : le fichier, la clé, le XML de la tâche, avec leur date et leur empreinte. La deuxième est de **supprimer partout en même temps**. Une éradication au fil de l'eau avertit l'attaquant et lui laisse le temps de changer d'accès. La troisième est de **comparer à une référence** : un poste sain du même modèle fait ressortir ce qui est en trop.
 
 **Persistance Windows — registre :** Run/RunOnce, Winlogon (Userinit, Shell), Image File Execution Options (Debugger), AppInit_DLLs, et les clés de registre de services (voir Ch.12 pour le détail). **Persistance Windows — système :** Scheduled Tasks (Event ID 4698, fichiers XML dans `C:\Windows\System32\Tasks\`), services Windows (Event ID 7045, clé registre `HKLM\SYSTEM\CurrentControlSet\Services`), WMI Event Subscriptions (persistance via des événements WMI — très discrète, détectable via `Get-CimInstance -Namespace root/subscription -ClassName __EventConsumer`), DLL hijacking (une DLL malveillante est placée dans un répertoire prioritaire du DLL search order), COM object hijacking (redirection d'un objet COM légitime vers un exécutable malveillant), et Startup folder (`C:\Users\<user>\AppData\Roaming\Microsoft\Windows\Start Menu\Programs\Startup\`).
 
@@ -23,7 +19,7 @@ Ce chapitre est une référence transversale : l'éradication post-incident (cou
 
 **Persistance cloud :** app registrations avec secrets (OAuth tokens persistants qui survivent au reset du mot de passe), service principals avec des permissions excessives, et IAM users/roles avec des access keys — tous survivent aux resets de mots de passe des comptes utilisateur classiques. À vérifier aussi : méthode MFA ajoutée par l'attaquant, appareil enregistré, identité fédérée ajoutée à une application, domaine fédéré, règle de transfert, invité externe, rôle AWS qui fait confiance à un compte inconnu.
 
-**De la trace à l'éradication :**
+**De la trace à l'éradication.** Pour chaque mécanisme, il faut savoir comment l'attaquant l'installe, quels artefacts il laisse et comment le retirer complètement.
 
 | Mécanisme | Trace | Éradication |
 |---|---|---|

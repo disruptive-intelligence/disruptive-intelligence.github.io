@@ -33,11 +33,7 @@ La règle est simple : si la machine est allumée, on dumpe la RAM en premier.[^
 
 > **Pour Linux, préparer l'analyse en même temps que la capture.** Volatility 3 a besoin d'une table de symboles correspondant au noyau. Relever la version exacte (`uname -r`) et conserver le paquet de symboles de débogage : sans eux, le dump est presque muet.
 
-**Acquisition mémoire de VM :**
-
-- **VMware** : le snapshot ou la suspension produit un `.vmem` et un fichier `.vmsn` ou `.vmss`. **Prendre les deux** : le second contient des métadonnées dont Volatility a besoin.
-- **Hyper-V** : les versions actuelles écrivent un fichier `.vmrs` (les anciennes, `.bin` et `.vsv`), à convertir avant analyse.
-- Avantage dans les deux cas : aucun outil ne tourne dans la VM, donc la mémoire n'est pas modifiée par la capture.
+**Acquisition mémoire de VM.** C'est la situation la plus confortable : aucun outil ne tourne dans la VM, donc la mémoire n'est pas modifiée par la capture. Sous **VMware**, le snapshot ou la suspension produit un `.vmem` et un fichier `.vmsn` ou `.vmss`. Il faut **prendre les deux**, car le second contient des métadonnées dont Volatility a besoin. Sous **Hyper-V**, les versions actuelles écrivent un fichier `.vmrs` (les anciennes, `.bin` et `.vsv`), à convertir avant analyse.
 
 **Acquisition à distance :** Velociraptor permet de déclencher un dump mémoire à distance sur n'importe quelle machine équipée de l'agent, sans intervention physique. F-Response offre une capacité similaire via un accès réseau au disque et à la mémoire de machines distantes.
 
@@ -45,11 +41,11 @@ La règle est simple : si la machine est allumée, on dumpe la RAM en premier.[^
 
 Le **pagefile.sys** (Windows) est le fichier d'échange — quand la RAM est pleine, Windows y déplace des pages mémoire. Ces pages peuvent contenir des fragments de processus, des credentials, des URLs, et d'autres données. Le pagefile persiste sur le disque même après un reboot — c'est une source de mémoire « fossile » quand le dump RAM n'a pas été fait à temps.
 
-Le **hiberfil.sys** (Windows) est le fichier d'hibernation : une copie compressée de la mémoire, écrite au moment de la mise en veille prolongée. Trois limites à connaître :[^fo-hiber]
+Le **hiberfil.sys** (Windows) est le fichier d'hibernation : une copie compressée de la mémoire, écrite au moment de la mise en veille prolongée. Sur les ordinateurs portables, l'hibernation est fréquente, et cette source est souvent négligée. Elle a pourtant trois limites.[^fo-hiber]
 
-- **Démarrage rapide** : depuis Windows 10, un arrêt normal écrit aussi ce fichier, mais il ne contient alors que la session du noyau. Pas de processus de l'utilisateur.
-- **Une seule photo** : le fichier est réécrit à chaque cycle, il n'y a pas d'historique.
-- **Format** : il change selon la version de Windows. Volatility 3 n'a pas de plugin dédié. Il faut d'abord le convertir en image brute avec un outil spécialisé (Hibr2Bin de Magnet, Hibernation Recon d'Arsenal).
+La première est le **démarrage rapide**. Depuis Windows 10, un arrêt normal écrit aussi ce fichier, mais il ne contient alors que la session du noyau, sans aucun processus de l'utilisateur. La deuxième est qu'il n'existe **qu'une seule photo** : le fichier est réécrit à chaque cycle, sans historique.
+
+La troisième est le **format**, qui change selon la version de Windows. Volatility 3 n'a pas de plugin dédié. Il faut d'abord convertir le fichier en image brute avec un outil spécialisé (Hibr2Bin de Magnet, Hibernation Recon d'Arsenal).
 
 Sous Linux, le **swap** joue un rôle similaire au pagefile (fichier ou partition d'échange), et le suspend-to-disk écrit la RAM dans la partition swap.
 

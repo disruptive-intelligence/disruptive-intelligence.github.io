@@ -174,19 +174,13 @@ Ce chapitre documente les campagnes OT emblématiques dans un ordre globalement 
 
 ## 21.8 Attaques récentes 2023-2026
 
-**Deux familles à distinguer** :
-
-- **Attaque préparée** : longue intrusion, connaissance du procédé (Pologne).
-- **Attaque de masse opportuniste** : équipement exposé, mot de passe faible, réglage modifié (eau, barrages, supermarchés). Peu de technique, effet bien réel.
+**Deux familles** sont à distinguer. L’**attaque préparée** suppose une longue intrusion et une connaissance du procédé, comme en Pologne. L’**attaque de masse opportuniste** se contente d’un équipement exposé, d’un mot de passe faible et d’un réglage modifié : elle a touché l’eau, les barrages, les supermarchés. Il y faut peu de technique, et l’effet est bien réel.
 
 **FrostyGoop — chauffage de Lviv (22-23 janvier 2024)**. Environ 600 immeubles sans chauffage pendant près de 48 heures, par temps négatif. L’outil envoie des commandes **Modbus TCP** (port 502) à des contrôleurs ENCO, dont le micrologiciel avait été rétrogradé pour masquer les mesures.[^frosty] L’accès datait d’avril 2023, par un routeur MikroTik. **Aucune attribution publique.**
 
-**Eau et barrages**
+**Eau et barrages.** Fin 2023, **CyberAv3ngers** s’en est pris à des automates Unitronics de l’eau américaine, exposés et gardant leur mot de passe d’usine.[^unitronics-2] Entre 2024 et 2026, **CARR et Z-Pentest** ont pris la main sur des interfaces d’exploitation par VNC, sans mot de passe solide. Ils poussaient les réglages au hasard et publiaient les vidéos. À Muleshoe, au Texas, un réservoir a débordé en janvier 2024.
 
-- **CyberAv3ngers (fin 2023)** : automates Unitronics exposés, mot de passe d’usine, eau américaine.[^unitronics-2]
-- **CARR et Z-Pentest (2024-2026)** : interfaces d’exploitation prises par VNC sans mot de passe solide, réglages poussés au hasard, vidéos publiées. À Muleshoe, au Texas, un réservoir a débordé en janvier 2024.
-- **Danemark (fin 2024)** : pression modifiée à Køge, trois conduites rompues, environ 500 foyers brièvement privés d’eau. Attribué en décembre 2025 à Z-Pentest, relié à l’État russe.[^dk-eau-2]
-- **Norvège (7 avril 2025)** : vanne du barrage de Risevatnet ouverte quatre heures, près de 500 litres par seconde en trop, mot de passe faible. Aucun dégât. Le renseignement intérieur l’attribue à des pirates prorusses.[^bremanger]
+L’Europe a connu les mêmes scénarios. Au **Danemark**, fin 2024, la pression a été modifiée à Køge : trois conduites rompues, environ 500 foyers brièvement privés d’eau. L’attaque a été attribuée en décembre 2025 à Z-Pentest, relié à l’État russe.[^dk-eau-2] En **Norvège**, le 7 avril 2025, une vanne du barrage de Risevatnet est restée ouverte quatre heures, avec près de 500 litres par seconde en trop, à cause d’un mot de passe faible. Il n’y a eu aucun dégât. Le renseignement intérieur l’attribue à des pirates prorusses.[^bremanger]
 
 **Pologne (29 décembre 2025) : le cas à étudier en premier**
 
@@ -198,24 +192,17 @@ Trois attaques coordonnées, décrites en détail par le CERT Polska.[^certpl]
 
 **Effet réel** : la production et la chaleur n’ont pas été interrompues. Les parcs ont perdu leur **conduite à distance**. L’attaque n’a pas exigé de logiciel industriel spécialisé.
 
-**Ce qu’il faut en retenir** :
+**Les enseignements** dépassent la Pologne. **Le réseau décentralisé est une surface nouvelle** : chaque petit site a la même configuration, le même intégrateur et souvent les mêmes identifiants. **Un relais ou une RTU corrompus se remplacent sur place**, ce qui oblige à prévoir du stock, les micrologiciels d’origine et leurs empreintes. La signature du micrologiciel existait d’ailleurs sur certains modèles, sans être activée.
 
-- **Le réseau décentralisé est une surface nouvelle** : chaque petit site a la même configuration, le même intégrateur et souvent les mêmes identifiants.
-- **Un relais ou une RTU corrompus se remplacent sur place** : prévoir du stock, les micrologiciels d’origine et leurs empreintes.
-- **La signature du micrologiciel** existait sur certains modèles, sans être activée.
-- **L’attaquant a démarré un Linux minimal par la console KVM** pour écraser des disques : l’interface d’administration du serveur est à isoler comme un contrôleur de domaine.
-- **Attribution disputée** entre FSB et GRU : voir Ch.24.
+L’attaquant a aussi **démarré un Linux minimal par la console KVM** pour écraser des disques : l’interface d’administration du serveur est à isoler comme un contrôleur de domaine. Quant à l’attribution, elle reste **disputée** entre FSB et GRU (voir Ch.24).
 
 **Automates américains (2026)**. L’avis de sept agences américaines, mis à jour en juillet, décrit des acteurs liés à l’Iran qui déposent des **projets malveillants** sur des automates Rockwell, puis visent Schneider et Siemens.[^plc] Une version neutralisait des consignes de sécurité. Mesures : clé physique sur RUN, plus aucun automate joignable (ports 44818, 2222, 102, 502), comparaison du projet en service avec une copie hors ligne.
 
 **Froid commercial, France (11-12 octobre 2026)**. Contrôleurs d’environ 700 magasins déréglés, dégivrage poussé à haute température, au moins 15 départs de feu, boucheries et abattoirs aussi touchés. Le même acteur a visé de petites centrales hydroélectriques.[^cti009-2] C’est la première attaque de sabotage industriel de cette ampleur attribuée officiellement par la France. **Personne ne considérait un congélateur comme un système industriel critique.** Le FBI et la CISA ont diffusé une alerte mondiale sur la chaîne du froid en novembre.
 
-**Autres repères** :
+**D’autres affaires** complètent le tableau. En mai 2023, au **Danemark**, 22 entreprises de l’énergie ont été compromises en quelques jours par des pare-feu Zyxel non corrigés (rapport SektorCERT). Certaines ont dû s’isoler du réseau. Un lien avec Sandworm a été envisagé, sans être établi. En décembre 2026, la raffinerie polonaise **Orlen** a été isolée après une cyberattaque, sans attribution officielle au 23 décembre.
 
-- **Danemark, mai 2023** : 22 entreprises de l’énergie compromises en quelques jours par des pare-feu Zyxel non corrigés (rapport SektorCERT). Certaines ont dû s’isoler du réseau. Lien avec Sandworm envisagé, non établi.
-- **IOCONTROL (2024)** : implant iranien générique pour caméras, automates, routeurs et systèmes de carburant.
-- **Fuxnet (avril 2024)** : outil revendiqué par le groupe pro-ukrainien Blackjack contre un réseau de capteurs à Moscou.
-- **Orlen (décembre 2026)** : raffinerie polonaise isolée après une cyberattaque, sans attribution officielle au 23 décembre.
+Côté outils, **IOCONTROL** (2024) est un implant iranien générique pour caméras, automates, routeurs et systèmes de carburant. **Fuxnet** (avril 2024) a été revendiqué par le groupe pro-ukrainien Blackjack contre un réseau de capteurs à Moscou.
 
 **Le biais de visibilité** : les petites installations n’ont ni journaux ni équipe pour constater une intrusion. Les chiffres publics mesurent surtout ce que les attaquants **revendiquent**.
 

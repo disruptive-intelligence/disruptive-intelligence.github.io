@@ -31,11 +31,7 @@ Ces artefacts répondent à la question centrale : quels programmes ont été ex
 
 > **Limite :** Le Prefetch est désactivé par défaut sur Windows Server (le service SysMain n'est pas démarré). Sur les serveurs, l'Amcache et le ShimCache prennent le relais, mais ils prouvent la présence d'un fichier, pas son exécution : corroborer avec les Event Logs (4688, Sysmon), le BAM ou le SRUM.
 
-**Trois détails utiles sur le Prefetch :**
-
-- La date de création du fichier `.pf` donne à peu près la **première** exécution, une dizaine de secondes après.
-- Le code dans le nom dépend du chemin : deux fichiers `.pf` pour un même programme signalent souvent **deux emplacements**. Pour `svchost.exe`, `rundll32.exe` et quelques autres, il dépend aussi de la ligne de commande.
-- Le dossier garde au plus 1 024 fichiers : sur un poste très utilisé, les plus anciens disparaissent.
+Le Prefetch livre aussi quelques informations moins évidentes. La date de création du fichier `.pf` donne à peu près la **première** exécution, une dizaine de secondes après. Le code dans le nom dépend du chemin : deux fichiers `.pf` pour un même programme signalent donc souvent **deux emplacements**. Pour `svchost.exe`, `rundll32.exe` et quelques autres, il dépend aussi de la ligne de commande. Enfin, le dossier garde au plus 1 024 fichiers : sur un poste très utilisé, les plus anciens disparaissent.
 
 **Amcache** (`C:\Windows\appcompat\Programs\Amcache.hve`) : ruche de registre qui recense des programmes installés ou présents sur la machine, avec leur hash SHA1 et leur chemin complet. Une entrée prouve la présence du fichier ; elle ne suffit pas à prouver son exécution.[^amcache-anssi] L'Amcache est particulièrement précieux pour deux raisons : le hash SHA1 permet d'identifier le binaire (recherche du hash sur VirusTotal ; il ne porte que sur les 30 premiers Mo du fichier)[^amcache-hash], et il fonctionne sur Windows Server (contrairement au Prefetch). Outil : **AmcacheParser** — `AmcacheParser.exe -f Amcache.hve --csv output/`.
 

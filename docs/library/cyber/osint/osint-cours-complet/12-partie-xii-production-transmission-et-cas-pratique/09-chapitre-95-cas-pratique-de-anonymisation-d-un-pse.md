@@ -15,11 +15,11 @@ Un compte X pseudonyme `@whistleblower_fr` publie depuis 6 mois des allégations
 
 **Décision : non, pas cette question-là.** L'auteur a toutes les apparences d'un **lanceur d'alerte**, et le demandeur est l'entreprise mise en cause.
 
-- **Confidentialité** : divulguer l'identité d'un lanceur d'alerte dont on a eu connaissance dans le circuit d'un signalement est puni de 2 ans et 30 000 € (loi du 9 décembre 2016, art. 9).[^lanceur]
-- **Entrave et procédure abusive** : faire obstacle à un signalement est puni d'un an et 15 000 € (art. 13), et une action abusive expose à une amende civile qui peut atteindre 60 000 €.
-- **Représailles** : interdites, et votre rapport en serait l'instrument.
-- **Procédures-bâillons** : depuis le décret du 30 avril 2026, le juge civil peut rejeter rapidement une action destinée à faire taire, et faire avancer les frais par le demandeur.[^slapp]
-- **Limite de cette protection** : elle suppose une personne physique de bonne foi, et des conditions pour une divulgation **publique**. Ce n'est pas à l'analyste d'en juger.
+Le droit protège d'abord **la confidentialité**. Divulguer l'identité d'un lanceur d'alerte dont on a eu connaissance dans le circuit d'un signalement est puni de 2 ans et 30 000 € (loi du 9 décembre 2016, art. 9).[^lanceur] Faire **obstacle à un signalement** est puni d'un an et 15 000 € (art. 13), et une action abusive expose à une amende civile qui peut atteindre 60 000 €. Les **représailles** sont interdites, et votre rapport en serait l'instrument.
+
+Le contexte récent joue dans le même sens. Depuis le décret du 30 avril 2026 sur les **procédures-bâillons**, le juge civil peut rejeter rapidement une action destinée à faire taire, et faire avancer les frais par le demandeur.[^slapp]
+
+Cette protection a une limite : elle suppose une personne physique de bonne foi, et des conditions pour une divulgation **publique**. Mais ce n'est pas à l'analyste d'en juger, et c'est précisément pourquoi il ne répond pas à la question posée.
 
 **Ce que l'on propose à la place.** Vérifier si les **allégations** sont étayées par des sources publiques. C'est utile au client, à ses avocats, et sans danger pour l'auteur. Le refus et la contre-proposition sont écrits.
 

@@ -43,7 +43,7 @@ Ce chapitre présente les campagnes iraniennes emblématiques, organisées chron
 
 **Shamoon v3 (décembre 2018)** : nouvelle version, ciblage Saipem (entreprise pétrolière italienne) et autres.
 
-**Analyse** : Shamoon est devenu un outil récurrent iranien signalant les moments de tensions régionales. 
+**Analyse** : Shamoon est devenu un outil récurrent iranien signalant les moments de tensions régionales.
 
 ## 14.3 Campagne contre l’Albanie (juillet 2022)
 

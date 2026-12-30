@@ -17,21 +17,21 @@ Ce chapitre n'a pas vocation à faire de vous un juriste. Il répond à trois qu
 
 **Ce dont il s'agit.** La directive européenne dite NIS2 élargit considérablement le périmètre des organisations soumises à des obligations de cybersécurité, par rapport au dispositif précédent. Elle introduit deux catégories — **entités essentielles** et **entités importantes** — définies par secteur d'activité et par taille, avec des régimes de contrôle différents : supervision *a priori* pour les premières, contrôle *a posteriori* sur signalement pour les secondes. Les sanctions prévues sont significatives et la responsabilité des dirigeants est explicitement engagée.
 
-Pour une entreprise privée, les obligations opérationnelles sont principalement mises en œuvre par le droit national de transposition. Le statut exact et les effets d'une directive non transposée dans les délais doivent être vérifiés dans chaque juridiction concernée — ce cours retient la lecture pratique : tant que le texte national n'est pas en vigueur, les obligations opposables restent celles du droit existant.
+Pour une entreprise privée, les obligations opérationnelles sont principalement mises en œuvre par le droit national de transposition. Le statut exact et les effets d'une directive non transposée dans les délais doivent être vérifiés dans chaque juridiction concernée — ce cours retient la lecture pratique : tant que le texte national et ses décrets ne sont pas en vigueur, les obligations opposables restent celles du droit existant.
 
-⏱ **ÉTAT DE L'ART — le statut en France au 24/12/2026**
-Le véhicule législatif français de transposition — le projet de loi relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité, couramment appelé « loi Résilience » — a été **définitivement adopté le 15 décembre 2026** ([Sénat](https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-relatif-a-la-resilience-des-infrastructures-critiques-et-au-renforcement-de-la-cybersecurite.html)). À cette date de vérification, sa promulgation n'était pas constatée, et une trentaine de décrets d'application restent à paraître ([Dastra](https://www.dastra.eu/fr/blog/loi-resilience-nis2-adoptee/62234)). La directive devait être transposée pour le 17 octobre 2024.
+⏱ **ÉTAT DE L'ART — le statut en France au 30/12/2026**
+La transposition française est faite : c'est la [loi n° 2026-1234 du 23 décembre 2026](https://www.senat.fr/dossier-legislatif/pjl24-033.html) relative à la résilience des infrastructures critiques et au renforcement de la cybersécurité, couramment appelée « loi Résilience ». Elle a été **publiée au Journal officiel le 24 décembre 2026**. Une trentaine de décrets d'application restent à paraître ([Dastra](https://www.dastra.eu/fr/blog/loi-resilience-nis2-adoptee/62234)). La directive devait être transposée pour le 17 octobre 2024.
 
-Ce que le texte voté fixe déjà[^resil] :
+Ce que la loi fixe déjà[^resil] :
 
-- une obligation de gestion des risques, avec responsabilité des dirigeants (article 14) ;
-- la notification des incidents importants à l'ANSSI en trois temps : **24 heures, 72 heures, un mois** (article 17) ;
-- des amendes allant jusqu'à **10 M€ ou 2 % du chiffre d'affaires mondial** pour les entités essentielles, **7 M€ ou 1,4 %** pour les importantes (article 37).
+- une obligation de gestion des risques, avec responsabilité des dirigeants, qui approuvent les mesures, les supervisent et doivent être formés (article 16) ;
+- la notification des incidents importants à l'ANSSI en trois temps : **24 heures, 72 heures, un mois** (article 19) ;
+- des amendes allant jusqu'à **10 M€ ou 2 % du chiffre d'affaires mondial** pour les entités essentielles, **7 M€ ou 1,4 %** pour les importantes (article 40). L'État, les collectivités et leurs établissements publics administratifs en sont exclus, mais la commission des sanctions peut leur imposer un plan de remédiation sous trois mois.
 
 Ce qu'il ne fixe pas : le détail des mesures et le calendrier des contrôles, renvoyés aux décrets. Le gouvernement vise une conformité complète à l'horizon fin 2028.
 📎 [S-01] [S-02] — directive et dossier législatif public, consultés le 24/12/2026.
 
-**Ce que cela change pour votre programme de MCS — et c'est le point important du chapitre.** L'attente de la promulgation et des décrets ne suspend rien, pour trois raisons :
+**Ce que cela change pour votre programme de MCS — et c'est le point important du chapitre.** L'attente des décrets ne suspend rien, pour trois raisons :
 
 1. Les délais de mise en conformité, une fois les textes publiés, sont courts au regard du temps nécessaire pour construire un inventaire fiable et une propriété d'actif. Une organisation qui attend le texte pour commencer aura déjà perdu.
 2. Vos **clients** vous imposeront des exigences avant le régulateur. Une entité soumise doit maîtriser sa chaîne de sous-traitance : les questionnaires arrivent donc en amont de la loi, et ils arrivent déjà.
@@ -238,7 +238,7 @@ Une directive européenne doit être transposée pour s'appliquer, et l'attente 
 2. Un client vous oppose une directive publiée par une autorité étrangère et exige que vous vous y conformiez. Comment répondez-vous sans être ni fermé ni juridiquement imprudent ?
 3. Vous êtes certifié selon une norme de management de la sécurité et 40 % de votre parc est hors support. Est-ce compatible ? Qu'est-ce que cela vous apprend sur ce qu'une certification atteste ?
 
-[^resil]: IT for Business, [Loi Résilience : NIS 2 adopté, ce qui s'applique](https://www.itforbusiness.fr/loi-resilience-nis-2-adopte-ce-qui-sapplique-111195), 15 décembre 2026.
+[^resil]: Sénat, [texte définitif de la loi](https://www.senat.fr/leg/tas26-045.html), adopté le 15 décembre 2026, articles 16, 19 et 40. Résumé : IT for Business, [Loi Résilience : NIS 2 adopté, ce qui s'applique](https://www.itforbusiness.fr/loi-resilience-nis-2-adopte-ce-qui-sapplique-111195), 15 décembre 2026.
 [^r2690]: Règlement d'exécution (UE) 2024/2690 du 17 octobre 2024, annexe, point 6.6, sur [EUR-Lex](https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj?locale=fr).
 [^recyf]: ANSSI, [NIS 2 : l'ANSSI poursuit et renforce sa dynamique d'accompagnement](https://cyber.gouv.fr/actualites/nis-2-lanssi-poursuit-et-renforce-sa-dynamique-daccompagnement/).
 [^srp]: ENISA, [Single Reporting Platform](https://www.enisa.europa.eu/topics/product-security-and-certification/single-reporting-platform-srp) ; Help Net Security, [ENISA CRA Single Reporting Platform](https://www.helpnetsecurity.com/2026/09/14/enisa-cra-single-reporting-platform/), 14 septembre 2026.

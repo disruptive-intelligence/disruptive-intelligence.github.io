@@ -205,7 +205,7 @@ Glossaire des termes essentiels mobilisés dans le cours. Sélection volontairem
 
 **MITRE ATT&CK** — Framework de catégorisation des TTPs adverses. Référence mondiale en CTI. Mises à jour régulières. attack.mitre.org. Ch.74.
 
-**NIS2** — Directive UE 2022/2555 sur sécurité réseaux et SI. En France, transposée par la loi Résilience, adoptée définitivement le 15 décembre 2026. Ch.7.
+**NIS2** — Directive UE 2022/2555 sur sécurité réseaux et SI. En France, transposée par la loi Résilience du 23 décembre 2026. Ch.7.
 
 **Note courte** — Format de communication OSINT standard, 1 page A4, structure stable (en-tête, BLUF, contexte, faits cotés, limites, recommandations). Ch.87.
 

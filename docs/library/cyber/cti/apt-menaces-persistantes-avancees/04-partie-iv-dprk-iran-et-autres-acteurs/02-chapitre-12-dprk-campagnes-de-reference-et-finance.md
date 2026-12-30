@@ -23,7 +23,7 @@ Ce chapitre documente les campagnes nord-coréennes les plus emblématiques, en 
 
 **Attribution** : FBI, NSA, DHS attribuent publiquement à la DPRK en décembre 2014. Le FBI l’annonce le 19 décembre, moins d’un mois après l’attaque : une rapidité inédite alors, et critiquée faute de preuves publiées. L’inculpation de 2018 les a fournies.[^park]
 
-**Leçons** : la DPRK est prête à conduire des opérations cyber coûteuses pour des motifs politiques/de réputation, pas seulement financiers. 
+**Leçons** : la DPRK est prête à conduire des opérations cyber coûteuses pour des motifs politiques/de réputation, pas seulement financiers.
 
 ## 12.2 Bangladesh Bank (février 2016) — premier braquage SWIFT étatique
 
@@ -176,7 +176,7 @@ L’asymétrie reste forte (les attaquants n’ont qu’à trouver une route de 
 
 La conséquence la plus grave des cyberopérations DPRK est leur **financement direct du programme nucléaire et balistique nord-coréen**. Les estimations ONU et US convergent : une part significative du financement du programme d’armement depuis 2016-2017 vient du cybervol.
 
-**Implication stratégique** : les cyberopérations nord-coréennes ne sont pas un « problème cyber » — elles sont un **problème de sécurité internationale** lié directement à la non-prolifération nucléaire. 
+**Implication stratégique** : les cyberopérations nord-coréennes ne sont pas un « problème cyber » — elles sont un **problème de sécurité internationale** lié directement à la non-prolifération nucléaire.
 
 **Conséquence pour la réponse internationale** : le cadre de sanctions et de contre-mesures s’est durci significativement depuis 2022. Les indictments DOJ contre des opérateurs DPRK et des facilitators, les sanctions OFAC sur des adresses et des entités, les opérations de saisies d’actifs (dont plus de 1,2 milliard de dollars issus du vol de Binance, en novembre 2026) construisent une pression croissante.
 

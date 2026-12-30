@@ -36,10 +36,9 @@ Les **parsers Plaso** sont les modules qui extraient les événements de chaque 
 
 Les pièges de Plaso : le temps de traitement est long (plusieurs heures pour une image de 500 Go), le volume de données produit est massif (il faut filtrer agressivement), et les parsers peuvent produire des faux positifs (événements mal interprétés ou dupliqués entre parsers).
 
-**Deux façons de gagner du temps :**
+**Deux façons de gagner du temps** valent d'être connues. La **mini-timeline** consiste à lancer Plaso seulement sur la collecte KAPE ou UAC, ou à assembler les CSV des outils Zimmerman. Elle prend quelques minutes au lieu de plusieurs heures, et suffit pour la plupart des triages.
 
-- **Mini-timeline** : lancer Plaso seulement sur la collecte KAPE ou UAC, ou assembler les CSV des outils Zimmerman. Quelques minutes au lieu de plusieurs heures, et cela suffit pour la plupart des triages.
-- **Pivot** : partir d'un événement sûr (l'alerte, une exécution prouvée) et lire dix minutes avant, dix minutes après. Élargir ensuite. Lire une super timeline depuis le début ne mène nulle part.
+Le **pivot** est une façon de lire. On part d'un événement sûr, l'alerte ou une exécution prouvée, et l'on regarde dix minutes avant, dix minutes après, puis on élargit. Lire une super timeline depuis le début ne mène nulle part.
 
 ## 10.3 Visualisation et analyse avec Timeline Explorer et Timesketch
 

@@ -134,11 +134,7 @@ Cette analyse est faite à l’échelle massive par les FAI et les agences. Elle
 
 *Un Raspberry Pi Zero 2 W suffit à faire tourner ce montage pour un foyer. Image : Anil Öztas, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Zero_2_W_--_2024_--_0008.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
-**Trois briques, trois rôles :**
-
-- **AdGuard Home** (ou **Pi-hole**) reçoit les requêtes des appareils et bloque les domaines indésirables.
-- **Unbound** fait la résolution lui-même : il interroge la racine, puis l’extension, puis le serveur du domaine. Il vérifie aussi les signatures DNSSEC.
-- **WireGuard** permet au téléphone d’utiliser le tout à distance, en 4G ou 5G.
+**Trois briques, trois rôles.** **AdGuard Home** (ou **Pi-hole**) reçoit les requêtes des appareils et bloque les domaines indésirables. **Unbound** fait la résolution lui-même : il interroge la racine, puis l’extension, puis le serveur du domaine, et vérifie aussi les signatures DNSSEC. **WireGuard** permet au téléphone d’utiliser le tout à distance, en 4G ou 5G.
 
 ```mermaid
 flowchart TD
@@ -160,8 +156,7 @@ flowchart TD
 |AdGuard Home + résolveur chiffré|Non|Le résolveur|Oui|
 |VPN avec son propre DNS|Non|Le VPN|Selon le service|
 
-- **Unbound supprime un intermédiaire, pas l’observateur.** Entre lui et les serveurs du domaine, rien n’est chiffré : le chiffrement de ce trajet reste expérimental (RFC 9539). Unbound limite seulement ce que voient la racine et l’extension, en ne leur envoyant que la partie utile du nom[^unbound].
-- **Dans tous les cas sans VPN**, le FAI voit l’adresse IP jointe et, le plus souvent, le nom du site dans le SNI (19.4).
+Il faut bien comprendre ce que change Unbound : **il supprime un intermédiaire, pas l’observateur**. Entre lui et les serveurs du domaine, rien n’est chiffré, car le chiffrement de ce trajet reste expérimental (RFC 9539). Unbound limite seulement ce que voient la racine et l’extension, en ne leur envoyant que la partie utile du nom[^unbound]. Et dans tous les cas sans VPN, le FAI voit l’adresse IP jointe et, le plus souvent, le nom du site dans le SNI (19.4).
 
 **Les étapes :**
 
@@ -181,11 +176,9 @@ flowchart TD
 - **Oublier la panne.** Si la machine s’arrête, plus rien ne s’ouvre à la maison. Noter comment revenir au DNS de la box.
 - **Oublier les mises à jour.** C’est un serveur de plus à entretenir.
 
-**Les limites :**
+**Les limites** tiennent aux appareils autant qu’au montage. Une application ou une télévision peut embarquer son propre DoH et ignorer le réglage. Le blocage par nom de domaine ne retire pas non plus les publicités servies par le site lui-même, comme sur YouTube : on garde donc uBlock Origin dans le navigateur (Ch 24).
 
-- Une application ou une télévision peut embarquer son propre DoH et ignorer le réglage.
-- Le blocage par nom de domaine ne retire pas les publicités servies par le site lui-même, comme sur YouTube. Garder uBlock Origin dans le navigateur (Ch 24).
-- Un tunnel WireGuard vers chez soi fait sortir le téléphone avec **l’adresse IP de la maison**. C’est utile sur un Wi-Fi public, mais cela ne remplace ni un VPN mutualisé, ni Tor.
+Un tunnel WireGuard vers chez soi fait enfin sortir le téléphone avec **l’adresse IP de la maison**. C’est utile sur un Wi-Fi public, mais cela ne remplace ni un VPN mutualisé, ni Tor.
 
 **Quel montage choisir ?**
 

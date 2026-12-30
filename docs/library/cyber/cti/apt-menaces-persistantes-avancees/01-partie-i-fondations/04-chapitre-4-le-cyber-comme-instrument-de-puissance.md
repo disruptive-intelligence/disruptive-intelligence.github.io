@@ -86,21 +86,21 @@ Pour l’analyste APT, ces signaux doivent être lus prudemment. Les biais de co
 ## 4.5 Fil rouge — BLACKOUT Épisode 2
 
 > **⚡ BLACKOUT — Épisode 2 : pourquoi un opérateur énergie ?**
-> 
+>
 > Le CERT élargit le cadrage de l’analyse. La question « qui attaque ? » ne peut pas être répondue sans d’abord répondre à « pourquoi cette cible ? »
-> 
+>
 > **Profil de la victime** : opérateur de distribution d’énergie européen, 4 pays (France, Belgique, Allemagne, Pays-Bas), classement OIV en France (arrêté sectoriel énergie), entité essentielle NIS 2. Infrastructure de supervision SCADA reliée à plusieurs dizaines de postes de transformation haute tension. Pas de position publique politique marquée ; pas de contentieux notable avec des acteurs étatiques ; pas de rôle spécifique dans le soutien à l’Ukraine (au-delà de la solidarité européenne générale).
-> 
+>
 > **Secteur d’activité** : l’énergie est un secteur **stratégique structurel**. Les cibles énergie sont attaquées par :
-> 
+>
 > - **La Russie** : deux services visent l’énergie. **Sandworm** (GRU) a frappé le réseau ukrainien dès 2015. Le **Centre 16 du FSB** (Berserk Bear / Static Tundra) cartographie l’énergie occidentale depuis plus de dix ans, et plusieurs gouvernements lui attribuent le sabotage de l’énergie polonaise de décembre 2025. Objectif : démonstration de capacité, pré-positionnement pour sabotage.
 > - **La Chine (Volt Typhoon et clusters similaires)** : doctrine de pré-positionnement stratégique, ciblage énergie documenté aux US et dans le Pacifique (Guam), extension possible à l’Europe dans le contexte Taïwan. Objectif : capacité de dissuasion / représailles.
 > - **L’Iran (IRGC)** : longtemps limité à sa région. Depuis 2026, l’unité Shahid Kaveh vise des équipements industriels européens peu protégés, y compris de petites centrales hydroélectriques françaises. Mode opératoire différent : ciblage opportuniste, effet immédiat, revendication.
 > - **Les cybercriminels** : l’énergie est une cible rentable (Colonial Pipeline, 2021). Ici, ni chiffrement ni demande de rançon : l’hypothèse **perd du poids**, sans disparaître. Une extorsion sans chiffrement ou la revente de l’accès ne laisserait pas plus de traces à ce stade.
 > - **Les hacktivistes** : ils revendiquent, en général vite. Aucun message ici : hypothèse peu probable pour l’instant.
-> 
+>
 > **Diagnostic intermédiaire** : le profil cible + l’absence d’intention monétaire + la patience opérationnelle + le positionnement OT orientent vers **une APT étatique en phase de pré-positionnement**. Les candidats principaux sont **les services russes (GRU ou FSB)** et **Volt Typhoon ou un cluster chinois similaire**. L’Iran est moins probable : la discrétion observée ne correspond pas à ses opérations récentes en Europe. Les autres acteurs étatiques sont possibles mais improbables a priori.
-> 
+>
 > Le CERT verrouille ce cadrage dans son journal d’investigation et passe au profilage détaillé des TTP, pour les confronter aux profils connus des candidats (Parties II à V du cours).
 
 [^otan-varsovie]: OTAN, [communiqué du sommet de Varsovie](https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2016/07/09/warsaw-summit-communique), 9 juillet 2016.

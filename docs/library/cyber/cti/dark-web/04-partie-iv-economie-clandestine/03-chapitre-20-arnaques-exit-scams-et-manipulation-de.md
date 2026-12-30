@@ -61,23 +61,13 @@ Malgré les mécanismes de confiance, l'arnaque est structurelle dans l'écosyst
 
 ## 20.3 Ce que font les acheteurs, ce que doit faire l'investigateur
 
-**Comportements observés chez les acheteurs expérimentés**, utiles pour lire un forum :
-
-- ils ne traitent qu'avec des vendeurs anciens et bien notés ;
-- ils passent par l'escrow de la plateforme et refusent le paiement anticipé (FE) ;
-- ils laissent peu de fonds sur le marché ;
-- ils vérifient les clés PGP ;
-- ils retirent tout aux premiers signes de fuite, ce qui peut **précipiter** cette fuite.
+**Les acheteurs expérimentés** ont des habitudes utiles à connaître pour lire un forum. Ils ne traitent qu'avec des vendeurs anciens et bien notés, vérifient les clés PGP, passent par l'escrow de la plateforme et refusent le paiement anticipé (FE). Ils laissent aussi peu de fonds sur le marché, et retirent tout aux premiers signes de fuite, ce qui peut **précipiter** cette fuite.
 
 **Lecture** : une annonce qui impose l'inverse (paiement direct, hâte, clé absente) vise des débutants.
 
-**Pour l'investigateur** :
+**L'investigateur**, lui, ne présume rien : une annonce est une affirmation à vérifier, ni vraie ni fausse par défaut. Il fait vérifier les échantillons publics par l'organisation concernée avant d'allouer des ressources à une piste, et compare les pseudonymes d'un forum à l'autre pour détecter les usurpations.
 
-- **Ne rien présumer** : une annonce est une affirmation à vérifier, ni vraie ni fausse par défaut.
-- **Faire vérifier les échantillons publics** par l'organisation concernée avant d'allouer des ressources à une piste.
-- **Cross-checker les pseudonymes** sur multiple forums pour détecter les impersonations.
-- **Ne jamais payer pour « débloquer » information** — c'est souvent une arnaque, et toujours un risque pénal (Ch.22).
-- **Valider via autorités ou victime** quand possible — un breach revendiqué mais non confirmé par la victime reste une revendication. Mais une victime peut aussi nier à tort, ou ne pas savoir encore.
+Il **ne paie jamais pour « débloquer » une information** : c'est souvent une arnaque, et toujours un risque pénal (Ch.22). Quand c'est possible, il valide auprès des autorités ou de la victime. Une compromission revendiquée mais non confirmée par la victime reste une revendication. L'inverse existe aussi : une victime peut nier à tort, ou ne pas savoir encore.
 
 ## 20.4 Les grands exit scams
 

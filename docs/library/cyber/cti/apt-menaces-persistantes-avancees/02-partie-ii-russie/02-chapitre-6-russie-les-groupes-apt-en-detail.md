@@ -113,12 +113,11 @@ D’autres attaques ont eu un effet physique sur l’énergie **sans** être att
 - **Campagne Ukraine 2022-présent** : série continue de wipers, tentatives sur les infrastructures critiques (Industroyer2 déjouée), ciblage des télécoms et des médias, opérations OT sur les réseaux électriques ukrainiens coordonnées avec des frappes militaires.
 - **Viasat KA-SAT (février 2022)** : attaque via **AcidRain** contre les terminaux satellite du fournisseur Viasat, timing synchronisé avec l’invasion. Impact principal : communications militaires ukrainiennes. Impact collatéral notable : 5 800 éoliennes allemandes reliées par le même service satellite, privées de contrôle à distance (elles ont continué à tourner en mode automatique).[^viasat-eolien] Attribution publique par UE, UK, US (mai 2022).
 
-**Évolution récente (2024-2026)** :
+**Évolution récente (2024-2026)** : Sandworm reste actif en Ukraine et élargit son ciblage. Microsoft a décrit en 2025 **BadPilot**, une sous-équipe spécialisée dans l’accès initial. Elle exploite en masse des équipements exposés, y compris aux États-Unis et au Royaume-Uni, puis trie les victimes utiles.
 
-- **BadPilot** (Microsoft, 2025) : une sous-équipe spécialisée dans l’accès initial exploite en masse des équipements exposés, y compris aux États-Unis et au Royaume-Uni, puis trie les victimes utiles.
-- **Ukraine** : wipers contre les céréales, l’énergie, la logistique et les universités ; Kyivstar, premier opérateur mobile du pays, paralysé en décembre 2023.
-- **Pologne, décembre 2025** : ESET rapproche DynoWiper de Sandworm, avec une confiance **moyenne** ; les gouvernements retiennent le Centre 16 du FSB (6.7).
-- **Cisco FMC, septembre 2026** : Talos signale une activité liée à Sandworm, avec Cyclops Blink, après exploitation de consoles de gestion de pare-feu.
+En **Ukraine**, les wipers ont visé les céréales, l’énergie, la logistique et les universités, après la paralysie de Kyivstar, premier opérateur mobile du pays, en décembre 2023.
+
+Deux affaires montrent la prudence nécessaire dans l’attribution. Pour la **Pologne, en décembre 2025**, ESET rapproche DynoWiper de Sandworm avec une confiance **moyenne**, alors que les gouvernements retiennent le Centre 16 du FSB (6.7). En **septembre 2026**, Talos a signalé une activité liée à Sandworm, avec Cyclops Blink, après exploitation de consoles de gestion de pare-feu Cisco FMC.
 
 ## 6.4 GRU Unit 29155
 

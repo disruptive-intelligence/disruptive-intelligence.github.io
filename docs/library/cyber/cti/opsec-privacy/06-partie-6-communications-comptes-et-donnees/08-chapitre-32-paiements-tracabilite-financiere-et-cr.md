@@ -80,11 +80,11 @@ Une carte prépayée anonyme n’est possible dans l’UE que pour de petits mon
 
 En France, les enlèvements et séquestrations visant des détenteurs de cryptomonnaies et leurs proches ont explosé : 18 procédures en 2024, 67 en 2025, 98 de janvier à mi-novembre 2026, selon le parquet national spécialisé[^cryptorapt]. Les cibles sont repérées par les réseaux sociaux, la presse, l’adresse d’entreprise, et par des **fuites de données** de services du secteur.
 
-- **Ne pas en parler**, y compris à l’imparfait. Pas de pseudonyme crypto relié au nom, pas de tenue ni d’autocollant, pas de colis de portefeuille matériel à son domicile.
-- **Adresse du domicile** : l’occulter du registre des entreprises (Ch 6), ne pas la donner aux plateformes au-delà de l’obligation légale.
-- **Ne pas pouvoir tout transférer seul et sur-le-champ** : signature à plusieurs, délai de retrait, avoirs principaux en un autre lieu. Et le faire savoir à ses proches.
-- **Prévenir la famille** : ce sont souvent les parents, enfants ou conjoints qui sont visés. Mot de passe d’urgence, faux livreurs, vérification d’identité avant d’ouvrir.
-- **Pendant** : la vie passe avant l’argent. Après : 17 ou 112 immédiatement ; les fonds peuvent parfois être gelés dans les heures qui suivent.
+La première protection est de **ne pas en parler**, y compris à l’imparfait. Pas de pseudonyme crypto relié au nom, pas de tenue ni d’autocollant, pas de colis de portefeuille matériel à son domicile. L’**adresse du domicile** s’occulte du registre des entreprises (Ch 6), et ne se donne pas aux plateformes au-delà de l’obligation légale.
+
+La deuxième est de **ne pas pouvoir tout transférer seul et sur-le-champ** : signature à plusieurs, délai de retrait, avoirs principaux en un autre lieu. Et de le faire savoir à ses proches, car ce sont souvent les parents, enfants ou conjoints qui sont visés. On **prévient la famille** : mot de passe d’urgence, méfiance envers les faux livreurs, vérification d’identité avant d’ouvrir.
+
+**Pendant** une agression, la vie passe avant l’argent. **Après**, on appelle le 17 ou le 112 immédiatement ; les fonds peuvent parfois être gelés dans les heures qui suivent.
 
 ## 32.8 La ligne rouge
 

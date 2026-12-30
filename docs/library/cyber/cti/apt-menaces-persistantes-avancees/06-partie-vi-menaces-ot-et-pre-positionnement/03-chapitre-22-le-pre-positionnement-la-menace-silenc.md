@@ -168,32 +168,32 @@ Le pré-positionnement est une menace crédible pour l’Europe. Implications op
 - **Collaboration CERT nationale + sectoriel + international** : le modèle Ukraine est une référence.
 - **Préparation à la réponse** : exercices sur les scénarios de pré-positionnement détecté, avec le dilemme éradication/surveillance.
 
-**Cadre réglementaire** : **NIS 2** (entrée en application 2024) impose aux entités essentielles européennes des obligations de cybersécurité renforcées incluant la gestion des menaces étatiques. Le **règlement sur la cybersolidarité** (UE 2025/38) crée un réseau de centres de détection et une réserve d’intervention. En France, la loi Résilience a été votée en décembre 2026 (Ch.23).
+**Cadre réglementaire** : **NIS 2** (entrée en application 2024) impose aux entités essentielles européennes des obligations de cybersécurité renforcées incluant la gestion des menaces étatiques. Le **règlement sur la cybersolidarité** (UE 2025/38) crée un réseau de centres de détection et une réserve d’intervention. En France, la loi Résilience du 23 décembre 2026 la transpose (Ch.23).
 
 ## 22.9 Fil rouge — BLACKOUT Épisode 5
 
 > **⚡ BLACKOUT — Épisode 5 : pré-positionnement confirmé**
-> 
+>
 > Après plusieurs semaines d’investigation, le CERT consolide l’analyse : **BLACKOUT est un cas de pré-positionnement**. Les éléments convergents :
-> 
+>
 > **Exfiltration faible mais ciblée** : quelques dizaines de mégaoctets sortis en 42 jours. Le volume est petit ; le **contenu** compte. Des schémas électriques et un export de l’annuaire tiennent dans cette taille. Ce n’est pas de l’espionnage industriel de masse, c’est cohérent avec une préparation.
-> 
+>
 > **Absence d’action destructive** : aucune modification des automates détectée, aucune tentative d’interaction avec les SIS, aucun wiper déposé, aucun ransomware.
-> 
+>
 > **Maintenance de l’accès** : l’attaquant a créé **trois mécanismes de persistence indépendants** sur le poste d’ingénierie OT (DLL sideloading initial, tâche planifiée, service modifié). Ce n’est pas une tentative ponctuelle — c’est une présence conçue pour durer.
-> 
+>
 > **Reconnaissance du processus industriel** : l’analyse des logs révèle que l’attaquant a consulté pendant plusieurs jours les documentations techniques du SCADA, les schémas électriques, les procédures opérationnelles. Il comprenait le processus avant de s’engager plus loin.
-> 
+>
 > **Positionnement stratégique** : le poste d’ingénierie OT compromis a un accès direct à 12 postes de transformation haute tension desservant environ 400 000 foyers. Un attaquant activant cet accès pourrait, théoriquement, provoquer un blackout d’envergure.
-> 
+>
 > **Diagnostic CERT** : **BLACKOUT est un pré-positionnement OT** avec capacité potentielle de sabotage. Les hypothèses restantes sont un service russe (GRU **ou** Centre 16 du FSB), un cluster chinois, ou un acteur non identifié. L’analyse penche vers la Russie, mais **l’incertitude demeure** et sera traitée dans la matrice ACH au Ch.24.
-> 
+>
 > **Décision opérationnelle** : après concertation entre l’opérateur, le CERT, et l’ANSSI (l’opérateur étant OIV), **option A — éradication** est choisie. Raisons :
-> 
+>
 > - Risque opérationnel non acceptable de laisser le pré-positionnement actif (potentiel d’activation si escalade géopolitique).
 > - Contexte européen actuel tendu (conflit ukrainien, tensions énergétiques).
 > - Capacité à déployer une équipe dédiée pour l’éradication complète et simultanée de tous les accès.
-> 
+>
 > L’éradication est planifiée pour les prochains jours. Le Ch.32 documente comment elle s’est déroulée et quelles leçons ont été tirées.
 
 [^volt-det]: CISA et partenaires, [Volt Typhoon dans les infrastructures critiques](https://www.cisa.gov/news-events/cybersecurity-advisories/aa24-038a), 7 février 2024.

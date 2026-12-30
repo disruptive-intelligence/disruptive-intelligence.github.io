@@ -22,27 +22,19 @@ Avant tout outil technique, l'analyste dark web doit maîtriser le cadre légal 
 - **323-3-1** : la détention et la diffusion d'outils conçus pour commettre ces infractions, **sans motif légitime**. La recherche et la sécurité informatique sont citées comme motifs légitimes : encore faut-il pouvoir le démontrer (mission écrite, périmètre, journal).
 - **323-3-2** : administrer une plateforme en ligne qui facilite sciemment des transactions illicites. Il vise les opérateurs de marchés.
 
-**Autres textes à connaître** :
-
-- **Recel (321-1)** : détenir ou utiliser le produit d'un délit en connaissance de cause. En février 2026, la Cour de cassation l'a admis pour une **information** détournée et utilisée[^recel-info].
-- **Collecte déloyale (226-18)** : recueillir des données personnelles par un moyen frauduleux, déloyal ou illicite (5 ans, 300 000 €).
-- **Usurpation d'identité (226-4-1)** : un personnage inventé, oui ; l'identité ou la photo d'une **personne réelle**, non.
+**D'autres textes complètent ce socle.** Le **recel** (321-1) consiste à détenir ou utiliser le produit d'un délit en connaissance de cause. En février 2026, la Cour de cassation l'a admis pour une **information** détournée et utilisée[^recel-info]. La **collecte déloyale** (226-18) vise celui qui recueille des données personnelles par un moyen frauduleux, déloyal ou illicite (5 ans, 300 000 €). L'**usurpation d'identité** (226-4-1) fixe enfin la limite des profils d'enquête : un personnage inventé, oui ; l'identité ou la photo d'une **personne réelle**, non.
 
 **Loi du 24 juillet 2015 sur le renseignement** et articles associés dans le Code de la sécurité intérieure : cadre des activités de renseignement encadrées par l'État. L'analyste privé n'opère pas sous ce régime, mais les agences partenaires (DGSI, DGSE) peuvent.
 
 **Loi Informatique et Libertés + RGPD**. La collecte et le traitement de données personnelles exposées (même exposées par un attaquant) restent soumis aux régimes de protection. Un analyste qui capture un dump contenant des données personnelles doit gérer ce stock selon les règles applicables — base légale de traitement, minimisation, sécurisation, suppression post-exploitation.
 
-**Signaler : qui est obligé ?**
-
-- **Fonctionnaires, officiers publics et autorités constituées** : l'article 40 du code de procédure pénale impose d'aviser le procureur d'un crime ou d'un délit appris dans l'exercice des fonctions. Le statut d'OIV d'une entreprise ne crée **pas** cette obligation pour ses salariés.
-- **Tout le monde** : l'article 434-1 du code pénal punit le fait de taire un **crime** que l'on pourrait encore empêcher ou limiter.
-- **Contenus illicites en ligne** : PHAROS (internet-signalement.gouv.fr).
+**Signaler : qui est obligé ?** L'article 40 du code de procédure pénale impose aux **fonctionnaires, officiers publics et autorités constituées** d'aviser le procureur d'un crime ou d'un délit appris dans l'exercice de leurs fonctions. Le statut d'OIV d'une entreprise ne crée **pas** cette obligation pour ses salariés. En revanche, l'article 434-1 du code pénal concerne **tout le monde** : il punit le fait de taire un **crime** que l'on pourrait encore empêcher ou limiter. Les contenus illicites en ligne se signalent à PHAROS (internet-signalement.gouv.fr).
 
 **Cadre ANSSI / OIV**. Les OIV ont obligation de notification d'incidents significatifs à l'ANSSI. Les prestataires PASSI/PDIS/PRIS opèrent sous qualification.
 
 ## 22.2 Le cadre européen
 
-**Directive NIS 2 (UE 2022/2555)**. En France, la loi « Résilience » qui la transpose a été adoptée définitivement le 15 décembre 2026 ; ses décrets fixeront le détail. Vérifier l'état en vigueur avant de citer une obligation. Obligations de cybersécurité et notification pour les entités essentielles et importantes dans 18 secteurs. Les analystes opérant pour ces entités ont un rôle dans la posture de notification.
+**Directive NIS 2 (UE 2022/2555)**. En France, la loi « Résilience » du 23 décembre 2026 la transpose ; ses décrets fixeront le détail. Vérifier l'état en vigueur avant de citer une obligation. Obligations de cybersécurité et notification pour les entités essentielles et importantes dans 18 secteurs. Les analystes opérant pour ces entités ont un rôle dans la posture de notification.
 
 **RGPD**. Régit les données personnelles. Les dumps contenant données personnelles doivent être traités avec base légale (intérêt légitime de l'investigation, mission de service public, etc.), minimisation, sécurité.
 

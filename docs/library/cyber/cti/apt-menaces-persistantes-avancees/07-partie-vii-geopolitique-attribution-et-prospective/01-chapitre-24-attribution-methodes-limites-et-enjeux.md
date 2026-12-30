@@ -148,18 +148,18 @@ Les vendors CTI privés produisent massivement des attributions — avec forces 
 ## 24.7 Fil rouge — BLACKOUT Épisode 6
 
 > **⚡ BLACKOUT — Épisode 6 : la matrice ACH complète**
-> 
+>
 > Le CERT met à plat l’attribution avec une matrice ACH. Les hypothèses testées :
-> 
+>
 > - **H1a** : Sandworm (GRU, unité 74455).
 > - **H1b** : Berserk Bear / Static Tundra (Centre 16 du FSB).
 > - **H2** : cluster chinois (Volt Typhoon ou similaire) — pré-positionnement stratégique.
 > - **H3** : nouveau cluster étatique non attribué — acteur émergent, intention indéterminée.
 > - **H4** : acteur non-étatique sophistiqué — cybercriminel de haut niveau.
 > - **H5** : faux drapeau, un acteur imitant un service russe ou chinois.
-> 
+>
 > **Matrice ACH (extrait)** :
-> 
+>
 > |Évidence                                         |H1a GRU|H1b FSB|H2 Chine|H4 Crime|Valeur|
 > |-------------------------------------------------|:-----:|:-----:|:------:|:------:|------|
 > |Exploitation Ivanti CVE-2024-21887               |C      |C      |C       |C       |Nulle |
@@ -171,11 +171,11 @@ Les vendors CTI privés produisent massivement des attributions — avec forces 
 > |Vol limité à des schémas et à l’annuaire         |C      |C      |C       |I       |Moyenne|
 > |Pays visés : soutiens de l’Ukraine               |C      |C      |N       |N       |Faible|
 > |Aucune demande d’argent                          |C      |C      |C       |I       |Forte |
-> 
+>
 > **Lecture** : C = cohérent ; I = incohérent ; N = ne discrimine pas. La colonne **Valeur** dit si l’indice aide à départager. H3 (acteur inconnu) n’a pas de colonne : rien ne peut le contredire, donc le tableau ne peut pas le tester. H5 se traite à part, en cherchant des indices trop voyants.
-> 
+>
 > **Ce que montre le tableau** :
-> 
+>
 > - **H1a** : une incohérence, l’absence de code propre à Sandworm.
 > - **H1b** : aucune incohérence, ce qui n’est pas une preuve.
 > - **H2** : une incohérence faible, car une balise régulière se configure en une minute.
@@ -183,22 +183,22 @@ Les vendors CTI privés produisent massivement des attributions — avec forces 
 > - **H5** : aucun indice trop voyant relevé.
 >
 > **Piège évité** : « LotL dominant » et « pas de malware propre » décrivent le **même fait**. Les compter deux fois aurait gonflé H2.
-> 
+>
 > **Conclusion d’attribution** :
-> 
+>
 > - **Acteur étatique** : très probable (80-95 %).
 > - **Service russe (H1a ou H1b)** : hypothèse en tête, confiance **faible à modérée**. Elle repose surtout sur la cible et le contexte, pas sur une preuve technique.
 > - **Choix entre GRU et FSB** : impossible en l’état. Le précédent polonais montre que même des équipes expérimentées divergent.
 > - **Chine (H2)** : possible, non écartée.
-> 
+>
 > **Formulation transmise** : « Pré-positionnement dans un réseau industriel par un acteur étatique, très probable. Origine russe plus vraisemblable que les autres hypothèses, confiance faible à modérée. Unité non déterminée. »
-> 
+>
 > **Indicateurs de révision identifiés** :
-> 
+>
 > - Outil propre à Sandworm, ou infrastructure recoupant celle décrite pour Static Tundra → H1a ou H1b renforcée.
 > - Si un pattern d’infrastructure chinois documenté (routeurs SOHO compromis, C2 via IP résidentielles) est trouvé → H2 renforcée.
 > - Si 2+ opérateurs européens confirment des TTP identiques via ISAC → la campagne est confirmée, mais **pas son auteur** : l’étendue des victimes n’identifie personne à elle seule.
-> 
+>
 > Le CERT transmet le dossier à l’ANSSI pour coordination nationale et aux partenaires européens.
 
 [^olympic]: Kaspersky, [*OlympicDestroyer is here to trick the industry*](https://securelist.com/olympicdestroyer-is-here-to-trick-the-industry/84295/), mars 2018.

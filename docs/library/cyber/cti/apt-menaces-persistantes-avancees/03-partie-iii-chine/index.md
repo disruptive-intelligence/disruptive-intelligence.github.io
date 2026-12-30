@@ -8,9 +8,9 @@ up:
 ---
 
 > **Ce que cette partie apprend.** Comprendre la doctrine cyber chinoise (long game, espionnage économique systémique, pré-positionnement stratégique), cartographier l’appareil cyber chinois (MSS civil, PLA militaire, contractors), identifier les groupes APT chinois majeurs, et analyser les campagnes et tendances récentes — y compris la rupture que constitue Volt Typhoon.
-> 
+>
 > **Ce qu’elle ne couvre pas.** Le traitement approfondi de Volt Typhoon comme cas de pré-positionnement (Ch.22 et Ch.31), les aspects spécifiques OT industriels (Ch.20-21).
-> 
+>
 > **Ce que vous saurez faire après cette partie.** Reconnaître un tradecraft chinois (volumétrie, DLL sideloading, long dwell time), distinguer une opération MSS d’une opération PLA, situer une compromission chinoise dans la stratégie de rattrapage technologique, et anticiper les zones de ciblage prioritaires.
 
 -----

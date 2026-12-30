@@ -21,9 +21,11 @@ La **loyauté** porte sur la façon dont la preuve a été obtenue. La règle d�
 | **Particulier, entreprise victime** | Pénal | Pas écartée pour ce seul motif : le juge en apprécie la valeur, après débat contradictoire |
 | **Employeur, partie privée** | Civil, prud'hommes | Admise seulement si elle est **indispensable** au droit à la preuve et si l'atteinte est **proportionnée** |
 
-- **Au pénal**, la preuve est libre (article 427 du Code de procédure pénale). La chambre criminelle juge de longue date qu'un juge ne peut pas écarter la pièce d'un particulier au seul motif qu'elle a été obtenue de façon déloyale. La limite : l'autorité publique ne doit pas avoir participé, même indirectement, à son obtention.[^fo-loyaute]
-- **Au civil**, le revirement date du 22 décembre 2023, par un arrêt d'assemblée plénière.[^cass-2023]
-- **Recevable ne veut pas dire licite.** L'entreprise qui s'introduit dans le serveur de l'attaquant pour récupérer ses données commet elle-même une infraction (article 323-1 du Code pénal), même si la pièce est versée au dossier.
+**Au pénal**, la preuve est libre (article 427 du Code de procédure pénale). La chambre criminelle juge de longue date qu'un juge ne peut pas écarter la pièce d'un particulier au seul motif qu'elle a été obtenue de façon déloyale. La limite est que l'autorité publique ne doit pas avoir participé, même indirectement, à son obtention.[^fo-loyaute]
+
+**Au civil**, le revirement date du 22 décembre 2023, par un arrêt d'assemblée plénière.[^cass-2023] Une preuve déloyale n'y est plus écartée d'office, mais elle doit être indispensable et l'atteinte proportionnée. Cette ouverture ne dispense donc pas de la rigueur.
+
+Il faut surtout retenir que **recevable ne veut pas dire licite**. L'entreprise qui s'introduit dans le serveur de l'attaquant pour récupérer ses données commet elle-même une infraction (article 323-1 du Code pénal), même si la pièce est versée au dossier.
 
 L'**intégrité** garantit que la preuve n'a pas été altérée entre le moment de la collecte et le moment de la présentation. C'est le fondement de la chaîne de custody et du hashing : prouver qu'un fichier analysé est identique au fichier collecté, bit pour bit. Sans preuve d'intégrité, la partie adverse peut contester que la preuve a été modifiée — intentionnellement ou accidentellement.
 
@@ -33,23 +35,19 @@ Le **contradictoire** impose que la partie adverse puisse examiner, contester et
 
 *La grand’chambre de la Cour de cassation, à Paris. La formation la plus solennelle, l’assemblée plénière, a fixé la règle du code de téléphone en 2022 et celle de la preuve déloyale en 2023. Image : AlphaGolf4, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Grand_chambre_de_la_Cour_de_cassation.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) (recadrée).*
 
-
 ## 2.2 Code de procédure pénale : perquisitions numériques
 
 Les perquisitions numériques obéissent aux règles générales de la perquisition (autorisation judiciaire, présence de témoins, procès-verbal) adaptées au numérique. Les enquêteurs peuvent saisir les équipements informatiques ou, plus couramment dans la pratique actuelle, réaliser des copies forensic sur place (moins perturbant pour l'activité de l'entreprise). Les réquisitions (articles 60-1 et 77-1-1 du CPP) permettent d'obtenir des données auprès des fournisseurs de services (opérateurs télécom, hébergeurs, éditeurs SaaS, fournisseurs cloud) sans saisie physique.[^cpp-60-1] Les scellés numériques garantissent l'intégrité des supports saisis : le hash calculé au moment de la saisie est l'équivalent numérique du scellé physique apposé sur un sac de preuves.
 
 L'accès aux données chiffrées est un enjeu croissant. L'article 434-15-2 du Code pénal punit le refus de remettre une convention de chiffrement (clé ou mot de passe) demandée par l'autorité judiciaire,[^cp-434-15-2] mais en pratique, si le suspect ne coopère pas et que la clé n'est pas récupérable par ailleurs, les données restent inaccessibles. D'où l'importance du dump mémoire à chaud (la clé de chiffrement BitLocker ou FileVault est en mémoire tant que le volume est déverrouillé).
 
-- **Code d'un téléphone** : l'assemblée plénière a jugé le 7 novembre 2022 que le code de déverrouillage peut être une « convention de déchiffrement » si l'appareil est équipé d'un moyen de cryptologie. Refuser de le donner après réquisition peut donc être un délit.[^fo-code]
-- **Accès au contenu du téléphone** : la Cour de justice de l'UE exige en principe, depuis le 4 octobre 2024, un contrôle préalable par un juge ou une autorité indépendante, sauf urgence justifiée. L'accès doit aussi être proportionné, et la personne informée dès que cela ne gêne plus l'enquête.[^fo-landeck]
-- **Clé détenue par un tiers** : les clés de récupération BitLocker enregistrées dans un compte Microsoft peuvent être remises à la justice. Microsoft l'a fait pour trois ordinateurs dans une enquête du FBI révélée en janvier 2026, et dit recevoir une vingtaine de demandes par an.[^fo-bitlocker-fbi]
+Le cas le plus fréquent est celui du **code d'un téléphone**. L'assemblée plénière a jugé le 7 novembre 2022 que le code de déverrouillage peut être une « convention de déchiffrement » si l'appareil est équipé d'un moyen de cryptologie. Refuser de le donner après réquisition peut donc être un délit.[^fo-code] L'**accès au contenu** obéit à une autre règle. La Cour de justice de l'UE exige en principe, depuis le 4 octobre 2024, un contrôle préalable par un juge ou une autorité indépendante, sauf urgence justifiée. L'accès doit aussi être proportionné, et la personne informée dès que cela ne gêne plus l'enquête.[^fo-landeck]
+
+La clé est parfois **détenue par un tiers**. Les clés de récupération BitLocker enregistrées dans un compte Microsoft peuvent être remises à la justice. Microsoft l'a fait pour trois ordinateurs dans une enquête du FBI révélée en janvier 2026, et dit recevoir une vingtaine de demandes par an.[^fo-bitlocker-fbi]
 
 **Les données chez un prestataire étranger : e-evidence.** Depuis le 18 août 2026, le règlement (UE) 2023/1543 permet à un magistrat d'un État membre d'adresser une **injonction européenne de production** directement au représentant d'un fournisseur (messagerie, cloud, réseau social) situé dans un autre État.[^fo-eevid]
 
-- Délai de réponse : 10 jours, 8 heures en urgence.
-- Une **injonction de conservation** gèle les données pendant 60 jours, le temps de préparer la demande.
-- Un procureur suffit pour identifier un abonné. Il faut un juge pour le trafic et le contenu.
-- La France n'avait pas terminé son adaptation à l'automne 2026.[^fo-eevid-fr]
+Le fournisseur dispose de 10 jours pour répondre, ou de 8 heures en urgence. Une **injonction de conservation** peut geler les données pendant 60 jours, le temps de préparer la demande. L'autorité compétente dépend de ce que l'on cherche : un procureur suffit pour identifier un abonné, il faut un juge pour le trafic et le contenu. La France n'avait pas terminé son adaptation à l'automne 2026.[^fo-eevid-fr]
 
 > **Pour l'entreprise victime :** elle ne peut pas utiliser ces outils elle-même. Elle peut en revanche donner à l'enquêteur ce qui les rend efficaces : identifiants de compte exacts, adresses, horodatages en UTC, et la demande de gel la plus rapide possible.
 
@@ -69,8 +67,9 @@ L'inscription sur la liste des experts exige une compétence technique reconnue 
 | **Expertise privée** | Une partie | Non | Une pièce parmi d'autres, à corroborer |
 | **Constat** | Une partie, par un commissaire de justice | Non | Fait foi des constatations matérielles, pas de l'analyse |
 
-- Un expert inscrit que l'entreprise paie reste un **expert de partie**. Son inscription atteste sa compétence, pas sa neutralité dans ce dossier. Il ne sera en principe plus désigné par le juge dans la même affaire.
-- Le **commissaire de justice** (ex-huissier) est souvent le meilleur allié d'une acquisition privée : il constate l'état du matériel, le numéro de série, l'empreinte calculée devant lui et la mise sous enveloppe scellée.
+Un expert inscrit que l'entreprise paie reste donc un **expert de partie**. Son inscription atteste sa compétence, pas sa neutralité dans ce dossier, et il ne sera en principe plus désigné par le juge dans la même affaire.
+
+Le **commissaire de justice** (ex-huissier) est souvent le meilleur allié d'une acquisition privée. Il constate l'état du matériel, le numéro de série, l'empreinte calculée devant lui et la mise sous enveloppe scellée. L'analyse peut être discutée ensuite, mais l'état de départ ne l'est plus.
 
 ## 2.4 Chaîne de custody
 
@@ -112,13 +111,15 @@ Le RGPD s'applique dès que l'investigation traite des données à caractère pe
 
 L'investigation forensic sur le poste d'un salarié est encadrée par le droit du travail et la jurisprudence de la chambre sociale de la Cour de cassation. Les grands principes : l'employeur peut accéder aux fichiers professionnels du salarié (présomption de caractère professionnel des fichiers sur le poste de travail de l'entreprise), mais les fichiers explicitement marqués « personnel » ou « privé » ne peuvent être ouverts qu'en présence du salarié ou après information (sauf si un événement particulier le justifie — menace sur la sécurité du SI).[^cnil-perso] La charte informatique de l'entreprise (si elle existe, a été communiquée, et est à jour) encadre l'utilisation des outils et les modalités de contrôle. En pratique, impliquer le juridique et le DPO avant toute investigation sur un poste de salarié est indispensable — une preuve obtenue de manière déloyale risque d'être écartée dans un contentieux disciplinaire : depuis 2023, elle n'est admise que si elle est indispensable à l'exercice du droit à la preuve et si l'atteinte portée aux droits du salarié est proportionnée (voir 2.1).
 
-**Ce que la jurisprudence récente change pour l'analyste :**
+**La jurisprudence récente** a déplacé deux repères pour l'analyste. Le premier est que **les journaux sont des données personnelles**. Le 9 avril 2025, la chambre sociale a jugé qu'une adresse IP **interne**, tirée d'un fichier de journalisation, permet d'identifier indirectement un salarié. La réutiliser pour le sanctionner est un autre usage que celui prévu à la collecte : la preuve était illicite.[^fo-ip2025] Elle peut encore être admise si elle est indispensable et proportionnée.
 
-- **Les journaux sont des données personnelles.** Le 9 avril 2025, la chambre sociale a jugé qu'une adresse IP **interne**, tirée d'un fichier de journalisation, permet d'identifier indirectement un salarié. La réutiliser pour le sanctionner est un autre usage que celui prévu à la collecte : la preuve était illicite.[^fo-ip2025] Elle peut encore être admise si elle est indispensable et proportionnée.
-- **« Professionnel » se renverse.** En septembre 2026, la cour d'appel de Rouen a annulé une sanction fondée sur des SMS lus sur un smartphone professionnel : l'appareil séparait un espace personnel et un espace professionnel, la salariée pouvait croire le premier privé.[^fo-rouen]
-- **En pratique** : écrire dans la charte et dans le registre des traitements que les journaux servent aussi aux enquêtes internes ; informer les salariés ; cibler la collecte ; ne pas ouvrir les espaces personnels d'un appareil mobile sans avis juridique.
+Le second est que **la présomption de caractère professionnel se renverse**. En septembre 2026, la cour d'appel de Rouen a annulé une sanction fondée sur des SMS lus sur un smartphone professionnel : l'appareil séparait un espace personnel et un espace professionnel, la salariée pouvait croire le premier privé.[^fo-rouen]
+
+En pratique, il faut écrire dans la charte et dans le registre des traitements que les journaux servent aussi aux enquêtes internes, et en informer les salariés. La collecte reste ciblée, et l'on n'ouvre pas les espaces personnels d'un appareil mobile sans avis juridique.
 
 ## 2.9 Normes internationales
+
+Plusieurs normes encadrent les pratiques forensic. Les quatre normes ISO/IEC de la série 270xx suivent le déroulement d'une enquête, de la collecte au processus global ; d'autres, plus récentes ou plus générales, les complètent.
 
 | Norme | Ce qu'elle couvre |
 |---|---|
@@ -129,9 +130,11 @@ L'investigation forensic sur le poste d'un salarié est encadrée par le droit d
 | **ISO 21043-3, -4 et -5** (2025) | Analyse, interprétation et rapport, pour toutes les sciences forensiques |
 | **ISO/IEC 17025** | Compétence d'un laboratoire (accréditation) |
 
-- La série **ISO 21043** est la nouveauté : elle donne un vocabulaire commun à la police scientifique et au numérique. Sa partie 3 renvoie à la 27037 pour la récupération des données.[^fo-21043]
-- Côté américain, le NIST a examiné en 2022 les bases scientifiques de la discipline (NISTIR 8354) : les méthodes reposent sur l'informatique et sont fiables **quand elles sont bien appliquées**, mais elles ne marchent pas dans tous les cas, et la technique change vite. Exemple courant : une application mise à jour change son format, et l'outil n'affiche plus rien sans prévenir.[^fo-8354]
-- Ces normes ne sont pas obligatoires.[^iso-forensic] S'y référer dans un rapport aide à répondre à la question « pourquoi avez-vous procédé ainsi ? ».
+**ISO 27037** reste la plus utile au quotidien : elle dit comment manipuler un support, quand utiliser un write blocker, comment documenter. La série **ISO 21043** est la nouveauté. Elle donne un vocabulaire commun à la police scientifique et au numérique, et sa partie 3 renvoie à la 27037 pour la récupération des données.[^fo-21043]
+
+Côté américain, le NIST a examiné en 2022 les bases scientifiques de la discipline (NISTIR 8354). Il conclut que les méthodes reposent sur l'informatique et sont fiables **quand elles sont bien appliquées**, mais qu'elles ne marchent pas dans tous les cas, et que la technique change vite. Exemple courant : une application mise à jour change son format, et l'outil n'affiche plus rien sans prévenir.[^fo-8354]
+
+Ces normes ne sont pas obligatoires.[^iso-forensic] S'y référer dans un rapport aide pourtant à répondre à la question « pourquoi avez-vous procédé ainsi ? », et renforce la crédibilité de l'investigation, en France comme à l'international.
 
 ## 2.10 Fil rouge — MUSIC BOX : le cadrage juridique
 

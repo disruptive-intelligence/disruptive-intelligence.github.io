@@ -145,10 +145,13 @@ Configurer son gestionnaire avec Argon2id et paramètres élevés (mémoire ≥ 
 |**FIDO2 / WebAuthn**                        |Excellent (résistant phishing)        |**Recommandé**              |
 |**Clé matérielle FIDO2** (YubiKey, Nitrokey)|Excellent (hardware-bound)            |**Recommandé pour critique**|
 
-- **Ce que le MFA classique ne bloque pas** : un faux site placé entre toi et le vrai (*adversary-in-the-middle*) relaie ton mot de passe **et** ton code, puis garde la session. SMS, TOTP et push tombent tous. Seuls FIDO2 et les clés d’accès résistent, parce que la clé vérifie elle-même le nom du site.
-- **Le code d’appareil** (*device code phishing*) : on te fait saisir un code sur la **vraie** page de Microsoft ou de Google, ce qui connecte l’appareil de l’attaquant. Même une clé FIDO2 n’aide pas. Règle : ne jamais saisir un code que l’on t’a envoyé, seulement celui affiché sur ton propre appareil.
-- **La méthode la plus faible fait la loi** : une clé physique ne sert à rien si le SMS reste accepté en secours.
-- **TOTP** : exporter une sauvegarde chiffrée de l’application. L’application Raivo est à remplacer : revendue en 2023, une mise à jour a effacé les codes d’utilisateurs en 2024.
+**Ce que le MFA classique ne bloque pas.** Un faux site placé entre toi et le vrai (*adversary-in-the-middle*) relaie ton mot de passe **et** ton code, puis garde la session. SMS, TOTP et push tombent tous. Seuls FIDO2 et les clés d’accès résistent, parce que la clé vérifie elle-même le nom du site.
+
+**Le code d’appareil** (*device code phishing*) contourne même cette protection. On te fait saisir un code sur la **vraie** page de Microsoft ou de Google, ce qui connecte l’appareil de l’attaquant. La règle est simple : ne jamais saisir un code que l’on t’a envoyé, seulement celui affiché sur ton propre appareil.
+
+**La méthode la plus faible fait la loi.** Une clé physique ne sert à rien si le SMS reste accepté en secours. Il faut donc relire la liste des méthodes de récupération de chaque compte important, et en retirer les plus fragiles.
+
+Pour le **TOTP**, pense enfin à exporter une sauvegarde chiffrée de l’application. L’application Raivo est à remplacer : revendue en 2023, une mise à jour a effacé les codes d’utilisateurs en 2024.
 
 ## 29.11 Passkeys
 

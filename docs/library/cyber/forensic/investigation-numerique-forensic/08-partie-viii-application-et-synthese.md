@@ -14,7 +14,7 @@ up:
 
 ## Chapitre 30 — Cas complet : compromission Windows avec mouvement latéral et exfiltration
 
-Synthèse du fil rouge MUSIC BOX sous forme de cas autonome. La timeline unifiée de 60 jours est le livrable central.
+Synthèse du fil rouge MUSIC BOX sous forme de cas autonome. Du spearphishing initial (J-60) au rapport final, en passant par le dump RAM, le triage KAPE, l'image disque, l'analyse mémoire (process hollowing, credentials en mémoire), l'analyse des artefacts d'exécution (Prefetch, Amcache, SRUM confirmant l'exfiltration), la détection du mouvement latéral (PsExec traces, RDP traces, SSH vers le serveur Linux), l'investigation AD (Kerberoasting, DCSync), la détection de l'anti-forensics (timestomping, log clearing), et la production du rapport pour le juge et le COMEX. La timeline unifiée de 60 jours est le livrable central.
 
 | Jour | Fait | Sources |
 |---|---|---|
@@ -30,21 +30,13 @@ Synthèse du fil rouge MUSIC BOX sous forme de cas autonome. La timeline unifié
 
 Chaque ligne s'appuie sur au moins deux sources, sauf J-46 et l'alerte de l'EDR. Le rapport le dit : la réactivation de WDigest est **probable** à cette date, pas établie.
 
-**Réponses aux questions de départ :**
+**Réponses aux questions de départ.** L'attaquant est entré par une pièce jointe piégée, puis a volé un compte de service trop puissant au mot de passe faible. Il a sorti environ 180 Go du poste, plus les 347 objets lus directement dans l'espace S3. L'enquête décrit une infrastructure et un outillage, mais ne désigne aucun groupe avec certitude.
 
-- **Comment ?** Par une pièce jointe piégée, suivie du vol d'un compte de service trop puissant au mot de passe faible.
-- **Quoi ?** Environ 180 Go sortis du poste, plus les 347 objets lus directement dans l'espace S3.
-- **Qui ?** Une infrastructure et un outillage sont décrits. Aucun groupe n'est désigné avec certitude.
-- **Encore présent ?** Aucune trace après confinement, mais `krbtgt`, les comptes de service et les clés AWS doivent être renouvelés avant d'affirmer quoi que ce soit.
+Est-il encore présent ? Aucune trace n'a été trouvée après confinement. Il faut toutefois renouveler `krbtgt`, les comptes de service et les clés AWS avant d'affirmer quoi que ce soit.
 
-**Ce qui n'a pas pu être établi :**
-
-- Les connexions Entra ID d'avant J-30, effacées par la rétention.
-- Le contenu exact des archives envoyées.
-- L'usage éventuel d'un Golden Ticket.
+**Ce qui n'a pas pu être établi** figure aussi dans le rapport : les connexions Entra ID d'avant J-30, effacées par la rétention, le contenu exact des archives envoyées, et l'usage éventuel d'un Golden Ticket.
 
 **Les trois leçons.** Le SIEM a sauvé l'enquête quand le journal du contrôleur a été effacé. Le compte de service était administrateur du domaine sans raison. Et un envoi de 15 Go par soir vers un stockage inconnu n'a déclenché aucune alerte pendant douze jours.
-
 
 
 ## Chapitre 31 — Cas complet : investigation insider threat
@@ -65,13 +57,11 @@ L'investigation forensic du poste (Windows 11) utilise les artefacts USB (regist
 
 **L'hypothèse innocente doit être testée** : sauvegarde demandée par le service, télétravail, consigne de transmission du dossier. La chercher sérieusement protège aussi l'entreprise.
 
-**Le cadre juridique :**
+**Le cadre juridique** change avec le départ du salarié. Puisqu'**il a quitté l'entreprise**, une sanction disciplinaire n'est plus possible. Restent l'action civile (confidentialité, non-concurrence, secret des affaires) et la plainte. Les **qualifications possibles**, à choisir par l'avocat, vont de la divulgation d'un secret de fabrication (article L. 1227-1 du Code du travail) à l'abus de confiance ou à l'extraction frauduleuse de données (article 323-3 du Code pénal).
 
-- **Il a quitté l'entreprise** : une sanction disciplinaire n'est plus possible. Restent l'action civile (confidentialité, non-concurrence, secret des affaires) et la plainte.
-- **Qualifications possibles**, à choisir par l'avocat : divulgation d'un secret de fabrication (article L. 1227-1 du Code du travail), abus de confiance, extraction frauduleuse de données (article 323-3 du Code pénal).
-- **Preuve** : charte sur les clés USB, information des salariés, collecte ciblée. Le compte Google personnel ne se consulte **jamais**, même si la session est restée ouverte.
-- **RGPD** : si des données de patients d'essais cliniques sont dans la copie, c'est une violation à évaluer sous 72 heures.
-- **Mesures rapides** : le juge peut autoriser, sans prévenir l'autre partie, un commissaire de justice à rechercher les fichiers chez l'ancien salarié (article 145 du Code de procédure civile).
+La **preuve** suppose une charte sur les clés USB, des salariés informés et une collecte ciblée. Le compte Google personnel ne se consulte **jamais**, même si la session est restée ouverte. Côté **RGPD**, si des données de patients d'essais cliniques sont dans la copie, c'est une violation à évaluer sous 72 heures.
+
+Des **mesures rapides** existent aussi : le juge peut autoriser, sans prévenir l'autre partie, un commissaire de justice à rechercher les fichiers chez l'ancien salarié (article 145 du Code de procédure civile).
 
 **Un seul rapport de faits**, complété si besoin par une note courte pour la DRH et une pour l'avocat. Deux versions du même rapport finissent par se contredire, et la partie adverse n'a plus qu'à lire les différences.
 
@@ -114,7 +104,6 @@ Un groupe hospitalier français (3 sites, 2 000 utilisateurs, AD synchronisé av
 flowchart LR
     A["Session cloud<br/>volée"] --> B["VPN"] --> C["Serveur<br/>Entra Connect"] --> D["DCSync et<br/>Golden Ticket"] --> E["Dossiers<br/>patients"]
 ```
-
 
 
 L'investigation combine forensic cloud (UAL M365 — identification du phishing initial et du token volé, Sign-in Logs — détection du MFA bypass par le kit AitM), forensic AD (Event Logs DC — DCSync détecté via 4662, Golden Ticket détecté via anomalies Kerberos, ADTimeline — modifications d'objets), et forensic endpoint (analyse du serveur Entra Connect — extraction de la configuration de synchronisation et des credentials stockées par le connecteur).

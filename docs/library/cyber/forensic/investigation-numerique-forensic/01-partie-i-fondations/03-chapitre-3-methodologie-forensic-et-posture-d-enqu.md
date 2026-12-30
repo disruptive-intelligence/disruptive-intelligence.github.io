@@ -35,7 +35,6 @@ flowchart LR
 ```
 
 
-
 ## 3.2 Scoping strategy : définir le périmètre d'enquête
 
 Le scoping est l'une des compétences les plus sous-estimées en forensic. La difficulté n'est pas seulement d'analyser, c'est de délimiter : quelles machines investiguer, quelle période couvrir, quels utilisateurs examiner, quels logs collecter, quel niveau de profondeur, et quand s'arrêter.

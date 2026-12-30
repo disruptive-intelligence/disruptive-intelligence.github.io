@@ -59,11 +59,7 @@ Méthode concrète avec MFTECmd : `MFTECmd.exe -f '$MFT' --csv output/ --csvf mf
 - `uSecZeros` : vrai si les fractions de seconde sont à zéro, signe d'une date écrite par un outil peu soigneux ;
 - `Copied` : vrai si la date de modification précède la création, signe d'une simple copie.
 
-**`SI<FN` n'est pas une preuve à lui seul.** Causes banales :
-
-- un fichier extrait d'une archive ou posé par un installeur, qui conserve la date d'origine ;
-- une copie avec un outil qui préserve les dates (robocopy) ;
-- une restauration de sauvegarde, une synchronisation cloud.
+**`SI<FN` n'est pas une preuve à lui seul.** Plusieurs causes banales donnent le même résultat : un fichier extrait d'une archive ou posé par un installeur, qui conserve la date d'origine ; une copie avec un outil qui préserve les dates, comme robocopy ; une restauration de sauvegarde ou une synchronisation cloud.
 
 **Windows 11 a changé la règle.** Selon les tests de Kaspersky sur la version 24H2, renommer ou déplacer un fichier recopie dans $FN les dates et métadonnées de $SI.[^fo-win11] Conséquence : un attaquant qui modifie la date **puis renomme** le fichier peut contaminer aussi $FN. Un $SI égal à $FN ne prouve donc plus que la date est vraie.
 

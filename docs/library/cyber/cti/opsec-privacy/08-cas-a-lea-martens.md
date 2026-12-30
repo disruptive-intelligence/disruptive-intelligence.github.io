@@ -135,12 +135,11 @@ Conséquences :
 
 ## A.7 Publication coordonnée à T+14 mois
 
-Préparation des 3 derniers mois :
+Les trois derniers mois sont consacrés à la protection de Karim autant qu’à l’enquête. Le consortium décide de ne publier **aucun fac-similé** de ses documents : les textes sont retapés, en extraits courts, et les autres pièces caviardées de façon destructive. Deux confrères du consortium vérifient le tout.
 
-- Aucun fac-similé des documents de Karim : textes retapés, extraits courts. Caviardage destructif pour les autres. Vérification croisée par deux confrères du consortium.
-- Identification des éléments qui pourraient permettre par recoupement de remonter à Karim. Décision éditoriale : certaines informations sont retirées de la publication parce que trop révélatrices de la source — quitte à affaiblir certaines preuves. Le consortium adopte cette discipline collectivement.
-- Préparation de Karim : mise en relation avec l’association *Maison des Lanceurs d’Alerte* en France, premier RDV avec un avocat spécialisé. Karim sait que son identité ne sera pas révélée publiquement par les médias, mais l’enquête interne dans son administration suite à la publication est probable.
-- Soutien juridique pour Léa : convention écrite avec un avocat spécialisé en droit des médias, accessible 24/7 dans les 72h post-publication.
+Vient ensuite la chasse aux **recoupements**. L’équipe identifie les éléments qui pourraient permettre de remonter à Karim, et certaines informations sont retirées de la publication parce que trop révélatrices de la source, quitte à affaiblir certaines preuves. Le consortium adopte cette discipline collectivement.
+
+Karim est préparé lui aussi. Il est mis en relation avec l’association *Maison des Lanceurs d’Alerte* en France, et rencontre pour la première fois un avocat spécialisé. Il sait que son identité ne sera pas révélée publiquement par les médias, mais que l’enquête interne dans son administration suite à la publication est probable. Léa, de son côté, signe une convention écrite avec un avocat spécialisé en droit des médias, joignable à toute heure pendant les 72 heures qui suivent la publication.
 
 Publication simultanée sur les 12 médias partenaires à 06:00 CET. Couverture massive. Réaction politique : démissions, ouverture d’enquêtes parlementaires.
 

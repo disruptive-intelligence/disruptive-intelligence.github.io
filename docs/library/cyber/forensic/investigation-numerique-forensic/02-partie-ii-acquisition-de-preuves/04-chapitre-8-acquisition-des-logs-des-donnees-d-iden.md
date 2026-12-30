@@ -40,13 +40,11 @@ L'AD est une source critique souvent sous-exploitée en forensic. Le fichier **n
 
 ## 8.4 Acquisition des données cloud
 
-**Microsoft 365 et Entra ID :**
+**Microsoft 365 et Entra ID.** Le **journal d'audit unifié** (UAL) s'exporte par le portail Purview, par `Search-UnifiedAuditLog` ou par l'API Graph. Sa rétention est de 180 jours en standard, et d'un an pour Entra ID, Exchange, SharePoint et OneDrive avec Audit Premium.[^m365-audit] La commande `Search-UnifiedAuditLog` limite le nombre de résultats par requête : il faut découper par tranche horaire et contrôler les totaux, car un export tronqué ne prévient pas toujours.
 
-- **Journal d'audit unifié (UAL)** : portail Purview, `Search-UnifiedAuditLog` ou API Graph. Rétention de 180 jours en standard ; un an pour Entra ID, Exchange, SharePoint et OneDrive avec Audit Premium.[^m365-audit]
-- **Journaux de connexion Entra ID** : **30 jours** avec une licence P1 ou P2, **7 jours** en gratuit. Prendre une licence après coup ne rend pas les anciennes données.[^fo-entra-ret] C'est la première source à exporter, avant même l'image disque.
-- **Journaux d'activité Microsoft Graph** : les appels d'API d'une application malveillante. Ils n'existent que si l'export a été activé avant l'incident.
-- **Conservation légale** (*legal hold*) sur les boîtes concernées, pour bloquer les suppressions.
-- `Search-UnifiedAuditLog` limite le nombre de résultats par requête : découper par tranche horaire et contrôler les totaux. Un export tronqué ne prévient pas toujours.
+Les **journaux de connexion Entra ID** disparaissent bien plus vite : **30 jours** avec une licence P1 ou P2, **7 jours** en gratuit. Prendre une licence après coup ne rend pas les anciennes données.[^fo-entra-ret] C'est donc la première source à exporter, avant même l'image disque.
+
+Les **journaux d'activité Microsoft Graph** montrent les appels d'API d'une application malveillante, mais ils n'existent que si l'export a été activé avant l'incident. La **conservation légale** (*legal hold*), enfin, se pose sur les boîtes concernées pour bloquer les suppressions.
 
 **AWS :** CloudTrail enregistre par défaut les appels API de gestion (exportables en JSON — `aws cloudtrail lookup-events`, 90 jours).[^cloudtrail] Les accès aux données, comme `GetObject` sur S3, sont des *data events* : ils ne sont journalisés que si un trail a été configuré pour les capturer, et n'apparaissent jamais dans `lookup-events`. CloudTrail Lake, qui servait à les interroger, est fermé aux nouveaux clients depuis le 31 mai 2026 ; AWS oriente vers CloudWatch.[^fo-ctlake] Les VPC Flow Logs capturent les métadonnées réseau. Les S3 Access Logs tracent les accès aux buckets. Les EBS Snapshots permettent de capturer l'état d'un volume sans arrêter l'instance.
 
@@ -67,7 +65,6 @@ Les **limitations de rétention** sont un piège fréquent : si le dwell time d�
 ![Barres horizontales : de moins d’un jour pour le journal d’un Mac à 180 jours pour l’audit Microsoft 365, avec deux repères à 14 et 122 jours](../../../../assets/investigation-numerique-forensic-conservation-journaux.webp)
 
 *La plupart des sources par défaut couvrent une intrusion ordinaire. Presque aucune ne couvre une affaire d’espionnage. Graphique du cours, d’après Mandiant, Microsoft, AWS et The Eclectic Light Company.*
-
 
 ## 8.5 Fil rouge — MUSIC BOX : les logs AD et cloud
 

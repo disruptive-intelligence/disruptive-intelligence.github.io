@@ -58,7 +58,7 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
 - **Loi informatique et libertés** + **RGPD** : notification CNIL des violations de données personnelles sous 72h.
 - **LPM 2024-2030** : nouveaux pouvoirs de l’ANSSI (blocage de noms de domaine, capteurs, information des utilisateurs par les éditeurs) et budget cyber en hausse.
 - **Loi du 25 juillet 2024** sur les ingérences étrangères.
-- **Loi Résilience** : votée le 15 décembre 2026, transpose NIS 2 et la directive REC.
+- **Loi Résilience** : promulguée le 23 décembre 2026, transpose NIS 2 et la directive REC.
 - **Assurance** : plainte à déposer **sous 72 heures** pour être indemnisé.
 
 **Contacts opérationnels** :
@@ -84,7 +84,7 @@ Cette annexe consolide les cadres juridiques, institutions, et qualifications me
     - **Gouvernance** : responsabilité direct au niveau direction (board), formation des dirigeants.
     - **Supply chain** : évaluation des risques fournisseurs.
 - **Sanctions** : jusqu’à **10 M€ ou 2% du CA mondial** pour les EE, 7 M€ ou 1,4% pour les EI.
-- **Transposition** : États membres, avec variations nationales (en France, loi Résilience définitivement adoptée le 15 décembre 2026, promulgation et décrets à venir, avec l’ANSSI comme autorité compétente).
+- **Transposition** : États membres, avec variations nationales (en France, loi Résilience du 23 décembre 2026, décrets à venir, avec l’ANSSI comme autorité compétente).
 
 **EU Cyber Solidarity Act** — règlement (UE) 2025/38, en vigueur depuis le 4 février 2025 :
 

@@ -148,7 +148,7 @@ Une conformité sérieuse **croise** les trois et traite les écarts.
 
 **Un chiffre honnête se présente avec son dénominateur.** « 97,8 % » n'a de sens que si l'on dit : 97,8 % de quoi, mesuré quand, avec combien de machines qui n'ont pas répondu. Les trois lignes à toujours joindre au taux : le nombre de machines **connues de l'annuaire mais absentes de WSUS**, les silencieuses, les versions hors support.
 
-**Le cadre** : le guide d'hygiène informatique de l'ANSSI demande une politique de mises à jour définie et appliquée ; l'ISO/IEC 27001:2022 en fait une mesure (A.8.8, gestion des vulnérabilités techniques) ; la directive **NIS2** inclut la gestion des vulnérabilités parmi les mesures exigées des entités concernées. En France, la loi de transposition (« loi Résilience ») a été définitivement adoptée le 15 décembre 2026[^w12-res] ; sa promulgation et ses décrets restent à suivre sur le site de l'ANSSI. Pour le secteur financier, **DORA** et son règlement délégué 2024/1774 sont plus précis : l'article 10 demande une procédure de gestion des correctifs, des délais, une procédure d'urgence, et une analyse de vulnérabilités **au moins hebdomadaire** sur les actifs qui soutiennent des fonctions critiques ou importantes[^w12-dora]. Dans tous les cas, l'auditeur demandera : **la politique, les délais, la preuve, les exceptions**.
+**Le cadre** : le guide d'hygiène informatique de l'ANSSI demande une politique de mises à jour définie et appliquée ; l'ISO/IEC 27001:2022 en fait une mesure (A.8.8, gestion des vulnérabilités techniques) ; la directive **NIS2** inclut la gestion des vulnérabilités parmi les mesures exigées des entités concernées. En France, elle est transposée par la loi du 23 décembre 2026, dite « loi Résilience »[^w12-res] ; ses décrets restent à suivre sur le site de l'ANSSI. Pour le secteur financier, **DORA** et son règlement délégué 2024/1774 sont plus précis : l'article 10 demande une procédure de gestion des correctifs, des délais, une procédure d'urgence, et une analyse de vulnérabilités **au moins hebdomadaire** sur les actifs qui soutiennent des fonctions critiques ou importantes[^w12-dora]. Dans tous les cas, l'auditeur demandera : **la politique, les délais, la preuve, les exceptions**.
 
 ## 12.8 Encart : les serveurs
 
@@ -173,7 +173,7 @@ Une conformité sérieuse **croise** les trois et traite les écarts.
 > - Pilote représentatif ; suspendre = retirer l'approbation ; désinstaller = décision de risque + dérogation.
 > - Prouver = croiser WSUS, UBR et scanner ; suivre les silencieux, les hors-support, les redémarrages en attente.
 
-[^w12-res]: Sénat, [La loi en clair : résilience des infrastructures critiques et renforcement de la cybersécurité](https://www.senat.fr/travaux-parlementaires/textes-legislatifs/la-loi-en-clair/projet-de-loi-relatif-a-la-resilience-des-infrastructures-critiques-et-au-renforcement-de-la-cybersecurite.html).
+[^w12-res]: [Loi n° 2026-1234 du 23 décembre 2026](https://www.senat.fr/dossier-legislatif/pjl24-033.html) relative à la résilience des infrastructures critiques et au renforcement de la cybersécurité, JO du 24 décembre 2026 (dossier du Sénat).
 [^w12-dora]: Règlement délégué (UE) 2024/1774, article 10, sur [EUR-Lex](https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj).
 
 ---
