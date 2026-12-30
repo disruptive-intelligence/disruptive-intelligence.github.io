@@ -15,13 +15,9 @@ Les assistants de code IA (GitHub Copilot, Cursor, Claude Code, ChatGPT) sont ma
 
 Ces outils ne sont plus de simples compléteurs. **Un agent de code** lit le projet, lance des commandes, installe des paquets, modifie des fichiers et ouvre des demandes de fusion, avec les droits du développeur. Les risques du ch. 9 s’appliquent donc au poste de développement.
 
-Vulnérabilités les plus courantes dans le code généré :
+Les vulnérabilités les plus courantes dans le code généré n’ont rien d’exotique. Les **injections** (SQL, XSS, commande) viennent d’entrées non contrôlées. Les **IDOR** (*Insecure Direct Object References*) viennent d’une autorisation non vérifiée : il suffit de changer un identifiant pour voir les données d’un autre.
 
-- **Injections** (SQL, XSS, commande) : entrées non contrôlées.
-- **Droits non vérifiés** (*IDOR*) : il suffit de changer un identifiant pour voir les données d’un autre.
-- **Secrets en dur** : clés, mots de passe, jetons dans le code.
-- **Cryptographie faible** : algorithmes obsolètes, clés mal gérées, vecteurs d’initialisation fixes.
-- **Erreurs mal gérées** : exceptions silencieuses ou messages trop bavards, utiles à un attaquant automatisé (ch. 16).
+S’y ajoutent les **secrets en dur** dans le code source (clés, mots de passe, jetons) et la **cryptographie faible** (algorithmes obsolètes, clés mal gérées, vecteurs d’initialisation fixes). Les **erreurs mal gérées** complètent la liste, entre exceptions silencieuses et messages trop bavards, utiles à un attaquant automatisé (ch. 16).
 
 L’étude conjointe ANSSI-BSI d’octobre 2024 sur les assistants de programmation basés sur l’IA détaille ces risques et formule des recommandations spécifiques.[^anssi-bsi] Le document souligne le risque de faux sentiment de sécurité : « l’IA l’a généré donc c’est correct » pousse les développeurs à réduire leur vigilance sur le code qu’ils n’ont pas écrit eux-mêmes.
 
@@ -47,21 +43,15 @@ La confiance excessive des développeurs dans les suggestions IA est bien docume
 
 ## 18.4 Gouvernance du code AI-generated
 
-Le code généré par IA passe par les mêmes contrôles que le code humain. La politique couvre :
+Le code généré par IA doit passer par les mêmes contrôles que le code humain, et éventuellement par des contrôles supplémentaires. La politique dit d’abord **où** l’assistant est autorisé : pas d’assistant cloud sur les projets classifiés ou très sensibles. Elle dit ensuite **quoi** lui confier : aucun secret ni code critique vers un service sans contrat.
 
-- **Où** : pas d’assistant cloud sur les projets classifiés ou très sensibles.
-- **Quoi** : aucun secret ni code critique vers un service sans contrat.
-- **Vérifier** : revue de code par une personne, analyse statique (SAST), analyse des dépendances (SCA), détection de secrets, tests de sécurité. Porter l’attention sur les droits d’accès : c’est là que le code « qui marche » trompe le plus.
-- **Tracer** : indiquer dans le commit qu’un agent a contribué.
+Les **vérifications** sont obligatoires : revue de code par une personne, analyse statique (SAST), analyse des dépendances (SCA), détection de secrets, tests de sécurité. L’attention se porte surtout sur les droits d’accès, car c’est là que le code « qui marche » trompe le plus. La **traçabilité** complète l’ensemble : le commit indique qu’un agent a contribué, ce qui permet de cibler les revues.
 
-**Encadrer l’agent de code**
+**Encadrer l’agent de code** demande des règles de plus, puisqu’il agit sur le poste. On l’**isole** dans un conteneur ou une machine dédiée, sans les clés de production du développeur. On **restreint** ses moyens à une liste de commandes autorisées et à un accès réseau limité aux dépôts de paquets nécessaires. Il a son **identité propre**, avec un jeton limité au dépôt et à expiration courte.
 
-- **Isoler** : conteneur ou machine dédiée, sans les clés de production du développeur.
-- **Restreindre** : liste de commandes autorisées, accès réseau limité aux dépôts de paquets nécessaires.
-- **Relire la configuration** du dépôt avant de l’ouvrir (`AGENTS.md`, `.claude/`, règles d’éditeur, scripts de démarrage), et suivre ses changements comme du code.
-- **Ne pas ouvrir** un projet inconnu avec un agent disposant de droits larges.
-- **Garder la fusion humaine** : l’agent propose, une personne valide ; il ne peut ni valider ses propres changements, ni modifier la chaîne de déploiement.
-- **Identité séparée** : jeton propre à l’agent, limité au dépôt et à expiration courte.
+Avant d’ouvrir un dépôt, on **relit sa configuration** (`AGENTS.md`, `.claude/`, règles d’éditeur, scripts de démarrage), et l’on suit ses changements comme du code. Un projet inconnu ne s’ouvre jamais avec un agent disposant de droits larges.
+
+La **fusion reste humaine**, enfin : l’agent propose, une personne valide. Il ne peut ni valider ses propres changements, ni modifier la chaîne de déploiement.
 
 [^anssi-bsi]: ANSSI et BSI, [recommandations sur les assistants de programmation basés sur l’IA](https://cyber.gouv.fr/actualites/lanssi-et-le-bsi-publient-leurs-recommandations-de-securite-concernant-les-assistants-de-programmation-bases-sur-lia/), 4 octobre 2024.
 [^slopsquatting-2]: Socket, [le slopsquatting](https://socket.dev/blog/slopsquatting-how-ai-hallucinations-are-fueling-a-new-class-of-supply-chain-attacks), 8 avril 2025. Selon l’[étude sur laquelle l’article s’appuie](https://arxiv.org/abs/2406.10279), les modèles commerciaux inventent au moins 5,2 % des noms de packages, les modèles ouverts 21,7 %.

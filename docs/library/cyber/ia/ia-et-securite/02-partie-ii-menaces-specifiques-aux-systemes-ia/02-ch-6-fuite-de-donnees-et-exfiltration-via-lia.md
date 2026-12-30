@@ -31,21 +31,19 @@ La fuite de données via un système IA peut emprunter cinq chemins distincts, c
 
 ## 6.2 Le RBAC vectoriel
 
-Le RBAC vectoriel (*Role-Based Access Control* appliqué à la base vectorielle) est le contrôle le plus critique d’un RAG.
+Le RBAC vectoriel (*Role-Based Access Control* appliqué à la base vectorielle) est le contrôle le plus critique pour la sécurité d’un RAG. Son principe : chaque fragment indexé porte les permissions d’accès du document source (groupe AD, rôle métier, niveau de classification), et la recherche ne rend que ce que l’utilisateur courant a le droit de lire.
 
-- Chaque fragment indexé porte les droits du document source (groupe AD, rôle, classification).
-- Le filtre sur les droits fait partie **de la requête** envoyée à la base. Un document interdit n’est jamais renvoyé à l’application, ni transmis au modèle.
-- Les droits de l’utilisateur viennent de sa session authentifiée, jamais du prompt ni d’un paramètre choisi par le modèle.
-- Un droit retiré à la source doit l’être aussi dans l’index : mesurer ce délai.
+Le point décisif est l’endroit où se fait ce tri. Le filtre sur les droits fait partie **de la requête** envoyée à la base : un document interdit n’est jamais renvoyé à l’application, ni transmis au modèle. À l’inverse, récupérer tous les documents puis demander au modèle d’ignorer ceux qui sont interdits est à proscrire.
 
-L’implémentation varie selon la base :
+Les droits de l’utilisateur viennent de sa session authentifiée, jamais du prompt ni d’un paramètre choisi par le modèle. Et un droit retiré à la source doit l’être aussi dans l’index : ce délai se mesure, et se surveille.
 
-- **Pinecone, Weaviate, Qdrant** : filtres de métadonnées natifs.
-- **pgvector** : colonnes de droits et clause `WHERE` dans la requête de similarité. Pour que l’oubli d’un filtre ne soit pas une fuite, imposer la règle dans la base avec la Row-Level Security de PostgreSQL.
-- **Piège de pgvector** : avec un index approché (HNSW, IVFFlat), le filtre s’applique **après** le parcours de l’index. Ce n’est pas une fuite, puisque la base ne renvoie que les lignes permises. Le défaut est l’inverse : **des résultats manquent**. Si 10 % des lignes sont autorisées et que l’index en examine 40, il en reste environ quatre.[^pgvector]
-- **Corrections** : balayages itératifs depuis pgvector 0.8.0 (`hnsw.iterative_scan`, désactivés par défaut), index sur les colonnes de filtre, partitionnement par population.
-- **À proscrire** : récupérer tous les documents puis demander au modèle d’ignorer ceux qui sont interdits.
-- **Fuite indirecte** : même filtrée, une réponse peut trahir l’existence d’un document par un compte de résultats, un score ou un temps de réponse. Ne pas exposer ces valeurs.
+L’implémentation varie selon les bases vectorielles. Pinecone, Weaviate et Qdrant proposent des filtres de métadonnées natifs. pgvector permet d’ajouter des colonnes de droits et de les inclure dans la clause `WHERE` de la requête de similarité. Pour que l’oubli d’un filtre ne devienne pas une fuite, il vaut mieux imposer la règle dans la base elle-même, avec la *Row-Level Security* de PostgreSQL.
+
+**Un piège propre à pgvector** surprend souvent. Avec un index approché (HNSW, IVFFlat), le filtre s’applique **après** le parcours de l’index. Ce n’est pas une fuite, puisque la base ne renvoie que les lignes permises. Le défaut est l’inverse : **des résultats manquent**. Si 10 % des lignes sont autorisées et que l’index en examine 40, il en reste environ quatre.[^pgvector]
+
+On le corrige par les balayages itératifs disponibles depuis pgvector 0.8.0 (`hnsw.iterative_scan`, désactivés par défaut), par un index sur les colonnes de filtre, ou par un partitionnement par population.
+
+Reste une **fuite indirecte**, plus discrète : même filtrée, une réponse peut trahir l’existence d’un document par un compte de résultats, un score ou un temps de réponse. Ces valeurs ne doivent pas être exposées.
 
 L’absence de RBAC vectoriel est l’une des failles les plus fréquentes et les plus graves des déploiements RAG. Elle est d’autant plus insidieuse qu’en phase de POC (où les tests sont souvent faits par l’équipe projet avec des droits larges), le problème ne se manifeste pas.
 

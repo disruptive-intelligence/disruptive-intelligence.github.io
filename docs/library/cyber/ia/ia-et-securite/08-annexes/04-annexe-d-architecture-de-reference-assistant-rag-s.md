@@ -34,8 +34,8 @@ flowchart LR
 ```
 
 
-- **Backend seul point de passage** : ni la base vectorielle ni le serveur LLM ne sont joignables par les utilisateurs. L’orchestrateur est une application FastAPI ; le modèle tourne sous Ollama ou vLLM.
-- **Droits** : filtrés dans la requête elle-même, puis revérifiés par la Row-Level Security.
-- **Journaux** : garder l’identité, les sources utilisées et le résultat des filtres. Tronquer ou pseudonymiser le texte des échanges, qui contient des données de santé.
+Le **backend est le seul point de passage** : ni la base vectorielle ni le serveur LLM ne sont joignables par les utilisateurs. L’orchestrateur est une application FastAPI ; le modèle tourne sous Ollama ou vLLM. Les **droits** sont filtrés dans la requête elle-même, puis revérifiés par la Row-Level Security.
+
+Les **journaux** gardent l’identité, les sources utilisées et le résultat des filtres. Le texte des échanges, qui contient des données de santé, y est tronqué ou pseudonymisé.
 
 -----

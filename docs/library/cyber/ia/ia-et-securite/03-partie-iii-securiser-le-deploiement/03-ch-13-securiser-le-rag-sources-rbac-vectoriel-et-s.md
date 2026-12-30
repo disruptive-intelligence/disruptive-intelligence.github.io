@@ -19,13 +19,13 @@ Le RAG poisoning (voir Ch.7) exploite précisément l’absence de ces contrôle
 
 L’implémentation du RBAC vectoriel passe par plusieurs étapes. Lors de l’indexation, chaque chunk de document est enrichi avec les métadonnées de permission : identifiant du propriétaire, groupe(s) autorisé(s), niveau de classification, date de validité. Ces métadonnées sont stockées dans la base vectorielle aux côtés du vecteur d’embedding.
 
-Au moment de la recherche, l’application ajoute le filtre de droits à la requête, à partir de la session de l’utilisateur.
+Au moment de la recherche, l’application injecte automatiquement le filtre de droits dans la requête vectorielle, à partir de la session de l’utilisateur. Dans **pgvector**, cela se traduit par une clause `WHERE` sur les colonnes de droits, dans la même requête que la recherche. La base ne renvoie que des lignes autorisées, quel que soit l’ordre d’exécution. Dans **Pinecone, Weaviate ou Qdrant**, c’est un filtre de métadonnées natif, ou un espace séparé par client.
 
-- **pgvector** : une clause `WHERE` sur les colonnes de droits, dans la même requête que la recherche. La base ne renvoie que des lignes autorisées, quel que soit l’ordre d’exécution.
-- **Avec un index approché**, le filtre s’applique après le parcours : prévoir balayage itératif, index de filtre ou partitionnement pour ne pas perdre de résultats (ch. 6).
-- **Row-Level Security** : la base applique elle-même la règle, même si un développeur oublie la clause. Attention, le propriétaire de la table et les super-utilisateurs y échappent par défaut : l’application se connecte avec un compte ordinaire.
-- **Pinecone, Weaviate, Qdrant** : filtre de métadonnées natif, ou espace séparé par client.
-- **Test à automatiser** : deux utilisateurs aux droits différents posent la même question ; aucun fragment interdit ne doit apparaître, ni dans la réponse, ni dans les sources, ni dans les journaux visibles.
+Avec un index approché, le filtre s’applique après le parcours : il faut prévoir un balayage itératif, un index de filtre ou un partitionnement pour ne pas perdre de résultats (ch. 6).
+
+La **Row-Level Security** ajoute un second verrou, puisque la base applique elle-même la règle, même si un développeur oublie la clause. Attention, le propriétaire de la table et les super-utilisateurs y échappent par défaut : l’application se connecte donc avec un compte ordinaire.
+
+Ce contrôle se prête bien à un **test automatisé**. Deux utilisateurs aux droits différents posent la même question ; aucun fragment interdit ne doit apparaître, ni dans la réponse, ni dans les sources, ni dans les journaux visibles.
 
 Le point critique est la synchronisation des permissions : quand les droits d’un utilisateur changent dans le système source (changement d’équipe, de rôle, départ), les filtres du RBAC vectoriel doivent être mis à jour. Un mécanisme de synchronisation régulière (ou en temps réel via webhook) entre l’annuaire (AD/LDAP) et les métadonnées de la base vectorielle est nécessaire.
 

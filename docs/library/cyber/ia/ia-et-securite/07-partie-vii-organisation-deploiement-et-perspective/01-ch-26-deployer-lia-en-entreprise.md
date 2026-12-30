@@ -31,13 +31,9 @@ L’intégration de l’IA dans les processus métier modifie le comportement de
 
 **Le transfert de responsabilité implicite** se produit quand les utilisateurs considèrent que la responsabilité d’une décision a été transférée au système IA : « ce n’est pas moi qui ai décidé, c’est l’IA ». En réalité, l’utilisateur (et l’entreprise) restent responsables des décisions prises sur la base des sorties de l’IA.
 
-Les contre-mesures :
+Les contre-mesures commencent par la **formation**, explicite et répétée, à la faillibilité de l’IA, avec des exemples d’erreurs réelles de l’outil. L’**interface** compte autant : elle présente les sorties comme des suggestions, avec leurs sources visibles, et non comme des certitudes.
 
-- **Former** régulièrement à la faillibilité de l’IA, avec des exemples d’erreurs réelles de l’outil.
-- **Présenter** les sorties comme des suggestions, avec leurs sources visibles.
-- **Faire tourner** les validateurs.
-- **Glisser des erreurs volontaires** dans les contrôles, pour mesurer l’attention.
-- **Mesurer** la capacité de détection humaine sans l’IA.
+L’organisation du contrôle aide aussi à rester attentif. On fait tourner les validateurs, on glisse des erreurs volontaires dans les contrôles pour mesurer l’attention, et l’on évalue la capacité de détection humaine sans l’IA.
 
 ## 26.3 Conduite du changement
 

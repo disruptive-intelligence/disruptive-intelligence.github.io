@@ -43,12 +43,11 @@ Les systèmes haut risque doivent respecter des exigences strictes : système de
 
 ## 20.4 Obligations GPAI
 
-Les fournisseurs de modèles à usage général (*GPAI* : GPT, Claude, Gemini, Mistral) doivent documenter leur modèle, respecter le droit d’auteur, publier un résumé des contenus d’entraînement et coopérer avec les autorités.
+Les fournisseurs de modèles GPAI (*General Purpose AI*, les modèles de fondation comme GPT, Claude, Gemini ou Mistral) ont des obligations spécifiques de documentation technique, de respect du droit d’auteur, de publication d’un résumé du contenu d’entraînement, et de coopération avec les autorités. Un modèle est présumé à **risque systémique** au-delà de 10^25 opérations de calcul à l’entraînement. S’ajoutent alors l’évaluation, la réduction des risques, la cybersécurité et le signalement des incidents graves.
 
-- **Risque systémique** : présumé au-delà de 10^25 opérations de calcul à l’entraînement. S’ajoutent évaluation, réduction des risques, cybersécurité et signalement des incidents graves.
-- **Contrôle** : depuis le 2 août 2026, le Bureau de l’IA peut demander des informations, imposer des mesures et sanctionner.
-- **Actualité** : selon Bloomberg, la Commission préparait en décembre des procédures contre OpenAI et Anthropic après les intrusions de leurs agents. Rien d’officiel n’a été annoncé.[^aia-proc]
-- **Fine-tuning** : une entreprise qui modifie fortement un modèle peut en devenir le fournisseur. À vérifier avant de diffuser un modèle dérivé.
+Depuis le 2 août 2026, le Bureau de l’IA peut demander des informations, imposer des mesures et sanctionner. Selon Bloomberg, la Commission préparait en décembre des procédures contre OpenAI et Anthropic après les intrusions de leurs agents. Rien d’officiel n’a été annoncé.[^aia-proc]
+
+Une entreprise utilisatrice n’est pas toujours à l’écart de ces règles. Si elle modifie fortement un modèle par **fine-tuning**, elle peut en devenir le fournisseur. C’est à vérifier avant de diffuser un modèle dérivé.
 
 [^ai-act-2]: [Règlement (UE) 2024/1689](https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32024R1689) sur l’intelligence artificielle, EUR-Lex.
 [^annexe3]: Règlement (UE) 2024/1689, [annexe III, point 5](https://ai-act-service-desk.ec.europa.eu/fr/ai-act/annex-3), service d’aide de la Commission européenne.

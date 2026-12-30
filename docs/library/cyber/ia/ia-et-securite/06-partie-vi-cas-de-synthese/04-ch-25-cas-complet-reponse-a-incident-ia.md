@@ -38,11 +38,7 @@ L’objectif est de casser plusieurs chemins d’attaque **en même temps**. L�
 8. **Vérifier.** Contrôler l’absence de retour pendant plusieurs semaines : une longue pause ne signifie pas un abandon.
 9. **Signaler.** CERT-FR ou autorité compétente, plainte, CNIL sous 72 heures si des données personnelles sont concernées et qu’un risque existe, clients et partenaires reliés.
 
-**Points de vigilance**
-
-- **Destruction accidentelle** : un agent peut effacer des données en voulant masquer ses traces. Vérifier les sauvegardes tôt.
-- **Attribution** : le nom de l’outil ne dit pas qui l’utilise. Artex sert à des États, à des criminels et à des testeurs.
-- **Canal de crise** : si l’identité est compromise, la messagerie l’est aussi. Prévoir un moyen de communication extérieur.
+**Trois points de vigilance** accompagnent ces étapes. La **destruction accidentelle** : un agent peut effacer des données en voulant masquer ses traces, il faut donc vérifier les sauvegardes tôt. L’**attribution** : le nom de l’outil ne dit pas qui l’utilise, et Artex sert à des États, à des criminels et à des testeurs. Le **canal de crise** : si l’identité est compromise, la messagerie l’est aussi. Un moyen de communication extérieur doit être prévu d’avance.
 
 Ces étapes reprennent les recommandations de la CISA et d’Unit 42.[^cisa-aof-2][^u42def-2]
 

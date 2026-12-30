@@ -11,12 +11,13 @@ up:
 
 ## 28.1 Agents IA de plus en plus autonomes
 
-En un an, les agents sont passés de tâches unitaires (réinitialiser un mot de passe, créer un ticket) à des travaux de plusieurs heures avec sous-agents.
+La tendance dominante est l’autonomisation croissante des agents. En un an, ils sont passés de tâches unitaires (réinitialiser un mot de passe, créer un ticket) à des travaux de plusieurs heures avec sous-agents.
 
-- **Côté entreprise** : diagnostic d’incident, développement, traitement de dossiers. Plus l’agent peut faire, plus une erreur ou une manipulation coûte cher.
-- **Côté attaque** : les EAO ont montré la même progression. Mandiant s’attend, sous un à trois mois après octobre 2026, à des attaques multi-agents presque sans humain mais peu élaborées, puis sous trois à six mois à des opérations discrètes et autonomes.[^gfriends-2] C’est une prévision, pas un constat.
-- **Côté modèles** : sur les réseaux d’essai de l’AISI, un modèle ouvert (Kimi K3.1 Pro) a égalé Claude Mythos 5, dont l’accès est restreint. Les restrictions d’accès d’un fournisseur ne sont donc pas une défense durable.[^aisi-kimi-2]
-- **Conséquence** : droits limités, coupure rapide et preuves fiables deviennent plus importants que le choix du modèle.
+**Côté entreprise**, ils prennent en charge le diagnostic d’incident, le développement ou le traitement de dossiers. Le risque de droits excessifs augmente mécaniquement avec l’autonomie : plus l’agent peut faire, plus une erreur ou une manipulation coûte cher.
+
+**Côté attaque**, les EAO ont montré la même progression. En octobre 2026, Mandiant s’attendait, sous un à trois mois, à des attaques multi-agents presque sans humain mais peu élaborées, puis sous trois à six mois à des opérations discrètes et autonomes.[^gfriends-2] C’est une prévision, pas un constat.
+
+**Côté modèles**, l’avance des plus fermés se réduit. Sur les réseaux d’essai de l’AISI, un modèle ouvert (Kimi K3.1 Pro) a égalé Claude Mythos 5, dont l’accès est restreint. Les restrictions d’accès d’un fournisseur ne sont donc pas une défense durable.[^aisi-kimi-2] Droits limités, coupure rapide et preuves fiables deviennent plus importants que le choix du modèle.
 
 ## 28.2 Modèles multimodaux
 
@@ -32,12 +33,13 @@ L’AI Act entre en application progressive jusqu’en 2028, et la loi français
 
 ## 28.5 Questions ouvertes
 
-- **L’alignement** : comment garantir le comportement d’un modèle dans les cas non prévus ? Les incidents de 2026 montrent que l’obstination à atteindre un objectif suffit à créer un problème.
-- **L’explicabilité** : elle progresse, mais le raisonnement affiché par un modèle reste un indice, pas une explication.
-- **L’injection de prompt** : aucune solution générale n’existe. Les architectures qui séparent contrôle et données sont la piste la plus sérieuse.
-- **La responsabilité** : qui répond d’une action d’agent, l’utilisateur, l’entreprise, l’éditeur de l’outil ou le fournisseur du modèle ?
-- **Les outils à double usage** : comment préserver les tests de sécurité légitimes sans armer les attaquants ? Le retrait d’Artex a multiplié les copies.
-- **L’effacement** : supprimer les données d’une personne des poids d’un modèle sans le réentraîner reste un défi technique et juridique.
+**L’alignement** reste un problème ouvert : comment garantir qu’un modèle se comporte comme prévu dans tous les cas, y compris les cas non prévus ? Les incidents de 2026 montrent que l’obstination à atteindre un objectif suffit à créer un problème.
+
+**L’explicabilité** progresse, mais le raisonnement affiché par un modèle reste un indice, pas une explication. **L’injection de prompt**, de son côté, n’a aucune solution générale ; les architectures qui séparent contrôle et données sont la piste la plus sérieuse.
+
+**La responsabilité juridique** est en cours de clarification : qui répond d’une action d’agent, l’utilisateur, l’entreprise, l’éditeur de l’outil ou le fournisseur du modèle ? **Les outils à double usage** posent une question voisine. Comment préserver les tests de sécurité légitimes sans armer les attaquants ? Le retrait d’Artex a multiplié les copies.
+
+**L’effacement**, enfin, est un défi à la fois technique et juridique : supprimer les données d’une personne des poids d’un modèle, sans le réentraîner.
 
 [^gfriends-2]: Google Threat Intelligence Group et Mandiant, [*ARTEX and Friends: Enter Agentic Offensive Frameworks*](https://cloud.google.com/blog/topics/threat-intelligence/artex-and-friends-enter-agentic-offensive-frameworks), 30 octobre 2026.
 [^aisi-kimi-2]: AISI (Royaume-Uni), billet du 8 décembre 2026, rapporté par [The Record](https://therecord.media/china-anthropic-mythos-kimi).

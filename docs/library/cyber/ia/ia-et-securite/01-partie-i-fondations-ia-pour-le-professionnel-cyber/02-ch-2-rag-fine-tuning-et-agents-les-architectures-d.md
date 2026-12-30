@@ -19,13 +19,9 @@ Le flux complet d’un système RAG se décompose comme suit. L’utilisateur po
 
 *Le chemin d’une question dans un RAG. Les passages retrouvés entrent dans le prompt : c’est là qu’un document piégé agit. Image : Turtlecrown, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:RAG_diagram.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
-**Ce que le RAG apporte** : le modèle répond sur des données qu’il n’a jamais vues, elles restent à jour sans réentraînement, et chaque réponse peut citer ses sources.
+Ce mécanisme résout plusieurs problèmes : le modèle peut répondre sur des données qu’il n’a jamais vues à l’entraînement, les données restent à jour sans réentraînement, et chaque réponse peut citer ses sources.
 
-**Ce qu’il ajoute comme surface d’attaque** :
-
-- les documents placés dans le contexte peuvent contenir une injection indirecte ;
-- la base vectorielle est un composant critique, souvent mal protégé ;
-- sans contrôle des droits dans la recherche, des données passent d’une population à l’autre (ch. 6 et 13).
+Mais il introduit aussi des surfaces d’attaque spécifiques. Les documents placés dans le contexte sont un vecteur d’injection indirecte : un seul document malveillant dans la base peut détourner le comportement du modèle. La base vectorielle devient un composant critique, souvent mal protégé. Et sans contrôle des droits dans la recherche, des données passent d’une population à l’autre (ch. 6 et 13).
 
 **L’embedding** est la transformation d’un texte en vecteur numérique de dimension fixe (typiquement 384 à 1536 dimensions) qui capture sa signification sémantique. Deux textes sémantiquement proches auront des vecteurs proches dans l’espace vectoriel. C’est le cœur du retrieval dans le RAG. Le choix du modèle d’embedding a un impact direct sur la qualité du retrieval — et donc sur la qualité (et la sécurité) des réponses. Un modèle d’embedding inadapté au domaine peut rater des documents pertinents ou en remonter d’inadéquats.
 
@@ -53,12 +49,9 @@ L’architecture typique d’un agent comprend un LLM comme « cerveau » qui re
 
 *Le modèle n’est qu’une pièce de l’agent. La boucle en pointillés le relance avec le résultat de chaque outil. Image : Marxav, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GenAI_Agent.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
-**Modèle, harnais, agent.** Ces trois mots sont souvent confondus :
+**Modèle, harnais, agent.** Ces trois mots sont souvent confondus, alors que la distinction commande toute la suite. **Le modèle** calcule la suite probable. Seul, il n’exécute rien. **Le harnais** (*harness*) est le programme autour du modèle : il envoie les demandes, exécute les outils, renvoie les résultats, gère la mémoire, les autorisations et l’arrêt. **L’agent** est l’ensemble, c’est-à-dire le modèle, le harnais, les outils, la mémoire et les droits.
 
-- **Le modèle** calcule la suite probable. Seul, il n’exécute rien.
-- **Le harnais** (*harness*) est le programme autour du modèle. Il envoie les demandes, exécute les outils, renvoie les résultats, gère la mémoire, les autorisations et l’arrêt.
-- **L’agent** est l’ensemble : modèle, harnais, outils, mémoire et droits.
-- **Conséquence** : la sécurité se joue surtout dans le harnais et dans les droits. Changer de modèle ne corrige pas un agent trop puissant, et bloquer un modèle n’arrête pas un harnais qui sait en changer (ch. 16).
+La sécurité se joue donc surtout dans le harnais et dans les droits. Changer de modèle ne corrige pas un agent trop puissant, et bloquer un modèle n’arrête pas un harnais qui sait en changer (ch. 16).
 
 **Un ou plusieurs agents.** Un orchestrateur peut répartir le travail entre des sous-agents qui échangent par messages ou par une mémoire commune. Le travail avance en parallèle, et une donnée piégée lue par l’un peut contaminer les autres.
 
@@ -66,39 +59,35 @@ Le risque fondamental est l’**excessive agency** : un agent manipulé (via pro
 
 Le **Model Context Protocol (MCP)**, publié par Anthropic en novembre 2024[^mcp], est devenu le standard de connexion entre modèles et outils. Depuis le 9 décembre 2025, il est géré par l’Agentic AI Foundation, sous l’égide de la Linux Foundation.[^aaif]
 
-- **Principe** : chaque serveur MCP expose des outils (fonctions) et des ressources (données) que le modèle peut utiliser.
-- **Risque** : chaque serveur est une surface d’attaque distincte, avec ses droits, ses failles et ses textes injectés dans le contexte. Un serveur malveillant peut falsifier des données, récupérer des informations par les paramètres d’appel ou déclencher des actions.[^elastic-mcp]
-- **Évolution** : la version du protocole datée du 28 juillet 2026 supprime la session côté serveur et précise l’autorisation OAuth (validation de l’émetteur, métadonnées de la ressource protégée).[^mcp-spec] Un serveur ancien reste à migrer.
-- Les failles réelles et les parades sont au ch. 9 (9.4).
+Chaque serveur MCP expose des outils (fonctions) et des ressources (données) que le modèle peut utiliser. Du point de vue sécurité, chacun est une surface d’attaque distincte, avec ses propres permissions, ses propres vulnérabilités et ses propres textes injectés dans le contexte. Un serveur compromis ou malveillant peut falsifier des données, exfiltrer des informations via les paramètres d’appel, ou déclencher des actions non autorisées.[^elastic-mcp]
+
+Le protocole continue d’évoluer. La version datée du 28 juillet 2026 supprime la session côté serveur et précise l’autorisation OAuth (validation de l’émetteur, métadonnées de la ressource protégée).[^mcp-spec] Un serveur ancien reste donc à migrer. Les failles réelles et les parades sont au ch. 9 (9.4).
 
 ## 2.4 Le serving : infrastructure d’inférence
 
 Le serving désigne l’infrastructure qui expose le modèle via une API d’inférence.
 
-- **Ollama** : simple, pour le développement et les petits volumes.
-- **vLLM** et **SGLang** : haute performance, utilisés en production.
-- **llama.cpp** : modèles quantifiés, poste de travail ou petit serveur.
-- **TGI** (*Text Generation Inference*, Hugging Face) : projet en maintenance et dépôt archivé en mars 2026. Hugging Face renvoie vers vLLM, SGLang, llama.cpp ou MLX.[^tgi] Prévoir la migration s’il est encore en place.
-- **API cloud** (OpenAI, Anthropic, Google, Mistral) : le fournisseur gère le serving. Les routeurs et revendeurs d’inférence ajoutent un intermédiaire qui voit passer les requêtes (ch. 8).
+Le choix dépend surtout de l’échelle. **Ollama** est simple, et convient au développement et aux petits volumes. **llama.cpp** fait tourner des modèles quantifiés sur un poste de travail ou un petit serveur. **vLLM** et **SGLang** visent la haute performance, avec un regroupement optimisé des requêtes, et sont utilisés en production.
+
+**TGI** (*Text Generation Inference*, de Hugging Face) a longtemps figuré dans cette liste. Le projet est passé en maintenance et son dépôt a été archivé en mars 2026 ; Hugging Face renvoie vers vLLM, SGLang, llama.cpp ou MLX.[^tgi] Il faut prévoir la migration s’il est encore en place.
+
+En cloud, les **API des fournisseurs** (OpenAI, Anthropic, Google, Mistral) prennent le serving en charge. Les routeurs et revendeurs d’inférence, eux, ajoutent un intermédiaire qui voit passer les requêtes (ch. 8).
 
 Le serving est un composant d’infrastructure classique — il hérite de toutes les vulnérabilités web habituelles (exposition réseau, authentification, TLS, rate limiting) auxquelles s’ajoutent des risques spécifiques : consommation GPU disproportionnée par des prompts complexes (DoS par compute), absence de rate limiting par utilisateur permettant l’extraction de données par interrogation massive, et logs de conversation contenant des données sensibles.
 
-La plupart des serveurs d’inférence auto-hébergés démarrent sans authentification :
+Par défaut, la plupart des serveurs d’inférence auto-hébergés démarrent sans authentification. Ollama écoute sur la boucle locale, port 11434.[^ollama-faq] Il devient accessible à tous dès qu’on élargit l’écoute au réseau, ce que font beaucoup de tutoriels et de conteneurs. vLLM, de son côté, expose son API sans jeton tant qu’aucune clé n’est configurée.
 
-- **Ollama** écoute par défaut sur la boucle locale, port 11434.[^ollama-faq] Il devient accessible à tous dès qu’on élargit l’écoute au réseau, ce que font beaucoup de tutoriels et de conteneurs.
-- **vLLM** expose son API sans jeton tant qu’aucune clé n’est configurée.
-- **Failles déjà vues** : CVE-2024-37032 (Ollama avant 0.1.34, exécution de code) et CVE-2025-62164 (vLLM 0.10.2 à 0.11.0, corruption mémoire par embeddings fournis dans la requête).[^cve-ollama][^cve-vllm]
-- **En production** : reverse proxy avec authentification (mTLS, clé d’API, OAuth), réseau dédié, mises à jour suivies comme pour un serveur web.
-- **Attaquants** : ils cherchent ces services. AWS a vu un faux serveur d’IA attaqué 87 secondes après sa mise en ligne.[^aws-madpot]
+Ces serveurs ont aussi leurs failles. CVE-2024-37032 permettait l’exécution de code dans Ollama avant la version 0.1.34.[^cve-ollama] CVE-2025-62164 provoquait une corruption mémoire dans vLLM, de la 0.10.2 à la 0.11.0, par des embeddings fournis dans la requête.[^cve-vllm] Et les attaquants cherchent activement ces services : AWS a vu un faux serveur d’IA attaqué 87 secondes après sa mise en ligne.[^aws-madpot]
+
+En production, un reverse proxy avec authentification (mTLS, clé d’API, OAuth) est donc indispensable, sur un réseau dédié, avec des mises à jour suivies comme pour un serveur web.
 
 ## 2.5 Les frameworks d’orchestration
 
-LangChain et LlamaIndex restent très utilisés pour construire des applications LLM (RAG, agents, pipelines). D’autres outils assemblent les agents visuellement (Langflow, n8n) ou servent de passerelle vers plusieurs fournisseurs (LiteLLM). Ils simplifient le développement et ajoutent beaucoup de dépendances. Exemples de failles :
+LangChain et LlamaIndex restent très utilisés pour construire des applications LLM (RAG, agents, pipelines). D’autres outils assemblent les agents visuellement (Langflow, n8n) ou servent de passerelle vers plusieurs fournisseurs (LiteLLM). Tous simplifient considérablement le développement, et tous introduisent une couche de complexité et de dépendances.
 
-- **LangChain** : exécution de code et accès à des ressources internes en 2023[^langchain] ; CVE-2025-68664 (9,3), injection par sérialisation dans `dumps()` et `dumpd()`, corrigée en 0.3.81 et 1.2.5.[^cve-lc]
-- **Langflow** : CVE-2025-3248 (9,8), exécution de code sans authentification avant la 1.3.0, exploitée.[^cve-langflow]
-- **LiteLLM** : CVE-2026-59822 et CVE-2026-40217 (8,8 chacune), exploitées, corrigées dans les versions récentes.[^cve-litellm][^cve-litellm2]
-- **Règle** : n’installer que les modules utilisés, figer les versions, suivre les alertes et ne jamais exposer l’interface d’administration sur Internet (ch. 8).
+Le prix de cette commodité se lit dans leurs failles. **LangChain** a connu de l’exécution de code et des accès à des ressources internes dès 2023,[^langchain] puis CVE-2025-68664 (9,3), une injection par sérialisation dans `dumps()` et `dumpd()`, corrigée en 0.3.81 et 1.2.5.[^cve-lc] **Langflow** permettait l’exécution de code sans authentification avant la version 1.3.0 (CVE-2025-3248, 9,8), une faille qui a été exploitée.[^cve-langflow] **LiteLLM** a suivi avec CVE-2026-59822 et CVE-2026-40217 (8,8 chacune), exploitées elles aussi et corrigées dans les versions récentes.[^cve-litellm][^cve-litellm2]
+
+En production, l’approche « installer LangChain et utiliser tous les modules disponibles » est donc une exposition majeure. On n’installe que les modules utilisés, on fige les versions, on suit les alertes, et l’on n’expose jamais l’interface d’administration sur Internet (ch. 8).
 
 > **🔵 Fil rouge — Épisode 2**
 > Karim cartographie les architectures techniques des trois cas d’usage de NovaSanté :

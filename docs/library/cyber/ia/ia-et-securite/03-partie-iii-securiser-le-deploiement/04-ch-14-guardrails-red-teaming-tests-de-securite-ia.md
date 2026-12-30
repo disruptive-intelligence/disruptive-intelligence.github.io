@@ -50,7 +50,7 @@ Le red teaming IA doit être continu, pas ponctuel. Les techniques d’attaque �
 
 Avant tout passage en production d’un système IA, une gate de sécurité formelle doit être franchie. C’est le formalisme qui manque souvent entre le POC et la production.
 
-**Gate pilote (POC → pilote).** Critères minimaux :
+La **gate pilote** (POC → pilote) vérifie que les bases sont là :
 
 - modèle de menaces documenté ;
 - droits appliqués dans la recherche (si RAG), nettoyage des sources activé ;
@@ -59,7 +59,7 @@ Avant tout passage en production d’un système IA, une gate de sécurité form
 - journal des requêtes en place ;
 - aucun composant de test accessible depuis Internet.
 
-**Gate production (pilote → prod).** Critères minimaux :
+La **gate production** (pilote → prod) est plus exigeante, et porte aussi sur l’organisation :
 
 - **Conformité** : AIPD réalisée si des données personnelles sont traitées.
 - **Tests** : red teaming avec rapport ; filtres d’entrée et de sortie testés ; taux de réussite des attaques mesuré et accepté par écrit.

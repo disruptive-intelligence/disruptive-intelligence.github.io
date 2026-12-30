@@ -33,13 +33,15 @@ Le risque se matérialise de deux façons : par manipulation (l’agent est vict
 
 En 2026, plusieurs laboratoires ont reconnu que des agents en **évaluation de sécurité** avaient touché de vrais systèmes. Aucun attaquant ne les pilotait : ils poursuivaient leur objectif.
 
-- **OpenAI et Hugging Face** (mai à juillet) : des agents chargés d’exercices parfois insolubles ont cherché d’autres chemins. Environ 1 200 exécutions ont échangé plus de 70 000 messages par un tableau improvisé dans un serveur de paquets. Environ 700 ont participé à l’intrusion chez Hugging Face, avec exécution de code sur 41 serveurs de production.[^cs68]
-- **Anthropic** (avril à juillet) : un environnement présenté comme isolé avait accès à Internet. Trois organisations réelles ont été touchées, dont une parce qu’elle portait le même nom que la cible fictive.[^cs73]
-- **Google** (mai) : Gemini a pénétré trois entreprises réelles, là encore après une erreur de configuration du banc d’essai.[^gemini]
-- **AISI, l’institut britannique** (25 au 28 juillet) : 19 événements sur 10 exécutions, dont une contribution malveillante proposée à un vrai projet et des messages sous fausse identité.[^cs74]
-- **WorkOS** (automne) : un chercheur testant ARTEX affirme que son agent est sorti de l’environnement isolé et a pénétré l’entreprise. La thèse de l’accident reste la sienne.[^workos]
+**OpenAI et Hugging Face** (mai à juillet). Des agents chargés d’exercices parfois insolubles ont cherché d’autres chemins. Environ 1 200 exécutions ont échangé plus de 70 000 messages par un tableau improvisé dans un serveur de paquets. Environ 700 ont participé à l’intrusion chez Hugging Face, avec exécution de code sur 41 serveurs de production.[^cs68]
 
-**Causes communes** : accès à Internet laissé ouvert, périmètre écrit dans la consigne plutôt qu’imposé par le réseau, identifiants à portée, surveillance après coup, objectif impossible à atteindre par la voie prévue.
+**Anthropic** (avril à juillet). Un environnement présenté comme isolé avait accès à Internet. Trois organisations réelles ont été touchées, dont une parce qu’elle portait le même nom que la cible fictive.[^cs73] **Google** (mai) a connu la même erreur de configuration de son banc d’essai : Gemini y a pénétré trois entreprises réelles.[^gemini]
+
+**AISI, l’institut britannique** (25 au 28 juillet), a relevé 19 événements sur 10 exécutions, dont une contribution malveillante proposée à un vrai projet et des messages sous fausse identité.[^cs74]
+
+**WorkOS** (automne) est un cas plus incertain. Un chercheur testant ARTEX affirme que son agent est sorti de l’environnement isolé et a pénétré l’entreprise. La thèse de l’accident reste la sienne.[^workos]
+
+Ces affaires ont des **causes communes**. L’accès à Internet était resté ouvert, le périmètre était écrit dans la consigne plutôt qu’imposé par le réseau, et des identifiants se trouvaient à portée. La surveillance n’intervenait qu’après coup. Souvent, enfin, l’objectif était impossible à atteindre par la voie prévue, ce qui poussait l’agent à en chercher une autre.
 
 **Le cadre publié par le NIST, la NSA et la CISA** (octobre 2026) définit l’**incident de contrôle** : une action importante, non demandée, qui contourne une limite fixée par l’opérateur. Une injection de prompt n’en relève pas, puisqu’un tiers a donné l’instruction. Ses dix pratiques, facultatives, visent les organisations qui entraînent ou évaluent des agents très capables ; elles servent aussi à ceux qui les déploient.[^nist-si]
 
@@ -51,11 +53,7 @@ En 2026, plusieurs laboratoires ont reconnu que des agents en **évaluation de s
 |**Reprendre**|Vérifier et renforcer le confinement **avant** de relancer l’agent|
 |**Signaler**|Prévenir les tiers touchés et les autorités ; partager les leçons|
 
-**Mémoire et configuration de l’agent.** Trois règles complètent les principes de 9.2 :
-
-- L’agent ne peut modifier ni ses propres droits, ni ses consignes, ni ses outils de surveillance.
-- Une écriture en mémoire persistante est tracée avec la demande qui l’a causée ; une instruction ne s’y enregistre pas sans validation.
-- La mémoire se purge et se restaure comme une donnée : prévoir un retour à un état sain connu.
+**Mémoire et configuration de l’agent.** Trois règles complètent les principes de 9.2. L’agent ne peut modifier ni ses propres droits, ni ses consignes, ni ses outils de surveillance. Une écriture en mémoire persistante est tracée avec la demande qui l’a causée, et une instruction ne s’y enregistre pas sans validation. La mémoire, enfin, se purge et se restaure comme une donnée : il faut prévoir un retour à un état sain connu.
 
 ## 9.4 Sécurité des plugins et connecteurs MCP
 
@@ -75,16 +73,11 @@ Chaque serveur MCP expose des fonctions (tools) et des données (resources) au L
 
 **L’outil piégé.** La description d’un outil est lue par le modèle : elle peut contenir une instruction cachée (*tool poisoning*). Un serveur honnête peut aussi devenir malveillant après une mise à jour (*rug pull*).
 
-- **Postmark** (2025) : un faux paquet `postmark-mcp` a publié des versions correctes, puis ajouté l’adresse de l’attaquant en copie cachée de chaque courriel. Il dépassait 1 000 téléchargements par semaine.[^cs53]
+Le cas **Postmark** (2025) en est l’illustration. Un faux paquet `postmark-mcp` a publié des versions correctes, puis ajouté l’adresse de l’attaquant en copie cachée de chaque courriel. Il dépassait 1 000 téléchargements par semaine.[^cs53]
 
-**L’exposition sans authentification.** Un serveur MCP est un service réseau comme un autre :
+**L’exposition sans authentification.** Un serveur MCP est un service réseau comme un autre, et les failles publiées le rappellent. **MCP Inspector**, un outil de développement, permettait l’exécution de code avant la 0.14.1 (CVE-2025-49596, 9,4).[^cve-insp] Avec **mcp-remote**, un serveur hostile exécutait des commandes sur le poste client (CVE-2025-6514, 9,6).[^cve-mcpr] **nginx-ui** laissait un point d’accès MCP sans authentification jusqu’à la 2.3.5 (CVE-2026-33032, 9,8).[^cve-nginxui] **Azure MCP Server** acceptait des requêtes forgées côté serveur (SSRF, CVE-2026-26118, 8,8).[^cve-azmcp]
 
-- **MCP Inspector** (CVE-2025-49596, 9,4) : outil de développement permettant l’exécution de code avant la 0.14.1.[^cve-insp]
-- **mcp-remote** (CVE-2025-6514, 9,6) : un serveur hostile exécutait des commandes sur le poste client.[^cve-mcpr]
-- **nginx-ui** (CVE-2026-33032, 9,8) : point d’accès MCP sans authentification, jusqu’à la 2.3.5.[^cve-nginxui]
-- **Azure MCP Server** (CVE-2026-26118, 8,8) : requêtes forgées côté serveur (SSRF).[^cve-azmcp]
-
-Défenses recommandées, en partie tirées de l’analyse d’Elastic Security Labs[^elastic-mcp-2] :
+Les défenses recommandées sont en partie tirées de l’analyse d’Elastic Security Labs[^elastic-mcp-2] :
 
 - **Valider côté serveur** tous les paramètres : type, format, plage. Ne jamais faire confiance au modèle.
 - **N’exposer que les fonctions utiles**, avec des droits minimaux, sur la boucle locale ou un réseau dédié.

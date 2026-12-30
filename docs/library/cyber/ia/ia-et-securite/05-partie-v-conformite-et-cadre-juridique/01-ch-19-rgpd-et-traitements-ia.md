@@ -33,11 +33,9 @@ L’utilisation d’une API LLM cloud constitue un traitement de sous-traitance 
 
 Si le fournisseur est américain (OpenAI, Anthropic, Google), le traitement implique un transfert hors UE. Depuis l’invalidation du Privacy Shield (arrêt Schrems II, 2020)[^schrems2] et l’adoption du EU-US Data Privacy Framework (DPF, 2023)[^dpf], les transferts vers les US reposent sur le DPF pour les entreprises certifiées, ou sur des SCC (Standard Contractual Clauses) avec évaluation d’impact du transfert. Le Tribunal de l’Union européenne a rejeté un premier recours contre le DPF le 3 septembre 2025.[^latombe] Un pourvoi est pendant devant la Cour de justice (C-703/25 P).[^latombe-pourvoi] Prévoir une solution de repli : clauses types, hébergement européen ou modèle interne.
 
-Pour les données de santé, les contraintes sont renforcées :
+Pour les données de santé, les contraintes sont renforcées, mais souvent mal comprises. **La certification HDS** s’impose à celui qui héberge ces données **pour le compte d’un tiers** (article L.1111-8 du code de la santé publique).[^hds] Un organisme qui héberge lui-même ses propres données relève d’une autre situation, à faire qualifier par le DPO.
 
-- **La certification HDS** s’impose à celui qui héberge ces données **pour le compte d’un tiers** (article L.1111-8 du code de la santé publique).[^hds] Un organisme qui héberge lui-même ses propres données relève d’une autre situation, à faire qualifier par le DPO.
-- **Des offres cloud certifiées existent.** Vérifier que le certificat couvre bien le service d’IA utilisé, pas seulement l’hébergement de base, et qu’il suit la version 2 du référentiel, exigée depuis le 16 mai 2026.
-- **Choix de NovaSanté** : l’hébergement interne n’est pas imposé par le HDS. Il est retenu pour limiter les transferts et garder la maîtrise des journaux.
+**Des offres cloud certifiées existent.** Il faut vérifier que le certificat couvre bien le service d’IA utilisé, pas seulement l’hébergement de base, et qu’il suit la version 2 du référentiel, exigée depuis le 16 mai 2026. Pour NovaSanté, l’hébergement interne n’est donc pas imposé par le HDS : il est retenu pour limiter les transferts et garder la maîtrise des journaux.
 
 ## 19.4 Droits des personnes et décisions automatisées
 
@@ -47,11 +45,7 @@ Les obligations incluent le droit d’obtenir une explication de la décision (c
 
 Le droit d’effacement dans un modèle fine-tuné est une question juridique ouverte : si des données personnelles sont mémorisées dans les poids du modèle, le droit d’effacement (article 17) implique-t-il un ré-entraînement du modèle ? La CNIL a indiqué en 2025 que selon les cas, elle pourrait exiger le ré-entraînement ou la suppression du modèle en cas de violation de données avérée.[^cnil-statut][^cnil-droits]
 
-**Quand un agent traite des données personnelles**, trois points s’ajoutent :
-
-- **Finalité** : un agent qui explore librement une messagerie dépasse vite ce qui était prévu. Borner sources et outils.
-- **Mémoire** : elle a une durée de conservation et doit pouvoir être consultée, corrigée et effacée.
-- **Information** : les personnes savent quelles actions l’agent peut prendre et à qui demander une intervention humaine.
+**Quand un agent traite des données personnelles**, trois points s’ajoutent. Sa **finalité** d’abord : un agent qui explore librement une messagerie dépasse vite ce qui était prévu, il faut donc borner ses sources et ses outils. Sa **mémoire** ensuite, qui a une durée de conservation et doit pouvoir être consultée, corrigée et effacée. L’**information** enfin : les personnes savent quelles actions l’agent peut prendre, et à qui demander une intervention humaine.
 
 ## 19.5 Statut RGPD du modèle et vraisemblance de réidentification
 

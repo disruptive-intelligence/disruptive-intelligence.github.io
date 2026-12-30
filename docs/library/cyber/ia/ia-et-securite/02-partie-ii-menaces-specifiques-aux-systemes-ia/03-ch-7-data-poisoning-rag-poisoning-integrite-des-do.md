@@ -25,14 +25,9 @@ Le RAG poisoning est plus immédiat et plus facile que le data poisoning classiq
 
 Le scénario type : un attaquant (interne ou prestataire avec accès) modifie un document dans le wiki interne de l’entreprise. Le pipeline RAG réindexe le document modifié. L’assistant commence à donner des réponses basées sur le contenu falsifié. Contrairement au data poisoning qui nécessite un ré-entraînement, le RAG poisoning peut être quasi-instantané (dépendant de la fréquence de réindexation).
 
-Les défenses :
+Les défenses incluent le contrôle d’accès strict en écriture sur les sources du RAG, un workflow de validation avant indexation (les modifications doivent être approuvées avant d’être accessibles au RAG), le monitoring des modifications sur les sources (alertes sur les changements de documents critiques), la traçabilité des sources dans les réponses (chaque réponse cite les documents utilisés — ce qui permet de vérifier la cohérence), et la vérification d’intégrité (hash des documents au moment de l’indexation, re-vérification périodique).
 
-- **Écriture restreinte** sur les sources du RAG.
-- **Validation avant indexation** : une modification est approuvée avant d’être visible par l’assistant.
-- **Alerte** sur tout changement d’un document critique.
-- **Sources citées** dans chaque réponse, pour vérifier la cohérence.
-- **Intégrité** : empreinte des documents à l’indexation, contrôlée périodiquement.
-- **Retour arrière** : pouvoir revenir à un index sain connu.
+Une dernière précaution se prépare avant l’incident : pouvoir **revenir à un index sain connu**. Sans elle, retirer le document piégé oblige à réindexer toute la base, avec un assistant arrêté pendant ce temps.
 
 ## 7.3 Attaques sur le ML classique
 
@@ -44,18 +39,17 @@ Les attaques spécifiques au ML classique (supervisé, non supervisé) sont trop
 
 **Les adversarial examples (attaques par évasion).** L’attaquant modifie subtilement ses données d’entrée pour tromper le classifieur sans changer la sémantique humaine. Dans le cas d’un détecteur de fraude, un fraudeur peut ajuster les paramètres de sa déclaration (montant, timing, formulation) de manière imperceptible pour un humain mais suffisante pour basculer le scoring en dessous du seuil d’alerte. Ces perturbations peuvent être calculées analytiquement (attaques white-box type FGSM, PGD) ou estimées par tâtonnement (attaques black-box). La défense inclut l’adversarial training (entraîner le modèle sur des exemples adversariaux), le randomized smoothing, et surtout la diversification des features — un modèle trop dépendant d’un petit nombre de features est plus vulnérable.
 
-**Le vol de modèle par interrogation (extraction, distillation) : OWASP LLM06:2026 Unbounded Consumption.** L’attaquant interroge le modèle en masse et entraîne un modèle « élève » avec les réponses. Le ML classique et les LLM sont concernés.
+**Le vol de modèle par interrogation (extraction, distillation) : OWASP LLM06:2026 Unbounded Consumption.** Le ML classique et les LLM sont concernés. Un attaquant interroge le modèle de manière répétée, avec des entrées soigneusement choisies, et utilise les réponses pour entraîner un modèle « élève » fonctionnellement équivalent.
 
-- **Ampleur en 2026** : Anthropic a décrit environ 24 000 comptes et 16 millions d’échanges attribués à trois laboratoires chinois. Google et les agences américaines ont publié des constats comparables.[^distillation] Les comptes frauduleux et les relais répartissent les requêtes pour rester sous les seuils.
-- **Pour une entreprise** : perte d’avantage concurrentiel et copie locale sur laquelle mettre au point des attaques. Le modèle de fraude de NovaSanté est concerné s’il répond par une API.
-- **Limiter** : quotas par identité et non par adresse IP, authentification forte, plafonds de volume.
-- **Moins en dire** : ne pas renvoyer scores exacts, probabilités par classe ou logits.
-- **Détecter** : requêtes en grille, couverture systématique de l’espace d’entrée, comptes multiples au même comportement.
-- **Tracer** : journaliser les appels. Le tatouage des réponses aide à prouver, pas à empêcher.
+L’ampleur du phénomène est apparue en 2026. Anthropic a décrit environ 24 000 comptes et 16 millions d’échanges attribués à trois laboratoires chinois. Google et les agences américaines ont publié des constats comparables.[^distillation] Les comptes frauduleux et les relais répartissent les requêtes pour rester sous les seuils.
 
 ![Distillation abusive : des comptes frauduleux interrogent un modèle par des intermédiaires et entraînent un modèle élève](../../../../assets/ia-et-securite-distillation-abusive.webp)
 
 *Distillation abusive : les comptes frauduleux et les intermédiaires cachent l’origine des requêtes, les réponses servent à entraîner le modèle élève. Image : Lucianix, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Distillation_attack_diagram.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
+Pour une entreprise, le risque est double : une perte d’avantage concurrentiel, et une copie locale sur laquelle mettre au point des attaques (exemples adversariaux calibrés, techniques de jailbreak spécifiques). Le modèle de fraude de NovaSanté est concerné s’il répond par une API.
+
+La défense commence par **limiter** : quotas par identité et non par adresse IP, authentification forte, plafonds de volume. Elle consiste ensuite à **en dire moins**, en ne renvoyant ni scores exacts, ni probabilités par classe, ni logits. Il faut aussi **détecter** les requêtes en grille, la couverture systématique de l’espace d’entrée et les comptes multiples au même comportement. La journalisation exhaustive des appels permet enfin d’enquêter ; le tatouage des réponses aide à prouver, pas à empêcher.
 
 **L’inférence d’appartenance (membership inference).** L’attaquant détermine si un échantillon spécifique faisait partie des données d’entraînement du modèle. C’est une atteinte à la vie privée : prouver qu’un individu était dans le dataset d’entraînement d’un modèle médical révèle qu’il avait la pathologie étudiée. Les shadow models (modèles auxiliaires entraînés par l’attaquant pour calibrer la détection) sont la technique dominante. La défense principale est la differential privacy, qui ajoute du bruit calibré pendant l’entraînement pour limiter l’influence de chaque exemple individuel — au prix d’une perte de précision du modèle.
 

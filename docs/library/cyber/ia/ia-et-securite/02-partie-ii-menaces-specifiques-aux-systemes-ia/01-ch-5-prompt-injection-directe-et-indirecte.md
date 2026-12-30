@@ -45,20 +45,15 @@ Le scénario type est le suivant : un attaquant insère dans un document Word un
 
 *La demande de l’utilisateur est banale. La consigne cachée dans la note change le fichier et le destinataire, sans modifier la suite des étapes. Figure : E. Debenedetti et al., [arXiv 2503.18813](https://arxiv.org/abs/2503.18813), figure 2 (recadrée), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
 
-Cas réels et scénarios documentés :
+Les cas réels se sont accumulés depuis 2025, et ils ne se ressemblent pas. **EchoLeak** (Microsoft 365 Copilot, CVE-2025-32711, 9,3) est le plus parlant : un simple courriel suffisait. Copilot le récupérait comme contexte, cherchait des données accessibles à la victime et les faisait sortir par une adresse externe, sans clic. La faille est corrigée, sans exploitation connue.[^echoleak]
 
-- **EchoLeak** (Microsoft 365 Copilot, CVE-2025-32711, 9,3) : un simple courriel suffisait. Copilot le récupérait comme contexte, cherchait des données accessibles à la victime et les faisait sortir par une adresse externe, sans clic. Corrigé, sans exploitation connue.[^echoleak]
-- **GitHub Copilot et Visual Studio** (CVE-2025-53773, 7,8) : une injection pouvait conduire à l’exécution de code sur le poste du développeur.[^cve-copilot]
-- **Claude Code** (CVE-2025-59536, 8,7) : du code d’un projet pouvait s’exécuter avant que l’utilisateur accepte de lui faire confiance ; corrigé en 1.0.111.[^cve-claudecode]
-- **CV piégé** : une consigne cachée demande au système de tri de classer le candidat en tête.
-- **Page web piégée** : elle détourne un agent de recherche ou de navigation.
-- **Canal de sortie typique** : une image ou un lien Markdown, chargé automatiquement, dont l’adresse contient les données volées. Bloquer le chargement d’images externes coupe ce chemin.
+Les assistants de code ont ouvert un second front. Dans **GitHub Copilot et Visual Studio** (CVE-2025-53773, 7,8), une injection pouvait conduire à l’exécution de code sur le poste du développeur.[^cve-copilot] Dans **Claude Code** (CVE-2025-59536, 8,7), du code d’un projet pouvait s’exécuter avant que l’utilisateur accepte de lui faire confiance ; la correction date de la 1.0.111.[^cve-claudecode]
 
-Trois facteurs rendent l’injection indirecte dangereuse :
+D’autres scénarios, documentés par les chercheurs, n’exigent aucune faille logicielle. Un CV contient une consigne cachée qui demande au système de recrutement de classer le candidat en tête. Une page web piégée détourne un agent de recherche ou de navigation pour produire des résultats biaisés.
 
-- **Invisible** : l’utilisateur légitime ignore qu’un document piégé est dans le contexte.
-- **Contagieuse** : un assistant qui résume ou transfère un message peut passer l’instruction à d’autres agents, ou l’écrire dans sa mémoire persistante.
-- **Difficile à signer** : c’est du texte ordinaire, dans n’importe quelle langue ou reformulation. Une signature classique ne suffit pas.
+Le canal de sortie est presque toujours le même : une image ou un lien Markdown, chargé automatiquement, dont l’adresse contient les données volées. Bloquer le chargement d’images externes coupe ce chemin.
+
+La dangerosité de l’injection indirecte tient à trois facteurs. Premièrement, elle est invisible pour l’utilisateur légitime qui interagit avec le système — il ne sait pas qu’un document malveillant a été injecté dans le contexte. Deuxièmement, elle peut se propager : un assistant email qui traite un email injecté et le transfère à d’autres agents peut propager l’injection. Troisièmement, elle est difficile à détecter : contrairement à un exploit binaire, une injection est du texte naturel — les signatures classiques ne fonctionnent pas.
 
 Le NCSC britannique déconseille l’analogie avec l’injection SQL : là, une requête paramétrée règle le problème ; ici, aucune séparation équivalente n’existe dans le modèle.[^ncsc-pi]
 
@@ -66,12 +61,11 @@ Le NCSC britannique déconseille l’analogie avec l’injection SQL : là, une 
 
 Les défenses contre le prompt injection sont multiples mais aucune n’est suffisante seule. C’est une défense en profondeur.
 
-**Commencer par l’architecture.** Les parades qui tiennent limitent les conséquences, pas seulement les tentatives.
+**Commencer par l’architecture.** Les parades qui tiennent limitent les conséquences, pas seulement les tentatives. Deux règles simples aident à concevoir un agent.
 
-- **La triade à éviter** (Simon Willison) : données privées, contenu non fiable et moyen de communiquer vers l’extérieur. Un agent qui réunit les trois peut être retourné pour voler des données ; retirer un seul élément coupe l’attaque.[^trifecta]
-- **La règle des deux** (Meta) : sans validation humaine, un agent ne cumule pas plus de deux de ces trois capacités : lire du contenu non fiable, accéder à des données sensibles, modifier un état ou communiquer dehors.[^ruleof2]
-- **La séparation du contrôle et des données** : un programme décide des étapes à partir de la seule demande de l’utilisateur ; le contenu externe ne peut que remplir des valeurs, jamais changer le plan. C’est le principe de CaMeL, encore peu répandu en production.[^camel]
-- **Les secrets hors du modèle** : les identifiants restent dans le code applicatif, qui revérifie chaque appel.
+La première est **la triade à éviter**, formulée par Simon Willison : données privées, contenu non fiable et moyen de communiquer vers l’extérieur. Un agent qui réunit les trois peut être retourné pour voler des données ; retirer un seul élément coupe l’attaque.[^trifecta] La seconde, proposée par Meta, est **la règle des deux**. Sans validation humaine, un agent ne cumule pas plus de deux de ces trois capacités : lire du contenu non fiable, accéder à des données sensibles, modifier un état ou communiquer dehors.[^ruleof2]
+
+On peut aller plus loin avec **la séparation du contrôle et des données**. Un programme décide des étapes à partir de la seule demande de l’utilisateur ; le contenu externe ne peut que remplir des valeurs, jamais changer le plan. C’est le principe de CaMeL, encore peu répandu en production.[^camel] Dans tous les cas, **les secrets restent hors du modèle** : les identifiants sont gardés par le code applicatif, qui revérifie chaque appel.
 
 ![CaMeL : un modèle privilégié écrit le plan, un modèle en quarantaine lit les données, un interpréteur applique les règles](../../../../assets/ia-et-securite-camel-fonctionnement.webp)
 

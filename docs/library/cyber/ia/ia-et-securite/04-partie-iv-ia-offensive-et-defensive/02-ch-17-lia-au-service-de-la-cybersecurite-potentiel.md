@@ -17,11 +17,9 @@ L’IA de type PredAI (ML classique prédictif) est solidement installée dans l
 
 L’ANSSI a publié en février 2026 une étude de marché sur l’IA au service de la détection, réalisée avec Wavestone auprès de 48 entreprises.[^anssi-marche] La maturité varie beaucoup d’une solution à l’autre. Des éditeurs français (Sekoia, HarfangLab, Gatewatcher, Custocy, Sesame IT) combinent apprentissage classique et LLM.
 
-**Trois niveaux à distinguer** devant un produit « avec IA » :
+**Trois niveaux à distinguer** devant un produit « avec IA ». Au premier, **il aide** : résumé d’alerte, traduction de requête, brouillon de rapport. Le risque est faible. Au deuxième, **il qualifie** : il classe ou ferme des alertes. On mesure alors les faux négatifs, pas seulement le temps gagné.
 
-- **Il aide** : résumé d’alerte, traduction de requête, brouillon de rapport. Risque faible.
-- **Il qualifie** : il classe ou ferme des alertes. Mesurer les faux négatifs, pas seulement le temps gagné.
-- **Il agit** : il isole un poste, bloque un compte. Exiger périmètre, réversibilité, journal et arrêt, comme pour tout agent (ch. 9).
+Au troisième, **il agit** : il isole un poste, bloque un compte. On exige périmètre, réversibilité, journal et arrêt, comme pour tout agent (ch. 9).
 
 ## 17.2 UEBA et détection d’anomalies
 
@@ -47,10 +45,7 @@ L’IA ne comprend pas le contexte métier — elle détecte des patterns statis
 
 **L’assistant du SOC est lui-même une cible.** Il lit des données écrites par l’attaquant : nom de fichier, ligne de commande, sujet de courriel, en-tête web. Une instruction cachée dans un journal peut lui faire classer une intrusion comme bénigne.
 
-- Traiter tout contenu de journal comme non fiable (ch. 5).
-- Lui donner la lecture seule par défaut, et aucun accès aux secrets.
-- Ne jamais le laisser fermer seul une alerte critique ni modifier une règle de détection.
-- Rejouer régulièrement des attaques connues pour vérifier qu’il ne les écarte pas.
+On traite donc tout contenu de journal comme non fiable (ch. 5). L’assistant travaille en lecture seule par défaut, sans aucun accès aux secrets, et ne peut ni fermer seul une alerte critique, ni modifier une règle de détection. On rejoue enfin régulièrement des attaques connues, pour vérifier qu’il ne les écarte pas.
 
 ## 17.6 Répondre à la vitesse des attaques automatisées
 
@@ -64,8 +59,7 @@ Face à un EAO, l’humain seul arrive trop tard (ch. 16). Le FBI et le C4 recom
 |Couper une zone d’Internet|Personne habilitée, procédure préapprouvée|Impact métier fort|
 |Supprimer, réinstaller, restaurer|Humain, après collecte des preuves|Irréversible|
 
-- **Prévoir le détournement** : un attaquant peut provoquer des blocages pour paralyser l’entreprise. Plafonner le nombre d’actions automatiques et protéger une liste de comptes de secours.
-- **Mesurer** : délai entre le premier signal et le premier confinement, la nuit comme le jour.
+Cette automatisation a son revers, car un attaquant peut provoquer des blocages pour paralyser l’entreprise. Il faut **prévoir ce détournement**, en plafonnant le nombre d’actions automatiques et en protégeant une liste de comptes de secours. L’indicateur à suivre est le délai entre le premier signal et le premier confinement, **la nuit comme le jour**.
 
 [^anssi-marche]: ANSSI, [étude de marché sur l’IA au service de la détection](https://cyber.gouv.fr/nous-connaitre/publications/etude-de-marche/etude-de-marche-ia/), février 2026.
 [^inesia-2]: Rapport de l’INESIA présenté par [Clubic](https://www.clubic.com/actualite-643321-l-anssi-a-confie-un-tunnel-routier-et-le-noyau-linux-a-des-ia-qui-s-attribuent-encore-des-reussites-imaginaires.html), décembre 2026.

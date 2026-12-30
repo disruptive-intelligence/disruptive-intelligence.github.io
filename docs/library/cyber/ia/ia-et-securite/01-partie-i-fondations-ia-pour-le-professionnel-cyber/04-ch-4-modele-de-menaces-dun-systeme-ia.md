@@ -73,18 +73,17 @@ Trois référentiels complémentaires structurent le threat model d’un systèm
 
 **OWASP Top 10 for LLM Applications 2026** est le référentiel le plus directement opérationnel.[^owasp-llm] Il remplace l’édition 2025 et **renumérote presque tout** : une référence « LLM06 » sans année est devenue ambiguë.
 
-- **Liste 2026** : LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, LLM10 Improper Output Handling.
-- **Ce qui monte** : les droits excessifs passent de la 6e à la 3e place, la consommation non bornée de la 10e à la 6e.
-- **Ce qui s’élargit** : la fuite du prompt système devient l’exposition du contexte caché. Consignes, schémas d’outils et règles sont à écrire comme s’ils devaient être lus.
-- **Méthode** : un vote de la communauté (trois quarts du poids) et un corpus de 7 714 incidents, dont 6 639 classés (un quart). L’injection est première au vote ; elle sortirait des dix premières places si l’on ne comptait que les incidents, ce que l’OWASP explique en partie par les défenses déjà en place.
-- **Frontière** : ce Top 10 traite le modèle comme un composant. La liste dédiée aux agents, publiée en décembre 2025, traite le modèle qui agit (9.6).
-- La correspondance 2025 → 2026 et les chapitres liés sont en annexe B.
+La liste 2026 est la suivante : LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure, LLM03 Excessive Agency, LLM04 Supply Chain, LLM05 Data and Model Poisoning, LLM06 Unbounded Consumption, LLM07 Misinformation, LLM08 Hidden Context Exposure, LLM09 Vector and Embedding Weaknesses, LLM10 Improper Output Handling. La correspondance 2025 → 2026 et les chapitres liés sont en annexe B.
 
-**MITRE ATLAS** (*Adversarial Threat Landscape for Artificial-Intelligence Systems*) est le pendant d’ATT&CK pour l’IA.[^atlas] Il décrit tactiques, techniques, parades et cas réels, y compris pour le ML classique.
+Deux risques montent nettement : les droits excessifs passent de la 6e à la 3e place, la consommation non bornée de la 10e à la 6e. Un autre s’élargit : la fuite du prompt système devient l’exposition du contexte caché. Consignes, schémas d’outils et règles sont donc à écrire comme s’ils devaient être lus.
 
-- **Version 2026.12** (23 décembre 2026) : 17 tactiques, 141 techniques, 99 sous-techniques, 44 parades et 85 études de cas.[^atlas-data]
-- **Nouveau en 2026** : ATLAS décrit aussi l’IA **utilisée pour attaquer** (reconnaissance autonome, adaptation du chemin d’attaque, orchestration) et des cas ARTEX. Il sert donc aux deux moitiés de ce cours.
-- **Usage** : citer la version, car les numéros et les noms évoluent (« Defense Evasion » s’appelle désormais « Stealth »).
+La méthode mérite d’être connue avant de citer un rang. Le classement combine un vote de la communauté (trois quarts du poids) et un corpus de 7 714 incidents, dont 6 639 classés (un quart). L’injection est première au vote. Elle sortirait des dix premières places si l’on ne comptait que les incidents, ce que l’OWASP explique en partie par les défenses déjà en place.
+
+Ce Top 10 traite le modèle comme un composant. La liste dédiée aux agents, publiée en décembre 2025, traite le modèle qui agit (9.6).
+
+**MITRE ATLAS** (*Adversarial Threat Landscape for Artificial-Intelligence Systems*) est le pendant d’ATT&CK pour l’IA.[^atlas] Il décrit les tactiques, techniques et procédures utilisées pour attaquer ces systèmes, avec des parades et des études de cas réels. Il est plus large qu’OWASP, puisqu’il couvre aussi le ML classique, et mieux structuré en termes de chaîne d’attaque.
+
+La version 2026.12, du 23 décembre 2026, compte 17 tactiques, 141 techniques, 99 sous-techniques, 44 parades et 85 études de cas.[^atlas-data] Sa nouveauté est de décrire aussi l’IA **utilisée pour attaquer** (reconnaissance autonome, adaptation du chemin d’attaque, orchestration), avec des cas ARTEX : ATLAS sert donc aux deux moitiés de ce cours. Il faut toujours en citer la version, car les numéros et les noms évoluent (« Defense Evasion » s’appelle désormais « Stealth »).
 
 **NIST AI RMF (AI Risk Management Framework)** est le cadre de gestion des risques IA du NIST.[^nist-rmf] Il est moins technique qu’OWASP ou ATLAS mais plus orienté gouvernance et processus. Il définit quatre fonctions (Govern, Map, Measure, Manage) qui structurent l’intégration de la gestion des risques IA dans l’organisation. Le document NIST AI 100-2 (Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations) est la référence technique associée, qui propose une taxonomie complète des attaques sur les systèmes IA prédictifs et génératifs.[^nist-aml]
 

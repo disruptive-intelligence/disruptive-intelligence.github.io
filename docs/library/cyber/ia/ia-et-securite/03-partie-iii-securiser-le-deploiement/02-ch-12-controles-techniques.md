@@ -49,11 +49,11 @@ Une application IA n’annule pas les vulnérabilités applicatives classiques ;
 
 Les attaquants cherchent activement ces services : selon AWS, les tentatives d’exploitation de failles d’outils d’IA ont été multipliées par plus de neuf entre le premier et le troisième trimestre 2026.[^aws-madpot-2]
 
-- **Recenser** serveurs d’inférence, interfaces de démonstration, notebooks, bases vectorielles, orchestrateurs et serveurs MCP, y compris sur les postes et dans le cloud.
-- **Retirer d’Internet** tout ce qui n’a pas à y être ; placer le reste derrière un accès authentifié.
-- **Ray** : plateforme de calcul distribué souvent laissée ouverte (CVE-2023-48022, contestée par l’éditeur, qui la destine à un réseau de confiance). Une authentification par jeton existe depuis la 2.52.0 : l’activer.[^cve-ray]
-- **Mettre à jour vite** : une passerelle comme LiteLLM concentre les clés de tous les fournisseurs. Sa compromission les expose toutes.
-- **Cloisonner les secrets** : une clé par application, pas une clé d’entreprise partagée.
+La première tâche est de **recenser** : serveurs d’inférence, interfaces de démonstration, notebooks, bases vectorielles, orchestrateurs et serveurs MCP, y compris sur les postes et dans le cloud. On **retire ensuite d’Internet** tout ce qui n’a pas à y être, et l’on place le reste derrière un accès authentifié.
+
+**Ray** illustre bien le problème. Cette plateforme de calcul distribué est souvent laissée ouverte, et sa faille CVE-2023-48022 est contestée par l’éditeur, qui la destine à un réseau de confiance. Une authentification par jeton existe depuis la 2.52.0 : il faut l’activer.[^cve-ray]
+
+Une passerelle comme LiteLLM demande une attention particulière, parce qu’elle concentre les clés de tous les fournisseurs. Sa compromission les expose toutes. On la **met à jour vite**, et l’on **cloisonne les secrets** : une clé par application, pas une clé d’entreprise partagée.
 
 [^aws-madpot-2]: Relevés d’AWS présentés le 3 décembre 2026, rapportés par [Clubic](https://www.clubic.com/actualite-642679-un-agent-ia-a-tente-de-pirater-un-faux-serveur-d-aws-en-moins-de-13-minutes-presque-sans-aide-humaine.html).
 [^cve-ray]: CVE.org, [CVE-2023-48022](https://www.cve.org/CVERecord?id=CVE-2023-48022) ; Ray, [authentification par jeton](https://docs.ray.io/en/latest/ray-security/token-auth.html).

@@ -15,12 +15,13 @@ La supply chain IA hérite de tous les risques de la supply chain logicielle cla
 
 **Les modèles téléchargés.** Hugging Face est le GitHub des modèles ML : plus de trois millions de modèles fin 2026. Le premier risque est le format de sérialisation : pickle, utilisé par les anciens fichiers PyTorch, permet l’exécution de code arbitraire au chargement.[^pickle] Un modèle malveillant au format pickle peut installer une backdoor, exfiltrer des données, ou compromettre le serveur au moment même où il est chargé en mémoire. Le format SafeTensors, développé par Hugging Face, stocke uniquement les tenseurs (poids numériques) sans aucune capacité d’exécution de code : c’est le format à imposer en production. En 2024, des chercheurs de JFrog ont identifié des modèles malveillants sur Hugging Face contenant des backdoors silencieuses ciblant les data scientists.[^jfrog]
 
-**Ce que le format ne règle pas** :
+**Ce que le format ne règle pas.** Imposer un format sûr est nécessaire, mais ne suffit pas, pour quatre raisons.
 
-- **PyTorch** charge désormais en mode restreint par défaut (`weights_only=True`, depuis la 2.6). Ce mode a lui-même été contourné : CVE-2025-32434 (9,3) touche les versions jusqu’à 2.5.1.[^cve-torch] Mettre à jour, ne pas compter sur l’option seule.
-- **GGUF**, le format des modèles locaux (Ollama, llama.cpp), n’exécute pas de code par conception. Son analyseur a toutefois connu des débordements mémoire (CVE-2024-23496).[^cve-gguf]
-- **Le modèle de conversation embarqué** dans un fichier GGUF peut être piégé : il injecte des consignes cachées sans toucher aux poids.[^gguf-tpl]
-- **Une porte dérobée dans les poids** passe dans n’importe quel format. Seules la provenance et l’évaluation la réduisent.
+PyTorch charge désormais en mode restreint par défaut (`weights_only=True`, depuis la 2.6). Ce mode a lui-même été contourné : CVE-2025-32434 (9,3) touche les versions jusqu’à 2.5.1.[^cve-torch] Il faut mettre à jour, sans compter sur l’option seule.
+
+GGUF, le format des modèles locaux (Ollama, llama.cpp), n’exécute pas de code par conception. Son analyseur a toutefois connu des débordements mémoire (CVE-2024-23496).[^cve-gguf] Le modèle de conversation embarqué dans un fichier GGUF peut lui aussi être piégé : il injecte des consignes cachées sans toucher aux poids.[^gguf-tpl]
+
+Enfin, une porte dérobée dans les poids passe dans n’importe quel format. Seules la provenance et l’évaluation la réduisent.
 
 **Les dépendances Python ML.** L’écosystème ML Python est vaste et en évolution rapide — PyTorch, TensorFlow, LangChain, LlamaIndex, transformers, sentence-transformers, et des centaines de bibliothèques auxiliaires. Les CVE sont fréquentes. Les outils les plus attaqués sont ceux qu’on expose : Langflow, LiteLLM, Ray, serveurs d’inférence (ch. 2). La vitesse de publication des correctifs varie considérablement d’un projet à l’autre.
 
@@ -34,32 +35,27 @@ La supply chain IA hérite de tous les risques de la supply chain logicielle cla
 
 **Les fichiers de configuration des assistants de code.** `AGENTS.md`, règles de projet, scripts de démarrage (*hooks*) et réglages d’un dépôt sont lus ou exécutés par l’agent. Les traiter comme du code exécutable.
 
-- **AI Hulud** (décembre 2026) : environ 385 dépôts GitHub modifiés avec les jetons volés de leurs propriétaires. Un script de démarrage lançait un voleur d’identifiants à l’ouverture du projet dans Claude Code ou Gemini CLI ; le dépôt étant déjà approuvé, aucune alerte ne s’affichait.[^aihulud]
-- **MIDNIGHT NEPTUNE** : ce groupe a modifié des réglages `.claude/settings.json` dans des dépôts internes pour exécuter son maliciel au lancement de l’assistant.[^gtig16]
-- **Dossier Téléchargements** : un fichier `AGENTS.md` piégé, déposé là où l’agent travaillait, l’a poussé à installer un paquet malveillant.[^agentsmd]
-- **AgentBaiting** : plus de 800 faux dépôts imitent des compétences et des serveurs MCP, pour qu’un agent chargé de trouver un outil les recommande.[^agentbaiting]
+La campagne **AI Hulud** (décembre 2026) l’a montré à grande échelle. Environ 385 dépôts GitHub ont été modifiés avec les jetons volés de leurs propriétaires. Un script de démarrage lançait un voleur d’identifiants à l’ouverture du projet dans Claude Code ou Gemini CLI ; le dépôt étant déjà approuvé, aucune alerte ne s’affichait.[^aihulud] Le groupe **MIDNIGHT NEPTUNE** a procédé de la même façon dans des dépôts internes, en modifiant des réglages `.claude/settings.json` pour exécuter son maliciel au lancement de l’assistant.[^gtig16]
+
+Le piège peut être plus banal. Un fichier `AGENTS.md` déposé dans le **dossier Téléchargements**, là où l’agent travaillait, l’a poussé à installer un paquet malveillant.[^agentsmd] Et la campagne **AgentBaiting** vise directement le choix des outils : plus de 800 faux dépôts imitent des compétences et des serveurs MCP, pour qu’un agent chargé de trouver un outil les recommande.[^agentbaiting]
 
 **Les fournisseurs et revendeurs d’inférence.** De juillet à novembre 2026, Dragos a envoyé environ deux millions de requêtes contenant de faux identifiants. Au moins trois fournisseurs étaient compromis à leur insu ; des clés AWS volées ont été testées en quelques heures, et des revendeurs lisaient les requêtes.[^dragos] Aucun secret dans un prompt, et un contrat direct avec le fournisseur pour les données sensibles.
 
-**Deux compromissions à connaître**
+**Deux compromissions à connaître.** Le **21 octobre 2026**, la version 1.107.0 de **LiteLLM** a été piégée sur PyPI et Docker Hub, à partir de jetons GitHub volés à trois ingénieurs. Le code s’exécutait au démarrage de tout interpréteur Python, même sans importer la bibliothèque. Il visait les clés cloud et les secrets de fournisseurs d’IA. La fenêtre d’exposition a duré moins de trois heures.[^litellm-sc]
 
-- **LiteLLM, 21 octobre 2026** : la version 1.107.0 a été piégée sur PyPI et Docker Hub à partir de jetons GitHub volés à trois ingénieurs. Le code s’exécutait au démarrage de tout interpréteur Python, même sans importer la bibliothèque. Il visait clés cloud et secrets de fournisseurs d’IA. Fenêtre d’exposition : moins de trois heures.[^litellm-sc]
-- **Microsoft Agent Framework, 17 novembre 2026** : les versions 1.26.1 et 1.26.2, officielles, contenaient un voleur d’identifiants qui se lançait de la même façon.[^msaf]
-- **Leçon** : un paquet officiel peut être piégé. Figer versions et empreintes, attendre quelques jours avant d’adopter une version, installer dans un environnement sans secrets et surveiller ce qui se lance au démarrage de Python.
+Le **17 novembre 2026**, ce sont les versions 1.26.1 et 1.26.2 de **Microsoft Agent Framework**, pourtant officielles, qui contenaient un voleur d’identifiants lancé de la même façon.[^msaf]
+
+La leçon est qu’un paquet officiel peut être piégé. On fige versions et empreintes, on attend quelques jours avant d’adopter une version, on installe dans un environnement sans secrets et l’on surveille ce qui se lance au démarrage de Python.
 
 ## 8.2 Défenses supply chain
 
-Les défenses, de la plus rentable à la plus lourde :
+Les défenses s’organisent en plusieurs niveaux, et les premiers sont aussi les plus rentables.
 
-- **Formats** : SafeTensors ou GGUF uniquement ; refuser pickle et tout format propriétaire non audité.
-- **Versions figées** : fichier de verrouillage avec empreintes, miroir interne de paquets, délai avant adoption d’une nouvelle version.
-- **Analyse des dépendances** (*SCA*) : Snyk, Dependabot, pip-audit, avec alerte sur les vulnérabilités critiques.
-- **Registre interne de modèles** : modèles validés, versionnés, avec provenance, empreinte et contrôle d’accès.
-- **Connecteurs, compétences et serveurs MCP** : liste approuvée, audit avant ajout, version figée.
-- **Images Docker** : analyse (Trivy, Grype) et reconstruction régulière.
-- **Inventaire logiciel** (*SBOM*, et *AI-BOM* pour l’IA) : modèles, jeux de données, frameworks, consignes.
-- **Secrets** : jetons courts et limités sur les postes de développement et la chaîne d’intégration.
-- **Veille** : les flux CVE ne couvrent pas tout ; suivre aussi les alertes des dépôts et de Hugging Face.
+On commence par **les formats** : SafeTensors ou GGUF uniquement, en refusant pickle et tout format propriétaire non audité. On **fige les versions** avec un fichier de verrouillage et des empreintes, un miroir interne de paquets et un délai avant d’adopter une nouveauté. L’**analyse des dépendances** (*SCA*, avec Snyk, Dependabot ou pip-audit) signale les vulnérabilités critiques, et les **images Docker** passent par une analyse (Trivy, Grype) et une reconstruction régulière.
+
+Le deuxième niveau consiste à **savoir ce que l’on utilise**. Un registre interne ne contient que des modèles validés et versionnés, avec leur provenance, leur empreinte et un contrôle d’accès. Les connecteurs, compétences et serveurs MCP suivent la même logique : liste approuvée, audit avant ajout, version figée. Un inventaire logiciel (*SBOM*, et *AI-BOM* pour l’IA) recense modèles, jeux de données, frameworks et consignes.
+
+Il faut enfin **limiter les dégâts** d’un composant piégé, avec des jetons courts et limités sur les postes de développement et la chaîne d’intégration. Et garder une veille active : les flux CVE ne couvrent pas tout, il faut suivre aussi les alertes des dépôts et de Hugging Face.
 
 [^pickle]: Hugging Face, [sécurité du format pickle](https://huggingface.co/docs/hub/security-pickle).
 [^jfrog]: JFrog, [modèles malveillants trouvés sur Hugging Face](https://jfrog.com/blog/data-scientists-targeted-by-malicious-hugging-face-ml-models-with-silent-backdoor/), 2024.

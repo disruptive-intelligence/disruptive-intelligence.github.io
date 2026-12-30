@@ -21,13 +21,9 @@ Le shadow AI est massif. Dans une enquête américaine de 2025, 59 % des salari�
 
 La stratégie la plus efficace combine cinq niveaux complémentaires.
 
-**Niveau 1 — Détection.** Identifier le shadow AI existant, pour mesurer le phénomène et comprendre les besoins, pas pour sanctionner :
+**Niveau 1 — Détection.** Il s’agit d’identifier le shadow AI existant, pour mesurer le phénomène et comprendre les besoins, pas pour sanctionner. Les journaux du proxy et du pare-feu donnent une première image, à partir des domaines des fournisseurs d’IA.
 
-- journaux du proxy et du pare-feu (domaines des fournisseurs d’IA) ;
-- inventaire des extensions de navigateur, des clients de bureau et des outils en ligne de commande ;
-- consentements OAuth accordés à des applications d’IA dans Microsoft 365 ou Google Workspace ;
-- transcription automatique de réunions, souvent oubliée ;
-- enquête auprès des utilisateurs.
+Cette image est incomplète. Il faut lui ajouter l’inventaire des extensions de navigateur, des clients de bureau et des outils en ligne de commande, puis les consentements OAuth accordés à des applications d’IA dans Microsoft 365 ou Google Workspace. La transcription automatique de réunions est souvent oubliée. Une enquête auprès des utilisateurs complète le tout, et dit ce que les journaux ne disent pas : pourquoi ils y ont recours.
 
 **Niveau 2 — Alternative interne.** Fournir une solution IA interne cadrée et sécurisée qui couvre les cas d’usage légitimes identifiés. C’est la mesure la plus efficace : si les collaborateurs ont un outil IA interne qui fonctionne bien, la motivation à utiliser des outils non autorisés diminue considérablement. L’assistant RAG de NovaSanté joue ce rôle pour les gestionnaires de sinistres.
 
@@ -47,10 +43,9 @@ Au-delà du shadow AI, les systèmes IA introduisent des risques de disponibilit
 
 **Le LLMjacking.** L’attaquant vole une clé d’API ou un accès cloud et consomme des modèles aux frais de la victime, ou revend l’accès.
 
-- **Coût** : Google cite plus de 100 000 dollars de frais en un seul jour dans certains cas.[^gtig16-2]
-- **Usage** : ces accès volés alimentent aussi des attaques menées par agents.
-- **Signaux** : modèle ou région jamais utilisés, activation soudaine d’un service d’IA, pic nocturne, clé appelée depuis un nouvel hébergeur.
-- **Parades** : rôles temporaires plutôt que clés longues, clés limitées par modèle et par réseau, services d’IA désactivés dans les régions inutilisées, recherche des clés exposées dans les dépôts.
+Le coût peut être brutal : Google cite plus de 100 000 dollars de frais en un seul jour dans certains cas.[^gtig16-2] Ces accès volés alimentent aussi des attaques menées par agents, si bien que la victime finance parfois sans le savoir une intrusion chez un tiers.
+
+Plusieurs signaux trahissent l’abus : un modèle ou une région jamais utilisés, l’activation soudaine d’un service d’IA, un pic nocturne, une clé appelée depuis un nouvel hébergeur. Pour s’en prémunir, on remplace les clés longues par des rôles temporaires, on limite les clés restantes par modèle et par réseau, on désactive les services d’IA dans les régions inutilisées et l’on recherche les clés exposées dans les dépôts.
 
 **La dépendance cloud.** Si l’IA est fournie par un service cloud unique (API OpenAI, par exemple), une panne du fournisseur impacte tous les systèmes qui en dépendent. La défense : architecture de fallback (modèle on-premise de secours, dégradation gracieuse — l’application fonctionne sans l’IA, même de façon réduite), et diversification des fournisseurs quand c’est pertinent.
 

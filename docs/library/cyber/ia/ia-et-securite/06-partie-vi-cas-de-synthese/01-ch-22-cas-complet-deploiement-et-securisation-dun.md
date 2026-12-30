@@ -19,14 +19,9 @@ Ce cas de synthèse rassemble l’ensemble du fil rouge sur l’assistant RAG po
 
 ## 22.2 Threat model spécifique
 
-Risques retenus par Karim :
+Le plus grave des risques retenus par Karim est l’**injection indirecte** par un document du SharePoint (criticité élevée) : un prestataire autorisé à écrire peut y insérer une fausse procédure. La **fuite entre agences** est jugée au même niveau, si les droits ne sont pas appliqués dans la recherche. Un troisième risque élevé a été ajouté après la note du C4 (ch. 16) : l’**exposition** d’un serveur du projet laissé accessible depuis Internet pendant les tests.
 
-- **Injection indirecte** par un document du SharePoint (élevé) : un prestataire autorisé à écrire peut insérer une fausse procédure.
-- **Fuite entre agences** si les droits ne sont pas appliqués dans la recherche (élevé).
-- **Exposition** : un serveur du projet laissé accessible depuis Internet pendant les tests (élevé, ajouté après la note du C4, ch. 16).
-- **Hallucination** sur une procédure ou un plafond (modéré).
-- **Données de santé dans les journaux** (modéré) : questions et réponses y figurent en clair.
-- **Indisponibilité** du serveur d’inférence (modéré) : la base documentaire n’est plus interrogeable.
+Trois risques sont jugés modérés. L’**hallucination** peut inventer une procédure ou un plafond. Les **journaux** contiennent des données de santé, puisque questions et réponses y figurent en clair. L’**indisponibilité** du serveur d’inférence, enfin, priverait les gestionnaires de leur base documentaire.
 
 ## 22.3 Implémentation des contrôles
 
@@ -68,11 +63,9 @@ Six semaines après le go-live, un prestataire externe avec accès en écriture 
 
 **Remédiation.** Le document est purgé de la base vectorielle. L’indexation est relancée avec un scan de sanitization complet de toutes les sources. Le monitoring est renforcé : alerte immédiate sur toute modification SharePoint par un compte non-DSI. Le workflow de validation avant indexation est implémenté (toute modification doit être approuvée par un référent documentaire avant réindexation).
 
-**Communication.** Les 8 gestionnaires sont informés individuellement. Le DPO qualifie l’incident :
+**Communication.** Les 8 gestionnaires sont informés individuellement. Reste à qualifier l’incident, et c’est le travail du DPO. Une **violation de données personnelles** couvre la perte de confidentialité, d’intégrité **ou** de disponibilité (article 4, point 12, du RGPD) : l’absence d’exfiltration ne suffit donc pas à conclure.
 
-- Une **violation de données personnelles** couvre la perte de confidentialité, d’intégrité **ou** de disponibilité (article 4, point 12, du RGPD). L’absence d’exfiltration ne suffit donc pas à conclure.
-- Ici, le document falsifié portait sur des procédures. Aucune donnée d’assuré n’a été modifiée ni transmise : le DPO conclut à un incident de sécurité, sans violation de données personnelles.
-- Le raisonnement et les preuves sont consignés. Si un seul dossier était parti, l’entrée au registre des violations était obligatoire, et la notification à la CNIL sous 72 heures probable, s’agissant de données de santé.
+Ici, le document falsifié portait sur des procédures. Aucune donnée d’assuré n’a été modifiée ni transmise, et le DPO conclut à un incident de sécurité, sans violation de données personnelles. Le raisonnement et les preuves sont consignés. Si un seul dossier était parti, l’entrée au registre des violations était obligatoire, et la notification à la CNIL sous 72 heures probable, s’agissant de données de santé.
 
 Le COMEX reçoit un rapport factuel et un plan de remédiation.
 

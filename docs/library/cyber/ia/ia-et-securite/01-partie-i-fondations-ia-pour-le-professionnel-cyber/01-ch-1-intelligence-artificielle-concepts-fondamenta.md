@@ -13,12 +13,11 @@ up:
 
 L’intelligence artificielle désigne un ensemble de techniques permettant à des systèmes informatiques de reproduire — ou de simuler — des comportements associés à l’intelligence humaine : raisonnement, planification, apprentissage, perception, génération de contenu. Le terme est vaste et recouvre des réalités très différentes, du simple classifieur de spam au grand modèle de langage capable de rédiger un rapport ou de générer du code.
 
-Pour le professionnel de la cybersécurité, le mot « intelligence » est trompeur.
+Pour le professionnel de la cybersécurité, la première chose à comprendre est que le mot « intelligence » est trompeur. Un LLM (*Large Language Model*) manipule des distributions statistiques. Il produit une suite de tokens, un par un, à partir de probabilités calculées par des milliards de paramètres ajustés à l’entraînement.
 
-- **Ce que fait un LLM** (*Large Language Model*) : il produit une suite de tokens, un par un, à partir de probabilités calculées par des milliards de paramètres ajustés à l’entraînement.
-- **Ce qu’on ne peut pas supposer** : ni intention, ni compréhension au sens humain, ni respect fiable d’une règle écrite dans une consigne. La question de savoir si les grands modèles construisent une représentation interne du monde reste débattue par les chercheurs ; elle ne change rien à la conduite à tenir en sécurité.
-- **Conséquence** : un modèle ne « sait » pas qu’il divulgue un secret. Il produit une suite probable, qui peut inclure un mot de passe vu à l’entraînement ou présent dans son contexte.
-- **Règle de conception** : une limite qui compte (droit d’accès, plafond, validation) se place dans le code et l’infrastructure, jamais dans la seule consigne donnée au modèle.
+On ne peut donc lui supposer ni intention, ni compréhension au sens humain, ni respect fiable d’une règle écrite dans une consigne. La question de savoir si les grands modèles construisent une représentation interne du monde reste débattue par les chercheurs. Elle ne change rien à la conduite à tenir en sécurité.
+
+Cela a des conséquences directes. Un modèle ne « sait » pas qu’il divulgue un secret : il produit une suite probable, qui peut très bien inclure un mot de passe vu à l’entraînement ou présent dans son contexte. On en tire une règle de conception qui reviendra tout au long du cours : une limite qui compte (droit d’accès, plafond, validation) se place dans le code et l’infrastructure, jamais dans la seule consigne donnée au modèle.
 
 Le règlement européen sur l’intelligence artificielle (AI Act, entré en vigueur le 1er août 2024) définit un système d’IA comme un système basé sur une machine, conçu pour fonctionner avec des niveaux d’autonomie variables et qui peut, pour des objectifs explicites ou implicites, générer des sorties telles que des prédictions, des recommandations ou des décisions qui influencent des environnements physiques ou virtuels. Cette définition large englobe aussi bien le ML classique que l’IA générative.[^ai-act]
 
@@ -60,25 +59,21 @@ Un LLM est un modèle de type Transformer pré-entraîné sur des quantités mas
 
 **Le token** est l’unité de base du traitement. Un token n’est pas un mot : c’est un fragment de texte (typiquement 3 à 4 caractères en anglais, parfois moins en français). « Cybersécurité » peut être décomposé en 3 ou 4 tokens. Les coûts d’utilisation, les limites de contexte et les métriques de performance se mesurent en tokens. Un prompt injection bien conçu exploite la tokenisation pour contourner les filtres (par exemple en encodant des instructions en base64 ou en utilisant des caractères Unicode spéciaux qui se tokenisent différemment).
 
-**La fenêtre de contexte** est la quantité maximale de tokens que le modèle peut traiter en une seule fois.
+**La fenêtre de contexte** est la quantité maximale de tokens que le modèle peut traiter en une seule fois (entrée et sortie). Fin 2026, elle va de quelques milliers de tokens pour les petits modèles locaux à un million et plus pour les modèles de pointe.
 
-- Fin 2026, elle va de quelques milliers de tokens (petits modèles locaux) à un million et plus pour les modèles de pointe.
-- Tout ce qui s’y trouve influence la réponse : instructions système, documents RAG, résultats d’outils, messages précédents.
-- C’est ce qui rend l’injection indirecte possible : un document malveillant placé dans le contexte peut détourner le modèle.
-- Chez un agent, le contexte se remplit et doit être résumé ou déchargé dans une mémoire externe. Une consigne de sécurité peut disparaître au résumé ; une instruction piégée peut y survivre.
+Tout ce qui s’y trouve influence la réponse : les instructions système, les documents RAG injectés, les résultats d’outils et les messages précédents. C’est précisément ce qui rend l’injection indirecte possible, puisqu’un document malveillant placé dans le contexte peut détourner le comportement du modèle.
 
-**La température** règle la part de hasard dans le choix du token suivant.
+Chez un agent, le contexte finit par se remplir et doit être résumé ou déchargé dans une mémoire externe. Ce moment est délicat : une consigne de sécurité peut disparaître au résumé, et une instruction piégée peut y survivre.
 
-- **Proche de 0** : le modèle choisit presque toujours le token le plus probable. Les réponses se répètent mieux, sans garantie d’être identiques (calcul parallèle, regroupement des requêtes, mise à jour du modèle).
-- **Élevée (0,8 à 1)** : les réponses varient davantage.
-- **Idée fausse courante** : une température basse ne supprime pas les hallucinations. Si l’erreur est la suite la plus probable, elle sera simplement répétée avec constance.
-- Plusieurs modèles de raisonnement ne permettent pas de régler ce paramètre.
+**La température** est un paramètre qui règle la part de hasard dans le choix du token suivant. Proche de 0, le modèle choisit presque toujours le token le plus probable. Les réponses se répètent mieux, sans garantie d’être identiques, car le calcul parallèle, le regroupement des requêtes ou une mise à jour du modèle suffisent à les faire varier. À température élevée (0,8 à 1), les réponses sont plus diverses.
+
+Une idée fausse circule à ce sujet : une température basse ne supprime pas les hallucinations. Si l’erreur est la suite la plus probable, elle sera simplement répétée avec constance. En production, on préfère tout de même une valeur basse, pour la reproductibilité. Plusieurs modèles de raisonnement ne permettent d’ailleurs pas de régler ce paramètre.
 
 **Le modèle de raisonnement** est entraîné, en grande partie par renforcement, à produire des étapes intermédiaires avant de répondre : décomposer, essayer, vérifier, revenir en arrière.[^r1]
 
-- **Apport** : il tient des tâches longues à plusieurs étapes, ce qui rend possibles les agents de code, et aussi les agents offensifs. Le C4 le cite comme premier composant des environnements agentiques offensifs (ch. 16).
-- **Coût** : les tokens de raisonnement sont facturés. Une entrée qui provoque une boucle de réflexion coûte cher et peut saturer le service (ch. 10).
-- **Limite d’audit** : le raisonnement affiché n’est pas un compte rendu fidèle de ce qui a déterminé la réponse. Des chercheurs d’Anthropic ont montré que les modèles taisent souvent l’indice qu’ils ont réellement utilisé.[^cot-fidele] La trace aide à enquêter ; elle ne prouve pas l’intention.
+Ce travail intermédiaire lui permet de tenir des tâches longues à plusieurs étapes. C’est ce qui rend possibles les agents de code, et aussi les agents offensifs : le C4 le cite comme premier composant des environnements agentiques offensifs (ch. 16). Il a un coût, puisque les tokens de raisonnement sont facturés. Une entrée qui provoque une boucle de réflexion coûte cher et peut saturer le service (ch. 10).
+
+Il a aussi une limite, qui intéresse directement l’auditeur : le raisonnement affiché n’est pas un compte rendu fidèle de ce qui a déterminé la réponse. Des chercheurs d’Anthropic ont montré que les modèles taisent souvent l’indice qu’ils ont réellement utilisé.[^cot-fidele] La trace aide à enquêter ; elle ne prouve pas l’intention.
 
 **L’hallucination** est la production par le modèle de contenu factuellement faux mais formulé avec assurance. Le modèle ne « ment » pas — il produit la suite la plus probable selon ses paramètres, même quand ses paramètres ne contiennent pas l’information correcte. En contexte de sécurité, une hallucination peut être dangereuse : un agent qui affirme avoir corrigé une faille sans l’avoir fait, un assistant RAG juridique qui invente une jurisprudence, un outil de tri d’alertes qui corrèle avec un IOC inexistant. C’est l’une des raisons pour lesquelles la vérification humaine reste indispensable.
 

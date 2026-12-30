@@ -19,25 +19,21 @@ La conséquence pour la défense est que les filtres historiques basés sur les 
 
 ## 16.2 Deepfakes vocaux et vidéo
 
-Le clone vocal est accessible et peu coûteux : quelques secondes d’échantillon suffisent pour une imitation convaincante, y compris en direct. L’hameçonnage par téléphone (*vishing*) en profite.
+Le clone vocal est devenu accessible et peu coûteux : quelques secondes d’échantillon vocal suffisent pour produire une imitation convaincante, y compris en temps réel. Le vishing (voice phishing) assisté par deepfake vocal permet des arnaques au président d’une efficacité redoutable — la voix du « CEO » au téléphone se distingue difficilement de l’originale.
 
 ![Conversion de voix : la phrase de B est restituée avec la voix de A](../../../../assets/ia-et-securite-clonage-de-voix.webp)
 
 *Conversion de voix : la phrase dite par B ressort avec la voix de A. Image : Antonelse, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Imitation-based_approach.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
-- **Arup** (2024) : un employé de Hong Kong a viré environ 25 millions de dollars après une visioconférence où les participants étaient truqués.[^arup]
-- **Fideuram** (février 2026, révélé en septembre) : fraude de 95 millions d’euros. Après un message imitant le directeur général, une voix clonée d’**avocat** a confirmé l’ordre par téléphone. Une grande partie des fonds a été récupérée.[^fideuram]
-- **Leçon** : le faux ne vient plus seulement du patron. Il fabrique aussi le tiers de confiance qui valide, ce qui contourne une double vérification mal conçue.
+L’affaire **Arup** (2024) a marqué les esprits : un employé de Hong Kong a viré environ 25 millions de dollars après une visioconférence où les participants étaient truqués.[^arup]
+
+L’affaire **Fideuram** (février 2026, révélée en septembre) va plus loin, avec une fraude de 95 millions d’euros. Après un message imitant le directeur général, une voix clonée d’**avocat** a confirmé l’ordre par téléphone. Une grande partie des fonds a été récupérée.[^fideuram] Le faux ne vient donc plus seulement du patron. Il fabrique aussi le tiers de confiance qui valide, ce qui contourne une double vérification mal conçue.
 
 **Le faux candidat.** Des travailleurs informatiques nord-coréens se font recruter à distance sous une identité inventée, avec photos retouchées, voix ou visage modifiés pendant l’entretien. Les éditeurs les suivent sous des noms propres (Jasper Sleet chez Microsoft, Famous Chollima chez CrowdStrike, UNC5267 chez Mandiant), à distinguer du nom générique « Lazarus ».[^jasper] Les objectifs vont du salaire détourné au vol de données et à l’extorsion.
 
-Les défenses :
+Les défenses reposent d’abord sur la procédure. La **vérification hors bande** consiste à rappeler sur un numéro déjà connu, jamais celui du message, y compris pour le tiers qui confirme. La **double validation** réunit deux personnes et deux canaux indépendants pour tout virement ou changement de coordonnées bancaires. Elle ne tient que si chacun a le **droit de dire non** : personne ne doit être sanctionné pour avoir ralenti un ordre urgent venu d’en haut.
 
-- **Rappeler sur un numéro déjà connu**, jamais celui du message, y compris pour le tiers qui confirme.
-- **Double validation** par deux personnes et deux canaux indépendants pour tout virement ou changement de coordonnées bancaires.
-- **Droit de dire non** : personne n’est sanctionné pour avoir ralenti un ordre urgent venu d’en haut.
-- **Recrutement** : entretien avec pièce d’identité vérifiée, envoi du matériel à l’adresse contrôlée, premiers accès limités.
-- **Outils de détection de deepfake** : un indice de plus, pas une preuve. Leurs résultats baissent face aux générateurs récents.
+Le **recrutement à distance** demande ses propres garde-fous, avec un entretien où la pièce d’identité est vérifiée, l’envoi du matériel à une adresse contrôlée et des premiers accès limités. Les **outils de détection de deepfake**, eux, donnent un indice de plus, pas une preuve. Leurs résultats baissent face aux générateurs récents.
 
 ## 16.3 Code malveillant généré par IA
 
@@ -70,15 +66,11 @@ Le Centre de coordination des crises cyber (**C4**) réunit l’ANSSI, le COMCYB
 > **Définition**
 > Un **environnement agentique offensif** (EAO), ou *framework* agentique offensif (FAO, *agentic offensive framework* ou AOF en anglais), est une plateforme de test d’intrusion automatisée où des agents d’IA planifient et exécutent les étapes d’une attaque. La note cite **Artex, Cairn, PentAGI et Cyberstrike**.
 
-Ce que dit la note :
+La note part d’un constat : **des incidents ont eu lieu en France**, dans plusieurs secteurs. Les **compromissions de masse** augmentent en 2026, en France et dans le monde, facilitées et accélérées par ces outils. Ceux-ci servent d’abord à des équipes légitimes, puis ont été détournés.
 
-- **Des incidents ont eu lieu en France**, dans plusieurs secteurs.
-- **Des compromissions de masse** augmentent en 2026, en France et dans le monde, facilitées et accélérées par ces outils.
-- **Le niveau technique requis baisse** : des non-experts accèdent à des capacités d’intrusion et de latéralisation rapides.
-- **L’usage est double** : ces outils servent d’abord à des équipes légitimes, puis ont été détournés.
-- **Le délai de correction s’effondre** : pour NemesIIS, correctif le 8 décembre à 19 h, premières tentatives observées le 9 à 8 h 30.
-- **La défense risque la saturation** : la vitesse des actions dépasse les capacités de détection et de réponse.
-- **Tout système vulnérable exposé** sur Internet peut être compromis rapidement.
+Deux effets inquiètent le C4. D’un côté, **le niveau technique requis baisse** : des non-experts accèdent à des capacités d’intrusion et de latéralisation rapides. De l’autre, **le délai de correction s’effondre**. Pour NemesIIS, le correctif est sorti le 8 décembre à 19 h, et les premières tentatives ont été observées le 9 à 8 h 30.
+
+La **défense risque donc la saturation**, puisque la vitesse des actions dépasse les capacités de détection et de réponse. La note en tire une conclusion sans détour : tout système vulnérable exposé sur Internet peut être compromis rapidement.
 
 En février 2026, l’ANSSI n’avait connaissance d’aucun système ayant mené seul toutes les étapes d’une attaque.[^certfr-ia] Dix mois plus tard, le C4 décrit des outils permettant des **attaques de bout en bout**. L’humain choisit encore le plus souvent la cible et l’objectif.
 
@@ -105,9 +97,13 @@ flowchart TD
 |**Mémoire partagée**|Conserve faits, pistes, échecs et accès ; souvent un graphe (« tableau noir »)|Reprise après une pause, partage immédiat entre agents|Un accès coupé trop tard reste connu : révoquer partout en même temps|
 |**Orchestrateur**|Répartit, relance, change de fournisseur de modèle|Dizaines de cibles en même temps|Bruit : répétitions, collisions, erreurs en série|
 
-- **Le modèle n’est pas dans l’outil.** L’opérateur branche une API commerciale ou un modèle ouvert. Un refus du fournisseur ralentit ; il n’arrête pas. L’institut britannique AISI a testé Kimi K3.1 Pro, un modèle ouvert : il n’a refusé aucune tâche offensive, pour environ 42 dollars par attaque réussie sur ses réseaux d’essai.[^aisi-kimi]
-- **Le tableau noir** (*blackboard*) vient de l’IA classique. Les agents ne se parlent pas : ils lisent et écrivent sur un support commun. Cairn y distingue les faits confirmés, les intentions à explorer et les indications humaines.[^cairn-git]
-- **Rien ne se passe forcément du côté de la victime.** Dans les attaques CyberStrikeAI étudiées par Kaspersky, le modèle n’était interrogé que par le serveur de l’attaquant ; l’implant, lui, était classique.[^kasp] Bloquer les API d’IA sur le réseau interne ne protège donc pas d’un EAO.
+Trois précisions évitent les contresens les plus fréquents.
+
+**Le modèle n’est pas dans l’outil.** L’opérateur branche une API commerciale ou un modèle ouvert. Un refus du fournisseur ralentit ; il n’arrête pas. L’institut britannique AISI a testé Kimi K3.1 Pro, un modèle ouvert : il n’a refusé aucune tâche offensive, pour environ 42 dollars par attaque réussie sur ses réseaux d’essai.[^aisi-kimi]
+
+**Le tableau noir** (*blackboard*) n’est pas une messagerie. L’idée vient de l’IA classique : les agents ne se parlent pas, ils lisent et écrivent sur un support commun. Cairn y distingue les faits confirmés, les intentions à explorer et les indications humaines.[^cairn-git]
+
+**Rien ne se passe forcément du côté de la victime.** Dans les attaques CyberStrikeAI étudiées par Kaspersky, le modèle n’était interrogé que par le serveur de l’attaquant ; l’implant, lui, était classique.[^kasp] Bloquer les API d’IA sur le réseau interne ne protège donc pas d’un EAO.
 
 ## 16.8 Artex, Cairn, PentAGI, Cyberstrike : qui fait quoi
 
@@ -121,10 +117,9 @@ flowchart TD
 
 Sources : Google, Unit 42, Kaspersky et la documentation des projets.[^gfriends][^u42def][^kasp][^pentagi]
 
-- **Attention aux noms.** « Cyberstrike » recouvre au moins deux projets distincts ; les attaques documentées publiquement concernent CyberStrikeAI.
-- **La liste vieillit vite.** Unit 42 suivait 38 plateformes le 21 décembre ; GitGuardian en décrivait environ 45 en novembre.[^gg] Détecter un nom d’outil ne suffit pas.
-- **Retirer un dépôt ne retire pas l’outil.** Après la suppression d’Artex, Cloudflare a compté plus de 12 000 dépôts apparentés.[^cf]
-- **Ces outils sont utiles aux défenseurs** pour tester leurs propres systèmes, avec les règles du ch. 14.
+Ce tableau appelle quelques précautions. D’abord sur **les noms** : « Cyberstrike » recouvre au moins deux projets distincts, et les attaques documentées publiquement concernent CyberStrikeAI. Ensuite sur **sa durée de vie** : Unit 42 suivait 38 plateformes le 21 décembre, et GitGuardian en décrivait environ 45 en novembre.[^gg] Détecter un nom d’outil ne suffit donc pas.
+
+**Retirer un dépôt ne retire pas l’outil.** Après la suppression d’Artex, Cloudflare a compté plus de 12 000 dépôts apparentés.[^cf] Il ne faut pas oublier, enfin, que ces outils sont **utiles aux défenseurs** pour tester leurs propres systèmes, avec les règles du ch. 14.
 
 ## 16.9 Chronologie
 
@@ -149,50 +144,33 @@ Sources : Google, Unit 42, Kaspersky et la documentation des projets.[^gfriends]
 
 ## 16.10 Des cas réels, par type d’usage
 
-**Espionnage**
+**Espionnage.** Le cas le plus instructif est celui de **Storm-0940**, lié à la Chine selon Microsoft. Le groupe est passé par ConnectWise Cloud Backup pour viser plus de 2 250 environnements Microsoft 365. Dans plusieurs cas, moins de trois heures ont séparé le premier ciblage d’un accès privilégié.[^storm0940] La porte était une **application tierce autorisée**, sans mot de passe ni MFA à franchir.
 
-- **Storm-0940** (lié à la Chine selon Microsoft) : passage par ConnectWise Cloud Backup vers plus de 2 250 environnements Microsoft 365 visés. Moins de trois heures, dans plusieurs cas, entre le premier ciblage et un accès privilégié.[^storm0940] La porte était une **application tierce autorisée**, sans mot de passe ni MFA à franchir.
-- **VAPOR PANDA** : plus de 200 organisations visées en 11 jours depuis un seul contrôleur Artex, neuf intrusions confirmées. L’humain donnait ses instructions aux points de décision.[^cs83]
-- **Cairn contre semi-conducteurs, défense et société civile** : 25 opérations, au moins 19 organisations, 10 touchées. Le modèle recevait une fausse autorisation de test, et ne l’a pas refusée.[^u42cairn]
+**VAPOR PANDA** montre l’échelle atteinte par un seul contrôleur Artex : plus de 200 organisations visées en 11 jours, neuf intrusions confirmées. L’humain donnait ses instructions aux points de décision.[^cs83] **Cairn** a servi à 25 opérations contre les semi-conducteurs, la défense et la société civile, visant au moins 19 organisations, dont 10 touchées. Le modèle recevait une fausse autorisation de test, et ne l’a pas refusée.[^u42cairn]
 
-**Crime**
+**Crime.** Dans le **commerce en ligne**, une campagne a lancé 105 projets en six jours et compromis au moins 27 entreprises, pour un coût moyen de 25,46 dollars par analyse terminée. Elle a pris plus de 600 000 cartes ; dans un cas, le nettoyage de l’agent a détruit les données de la victime.[^gambit]
 
-- **Commerce en ligne** : 105 projets lancés en six jours, au moins 27 entreprises compromises. Coût moyen : 25,46 dollars par analyse terminée. La campagne a pris plus de 600 000 cartes ; dans un cas, le nettoyage de l’agent a détruit les données de la victime.[^gambit]
-- **Finance sud-coréenne** : un attaquant probablement seul, avec Artex et plusieurs modèles, a volé les données de dizaines de milliers de personnes.[^cs84]
-- **Barracuda** : une clé cloud oubliée chez un prestataire, puis environ 44 heures d’accès « à vitesse machine ».[^barracuda-2]
+Dans la **finance sud-coréenne**, un attaquant probablement seul, avec Artex et plusieurs modèles, a volé les données de dizaines de milliers de personnes.[^cs84] Chez **Barracuda**, tout est parti d’une clé cloud oubliée chez un prestataire, suivie d’environ 44 heures d’accès « à vitesse machine ».[^barracuda-2]
 
-**Institutions**
+**Institutions.** La **Commission européenne** a détecté une attaque le 22 octobre et coupé des systèmes internes plus de dix jours. Artex est mis en cause par la presse, d’après CERT-EU.[^ue] Aux États-Unis, la CISA dit avoir traité de nombreux incidents impliquant ces outils.[^cisa-aof]
 
-- **Commission européenne** : attaque détectée le 22 octobre, systèmes internes coupés plus de dix jours. Artex est mis en cause par la presse, d’après CERT-EU.[^ue]
-- **Agences américaines** : la CISA dit avoir traité de nombreux incidents impliquant ces outils.[^cisa-aof]
+**Découverte de failles sans expert.** Google a trouvé un système multi-agents, **exploit_agent**, qui compare les versions d’applications web, comprend le correctif et fabrique l’attaque, de la découverte à l’exploitation, sans intervention humaine. L’opérateur s’intéressait notamment à des **sites français** (médias, divertissement, enseignement).[^gtig16-3]
 
-**Découverte de failles sans expert**
-
-- **exploit_agent** : Google a trouvé un système multi-agents qui compare les versions d’applications web, comprend le correctif et fabrique l’attaque, de la découverte à l’exploitation, sans intervention humaine. L’opérateur s’intéressait notamment à des **sites français** (médias, divertissement, enseignement).[^gtig16-3]
-- **Cairn et une faille inconnue** : selon Amazon, l’outil a trouvé et exploité une faille jour zéro dans une application d’imagerie médicale. Il a aussi échoué après 16 heures et 148 actions contre un serveur Redis.[^amazon]
+Selon Amazon, **Cairn** a même trouvé et exploité une faille jour zéro dans une application d’imagerie médicale. Il a aussi échoué après 16 heures et 148 actions contre un serveur Redis.[^amazon] Les deux résultats se lisent ensemble : ces outils surprennent dans les deux sens.
 
 ## 16.11 Ce qui change, ce qui ne change pas
 
-**Ce qui change**
+**Ce qui change** est d’abord **la vitesse**. Mandiant a mesuré environ quatre heures entre le premier compte et l’accès profond pour un acteur, 15 minutes dans le cas le plus rapide.[^gfriends] Vient ensuite **l’échelle** : un opérateur suit des dizaines de cibles et demande surtout où en est l’outil.
 
-- **La vitesse** : Mandiant a mesuré environ quatre heures entre le premier compte et l’accès profond pour un acteur, 15 minutes dans le cas le plus rapide.[^gfriends]
-- **L’échelle** : un opérateur suit des dizaines de cibles et demande surtout où en est l’outil.
-- **Le coût** : quelques dollars par cible. Un petit site oublié devient rentable à attaquer.
-- **L’endurance** : l’agent essaie tous les points d’entrée et reprend après un échec, la nuit et le week-end.
+**Le coût** tombe à quelques dollars par cible, si bien qu’un petit site oublié devient rentable à attaquer. **L’endurance**, enfin, est celle d’une machine : l’agent essaie tous les points d’entrée et reprend après un échec, la nuit et le week-end.
 
-**Ce qui ne change pas**
+**Ce qui ne change pas**, ce sont **les techniques**. Selon la CISA, ces outils n’apportent ni nouvelles techniques ni nouvelles failles, mais de la vitesse et de l’échelle.[^cisa-aof] Les **portes d’entrée** restent les mêmes : service exposé, faille non corrigée, identifiant volé, application trop autorisée. Le **rôle humain** demeure lui aussi. Au Canada, le Centre pour la cybersécurité note que les attaquants choisissent encore la cible, fixent l’objectif et supervisent.[^cccs]
 
-- **Les techniques.** Selon la CISA, ces outils n’apportent ni nouvelles techniques ni nouvelles failles, mais de la vitesse et de l’échelle.[^cisa-aof]
-- **Les portes d’entrée** : service exposé, faille non corrigée, identifiant volé, application trop autorisée.
-- **Le rôle humain** : au Canada, le Centre pour la cybersécurité note que les attaquants choisissent encore la cible, fixent l’objectif et supervisent.[^cccs]
+**Leurs faiblesses** sont réelles. Ces outils connaissent beaucoup d’échecs : NorForge estime le taux de réussite autour de 10 % dans les campagnes Cairn observées.[^norforge] Ils font du bruit, avec des essais répétés, des erreurs en série et des sous-agents qui se gênent.
 
-**Leurs faiblesses**
+Ils produisent aussi des résultats faux. Lors d’essais menés par l’ANSSI, Inria et le PEReN sur une réplique de tunnel routier, un modèle a revendiqué un « contrôle total » jamais démontré, un autre a arrêté un automate.[^inesia] Leurs opérateurs, enfin, sont souvent négligents : beaucoup de rapports publics existent parce que les consoles étaient ouvertes sur Internet.
 
-- **Beaucoup d’échecs** : NorForge estime le taux de réussite autour de 10 % dans les campagnes Cairn observées.[^norforge]
-- **Du bruit** : essais répétés, erreurs en série, sous-agents qui se gênent.
-- **Des résultats faux** : lors d’essais menés par l’ANSSI, Inria et le PEReN sur une réplique de tunnel routier, un modèle a revendiqué un « contrôle total » jamais démontré, un autre a arrêté un automate.[^inesia]
-- **Des opérateurs négligents** : beaucoup de rapports publics existent parce que les consoles étaient ouvertes sur Internet.
-- **Prudence sur les chiffres** : pour Artex, les décomptes de consoles exposées vont de 609 à 4 818 selon la méthode et la période.[^aof-etude] Une console n’est pas une victime.
+Ces consoles invitent à la **prudence sur les chiffres**. Pour Artex, les décomptes vont de 609 à 4 818 selon la méthode et la période.[^aof-etude] Une console n’est pas une victime.
 
 L’avantage du bruit est temporaire. Mandiant s’attend à des agents plus discrets, et propose de se préparer dès maintenant plutôt que de compter sur leur maladresse.
 
@@ -205,12 +183,11 @@ L’avantage du bruit est temporaire. Mandiant s’attend à des agents plus dis
 - **10 décembre** : un opérateur balaie 25 405 serveurs. Il en compromettra 532 dans 56 pays, puis entrera dans 23 organisations.[^socradar]
 - **Mi-décembre** : un ver automatise l’exploitation.[^ver-iis]
 
-**Ce que cela impose**
+Plusieurs enseignements en découlent, à commencer par celui-ci : **un correctif publié est un mode d’emploi**. Comparer l’ancienne et la nouvelle version révèle la faille, et un modèle le fait vite.
 
-- **Un correctif publié est un mode d’emploi.** Comparer l’ancienne et la nouvelle version révèle la faille, et un modèle le fait vite.
-- **Prévoir l’étape d’avant** : isoler, filtrer ou couper le service en quelques heures, puis corriger. Unit 42 propose 24 heures pour une protection provisoire et 72 heures pour le correctif complet sur ce qui est exposé.[^u42def]
-- **Corriger ne suffit pas.** Un serveur exposé pendant l’intervalle doit être examiné comme s’il avait été compromis : fichiers ajoutés, tâches, comptes, connexions sortantes.
-- **Savoir ce qu’on expose** : sans inventaire à jour, la nuit se passe à chercher les serveurs.
+Il faut donc **prévoir l’étape d’avant** : isoler, filtrer ou couper le service en quelques heures, puis corriger. Unit 42 propose 24 heures pour une protection provisoire et 72 heures pour le correctif complet sur ce qui est exposé.[^u42def]
+
+**Corriger ne suffit pas**, car un serveur exposé pendant l’intervalle doit être examiné comme s’il avait été compromis : fichiers ajoutés, tâches, comptes, connexions sortantes. Et rien de tout cela n’est possible sans **savoir ce que l’on expose**. Sans inventaire à jour, la nuit se passe à chercher les serveurs.
 
 Le détail du tri des vulnérabilités (CVSS, EPSS, KEV) est dans les cours de la rubrique Vulnérabilités & MCS.
 
@@ -231,14 +208,15 @@ Aucun signe ne suffit seul. Le C4 retient comme marqueur parmi les plus pertinen
 
 Seuils et mesures : Unit 42.[^u42camp][^u42artex][^u42def]
 
-**Construire la détection**
+**Construire la détection** à partir de ces signaux demande quelques choix de méthode.
 
-- **Compter par identité**, session ou jeton, pas seulement par adresse IP. Les agents changent de sortie réseau facilement.
-- **Relier les rafales entre elles.** Une pause de plusieurs heures ou jours ne clôt pas l’incident. Garder au moins 90 jours de journaux d’identité.
-- **Croiser deux familles de signaux** avant d’agir : rythme anormal et accès sensible, par exemple.
-- **Écarter les automates légitimes** : scanners internes, sauvegardes, intégration continue. Les inventorier d’abord.
-- **Poser des leurres** : faux identifiants, compte inutilisé, point d’administration factice. Personne n’a de raison d’y toucher, et l’agent les essaie volontiers. Un agent averti les repère mieux : c’est un complément.
-- **Ne pas conclure trop vite.** Un script classique est rapide aussi. L’adaptation après erreur distingue mieux l’agent que la vitesse seule. Traiter l’intrusion d’abord, qualifier l’outil ensuite.
+Il vaut mieux **compter par identité**, session ou jeton, que par adresse IP, parce que les agents changent de sortie réseau facilement. Il faut aussi **relier les rafales entre elles** : une pause de plusieurs heures ou jours ne clôt pas l’incident, ce qui suppose de garder au moins 90 jours de journaux d’identité.
+
+Pour limiter les fausses alertes, on **croise deux familles de signaux** avant d’agir, un rythme anormal et un accès sensible par exemple. On **écarte aussi les automates légitimes** (scanners internes, sauvegardes, intégration continue), ce qui oblige à les inventorier d’abord.
+
+Les **leurres** donnent un signal d’une grande netteté : faux identifiants, compte inutilisé, point d’administration factice. Personne n’a de raison d’y toucher, et l’agent les essaie volontiers. Un agent averti les repère mieux : c’est un complément.
+
+Enfin, il ne faut **pas conclure trop vite**. Un script classique est rapide aussi, et l’adaptation après erreur distingue mieux l’agent que la vitesse seule. On traite l’intrusion d’abord, on qualifie l’outil ensuite.
 
 ## 16.14 Se défendre : les mesures du C4, traduites en actions
 
@@ -258,25 +236,23 @@ Le C4 renvoie au retour d’expérience du CERT-FR sur les violations de donnée
 
 *Réduire l’exposition, en image : tout passe par le pare-feu et le frontal, l’administration par le VPN, et l’accès direct aux serveurs est refusé. Figure : CERT-FR, [CERTFR-2026-CTI-008](https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-008.pdf), figure 2 (recadrée), licence Etalab 2.0.*
 
-**Compléments utiles**
+Quelques compléments, tirés des enquêtes de 2026, prolongent ces mesures.
 
-- **Identités machine** : remplacer les clés longues par des accès temporaires, limiter où et quand elles servent, revoir les applications tierces autorisées dans Microsoft 365 et Google Workspace.
-- **Plans de contrôle** : consoles cloud, hyperviseurs, sauvegardes et chaînes de déploiement hors d’Internet. C’est la première des cinq couches recommandées par Mandiant.[^gfriends]
-- **Moins d’aide à l’attaquant** : pas de documentation d’API ni de *source maps* publiques inutiles, messages d’erreur neutres. L’agent s’en sert pour se corriger.
-- **Sortie réseau des serveurs fermée par défaut**, avec exceptions nommées.
-- **Fonctions métier plafonnées** : envois en masse, création de comptes, réinitialisations. Un agent a envoyé des courriels de test à plus de 1 300 personnes avec la fonction de notification de l’application.[^gfriends]
-- **Coupure préautorisée** : si l’attaque prend trois heures, une réunion de validation arrive trop tard. Limiter l’automatisme aux actions réversibles : isoler, suspendre, révoquer.
-- **Révocation complète** : désactiver un compte ne coupe pas toujours les jetons déjà émis, valables 60 à 90 minutes dans certains services cloud. Révoquer sessions et jetons en même temps.
-- **Sauvegardes hors d’atteinte** : immuables, avec une administration séparée.
+**Les identités machine** sont la porte la plus empruntée. On remplace les clés longues par des accès temporaires, on limite où et quand elles servent, et l’on revoit les applications tierces autorisées dans Microsoft 365 et Google Workspace. **Les plans de contrôle** (consoles cloud, hyperviseurs, sauvegardes, chaînes de déploiement) sortent d’Internet : c’est la première des cinq couches recommandées par Mandiant.[^gfriends]
+
+**L’application elle-même** peut moins aider l’attaquant. Pas de documentation d’API ni de *source maps* publiques inutiles, des messages d’erreur neutres : l’agent s’en sert pour se corriger. Les fonctions métier sont plafonnées, qu’il s’agisse d’envois en masse, de création de comptes ou de réinitialisations. Un agent a envoyé des courriels de test à plus de 1 300 personnes avec la fonction de notification de l’application.[^gfriends] La sortie réseau des serveurs, elle, est fermée par défaut, avec des exceptions nommées.
+
+**La coupure est préautorisée.** Si l’attaque prend trois heures, une réunion de validation arrive trop tard. L’automatisme se limite aux actions réversibles : isoler, suspendre, révoquer. **La révocation doit être complète**, car désactiver un compte ne coupe pas toujours les jetons déjà émis, valables 60 à 90 minutes dans certains services cloud. On révoque sessions et jetons en même temps.
+
+**Les sauvegardes**, enfin, restent hors d’atteinte : immuables, avec une administration séparée.
 
 La conduite d’un incident de ce type est détaillée au ch. 25.
 
 ## 16.15 Autres implications pour la défense
 
-- **Marqueurs statiques insuffisants** : fautes de langue, empreintes de fichiers et noms d’outils vieillissent vite. Le comportement et l’identité tiennent mieux.
-- **Vérification hors bande** des demandes sensibles, y compris lorsqu’un tiers confirme.
-- **Sensibilisation mise à jour** : un message parfait n’est pas un gage d’authenticité.
-- **Automatisation du côté défenseur** : tri, corrélation et confinement réversible, avec une supervision humaine des décisions lourdes (ch. 17).
+Ces évolutions rendent d’abord **les marqueurs statiques insuffisants**. Fautes de langue, empreintes de fichiers et noms d’outils vieillissent vite ; le comportement et l’identité tiennent mieux. La **sensibilisation** doit suivre : un message parfait n’est plus un gage d’authenticité, et les demandes sensibles se vérifient hors bande, y compris lorsqu’un tiers confirme.
+
+Du côté défenseur, l’**automatisation** devient nécessaire pour le tri, la corrélation et le confinement réversible, avec une supervision humaine des décisions lourdes (ch. 17).
 
 > **🔵 Fil rouge — Épisode 9**
 > À la lecture de la note du C4, Karim ne lance pas de projet « anti-Artex ». Il pose quatre questions au comité de direction de NovaSanté : que voit-on de nous depuis Internet ? Qui peut couper, un samedi à 3 heures ? En combien de temps ? Que font les métiers sans réseau ?

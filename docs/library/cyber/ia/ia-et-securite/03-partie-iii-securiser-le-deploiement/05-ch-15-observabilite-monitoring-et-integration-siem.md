@@ -17,13 +17,11 @@ Les logs eux-mêmes sont des données sensibles — ils contiennent en clair les
 
 ## 15.2 Métriques opérationnelles
 
-Ce qu’il faut mesurer :
+Les métriques de monitoring IA couvrent cinq domaines, dont aucun ne suffit seul.
 
-- **Performance** : latence, débit, taux d’erreur, disponibilité.
-- **Qualité** : erreurs relevées par échantillonnage, réponses corrigées, satisfaction.
-- **Sécurité** : injections détectées, fuites bloquées, actions d’agent refusées.
-- **Coût** : par requête, par cas d’usage, et vitesse de dépense.
-- **Usage** : volume par utilisateur ou groupe, horaires, types de demandes.
+La **performance** se mesure par la latence, le débit, le taux d’erreur et la disponibilité. La **qualité** demande un travail humain : erreurs relevées par échantillonnage, réponses corrigées, satisfaction des utilisateurs. La **sécurité** compte les injections détectées, les fuites bloquées et les actions d’agent refusées.
+
+Le **coût** se suit par requête, par cas d’usage, et surtout en vitesse de dépense, qui révèle un abus bien avant la facture. L’**usage**, enfin, donne le volume par utilisateur ou groupe, les horaires et les types de demandes. C’est en le croisant avec les autres que l’on distingue un nouveau besoin d’un comportement anormal.
 
 ## 15.3 Détection d’abus
 
@@ -39,11 +37,13 @@ Le monitoring des coûts mérite une attention particulière : un pic de consomm
 
 ## 15.5 Suivre un agent, pas seulement une conversation
 
-- **Une trace par tâche** : demande initiale, étapes, outils appelés avec leurs paramètres, résultats, validations humaines, fin. Les conventions d’OpenTelemetry pour l’IA générative donnent un vocabulaire commun.[^otel]
-- **Deux identités** dans chaque événement : l’agent et la personne qui l’a sollicité.
-- **Des journaux ailleurs** : écrits par le harnais ou la passerelle, pas par l’agent, et stockés là où il n’a aucun droit.
-- **Écarts à alerter** : outil jamais utilisé, premier accès à une ressource sensible, refus répétés, boucle, lecture d’un contenu externe suivie d’un envoi, modification d’une consigne ou d’une mémoire.
-- **Limite** : le raisonnement affiché aide à comprendre, il ne fait pas foi (ch. 1). Seuls les appels d’outils réellement exécutés prouvent ce qui s’est passé.
+Une conversation se relit, une action se reconstitue. Suivre un agent demande donc **une trace par tâche** : demande initiale, étapes, outils appelés avec leurs paramètres, résultats, validations humaines, fin. Les conventions d’OpenTelemetry pour l’IA générative donnent un vocabulaire commun.[^otel]
+
+Chaque événement porte **deux identités**, celle de l’agent et celle de la personne qui l’a sollicité. Et les journaux sont écrits **ailleurs**, par le harnais ou la passerelle et non par l’agent, puis stockés là où il n’a aucun droit.
+
+Les écarts qui méritent une alerte sont assez faciles à énoncer : un outil jamais utilisé, un premier accès à une ressource sensible, des refus répétés, une boucle, la lecture d’un contenu externe suivie d’un envoi, la modification d’une consigne ou d’une mémoire.
+
+Reste une limite déjà rencontrée au ch. 1 : le raisonnement affiché aide à comprendre, il ne fait pas foi. Seuls les appels d’outils réellement exécutés prouvent ce qui s’est passé.
 
 [^otel]: OpenTelemetry, [conventions sémantiques pour l’IA générative](https://opentelemetry.io/docs/specs/semconv/gen-ai/).
 

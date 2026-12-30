@@ -15,13 +15,9 @@ La sécurité IA requiert des compétences à l’intersection de la cybersécur
 
 ## 27.2 Formation et montée en compétence
 
-Repères de formation fin 2026 :
+L’offre de formation s’est étoffée en 2026, et le bon choix dépend du point de départ. Pour un profil cyber qui aborde l’IA, **CompTIA SecAI+**, lancée en février 2026, est généraliste. Pour un profil technique, **SANS SEC595** traite la science des données et l’apprentissage automatique appliqués à la cybersécurité ; SANS et GIAC proposent aussi des parcours sur la sécurité des applications LLM.
 
-- **CompTIA SecAI+** : lancée en février 2026, généraliste, pour un profil cyber qui aborde l’IA.
-- **SANS SEC595** : science des données et apprentissage automatique appliqués à la cybersécurité. SANS et GIAC proposent aussi des parcours sur la sécurité des applications LLM.
-- **ISACA AAISM** et **IAPP AIGP** : pilotage de la sécurité et gouvernance de l’IA.
-- **ISO/IEC 42001** Lead Implementer ou Lead Auditor : système de management de l’IA.
-- **Pratique** : Gandalf (Lakera, désormais Check Point), HackAPrompt, tests internes sur les systèmes de l’entreprise.
+Pour le pilotage, **ISACA AAISM** et **IAPP AIGP** couvrent la sécurité et la gouvernance de l’IA. **ISO/IEC 42001** Lead Implementer ou Lead Auditor s’adresse à ceux qui montent ou auditent un système de management de l’IA. La **pratique**, enfin, ne coûte presque rien : Gandalf (Lakera, désormais Check Point), HackAPrompt, et les tests internes sur les systèmes de l’entreprise.
 
 L’OWASP ne délivre pas de certification sur les LLM : ses guides sont libres. Suivre aussi le CERT-FR, l’ANSSI, la CNIL, le NIST, l’AISI britannique et les mises à jour d’ATLAS.
 
