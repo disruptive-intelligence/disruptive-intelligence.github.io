@@ -184,7 +184,7 @@ La réaction des cryptographes mérite d'être retenue : une faiblesse théoriqu
 
 ### Le calendrier que l'on peut inscrire dans un plan
 
-L'Union européenne demande aux États membres d'avoir commencé leur transition à la fin de 2026, de protéger les usages à haut risque au plus tard fin 2030 et d'achever l'essentiel en 2035.[^f10-ue] Google s'est fixé 2029 pour ses propres systèmes.[^f10-google] Pour une organisation, quatre étapes se dégagent.
+L'Union européenne demande aux États membres d'avoir commencé leur transition à la fin de 2026, de protéger les usages à haut risque au plus tard fin 2030 et d'achever l'essentiel en 2035.[^f10-ue] Google s'est fixé 2029 pour ses propres systèmes.[^f10-google] Microsoft a avancé son échéance de 2029 à la fin de 2027, en invoquant les attaques découvertes à l'aide de l'IA.[^f10-microsoft] Pour une organisation, quatre étapes se dégagent.
 
 1. **Inventorier** les endroits où l'on chiffre et où l'on signe : sites, réseaux privés, messageries, sauvegardes, mises à jour logicielles, objets connectés.
 2. **Classer** selon la durée de vie du secret. Un dossier médical passe avant une réservation de salle.
@@ -207,5 +207,6 @@ La première étape est la plus longue, et elle ne dépend d'aucune percée.
 [^f10-anssi]: 01net, [l'avis de l'ANSSI du 4 décembre](https://www.01net.com/actualites/plus-important-que-jamais-face-a-lia-lanssi-appelle-la-france-a-blinder-son-chiffrement.html), décembre 2026.
 [^f10-ue]: Commission européenne, [feuille de route coordonnée pour la transition post-quantique](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography), juin 2025.
 [^f10-google]: The Quantum Insider, [l'échéance de 2029 annoncée par Google](https://thequantuminsider.com/2026/04/28/why-2026-matters-quantum-security/), avril 2026.
+[^f10-microsoft]: The Decoder, [Microsoft avance son échéance post-quantique](https://the-decoder.com/microsoft-moves-up-its-quantum-safe-encryption-deadline-to-the-end-of-2027-citing-ai-risks/), décembre 2026.
 
 ---
