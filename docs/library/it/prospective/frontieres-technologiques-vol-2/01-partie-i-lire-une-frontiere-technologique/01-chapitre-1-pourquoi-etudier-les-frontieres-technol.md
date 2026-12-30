@@ -33,6 +33,8 @@ Quatre mots que le langage courant emploie comme synonymes et qui désignent qua
 
 **La diffusion** est le moment où l'objet existe en quantité suffisante pour modifier quelque chose. Elle dépend d'infrastructures, de compétences, de normes, d'assurances, de renouvellement de parc — c'est-à-dire de tout sauf de la technologie.
 
+**Les quatre mots dans une seule histoire.** Prenons la cellule solaire. L'effet qui la rend possible est observé en 1839 : c'est l'invention, au sens large. En 1954, un laboratoire américain fabrique une cellule au silicium assez efficace pour alimenter un petit appareil, et l'on trouve bientôt un premier usage, les satellites. C'est l'innovation. Il faut ensuite des décennies pour produire des panneaux par millions, à un prix toujours plus bas. C'est l'industrialisation. La diffusion arrive enfin lorsque des installateurs, des règles de raccordement et des crédits bancaires existent partout. Entre la première observation et l'objet banal posé sur un toit, plus d'un siècle et demi s'est écoulé. La physique était pourtant correcte dès le départ.
+
 **Ce que vous devez en retenir pour lire l'atlas.** Quand une fiche indique qu'une technologie est démontrée, cela ne signifie rien sur les trois franchissements suivants. Et quand une fiche indique qu'un verrou est industriel, cela signifie que l'invention et l'innovation sont derrière nous — ce qui est une information précieuse et rarement énoncée.
 
 ## 1.3 Pourquoi les technologies émergentes sont difficiles à évaluer

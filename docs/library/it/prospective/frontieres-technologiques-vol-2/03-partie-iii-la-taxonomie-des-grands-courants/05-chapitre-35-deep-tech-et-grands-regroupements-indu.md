@@ -15,7 +15,7 @@ Douze catégories qui ne correspondent à **aucune famille scientifique**. Elles
 
 ---
 
-### Deep Tech
+## Deep Tech
 
 **Niveau** — catégorie économique. **Couches** — toutes, sans discrimination.
 
@@ -35,7 +35,7 @@ Douze catégories qui ne correspondent à **aucune famille scientifique**. Elles
 
 ---
 
-### Frontier Tech et Hard Tech
+## Frontier Tech et Hard Tech
 
 **Niveau** — catégories économiques, quasi synonymes de la précédente.
 
@@ -49,7 +49,7 @@ Douze catégories qui ne correspondent à **aucune famille scientifique**. Elles
 
 ---
 
-### Climate Tech et Clean Tech
+## Climate Tech et Clean Tech
 
 **Niveau** — catégories économiques, par finalité. **Couches** — alimenter, fabriquer principalement.
 
@@ -69,7 +69,7 @@ Douze catégories qui ne correspondent à **aucune famille scientifique**. Elles
 
 ---
 
-### BioTech et HealthTech
+## BioTech et HealthTech
 
 **Niveau** — catégories industrielles. **Couches** — fabriquer, percevoir, apprendre.
 
@@ -85,7 +85,7 @@ Douze catégories qui ne correspondent à **aucune famille scientifique**. Elles
 
 ---
 
-### Quantum Tech
+## Quantum Tech
 
 **Niveau** — catégorie industrielle. **Couches** — calculer, percevoir, relier.
 
@@ -105,7 +105,7 @@ Douze catégories qui ne correspondent à **aucune famille scientifique**. Elles
 
 ---
 
-### SpaceTech et New Space
+## SpaceTech et New Space
 
 **Niveau** — catégories industrielles. **Couches** — infrastructure spatiale, relier, percevoir.
 
@@ -123,7 +123,7 @@ Douze catégories qui ne correspondent à **aucune famille scientifique**. Elles
 
 ---
 
-### NeuroTech
+## NeuroTech
 
 **Niveau** — catégorie industrielle. **Couches** — percevoir, interagir, décider.
 
@@ -141,7 +141,7 @@ Douze catégories qui ne correspondent à **aucune famille scientifique**. Elles
 
 ---
 
-### Advanced Materials et Advanced Manufacturing
+## Advanced Materials et Advanced Manufacturing
 
 **Niveau** — catégories industrielles. **Couches** — fabriquer.
 
@@ -157,7 +157,7 @@ Douze catégories qui ne correspondent à **aucune famille scientifique**. Elles
 
 ---
 
-### Defense Tech et Dual-use Tech
+## Defense Tech et Dual-use Tech
 
 **Niveau** — catégories industrielles et réglementaires. **Couches** — toutes.
 
@@ -175,7 +175,7 @@ Douze catégories qui ne correspondent à **aucune famille scientifique**. Elles
 
 ---
 
-### Trust Technologies
+## Trust Technologies
 
 **Niveau** — catégorie émergente. **Couches** — vérifier.
 
@@ -208,28 +208,5 @@ Douze catégories qui ne correspondent à **aucune famille scientifique**. Elles
 [^f35-chine]: The Robot Report, [les contrôles chinois à l'exportation](https://www.therobotreport.com/china-imposes-export-controls-on-robotics/), décembre 2026.
 [^f35-quantique]: Le Monde, [les règles américaines d'exportation sur l'informatique quantique](https://www.lemonde.fr/economie/article/2026/12/12/les-etats-unis-durcissent-les-regles-d-exportation-sur-l-informatique-quantique-pour-proteger-la-securite-nationale_6820939_3234.html), décembre 2026.
 [^f35-aiact]: Le Monde, [le marquage obligatoire des contenus générés](https://www.lemonde.fr/pixels/article/2026/12/02/les-contenus-generes-par-ia-doivent-desormais-etre-marques-d-un-filigrane-dans-l-union-europeenne_6817488_4408996.html), décembre 2026.
-
----
-
-
-## Clôture de la Partie III — L'exercice des cinq termes
-
-Vous avez parcouru quarante-cinq termes. Voici l'exercice qui résume ce que cette partie devait produire.
-
-**Cinq mots que vous entendrez dans la même phrase :**
-
-| Terme | Niveau | Couches | Ce qu'il ne faut pas en faire |
-|---|---|---|---|
-| **VLA** | architecture, donc capacité | apprendre et décider | ce n'est pas un robot |
-| **Humanoïde** | plateforme | agir — mais dépend de percevoir, décider, alimenter | ce n'est pas la seule forme de robot généraliste |
-| **Optronique** | catégorie industrielle | percevoir | ce n'est pas une technologie unique |
-| **Service autonomy** | capacité organisationnelle | décider et vérifier | ce n'est pas un produit |
-| **Physical AI** | récit, cadrage transversal | percevoir + décider + agir | ce n'est pas une brique comparable à un lidar |
-
-**Ce que ce tableau démontre.** Cinq mots, cinq niveaux différents, et donc cinq types de questions différentes. Demander « faut-il investir dans le VLA ou dans la Physical AI ? » n'a pas de réponse — non parce que la question serait difficile, mais parce qu'elle compare une architecture à un cadrage.
-
-**Ce que vous devez pouvoir faire maintenant.** Prendre cinq termes que vous entendez pour la première fois, leur attribuer un niveau, identifier les couches qu'ils mobilisent, et reformuler la question qui les met en concurrence en questions qui ont une réponse.
-
-Le chapitre 47 vous mettra à l'épreuve sur une technologie absente de cet atlas.
 
 ---

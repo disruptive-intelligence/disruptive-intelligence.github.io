@@ -15,12 +15,14 @@ up:
 |---|---|---|---|
 | États de maturité | ligne ⏱ de chaque fiche | 162 | balayage semestriel |
 | Conditions de révision | ligne 🔄 de chaque fiche sauf une | 161 | l'événement nommé |
+| Paragraphes « Où en est-on à la fin de 2026 » et sections de relecture | fiches, termes, dossiers et chapitres des parties II à VI | plus de 200 | à remplacer lors de chaque édition |
 | Répartition par maturité | Annexe E, Annexe I | 2 annexes | régénération après balayage |
+| Points d'entrée vers les sources | Annexe L | 1 liste | vérification des liens à chaque édition |
 | Affirmations datées | chapitre 46 | 5 | dates de réexamen : 2028 et 2029 |
 | État du protocole final | chapitre 47 | 1 ligne ⏱ | sa propre ligne 🔄 |
 | Dettes de sourcing | fiches concernées | 4, toutes soldées | veille via les lignes 🔄 |
 
-**Ce qui ne se périme pas** — et c'est le résultat de la discipline tenue : aucun acteur nommé, aucun produit, aucun chiffre de performance commercial, aucune date de projet dans les 162 fiches. **Une seule ligne ⏱ de l'atlas comporte une donnée chiffrée.** Le corps des fiches reste vrai si l'on supprime toutes les lignes ⏱ et 🔄 ; le test a été passé fiche par fiche.
+**Ce qui ne se périme pas** : l'explication du mécanisme, les verrous et les relations entre couches. Depuis l'édition de décembre 2026, les fiches contiennent aussi un paragraphe daté, intitulé « Où en est-on à la fin de 2026 », qui nomme des acteurs et donne des chiffres sourcés. **Ce paragraphe est périssable, comme la ligne ⏱.** Le reste de la fiche a été écrit pour rester lisible si l'on supprime les deux.
 
 ## M.2 Les dettes de sourcing
 
@@ -205,5 +207,25 @@ up:
 | Neuroprothèses | 31 | une restauration sensorielle à haute résolution est autorisée en usage clinique courant |
 | Réalité augmentée, mixte et virtuelle | 31 | un usage quotidien non professionnel émerge et se maintient sur une base d'utilisateurs significative pendant plusieurs années |
 | Suivi oculaire et gestuel | 31 | une modalité de confirmation sans geste ni voix atteint une fiabilité utilisable |
+
+---
+
+## M.4 Les déclencheurs qui ont bougé en 2026
+
+Voici le premier relevé fait avec l'index. La plupart des conditions n'ont pas été atteintes, et leurs fiches gardent donc leur analyse. Les suivantes ont été remplies en tout ou en partie. Le détail et les sources se trouvent dans les chapitres indiqués.
+
+| Entrée | Ch. | Ce qui s'est produit | Condition |
+|---|---:|---|---|
+| Dossiers de sûreté | 30 | règles mondiales fondées sur un dossier de sûreté pour la conduite automatisée | en partie remplie, pour la route |
+| Véhicules autonomes | 17 | même texte mondial, qui vise une démonstration valable dans plusieurs pays | en partie remplie, à confirmer par les autorités nationales |
+| Lanceurs réutilisables | 26 | récupération des deux étages d'une fusée orbitale | en partie remplie, le revol rapide reste à montrer |
+| Systèmes maritimes et sous-marins | 16 | premier code international des navires autonomes, non obligatoire | en partie remplie |
+| Carburants de synthèse | 22 | obligation européenne chiffrée, sans décision finale d'investissement sur un grand projet | en partie remplie |
+| Apprentissage par imitation | 13 | vidéos humaines disponibles en très grande quantité, à coût réduit | remplie pour la quantité, pas pour la force |
+| Téléopération | 15 | publication d'une fréquence d'aide humaine en usine | en partie remplie |
+| Correction d'erreur quantique | 10 | plusieurs dizaines de qubits protégés dans un calcul court | approchée sur le nombre, pas sur la durée |
+| Biosécurité | 20 | vérification des commandes imposée à la recherche financée par l'État fédéral américain, proposée en Europe | approchée, sans être encore la norme chez les fournisseurs |
+
+**Neuf déclencheurs pour 161 conditions.** Cette proportion est rassurante sur l'instrument. Des centaines d'annonces ont été publiées pendant la même période, et la grande majorité n'obligeait à rouvrir aucune fiche.
 
 ---

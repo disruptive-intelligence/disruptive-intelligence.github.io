@@ -84,6 +84,16 @@ Méthode en quatre temps, applicable en dix minutes.
 
 **Le résultat de cet exercice n'est jamais un verdict.** C'est une liste de questions — et c'est ce qui distingue une lecture professionnelle d'une réaction.
 
+**La méthode appliquée à trois annonces de 2026.** Un exemple vaut mieux qu'une règle. Voici trois informations réelles, toutes exactes, qui n'établissent pas du tout la même chose.
+
+*Première annonce : un constructeur prévoit de déployer 400 000 robots.* Le verbe « prévoir » la place sur l'échelle des déclarations, au rang des objectifs. Elle renseigne sur une stratégie et sur des budgets possibles. Elle ne dit rien du fonctionnement des robots. L'information manquante est simple : combien travaillent aujourd'hui, et à quelles tâches ?
+
+*Deuxième annonce : un robot a réussi 98 % de ses séquences pendant une semaine d'usine, à la moitié de la cadence, avec une aide toutes les vingt minutes.* Nous sommes à l'échelon du pilote. La phrase contient déjà ses propres limites, ce qui est un très bon signe. Il manque la durée, puisqu'une semaine ne montre pas l'usure, et une confirmation par quelqu'un d'autre que le fabricant.
+
+*Troisième annonce : un logiciel de vérification a confirmé une preuve mathématique de 17 millions de lignes.* Le vérificateur est indépendant de l'auteur, et tout le monde peut relancer le contrôle. On se trouve donc à l'échelon de la réplication, sans avoir eu besoin d'un second laboratoire. Il reste deux questions. L'énoncé vérifié est-il bien celui que l'on croit ? Et quelqu'un comprend-il pourquoi il est vrai ?
+
+La première annonce est la plus spectaculaire et la moins informative. Les deux autres sont reprises, avec leurs sources, aux chapitres 13, 30, 36 et 37.
+
 ### 4.6 Ni crédule, ni sceptique par principe
 
 Ce chapitre entraîne au doute, et il faut donc en poser la limite.

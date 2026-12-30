@@ -23,6 +23,8 @@ up:
 
 **La maintenance et les compétences de terrain.** Le dossier 36 l'a établi : le nombre de personnes capables d'entretenir des machines borne le déploiement bien avant la capacité de production. **Former un technicien qualifié se compte en années**, et cette contrainte ne bénéficie d'aucun effet d'échelle.
 
+**Une petite scène d'atelier.** Un robot s'arrête à 3 heures du matin. Le message indique une erreur de préhension. L'opérateur de nuit sait relancer la machine, pas remplacer un capteur. Le technicien habilité dort, et le fabricant répond à partir de 9 heures dans un autre fuseau horaire. La ligne attend six heures pour une pièce de quarante euros. Cette scène n'a rien d'exceptionnel. Elle explique pourquoi un industriel achète souvent moins de machines qu'il ne pourrait en payer : il compte d'abord les personnes capables de les remettre en marche.
+
 **La responsabilité identifiable.** Quand une action physique cause un dommage, il faut établir qui répond. Les régimes classiques répartissent entre fabricant, exploitant et utilisateur, et supposent qu'on puisse établir ce qui s'est passé et qui a décidé. **Un système qui décide brouille les deux** — et l'incertitude juridique bloque le déploiement même quand tout le reste fonctionne, parce qu'elle empêche de contracter.
 
 **La coordination entre humains et machines partageant un espace.** Ce n'est pas un problème de sécurité mais d'organisation : qui a la priorité, comment on signale une intention, ce qui se passe quand les deux se bloquent mutuellement.
@@ -59,6 +61,8 @@ Le sujet est contesté et les positions reposent sur des hypothèses distinctes.
 
 **Sur l'ampleur de la substitution du travail.** Une position tient que l'automatisation physique substituera des tâches plutôt que des métiers, comme les vagues précédentes — hypothèse : la variété des tâches d'un métier reste supérieure à ce qu'une machine peut couvrir. Une autre tient que le seuil de variété franchi change la nature de la substitution — hypothèse : la généralité rend la décomposition en tâches moins protectrice.
 
+**Un mot sur les tâches et les métiers.** Un magasinier range, compte, conseille, repère une anomalie, aide un collègue et décharge un camion. Une machine qui fait très bien l'une de ces tâches ne remplace pas la personne. Elle change la répartition de sa journée. Si elle en fait quatre sur six, l'employeur peut réunir ce qui reste de plusieurs postes en un seul. La substitution ne se voit donc pas toujours comme une machine qui prend une place. Elle prend souvent la forme d'une embauche qui n'a pas lieu.
+
 **Sur la vitesse.** Une position insiste sur les contraintes physiques, de maintenance et de cadre — celles que ce chapitre expose. Une autre observe que ces contraintes ont été surmontées dans d'autres domaines et que leur invocation a souvent été un argument de sous-anticipation.
 
 **Ce que ce volume constate, et il faut être précis.** Les contraintes exposées ici — maintenance, responsabilité, renouvellement, formation — **sont observables et chiffrables**. Leur ampleur ne fait pas débat ; ce qui fait débat est la vitesse à laquelle elles seront levées. **Ce n'est pas la même chose qu'un désaccord sur les faits.**
@@ -80,5 +84,23 @@ Et une observation de méthode : **les deux positions se réclament du volume 1.
 **Signaux non informatifs.** Le nombre de machines livrées. Les démonstrations, quelle que soit leur variété. Les annonces de production en série, qui sont des objectifs.
 
 ---
+
+## Le chapitre relu à la fin de 2026
+
+**Le signal décisif a commencé à être publié.** Waymo a indiqué au début de 2026 qu'environ 70 personnes étaient en service en même temps dans le monde pour assister ses véhicules à distance,[^f43-waymo] pour une flotte d'environ 3 000 voitures.[^f43-techcrunch] Chez Hyundai, le robot Atlas demandait une aide environ toutes les vingt minutes.[^f43-atlas] Ces deux chiffres ne se comparent pas directement. Ils montrent cependant deux âges de la même transformation. Dans un cas, une personne suit une quarantaine de machines. Dans l'autre, elle reste à proximité.
+
+**Le travail de bureau est touché avant le travail manuel.** L'ordre d'arrivée surprend souvent. En novembre 2026, les employeurs américains ont attribué à l'IA 20 992 suppressions de postes annoncées, soit 28 % du total du mois.[^f43-emplois] La même source invite à la prudence : dans une enquête menée auprès de responsables des ressources humaines, 59 % reconnaissaient avoir exagéré le rôle de l'IA, jugé plus présentable qu'une raison financière. La Banque centrale australienne observe pour sa part un premier recul de l'emploi des jeunes dans les métiers exposés, notamment l'informatique et le service client.[^f43-jeunes] Le monde physique, lui, garde la protection que ce chapitre décrit : la matière résiste, et la maintenance se recrute.
+
+**Le recul des jeunes embauches pose une question de long terme.** Si une entreprise confie à une machine les tâches simples que l'on donnait aux débutants, elle économise aujourd'hui. Elle supprime aussi l'école où se formaient ses futurs experts. Dans dix ans, qui saura relire le travail de la machine ? La formation figurait dans ce chapitre comme une contrainte de vitesse. Elle devient également un stock que l'on peut épuiser.
+
+**La responsabilité reçoit des réponses partielles.** Les règles mondiales de juin 2026 sur la conduite automatisée obligent à enregistrer les données utiles.[^f43-onu] On pourra donc mieux établir ce qui s'est passé, première moitié du problème. Du côté des assureurs, le mouvement va plutôt vers le retrait, avec des clauses qui excluent certains dommages liés à l'IA.[^f43-assurance] Savoir qui répond reste ainsi plus facile à écrire dans une loi qu'à faire accepter dans un contrat.
+
+[^f43-waymo]: Waymo, [le rôle de l'assistance à distance](https://waymo.com/blog/shorts/advice-not-control-the-role-of-remote-assistance/), 17 février 2026.
+[^f43-techcrunch]: TechCrunch, [Waymo présente sa défense](https://www.techcrunch.com/2026/02/22/techcrunch-mobility-waymo-makes-its-defense/), février 2026.
+[^f43-atlas]: The Robot Report, [le bilan de l'essai d'Atlas en usine](https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/), 2026.
+[^f43-emplois]: The Decoder, [les suppressions de postes attribuées à l'IA aux États-Unis](https://the-decoder.com/more-us-companies-are-blaming-ai-for-layoffs-though-economic-conditions-remain-the-top-driver/), décembre 2026.
+[^f43-jeunes]: The Decoder, [l'analyse de la Banque centrale australienne sur l'emploi des jeunes](https://the-decoder.com/australias-central-bank-finds-ai-hitting-young-workers-first-especially-in-software-and-customer-service/), novembre 2026.
+[^f43-onu]: ONU Info, [les premières règles mondiales pour les véhicules sans conducteur](https://news.un.org/en/story/2026/06/1167797), juin 2026.
+[^f43-assurance]: Insurance Journal, [l'intérêt croissant des assureurs pour les exclusions liées à l'IA](https://www.insurancejournal.com/magazines/mag-features/2026/08/17/881424.htm), août 2026.
 
 ---

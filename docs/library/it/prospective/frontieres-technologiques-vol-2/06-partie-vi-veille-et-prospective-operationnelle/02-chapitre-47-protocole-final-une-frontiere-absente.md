@@ -61,6 +61,8 @@ Le résultat central de la Partie IV impose de chercher **deux grandeurs dont le
 
 **Pourquoi ce rapport et pas un autre.** L'investissement est un capital fixe : il ne s'amortit que par le nombre de fois où il sert. Un écart de prix favorable mais rare ne rentabilise rien ; un écart faible mais quotidien peut suffire. **Aucune caractéristique du matériau n'entre dans ce rapport** — ce qui explique pourquoi les annonces portant sur la température atteinte ou la densité de stockage n'informent pas sur l'adoption.
 
+**Avec des chiffres d'exemple.** Une installation coûte 5 millions d'euros et stocke 100 mégawattheures de chaleur par cycle. Supposons que l'électricité des heures creuses revienne à 20 euros de moins par mégawattheure que le gaz remplacé. Un cycle rapporte 2 000 euros. Avec 300 cycles par an, on gagne 600 000 euros et l'installation se rembourse en un peu plus de huit ans. Avec 60 cycles, on gagne 120 000 euros et il faut plus de quarante ans, soit davantage que la durée de vie probable du matériel. Le stockage est identique dans les deux cas. Seul le nombre de cycles a changé. Ces montants sont inventés pour l'exercice ; ce sont les proportions qu'il faut retenir.
+
 **Second rapport, subordonné au premier** : la température restituée rapportée à la température requise par le procédé visé. **Il est binaire plus que continu** — au-dessous du seuil du procédé, la valeur ne diminue pas, elle disparaît.
 
 ---
@@ -85,7 +87,9 @@ Le résultat central de la Partie IV impose de chercher **deux grandeurs dont le
 
 **Déployé** pour le stockage de chaleur industriel classique, ancien et banal. **Pilote à premières installations commerciales** pour les dispositifs à haute température alimentés en électricité. **Démonstrateur ou prototype** pour les architectures les plus ambitieuses en température de restitution. **Aucun échelon atteint** pour la production en série et pour la démonstration de marge à l'échelle.
 
-> ⏱ **État au 24/08/2026** — 🏭 pour l'usage thermique classique, 🔬 pour l'usage haute température piloté par l'électricité. Verrou actif : économique et institutionnel.
+**Ce que montrent les premières installations.** En Californie, l'entreprise Rondo exploite depuis 2025 un stockage de 100 mégawattheures fait de briques chauffées jusqu'à 1 500 °C. Il fournit de la chaleur à un site pétrolier, et il est alimenté par un champ solaire de 20 mégawatts construit pour lui, **sans passer par le réseau**.[^f47-rondo] Ce détail répond directement au verrou identifié à l'étape 2 : l'exploitant a supprimé l'attente du raccordement en renonçant au raccordement. La solution suppose du terrain et du soleil, et ne convient donc pas à toutes les usines. En Finlande, un réservoir de sable de 100 mégawattheures alimente un réseau de chaleur.[^f47-sable] Ces deux installations fonctionnent. Aucune n'a publié le nombre de cycles réalisés sur plusieurs années, qui est la donnée attendue ci-dessous.
+
+> ⏱ **État au 30/12/2026** — 🏭 pour l'usage thermique classique, 🔬 pour l'usage haute température piloté par l'électricité, avec de premières installations commerciales de 100 mégawattheures. Verrou actif : économique et institutionnel.
 >
 > 🔄 **À revoir si** un exploitant industriel publie des données d'exploitation pluriannuelles sur une installation en service, incluant le nombre de cycles réalisés.
 
@@ -126,6 +130,9 @@ Le résultat central de la Partie IV impose de chercher **deux grandeurs dont le
 **Quatre, et c'est le test le plus sévère.** Appliquons la double condition d'admission de l'atlas. **Utilité** : oui — le terme circule dans les plans de décarbonation industrielle et le lecteur le rencontrera. **Irréductibilité** : non — tout ce qui précède se rattache à l'entrée *stockage longue durée non électrochimique*, dont il constitue une famille. **Le sujet mérite donc une section, pas une entrée** — et cette décision, prise en trois minutes par la règle, est exactement ce que le volume voulait vous rendre capable de faire.
 
 > **Le volume a réussi si vous pouvez refaire ce protocole seul, sur un terme entendu pour la première fois, en moins d'une heure et sans conclure par un verdict.**
+
+[^f47-rondo]: IEEE Spectrum, [une batterie thermique pour la chaleur industrielle](https://spectrum.ieee.org/thermal-battery-for-industrial-heat), octobre 2025.
+[^f47-sable]: PV Magazine, [la batterie de sable de 100 mégawattheures inaugurée en Finlande](https://www.pv-magazine.com/2025/08/28/worlds-largest-sand-battery-inaugurated/), août 2025.
 
 ---
 

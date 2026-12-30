@@ -13,7 +13,7 @@ up:
 
 | Dossier | Entrées mobilisées | Maillon le plus en retard | Le rapport qui décide |
 |---|:---:|---|---|
-| **36 — La robotique généraliste** | 16 | Deux candidats sérieux, et il faut trancher | taux de succès contre coût de traitement des échecs |
+| **36 — La robotique généraliste** | 16 | La fiabilité de la manipulation en environnement varié | taux de succès contre coût de traitement des échecs |
 | **37 — La découverte scientifique accélérée** | 12 | La validation expérimentale | coût de génération contre coût de validation |
 | **38 — L'intelligence distribuée** | 17 | L'exploitation du parc — étalonnage, maintenance, mise à jour | coût d'acquisition contre coût annuel d'exploitation |
 | **39 — L'autonomie mobile** | 26 | La démonstration de sûreté opposable, et son corollaire l'assurabilité | capacité démontrée contre capacité démontrable |

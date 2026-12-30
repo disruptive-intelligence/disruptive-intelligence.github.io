@@ -27,6 +27,8 @@ up:
 
 **Quatre — l'effet vient du décalage des rythmes, jamais de la capacité seule.** L'usage se diffuse vite, l'exploitation suit, le cadre suit encore. **Et la fenêtre de décision précède le signal qui la justifierait** — ce qui est la raison d'être de la Partie VI.
 
+**Ces quatre résultats ont été relus à la fin de 2026.** Les trois premiers sortent renforcés de l'exercice. Le deuxième s'est même enrichi, car un rapport peut se retourner : la mémoire, que l'on croyait maîtrisée, est redevenue rare en quelques mois. Le quatrième a reçu une exception remarquable. En mathématiques, l'usage, la vérification et la publication ont accéléré ensemble, et c'est la compréhension humaine qui a pris le rôle du rythme lent. Une règle qui rencontre une exception intéressante n'est pas ruinée. Elle est mieux délimitée.
+
 ## Ce que ce volume ne fait pas
 
 **Il ne prédit pas.** Aucune date, aucun calendrier, aucun classement de gagnants. Les cinq affirmations du chapitre 46 sont l'exception assumée, et chacune énonce ce qui la tuerait.
@@ -34,6 +36,8 @@ up:
 **Il ne tranche pas les arbitrages de valeurs.** Vie privée et sécurité, automatisation et emploi, souveraineté et efficacité : les positions sont exposées avec leurs hypothèses, et la méthode s'arrête là où elle cesse d'avoir compétence. **Fabriquer une symétrie entre des preuves inégales aurait été une faute, trancher au nom de la technique en aurait été une autre.**
 
 **Il ne remplace pas le volume 1.** Les mécanismes de diffusion, les courbes d'apprentissage, l'administration de la preuve y sont démontrés ; ils sont ici employés.
+
+**Une précision sur cette édition.** Le corps des fiches explique des mécanismes et ne dépend pas de l'actualité. Les paragraphes intitulés « Où en est-on à la fin de 2026 » et les sections de relecture font l'inverse : ils nomment des entreprises, donnent des chiffres et citent leurs sources. Ils vieilliront. Vous pouvez les sauter sans perdre le fil, ou les lire d'abord pour savoir où en sont les choses.
 
 ## Ce qu'il faut en garder
 

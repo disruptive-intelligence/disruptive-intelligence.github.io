@@ -25,6 +25,8 @@ up:
 
 **Le mécanisme, et il est asymétrique.** Produire une affirmation plausible coûte désormais presque rien. La vérifier coûte ce qu'elle a toujours coûté — parfois davantage, puisqu'il faut d'abord établir qu'il y a lieu de vérifier. **L'écart entre les deux coûts s'est creusé de plusieurs ordres de grandeur en quelques années.**
 
+**Un exemple de bureau.** Une administration reçoit chaque semaine cent courriers de réclamation. Chacun demande une heure à écrire et vingt minutes à traiter. Un assistant permet maintenant d'en rédiger un en une minute, avec des arguments juridiques d'apparence sérieuse. Le service en reçoit mille. Personne n'a mal agi, beaucoup de demandes sont fondées, et le délai de réponse passe pourtant de quelques jours à plusieurs mois. L'effort demandé à l'auteur jouait un rôle de filtre que personne n'avait remarqué. Il a disparu, et tout le travail se retrouve chez celui qui lit.
+
 **Trois conséquences directes.**
 
 **Le coût de l'attention devient dominant.** Trier ce qui mérite d'être lu, écouté ou examiné consomme un temps qui ne baisse pas. Quand l'offre de contenu croît sans limite et que le temps disponible reste fixe, **la contrainte se déplace vers la sélection**.
@@ -42,6 +44,8 @@ up:
 **Le fonctionnement des institutions de vérification.** Tribunaux, expertises, audits, revues par les pairs, procédures administratives : leur rythme est fixé par des exigences de procédure et par la disponibilité de personnes compétentes. **Ils ne s'accélèrent pas, ce qui les rend structurellement débordables.**
 
 **La confiance interpersonnelle.** Ce que quelqu'un tient d'une personne qu'il connaît n'est pas affecté. **Une conséquence intéressante en découle** : la valeur relative des canaux personnels et fermés augmente à mesure que les canaux ouverts deviennent moins discriminables.
+
+**Une exception mérite d'être signalée.** Dans quelques domaines, la vérification peut être confiée à une machine : un programme que l'on exécute, une preuve mathématique formelle, un calcul que l'on refait. L'asymétrie s'y réduit fortement, et le dossier 37 en montre les effets. Ces domaines partagent une propriété rare : le critère de réussite y est écrit à l'avance, sans ambiguïté. Un témoignage, une photographie ou une promesse commerciale n'entrent pas dans cette catégorie.
 
 **Et la difficulté des questions.** Aucune abondance de production ne rend un problème moins difficile. Un contenu plausible sur une question ouverte reste un contenu sur une question ouverte.
 
@@ -82,5 +86,25 @@ up:
 **Le coût de l'attention**, mesurable indirectement par le temps consacré à la sélection dans les usages professionnels.
 
 **Et un contre-signal** : si des méthodes de vérification automatisée atteignaient une fiabilité durable, l'asymétrie se réduirait. **Le volume 1 rappelle la prudence** — la détection de contenus synthétiques se dégrade à mesure que les générateurs progressent, ce qui en fait une course et non une solution.
+
+---
+
+## Le chapitre relu à la fin de 2026
+
+**Le coût d'une falsification se mesure désormais en décisions.** Le Conseil d'État a annulé l'élection municipale de Vars, dans les Hautes-Alpes, après la diffusion d'une vidéo générée par IA. Selon Le Monde, les juges se sont moins attachés au caractère artificiel de la vidéo qu'à sa diffusion par messages.[^f42-vars] Ce raisonnement est éclairant. Le droit n'a pas attendu une règle spéciale sur l'IA. Il a appliqué une question ancienne : la manœuvre a-t-elle pu fausser le résultat ? L'institution lente décrite dans ce chapitre a donc répondu, mais après le vote.
+
+**La voix ne prouve plus l'identité.** Des escrocs ont pris l'apparence d'un dirigeant sur une messagerie, puis cloné la voix d'un avocat, pour obtenir 95 millions d'euros d'une banque privée italienne. Une partie a été récupérée ; environ 36 millions manquaient encore.[^f42-voix] La parade efficace n'est pas un meilleur détecteur. C'est une procédure : rappeler un numéro déjà connu, exiger deux personnes, refuser l'urgence. On retrouve l'idée de ce chapitre, puisque la confiance quitte le contenu pour se placer dans le canal et dans la règle.
+
+**L'obligation de marquer est en vigueur.** Depuis le 2 décembre 2026, les contenus générés doivent porter une marque lisible par une machine dans l'Union européenne.[^f42-aiact] L'État de New York a adopté des règles voisines, qui interdisent aussi aux grandes plateformes de retirer ces informations d'origine et les obligent à les afficher.[^f42-ny] Ce second point est peut-être le plus important, car une marque effacée au moment de la publication ne sert à personne. Google affirme de son côté que plus de 180 milliards d'images et de vidéos portent son filigrane.[^f42-synthid]
+
+**L'asymétrie n'a pas disparu pour autant.** Ces règles s'adressent à des fournisseurs identifiés. Un modèle libre, exécuté chez soi par quelqu'un qui veut tromper, reste sans marque. L'absence de filigrane ne signifie donc toujours pas qu'une image est authentique. On sait mieux reconnaître certains contenus fabriqués, et l'on ne sait toujours pas reconnaître un contenu vrai.
+
+**Les institutions savantes sont touchées à leur tour.** L'afflux de démonstrations mathématiques produites par IA, raconté au chapitre 37, a conduit des chercheurs à protester contre un volume qu'ils ne peuvent pas relire. L'exemple dépasse les mathématiques. Produire beaucoup de travail d'apparence sérieuse revient à dépenser le temps d'autrui. Les communautés qui s'en sortent le mieux sont celles qui font porter une partie de l'effort de vérification à celui qui soumet.
+
+[^f42-vars]: Le Monde, [une élection annulée à cause d'une vidéo générée par IA](https://www.lemonde.fr/pixels/article/2026/12/04/dans-les-hautes-alpes-une-election-annulee-a-cause-d-un-deepfake_6818295_4408996.html), décembre 2026.
+[^f42-voix]: Numerama, [une voix d'avocat clonée coûte 95 millions d'euros à une banque](https://www.numerama.com/cyberguerre/2341839-une-fausse-voix-davocat-generee-par-ia-coute-95-millions-deuros-a-une-grande-banque-italienne.html), septembre 2026.
+[^f42-aiact]: Le Monde, [le marquage obligatoire des contenus générés](https://www.lemonde.fr/pixels/article/2026/12/02/les-contenus-generes-par-ia-doivent-desormais-etre-marques-d-un-filigrane-dans-l-union-europeenne_6817488_4408996.html), décembre 2026.
+[^f42-ny]: The Decoder, [les deux lois de l'État de New York](https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/), décembre 2026.
+[^f42-synthid]: The Decoder, [180 milliards de contenus marqués par SynthID](https://the-decoder.com/google-says-180-billion-images-and-videos-now-carry-synthid-watermarks-as-detector-goes-public/), 2026.
 
 ---

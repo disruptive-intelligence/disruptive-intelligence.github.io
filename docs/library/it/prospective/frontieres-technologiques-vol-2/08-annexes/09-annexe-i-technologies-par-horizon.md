@@ -31,27 +31,25 @@ up:
 |---|---:|---:|---:|---:|---:|---:|
 | A — percevoir | 22 | 14 | 3 | 5 | 0 | 0 |
 | B — calculer | 15 | 5 | 1 | 5 | 3 | 1 |
-| C — apprendre et décider | 18 | 7 | 3 | 6 | 0 | 2 |
-| D — agir | 21 | 8 | 6 | 6 | 1 | 0 |
-| E — fabriquer | 24 | 7 | 5 | 9 | 0 | 3 |
-| F — alimenter | 18 | 3 | 4 | 9 | 1 | 1 |
-| G — relier | 8 | 2 | 2 | 4 | 0 | 0 |
-| G-bis — plan spatial | 9 | 6 | 0 | 2 | 0 | 1 |
-| H — vérifier | 15 | 2 | 3 | 10 | 0 | 0 |
-| I — interagir | 12 | 3 | 3 | 3 | 1 | 2 |
-| **Total** | **162** | **57** | **30** | **59** | **6** | **10** |
+| C — apprendre et décider | 18 | 7 | 4 | 5 | 0 | 2 |
+| D — agir | 21 | 9 | 6 | 5 | 1 | 0 |
+| E — fabriquer | 24 | 7 | 6 | 8 | 0 | 3 |
+| F — alimenter | 18 | 4 | 5 | 7 | 1 | 1 |
+| G — relier | 8 | 2 | 3 | 3 | 0 | 0 |
+| G-bis — plan spatial | 9 | 6 | 1 | 1 | 0 | 1 |
+| H — vérifier | 15 | 2 | 6 | 7 | 0 | 0 |
+| I — interagir | 12 | 3 | 5 | 2 | 0 | 2 |
+| **Total** | **162** | **59** | **40** | **48** | **5** | **10** |
 
 ### I.3 Ce que cette répartition montre
 
 **Percevoir est la couche la plus mûre** — quatorze entrées industrialisées sur vingt-deux. C'est cohérent avec le chapitre 44 : ce qui a changé récemment n'est pas la captation, c'est l'exploitation.
 
-**Vérifier est la moins mûre** — dix entrées émergentes sur quinze, deux seulement industrialisées. **C'est le résultat le plus inconfortable de l'annexe** : la couche qui conditionne le déploiement de toutes les autres est celle dont la preuve est la moins établie, ce qui explique pourquoi les verrous institutionnels dominent l'ensemble du volume.
+**Vérifier compte le moins d'entrées pleinement industrialisées, avec la couche relier** — deux sur quinze, alors que sept restent émergentes et que six sont passées en statut mixte. **C'est le résultat le plus inconfortable de l'annexe** : la couche qui conditionne le déploiement de toutes les autres est celle dont la preuve est la moins établie, ce qui explique pourquoi les verrous institutionnels dominent l'ensemble du volume.
 
-**Alimenter est la couche la plus contrainte sans être la moins mûre.** Trois entrées industrialisées seulement, mais son verrou dominant n'est pas la maturité : c'est le raccordement, qui ne se traite par aucune technologie de la couche.
+**Alimenter est la couche la plus contrainte sans être la moins mûre.** Quatre entrées industrialisées seulement, mais son verrou dominant n'est pas la maturité : c'est le raccordement, qui ne se traite par aucune technologie de la couche.
 
 **Et le spatial est plus mûr qu'il n'en a la réputation** — six entrées industrialisées sur neuf. Le récit *New Space* porte sur l'économie et les acteurs, pas sur la maturité technique.
-
----
 
 ---
 

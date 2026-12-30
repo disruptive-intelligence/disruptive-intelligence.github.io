@@ -39,6 +39,8 @@ Les deux mots désignent des objets différents, et la distinction est opératio
 
 **La troisième question est la plus discriminante**, et c'est celle du chapitre 4 appliquée à la veille : une information qui aurait été rapportée de la même façon quel que soit l'état du monde ne vous apprend rien.
 
+**Le test appliqué à deux nouvelles réelles.** Première nouvelle : une entreprise de robots lève 500 millions de dollars. Quel goulet cela concerne-t-il ? Aucun de façon directe. Quel échelon de preuve ? Une décision d'investisseurs. Qu'aurait-on vu si la technologie échouait ? Peut-être la même levée. C'est une actualité. Seconde nouvelle : un robot a demandé de l'aide toutes les vingt minutes pendant une semaine d'usine. Le goulet est la fiabilité, l'échelon est celui du pilote, et un mauvais résultat aurait donné un autre chiffre. C'est un signal, alors que la première information occupe dix fois plus de place dans la presse.
+
 **Conséquence pratique.** La liste des goulets se constitue **avant** la veille, pas pendant. Sans elle, tout est intéressant — ce qui est la définition d'une veille inutile.
 
 ---
@@ -83,6 +85,8 @@ L'apport le plus original des Parties IV et V est cette liste. **Savoir ce qui n
 **Pourquoi cette notion est la plus utile de la veille.** Une capacité en attente se diffuse vite lorsque son maillon cède, parce que tout le reste est déjà prêt et déjà amorti. **La surprise n'est jamais l'apparition de la capacité : c'est la rapidité qui suit.** Inversement, une capacité dont trois briques manquent ne surprendra personne, même si elle est plus spectaculaire.
 
 **Les six dossiers de la Partie IV en fournissent la liste**, et chacun nomme son maillon : la fiabilité en environnement non structuré · la démonstration de sûreté opposable · le raccordement et le délai d'infrastructure · le cycle expérimental physique · le coût d'exploitation d'un parc de capteurs · la capacité de bioproduction qualifiée.
+
+**Deux exemples récents aident à comprendre cette accélération.** La vérification automatique des preuves existait depuis longtemps en mathématiques, mais écrire une preuve dans son langage prenait trop de temps humain. Quand des modèles ont su le faire, les résultats se sont succédé en quelques semaines. À l'inverse, la fusion attend encore plusieurs briques à la fois. Une bonne nouvelle sur l'une d'elles, même excellente, ne déclenchera pas la même cascade.
 
 **La question de veille se réduit alors à une seule**, posée maillon par maillon : *ce maillon a-t-il bougé, et l'ai-je appris d'un exploitant ou d'un concepteur ?*
 
@@ -194,5 +198,28 @@ Les cinq affirmations portent sur des **mécanismes**, jamais sur un produit ni 
 **Durée.** 3 heures réparties sur un mois. **Difficulté.** 2/3. **Prérequis.** Parties I, IV, V.
 **Travail demandé.** (a) Choisir trois goulets pertinents pour votre organisation et les formuler comme rapports entre deux grandeurs. (b) Pour chacun, identifier deux sources d'exploitant et une source réglementée. (c) Pendant trente jours, classer tout ce qui vous parvient en *signal* / *actualité* / *non informatif*, en justifiant par le test des trois questions. (d) À la fin, énoncer une affirmation datée et réfutable par goulet.
 **Éléments attendus.** La proportion de *non informatif* dépasse généralement les trois quarts ; découvrir ce ratio est le but du lab. Une veille qui ne produit aucun *non informatif* n'a pas appliqué le test.
+
+---
+
+## 46.9 Quatre mois plus tard : où en sont les cinq affirmations
+
+Les dates de réexamen sont fixées à 2028 et 2029. Un premier contrôle à la fin de 2026 ne remplace pas ce rendez-vous. Il vérifie seulement que les affirmations restent utilisables, c'est-à-dire qu'un fait peut réellement les affaiblir. Leur texte n'a pas été retouché : corriger une prévision après coup lui ôterait toute valeur.
+
+**Affirmation 1, le verrou dominant n'est pas technique : elle tient.** Les restrictions imposées aux robotaxis, les files de raccordement et la difficulté à trouver une usine de bioproduction vont dans son sens. Un cas invite à la nuance. En mathématiques, le verrou était bien la capacité à produire des démonstrations vérifiables, et c'est un progrès technique qui l'a levé.
+
+**Affirmation 2, l'électricité limitera davantage que les accélérateurs : elle est affaiblie.** Les files d'attente se sont confirmées, mais la pénurie de mémoire, annoncée au moins jusqu'en 2028,[^f46-memoire] a rendu les composants aussi difficiles à obtenir que le courant dans de nombreux projets. Au moment du réexamen, il faudra distinguer les zones. L'affirmation peut être vraie en Grande-Bretagne et fausse ailleurs.
+
+**Affirmation 3, le nombre d'opérateurs par machine ne chutera pas : elle demande une précision.** Pour les robots de manipulation, le premier chiffre publié, une aide toutes les vingt minutes environ,[^f46-atlas] la soutient. Pour les taxis sans conducteur, une personne pour une quarantaine de véhicules représente bien un changement d'ordre de grandeur.[^f46-waymo] Un lecteur sévère pourrait dire que la rue est un environnement non structuré et que l'affirmation est déjà réfutée. L'auteur pensait à la manipulation et ne l'a pas écrit. C'est une faute de formulation, et la voici signalée.
+
+**Affirmation 4, la provenance ne distinguera pas sûrement le vrai du faux : elle tient.** La couverture progresse rapidement, avec une obligation européenne et des milliards de contenus marqués. L'absence de marque reste pourtant sans signification, comme le chapitre 42 l'explique.
+
+**Affirmation 5, la correction d'erreur restera le goulet du quantique : elle tient, avec un vrai mouvement.** Les progrès de l'année portent justement sur ce point. Un constructeur a montré des erreurs divisées par plus de dix à certaines étapes d'agrandissement.[^f46-quantinuum] La condition qui devait renforcer l'affirmation, des progrès limités au nombre de qubits physiques, ne s'est donc pas réalisée. Aucun usage économique reproductible n'est apparu.
+
+**Le bilan de l'exercice.** Une affirmation sur cinq est affaiblie, une autre était mal bornée et trois tiennent. Ce résultat est sain. Une liste de prévisions qui seraient toutes confirmées après quatre mois aurait probablement été trop prudente pour apprendre quoi que ce soit.
+
+[^f46-memoire]: Ars Technica, [la pénurie de mémoire s'aggrave](https://arstechnica.com/information-technology/2026/10/memory-supplies-are-only-getting-tighter-micron-ceo-says/), octobre 2026.
+[^f46-atlas]: The Robot Report, [le bilan de l'essai d'Atlas en usine](https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/), 2026.
+[^f46-waymo]: TechCrunch, [Waymo présente sa défense](https://www.techcrunch.com/2026/02/22/techcrunch-mobility-waymo-makes-its-defense/), février 2026.
+[^f46-quantinuum]: Ars Technica, [la correction d'erreur quantique dépasse le seuil](https://arstechnica.com/science/2026/10/quantum-error-correction-goes-well-beyond-breakeven/), octobre 2026.
 
 ---

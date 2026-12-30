@@ -39,4 +39,16 @@ Positionnement et temps, congestion orbitale, cryptographie déployée, identit�
 
 ---
 
+## Ce que l'atlas montre à la fin de 2026
+
+Les 162 fiches ont été reprises à la fin de l'année. Quatre mouvements ressortent de cette relecture.
+
+**L'intelligence artificielle est devenue une cause transversale.** Elle tire la demande de mémoire, d'électricité, de fibre optique et de transformateurs. Elle écrit des preuves, conçoit des protéines, cherche des failles et pilote des robots. On ne peut plus lire la couche *apprendre* séparément des autres. Une pénurie de mémoire décidée par ce marché renchérit un téléphone et retarde un laboratoire de physique.
+
+**Les goulets sont devenus des instruments politiques.** Terres rares, articulations de robots, puces, informatique quantique, accès à l'orbite : dans chacun de ces domaines, un État ou une entreprise a utilisé sa position pendant l'année. La question « qui fabrique ? » se double partout d'une question « qui peut refuser de vendre ? ».
+
+**La couche *vérifier* a le plus progressé dans les textes.** Des règles mondiales existent pour la conduite automatisée, un marquage est obligatoire pour les contenus générés, les failles exploitées doivent être signalées en Europe et la vérification formelle devient abordable. Elle reste celle dont dépend la confiance dans tout le reste, et le droit y avance désormais plus vite que les pratiques.
+
+**Les premières données d'exploitation apparaissent.** Elles concernent quelques robots, une flotte de taxis et une centrale géothermique. C'est peu, et c'est le changement le plus précieux pour un lecteur : ces chiffres permettent enfin de remplacer une impression par un calcul.
+
 ---

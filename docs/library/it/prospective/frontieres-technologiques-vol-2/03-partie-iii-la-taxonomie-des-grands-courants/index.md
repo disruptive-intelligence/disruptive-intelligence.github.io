@@ -14,4 +14,5 @@ up:
 - [Chapitre 33 — Monde physique et autonomie](03-chapitre-33-monde-physique-et-autonomie.md)
 - [Chapitre 34 — Industrie, infrastructure et monde programmable](04-chapitre-34-industrie-infrastructure-et-monde-prog.md)
 - [Chapitre 35 — Deep Tech et grands regroupements industriels](05-chapitre-35-deep-tech-et-grands-regroupements-indu.md)
-- [Ce que la taxonomie complète enseigne](06-ce-que-la-taxonomie-complete-enseigne.md)
+- [Clôture de la Partie III — L'exercice des cinq termes](06-cloture-de-la-partie-iii-l-exercice-des-cinq-terme.md)
+- [Ce que la taxonomie complète enseigne](07-ce-que-la-taxonomie-complete-enseigne.md)

@@ -35,3 +35,19 @@ up:
 **Une source par goulet, pas une source par sujet.** Construire sa veille sur les goulets identifiés à l'Annexe G, et non sur des domaines.
 
 ---
+
+## Où lire les chiffres : les points d'entrée utilisés pour cette édition
+
+La typologie qui précède ne vieillit pas. Les adresses qui suivent, si. Elles ont servi à la mise à jour de décembre 2026 et donnent un point de départ concret pour chaque goulet.
+
+- **Énergie, hydrogène et matériaux critiques.** L'[Agence internationale de l'énergie](https://www.iea.org/reports/global-hydrogen-review-2026/executive-summary) publie des revues annuelles comparables d'une année à l'autre, avec un résumé en accès libre.
+- **Réseaux électriques.** Le réseau européen des gestionnaires de transport, [ENTSO-E](https://www.entsoe.eu/news/2026/03/20/entso-e-publishes-expert-panel-final-report-on-28-april-2025-blackout-in-spain-and-Portugal/), publie ses rapports d'incident. Le gestionnaire britannique [NESO](https://www.neso.energy/industry-information/connections-reform/connections-reform-results) donne l'état de sa file de raccordement.
+- **Robots industriels.** La [Fédération internationale de robotique](https://ifr.org/img/worldrobotics/Executive_Summary_WR_2026_-_Industrial_Robots.pdf) compte les installations par pays. Elle compte des machines livrées, pas leur taux d'utilisation.
+- **Espace.** Le [rapport annuel de l'Agence spatiale européenne](https://www.esa.int/Space_Safety/Space_Debris/ESA_Space_Environment_Report_2026) suit les objets en orbite, les rentrées et le respect des règles de fin de vie.
+- **Véhicules et navires autonomes.** L'[Organisation des Nations unies](https://news.un.org/en/story/2026/06/1167797) et l'[Organisation maritime internationale](https://www.imo.org/en/mediacentre/pressbriefings/pages/imo-adopts-mass-code.aspx) publient les règles adoptées, plus fiables que les annonces de lancement.
+- **Bioproduction.** Une [enquête professionnelle annuelle](https://www.contractpharma.com/the-cdmo-capacity-crunch-persists/) mesure la difficulté à trouver de la capacité. Elle repose sur des déclarations.
+- **Cryptographie.** Les [normes du NIST](https://csrc.nist.gov/pubs/fips/203/final) et la [feuille de route européenne](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography) fixent les algorithmes et les échéances.
+
+La presse spécialisée complète ces sources. Elle signale vite et simplifie souvent. Lorsqu'un article annonce un résultat, cherchez le document qu'il cite : un rapport, une décision d'autorité ou une publication. S'il n'en cite aucun, l'information reste une déclaration.
+
+---
