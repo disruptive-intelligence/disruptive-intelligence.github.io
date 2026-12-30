@@ -11,57 +11,78 @@ up:
 
 du score brut au score contextualisé
 
-La gestion des vulnérabilités est un processus de gouvernance avant d'être un processus technique. Le scanner de vulnérabilités (Qualys, Nessus, Rapid7) produit des centaines de findings par semaine, chacun accompagné d'un score CVSS Base (v3.1 ou v4.0). Sans politique de contextualisation, le résultat est prévisible : tout est « critique », les équipes sont saturées, et les vraies urgences se noient dans le bruit. La politique de gestion des vulnérabilités définit les règles du jeu — quel framework de scoring est utilisé, comment le score est contextualisé, qui a l'autorité de re-qualifier, et quels SLA s'appliquent par niveau contextualisé.
+La gestion des vulnérabilités est un processus de gouvernance avant d'être un processus technique. Le scanner de vulnérabilités (Qualys, Nessus, Rapid7) produit des centaines de constats par semaine, chacun accompagné d'un score CVSS Base, en version 3.1 ou 4.0. Sans politique de contextualisation, le résultat est prévisible : tout est « critique », les équipes sont saturées et les vraies urgences se noient dans le bruit. La politique définit les règles du jeu : quel système de notation est utilisé, comment le score est contextualisé, qui a l'autorité de requalifier et quels délais s'appliquent à chaque niveau.
 
 ## 20.1 Le problème du score Base brut
 
-Le score CVSS Base est **générique** — il décrit la vulnérabilité dans l'absolu, indépendamment de l'environnement de l'organisation. Il ne tient compte ni de l'exposition réelle de l'actif (Internet vs réseau interne vs segment isolé), ni des contrôles compensatoires en place (WAF, segmentation, MFA, EDR), ni de la criticité métier de l'actif (un serveur de test et un serveur de production financière ne méritent pas le même SLA de traitement), ni de l'état d'exploitation (un exploit théorique et un exploit utilisé activement in-the-wild ne représentent pas le même risque).
+Le score CVSS Base est **générique**. Il décrit la vulnérabilité dans l'absolu, indépendamment de l'organisation. Il ne tient compte ni de l'exposition réelle de l'actif, qui peut être sur Internet, sur le réseau interne ou dans un segment isolé, ni des protections en place, ni de la criticité métier : un serveur de test et un serveur de production financière ne méritent pas le même délai. Il ignore aussi l'état d'exploitation. Une attaque théorique et une attaque utilisée tous les jours ne représentent pas le même risque.
 
-Le rôle de la gouvernance est de transformer ce score brut en un score actionnable qui reflète la réalité de l'organisation. C'est un acte de pilotage GRC : le GRC définit la politique, le SOC et les équipes techniques l'appliquent.
+Le rôle de la gouvernance est de transformer ce score brut en une priorité qui reflète la réalité de l'organisation. La GRC définit la politique, le SOC et les équipes techniques l'appliquent.
 
 ## 20.2 CVSS v4.0 : la structure qui supporte la politique
 
-CVSS v4.0 (FIRST, fin 2023, supporté par le NVD depuis 2024) apporte une structure de scoring en quatre groupes de métriques conçue pour la contextualisation :
+CVSS v4.0, publié par le FIRST fin 2023, organise la notation en quatre groupes de métriques conçus pour la contextualisation[^c20-cvss].
 
-Le groupe **Base** mesure la sévérité intrinsèque (vecteur d'attaque, complexité, privilèges requis, interaction utilisateur, impacts CIA). Le groupe **Threat** (remplace le « Temporal » de v3.1) intègre l'état d'exploitation réel via Exploit Maturity (Unreported — pas d'exploitation connue, PoC — preuve de concept publique, Attacked — exploitation confirmée in-the-wild). Le groupe **Environmental** permet d'adapter le score au contexte de l'organisation (Modified Attack Vector — le service est-il réellement exposé ?, Modified Privileges Required — des contrôles compensent-ils ?, Security Requirements CIA — la criticité métier de l'actif). Le groupe **Supplemental** (nouveau en v4 — Safety, Automatable, Recovery, Value Density, Provider Urgency) enrichit la contextualisation sans modifier le score numérique.
+Le groupe **Base** mesure la sévérité intrinsèque : vecteur d'attaque, complexité, conditions requises, privilèges nécessaires, interaction de l'utilisateur, impacts sur le système vulnérable et sur les systèmes en aval. Le groupe **Threat**, qui remplace le groupe « Temporal » de la version 3.1, tient compte de l'état d'exploitation à travers la maturité de l'exploit : aucune exploitation signalée, preuve de concept publique, attaques constatées. Le groupe **Environmental** adapte le score au contexte : le service est-il réellement exposé, des protections modifient-elles les conditions de l'attaque, quelle est l'importance de l'actif pour la confidentialité, l'intégrité et la disponibilité ? Le groupe **Supplemental**, nouveau, ajoute des informations sur la sûreté des personnes, le caractère automatisable de l'attaque ou la capacité de récupération, sans modifier la note.
 
-CVSS v4 produit des scores différenciés : **CVSS-B** (Base seul), **CVSS-BT** (Base + Threat), **CVSS-BE** (Base + Environmental), **CVSS-BTE** (Base + Threat + Environmental). Cette nomenclature force la transparence — le rapport de vulnérabilités doit indiquer quel niveau de contextualisation a été appliqué.
+La nomenclature indique ce qui a été pris en compte : **CVSS-B** pour la base seule, **CVSS-BT** avec la menace, **CVSS-BE** avec l'environnement, **CVSS-BTE** avec les deux. Elle oblige à la transparence, puisque le rapport doit dire quel niveau de contextualisation a été appliqué.
+
+Un effet surprend au début : quand la maturité de l'exploit n'est pas renseignée, la version 4.0 suppose le pire, c'est-à-dire que l'attaque est constatée. Renseigner cette métrique ne peut donc que maintenir ou réduire le score. L'exploitation avérée ne fait pas « monter » la note au-dessus de la base ; c'est son absence qui la fait descendre.
 
 ## 20.3 Ce que la politique de gestion des vulnérabilités doit définir
 
-La politique GRC doit répondre à sept questions :
+La politique répond à sept questions.
 
-(1) **Quel framework de scoring ?** CVSS v3.1 reste utilisé dans de nombreuses bases (NVD historique, scanners), mais la transition vers CVSS v4.0 est recommandée — le NVD supporte les deux. La politique peut imposer le rescoring en v4 pour toutes les vulnérabilités au-dessus d'un seuil (ex : tout CVSS-B ≥ 7.0 doit être re-scoré en v4 avec les métriques Threat + Environmental).
+**1. Quel système de notation ?** La version 3.1 reste très présente dans les bases et les scanners, et la transition vers la version 4.0 est progressive. La politique peut imposer une réévaluation avec les métriques de menace et d'environnement au-dessus d'un seuil, par exemple pour tout score de base d'au moins 7,0. Requalifier l'ensemble des constats n'est ni utile ni possible.
 
-(2) **Qui a l'autorité de re-qualifier ?** Le rescoring contextuel n'est pas un acte anodin — re-qualifier un 9.8 en 5.5 doit être tracé, justifié, et validé. La politique doit désigner qui peut re-qualifier (le SOC manager, le RSSI, le vulnerability manager) et exiger une justification documentée pour chaque re-qualification significative (baisse de plus de 2 points par rapport au score Base).
+**2. Qui a l'autorité de requalifier ?** Faire passer un 9,8 à 5,5 n'est pas anodin. La politique désigne les personnes habilitées, comme le responsable des vulnérabilités ou le RSSI, et exige une justification pour toute baisse importante, par exemple de plus de deux points. Celui qui doit corriger ne requalifie pas seul : la tentation serait trop forte.
 
-(3) **Quelles métriques Environmental sont appliquées ?** La politique doit définir les règles d'application des métriques environnementales : comment est déterminé le Modified Attack Vector (cartographie de l'exposition — la CMDB doit indiquer si l'actif est exposé sur Internet), comment sont évalués les contrôles compensatoires (une matrice de correspondance entre les contrôles en place et les Modified Metrics CVSS), et comment est déterminée la criticité métier (les Security Requirements CIA sont dérivées de la classification des actifs — un actif classé « critique » dans la cartographie des risques a des Security Requirements High).
+**3. Quelles métriques d'environnement ?** Les règles sont écrites, afin que deux personnes arrivent au même résultat. L'exposition se déduit de l'inventaire, qui doit indiquer si l'actif est accessible depuis Internet. Les protections compensatoires suivent une table de correspondance validée. L'importance de l'actif découle de sa classification (Ch.5) : un actif critique porte des exigences élevées.
 
-(4) **Comment est intégrée la métrique Threat ?** Le SOC et le CTI alimentent l'Exploit Maturity : si la CVE est dans le KEV (Known Exploited Vulnerabilities) de la CISA, ou si le CTI interne observe une exploitation active, l'Exploit Maturity passe à « Attacked » → le score CVSS-BT monte, la priorité de traitement aussi.
+**4. Comment intégrer la menace ?** Une présence au KEV, une alerte du CERT-FR ou une exploitation observée par la veille interne fixe la maturité à « attaques constatées ». La politique dit qui surveille ces sources et sous quel délai la file est réordonnée.
 
-(5) **Quels SLA par score contextualisé ?** Les SLA de traitement sont définis sur le score contextualisé (CVSS-BTE), pas sur le score Base brut. Exemple : CVSS-BTE ≥ 9.0 = P0 (24-48h), 7.0-8.9 = P1 (7 jours), 4.0-6.9 = P2 (30 jours), < 4.0 = P3 (90 jours ou risque accepté). Sans cette distinction, les SLA sont basés sur le score Base → tout est P0 → les équipes sont saturées → rien n'est traité en temps.
+**5. Quels délais par niveau ?** Les délais portent sur le niveau contextualisé et non sur le score brut :
 
-(6) **Comment est documenté le rescoring ?** Chaque rescoring doit être tracé : CVE, score Base original (source — éditeur/NVD), score contextuel interne (CVSS-BTE), justification des métriques Environmental appliquées, date du rescoring, et auteur. Cette traçabilité est indispensable pour l'audit (ISO 27001 A.12.6, NIS2) et pour le retex post-incident (si un incident exploite une vulnérabilité re-qualifiée à la baisse, le retex doit analyser si la re-qualification était justifiée).
+| Niveau contextualisé | Priorité | Délai indicatif |
+|---|:---:|---|
+| 9,0 et plus, ou exploitation avérée sur un actif exposé | P0 | 24 à 72 heures |
+| 7,0 à 8,9 | P1 | 7 à 14 jours |
+| 4,0 à 6,9 | P2 | 30 jours |
+| Moins de 4,0 | P3 | 90 jours, ou risque accepté |
 
-(7) **Quelle est l'articulation avec la gravité des incidents ?** Le rescoring CVSS contextuel et la qualification de gravité IR (P1/P2/P3/P4) sont deux évaluations distinctes. Le CVSS contextuel évalue la sévérité de la vulnérabilité dans l'environnement. La gravité IR évalue l'impact de l'incident sur l'organisation. Les deux se nourrissent (une vulnérabilité avec un CVSS-BTE élevé exploitée activement alimente une gravité IR élevée), mais elles ne sont pas interchangeables. La politique doit le stipuler explicitement pour éviter les confusions opérationnelles.
+La première ligne contient une règle d'exception volontaire. Une vulnérabilité exploitée sur un actif exposé passe en P0 même si son score est moyen, parce qu'aucune formule ne vaut un fait. Ces délais se calent sur la capacité réelle des équipes : mieux vaut annoncer dix jours et les tenir que promettre 48 heures et afficher 40 % de conformité.
 
-## 20.4 Articulation avec les référentiels
+**6. Comment documenter la réévaluation ?** On conserve la CVE, le score d'origine et sa source, le score interne, la justification de chaque métrique modifiée, la date et l'auteur. Cette trace sert à l'audit, au titre de la mesure A.8.8 d'ISO 27001:2022 ou de NIS 2. Elle sert aussi au retour d'expérience : si un incident exploite une vulnérabilité qui avait été baissée, on doit pouvoir relire le raisonnement.
 
-**ISO 27001** (A.12.6 — Gestion des vulnérabilités techniques) : la norme exige que les vulnérabilités soient évaluées et traitées en fonction du risque pour l'organisation. Le rescoring contextuel CVSS v4 est un moyen concret de satisfaire cette exigence — il documente l'évaluation du risque spécifique à l'environnement, pas seulement le score générique.
+**7. Quelle articulation avec la gravité des incidents ?** Le score contextualisé évalue une vulnérabilité dans son environnement. La gravité d'incident (P1 à P4, Ch.22) évalue les conséquences d'un événement sur l'organisation. Les deux se nourrissent, mais ne sont pas interchangeables. La politique le précise, d'autant que les deux échelles emploient la même lettre : « une P1 » ne doit pas désigner deux choses dans la même réunion.
 
-**EBIOS RM** : la méthode d'analyse de risque française intègre les scénarios opérationnels (quelles vulnérabilités, exploitées par quels acteurs, avec quel impact). Le rescoring CVSS v4 alimente ces scénarios — l'Exploit Maturity (Threat) reflète la capacité de l'acteur, les Modified Metrics (Environmental) reflètent l'exposition du système, et le score résultant alimente l'évaluation de la vraisemblance.
+## 20.4 Un exemple de décision, de bout en bout
 
-**NIS2** : la directive impose une gestion des vulnérabilités proportionnée. Le rescoring contextuel documente cette proportionnalité — un auditeur qui voit un CVSS-B 9.8 non traité en 7 jours posera la question. Si la réponse est « le CVSS-BTE est 4.2 parce que le service est isolé, compensé par un WAF, et ne traite pas de données critiques — voici la documentation », c'est une réponse de gouvernance mature.
+Le scan de Néoforma signale une vulnérabilité notée 9,8 sur un serveur de rapports interne. Le responsable des vulnérabilités ouvre la fiche. L'actif n'est joignable que depuis le réseau d'administration, il ne contient que des statistiques agrégées, et aucune exploitation n'est signalée ; l'EPSS est inférieur à 1 %. La réévaluation donne un niveau moyen, donc trente jours. Il rédige trois lignes de justification, et Marine valide puisque la baisse dépasse deux points.
 
-## 20.5 En résumé
+Le même jour, une vulnérabilité notée 7,2 touche la passerelle VPN. Elle vient d'entrer au KEV et la passerelle est exposée par nature. Elle passe en P0 : correctif dans la nuit, puis recherche de traces d'intrusion sur les trois semaines précédentes. Le tri par score brut aurait fait exactement l'inverse.
+
+Dix jours plus tard, le serveur de rapports est relié à un outil partenaire. L'hypothèse d'isolement ne tient plus. Parce que la justification est écrite et rattachée à l'actif, la demande de changement la fait ressortir, et la vulnérabilité est réévaluée. Voilà à quoi sert la trace.
+
+## 20.5 Articulation avec les référentiels
+
+**ISO 27001:2022** (mesure A.8.8, gestion des vulnérabilités techniques) demande d'obtenir des informations sur les vulnérabilités, d'évaluer l'exposition de l'organisation et de prendre les mesures appropriées. La réévaluation contextualisée documente cette appréciation propre à l'environnement.
+
+**EBIOS RM** intègre les vulnérabilités dans les scénarios opérationnels. La maturité de l'exploit éclaire la capacité de l'attaquant, l'exposition éclaire la faisabilité du chemin, et les deux aident à estimer la vraisemblance.
+
+**NIS 2** impose des mesures proportionnées, et la réévaluation permet de démontrer cette proportion. Un auditeur qui voit un 9,8 non corrigé après sept jours posera la question. Répondre « le service est isolé, ne traite pas de données sensibles, voici la fiche datée et validée » est une réponse de gouvernance. Répondre « nous n'avons pas eu le temps » n'en est pas une.
+
+## 20.6 En résumé
 
 | Composante | Responsable | Ce qu'elle produit |
-|-----------|-------------|-------------------|
-| Score CVSS-B (éditeur/NVD) | Externe (éditeur, NVD) | Score générique de référence |
-| Rescoring CVSS-BTE contextuel | Vulnerability manager (sous politique GRC) | Score adapté à l'environnement réel |
-| SLA de traitement | GRC (politique de gestion des vulnérabilités) | Délai de remédiation par niveau contextualisé |
-| Gravité IR (P1-P4) | SOC / IR (sous politique de gestion des incidents) | Niveau de mobilisation et d'escalade |
+|---|---|---|
+| Score CVSS-B | Externe : éditeur, base publique | Sévérité générique de référence |
+| Score contextualisé (CVSS-BTE) | Responsable des vulnérabilités, dans le cadre de la politique | Sévérité adaptée à l'environnement réel |
+| Délais de traitement | GRC, par la politique | Échéance pour chaque niveau |
+| Gravité d'incident (P1 à P4) | SOC et réponse à incident | Niveau de mobilisation et d'escalade |
 
-La politique de gestion des vulnérabilités est le pont entre la gouvernance (GRC) et l'opérationnel (SOC, IT, DevOps). Le rescoring contextuel CVSS v4 est l'outil qui rend ce pont concret et auditable.
+La politique de gestion des vulnérabilités relie la gouvernance à l'opérationnel. Le score contextualisé rend ce lien concret et vérifiable.
+
+[^c20-cvss]: FIRST, [Common Vulnerability Scoring System v4.0](https://www.first.org/cvss/v4-0/).
 
 ---

@@ -2,12 +2,12 @@
 title: Gouvernance, risques et conformité (GRC)
 source: Cyber/08 Gouvernance & résilience/Gouvernance & conformité/Gouvernance, risques et conformité (GRC).md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-30'
 ---
 
 *Le cadre qui donne sens à la technique*
 
-**Cours complet — 33 chapitres • 7 parties • 7 annexes**
+**Cours complet — 34 chapitres • 7 parties • 11 annexes**
 
 *Gouvernance • Analyse de risques • Conformité • Résilience • Maturité*
 
@@ -17,19 +17,34 @@ revue: '2026-12-22'
 
 > **Contexte narratif — ce fil rouge traverse les 30 premiers chapitres et se conclut au Ch.31.**
 >
-> **Marine Vasseur**, nommée RSSI de **Néoforma** — ETI française de 1 200 collaborateurs, éditeur de logiciels SaaS pour le secteur médical (gestion de dossiers patients, télémédecine, facturation), 45 M€ de CA, hébergement cloud hybride (Azure + datacenter propre à Nantes), 200 clients (hôpitaux, cliniques, cabinets), données de santé de 3 millions de patients — arrive dans une organisation qui n'a jamais eu de RSSI.
+> **Marine Vasseur** vient d'être nommée RSSI de **Néoforma**, une ETI française de 1 200 collaborateurs qui édite des logiciels SaaS pour le secteur médical : gestion de dossiers patients, télémédecine, facturation. L'entreprise réalise 45 M€ de chiffre d'affaires, s'appuie sur un hébergement hybride (Azure et un datacenter propre à Nantes) et sert 200 clients, hôpitaux, cliniques et cabinets. Elle détient les données de santé de 3 millions de patients. Elle n'a jamais eu de RSSI.
 >
-> La DSI gérait « la sécurité » en parallèle du reste : un firewall Fortinet, un antivirus sur les postes, des sauvegardes « quelque part sur un NAS », pas de politique de sécurité formalisée, pas d'analyse de risques, pas de classification des données, pas de gestion des tiers structurée, pas de plan de continuité testé, et 15 comptes « admin temporaire » créés il y a 2 ans toujours actifs.
+> La DSI gérait « la sécurité » en parallèle du reste : un firewall Fortinet, un antivirus sur les postes, des sauvegardes « quelque part sur un NAS ». Il n'y a ni politique de sécurité formalisée, ni analyse de risques, ni classification des données, ni gestion structurée des tiers, ni plan de continuité testé. Quinze comptes « admin temporaire » créés il y a deux ans sont toujours actifs.
 >
-> Marine a **18 mois** pour construire le programme de sécurité : structurer la gouvernance, conduire l'analyse de risques, mettre en conformité (RGPD pour les données de santé, HDS pour l'hébergement, NIS 2 car Néoforma est fournisseur de services numériques pour le secteur santé), préparer la certification ISO 27001 (exigée par les CHU clients), gérer les tiers (3 sous-traitants critiques dont l'hébergeur non certifié HDS), construire la résilience, et obtenir l'homologation des SI sensibles. Budget : 400 K€/an. Équipe : 3 personnes (Marine + 1 consultant GRC + 1 analyste sécurité).
+> Marine a **18 mois** pour construire le programme de sécurité : structurer la gouvernance, conduire l'analyse de risques, mettre l'entreprise en conformité (RGPD pour les données de santé, HDS pour l'hébergement, NIS 2 parce que Néoforma fournit des services numériques au secteur de la santé), préparer la certification ISO 27001 exigée par les CHU clients, reprendre la main sur trois sous-traitants critiques, dont un hébergeur non certifié HDS, construire la résilience et obtenir l'homologation des systèmes sensibles. Son budget est de 400 K€ par an et son équipe de trois personnes : elle-même, un consultant GRC et un analyste sécurité.
 
 ---
 
 ## Sommaire
 
-- [Partie I — Gouvernance de la sécurité](01-partie-i-gouvernance-de-la-securite.md)
-- [Partie II — Gestion des risques](02-partie-ii-gestion-des-risques.md)
-- [Partie III — Conformité réglementaire](03-partie-iii-conformite-reglementaire.md)
+- [Partie I — Gouvernance de la sécurité](01-partie-i-gouvernance-de-la-securite/index.md)
+    - [Chapitre 1 — Introduction : pourquoi la GRC existe](01-partie-i-gouvernance-de-la-securite/01-chapitre-1-introduction-pourquoi-la-grc-existe.md)
+    - [Chapitre 2 — Cadres et référentiels : la carte du territoire](01-partie-i-gouvernance-de-la-securite/02-chapitre-2-cadres-et-referentiels-la-carte-du-terr.md)
+    - [Chapitre 3 — La PSSI : rédiger et faire vivre la politique de sécurité](01-partie-i-gouvernance-de-la-securite/03-chapitre-3-la-pssi-rediger-et-faire-vivre-la-polit.md)
+    - [Chapitre 4 — Gouvernance opérationnelle : comités, rôles et reporting](01-partie-i-gouvernance-de-la-securite/04-chapitre-4-gouvernance-operationnelle-comites-role.md)
+    - [Chapitre 5 — Inventaire des actifs, classification et propriété](01-partie-i-gouvernance-de-la-securite/05-chapitre-5-inventaire-des-actifs-classification-et.md)
+- [Partie II — Gestion des risques](02-partie-ii-gestion-des-risques/index.md)
+    - [Chapitre 6 — Concepts fondamentaux du risque](02-partie-ii-gestion-des-risques/01-chapitre-6-concepts-fondamentaux-du-risque.md)
+    - [Chapitre 7 — Méthodologies d'analyse de risques](02-partie-ii-gestion-des-risques/02-chapitre-7-methodologies-d-analyse-de-risques.md)
+    - [Chapitre 8 — Analyse de risques en pratique](02-partie-ii-gestion-des-risques/03-chapitre-8-analyse-de-risques-en-pratique.md)
+    - [Chapitre 9 — Indicateurs, tableaux de bord et amélioration continue](02-partie-ii-gestion-des-risques/04-chapitre-9-indicateurs-tableaux-de-bord-et-amelior.md)
+- [Partie III — Conformité réglementaire](03-partie-iii-conformite-reglementaire/index.md)
+    - [Chapitre 10 — RGPD : obligations et articulation sécurité](03-partie-iii-conformite-reglementaire/01-chapitre-10-rgpd-obligations-et-articulation-secur.md)
+    - [Chapitre 11 — NIS 2 : la directive qui change tout](03-partie-iii-conformite-reglementaire/02-chapitre-11-nis-2-la-directive-qui-change-tout.md)
+    - [Chapitre 12 — DORA et réglementations sectorielles](03-partie-iii-conformite-reglementaire/03-chapitre-12-dora-et-reglementations-sectorielles.md)
+    - [Chapitre 13 — Audits et certification ISO 27001](03-partie-iii-conformite-reglementaire/04-chapitre-13-audits-et-certification-iso-27001.md)
+    - [Chapitre 14 — Déclaration d'applicabilité et gestion des exceptions](03-partie-iii-conformite-reglementaire/05-chapitre-14-declaration-d-applicabilite-et-gestion.md)
+    - [Chapitre 15 — Homologation de sécurité](03-partie-iii-conformite-reglementaire/06-chapitre-15-homologation-de-securite.md)
 - [Partie IV — Sécurité opérationnelle vue GRC](04-partie-iv-securite-operationnelle-vue-grc/index.md)
     - [Chapitre 16 — Gestion des identités et des accès vue GRC](04-partie-iv-securite-operationnelle-vue-grc/01-chapitre-16-gestion-des-identites-et-des-acces-vue.md)
     - [Chapitre 17 — Sensibilisation](04-partie-iv-securite-operationnelle-vue-grc/02-chapitre-17-sensibilisation.md)
@@ -37,7 +52,20 @@ revue: '2026-12-22'
     - [Chapitre 19 — Référentiels vulnérabilités utiles à la gouvernance : CVE, CWE, CVSS, EPSS, KEV](04-partie-iv-securite-operationnelle-vue-grc/04-chapitre-19-referentiels-vulnerabilites-utiles-a-l.md)
     - [Chapitre 20 — Politique de gestion des vulnérabilités](04-partie-iv-securite-operationnelle-vue-grc/05-chapitre-20-politique-de-gestion-des-vulnerabilite.md)
     - [Chapitre 21 — Sécurité contractuelle et juridique](04-partie-iv-securite-operationnelle-vue-grc/06-chapitre-21-securite-contractuelle-et-juridique.md)
-- [Partie V — Résilience et continuité](05-partie-v-resilience-et-continuite.md)
-- [Partie VI — Gestion des tiers et cloud](06-partie-vi-gestion-des-tiers-et-cloud.md)
-- [Partie VII — Maturité, programme et cas de synthèse](07-partie-vii-maturite-programme-et-cas-de-synthese.md)
+- [Partie V — Résilience et continuité](05-partie-v-resilience-et-continuite/index.md)
+    - [Chapitre 22 — Gestion des incidents de sécurité vue GRC](05-partie-v-resilience-et-continuite/01-chapitre-22-gestion-des-incidents-de-securite-vue.md)
+    - [Chapitre 23 — Continuité (PCA) et reprise (PRA)](05-partie-v-resilience-et-continuite/02-chapitre-23-continuite-pca-et-reprise-pra.md)
+    - [Chapitre 24 — Gestion de crise cyber](05-partie-v-resilience-et-continuite/03-chapitre-24-gestion-de-crise-cyber.md)
+    - [Chapitre 25 — Assurance cyber et transfert de risque](05-partie-v-resilience-et-continuite/04-chapitre-25-assurance-cyber-et-transfert-de-risque.md)
+- [Partie VI — Gestion des tiers et cloud](06-partie-vi-gestion-des-tiers-et-cloud/index.md)
+    - [Chapitre 26 — Gouvernance des tiers](06-partie-vi-gestion-des-tiers-et-cloud/01-chapitre-26-gouvernance-des-tiers.md)
+    - [Chapitre 27 — Cloud, souveraineté et conformité](06-partie-vi-gestion-des-tiers-et-cloud/02-chapitre-27-cloud-souverainete-et-conformite.md)
+- [Partie VII — Maturité, programme et cas de synthèse](07-partie-vii-maturite-programme-et-cas-de-synthese/index.md)
+    - [Chapitre 28 — Construire un programme de sécurité](07-partie-vii-maturite-programme-et-cas-de-synthese/01-chapitre-28-construire-un-programme-de-securite.md)
+    - [Chapitre 29 — Modèles de maturité et amélioration continue](07-partie-vii-maturite-programme-et-cas-de-synthese/02-chapitre-29-modeles-de-maturite-et-amelioration-co.md)
+    - [Chapitre 30 — GRC et cybersécurité opérationnelle : la convergence](07-partie-vii-maturite-programme-et-cas-de-synthese/03-chapitre-30-grc-et-cybersecurite-operationnelle-la.md)
+    - [Chapitre 31 — Cas complet : construction d'un programme de sécurité de 0 (synthèse COMPLIANCE)](07-partie-vii-maturite-programme-et-cas-de-synthese/04-chapitre-31-cas-complet-construction-d-un-programm.md)
+    - [Chapitre 32 — Cas complet : gestion de crise ransomware dans une ETI](07-partie-vii-maturite-programme-et-cas-de-synthese/05-chapitre-32-cas-complet-gestion-de-crise-ransomwar.md)
+    - [Chapitre 33 — Cas complet : mise en conformité NIS 2 pour un opérateur](07-partie-vii-maturite-programme-et-cas-de-synthese/06-chapitre-33-cas-complet-mise-en-conformite-nis-2-p.md)
+    - [Chapitre 34 — Cas complet : homologuer un téléservice d'une administration](07-partie-vii-maturite-programme-et-cas-de-synthese/07-chapitre-34-cas-complet-homologuer-un-teleservice.md)
 - [Annexes](08-annexes.md)

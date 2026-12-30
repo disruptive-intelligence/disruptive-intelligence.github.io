@@ -9,240 +9,95 @@ up:
   - index.md
 ---
 
-_Avant de définir une politique de gestion des vulnérabilités, il faut parler le même langage. Ce chapitre pose les référentiels que la gouvernance utilise pour qualifier, prioriser, tracer et justifier les décisions. L’objectif n’est pas d’entrer dans la technique d’exploitation, mais de comprendre ce que chaque indicateur apporte — et ce qu’il n’apporte pas — dans une logique de pilotage, de conformité et d’auditabilité._
+*Avant de définir une politique de gestion des vulnérabilités, il faut parler le même langage. Ce chapitre présente les référentiels que la gouvernance utilise pour qualifier, prioriser, tracer et justifier ses décisions. L'objectif n'est pas d'entrer dans la technique d'exploitation, mais de comprendre ce que chaque indicateur apporte, et ce qu'il n'apporte pas.*
 
 ---
 
 ## 19.1 Pourquoi la gouvernance a besoin de ces référentiels
 
-### Idée directrice
+En GRC, la difficulté n'est pas de connaître des sigles. Elle est de disposer d'un vocabulaire commun entre des personnes qui regardent la même vulnérabilité avec des préoccupations différentes. Le RSSI veut savoir si l'entreprise est en danger, le responsable des vulnérabilités par quoi commencer, le SOC s'il faut chercher des traces d'exploitation, l'équipe d'exploitation quand interrompre le service, l'auditeur si la règle a été suivie, la direction si elle doit s'inquiéter.
 
-En GRC, le problème n’est pas seulement de “connaître les sigles”, mais de **disposer d’un vocabulaire commun** entre :
+Les tableaux de bord, les rapports d'audit, les tickets, les bulletins de veille et les scanners utilisent tous ces référentiels. Sans cadre partagé, les arbitrages deviennent incohérents. Un score CVSS élevé passe pour une urgence absolue, hors de tout contexte. Une CVE dont l'exploitation est avérée attend dans la même file que les autres. L'EPSS est pris pour une preuve d'exploitation. Et la direction reçoit des chiffres sans savoir quoi décider.
 
-- RSSI,
-- vulnerability manager,
-- SOC,
-- équipes infra / patching,
-- auditeurs,
-- direction.
+La GRC n'utilise donc pas ces référentiels pour faire de la technique. Elle les utilise pour transformer des données techniques en décisions traçables et défendables.
 
-### Points clés
+## 19.2 CVE — l'identifiant de référence
 
-- Les dashboards, rapports d’audit, tickets de remédiation, bulletins CTI et scans de vulnérabilités utilisent tous ces référentiels.
-- Sans cadre commun, les arbitrages deviennent incohérents :
-    - un CVSS élevé est pris comme une urgence absolue sans contexte ;
-    - une CVE en KEV n’est pas traitée plus vite qu’une autre ;
-    - EPSS est mal compris comme une preuve d’exploitation ;
-    - la direction reçoit des chiffres sans lecture décisionnelle.
-- La gouvernance a besoin de ces référentiels pour transformer des données techniques en **décisions traçables et défendables**.
+Une **CVE** (*Common Vulnerabilities and Exposures*) est l'identifiant unique d'une vulnérabilité connue, sous la forme `CVE-2026-12345`. Elle ne dit rien de la gravité. Son mérite est de permettre à tous de parler de la même chose : le bulletin de l'éditeur, le scanner, la note de veille, le ticket, l'exception, le rapport d'audit et, si les choses tournent mal, le dossier d'incident portent le même numéro.
 
-### Message clé
+Pour la gouvernance, la conséquence est pratique. La CVE figure dans tous les écrits qui engagent une décision : rapports, comptes rendus de comité, dérogations, preuves. Un an plus tard, on peut alors reconstituer ce que l'on savait, quand, et ce que l'on a décidé.
 
-**La GRC n’utilise pas ces référentiels pour faire de la technique ; elle les utilise pour encadrer la décision.**
+Une limite est à garder en tête : toutes les faiblesses n'ont pas de CVE. Une mauvaise configuration, un compte par défaut ou un défaut dans une application développée en interne n'en auront jamais. Une politique qui ne parle que des CVE laisse passer une grande partie des portes d'entrée.
 
----
+## 19.3 CWE — la faiblesse sous-jacente et l'intérêt pour l'amélioration structurelle
 
-## 19.2 CVE — l’identifiant de référence
+Une **CWE** (*Common Weakness Enumeration*) décrit une catégorie de faiblesse : contrôle d'accès insuffisant, injection, mauvaise validation d'une entrée, erreur de gestion de la mémoire, désérialisation dangereuse. La CVE désigne un cas précis, la CWE désigne la famille à laquelle il appartient.
 
-### Points clés
+Cette information intéresse peu celui qui applique un correctif ce soir. Elle intéresse beaucoup celui qui prépare le budget de l'année prochaine. Si trois audits successifs relèvent des défauts de contrôle d'accès dans des applications différentes, le problème n'est plus dans les applications : il est dans la façon de développer. Corriger chaque cas coûte cher et ne s'arrête jamais. Former les développeurs, fournir un composant commun ou ajouter un contrôle automatique traite la cause.
 
-- Une **CVE** est un identifiant unique associé à une vulnérabilité connue.
-- Elle permet de relier :
-    - bulletin éditeur,
-    - scanner de vulnérabilités,
-    - CTI,
-    - ticket de remédiation,
-    - exception,
-    - audit,
-    - incident éventuel.
+La CWE alimente donc les plans d'action structurels, les exigences adressées aux fournisseurs, la politique de développement sécurisé et la conception des systèmes. La CVE aide à traiter un cas ; la CWE aide à corriger une cause récurrente.
 
-### Angle GRC
+## 19.4 CVSS — mesurer la sévérité technique d'une vulnérabilité
 
-- La CVE sert de **référence commune** dans les processus.
-- C’est l’identifiant à conserver dans :
-    - les rapports de vulnérabilités,
-    - les décisions de traitement,
-    - les exceptions,
-    - les preuves d’audit,
-    - les comptes rendus de comité.
+Le **CVSS** (*Common Vulnerability Scoring System*) est la note de sévérité la plus répandue, de 0 à 10. Elle résume la facilité d'exploitation, les conditions nécessaires et l'impact possible sur la confidentialité, l'intégrité et la disponibilité. Une vulnérabilité exploitable à distance, sans compte et sans intervention de l'utilisateur obtient une note élevée ; une autre qui demande un accès physique et des droits d'administration obtient une note faible.
 
-### Message clé
+Ce score est un bon **point de départ**. Il permet de comparer, de faire un premier tri et de fixer un seuil à partir duquel on examine le contexte. Il ne suffit jamais seul, et la politique doit empêcher deux lectures naïves : « 9,8, donc urgence absolue » et « 5,5, donc secondaire ». Le premier cas peut concerner un serveur éteint. Le second peut être le maillon qui, combiné à un autre, ouvre tout le domaine.
 
-**La CVE permet de parler exactement du même sujet dans toute la chaîne de gouvernance.**
+La version de CVSS se note toujours à côté du score. Un 8,1 en version 3.1 et un 8,1 en version 4.0 ne se calculent pas de la même manière.
 
----
+## 19.5 EPSS — introduire la probabilité d'exploitation dans la décision
 
-## 19.3 CWE — la faiblesse sous-jacente et l’intérêt pour l’amélioration structurelle
+L'**EPSS** (*Exploit Prediction Scoring System*) estime la probabilité qu'une vulnérabilité soit exploitée dans les trente jours à venir. Il est recalculé chaque jour à partir de signaux observés[^c19-epss]. Il ne mesure pas la gravité, mais la pression. Deux vulnérabilités notées 8,8 peuvent présenter l'une une probabilité de 0,1 %, l'autre de 70 %, et cette différence change l'ordre des travaux.
 
-### Points clés
+Il est utile pour arbitrer entre plusieurs corrections concurrentes, pour justifier une accélération devant un comité et pour alléger la file d'attente. Trois précautions s'imposent. Ce n'est pas une preuve d'exploitation, mais une prévision statistique. Une valeur basse un jour peut monter le lendemain, et l'on ne prend donc pas une décision définitive sur elle. Enfin, il porte sur le monde entier et ignore tout de l'organisation : une attaque ciblée contre un logiciel peu répandu n'y apparaît pas.
 
-- Une **CWE** décrit une catégorie de faiblesse :
-    - contrôle d’accès insuffisant,
-    - injection,
-    - mauvaise validation d’entrée,
-    - erreurs mémoire,
-    - désérialisation, etc.
-- Différence avec CVE :
-    - **CVE** = vulnérabilité précise ;
-    - **CWE** = famille de faiblesse.
+## 19.6 KEV — quand la menace n'est plus théorique
 
-### Angle GRC
+Le catalogue **KEV** (*Known Exploited Vulnerabilities*) de la CISA recense les vulnérabilités dont l'exploitation est avérée[^c19-kev]. On ne parle plus de potentiel, mais de fait constaté.
 
-- Très utile pour détecter des tendances :
-    - plusieurs CVE sur une même famille de produits peuvent pointer vers la même faiblesse ;
-    - plusieurs audits peuvent révéler un défaut systémique de développement, de configuration ou d’architecture.
-- Intérêt pour :
-    - plans d’action structurels,
-    - secure by design,
-    - exigences fournisseurs,
-    - politique de développement sécurisé,
-    - priorisation des efforts de remédiation à moyen terme.
+La présence d'une CVE dans ce catalogue change la posture de gouvernance. Le délai se raccourcit, les actifs exposés sont recherchés immédiatement, le suivi devient quotidien et le RSSI prévient la direction si un service critique est touché. Elle ajoute aussi une question que l'on oublie facilement : si la vulnérabilité était exploitée avant que nous ne la corrigions, avons-nous vérifié que nous n'étions pas déjà compromis ? Corriger ferme la porte, mais ne fait pas sortir celui qui est entré.
 
-### Message clé
-
-**La CVE aide à traiter un cas ; la CWE aide à corriger une cause récurrente.**
-
----
-
-## 19.4 CVSS — mesurer la sévérité technique d’une vulnérabilité
-
-### Points clés
-
-- Le **CVSS** est le référentiel de sévérité le plus utilisé pour exprimer la criticité technique d’une vulnérabilité.
-- Expliquer simplement ce qu’il cherche à mesurer :
-    - facilité d’exploitation,
-    - conditions d’exploitation,
-    - impact potentiel sur confidentialité, intégrité, disponibilité.
-- Préciser qu’un score CVSS :
-    - aide à comparer,
-    - aide à prioriser,
-    - mais ne suffit jamais seul.
-
-### Angle GRC
-
-- Le score CVSS est un **point de départ**, utile pour :
-    - les dashboards,
-    - la priorisation initiale,
-    - la communication entre équipes,
-    - la définition de seuils de rescoring.
-- Mais la gouvernance doit explicitement empêcher une lecture naïve du type :
-    - “9.8 = toujours urgence absolue”,
-    - “5.5 = toujours secondaire”.
-
-### Message clé
-
-**CVSS donne une sévérité technique de référence ; la gouvernance décide ensuite comment l’utiliser.**
-
----
-
-## 19.5 EPSS — introduire la probabilité d’exploitation dans la décision
-
-### Points clés
-
-- **EPSS** estime la probabilité qu’une vulnérabilité soit exploitée dans un horizon proche.
-- Il ne mesure pas la sévérité technique, mais la **pression d’exploitation probable**.
-- Deux CVE proches en CVSS peuvent avoir des profils EPSS très différents.
-
-### Angle GRC
-
-- EPSS est utile pour :
-    - enrichir les règles de priorisation,
-    - arbitrer entre plusieurs remédiations concurrentes,
-    - alimenter les comités de sécurité,
-    - justifier une accélération de traitement.
-- Important de préciser :
-    - EPSS n’est pas une preuve d’exploitation ;
-    - c’est un **facteur de priorisation** parmi d’autres.
-
-### Message clé
-
-**CVSS dit “c’est grave techniquement”, EPSS aide à dire “ça risque d’être exploité bientôt”.**
-
----
-
-## 19.6 KEV — quand la menace n’est plus théorique
-
-### Points clés
-
-- Le **KEV** recense les vulnérabilités connues comme exploitées dans le monde réel.
-- Là, on ne parle plus de potentiel, mais d’**exploitation observée**.
-
-### Angle GRC
-
-- La présence en KEV change la posture de gouvernance :
-    - raccourcissement des SLA,
-    - priorisation au comité,
-    - demande de suivi renforcé,
-    - revue immédiate des actifs exposés,
-    - potentiellement note d’alerte RSSI / DSI / COMEX selon le contexte.
-- C’est un marqueur fort de **proportionnalité** et de **diligence** dans un contexte audit/conformité.
-
-### Message clé
-
-**KEV transforme une vulnérabilité théorique en sujet de gouvernance prioritaire.**
-
----
+Pour un auditeur, le KEV est un marqueur de diligence. Une vulnérabilité listée depuis six mois et toujours ouverte sur un serveur exposé est difficile à défendre. L'absence du catalogue, en revanche, ne prouve rien : il est établi aux États-Unis, à partir de ce qui y est observé. Les alertes du CERT-FR et des éditeurs le complètent.
 
 ## 19.7 Bien distinguer les rôles de chaque référentiel
 
-### Tableau de synthèse
-
-|Référentiel|Ce qu’il dit|Ce qu’il ne dit pas|
+| Référentiel | Ce qu'il dit | Ce qu'il ne dit pas |
 |---|---|---|
-|**CVE**|De quelle vulnérabilité parle-t-on|Si elle est grave ou exploitée|
-|**CWE**|Quelle faiblesse est en cause|Si un système précis est compromis|
-|**CVSS**|Quelle est la sévérité technique|Quelle priorité absolue retenir chez nous|
-|**EPSS**|Quelle est la probabilité d’exploitation|Si la vulnérabilité est déjà exploitée chez nous|
-|**KEV**|Qu’elle est exploitée dans le réel|Quel est le niveau de risque précis dans notre SI|
+| **CVE** | De quelle vulnérabilité on parle | Si elle est grave ou exploitée |
+| **CWE** | Quelle famille de faiblesse est en cause | Si un système précis est touché |
+| **CVSS** | Quelle est la sévérité technique | Quelle priorité retenir chez nous |
+| **EPSS** | Quelle est la probabilité d'exploitation prochaine | Si la vulnérabilité est exploitée chez nous |
+| **KEV** | Qu'elle est exploitée dans le monde réel | Quel est le risque précis pour notre système |
 
-### Message clé
-
-**Aucun de ces référentiels, pris seul, ne suffit à décider. Leur valeur est dans leur combinaison.**
-
----
+Aucun de ces référentiels ne suffit à décider. Leur valeur vient de leur combinaison, à laquelle s'ajoute ce que l'organisation est seule à savoir : l'actif est-il exposé, est-il critique, est-il protégé par autre chose ?
 
 ## 19.8 Ce que la gouvernance doit en faire concrètement
 
-### Points clés
+La gouvernance met par écrit ce qui, sans elle, resterait une habitude propre à chacun :
 
-La gouvernance doit définir :
+- les référentiels retenus officiellement et leur version ;
+- les sources qui font foi, et celle qui l'emporte quand deux d'entre elles se contredisent ;
+- qui les consulte, à quel rythme, et qui reçoit l'alerte ;
+- la façon dont ils influencent la priorité, les délais et les exceptions ;
+- ce qui est conservé comme preuve.
 
-- quels référentiels sont retenus officiellement ;
-- quelles sources sont considérées comme de référence ;
-- qui lit quoi et à quel moment ;
-- comment les scores et signaux alimentent :
-    - la priorisation,
-    - les SLA,
-    - les exceptions,
-    - la traçabilité,
-    - les revues de risque,
-    - les audits.
+Le deuxième point est devenu concret depuis avril 2026. Face au volume, la base américaine NVD n'enrichit plus en priorité que certaines catégories de vulnérabilités. Une CVE peut donc y figurer longtemps sans score. Une politique qui dit « on traite à partir du score du NVD » laisse ces cas sans traitement ; il faut prévoir une source de remplacement, comme le score de l'éditeur, et une règle pour l'absence de score. Le chapitre 20 traite de ces règles de décision.
 
-### Vers le chapitre suivant
+## 19.9 Fil rouge — COMPLIANCE : lecture gouvernance d'une vulnérabilité
 
-Le **chapitre 20 — Politique de gestion des vulnérabilités : du score brut au score contextualisé** traite ensuite :
-
-- le problème du score Base brut ;
-- CVSS v4 et ses groupes Base / Threat / Environmental / Supplemental ;
-- les rôles de requalification ;
-- les SLA par score contextualisé ;
-- la documentation et l’articulation avec ISO 27001, EBIOS RM et NIS2.
-
-### Message clé
-
-**Ce chapitre pose le vocabulaire ; le suivant posera les règles de décision.**
-
----
-
-## 19.9 Fil rouge — COMPLIANCE : lecture gouvernance d’une vulnérabilité
-
-> **📊 COMPLIANCE — Épisode X**  
-> Marine reçoit un rapport de scan mentionnant plusieurs CVE “critiques” sur des serveurs exposés et internes. Avant de demander une remédiation générale en urgence, elle fait clarifier les éléments de lecture : quelles CVE sont réellement concernées, quelles faiblesses reviennent de manière récurrente, quelles vulnérabilités sont déjà connues comme exploitées, et lesquelles présentent une forte probabilité d’exploitation. Ce premier cadrage ne décide pas encore du SLA, mais il permet d’éviter deux erreurs classiques : traiter toutes les vulnérabilités comme équivalentes, ou s’appuyer sur le seul score brut sans tenir compte du contexte de menace.
+> **📊 COMPLIANCE — Épisode 5**
+>
+> Marine reçoit un rapport de scan qui annonce 412 vulnérabilités, dont 57 « critiques », sur des serveurs exposés et internes. Le prestataire recommande de tout corriger sous 48 heures. L'équipe d'exploitation compte trois personnes.
+>
+> Avant de demander une mobilisation générale, elle fait clarifier la lecture. Parmi les 57, quatre figurent au catalogue KEV et deux concernent des serveurs accessibles depuis Internet. Dix-neuf portent sur la même bibliothèque, présente dans une image de serveur réutilisée partout : une seule correction, à la source, les fera disparaître. Onze concernent des machines que l'inventaire donne pour retirées depuis un an.
+>
+> Ce premier cadrage ne fixe pas encore de délai, mais il évite deux erreurs : traiter toutes les vulnérabilités comme équivalentes, ou s'en remettre au score brut. Il révèle aussi un troisième sujet, qui n'est pas une vulnérabilité : onze machines fantômes tournent sans propriétaire.
 
 ## 19.10 Transition vers le chapitre 20
 
-> Connaître les référentiels ne suffit cependant pas à piloter une gestion des vulnérabilités. La question décisive pour la gouvernance n’est pas seulement de savoir ce que signifie une CVE ou un score CVSS, mais de définir comment ces éléments seront utilisés dans l’organisation : qui peut requalifier, selon quelles règles, avec quels SLA, et avec quelle traçabilité. C’est l’objet du chapitre suivant.
+> Connaître les référentiels ne suffit pas à piloter une gestion des vulnérabilités. La question décisive pour la gouvernance n'est pas seulement de savoir ce que signifie une CVE ou un score CVSS, mais de définir comment ces éléments seront utilisés dans l'organisation : qui peut requalifier, selon quelles règles, avec quels délais et avec quelle traçabilité. C'est l'objet du chapitre suivant.
 
----
+[^c19-epss]: FIRST, [Exploit Prediction Scoring System](https://www.first.org/epss/).
+[^c19-kev]: CISA, [Known Exploited Vulnerabilities Catalog](https://www.cisa.gov/known-exploited-vulnerabilities-catalog).
 
 ---

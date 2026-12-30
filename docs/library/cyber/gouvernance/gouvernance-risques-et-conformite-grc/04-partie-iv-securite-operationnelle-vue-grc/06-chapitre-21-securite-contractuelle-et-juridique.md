@@ -9,12 +9,50 @@ up:
   - index.md
 ---
 
-*Ce chapitre traite de la dimension juridique et contractuelle de la sécurité — les clauses, les responsabilités, les NDA. La gouvernance des tiers (évaluation, scoring, surveillance) est au Ch.26 pour éviter la redondance.*
+*Ce chapitre traite de la dimension juridique et contractuelle de la sécurité : les clauses, les responsabilités, les accords de confidentialité. L'évaluation et la surveillance des tiers sont au Ch.26.*
 
-Les **clauses de sécurité dans les contrats** : le PAS (Plan d'Assurance Sécurité — mesures techniques et organisationnelles exigées du prestataire), le SLA sécurité (notification d'incident dans les X heures, patching des vulnérabilités critiques dans les Y jours, disponibilité, taux de disponibilité), la notification d'incident (obligation contractuelle du prestataire de notifier immédiatement tout incident affectant les données ou les services du client), la réversibilité (conditions de récupération des données en fin de contrat — format, délai, coût, destruction), le droit d'audit (droit du client d'auditer le prestataire ou d'accéder aux rapports d'audit — SOC 2, ISO 27001), et l'article 28 RGPD (contrat de sous-traitance obligatoire — objet, durée, nature des données, obligations du sous-traitant).
+## 21.1 Les clauses qui comptent
 
-La **responsabilité en cas d'incident** : responsabilité contractuelle (le prestataire n'a pas respecté le PAS → dommages et intérêts), responsabilité délictuelle (négligence → l'organisation n'a pas pris les mesures « appropriées » au sens RGPD art.32), obligation de moyens vs obligation de résultat (la sécurité est généralement une obligation de moyens — « nous avons pris les mesures raisonnables » — mais la conformité réglementaire est une obligation de résultat — « vous devez notifier dans les 72h »). La PSSI comme preuve de diligence (en cas de contentieux, une PSSI appliquée démontre que l'organisation a pris des mesures).
+Un contrat signé sans exigence de sécurité ne se rattrape pas : après la signature, chaque demande devient un avenant payant. Les clauses se négocient donc pendant la consultation, quand le fournisseur a encore envie de plaire.
 
-Les **NDA** (accords de confidentialité) : quand en signer (avant toute discussion impliquant des informations confidentielles — partenariat, prestation, recrutement), contenu (définition de l'information confidentielle, durée, exceptions, sanctions). La **protection de la PI dans les contrats** de développement (qui détient les résultats : en prestation → le client sauf stipulation contraire, en co-développement → à définir explicitement, en stage/thèse → cadre spécifique avec l'établissement d'enseignement).
+| Clause | Ce qu'elle doit préciser | Formulation à éviter |
+|---|---|---|
+| Plan d'assurance sécurité (PAS) | Les mesures techniques et organisationnelles, annexées et opposables | « Le prestataire respecte les règles de l'art » |
+| Notification d'incident | Un délai en heures, un canal, un contenu minimal, y compris en cas de simple suspicion | « Dans les meilleurs délais » |
+| Correctifs | Un délai par niveau de gravité, et ce qui se passe s'il est dépassé | « Mises à jour régulières » |
+| Droit d'audit | La fréquence, le préavis, la prise en charge, l'accès aux rapports existants | Audit « sous réserve d'accord » |
+| Sous-traitance en cascade | L'autorisation préalable, la liste tenue à jour, les mêmes obligations | Silence du contrat |
+| Accès au système du client | Comptes nominatifs, MFA, journalisation, coupure en fin de mission | « Accès selon les besoins » |
+| Localisation et droit applicable | Pays de stockage, de support et d'administration | « En Europe » sans autre précision |
+| Réversibilité | Format, délai, coût, assistance, destruction attestée | « Restitution des données » |
+| Article 28 du RGPD | Objet, durée, nature des données, instructions, assistance, sort des données | Renvoi à une politique en ligne modifiable |
+
+Le délai de notification se calcule à partir de ses propres obligations. Si l'organisation doit prévenir l'ANSSI en 24 heures, un prestataire qui l'informe en 72 heures la met en faute. Un contrat raisonnable demande une première alerte sous 12 ou 24 heures, même incomplète.
+
+Le **plan d'assurance sécurité** mérite un soin particulier. Il répond, point par point, aux exigences du client et devient une annexe du contrat. Un bon PAS dit qui fait quoi, nomme un correspondant, décrit les comptes d'accès et prévoit une réunion de suivi. Un PAS qui recopie une plaquette commerciale ne protège personne.
+
+## 21.2 La responsabilité en cas d'incident
+
+La **responsabilité contractuelle** joue entre les parties : si le prestataire n'a pas respecté le PAS et que ce manquement a causé un dommage, il peut devoir des dommages et intérêts, dans la limite des plafonds prévus. On lit donc ces plafonds avant de signer. Un plafond égal à trois mois d'abonnement ne couvrira jamais une fuite massive ; on peut négocier un plafond plus élevé pour les atteintes aux données.
+
+La **responsabilité délictuelle** joue à l'égard des tiers qui n'ont pas de contrat avec l'organisation, sur le terrain de la faute ou de la négligence. S'y ajoutent la **responsabilité administrative**, avec les sanctions de la CNIL et des autorités, et parfois la **responsabilité pénale**.
+
+Une distinction aide à comprendre ce que l'on risque. En matière de sécurité, l'obligation est en général **de moyens** : personne ne peut promettre qu'il n'y aura pas d'attaque, mais il faut pouvoir montrer que l'on a pris les mesures appropriées. D'autres obligations sont **de résultat** : notifier dans les 72 heures, tenir un registre, disposer d'un contrat de sous-traitance. Les secondes ne laissent aucune place à l'appréciation, et leur manquement se constate en un coup d'œil.
+
+La PSSI, les comptes rendus de comité, les plans d'action et les audits deviennent alors des preuves de diligence. Un juge ou une autorité cherche à savoir ce que l'organisation savait, ce qu'elle a décidé et ce qu'elle a fait. Une PSSI non appliquée se retourne contre son auteur : elle prouve qu'il connaissait la règle. En matière de préjudice, la personne qui se plaint d'un manquement au RGPD doit, elle, démontrer le dommage subi : la Cour de cassation l'a rappelé dans un arrêt du 24 juin 2026 (chambre sociale, n° 24-22.792).
+
+## 21.3 Les accords de confidentialité
+
+Un accord de confidentialité (NDA) se signe **avant** toute discussion qui conduit à révéler des informations sensibles : partenariat, appel d'offres, audit, rachat. Il définit les informations concernées, la durée, les exceptions (ce qui est déjà public ou connu), les personnes autorisées, le sort des documents à la fin et les conséquences d'une violation.
+
+Deux faiblesses reviennent souvent. La définition est si large (« toute information échangée ») qu'elle devient difficile à faire respecter. Ou bien l'accord existe, mais les documents transmis ne portent aucune mention, et l'on ne sait plus lesquels étaient couverts. Marquer un document prend trois secondes et change la suite. Cette discipline rejoint le secret des affaires, qui n'est protégé par la loi que si son détenteur a pris des « mesures de protection raisonnables » (cours Intelligence économique).
+
+## 21.4 La propriété intellectuelle dans les contrats de développement
+
+Beaucoup de clients croient posséder le logiciel qu'ils ont payé. En droit français, c'est faux par défaut. L'auteur, donc en général le prestataire, garde ses droits tant qu'une **cession écrite** ne les transfère pas, en précisant les droits cédés, leur étendue, le territoire, la durée et la destination. Payer une prestation ne vaut pas cession.
+
+Il existe une exception importante : les logiciels créés par des salariés dans l'exercice de leurs fonctions appartiennent à l'employeur, sauf accord contraire. Les stagiaires n'étaient pas couverts par cette règle ; depuis la fin de 2021, elle s'étend sous conditions aux personnes accueillies par une structure de recherche. Dans le doute, on signe une cession.
+
+Pour la sécurité, le contrat prévoit aussi l'accès au code source ou son dépôt chez un tiers de confiance, la liste des composants réutilisés avec leurs licences, la correction des vulnérabilités après la livraison et sa durée. Un logiciel dont personne ne peut corriger les défauts est une dette, même quand il fonctionne.
 
 ---

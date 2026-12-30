@@ -7,7 +7,7 @@ up:
   - ../index.md
 ---
 
-Elle couvre les dimensions de la sécurité opérationnelle qui relèvent du pilotage, de la gouvernance et de l'arbitrage, pas de l'opérationnel technique.*
+*Elle couvre les dimensions de la sécurité opérationnelle qui relèvent du pilotage, de la gouvernance et de l'arbitrage, pas de l'exécution technique.*
 
 ---
 
