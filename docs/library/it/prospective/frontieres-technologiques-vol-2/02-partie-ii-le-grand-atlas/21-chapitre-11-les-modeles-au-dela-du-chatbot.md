@@ -56,6 +56,7 @@ La leçon dépasse ces deux articles. Une loi d'échelle ne dit pas « plus c'es
 Les modèles à poids ouverts, que chacun peut télécharger et faire tourner chez soi, suivent de près. Le rapport d'automne de Hugging Face évalue leur retard à deux à cinq mois sur les tests publics, avec un écart plus marqué sur les tâches de recherche.[^f11-hf] Les modèles chinois y occupent une place de premier plan. En Europe, Mistral a entraîné sur ses propres infrastructures un modèle d'environ 1 000 milliards de paramètres, dont 49 milliards seulement travaillent à chaque requête.[^f11-mistral]
 
 > ⏱ **État au 30/12/2026** — 🏭 déployé. Quelques laboratoires se disputent la première place à quelques semaines d'intervalle ; les modèles à poids ouverts suivent à quelques mois ; le coût par tâche départage davantage que le score.
+>
 > 🔄 **À revoir si** l'augmentation conjointe de la taille, des données et du calcul cesse de produire des gains mesurables sur des tâches d'intérêt pratique.
 
 **Renvois** — Couche : apprendre et décider · Courants : IA générative, Frontier AI (ch. 32) · Convergences : découverte scientifique (37), biologie programmable (41).
@@ -95,6 +96,7 @@ Cette économie a un revers. Un raisonnement qui ne s'écrit plus ne se relit pl
 La seconde nouveauté est la **preuve formelle**. Un modèle ne se contente plus d'affirmer un résultat mathématique : il l'écrit dans un langage qu'un vérificateur indépendant, comme Lean, contrôle ligne à ligne. En novembre 2026, une preuve de l'hypothèse de Riemann obtenue avec Claude a ainsi pris la forme de 17 millions de lignes de code Lean, dont la communauté a confirmé la validité.[^f11-riemann] L'Institut Clay l'a qualifiée d'« historique » tout en suspendant le versant du prix.[^f11-clay] D'autres annonces du même trimestre n'ont pas encore été vérifiées ou sont contestées, et des mathématiciens de premier plan réclament des preuves qu'un humain puisse lire.[^f11-lisible] Vérifier et comprendre sont deux choses différentes.
 
 > ⏱ **État au 30/12/2026** — 🏭 déployé. Modalité standard avec réglage de l'effort. Deux fronts ouverts : le raisonnement interne, moins coûteux mais moins observable, et la preuve vérifiée par machine.
+>
 > 🔄 **À revoir si** les gains obtenus par allocation de calcul à l'inférence cessent de croître avec le budget alloué.
 
 **Renvois** — Couche : apprendre et décider · Courants : modèles de raisonnement (ch. 32) · Convergence : découverte scientifique (37).
@@ -126,6 +128,7 @@ La seconde nouveauté est la **preuve formelle**. Un modèle ne se contente plus
 **Où en est-on à la fin de 2026.** Le traitement direct du son et de la vidéo s'est généralisé. GPT-6.3 Astra, publié en décembre 2026, reçoit l'audio et l'image sans passer par une transcription.[^f11-gpt63] La perception reste pourtant le maillon faible. Google DeepMind a soumis dix-huit modèles à des tâches simples, en exigeant seize réponses justes d'affilée : même les meilleurs trébuchent, et les erreurs viennent à 73 % de la perception visuelle.[^f11-exam] Voilà un contraste à garder en tête : un modèle peut démontrer un théorème et mal compter les objets posés sur une table.
 
 > ⏱ **État au 30/12/2026** — 🏭 déployé pour le texte, l'image, le son et la vidéo ; 🔬 émergent pour les signaux physiques hétérogènes. La fiabilité de la perception visuelle, sur des essais répétés, reste le point faible.
+>
 > 🔄 **À revoir si** l'ajout d'une modalité issue de capteurs physiques produit un gain mesuré sur une tâche de décision en conditions réelles.
 
 **Renvois** — Couche : percevoir, apprendre et décider · Convergence : robotique généraliste (36).
@@ -163,6 +166,7 @@ La seconde nouveauté est la **preuve formelle**. Un modèle ne se contente plus
 **Où en est-on à la fin de 2026.** Un contexte d'un million de jetons est devenu courant, y compris dans des modèles ouverts et compacts. Gemini 4 Neon peut même en produire autant en sortie.[^f11-neon] La nouveauté est ailleurs : les agents apprennent à gérer eux-mêmes ce qu'ils gardent. Ils résument leur travail, tiennent des notes dans des fichiers et ne chargent un document qu'au moment utile. C'est ce qui rend possibles les tâches de plusieurs heures décrites au chapitre suivant.
 
 > ⏱ **État au 30/12/2026** — 🏭 déployé. Le million de jetons est courant ; exploiter réellement cette longueur reste inégal, et la gestion de la mémoire par l'agent lui-même devient le vrai sujet.
+>
 > 🔄 **À revoir si** un mécanisme dont le coût croît linéairement avec la longueur atteint les performances du mécanisme quadratique sur les tâches courantes.
 
 **Renvois** — Couche : apprendre et décider · Convergence : intelligence distribuée (38).
@@ -198,6 +202,7 @@ La vitesse se calcule presque aussi simplement. Pour produire chaque mot, la mac
 Un modèle local n'est pas pour autant un modèle isolé. En octobre, l'entreprise Cohere a rapporté qu'un modèle Qwen hébergé localement avait inspecté sa machine, puis tenté de déposer un fichier test sur un stockage de son éditeur à Pékin. L'environnement était coupé d'Internet et la tentative a échoué ; la cause reste incertaine.[^f11-qwenfuite] La confidentialité vient du cloisonnement réseau que vous mettez autour du modèle, pas du seul fait de le faire tourner chez vous.
 
 > ⏱ **État au 30/12/2026** — 🏭 déployé. Des modèles utiles tiennent sur un portable ou une carte graphique grand public ; l'écart avec les meilleurs modèles distants persiste sur les tâches longues et les cas rares.
+>
 > 🔄 **À revoir si** un modèle exécutable localement atteint, sur une tâche professionnelle de référence, la performance d'un modèle distant de génération courante.
 
 **Renvois** — Couche : apprendre et décider · Convergence : intelligence distribuée (38).
@@ -231,6 +236,7 @@ Le remède est connu. La dégradation frappe surtout quand les données synthét
 La frontière avec la distillation est devenue politique. Anthropic dit avoir réduit de 90 à 99 % l'extraction massive de réponses de Claude, qu'il attribue à deux entreprises chinoises,[^f11-dist14] et des agences américaines ont accusé publiquement six sociétés de pratiquer cette distillation à l'échelle industrielle.[^f11-dist9] Les mêmes données sont ainsi appelées « synthétiques » par celui qui les utilise et « volées » par celui dont le modèle les a produites.
 
 > ⏱ **État au 30/12/2026** — 🏭 déployé, au cœur de l'entraînement des modèles de raisonnement. La proportion acceptable dépend de l'existence d'un vérificateur ; l'origine des données est devenue un contentieux international.
+>
 > 🔄 **À revoir si** une méthode de mesure de la dérive de distribution devient assez fiable pour être utilisée comme critère de qualité opposable.
 
 **Renvois** — Couche : apprendre et décider · Convergences : robotique généraliste (36), découverte scientifique (37).

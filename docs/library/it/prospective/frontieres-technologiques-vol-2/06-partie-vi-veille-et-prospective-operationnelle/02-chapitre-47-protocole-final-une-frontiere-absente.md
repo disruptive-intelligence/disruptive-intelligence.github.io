@@ -86,6 +86,7 @@ Le résultat central de la Partie IV impose de chercher **deux grandeurs dont le
 **Déployé** pour le stockage de chaleur industriel classique, ancien et banal. **Pilote à premières installations commerciales** pour les dispositifs à haute température alimentés en électricité. **Démonstrateur ou prototype** pour les architectures les plus ambitieuses en température de restitution. **Aucun échelon atteint** pour la production en série et pour la démonstration de marge à l'échelle.
 
 > ⏱ **État au 24/08/2026** — 🏭 pour l'usage thermique classique, 🔬 pour l'usage haute température piloté par l'électricité. Verrou actif : économique et institutionnel.
+>
 > 🔄 **À revoir si** un exploitant industriel publie des données d'exploitation pluriannuelles sur une installation en service, incluant le nombre de cycles réalisés.
 
 **Remarquez ce que cette répartition évite.** Une note globale — « mature » ou « émergent » — aurait été fausse dans les deux sens. **La question « à quel échelon sommes-nous ? » n'a de réponse que par usage.**

@@ -42,6 +42,7 @@ S'y ajoutent l'encapsulation, la reproductibilité sur grande surface, et pour c
 **À ne pas confondre avec.** L'amélioration continue du silicium classique, qui progresse aussi et qui constitue la référence à battre.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Rendements de tandem en laboratoire nettement supérieurs au silicium seul ; premières lignes pilotes ; stabilité en conditions réelles non démontrée sur la durée exigée.
+>
 > 🔄 **À revoir si** un module tandem obtient une certification de durabilité équivalente à celle des modules silicium.
 
 **Renvois** — Couche : alimenter.
@@ -73,6 +74,7 @@ S'y ajoutent **l'autorisation** — les cadres ont été conçus pour des réact
 **À ne pas confondre avec.** La **fission avancée**, qui désigne des concepts de réacteurs différents et non une échelle. Les deux se recouvrent partiellement et ne sont pas synonymes.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Nombreux concepts, plusieurs en instruction réglementaire, premières constructions engagées. Aucune production en série. Intérêt renforcé par la demande électrique des installations de calcul.
+>
 > 🔄 **À revoir si** une autorisation générique transposable est délivrée dans une juridiction majeure, ou si un carnet de commandes dépasse le seuil justifiant une usine dédiée.
 
 **Renvois** — Couche : alimenter · Convergence : énergie et calcul (40) · Voir aussi : volume 1, chapitre 38.
@@ -94,6 +96,7 @@ S'y ajoutent le **cadre d'autorisation**, construit pour l'architecture dominant
 **Ce que cela implique.** Plusieurs de ces concepts ont été démontrés il y a des décennies puis abandonnés pour des raisons industrielles et non scientifiques. **Leur retour dépend donc de conditions économiques et institutionnelles, pas d'une percée** — configuration que le volume 1 nomme capacité en attente.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Plusieurs concepts en instruction, démonstrateurs en construction, aucune exploitation commerciale.
+>
 > 🔄 **À revoir si** un réacteur de conception avancée entre en exploitation commerciale et publie des données de disponibilité sur plusieurs années.
 
 **Renvois** — Couche : alimenter.
@@ -133,6 +136,7 @@ S'y ajoutent le **cadre d'autorisation**, construit pour l'architecture dominant
 **À ne pas confondre avec.** **La fission**, qui est industrialisée depuis des décennies. Les deux sont régulièrement confondues dans le discours public.
 
 > ⏱ **État au 23/08/2026** — 🔭 prospectif. Résultats scientifiques significatifs obtenus par plusieurs approches ; multiplication des acteurs privés ; aucun dispositif produisant de l'électricité nette. Les calendriers annoncés ont glissé à plusieurs reprises, y compris sur les programmes publics.
+>
 > 🔄 **À revoir si** une installation démontre un gain net à l'échelle de l'installation complète, en fonctionnement continu.
 
 **Renvois** — Couche : alimenter · Courant : Deep Tech (ch. 35) · Voir aussi : supraconductivité (ch. 19), matériaux (ch. 19).
@@ -160,6 +164,7 @@ S'y ajoutent le **cadre d'autorisation**, construit pour l'architecture dominant
 **Ce que cela implique.** Le verrou est **le coût de forage**, et il est susceptible de bénéficier d'un apprentissage industriel si les volumes augmentent — configuration favorable au sens du volume 1, à la différence des filières à ouvrages uniques.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Projets de démonstration en service, coût encore élevé, potentiel dépendant fortement du progrès sur le forage.
+>
 > 🔄 **À revoir si** le coût du mètre foré en roche dure baisse d'un facteur significatif.
 
 **Renvois** — Couche : alimenter.
@@ -203,6 +208,7 @@ Un facteur d'environ deux et demi sur l'électricité consommée. ⏱ *Ordres de
 **À ne pas confondre avec.** Les **carburants de synthèse**, qui ajoutent des étapes de conversion et donc dégradent encore le rendement, tout en gagnant en facilité de stockage et de transport.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé comme matière première industrielle, 🔬 émergent pour la production sans émissions à grande échelle, avec des projets annoncés régulièrement revus. Les usages en mobilité légère reculent au profit de l'électrification directe.
+>
 > 🔄 **À revoir si** le coût de production sans émissions atteint la parité avec l'hydrogène issu d'hydrocarbures dans une région industrielle majeure.
 
 **Renvois** — Couche : alimenter · Voir aussi : volume 1, chapitre 37.
@@ -222,6 +228,7 @@ Un facteur d'environ deux et demi sur l'électricité consommée. ⏱ *Ordres de
 **Ce que cela implique.** Ces carburants sont **une réponse à une contrainte de densité et d'infrastructure, pas une réponse énergétique efficace**. Leur pertinence se limite aux segments où l'électrification directe est exclue — ce qui est un domaine réel mais étroit, et où ils n'ont pas de concurrent.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Installations de démonstration, coûts très supérieurs aux carburants fossiles, obligations d'incorporation en construction dans certains secteurs.
+>
 > 🔄 **À revoir si** une obligation d'incorporation contraignante entre en vigueur dans l'aviation ou le maritime d'une zone économique majeure.
 
 **Renvois** — Couche : alimenter.

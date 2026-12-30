@@ -42,6 +42,7 @@ up:
 **À ne pas confondre avec.** **Le prototypage rapide**, qui fut son premier usage et reste le plus répandu — produire une pièce d'essai n'exige aucune qualification. **La fabrication distribuée**, qui est une doctrine d'organisation et non un procédé.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Production de série établie en aéronautique et en médical sur des pièces à forte valeur ; croissance continue de la taille des machines et du nombre de matériaux qualifiés.
+>
 > 🔄 **À revoir si** la cadence d'une machine de production atteint un ordre de grandeur au-dessus de la génération courante à qualité constante — ce qui déplacerait le volume de croisement.
 
 **Renvois** — Couche : fabriquer · Courant : Advanced Manufacturing (ch. 35) · Convergence : découverte scientifique (37).
@@ -65,6 +66,7 @@ up:
 **À ne pas confondre avec.** **L'automatisation** au sens classique, qui exécute une séquence sans ajuster. **La supervision**, qui observe sans agir.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé pour la collecte et l'analyse, 🔬 émergent pour l'action automatique sur procédé critique.
+>
 > 🔄 **À revoir si** l'ajustement automatique de paramètres devient pratique courante sur des procédés à forte valeur ajoutée.
 
 **Renvois** — Couche : fabriquer, décider · Courants : Industrie 4.0, smart factory (ch. 34).
@@ -90,6 +92,7 @@ Les moyens vont de la vision industrielle à la tomographie, qui permet d'inspec
 **À ne pas confondre avec.** **Le contrôle qualité** au sens du tri, qui écarte les pièces non conformes sans corriger la cause.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, en extension vers la mesure en ligne et l'inspection non destructive.
+>
 > 🔄 **À revoir si** l'inspection interne non destructive devient assez rapide pour être appliquée à cent pour cent d'une production de série.
 
 **Renvois** — Couche : fabriquer, percevoir.
@@ -125,6 +128,7 @@ S'y ajoutent le **coût d'instrumentation**, la **qualité des données** entran
 **À ne pas confondre avec.** **Une simulation**, qui n'est pas synchronisée sur un système réel. **Un modèle du monde** (ch. 13), qui est appris et vise la généralisation plutôt que la fidélité à un exemplaire.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé pour les trois premiers niveaux, 🔬 émergent pour le modèle de commande.
+>
 > 🔄 **À revoir si** une pratique de recalage périodique devient une exigence normalisée, ce qui rendrait la dérive traitable.
 
 **Renvois** — Couche : fabriquer, calculer · Courants : digital twin, industrial metaverse (ch. 34).
@@ -144,6 +148,7 @@ S'y ajoutent le **coût d'instrumentation**, la **qualité des données** entran
 **À ne pas confondre avec.** **La relocalisation**, qui déplace la production sans la fragmenter.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, sur des niches établies — pièces de rechange, dispositifs médicaux sur mesure.
+>
 > 🔄 **À revoir si** un secteur réglementé adopte une qualification de procédé transférable entre sites.
 
 **Renvois** — Couche : fabriquer.

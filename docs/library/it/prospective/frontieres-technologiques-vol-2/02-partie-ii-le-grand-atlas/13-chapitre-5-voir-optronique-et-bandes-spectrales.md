@@ -44,6 +44,7 @@ up:
 **Termes voisins.** *Electro-optics* et *EO/IR* dans l'usage anglophone — les trois termes sont interchangeables. *Imagerie* désigne le résultat, pas la filière.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Filière mature, en croissance tirée par l'observation, l'autonomie et la sécurité. La baisse de coût des détecteurs non refroidis a ouvert des usages civils de masse ; les segments à hautes performances restent contraints par l'optique et le refroidissement.
+>
 > 🔄 **À revoir si** un procédé de fabrication d'optiques de grande dimension à coût significativement réduit atteint la production série.
 
 **Renvois** — Couche : percevoir · Courant : optronique (ch. 35) · Convergences : autonomie mobile (39), robotique généraliste (36).
@@ -91,6 +92,7 @@ Il en découle deux manières de voir, radicalement différentes :
 **Termes voisins.** *Imagerie thermique* désigne l'usage des bandes d'émission. *Bolométrie* désigne une technologie de détection, pas une bande.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, avec des maturités inégales selon les bandes. LWIR non refroidi : diffusion large, y compris grand public. SWIR : coût encore élevé, applications industrielles en croissance. MWIR refroidi : réservé aux hautes performances.
+>
 > 🔄 **À revoir si** une technologie de détection SWIR compatible avec les procédés silicium standard atteint la production série — cela déplacerait le coût de cette bande d'un ordre de grandeur.
 
 **Renvois** — Couche : percevoir · Courant : optronique (ch. 35) · Convergences : autonomie mobile (39).
@@ -118,6 +120,7 @@ Un **détecteur thermique**, ou bolomètre, mesure l'échauffement d'une microst
 **À ne pas confondre avec.** La distinction **refroidi / non refroidi** n'est pas la distinction **MWIR / LWIR**, bien qu'elles se recoupent largement dans la pratique.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Le non refroidi domine en volume et continue de progresser en résolution ; le refroidi reste indispensable aux hautes performances.
+>
 > 🔄 **À revoir si** un détecteur non refroidi atteint une sensibilité et une cadence comparables à celles d'un détecteur refroidi de génération courante.
 
 **Renvois** — Couche : percevoir · Convergence : autonomie mobile (39).
@@ -147,6 +150,7 @@ Un **détecteur thermique**, ou bolomètre, mesure l'échauffement d'une microst
 **À ne pas confondre avec.** **Le multispectral**, qui mesure quelques bandes choisies plutôt que des centaines contiguës. La différence n'est pas de degré : le multispectral cible des signatures connues, l'hyperspectral permet d'en découvrir.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent en diffusion. Mature en observation spatiale et en tri industriel ; en croissance en agriculture ; coût encore élevé pour les usages embarqués.
+>
 > 🔄 **À revoir si** des capteurs hyperspectraux compacts atteignent un coût compatible avec une intégration sur plateformes mobiles de masse.
 
 **Renvois** — Couche : percevoir · Convergence : intelligence distribuée (38).
@@ -174,6 +178,7 @@ Un **détecteur thermique**, ou bolomètre, mesure l'échauffement d'une microst
 **À ne pas confondre avec.** **Le post-traitement d'image**, qui améliore une image déjà formée. Ici, l'optique elle-même est conçue pour ne pas former d'image.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé en photographie grand public, 🔬 émergent en instrumentation.
+>
 > 🔄 **À revoir si** une exigence réglementaire ou probatoire impose de distinguer, dans une image, ce qui est mesuré de ce qui est reconstruit.
 
 **Renvois** — Couche : percevoir, calculer · Convergence : intelligence distribuée (38).
@@ -193,6 +198,7 @@ Un **détecteur thermique**, ou bolomètre, mesure l'échauffement d'une microst
 **À ne pas confondre avec.** **L'imagerie thermique.** C'est la confusion la plus fréquente du chapitre : les deux sont appelés « vision nocturne » et reposent sur des principes opposés. L'un amplifie la lumière réfléchie, l'autre capte l'émission propre des objets. L'un est aveuglé par une source vive, l'autre non ; l'un ne voit rien sans lumière, l'autre voit un corps chaud dans le noir absolu.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, technologie mature. Progressivement concurrencée par les capteurs à très faible bruit en bandes visible et proche infrarouge.
+>
 > 🔄 **À revoir si** des capteurs numériques à faible bruit atteignent des performances équivalentes à un coût et une consommation comparables.
 
 **Renvois** — Couche : percevoir.

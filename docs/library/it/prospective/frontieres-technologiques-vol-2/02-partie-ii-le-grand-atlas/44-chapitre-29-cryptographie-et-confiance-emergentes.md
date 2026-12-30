@@ -46,6 +46,7 @@ S'y ajoutent la **taille des clés et des signatures**, supérieure, ce qui pose
 **À ne pas confondre avec.** La **cryptographie quantique** (ch. 10), qui utilise des propriétés physiques et exige du matériel dédié. Ce sont deux réponses de natures opposées au même risque — l'une logicielle et déployable, l'autre physique et contrainte par la distance.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent en déploiement. Algorithmes normalisés disponibles, intégration engagée dans les protocoles majeurs et chez les grands fournisseurs, migration du parc à peine commencée.
+>
 > 🔄 **À revoir si** une vulnérabilité mathématique est découverte dans un algorithme normalisé, ou si une échéance réglementaire de migration est fixée dans une juridiction majeure.
 
 **Renvois** — Couche : vérifier · Courant : Trust Technologies (ch. 35) · Voir aussi : calcul quantique (ch. 10).
@@ -67,6 +68,7 @@ S'y ajoutent la **taille des clés et des signatures**, supérieure, ce qui pose
 **Ce que cela implique.** L'agilité est une **propriété d'architecture, décidée à la conception**. On ne la rétrofit pas — ce qui en fait une décision à prendre maintenant pour des systèmes dont la migration surviendra dans dix ans.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent comme exigence explicite dans les référentiels et les cahiers des charges.
+>
 > 🔄 **À revoir si** l'agilité devient une exigence normalisée pour les équipements à longue durée de vie.
 
 **Renvois** — Couche : vérifier.
@@ -88,6 +90,7 @@ S'y ajoutent la **taille des clés et des signatures**, supérieure, ce qui pose
 **Ce que cela implique.** Ces techniques ont une garantie **plus forte** que les enclaves, puisqu'elles ne supposent aucune confiance dans un fabricant. Elles ont un coût bien supérieur. **L'arbitrage se joue sur le degré de confiance que l'on accepte de déplacer**, et non sur la performance seule.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec des déploiements sur des cas où la sensibilité justifie le coût.
+>
 > 🔄 **À revoir si** le surcoût de calcul descend sous un ordre de grandeur pour des opérations courantes.
 
 **Renvois** — Couche : vérifier, calculer.
@@ -119,6 +122,7 @@ S'y ajoutent la **taille des clés et des signatures**, supérieure, ce qui pose
 **À ne pas confondre avec.** Le **chiffrement**, qui rend illisible ; ici, on ne cache pas une donnée, on prouve une propriété. Et avec les **registres distribués**, où ces techniques sont employées mais dont elles sont indépendantes.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent en diffusion. Déploiements établis dans certains écosystèmes ; extension aux usages d'identité et de conformité en cours ; coût de génération en baisse continue.
+>
 > 🔄 **À revoir si** la génération de preuve devient assez peu coûteuse pour être appliquée à des calculs de grande taille en production.
 
 **Renvois** — Couche : vérifier · Courant : Trust Technologies (ch. 35).
@@ -152,6 +156,7 @@ S'y ajoutent la **taille des clés et des signatures**, supérieure, ce qui pose
 **Termes voisins.** *Content credentials*, *provenance*, *filigrane* désignent des mécanismes distincts d'un même ensemble.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Norme technique disponible et adoptée par des fabricants d'appareils, des éditeurs de logiciels et des plateformes ; couverture du parc encore faible.
+>
 > 🔄 **À revoir si** l'affichage d'une provenance vérifiée devient une pratique par défaut sur une plateforme de diffusion majeure.
 
 **Renvois** — Couche : vérifier · Convergence : voir chapitre 42 · Voir aussi : peau électronique et perception tactile (ch. 7).
@@ -181,6 +186,7 @@ S'y ajoutent la **taille des clés et des signatures**, supérieure, ce qui pose
 **À ne pas confondre avec.** L'**identité numérique** des personnes, dont les enjeux — vie privée, souveraineté, inclusion — sont d'une autre nature.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent en structuration rapide. Pratiques établies pour les services et les charges de travail ; cadre pour les identités d'agents en construction.
+>
 > 🔄 **À revoir si** un standard d'identité et de délégation propre aux agents logiciels est adopté largement.
 
 **Renvois** — Couche : vérifier · Courants : Trust Technologies (ch. 35), Agentic AI (ch. 32) · Voir aussi : agents IA (ch. 12).

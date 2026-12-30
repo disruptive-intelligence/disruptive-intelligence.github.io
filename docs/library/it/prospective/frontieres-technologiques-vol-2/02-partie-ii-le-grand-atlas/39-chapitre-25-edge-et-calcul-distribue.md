@@ -44,6 +44,7 @@ up:
 **À ne pas confondre avec.** Le **cloud**, qui est également un modèle de déploiement et non une technologie. Les deux sont complémentaires, et l'opposition entre eux est un artefact de vocabulaire.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Exécution locale de modèles disponible sur des appareils courants ; architectures mixtes devenues la norme.
+>
 > 🔄 **À revoir si** un mécanisme de mise à jour de modèles sur parc dispersé devient assez fiable pour supprimer la contrainte de maintenance.
 
 **Renvois** — Couche : calculer, relier · Courant : edge AI (ch. 32) · Convergences : intelligence distribuée (38), énergie et calcul (40) · **Support du lab 5.**
@@ -63,6 +64,7 @@ up:
 **Ce que cela implique.** Le continuum est **une ambition d'architecture plus qu'une réalité déployée**. Les systèmes existants placent les traitements à la conception et non dynamiquement — et la question du déplacement de la donnée reste le principal obstacle.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Orchestration entre périphérie et centre disponible, placement dynamique en fonction des conditions encore limité.
+>
 > 🔄 **À revoir si** un déplacement automatique de traitement en fonction des conditions réseau devient une pratique courante en production.
 
 **Renvois** — Couche : calculer, relier.

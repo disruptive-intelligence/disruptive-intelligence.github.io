@@ -42,6 +42,7 @@ S'y ajoutent le **coût de densification**, qui croît fortement dans les fréqu
 **À ne pas confondre avec.** Les **réseaux privés**, qui utilisent les mêmes technologies sur un périmètre restreint avec des exigences différentes — souvent la latence et la fiabilité plutôt que le débit.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, avec une hétérogénéité forte entre marchés et entre versions activées. Travaux de normalisation engagés sur la génération suivante.
+>
 > 🔄 **À revoir si** les architectures permettant des garanties de service sont déployées à grande échelle dans un marché majeur.
 
 **Renvois** — Couche : relier · Courant : software-defined everything (ch. 34).
@@ -69,6 +70,7 @@ S'y ajoutent le **spectre**, dont l'usage partagé entre terrestre et spatial ex
 **À ne pas confondre avec.** Les **communications satellitaires classiques**, qui exigent un terminal dédié et dont la latence géostationnaire interdit certains usages.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent en diffusion rapide. Services de messagerie et d'urgence disponibles sur terminaux courants ; services à débit en extension ; intégration aux normes terrestres en cours de généralisation.
+>
 > 🔄 **À revoir si** un service à haut débit sur terminal ordinaire, sans antenne spécifique, devient disponible commercialement à grande échelle.
 
 **Renvois** — Couche : relier · Voir aussi : constellations en orbite basse (ch. 26).
@@ -92,6 +94,7 @@ S'y ajoutent le **spectre**, dont l'usage partagé entre terrestre et spatial ex
 **À ne pas confondre avec.** La **fibre optique**, où le faisceau est guidé et l'atmosphère absente. **L'éclairage communicant**, qui utilise la lumière visible sur de très courtes distances.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé en intersatellitaire, 🔬 émergent pour les liaisons sol-espace à haut débit.
+>
 > 🔄 **À revoir si** une liaison optique sol-espace atteint une disponibilité comparable à celle d'une liaison radio dans un climat tempéré.
 
 **Renvois** — Couche : relier · Voir aussi : photonique intégrée (ch. 9), constellations (ch. 26).
@@ -117,6 +120,7 @@ S'y ajoutent le **spectre**, dont l'usage partagé entre terrestre et spatial ex
 **À ne pas confondre avec.** La **basse latence**, qui est une moyenne ; le déterminisme est une garantie de borne supérieure — c'est une propriété qualitativement différente.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Normes disponibles, déploiements en environnement industriel, généralisation limitée par la complexité de configuration.
+>
 > 🔄 **À revoir si** la configuration devient assez automatisée pour être déployée sans expertise réseau spécialisée.
 
 **Renvois** — Couche : relier.
@@ -142,6 +146,7 @@ S'y ajoutent le **coût** de maintenir plusieurs moyens rarement utilisés, et l
 **Ce que cela implique.** La question utile n'est pas « ce système résiste-t-il ? » mais **« qu'est-ce qui est commun à toutes ses liaisons ? »** — alimentation, référence de temps, opérateur, chemin physique.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé dans les domaines où l'exigence est ancienne — maritime, aéronautique, secours. 🔬 émergent comme préoccupation dans les infrastructures civiles.
+>
 > 🔄 **À revoir si** la redondance de moyens de communication devient une exigence réglementaire pour des infrastructures civiles critiques.
 
 **Renvois** — Couche : relier.
@@ -161,6 +166,7 @@ S'y ajoutent le **coût** de maintenir plusieurs moyens rarement utilisés, et l
 **À ne pas confondre avec.** Un **réseau local sans fil**, dont les caractéristiques de couverture, de mobilité et de gestion de la charge sont différentes.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec un déploiement très inégal selon la disponibilité du spectre dédié.
+>
 > 🔄 **À revoir si** des bandes dédiées deviennent largement disponibles dans les principales juridictions industrielles.
 
 **Renvois** — Couche : relier.

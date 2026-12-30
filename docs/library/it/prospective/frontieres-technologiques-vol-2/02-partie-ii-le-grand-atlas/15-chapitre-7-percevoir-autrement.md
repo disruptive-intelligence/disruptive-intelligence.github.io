@@ -48,6 +48,7 @@ up:
 **Termes voisins.** *Quantum sensing* dans l'usage anglophone. *Métrologie quantique* insiste sur l'aspect référence.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec des segments 🏭 déployés. Les horloges atomiques sont une technologie mature en usage opérationnel. Magnétométrie et gravimétrie sont en déploiement dans des applications spécialisées. Les capteurs inertiels quantiques restent en démonstration ou en pré-série, avec un enjeu de miniaturisation.
+>
 > 🔄 **À revoir si** un capteur inertiel quantique atteint un volume et une consommation compatibles avec une intégration sur porteur mobile standard.
 
 **Renvois** — Couche : percevoir · Courants : Quantum Tech (ch. 35), Deep Tech (ch. 35) · Convergence : autonomie mobile (39) · Voir aussi : calcul quantique (ch. 10), pour la distinction.
@@ -77,6 +78,7 @@ up:
 **À ne pas confondre avec.** **Les capteurs chimiques**, qui reposent sur une réaction physico-chimique sans élément biologique : moins sélectifs, mais bien plus stables dans le temps.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé pour quelques applications de masse, 🔬 émergent pour la mesure continue multi-analytes.
+>
 > 🔄 **À revoir si** un élément de reconnaissance non biologique atteint la sélectivité d'un anticorps avec la stabilité d'un capteur physique.
 
 **Renvois** — Couche : percevoir · Courant : HealthTech (ch. 35) · Convergences : découverte scientifique (37), biologie programmable (41).
@@ -96,6 +98,7 @@ up:
 **À ne pas confondre avec.** **Les biocapteurs**, plus sélectifs et moins stables. **La spectrométrie**, qui identifie par analyse spectrale plutôt que par interaction chimique, avec une sélectivité supérieure et un encombrement sans commune mesure.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Progrès continus sur la miniaturisation et sur le traitement de signatures multi-capteurs.
+>
 > 🔄 **À revoir si** un capteur miniature atteint une sélectivité comparable à celle d'un instrument de laboratoire.
 
 **Renvois** — Couche : percevoir.
@@ -117,6 +120,7 @@ up:
 **À ne pas confondre avec.** **Les capteurs de haute performance** de même fonction : un gyromètre MEMS et un gyromètre optique portent le même nom de fonction et sont séparés par plusieurs ordres de grandeur de performance et de prix.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, technologie de masse mature.
+>
 > 🔄 **À revoir si** un procédé compatible avec la microfabrication de masse atteint des performances aujourd'hui réservées aux technologies non-MEMS.
 
 **Renvois** — Couche : percevoir, agir · Convergence : intelligence distribuée (38).
@@ -142,6 +146,7 @@ up:
 **À ne pas confondre avec.** **Les capteurs de force articulaires**, qui mesurent l'effort global d'un membre et non le contact local — ils ne détectent pas le glissement.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Nombreuses démonstrations, quelques intégrations industrielles, pas de solution dominante.
+>
 > 🔄 **À revoir si** une peau tactile démontre plusieurs milliers d'heures de fonctionnement sans dérive significative sur une plateforme en exploitation.
 
 **Renvois** — Couche : percevoir · Convergence : robotique généraliste (36).
@@ -169,6 +174,7 @@ up:
 **À ne pas confondre avec.** **Les réseaux de Bragg**, qui utilisent des fibres spécialement gravées pour mesurer en des points définis — mesure ponctuelle et précise, contre mesure continue et statistique.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé dans plusieurs secteurs industriels, en croissance.
+>
 > 🔄 **À revoir si** l'interrogateur descend à un coût permettant l'équipement systématique de réseaux de télécommunications existants.
 
 **Renvois** — Couche : percevoir · Convergence : intelligence distribuée (38).
@@ -188,6 +194,7 @@ up:
 **À ne pas confondre avec.** **La dosimétrie**, qui mesure une exposition cumulée pour la protection des personnes, et non la présence instantanée d'une source.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, domaine mature. Progrès sur les détecteurs à semi-conducteurs fonctionnant sans refroidissement.
+>
 > 🔄 **À revoir si** un détecteur à résolution spectrale fonctionnant à température ambiante atteint un coût de série.
 
 **Renvois** — Couche : percevoir.
@@ -215,6 +222,7 @@ up:
 **À ne pas confondre avec.** **La fusion de capteurs** sur une même plateforme, où le recalage est un problème de conception résolu une fois. Ici, les nœuds sont indépendants, mobiles, de qualités inégales et parfois non fiables.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Déployée dans des périmètres maîtrisés ; l'extension à des nœuds hétérogènes et non contrôlés reste le sujet ouvert.
+>
 > 🔄 **À revoir si** un mécanisme d'attestation au niveau du capteur devient déployable à grande échelle, ce qui rendrait traitable la question de la confiance entre nœuds.
 
 **Renvois** — Couche : percevoir, relier · Convergences : intelligence distribuée (38), découverte scientifique (37) · Voir aussi : identité machine (ch. 29).

@@ -40,6 +40,7 @@ up:
 **À ne pas confondre avec.** **Le silicium**, qui reste dominant en volume et parfaitement adapté à la majorité des applications de puissance modérée.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé et en croissance rapide. Capacité de production de substrats en extension ; passage progressif à des diamètres de plaquette supérieurs, ce qui est le principal levier de baisse de coût.
+>
 > 🔄 **À revoir si** le coût par ampère commuté atteint la parité avec le silicium sur les gammes de tension intermédiaires.
 
 **Renvois** — Couche : fabriquer, alimenter · Convergence : énergie et calcul (40) · Voir aussi : électronique de puissance (ch. 23), actionneurs (ch. 15).
@@ -63,6 +64,7 @@ up:
 **À ne pas confondre avec.** **Les nanomatériaux**, définis par leur échelle et non par leur structuration périodique.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec des applications établies en antennes et en acoustique.
+>
 > 🔄 **À revoir si** une surface reconfigurable atteint un déploiement significatif dans les réseaux de télécommunications.
 
 **Renvois** — Couche : fabriquer.
@@ -86,6 +88,7 @@ up:
 **À ne pas confondre avec.** **Les nanomatériaux** en général, catégorie bien plus large.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec des usages établis comme additif. Production de grandes surfaces de qualité électronique encore limitée.
+>
 > 🔄 **À revoir si** un dispositif électronique utilisant un matériau bidimensionnel comme élément actif atteint la production de série.
 
 **Renvois** — Couche : fabriquer.
@@ -105,6 +108,7 @@ up:
 **Ce que cela implique.** L'arbitrage composite contre métal ne se joue pas sur la performance mais sur **le cycle de vie complet** : inspection, réparabilité, fin de vie. C'est pourquoi les secteurs qui les emploient massivement sont ceux où le gain de masse a une valeur exceptionnelle.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Progrès sur les procédés hors autoclave et sur les matrices thermoplastiques, qui améliorent la cadence et la recyclabilité.
+>
 > 🔄 **À revoir si** un procédé de recyclage préservant les propriétés des fibres atteint l'échelle industrielle.
 
 **Renvois** — Couche : fabriquer.
@@ -128,6 +132,7 @@ up:
 **À ne pas confondre avec.** **Les composites**, dont les propriétés sont fixes. **La robotique souple** (ch. 14), qui emploie parfois ces matériaux mais désigne des machines.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec des usages établis en médical et en spatial.
+>
 > 🔄 **À revoir si** un matériau actif atteint une densité de travail mécanique comparable à celle d'un actionneur électrique compact.
 
 **Renvois** — Couche : fabriquer.
@@ -147,6 +152,7 @@ up:
 **À ne pas confondre avec.** **La nanotechnologie** au sens de machines à l'échelle nanométrique, qui relève d'un autre registre et n'a pas d'existence industrielle.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé comme additif dans de nombreux secteurs.
+>
 > 🔄 **À revoir si** un cadre réglementaire harmonisé sur les nanomatériaux entre en vigueur dans une juridiction majeure.
 
 **Renvois** — Couche : fabriquer.
@@ -174,6 +180,7 @@ up:
 **À ne pas confondre avec.** **La simple bonne conductivité**. La supraconductivité est une propriété qualitativement différente, et elle disparaît brutalement au-delà de seuils de température, de champ ou de courant.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé à basse température, 🔬 émergent pour les rubans à haute température, 🔭 prospectif pour la température ambiante.
+>
 > 🔄 **À revoir si** une supraconductivité à température ambiante et pression ordinaire fait l'objet d'une réplication indépendante confirmée par plusieurs équipes.
 
 **Renvois** — Couche : fabriquer, alimenter · Voir aussi : fusion (ch. 22), calcul supraconducteur (ch. 9).
@@ -215,6 +222,7 @@ up:
 **À ne pas confondre avec.** **La rareté géologique**. Un matériau critique n'est pas nécessairement rare : il est difficilement disponible, ce qui est une propriété industrielle et politique autant que géologique.
 
 > ⏱ **État au 23/08/2026** — contrainte active. Concentration du raffinage élevée pour plusieurs matériaux stratégiques ; mesures de contrôle à l'exportation en expansion depuis 2023 ; projections de déficit sur certains métaux à horizon de la décennie. **Domaine à évolution rapide : vérification obligatoire avant toute réédition.**
+>
 > 🔄 **À revoir si** une capacité de raffinage significative entre en service hors des zones actuellement dominantes, ou si une substitution majeure est qualifiée dans une application de masse.
 
 **Renvois** — Couche : fabriquer · Courant : Deep Tech, Climate Tech (ch. 35) · Convergences : énergie et calcul (40), autonomie mobile (39) · Voir aussi : batteries (ch. 21), semi-conducteurs à grand gap (ch. 19).

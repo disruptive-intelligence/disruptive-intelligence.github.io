@@ -50,6 +50,7 @@ up:
 **À ne pas confondre avec.** L'**informatique spatiale**, terme plus récent qui désigne le cadrage plutôt que le dispositif. Et la **projection**, qui affiche sur des surfaces sans dispositif porté.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé pour les usages professionnels ciblés, 🔬 émergent pour l'usage général. Progrès continus sur le poids et l'affichage ; adoption grand public inférieure aux prévisions successives.
+>
 > 🔄 **À revoir si** un usage quotidien non professionnel émerge et se maintient sur une base d'utilisateurs significative pendant plusieurs années.
 
 **Renvois** — Couche : interagir · Courant : spatial computing (ch. 34).
@@ -71,6 +72,7 @@ up:
 **À ne pas confondre avec.** Les dispositifs eux-mêmes, dont le cadrage n'est pas synonyme.
 
 > ⏱ **État au 23/08/2026** — cadrage en cours de stabilisation, adopté par plusieurs acteurs pour désigner leur offre.
+>
 > 🔄 **À revoir si** un format d'ancrage spatial interopérable entre fabricants est adopté.
 
 **Renvois** — Couche : interagir, percevoir, calculer.
@@ -96,6 +98,7 @@ up:
 **À ne pas confondre avec.** Les **écrans** classiques, dont les contraintes n'ont rien de commun : un écran est regardé à distance, un affichage porté est traversé.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Progrès continus sur les sources et les guides d'onde ; le compromis fondamental n'est pas levé.
+>
 > 🔄 **À revoir si** un affichage porté atteint simultanément un large champ de vision, une luminosité utilisable en extérieur et une autonomie d'une journée.
 
 **Renvois** — Couche : interagir.
@@ -119,6 +122,7 @@ up:
 **Ce que cela implique.** Ces modalités fonctionnent **en combinaison** et non isolément : regard pour désigner, geste ou voix pour confirmer. Aucune ne remplace à elle seule un dispositif de pointage.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé dans les dispositifs portés récents.
+>
 > 🔄 **À revoir si** une modalité de confirmation sans geste ni voix atteint une fiabilité utilisable.
 
 **Renvois** — Couche : interagir, percevoir.
@@ -146,6 +150,7 @@ up:
 **À ne pas confondre avec.** La **vibration** simple, qui est une forme de retour tactile mais ne restitue ni texture ni force.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé pour le tactile, 🔬 émergent pour le retour de force hors applications spécialisées.
+>
 > 🔄 **À revoir si** un dispositif de retour de force porté atteint une fidélité utile dans un volume et une masse compatibles avec un usage prolongé.
 
 **Renvois** — Couche : interagir · Voir aussi : téléopération (ch. 15), peau électronique (ch. 7).
@@ -169,6 +174,7 @@ up:
 **À ne pas confondre avec.** Les casques de réalité mixte, dont l'usage est sessionnel et non continu.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent en diffusion. Produits sans affichage disponibles avec une adoption réelle ; produits avec affichage encore limités.
+>
 > 🔄 **À revoir si** un dispositif porté en continu atteint une base d'utilisateurs quotidiens significative sur plusieurs années.
 
 **Renvois** — Couche : interagir.
@@ -194,6 +200,7 @@ up:
 **Ce que cela implique.** Le succès de cette famille tient à ce que **le dispositif ne demande rien à l'utilisateur** — c'est l'inverse exact de ce que demandent les casques. **C'est probablement l'enseignement le plus utile de la couche pour évaluer toute interface future.**
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, diffusion de masse. Extension progressive des paramètres mesurés et des reconnaissances réglementaires.
+>
 > 🔄 **À revoir si** un paramètre mesuré en continu par un dispositif grand public devient un critère de décision clinique reconnu.
 
 **Renvois** — Couche : interagir, percevoir.
@@ -219,6 +226,7 @@ up:
 **À ne pas confondre avec.** Les **interfaces cerveau-machine**, qui captent l'activité cérébrale. Ici, on capte le signal **en aval du cerveau**, sur le trajet nerveux vers le muscle — ce qui est bien plus accessible et bien moins ambitieux.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec des premiers produits portés au poignet.
+>
 > 🔄 **À revoir si** une interface de ce type devient une modalité d'entrée par défaut sur un dispositif grand public.
 
 **Renvois** — Couche : interagir.
@@ -260,6 +268,7 @@ up:
 **À ne pas confondre avec.** Les **interfaces neuromusculaires**, qui captent en aval du cerveau et sont sans commune mesure en accessibilité. Les **neuroprothèses**, qui stimulent pour restaurer une fonction et sont une famille distincte. Et les dispositifs **non invasifs grand public**, dont les capacités sont très inférieures à ce que leur nom suggère.
 
 > ⏱ **État au 23/08/2026** — 🔭 prospectif hors thérapeutique. Essais cliniques en cours chez plusieurs acteurs sur un nombre limité de patients ; résultats de décodage significatifs ; durabilité à long terme non établie.
+>
 > 🔄 **À revoir si** un implant démontre une stabilité de signal sur plusieurs années chez plusieurs patients — c'est le seul signal qui déplacerait réellement la trajectoire.
 
 **Renvois** — Couche : interagir · Courant : NeuroTech (ch. 35).
@@ -283,6 +292,7 @@ up:
 **Ce que cela implique.** L'écriture vers le système nerveux est **plus ancienne et plus déployée que la lecture** — l'inverse de ce que suggère l'attention portée au sujet. Et la difficulté croît avec la finesse de l'information à transmettre, non avec le principe.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé pour les indications établies, 🔬 émergent pour la restauration de fonctions complexes.
+>
 > 🔄 **À revoir si** une restauration sensorielle à haute résolution est autorisée en usage clinique courant.
 
 **Renvois** — Couche : interagir.
@@ -302,6 +312,7 @@ up:
 **Ce que cela implique.** Le progrès des modèles de langage a levé la barrière de compréhension ; **le verrou restant est social**. C'est une illustration nette du raisonnement de cette couche.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, avec un usage réel concentré sur des contextes spécifiques — domicile, véhicule.
+>
 > 🔄 **À revoir si** un dispositif d'écoute continue porté en public atteint une acceptation large.
 
 **Renvois** — Couche : interagir.
@@ -327,6 +338,7 @@ up:
 **À ne pas confondre avec.** Les **exosquelettes**, dispositifs concrets dont l'usage principal est l'assistance à l'effort en milieu professionnel, et qui relèvent de la couche *agir*.
 
 > ⏱ **État au 23/08/2026** — cadrage. Les dispositifs concrets qu'il regroupe sont traités individuellement.
+>
 > 🔄 **À revoir si** un dispositif d'augmentation non thérapeutique fait l'objet d'un cadre d'autorisation spécifique.
 
 **Renvois** — Couche : interagir.

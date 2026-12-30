@@ -48,6 +48,7 @@ up:
 **À ne pas confondre avec.** **Les batteries solides**, traitées séparément, qui sont une évolution de cette famille et non une famille distincte. **Les supercondensateurs**, dont le compromis est opposé.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, technologie dominante. Baisse de coût continue, part croissante des chimies sans matériaux les plus contraints, capacité de production concentrée géographiquement.
+>
 > 🔄 **À revoir si** une chimie alternative atteint simultanément le coût, la durée de vie et la densité des meilleures chimies actuelles.
 
 **Renvois** — Couche : alimenter · Convergences : robotique généraliste (36), autonomie mobile (39) · Voir aussi : matériaux critiques (ch. 19).
@@ -77,6 +78,7 @@ S'y ajoutent la **croissance de dendrites** — des filaments métalliques qui t
 **À ne pas confondre avec.** Les batteries à électrolyte **semi-solide** ou gélifié, souvent présentées sous le même terme, qui conservent une phase liquide et n'ont ni les mêmes promesses ni les mêmes difficultés. **Cette confusion est fréquente et commode.**
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Cellules de démonstration à performances élevées ; premières applications de niche ; production de série pour l'automobile annoncée à plusieurs reprises et repoussée. Le rendement de fabrication reste le sujet.
+>
 > 🔄 **À revoir si** une ligne de production en série publie un rendement de fabrication stable sur plusieurs mois.
 
 **Renvois** — Couche : alimenter · Convergence : autonomie mobile (39).
@@ -100,6 +102,7 @@ S'y ajoutent la **croissance de dendrites** — des filaments métalliques qui t
 **À ne pas confondre avec.** Une technologie de remplacement du lithium-ion. Les deux sont complémentaires par leurs compromis.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec des premières productions en série et des déploiements en stationnaire et en mobilité légère.
+>
 > 🔄 **À revoir si** le coût par kilowattheure passe durablement sous celui des chimies lithium les moins chères à volume comparable.
 
 **Renvois** — Couche : alimenter.
@@ -121,6 +124,7 @@ S'y ajoutent la **croissance de dendrites** — des filaments métalliques qui t
 **Ce que cela implique.** La pertinence de cette famille se joue sur **la durée de stockage visée**. En dessous de quelques heures, le lithium-ion domine ; au-delà, le découplage devient un avantage décisif. **Le seuil se déplace avec les prix relatifs**, ce qui rend la comparaison instable.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec des installations en service et une croissance liée aux besoins de stockage longue durée.
+>
 > 🔄 **À revoir si** un besoin réglementaire de stockage de plusieurs heures devient obligatoire dans un marché électrique majeur.
 
 **Renvois** — Couche : alimenter.
@@ -142,6 +146,7 @@ S'y ajoutent la **croissance de dendrites** — des filaments métalliques qui t
 **À ne pas confondre avec.** Une batterie à charge rapide, qui reste une batterie.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, applications établies en récupération d'énergie, en transport et en industrie.
+>
 > 🔄 **À revoir si** une technologie hybride atteint simultanément la puissance d'un supercondensateur et une fraction significative de l'énergie d'une batterie.
 
 **Renvois** — Couche : alimenter.
@@ -167,6 +172,7 @@ S'y ajoutent la **croissance de dendrites** — des filaments métalliques qui t
 **À ne pas confondre avec.** Le stockage de puissance, destiné à absorber des variations rapides.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé pour l'hydraulique et le thermique industriel, 🔬 émergent pour les autres familles à l'échelle réseau.
+>
 > 🔄 **À revoir si** une technologie de stockage de plusieurs jours atteint un coût par kilowattheure stocké compétitif avec les moyens pilotables.
 
 **Renvois** — Couche : alimenter · Voir aussi : hydrogène (ch. 22), réseaux pilotés (ch. 23) · **Ce sujet est le domaine retenu pour le protocole final du chapitre 47.**

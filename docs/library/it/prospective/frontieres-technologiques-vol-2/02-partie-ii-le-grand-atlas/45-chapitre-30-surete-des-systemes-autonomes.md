@@ -67,6 +67,7 @@ Un dossier structuré qui expose la revendication de sûreté, les arguments qui
 **À ne pas confondre avec.** La **sécurité informatique**, qui protège contre un adversaire — la carte de couche a établi que les hypothèses des deux disciplines sont opposées. Et les **essais**, qui vérifient avant déploiement ce que ces dispositifs vérifient pendant.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Architectures établies dans l'aéronautique et l'industrie ; extension aux systèmes apprenants en cours d'intégration dans les référentiels.
+>
 > 🔄 **À revoir si** un référentiel de certification accepte explicitement une architecture de ce type comme démonstration de sûreté pour un système apprenant.
 
 **Renvois** — Couche : vérifier · Convergence : autonomie mobile (39) · Voir aussi : domaine de conception opérationnelle (ch. 17), volume 1 chapitre 16.
@@ -96,6 +97,7 @@ Un dossier structuré qui expose la revendication de sûreté, les arguments qui
 **À ne pas confondre avec.** La **détection d'anomalie** dans les données, qui cherche un événement inhabituel dans un flux ; ici, on cherche à savoir si le système lui-même est hors de sa zone de compétence.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Méthodes nombreuses, aucune dominante, évaluation comparative difficile faute de références partagées.
+>
 > 🔄 **À revoir si** une méthode d'évaluation standardisée de la détection hors domaine est adoptée dans un secteur réglementé.
 
 **Renvois** — Couche : vérifier · Convergences : autonomie mobile (39), robotique généraliste (36) · Voir aussi : modèles du monde (ch. 13), capteurs inertiels (ch. 6).
@@ -121,6 +123,7 @@ Un dossier structuré qui expose la revendication de sûreté, les arguments qui
 **À ne pas confondre avec.** Les **essais exhaustifs**, qui ne le sont jamais. Et l'**analyse statique**, qui détecte des classes d'erreurs sans démontrer une propriété.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé pour des composants critiques dans l'aéronautique, le ferroviaire et le matériel ; 🔬 émergent pour les composants d'autonomie.
+>
 > 🔄 **À revoir si** la vérification de propriétés utiles devient praticable sur des modèles de taille industrielle.
 
 **Renvois** — Couche : vérifier.
@@ -144,6 +147,7 @@ Un dossier structuré qui expose la revendication de sûreté, les arguments qui
 **Ce que cela implique.** Le dossier de sûreté est **le point de rencontre entre technique et institution**. C'est là que se manifeste le verrou identifié tout au long de ce volume : la capacité technique existe, la démonstration opposable manque.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé dans les secteurs réglementés, 🔬 émergent pour les systèmes apprenants.
+>
 > 🔄 **À revoir si** une méthodologie de dossier de sûreté pour système apprenant est reconnue par une autorité sectorielle.
 
 **Renvois** — Couche : vérifier.
@@ -173,6 +177,7 @@ Un dossier structuré qui expose la revendication de sûreté, les arguments qui
 **À ne pas confondre avec.** La **redondance**, qui est un moyen ; la dégradation maîtrisée est une propriété du comportement d'ensemble.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé dans les secteurs à sûreté ancienne, 🔬 émergent ailleurs.
+>
 > 🔄 **À revoir si** la spécification d'un mode dégradé devient une exigence explicite pour les systèmes autonomes dans un secteur civil.
 
 **Renvois** — Couche : vérifier · Voir aussi : autonomie supervisée (ch. 16), volume 1 chapitre 21.

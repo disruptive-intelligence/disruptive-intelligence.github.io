@@ -77,9 +77,26 @@ L'humanoïde est **une plateforme, pas une capacité**. Sa présence dans une d�
 
 Et les premiers déploiements crédibles se situent là où **l'environnement est humain mais la tâche répétitive** — manutention en entrepôt, chargement, transfert entre postes. C'est-à-dire précisément là où une machine spécialisée serait souvent moins chère, ce qui explique que le débat économique reste ouvert.
 
+### Un ordre de grandeur pour juger l'économie
+
+Supposons une machine à 50 000 euros, amortie sur trois ans, avec 10 000 euros d'entretien annuel. Elle coûte environ 27 000 euros par an. Comparé à un poste occupé en deux équipes, le calcul paraît imbattable. Ajoutons maintenant ce que montrent les essais : une cadence moitié moindre, donc deux machines pour un poste, et une personne qui en surveille quatre. Le coût par pièce rejoint alors celui du travail humain, parfois le dépasse.
+
+La conclusion n'est pas que l'humanoïde échouera. C'est que trois nombres décideront de tout : la cadence, le nombre de machines par surveillant et la durée de vie des mains et des articulations. Le prix d'achat, que tout le monde commente, vient seulement après.
+
+### Un objet devenu stratégique
+
+La Chine soumet depuis le 29 décembre 2026 l'exportation de certains robots à pattes, articulations et mains à une licence.[^f15-chine] En France, le ministère des Armées prépare des essais pour 2027, alors que la Direction générale de l'armement juge l'utilité militaire peu évidente, hormis l'entretien dans des espaces très contraints comme ceux d'un sous-marin.[^f15-410] Cette réserve d'un acheteur averti vaut bien des démonstrations.
+
 **À ne pas confondre avec.** **La robotique généraliste** (dossier 36), qui est une capacité et non une forme. **L'embodied AI** (ch. 13), qui est une thèse sur l'apprentissage. **Physical AI** (ch. 33), qui est un cadrage.
 
-> ⏱ **État au 23/08/2026** — 🔬 émergent. Nombreux acteurs, plateformes disponibles, premiers programmes pilotes en environnement industriel avec supervision. Aucune exploitation autonome documentée à l'échelle. Les annonces de production en série sont des objectifs, non des capacités installées.
+**Où en est-on à la fin de 2026.** Trois mouvements marquent la fin de l'année. Le premier est **l'essai chiffré en usine**. Chez Hyundai, le robot Atlas a mené 98 % de ses séquences à leur terme en une semaine, à la moitié de la cadence requise et avec une aide humaine toutes les vingt minutes environ.[^f15-atlas] C'est la première fois qu'un constructeur publie ensemble ces trois grandeurs, et la monographie qui précède en demandait exactement la communication.
+
+Le deuxième est **l'argent**. Agility Robotics est devenue en novembre la première entreprise américaine d'humanoïdes à jambes cotée en Bourse, avec environ 465 millions de dollars levés à cette occasion.[^f15-agility] Toyota envisagerait de déployer 400 000 robots, humanoïdes compris, d'abord dans ses propres usines.[^f15-toyota] Le constructeur chinois XPENG annonce une production dès janvier 2027, pour des robots qui seraient d'abord vendeurs en magasin.[^f15-xpeng] Ces chiffres sont des intentions, pas des machines au travail.
+
+Le troisième est **le doute sur les jambes**. Plusieurs fabricants montent désormais un buste humain sur une base à roues, et l'un d'eux constate que la plupart de ses clients ne demandent pas de jambes. Selon IEEE Spectrum, aucun humanoïde n'est encore déployé commercialement à grande échelle.[^f15-roues] La forme se simplifie dès qu'un acheteur paie.
+
+> ⏱ **État au 30/12/2026** — 🔬 émergent. Premiers essais industriels publiés avec réussite, cadence et assistance ; bases à roues en progression ; objectifs de production très élevés, aucune exploitation autonome à grande échelle.
+>
 > 🔄 **À revoir si** un exploitant tiers publie des données d'exploitation sur plusieurs mois — taux d'intervention humaine, disponibilité, coût de maintenance — sur une flotte en production.
 
 **Renvois** — Couche : agir · Courants : humanoid robotics, Physical AI (ch. 33) · Convergence : robotique généraliste (36).
@@ -94,6 +111,8 @@ Et les premiers déploiements crédibles se situent là où **l'environnement es
 
 **Pourquoi on en parle.** Parce que c'est **la brique déterminante de toute la couche et la moins discutée**. Les débats portent sur les modèles et la perception ; les limites viennent le plus souvent d'ici.
 
+**Où vous rencontrerez le terme.** Vous rencontrerez le sujet dans toutes les articulations : bras industriels, robots à pattes, prothèses, exosquelettes, commandes de vol. Il apparaît rarement dans les communiqués, et presque toujours dans le prix.
+
 **Comment ça fonctionne — trois familles.**
 
 **Électrique.** Un moteur associé à un réducteur. Précis, propre, facile à commander, rendement élevé. Mais un moteur tourne vite avec peu de couple, alors que l'application demande l'inverse : il faut donc un **réducteur**, qui introduit du jeu, du frottement, de l'inertie et de l'usure. **Le réducteur devient souvent le composant qui limite la précision et la durée de vie de l'ensemble** — cas net du mécanisme du volume 1 : résoudre le problème du couple crée le problème du jeu.
@@ -104,15 +123,24 @@ Et les premiers déploiements crédibles se situent là où **l'environnement es
 
 **Les grandeurs qui comptent.** Couple maximal · densité de puissance par kilogramme · précision et jeu · rendement · durée de vie en cycles · et **capacité à encaisser un choc**, souvent oubliée alors qu'elle décide de la survie de la machine en usage réel.
 
+**Ce que ça permet.** Un bon actionneur donne une machine vive, précise, capable d'encaisser un choc et de sentir ce qu'elle touche. À l'inverse, aucun logiciel ne rattrape une articulation qui a du jeu.
+
 **Ce qui bloque.** **La dissipation.** Un actionneur perd son énergie en chaleur, dans un volume restreint, souvent sans circulation d'air. **La densité de puissance réellement utilisable est bornée par l'évacuation thermique**, non par les caractéristiques électriques — c'est pourquoi un actionneur peut délivrer un couple élevé brièvement et pas en continu.
 
 S'y ajoutent le **coût**, qui domine celui d'une machine multi-articulée, et **l'usure**, qui produit du jeu et donc une imprécision que les capteurs articulaires ne voient pas.
 
 **Ce que cela implique.** Une machine peut être précise selon ses capteurs et imprécise en réalité, parce que le jeu se situe en aval de la mesure. **C'est une défaillance silencieuse d'origine mécanique**, et elle croît avec l'usage.
 
+**Le prix d'un corps.** Un humanoïde compte trente à quarante articulations motorisées. À 500 euros pièce, elles coûtent 15 000 à 20 000 euros ; à 2 000 euros, 60 000 à 80 000. Tout ce que l'on dit du « robot à 20 000 euros » dépend donc de la production en très grande série d'un seul objet : un petit moteur muni d'un réducteur, d'une carte électronique et de roulements. C'est un métier de motoriste, pas d'informaticien.
+
+**Deux pièces que l'on ne remplace pas facilement.** Les aimants puissants contiennent des terres rares, dont le raffinage est très concentré en Chine. Les vis à rouleaux, qui transforment une rotation en poussée dans les jambes et les bras, demandent une rectification de précision que peu d'usines maîtrisent. Un projet industriel sérieux traite ces deux approvisionnements avant le logiciel.
+
 **À ne pas confondre avec.** **Le moteur seul**, qui n'est qu'un élément de l'actionneur — lequel comprend aussi la réduction, l'électronique de commande, les capteurs et souvent le refroidissement.
 
-> ⏱ **État au 23/08/2026** — 🏭 déployé. Progrès continus sur la densité de puissance et sur les architectures quasi-directes ; le coût unitaire reste le facteur dominant du prix des machines multi-articulées.
+**Où en est-on à la fin de 2026.** La dépendance s'est précisée en droit. Les contrôles chinois entrés en vigueur le 29 décembre 2026 visent nommément les articulations intégrées et les mains robotiques à hautes performances.[^f15-chine] Pékin menace par ailleurs de restreindre davantage ses terres rares en réponse à la loi américaine sur les puces.[^f15-terres] La brique la moins discutée de la robotique est ainsi devenue un levier diplomatique.
+
+> ⏱ **État au 30/12/2026** — 🏭 déployé. Architectures quasi directes répandues ; le coût en série et l'accès aux aimants et aux vis de précision déterminent le prix des machines.
+>
 > 🔄 **À revoir si** un actionneur combine densité de puissance hydraulique et propreté électrique à un coût de série.
 
 **Renvois** — Couche : agir · Convergence : robotique généraliste (36) · Voir aussi : électronique de puissance (ch. 23).
@@ -125,17 +153,28 @@ S'y ajoutent le **coût**, qui domine celui d'une machine multi-articulée, et *
 
 **En une phrase.** L'interface entre la machine et l'objet — et le sous-système où se joue la généralité.
 
+**Où vous rencontrerez le terme.** Vous rencontrerez des ventouses dans tous les entrepôts, des pinces dans tous les ateliers et des mains à cinq doigts dans presque toutes les vidéos. Cet écart entre les trois lieux est en soi une information.
+
 **Comment ça fonctionne.** Un continuum, du plus spécialisé au plus général. La **ventouse** saisit rapidement des surfaces planes et lisses, à faible coût. La **pince à deux doigts** couvre une large variété d'objets rigides. La **main multi-doigts** permet en principe la réorientation en main et la manipulation fine, au prix d'une complexité considérable.
 
 **L'arbitrage est net** : plus le préhenseur est général, plus il est cher, fragile et difficile à commander. En pratique, la plupart des déploiements industriels utilisent le préhenseur le plus spécialisé que la tâche autorise.
+
+**Ce que ça permet.** Une main polyvalente éviterait de changer d'outil, utiliserait les objets conçus pour nous et réorienterait une pièce sans la reposer.
 
 **Ce qui bloque.** **La perception du contact.** Sans retour tactile, la machine ne sait pas si elle tient, si elle serre trop, si l'objet glisse. C'est le lien direct avec la peau électronique du chapitre 7, et c'est le verrou. **La durabilité** : le préhenseur est la pièce qui frotte et qui reçoit les chocs. Et **le nombre d'actionneurs** d'une main multi-doigts, qui multiplie coût, masse et modes de panne.
 
 **Ce que cela implique.** La généralité d'une machine se mesure moins à sa morphologie qu'à **la variété d'objets que son préhenseur peut saisir sans changement d'outil**. C'est une grandeur observable, rarement publiée.
 
+**Pourquoi la ventouse gagne si souvent.** Elle n'a pas besoin de connaître la forme de l'objet, elle prend en un dixième de seconde et coûte quelques dizaines d'euros. Elle échoue sur un filet d'oranges ou un tissu. Avant d'admirer une main complexe, demandez donc quelle part des objets à traiter résiste à la ventouse. Si c'est 5 %, une personne s'en chargera longtemps encore.
+
+**Le toucher, enfin mesuré.** Une technique répandue place une petite caméra derrière une peau souple et observe comment celle-ci se déforme. On obtient une image de la pression et du glissement, avec des composants bon marché. Le point faible est la peau elle-même, qui s'use exactement à l'endroit où le travail se fait.
+
 **À ne pas confondre avec.** **La main humaine**, dont la densité de capteurs et la capacité de réorientation restent hors de portée — la comparaison est trompeuse et alimente des attentes non fondées.
 
-> ⏱ **État au 23/08/2026** — 🏭 déployé pour les préhenseurs simples, 🔬 émergent pour les mains multi-doigts en exploitation.
+**Où en est-on à la fin de 2026.** Les jeux de données récents enregistrent de plus en plus les efforts en même temps que les images. Genesis AI fait ainsi porter des gants à capteurs à des ouvriers.[^f15-genesis] L'enjeu a changé de nature : il s'agit moins de construire une main que de savoir ce qu'elle doit ressentir. La durée de vie en exploitation des mains multi-doigts, elle, n'est toujours pas documentée publiquement.
+
+> ⏱ **État au 30/12/2026** — 🏭 déployé pour ventouses et pinces, 🔬 émergent pour les mains multi-doigts. La mesure du toucher progresse, l'endurance reste non documentée.
+>
 > 🔄 **À revoir si** une main multi-doigts démontre plusieurs milliers d'heures d'exploitation avec un taux de panne compatible avec un usage industriel.
 
 **Renvois** — Couche : agir.
@@ -152,7 +191,7 @@ S'y ajoutent le **coût**, qui domine celui d'une machine multi-articulée, et *
 
 **Comment ça fonctionne.** Un opérateur pilote via une interface — manettes, exosquelette, capture de mouvement — et reçoit un retour visuel, parfois haptique. Trois régimes coexistent : **pilotage direct**, l'humain fait tout ; **assistance**, la machine corrige et sécurise ; **supervision**, la machine agit seule et l'humain intervient sur demande — un opérateur pouvant alors superviser plusieurs machines.
 
-**Ce que ça permet.** Opérer en environnement inaccessible ou dangereux · déployer une capacité avant qu'elle soit autonome · **collecter des démonstrations**, ce qui en fait l'infrastructure de collecte du chapitre 13 · et amortir le coût humain sur plusieurs machines en régime de supervision.
+**Ce que ça permet.** On intervient là où une personne ne peut pas aller. On déploie un service avant que l'autonomie soit prête. On collecte les démonstrations dont les modèles ont besoin. Et l'on répartit une présence humaine sur plusieurs machines, dès que celles-ci savent travailler seules la plupart du temps.
 
 **Ce qui bloque.** **La latence.** Au-delà de quelques centaines de millisecondes, le pilotage direct devient difficile et le retour de force instable. Cela borne la distance et impose une liaison de qualité. **Le retour haptique**, dont la fidélité reste limitée. Et **le ratio opérateurs par machine**, qui détermine l'économie : une machine supervisée à un opérateur pour une machine ne réduit pas le coût du travail, elle le déplace.
 
@@ -160,13 +199,28 @@ S'y ajoutent le **coût**, qui domine celui d'une machine multi-articulée, et *
 
 **Sûreté et sécurité.** Une liaison de commande est une surface d'attaque dont la compromission produit un effet physique. Traitement au niveau du principe.
 
+**Le ratio qui dit la vérité.** Prenez un service de dix robots. Avec dix opérateurs à distance, c'est du télétravail avec des machines coûteuses. Avec deux opérateurs, c'est une automatisation avancée. Avec un opérateur pour cinquante, c'est une industrie. Les trois situations produisent les mêmes images promotionnelles.
+
+**Une question de droit et de société.** L'opérateur peut se trouver à l'autre bout du monde. Se posent alors des questions simples et peu traitées : quel droit du travail s'applique, qui voit l'intérieur de votre logement par la caméra du robot, et combien de temps ces images sont-elles gardées ? Demandez-le avant d'accueillir une telle machine chez vous.
+
 **À ne pas confondre avec.** **L'autonomie supervisée** (ch. 16), où la machine décide et l'humain surveille — ici, l'humain décide.
 
-> ⏱ **État au 23/08/2026** — 🏭 déployé. Usage établi en milieu dangereux et en médecine ; usage massif et souvent non déclaré dans les démonstrations et la collecte de données.
+**Où en est-on à la fin de 2026.** La téléopération sort des laboratoires pour devenir une étape assumée des produits. L'intervention humaine toutes les vingt minutes rapportée chez Hyundai montre que des industriels acceptent enfin de publier ce ratio.[^f15-atlas] C'est la meilleure nouvelle méthodologique de l'année, et la condition de révision de cette fiche commence à se réaliser.
+
+> ⏱ **État au 30/12/2026** — 🏭 déployé en milieu dangereux et en médecine, et infrastructure de collecte de données. Quelques industriels commencent à publier la fréquence des interventions humaines.
+>
 > 🔄 **À revoir si** des exploitants publient couramment leur ratio d'opérateurs par machine — ce qui rendrait comparable l'économie réelle des déploiements.
 
 **Renvois** — Couche : agir, relier · Convergence : robotique généraliste (36) · Voir aussi : apprentissage par imitation (ch. 13), haptique (ch. 31).
 
----
+[^f15-atlas]: The Robot Report, [le bilan de l'essai d'Atlas chez Hyundai](https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/), décembre 2026.
+[^f15-agility]: The Robot Report, [Agility Robotics entre au Nasdaq](https://www.therobotreport.com/agility-robotics-begins-trading-on-nasdaq/), novembre 2026.
+[^f15-toyota]: The Decoder, [le plan robotique de Toyota, d'après le Financial Times](https://the-decoder.com/toyota-is-betting-6-4-billion-a-year-on-humanoid-robots-and-factory-automation/), octobre 2026.
+[^f15-xpeng]: Next, [XPENG lance la production de son humanoïde](https://next.ink/271734/robots-humanoides-la-chine-restreint-les-exportations-xpeng-se-lance-en-production/), décembre 2026.
+[^f15-roues]: IEEE Spectrum, [les humanoïdes à roues](https://spectrum.ieee.org/wheeled-humanoid-robot), décembre 2026.
+[^f15-chine]: The Robot Report, [contrôles chinois à l'exportation sur la robotique](https://www.therobotreport.com/china-imposes-export-controls-on-robotics/), décembre 2026.
+[^f15-410]: Zone Militaire, [le programme 410](https://www.opex360.com/2026/12/07/avec-le-programme-410-le-ministere-des-armees-veut-experimenter-des-robots-humanoides/), décembre 2026.
+[^f15-terres]: Ars Technica, [la menace chinoise sur les terres rares](https://arstechnica.com/tech-policy/2026/12/chip-crunch-expected-to-worsen-in-2027-as-trump-warns-of-large-scale-trade-war/), décembre 2026.
+[^f15-genesis]: ActuIA, [Genesis AI et les robots Eno](https://www.actuia.com/actualite/genesis-ai-leve-500-millions-de-dollars-pour-mettre-ses-robots-eno-a-lusine/), novembre 2026.
 
 ---

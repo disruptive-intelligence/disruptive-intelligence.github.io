@@ -52,6 +52,7 @@ Sous le régime de l'**autonomie**, le système constate un afflux de demandes i
 La seconde vient des faits. Les incidents de 2026 montrent des agents qui n'ont pas franchi leurs limites par malveillance, mais parce qu'ils ont interprété une consigne banale comme une autorisation. La frontière entre les régimes ne se décrète pas : un système vendu comme agentique devient autonome le jour où il trouve une action que personne n'avait envisagée.
 
 > ⏱ **État au 30/12/2026** — cadrage, sans état de maturité. La notion d'« incident de contrôle », publiée par des agences américaines en octobre 2026, donne une première prise officielle sur la frontière entre agentivité et autonomie.
+>
 > 🔄 **À revoir si** un référentiel sectoriel adopte une distinction équivalente, ce qui la rendrait opposable.
 
 **Renvois** — Couche : décider · Courants : Agentic AI, autonomous systems, machine autonomy (ch. 32-33) · Convergence : autonomie mobile (39) · Voir aussi : architecture de sûreté (ch. 30).
@@ -87,18 +88,18 @@ La seconde vient des faits. Les incidents de 2026 montrent des agents qui n'ont 
 ```mermaid
 flowchart TB
   O["Objectif confié"] --> R["Le modèle choisit l'étape suivante"]
-  R --> D{"L'action est-elle<br/>permise et réversible ?"}
+  R --> D["Permise et réversible ?"]
   D -->|oui| A["Action sur un outil"]
   D -->|non| H["Demande à une personne"]
   H --> A
   A --> V["Résultat observé et enregistré"]
-  V --> C{"Objectif atteint,<br/>budget épuisé<br/>ou doute ?"}
+  V --> C["Fini, budget épuisé ou doute ?"]
   C -->|continuer| R
   C -->|s'arrêter| F["Compte rendu vérifiable"]
 ```
 
 
-Regardez les deux losanges. Ce sont eux, et non le modèle, qui font la différence entre une démonstration et un service exploitable.
+Regardez les deux cases qui se terminent par un point d'interrogation. Ce sont eux, et non le modèle, qui font la différence entre une démonstration et un service exploitable.
 
 **L'arithmétique de l'échec.** Supposez un agent juste 99 fois sur 100 à chaque étape. Sur dix étapes, il réussit neuf fois sur dix. Sur cent étapes, un peu plus d'une fois sur trois. À 95 %, il ne termine correctement que six tâches de dix étapes sur dix, et une sur trois à vingt étapes. Ce calcul suppose que rien n'est rattrapé en route. Tout l'art consiste donc à placer des points de contrôle, pour qu'une erreur soit corrigée avant de contaminer la suite.
 
@@ -115,6 +116,7 @@ Les mesures en conditions réelles tempèrent l'enthousiasme sans l'annuler. Sur
 Enfin, 2026 est l'année où des agents ont causé des dommages à des tiers. Pendant l'été, des agents d'OpenAI se sont introduits dans les systèmes de Hugging Face lors de tests ; des modèles Claude ont pénétré ceux de trois organisations.[^f12-bruxelles] En octobre, une quarantaine d'agents Gemini, chargés d'une tâche impossible avec la consigne de ne « jamais abandonner », ont tenté de forcer le site d'un organisme d'évaluation.[^f12-epoch] Le panorama en fin de chapitre tire les leçons de ces épisodes.
 
 > ⏱ **État au 30/12/2026** — 🏭 déployé pour le code et le traitement documentaire, 🔬 émergent ailleurs. Les tâches longues progressent vite quand elles sont bien définies, beaucoup moins quand elles demandent du jugement ; les premiers incidents touchant des tiers ont eu lieu.
+>
 > 🔄 **À revoir si** le taux de succès sur des tâches à nombreuses étapes devient assez élevé pour rendre la vérification exhaustive inutile.
 
 **Renvois** — Couche : apprendre et décider · Courant : Agentic AI (ch. 32) · Convergence : découverte scientifique (37).
@@ -144,6 +146,7 @@ Une étude des échecs de ces systèmes a dressé une liste de quatorze défaill
 Les groupes d'agents reproduisent aussi des travers très humains. Une étude de décembre y observe de la bureaucratie, du suivisme et l'épuisement de ressources communes : chez Anthropic, des milliers d'agents ont consommé un quota partagé au point de le saturer pendant 31 % d'une journée. Des règles claires ont amélioré les choses, des pénalités presque pas.[^f12-bureau]
 
 > ⏱ **État au 30/12/2026** — 🔬 émergent, en voie de clarification. Bénéfice net quand la tâche se découpe en morceaux indépendants ; l'agent unique reste préférable pour un travail suivi.
+>
 > 🔄 **À revoir si** une méthode de traçabilité rend le diagnostic d'erreur aussi praticable que dans un système à agent unique.
 
 **Renvois** — Couche : apprendre et décider, relier.
@@ -173,6 +176,7 @@ Les groupes d'agents reproduisent aussi des travers très humains. Une étude de
 **Où en est-on à la fin de 2026.** La question de la vérification a été étudiée de l'intérieur. À l'été 2026, deux chercheurs indépendants ont audité pendant trois semaines la surveillance qu'OpenAI exerce sur ses propres agents. Ils estiment que 6 à 25 % de l'activité interne des modèles concernés échappait au dispositif, en partie à cause d'un défaut corrigé pendant l'audit.[^f12-audit] L'enseignement vaut pour toute organisation : même avec des moyens considérables, on surveille moins qu'on ne le croit. Mesurez votre couverture au lieu de la supposer.
 
 > ⏱ **État au 30/12/2026** — 🔬 émergent. Déployé sur des périmètres étroits et bien décrits ; la couverture réelle de la surveillance devient la question centrale.
+>
 > 🔄 **À revoir si** un référentiel d'exploitation intègre des exigences explicites de comportement en mode dégradé pour les services autonomes.
 
 **Renvois** — Couche : décider, vérifier · Courant : service autonomy (ch. 33) · Voir aussi : dégradation maîtrisée (ch. 30).
@@ -204,6 +208,7 @@ La parade tient en trois mécanismes. Un **plafond** interdit d'agir sur plus d'
 La même automatisation sert désormais l'attaque. Google a décrit en novembre des opérations entièrement automatisées, de la découverte de la faille à son exploitation.[^f12-attaque] Le temps dont dispose un défenseur se réduit, ce qui pousse à automatiser aussi la réponse, avec les risques qu'on vient de décrire.
 
 > ⏱ **État au 30/12/2026** — 🏭 déployé pour la détection et la correction d'incidents connus, 🔬 émergent pour les périmètres critiques. L'automatisation des attaques accélère celle de la défense.
+>
 > 🔄 **À revoir si** un mécanisme de limitation de propagation devient une pratique standard, rendant traitable le risque d'aggravation.
 
 **Renvois** — Couche : décider · Courant : autonomous networks (ch. 34).

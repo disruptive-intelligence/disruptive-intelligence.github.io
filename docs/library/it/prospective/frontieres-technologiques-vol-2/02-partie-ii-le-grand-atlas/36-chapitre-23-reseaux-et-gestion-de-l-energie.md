@@ -40,6 +40,7 @@ S'y ajoutent l'**observabilité** des réseaux de distribution, historiquement p
 **À ne pas confondre avec.** **Le comptage communicant**, qui est une brique d'observabilité et non un système de conduite.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé au niveau du transport, 🔬 émergent au niveau de la distribution. Développement rapide de l'agrégation de moyens décentralisés ; travaux actifs sur l'inertie synthétique.
+>
 > 🔄 **À revoir si** un grand réseau fonctionne durablement avec une part majoritaire de sources sans inertie mécanique.
 
 **Renvois** — Couche : alimenter, décider · Courant : smart grid (ch. 34) · Convergence : énergie et calcul (40).
@@ -61,6 +62,7 @@ S'y ajoutent l'**observabilité** des réseaux de distribution, historiquement p
 **Ce que cela implique.** C'est **une technologie habilitante au sens strict** : invisible pour l'utilisateur, présente partout, et dont le progrès conditionne celui de nombreuses autres couches — véhicules, réseaux, alimentations d'installations de calcul, actionneurs.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, en évolution rapide sous l'effet des semi-conducteurs à grand gap.
+>
 > 🔄 **À revoir si** les architectures à courant continu se généralisent dans les bâtiments ou les installations de calcul.
 
 **Renvois** — Couche : alimenter · Voir aussi : semi-conducteurs à grand gap (ch. 19), actionneurs (ch. 15).
@@ -82,6 +84,7 @@ S'y ajoutent l'**observabilité** des réseaux de distribution, historiquement p
 **À ne pas confondre avec.** L'**autoconsommation**, qui ne suppose ni pilotage ni capacité d'îlotage.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé pour l'agrégation dans plusieurs marchés, 🔬 émergent pour les microgrids en dehors des sites isolés.
+>
 > 🔄 **À revoir si** les règles de marché ouvrent la participation des moyens agrégés à l'ensemble des services système dans une zone majeure.
 
 **Renvois** — Couche : alimenter, décider.
@@ -109,6 +112,7 @@ S'y ajoutent l'**observabilité** des réseaux de distribution, historiquement p
 **À ne pas confondre avec.** **La capacité de production**, qui est une autre question. Un pays peut disposer d'une production abondante et être incapable de raccorder de nouveaux consommateurs.
 
 > ⏱ **État au 23/08/2026** — contrainte active et aggravée. Délais élevés dans la plupart des marchés développés ; réformes de procédure engagées ; goulet industriel sur les équipements de réseau. **Domaine à évolution rapide, vérification obligatoire avant réédition.**
+>
 > 🔄 **À revoir si** les délais moyens de raccordement pour les installations de forte puissance baissent significativement dans un marché majeur.
 
 **Renvois** — Couche : alimenter · Convergence : énergie et calcul (40) · Voir aussi : volume 1, chapitre 26.
@@ -130,6 +134,7 @@ S'y ajoutent l'**observabilité** des réseaux de distribution, historiquement p
 **À ne pas confondre avec.** Le **rechargement sans fil**, qui transfère une puissance importante sur une courte distance.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec des usages établis dans le bâtiment et l'industrie.
+>
 > 🔄 **À revoir si** un dispositif de récupération alimente durablement un capteur communicant à débit utile sans batterie tampon significative.
 
 **Renvois** — Convergence : intelligence distribuée (38).

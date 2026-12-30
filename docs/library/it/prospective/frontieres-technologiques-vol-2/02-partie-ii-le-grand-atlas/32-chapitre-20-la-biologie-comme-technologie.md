@@ -56,6 +56,7 @@ L'**édition amorcée** permet des modifications plus variées en apportant avec
 **À ne pas confondre avec.** **La thérapie génique**, qui est une application clinique et dont la difficulté principale est l'acheminement. **La transgénèse** classique, qui insère une séquence sans ciblage précis. **Le séquençage**, qui lit sans modifier.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé en recherche et en agriculture selon les juridictions ; 🔬 émergent en thérapeutique, avec des autorisations obtenues sur un petit nombre d'indications bien caractérisées.
+>
 > 🔄 **À revoir si** une méthode de détection exhaustive des effets hors cible devient assez rapide et fiable pour être appliquée en routine.
 
 **Renvois** — Couche : fabriquer · Courant : BioTech (ch. 35) · Convergence : biologie programmable (41).
@@ -87,6 +88,7 @@ S'y ajoutent **la charge métabolique** — un circuit ajouté détourne des res
 **À ne pas confondre avec.** **L'édition génomique**, qui modifie un organisme existant ; ici, on construit une fonction. **La biologie de synthèse au sens de créer la vie**, qui n'est pas le sujet et détourne l'attention des enjeux réels.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec des segments 🏭 déployés en production de molécules. La composabilité reste le sujet ouvert.
+>
 > 🔄 **À revoir si** un ensemble d'éléments génétiques démontre un comportement prévisible et reproductible dans des châssis différents.
 
 **Renvois** — Couche : fabriquer · Convergence : biologie programmable (41).
@@ -120,6 +122,7 @@ S'y ajoutent la **fonction contre la forme**, déjà évoquée ; le fait que les
 **À ne pas confondre avec.** **La prédiction de structure**, qui est un problème résolu à un degré utile, alors que la conception fonctionnelle ne l'est pas. Les deux sont régulièrement présentés comme un seul succès.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, en diffusion rapide. Outils accessibles largement ; taux de validation expérimentale des conceptions variable selon les classes de protéines et rarement publié de façon comparable.
+>
 > 🔄 **À revoir si** le taux de validation expérimentale des protéines conçues devient publié de façon standardisée, ce qui permettrait de mesurer le progrès réel.
 
 **Renvois** — Couche : apprendre, fabriquer · Convergences : biologie programmable (41), découverte scientifique (37).
@@ -149,6 +152,7 @@ S'y ajoutent la **fonction contre la forme**, déjà évoquée ; le fait que les
 **À ne pas confondre avec.** **L'édition génomique**, qui est l'outil ; ici, il s'agit de son application clinique, avec ses propres verrous.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, avec des produits autorisés sur un nombre restreint d'indications. Extension vers des indications plus fréquentes en cours d'évaluation.
+>
 > 🔄 **À revoir si** une thérapie de ce type est autorisée pour une maladie fréquente, ce qui imposerait un changement d'échelle de production et de modèle de financement.
 
 **Renvois** — Couche : fabriquer.
@@ -172,6 +176,7 @@ S'y ajoutent la **fonction contre la forme**, déjà évoquée ; le fait que les
 **À ne pas confondre avec.** **La culture cellulaire classique**, en deux dimensions, dont le comportement diffère nettement.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Usage établi en recherche ; reconnaissance réglementaire progressive comme élément de dossier.
+>
 > 🔄 **À revoir si** un dossier d'autorisation de médicament est accepté avec des données issues majoritairement de ces modèles en substitution d'études animales.
 
 **Renvois** — Couche : fabriquer, percevoir.
@@ -203,6 +208,7 @@ S'y ajoutent la **fonction contre la forme**, déjà évoquée ; le fait que les
 **À ne pas confondre avec.** **La chimie de synthèse**, dont l'économie et les contraintes sont différentes — reproductibilité supérieure, montée en échelle mieux maîtrisée, mais accès limité aux molécules complexes.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, filière mature pour les produits établis. Capacité qualifiée identifiée comme facteur limitant pour les produits nouveaux ; fermentation de précision en croissance hors du thérapeutique.
+>
 > 🔄 **À revoir si** un procédé de purification générique réduit significativement le coût de cette étape sur une classe large de produits.
 
 **Renvois** — Couche : fabriquer · Convergence : biologie programmable (41).
@@ -222,6 +228,7 @@ S'y ajoutent la survie cellulaire pendant le dépôt, la maturation du tissu apr
 **Ce que cela implique.** Les usages réels sont **les modèles de test** — tissus pour évaluer une molécule — plutôt que la greffe. L'écart entre les deux est considérable et souvent effacé dans la présentation.
 
 > ⏱ **État au 23/08/2026** — 🔭 prospectif pour la greffe d'organes, 🔬 émergent pour les modèles de test et les tissus fins.
+>
 > 🔄 **À revoir si** un tissu vascularisé épais survit et fonctionne dans un organisme sur une durée significative.
 
 **Renvois** — Couche : fabriquer.
@@ -251,6 +258,7 @@ S'y ajoutent la survie cellulaire pendant le dépôt, la maturation du tissu apr
 **Termes voisins.** *Self-driving labs* désigne exactement la même chose — deux noms pour un objet, et il n'y a pas lieu d'en distinguer deux familles.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Installations opérationnelles chez un petit nombre d'acteurs académiques et industriels, principalement en chimie et en matériaux ; extension à la biologie plus lente en raison de la variabilité et de la durée des expériences.
+>
 > 🔄 **À revoir si** une plateforme de ce type réduit d'un ordre de grandeur le coût d'un cycle expérimental complet dans un domaine à validation lente.
 
 **Renvois** — Couche : fabriquer, décider · Convergences : découverte scientifique (37), biologie programmable (41).
@@ -274,6 +282,7 @@ S'y ajoutent la survie cellulaire pendant le dépôt, la maturation du tissu apr
 **À ne pas confondre avec.** **La conception de protéines**, qui est un problème de conception moléculaire ; ici, il s'agit d'un processus de développement complet, dont la partie moléculaire est minoritaire en coût.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé en phase amont, avec des candidats issus de ces méthodes en évaluation clinique. Effet mesurable sur le taux de succès global non établi.
+>
 > 🔄 **À revoir si** des candidats issus de ces méthodes montrent un taux de succès clinique supérieur à la référence historique sur un nombre significatif de programmes.
 
 **Renvois** — Couche : apprendre et décider, fabriquer.
@@ -305,6 +314,7 @@ Et pour la convergence 37 : **une accélération de la production de résultats 
 **À ne pas confondre avec.** **La fraude**, qui est marginale ; l'essentiel du problème relève de la variabilité, de la documentation incomplète et des incitations.
 
 > ⏱ **État au 23/08/2026** — contrainte active. Pratiques d'amélioration en diffusion — préenregistrement, partage de données et de protocoles, revues de réplication — sans qu'un effet global soit établi.
+>
 > 🔄 **À revoir si** un taux de réplication mesuré progresse significativement dans une discipline majeure sur une période de plusieurs années.
 
 **Renvois** — Couche : fabriquer, vérifier · Convergences : découverte scientifique (37), biologie programmable (41) · Voir aussi : chapitre 4.
@@ -334,6 +344,7 @@ Et pour la convergence 37 : **une accélération de la production de résultats 
 **À ne pas confondre avec.** **La bioéthique**, qui traite de l'acceptabilité morale des usages — question légitime, distincte, et que ce volume n'arbitre pas.
 
 > ⏱ **État au 23/08/2026** — contrainte active. Cadres nationaux hétérogènes ; travaux internationaux en cours sur la vérification des commandes de séquences et sur l'évaluation des recherches à risque.
+>
 > 🔄 **À revoir si** un mécanisme de vérification devient une pratique standard chez la majorité des fournisseurs de synthèse.
 
 **Renvois** — Couche : vérifier · Convergence : biologie programmable (41).

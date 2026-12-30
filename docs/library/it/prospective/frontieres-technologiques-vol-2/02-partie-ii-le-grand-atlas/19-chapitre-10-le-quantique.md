@@ -56,6 +56,7 @@ S'y ajoutent l'infrastructure de refroidissement et de contrôle, dont le volume
 **À ne pas confondre avec.** **Les capteurs quantiques** (ch. 7), dont la maturité est sans commune mesure et dont les progrès n'indiquent rien sur le calcul. **Les communications quantiques**, traitées plus bas. **Le recuit quantique**, qui n'est pas universel.
 
 > ⏱ **État au 23/08/2026** — 🔭 prospectif. Machines disponibles en accès distant, démonstrations d'avantage sur des problèmes construits à cet effet, aucun avantage établi sur un problème d'intérêt pratique. Les feuilles de route des acteurs s'expriment désormais en qubits logiques, ce qui est un progrès de formulation.
+>
 > 🔄 **À revoir si** un avantage quantique est démontré sur un problème d'intérêt industriel, avec une machine à qubits logiques, et reproduit indépendamment.
 
 **Renvois** — Couche : calculer · Courant : Quantum Tech (ch. 35) · Voir aussi : cryptographie post-quantique (ch. 29).
@@ -85,6 +86,7 @@ S'y ajoutent l'infrastructure de refroidissement et de contrôle, dont le volume
 **À ne pas confondre avec.** **L'atténuation d'erreur**, qui corrige statistiquement les résultats après coup, sans corriger le calcul lui-même. Elle permet d'exploiter des machines bruitées pour certaines tâches, mais ne s'étend pas aux calculs longs.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Franchissement du seuil démontré sur de petits systèmes ; premiers qubits logiques opérationnels en nombre très limité. Le passage à l'échelle est le sujet actif.
+>
 > 🔄 **À revoir si** un système démontre plusieurs dizaines de qubits logiques exploitables simultanément avec une durée de calcul utile.
 
 **Renvois** — Couche : calculer.
@@ -114,6 +116,7 @@ S'y ajoutent le **débit**, faible, et le fait que **cela ne résout qu'un probl
 **À ne pas confondre avec.** **Le calcul quantique**, dont c'est un domaine entièrement distinct. **La cryptographie post-quantique** (ch. 29), qui n'a rien de quantique — c'est de la cryptographie classique résistante à un attaquant quantique.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Liaisons opérationnelles sur des périmètres restreints et démonstrations satellitaires ; répéteurs quantiques en recherche.
+>
 > 🔄 **À revoir si** un répéteur quantique fonctionnel permet une liaison longue distance sans relais de confiance.
 
 **Renvois** — Couche : relier, vérifier · Voir aussi : cryptographie post-quantique (ch. 29).

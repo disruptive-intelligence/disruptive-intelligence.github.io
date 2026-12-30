@@ -56,6 +56,7 @@ La troisième, défendue notamment par Yann LeCun sous le nom de JEPA, prédit *
 Côté robots, une nouvelle famille s'impose : le **modèle d'action du monde**. Il prédit à la fois ce qui va se passer et le geste à faire. Runway, connu pour ses outils de création vidéo, a publié sous licence libre Praxis-1, construit à partir d'un modèle vidéo. Le système arrive en tête de sa catégorie sur un test de NVIDIA, tout en confondant parfois des objets semblables.[^f13-praxis] Meta et AMI Labs, l'entreprise de Yann LeCun, ont publié trois études favorables à l'approche JEPA ; elles émanent de ses promoteurs et attendent une évaluation indépendante.[^f13-jepa]
 
 > ⏱ **État au 30/12/2026** — 🔬 émergent, en accélération. Environnements interactifs générés en temps réel, premiers modèles d'action du monde publiés librement ; la fiabilité sur un horizon long et lors des contacts reste à établir.
+>
 > 🔄 **À revoir si** un modèle du monde permet un apprentissage de manipulation en environnement varié avec un volume d'interactions réelles réduit d'un ordre de grandeur.
 
 **Renvois** — Couche : apprendre et décider · Courants : Physical AI, embodied AI (ch. 33) · Convergences : robotique généraliste (36), autonomie mobile (39).
@@ -99,6 +100,7 @@ Côté robots, une nouvelle famille s'impose : le **modèle d'action du monde**.
 La durée des tâches progresse aussi. Physical Intelligence annonce que son modèle π1 mène des tâches de près de sept minutes, contre 39 secondes pour le précédent. Ce sont des essais internes, non vérifiés de façon indépendante.[^f13-pi1] Enfin, une variante ajoute la mesure des efforts aux images et au langage, car certains gestes, comme visser une ampoule, se réussissent au toucher bien plus qu'à la vue.[^f13-eka]
 
 > ⏱ **État au 30/12/2026** — 🔬 émergent, en essais industriels. Taux de réussite de 96 à 98 % annoncés sur des tâches étroites, à cadence réduite et avec assistance humaine ; pas encore d'exploitation sans surveillance.
+>
 > 🔄 **À revoir si** un jeu de données d'interaction physique partagé entre plusieurs plateformes atteint une taille permettant un transfert mesurable d'une plateforme à une autre.
 
 **Renvois** — Couche : percevoir, apprendre, agir · Courants : Physical AI, embodied AI (ch. 33) · Convergence : robotique généraliste (36).
@@ -124,6 +126,7 @@ La durée des tâches progresse aussi. Physical Intelligence annonce que son mod
 **Où en est-on à la fin de 2026.** Une piste intermédiaire prend de l'ampleur : faire porter l'expérience par des humains. La start-up franco-américaine Genesis AI équipe des travailleurs de gants à capteurs et nourrit son modèle avec leurs gestes ; elle a levé 500 millions de dollars en novembre.[^f13-genesis] Le corps qui apprend n'est alors plus celui du robot, mais celui de l'ouvrier, ce qui soulève une question sociale encore peu discutée : à qui appartient un savoir-faire enregistré ?
 
 > ⏱ **État au 30/12/2026** — cadrage, avec des travaux actifs. Le débat entre apprendre en agissant et apprendre en regardant se règle en pratique par une combinaison des deux.
+>
 > 🔄 **À revoir si** un apprentissage par interaction produit une capacité qu'aucun apprentissage sur données n'a permis d'obtenir, de façon reproductible.
 
 **Renvois** — Couche : percevoir, apprendre, agir.
@@ -159,6 +162,7 @@ Une seconde amélioration consiste à prédire **une courte série de gestes** d
 **Où en est-on à la fin de 2026.** La recherche de données moins chères est devenue une industrie. NVIDIA a publié 100 000 heures de vidéos filmées à la première personne, qui montrent des mains humaines au travail.[^f13-groot] L'entreprise a aussi ouvert un outil qui décrit automatiquement ces vidéos pour 72 centimes l'heure, contre 88 dollars avec un grand modèle généraliste, d'après ses propres mesures.[^f13-flora] La condition de révision inscrite dans cette fiche, une collecte nettement moins coûteuse que la téléopération, est donc en train d'être remplie pour la quantité. Reste à démontrer que ces vidéos, dépourvues de toute mesure de force, enseignent vraiment le geste.
 
 > ⏱ **État au 30/12/2026** — 🏭 déployé en recherche et en pré-industrialisation. La vidéo humaine à grande échelle complète désormais la téléopération ; sa valeur pour les gestes en force reste à établir.
+>
 > 🔄 **À revoir si** une méthode de collecte permet d'acquérir des démonstrations à un coût significativement inférieur à la téléopération individuelle.
 
 **Renvois** — Convergence : robotique généraliste (36) · Voir aussi : téléopération (ch. 15).
@@ -190,6 +194,7 @@ Trois précautions limitent ce risque. On utilise plusieurs mesures plutôt qu'u
 En robotique, la voie dominante reste l'entraînement massif en simulation. L'entreprise Eka annonce ainsi des robots capables de saisir des objets jamais vus au rythme d'environ 1 500 prises par heure.[^f13-eka]
 
 > ⏱ **État au 30/12/2026** — 🏭 déployé, méthode établie, en simulation pour les robots et au cœur des modèles de raisonnement. Le détournement de la mesure reste le défaut caractéristique.
+>
 > 🔄 **À revoir si** un apprentissage direct sur système physique devient praticable en toute sécurité et en un nombre d'essais raisonnable.
 
 **Renvois** — Couche : apprendre et décider.
@@ -229,6 +234,7 @@ En robotique, la voie dominante reste l'entraînement massif en simulation. L'en
 **Où en est-on à la fin de 2026.** Les simulateurs sont devenus des infrastructures partagées. NVIDIA a publié en novembre 2026 la version 3.0 d'Isaac Lab, son cadre libre d'apprentissage robotique, en même temps que son modèle GR00T 2.[^f13-groot] Une frontière s'efface aussi : un modèle du monde appris sur des vidéos peut servir de simulateur. Il est plus réaliste à l'œil qu'un moteur physique, mais il ne garantit aucune loi de la mécanique. Beaucoup d'équipes utilisent donc le premier pour la vision et le second pour les forces.
 
 > ⏱ **État au 30/12/2026** — 🏭 déployé pour la locomotion, 🔬 émergent pour la manipulation. Les simulateurs libres sont devenus communs à tout le secteur ; les modèles vidéo commencent à les compléter pour l'apparence des scènes.
+>
 > 🔄 **À revoir si** un simulateur de contact atteint une fidélité permettant un transfert direct de comportements de manipulation fine sans réglage sur le système réel.
 
 **Renvois** — Couche : apprendre et décider · Convergences : robotique généraliste (36), autonomie mobile (39).
@@ -262,6 +268,7 @@ S'y ajoute la **taille des données disponibles**, sans commune mesure avec cell
 Le sujet est aussi devenu stratégique. La Chine soumet à licence, depuis le 29 décembre 2026, l'exportation de certains robots, articulations et mains robotiques.[^f13-chine] Une entreprise européenne qui bâtit son projet sur ces composants doit désormais prévoir une seconde source.
 
 > ⏱ **État au 30/12/2026** — 🔬 émergent. Plusieurs socles disponibles, dont des libres ; le transfert entre machines reste partiel et l'accès aux composants devient un sujet de contrôle à l'exportation.
+>
 > 🔄 **À revoir si** un modèle pré-entraîné sur données mutualisées surpasse, sur une plateforme donnée, un modèle entraîné uniquement sur les données de cette plateforme.
 
 **Renvois** — Convergence : robotique généraliste (36).

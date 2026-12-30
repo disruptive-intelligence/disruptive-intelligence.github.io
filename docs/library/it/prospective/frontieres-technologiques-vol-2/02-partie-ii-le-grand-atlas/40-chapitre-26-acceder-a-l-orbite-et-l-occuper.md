@@ -40,6 +40,7 @@ Et une conséquence de second ordre, plus importante que la première : **une ba
 **À ne pas confondre avec.** La **réduction du coût d'accès à l'espace** en général, qui dépend aussi de la miniaturisation des charges utiles et de la production en série des satellites.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Cadence de lancement mondiale en forte croissance ; réutilisation devenue standard sur une part significative des lancements ; plusieurs acteurs en développement.
+>
 > 🔄 **À revoir si** un lanceur atteint une réutilisation complète — tous étages — avec un délai de remise en vol de quelques jours.
 
 **Renvois** — Couche : infrastructure spatiale · Courant : New Space (ch. 35) · Voir aussi : volume 1, chapitre 22.
@@ -69,6 +70,7 @@ Et une conséquence de second ordre, plus importante que la première : **une ba
 **À ne pas confondre avec.** Les systèmes **géostationnaires**, dont l'architecture, la latence, la durée de vie et l'économie sont entièrement différentes.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Plusieurs constellations opérationnelles en communication ; croissance rapide du nombre d'objets actifs ; production en série de satellites devenue une industrie.
+>
 > 🔄 **À revoir si** une contrainte réglementaire limite le nombre d'objets déployables en orbite basse.
 
 **Renvois** — Couche : infrastructure spatiale, relier · Voir aussi : réseaux non terrestres (ch. 24), débris (ch. 27).
@@ -106,6 +108,7 @@ La **bande spectrale** — selon qu'on observe dans le visible, l'infrarouge ou 
 **À ne pas confondre avec.** La **cartographie**, qui est un produit dérivé ; l'observation fournit des mesures répétées, dont la valeur vient souvent de la comparaison entre dates.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, en forte croissance. Multiplication des constellations, baisse du coût d'accès, revisite quotidienne ou infra-quotidienne disponible sur une part croissante du globe.
+>
 > 🔄 **À revoir si** le traitement automatisé à bord devient standard, ce qui supprimerait la contrainte de descente de données brutes.
 
 **Renvois** — Couche : infrastructure spatiale, percevoir · Voir aussi : SAR (ch. 6), hyperspectral (ch. 5).
@@ -129,6 +132,7 @@ La **bande spectrale** — selon qu'on observe dans le visible, l'infrarouge ou 
 **Ce que cela implique.** Le choix n'est pas entre gros et petit satellites mais entre **peu d'objets durables et nombreux objets renouvelés** — deux modèles économiques différents, adaptés à des missions différentes.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Production en série de plateformes standardisées établie ; segment des très petits satellites mature.
+>
 > 🔄 **À revoir si** une mission exigeant une grande optique est réalisée par assemblage en orbite plutôt que par lancement d'un objet unique.
 
 **Renvois** — Couche : infrastructure spatiale.
@@ -152,6 +156,7 @@ La **bande spectrale** — selon qu'on observe dans le visible, l'infrarouge ou 
 **À ne pas confondre avec.** Le **segment spatial**, c'est-à-dire les satellites eux-mêmes. La distinction est standard dans le domaine et elle est éclairante : les coûts se répartissent entre les deux de façon souvent inattendue.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Développement de services de stations partagées, ce qui abaisse la barrière d'entrée pour les petits opérateurs.
+>
 > 🔄 **À revoir si** le traitement à bord réduit significativement les besoins de descente pour les missions d'observation.
 
 **Renvois** — Couche : infrastructure spatiale · Voir aussi : calcul en orbite (ch. 27), communications optiques (ch. 24).

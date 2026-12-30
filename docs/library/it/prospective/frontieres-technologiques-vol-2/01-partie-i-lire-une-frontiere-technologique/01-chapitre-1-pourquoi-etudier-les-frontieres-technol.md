@@ -113,6 +113,7 @@ Ce volume se lit de trois manières, et les trois sont légitimes.
 **Chaque fiche porte deux lignes datées**, en position constante :
 
 > ⏱ **État au JJ/MM/AAAA** — maturité, déploiement, verrou actif.
+>
 > 🔄 **À revoir si** — l'événement observable qui rendrait cette fiche obsolète.
 
 Tout le reste de la fiche est écrit pour ne pas dater. Si vous lisez ce livre trois ans après sa publication, considérez ces deux lignes comme périmées et le reste comme valide — c'est ainsi qu'il a été conçu.

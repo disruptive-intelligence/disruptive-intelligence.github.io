@@ -46,6 +46,7 @@ Le balayage peut être mécanique, à micro-miroirs, ou entièrement électroniq
 **Termes voisins.** *ToF* et *FMCW* désignent les deux principes, non deux produits. *Télémètre laser* désigne un dispositif à point unique, sans balayage.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Coût unitaire en baisse continue, intégration croissante en série automobile. Le balayage sans pièce mobile et la modulation de fréquence progressent ; les architectures cohabitent.
+>
 > 🔄 **À revoir si** un lidar à balayage entièrement électronique atteint une production en grande série à un coût comparable à celui d'une caméra de qualité automobile.
 
 **Renvois** — Couche : percevoir · Courant : autonomous systems (ch. 33) · Convergences : autonomie mobile (39), robotique généraliste (36).
@@ -73,6 +74,7 @@ Le balayage peut être mécanique, à micro-miroirs, ou entièrement électroniq
 **À ne pas confondre avec.** **Le lidar**, et **le SAR**, qui est une technique particulière traitée séparément.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Généralisation en automobile ; progression de la résolution par augmentation du nombre de voies et montée en fréquence.
+>
 > 🔄 **À revoir si** des radars à haute résolution angulaire atteignent un coût de série permettant de remplacer plutôt que de compléter d'autres capteurs.
 
 **Renvois** — Couche : percevoir · Convergence : autonomie mobile (39).
@@ -108,6 +110,7 @@ Une variante importante, l'**interférométrie**, compare deux acquisitions du m
 **Termes voisins.** *InSAR* pour l'interférométrie. *Ouverture synthétique* est la traduction directe et s'emploie.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, en forte croissance. La multiplication des constellations à petits satellites a réduit le coût d'accès et augmenté la fréquence de revisite ; le traitement à bord progresse.
+>
 > 🔄 **À revoir si** la formation d'images SAR devient couramment embarquée, ce qui supprimerait la contrainte de descente de données brutes.
 
 **Renvois** — Couche : percevoir · Courant : SpaceTech (ch. 35) · Convergence : intelligence distribuée (38).
@@ -139,6 +142,7 @@ Une variante importante, l'**interférométrie**, compare deux acquisitions du m
 **À ne pas confondre avec.** **Le positionnement satellitaire**, qui est une référence externe. Les deux sont complémentaires et non substituables.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Les capteurs microfabriqués ont diffusé massivement à bas coût ; les technologies de haute performance restent coûteuses et soumises à contrôle à l'exportation dans certaines classes.
+>
 > 🔄 **À revoir si** une technologie de gyromètre de haute performance devient fabricable par les procédés de la microélectronique de masse.
 
 **Renvois** — Couche : percevoir · Convergences : autonomie mobile (39), robotique généraliste (36).
@@ -168,6 +172,7 @@ Une variante importante, l'**interférométrie**, compare deux acquisitions du m
 **À ne pas confondre avec.** **« GPS »**, qui désigne l'une des constellations et s'emploie abusivement comme nom générique. **Les systèmes d'augmentation**, qui améliorent la précision par des corrections transmises séparément.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, infrastructure critique. Plusieurs constellations opérationnelles ; l'authentification des signaux civils progresse mais le parc de récepteurs déployés ne l'exploite pas.
+>
 > 🔄 **À revoir si** une part significative du parc de récepteurs critiques bascule sur des signaux authentifiés — ou si une source de temps alternative de précision comparable devient largement disponible.
 
 **Renvois** — Couche : percevoir, relier · Convergences : autonomie mobile (39), intelligence distribuée (38) · Voir aussi : chapitre 45 — les dépendances que personne n'a décidées.
@@ -209,6 +214,7 @@ Une variante importante, l'**interférométrie**, compare deux acquisitions du m
 **À ne pas confondre avec.** **Le SLAM**, qui construit une carte tout en s'y localisant, sans référence absolue — il fournit une position relative, pas une position dans un repère global.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent en diffusion. Composants matures pris séparément ; l'intégration robuste et certifiable est le sujet actif, avec une demande en forte croissance.
+>
 > 🔄 **À revoir si** un référentiel de certification impose une capacité de navigation de secours dans un secteur civil réglementé — ce qui transformerait un sujet d'ingénierie en obligation de conception.
 
 **Renvois** — Couche : percevoir · Convergences : autonomie mobile (39) · Voir aussi : chapitre 45.
@@ -234,6 +240,7 @@ Une variante importante, l'**interférométrie**, compare deux acquisitions du m
 **À ne pas confondre avec.** **Une caméra rapide**, qui produit beaucoup d'images ordinaires. Ici, il n'y a pas d'images du tout.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Capteurs disponibles commercialement, applications industrielles de niche établies, adoption générale limitée par l'écosystème logiciel.
+>
 > 🔄 **À revoir si** des modèles d'apprentissage traitant nativement des flux d'événements atteignent des performances comparables à celles obtenues sur images sur une tâche de référence.
 
 **Renvois** — Couche : percevoir · Convergences : robotique généraliste (36), intelligence distribuée (38).
@@ -253,6 +260,7 @@ Une variante importante, l'**interférométrie**, compare deux acquisitions du m
 **À ne pas confondre avec.** **Le radar**, inutilisable sous l'eau, et **le lidar**, dont la portée y est de quelques dizaines de mètres au mieux.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, domaine mature. Progression du traitement et de l'autonomie des plateformes porteuses.
+>
 > 🔄 **À revoir si** un moyen de communication sous-marine à haut débit et longue portée devient disponible — ce qui lèverait la contrainte la plus structurante du domaine.
 
 **Renvois** — Couche : percevoir · Convergence : autonomie mobile (39).

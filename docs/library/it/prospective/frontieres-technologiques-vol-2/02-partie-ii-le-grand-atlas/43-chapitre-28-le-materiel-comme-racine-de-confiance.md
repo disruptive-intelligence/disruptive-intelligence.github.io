@@ -44,6 +44,7 @@ S'y ajoutent **l'impossibilité de corriger** un défaut matériel autrement qu'
 **Termes voisins.** *Secure element*, *TPM*, *HSM* désignent trois formes du même principe, à des niveaux d'intégration et de résistance différents.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, présent dans la quasi-totalité des équipements récents. Extension aux équipements industriels et aux objets connectés plus lente, portée par des exigences réglementaires.
+>
 > 🔄 **À revoir si** une exigence réglementaire impose un ancrage matériel vérifiable sur une classe large d'équipements connectés.
 
 **Renvois** — Couche : vérifier · Courant : Trust Technologies (ch. 35) · Convergence : intelligence distribuée (38).
@@ -75,6 +76,7 @@ S'y ajoutent **l'impossibilité de corriger** un défaut matériel autrement qu'
 **Termes voisins.** *TEE*, *enclave*, *confidential computing* désignent la même famille — le dernier terme insistant sur l'usage, les deux premiers sur le mécanisme.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Disponible chez les principaux fournisseurs de cloud et sur les processeurs récents ; adoption croissante pour les données réglementées.
+>
 > 🔄 **À revoir si** une catégorie d'attaque par canal auxiliaire remet en cause l'isolation d'une génération largement déployée.
 
 **Renvois** — Couche : vérifier, calculer · Courant : Trust Technologies (ch. 35).
@@ -100,6 +102,7 @@ S'y ajoutent **l'impossibilité de corriger** un défaut matériel autrement qu'
 **À ne pas confondre avec.** L'**authentification**, qui établit une identité ; l'attestation établit un état.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent en généralisation. Mécanismes disponibles largement, infrastructure de vérification à l'échelle encore en construction.
+>
 > 🔄 **À revoir si** un service d'attestation interopérable entre fabricants et fournisseurs devient largement disponible.
 
 **Renvois** — Couche : vérifier.
@@ -119,6 +122,7 @@ S'y ajoutent **l'impossibilité de corriger** un défaut matériel autrement qu'
 **À ne pas confondre avec.** Les **langages à sûreté mémoire**, qui traitent le même problème à la source. Les deux approches sont complémentaires et progressent à des rythmes différents.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Mécanismes disponibles sur certaines architectures, adoption progressive.
+>
 > 🔄 **À revoir si** une exigence réglementaire impose la sûreté mémoire sur une classe de logiciels critiques.
 
 **Renvois** — Couche : vérifier, calculer.

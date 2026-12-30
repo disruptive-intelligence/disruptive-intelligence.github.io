@@ -46,6 +46,7 @@ up:
 **Termes voisins.** *GPU*, *TPU*, *NPU*, *ASIC* désignent des points sur un continuum entre généralité et spécialisation — et non quatre familles distinctes.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Demande supérieure à l'offre sur les segments de pointe ; disponibilité soumise à des contrôles à l'exportation dans plusieurs juridictions. L'inférence représente une part croissante et parfois majoritaire des besoins.
+>
 > 🔄 **À revoir si** une architecture logicielle dominante s'écarte suffisamment du motif matriciel pour rendre inefficace la génération d'accélérateurs en place.
 
 **Renvois** — Couche : calculer · Courants : IA générative, AI factories (ch. 32) · Convergences : énergie et calcul (40), intelligence distribuée (38).
@@ -79,6 +80,7 @@ up:
 **Termes voisins.** *Packaging avancé*, *intégration 2.5D et 3D*, *collage hybride* désignent des techniques d'un même mouvement.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé et en généralisation. Capacité d'assemblage avancé identifiée comme facteur limitant chez plusieurs acteurs ; normalisation des interfaces entre puces en cours.
+>
 > 🔄 **À revoir si** une norme d'interface entre puces d'origines différentes devient assez répandue pour qu'un marché de composants assemblables apparaisse.
 
 **Renvois** — Couche : calculer · Convergence : énergie et calcul (40).
@@ -104,6 +106,7 @@ up:
 **À ne pas confondre avec.** **La mémoire vive classique**, dont l'objectif est la capacité. **Le cache**, intégré au processeur, bien plus rapide et bien plus petit.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé. Capacité de production identifiée comme facteur limitant de l'ensemble de la filière des accélérateurs.
+>
 > 🔄 **À revoir si** une technologie de mémoire offre simultanément la bande passante de l'empilement et la capacité de la mémoire classique.
 
 **Renvois** — Couche : calculer · Convergences : énergie et calcul (40), intelligence distribuée (38).
@@ -133,6 +136,7 @@ S'y ajoutent la conversion entre analogique et numérique aux frontières du blo
 **À ne pas confondre avec.** **Le cache**, qui rapproche la donnée sans changer le lieu du calcul. **Le neuromorphique**, qui partage la colocalisation mais s'en distingue par le mode de communication.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Démonstrateurs et premiers composants commerciaux sur des niches ; adoption générale limitée par la précision et l'écosystème.
+>
 > 🔄 **À revoir si** un composant de calcul en mémoire atteint une précision suffisante pour une charge d'inférence courante, avec des performances reproductibles d'un exemplaire à l'autre.
 
 **Renvois** — Couche : calculer · Convergences : énergie et calcul (40), intelligence distribuée (38) · Voir aussi : calcul analogique (ch. 9).
@@ -158,6 +162,7 @@ L'observation qui a rendu la technique possible est empirique : sur de nombreuse
 **À ne pas confondre avec.** **Le calcul analogique**, dont l'imprécision est physique et non choisie. Ici, la précision est réduite délibérément et reste parfaitement reproductible.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, pratique standard. Les formats très courts sont supportés nativement par les accélérateurs récents.
+>
 > 🔄 **À revoir si** une méthode d'évaluation devient standard pour mesurer la dégradation induite sur les cas rares — ce qui rendrait l'arbitrage explicite plutôt qu'empirique.
 
 **Renvois** — Couche : calculer · Convergence : intelligence distribuée (38).
@@ -179,6 +184,7 @@ L'observation qui a rendu la technique possible est empirique : sur de nombreuse
 **À ne pas confondre avec.** **L'ASIC**, figé mais optimal. **Le processeur**, programmable au sens logiciel. Le FPGA occupe une position intermédiaire : plus souple qu'un ASIC, plus efficace qu'un processeur, plus difficile à mettre en œuvre que les deux.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé, technologie mature. Concurrencé par les accélérateurs spécialisés sur les charges régulières, conservé pour la latence et l'adaptabilité.
+>
 > 🔄 **À revoir si** les outils de conception réduisent significativement le coût d'entrée en compétence.
 
 **Renvois** — Couche : calculer.

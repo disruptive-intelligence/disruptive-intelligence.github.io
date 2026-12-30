@@ -42,6 +42,7 @@ S'y ajoutent l'intégration de la source laser, la sensibilité en température,
 **Termes voisins.** *Silicon photonics* · *optique co-packagée* désigne l'intégration au plus près du processeur.
 
 > ⏱ **État au 23/08/2026** — 🏭 déployé pour les liaisons de centre de calcul, 🔬 émergent pour l'intégration au plus près du processeur, en industrialisation rapide.
+>
 > 🔄 **À revoir si** l'optique co-packagée devient l'architecture par défaut des accélérateurs de grande taille.
 
 **Renvois** — Couche : calculer, relier · Convergence : énergie et calcul (40).
@@ -67,6 +68,7 @@ Ce dernier point est décisif : le calcul photonique excelle sur une opération 
 **À ne pas confondre avec.** **La photonique intégrée**, qui transporte. La confusion est fréquente et coûteuse : la première est déployée, le second est prospectif.
 
 > ⏱ **État au 23/08/2026** — 🔭 prospectif, avec des démonstrateurs et quelques produits de niche.
+>
 > 🔄 **À revoir si** un système photonique démontre un avantage net sur une charge complète — et non sur une opération isolée — conversions comprises.
 
 **Renvois** — Couche : calculer · Convergence : énergie et calcul (40).
@@ -100,6 +102,7 @@ S'y ajoute **l'absence complète d'écosystème** : outils, formats, jeux de don
 **À ne pas confondre avec.** **Les réseaux de neurones artificiels courants**, qui s'exécutent sur du matériel conventionnel et n'ont d'inspiration biologique que le nom. **Le calcul analogique**, avec lequel le neuromorphique se combine souvent sans se confondre.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent. Puces disponibles auprès de plusieurs acteurs, applications de niche établies en traitement de signal à très faible consommation, adoption générale absente.
+>
 > 🔄 **À revoir si** une méthode d'entraînement native atteint des performances comparables au paradigme dominant sur une tâche de référence reconnue.
 
 **Renvois** — Couche : calculer · Convergence : intelligence distribuée (38) · Voir aussi : caméras événementielles (ch. 6).
@@ -125,6 +128,7 @@ S'y ajoute **l'absence complète d'écosystème** : outils, formats, jeux de don
 **À ne pas confondre avec.** **La faible précision numérique**, qui est un choix reproductible et contrôlé.
 
 > ⏱ **État au 23/08/2026** — 🔬 émergent, essentiellement sous la forme du calcul en mémoire.
+>
 > 🔄 **À revoir si** une technique d'étalonnage automatique rend les performances reproductibles à l'échelle d'une production de série.
 
 **Renvois** — Couche : calculer.
@@ -142,6 +146,7 @@ S'y ajoute **l'absence complète d'écosystème** : outils, formats, jeux de don
 **À ne pas confondre avec.** **Le calcul quantique à supraconducteurs**, qui utilise des circuits similaires mais pour un tout autre principe — il s'agit ici de logique classique très rapide, pas de qubits.
 
 > ⏱ **État au 23/08/2026** — 🔭 prospectif. Domaine de recherche ancien, applications limitées à l'instrumentation.
+>
 > 🔄 **À revoir si** la cryogénie devient de toute façon nécessaire à grande échelle pour une autre raison — le coût du refroidissement serait alors déjà payé.
 
 **Renvois** — Couche : calculer.
