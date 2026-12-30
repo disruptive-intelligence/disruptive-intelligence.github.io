@@ -53,7 +53,6 @@ sources:
 
 ---
 
-
 > **Note de clôture**
 >
 > De la collecte des preuves à l’analyse des artefacts, chaque étape de l’investigation doit pouvoir être expliquée et défendue devant un tribunal.

@@ -56,7 +56,7 @@ sources:
 
 > **Note de clôture**
 >
-> Ce cours a été conçu pour enseigner la sécurité applicative comme une discipline complète — du code à la production, de l'attaque à la défense, de la vulnérabilité individuelle au programme d'entreprise.
+> La sécurité applicative se travaille du code jusqu’à la production, à l’échelle d’une vulnérabilité comme à celle d’un programme d’entreprise.
 >
 > SecureHealth illustre une transformation que toute organisation peut réaliser : en 12 mois, une équipe sans référent sécurité est passée de 3 vulnérabilités critiques à un score SAMM de 2.0/3, un pipeline DevSecOps complet, des Security Champions formés, un bug bounty actif, et la capacité de détecter et contenir un incident supply chain en 48 heures. Le coût : 50-150K€/an. Le coût de ne rien faire : 4-10M€ par breach.
 >

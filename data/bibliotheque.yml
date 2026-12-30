@@ -63,7 +63,7 @@
       label: 🧬 Forensic
       description: Collecter et analyser les traces d'un incident sur disque, en mémoire et dans les journaux.
       mots: [forensic, forensique, investigation numérique, preuve numérique, enquête pénale, criminologie]
-      notes: [Investigation numérique (forensic), DFIR avec l'EDR]
+      notes: [Forensic Windows par la pratique, Investigation numérique (forensic), DFIR avec l'EDR]
     - id: hardening
       label: 🧱 Hardening
       description: Réduire la surface d'attaque des systèmes, des identités et des applications.
