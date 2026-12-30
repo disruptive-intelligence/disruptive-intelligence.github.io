@@ -87,6 +87,7 @@
 "JavaScript": "La sécurité côté client et une synthèse du langage."
 "SQL": "Interroger, croiser, modifier et structurer une base de données."
 "Assembleur": "Registres, mémoire, pile et fonctions, jusqu'à la lecture de binaires."
+"Virtualisation, conteneurs et automatisation": "Hyperviseurs, clusters, sécurité, conteneurs, infrastructure as code et CI/CD : comprendre les briques et leurs conséquences."
 "Docker": "Comprendre la conteneurisation et faire ses premiers pas avec Docker."
 "Kubernetes": "Pourquoi Kubernetes existe et ce qu'il orchestre."
 "Conteneurs — Docker & Kubernetes": "Construire, orchestrer, exploiter et sécuriser des conteneurs."

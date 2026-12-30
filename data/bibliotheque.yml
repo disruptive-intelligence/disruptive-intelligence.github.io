@@ -248,10 +248,13 @@
           notes: [Assembleur]
     - id: conteneurs
       label: 📦 Conteneurs & automatisation
-      description: Conteneuriser avec Docker, orchestrer avec Kubernetes, automatiser avec Ansible.
-      debut: Docker
-      mots: [conteneur, conteneurs, Docker, Kubernetes, DevOps]
+      description: Comprendre la virtualisation, conteneuriser avec Docker, orchestrer avec Kubernetes, automatiser avec Ansible.
+      debut: "Virtualisation, conteneurs et automatisation"
+      mots: [conteneur, conteneurs, Docker, Kubernetes, DevOps, virtualisation, hyperviseur, VMware, Proxmox]
       groups:
+        - label: 🧱 Virtualisation
+          description: "Les hyperviseurs, puis le chemin vers les conteneurs et l'automatisation."
+          notes: ["Virtualisation, conteneurs et automatisation"]
         - label: 📦 Conteneurs
           description: "Docker puis Kubernetes."
           notes: [Docker, Kubernetes, Conteneurs — Docker & Kubernetes]

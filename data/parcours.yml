@@ -93,6 +93,8 @@
   titre: Conteneurs, de Docker à Kubernetes
   description: Conteneuriser une application, l'orchestrer, puis tout reprendre en profondeur, sécurité comprise.
   etapes:
+    - note: "Virtualisation, conteneurs et automatisation"
+      pourquoi: Situer les briques — machines virtuelles, conteneurs, automatisation — avant de manipuler.
     - note: Docker
       pourquoi: Comprendre et manipuler les conteneurs — images, réseau, volumes, Compose.
     - note: Kubernetes
