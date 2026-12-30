@@ -35,7 +35,7 @@ up:
 | **Alimenter** | boucle masse-énergie, autonomie réelle | lithium-ion (21) |
 | **Vérifier** | comportement quand le geste rate | dégradation maîtrisée (30) · détection de sortie de domaine (30) |
 
-**Dix-sept entrées mobilisées** — la dépendance la plus large de tous les dossiers.
+**Seize entrées mobilisées**, réparties sur cinq couches. Seuls les dossiers 38 et 39 en demandent davantage.
 
 **Observation immédiate, et elle est contre-intuitive.** La couche *apprendre* fournit cinq entrées, la couche *agir* quatre. **La convergence dite « robotique » dépend plus fortement de l'apprentissage que de la mécanique** — ce qui n'apparaît dans aucun des récits qui la désignent.
 
@@ -47,7 +47,11 @@ Quatre verrous, hiérarchisés.
 
 **Premier — la fiabilité de la manipulation en contact.** Une démonstration montre une saisie réussie ; une exploitation exige un taux d'échec assez faible pour que le traitement des échecs coûte moins que le gain. **L'écart se compte en ordres de grandeur**, et il n'est pas visible dans une vidéo. Le chapitre 14 en a donné les quatre causes : le contact change brutalement la dynamique, il faut contrôler des forces et non des positions, les objets diffèrent alors qu'ils se ressemblent, et certaines erreurs sont irréversibles.
 
+**Un calcul pour sentir la différence.** Prenons un robot qui effectue 600 gestes par heure, et supposons que chaque échec demande deux minutes d'intervention humaine. À 90 % de réussite, il rate 60 gestes par heure, soit 120 minutes d'aide : il faut deux personnes pour s'occuper d'une seule machine. À 99 %, il rate 6 gestes, soit 12 minutes d'aide, et une personne peut suivre cinq robots. À 99,9 %, l'aide tombe à un peu plus d'une minute par heure, et la même personne peut en suivre cinquante. Les trois machines feraient exactement la même impression dans une vidéo de trente secondes. Économiquement, la première coûte plus cher que le travail manuel et la troisième transforme l'atelier.
+
 **Deuxième — les données d'interaction physique.** L'apprentissage de tâches variées exige des exemples associant observation, instruction et action réelle. Ils s'acquièrent **une démonstration à la fois**, généralement par téléopération. Il n'existe aucun équivalent physique d'un corpus textuel collecté en ligne, et les données recueillies sur une plateforme ne se transposent pas directement sur une autre.
+
+**L'ordre de grandeur, là encore, parle de lui-même.** Un opérateur qui guide un robot à distance produit peut-être une démonstration utile par minute, soit 400 par jour en comptant les pauses et les remises en place. Il faut donc une année de travail à une dizaine de personnes pour approcher le million d'exemples. À titre de comparaison, un million de phrases se télécharge en quelques secondes. C'est cette différence de coût, bien plus que la qualité des algorithmes, qui explique le retard des robots sur les assistants textuels.
 
 **Troisième — le coût de l'actionnement et de la maintenance.** Les actionneurs dominent le coût d'une machine multi-articulée, et leur baisse dépend de la série. La maintenance croît avec le nombre d'articulations sollicitées, et le jeu qui apparaît avec l'usure rend la machine imprécise **sans que ses capteurs le voient**.
 
@@ -71,6 +75,8 @@ Voici l'argument. Si les données étaient abondantes et partagées, la fiabilit
 
 ---
 
+**Ce que l'on oublie souvent : la vitesse.** Un taux de réussite se lit toujours avec une cadence. Un robot qui réussit 98 % de ses gestes en travaillant deux fois moins vite que prévu doit être acheté en deux exemplaires pour tenir le même poste. Le coût d'achat double, la surface occupée aussi, et l'entretien porte sur deux machines. Une fiabilité obtenue par la lenteur n'est donc pas fausse, mais elle déplace le problème vers le capital. Les trois grandeurs à demander ensemble sont la réussite, la cadence et la fréquence de l'aide humaine.
+
 ## ⑤ Quel mur domine
 
 **Deux murs, parmi les cinq du volume 1.**
@@ -92,6 +98,8 @@ Voici l'argument. Si les données étaient abondantes et partagées, la fiabilit
 **Le transfert depuis la simulation.** Il fonctionne bien pour la locomotion, où la physique est dominée par des effets bien modélisés. Il fonctionne mal pour la manipulation fine, où le contact est mal simulé. **Cet écart indique exactement où le progrès compte.**
 
 **Le coût des plateformes**, en baisse, notamment sur les architectures d'actionnement à réduction faible.
+
+**La provenance des exemples.** Les gestes ne sont plus seulement enregistrés par des robots téléopérés. Ils le sont aussi par des personnes, filmées à hauteur des yeux ou équipées de gants à capteurs. Cette voie multiplie la quantité disponible et supprime le robot de la phase de collecte. Elle laisse une question ouverte : la main humaine et la pince du robot n'ont ni la même forme ni les mêmes sensations, et rien ne garantit que la leçon de l'une serve entièrement à l'autre.
 
 **Ce qui n'a pas changé.** La densité de puissance des actionneurs. Le compromis entre couple, vitesse et précision. Le jeu qui apparaît avec l'usure. Et l'écart entre démonstration et fiabilité exploitable.
 
@@ -169,5 +177,28 @@ Si la fiabilité franchit le seuil, le goulet devient l'exploitation d'une flott
 **Les déploiements annoncés se révèlent être des environnements structurés déguisés** — objets présentés en position connue, scène préparée. Ce serait le signe que le seuil de variété n'a pas bougé.
 
 **Et une réfutation de la formulation elle-même** : si des machines spécialisées et bon marché captaient les segments visés avant que la généralité n'arrive, la question deviendrait sans objet. **C'est une trajectoire possible et elle n'est pas dans les récits.**
+
+---
+
+## Le dossier relu à la fin de 2026
+
+Ce dossier a été écrit pour rester vrai sans date. Il est néanmoins utile de regarder, quelques mois plus tard, lesquels de ses signaux se sont manifestés.
+
+**Le signal décisif commence à apparaître.** Le dossier demandait des données d'exploitation : réussite, interventions, disponibilité. Boston Dynamics et Hyundai ont publié un premier bilan de ce type. En une semaine d'essai, Atlas a mené à terme 98 % de ses séquences de préparation de pièces, à la moitié de la cadence attendue et avec une aide humaine toutes les vingt minutes environ.[^f36-atlas] Reprenons le calcul de la section ③ avec ces chiffres. Trois interventions par heure de deux minutes chacune représentent six minutes, soit au mieux dix robots suivis par une personne. Comme la cadence est divisée par deux, ces dix robots tiennent cinq postes. Le calcul est favorable sur le papier, à condition que les interventions ne tombent pas en même temps et que la machine tienne des mois. La durée de deux minutes est notre hypothèse ; l'entreprise ne la donne pas. Une semaine d'essai reste par ailleurs bien loin de « plusieurs mois en production », et la publication vient du constructeur.
+
+**La mutualisation des données s'est accélérée.** NVIDIA a mis à disposition 100 000 heures de vidéos de gestes humains, avec les outils qui permettent de s'en servir.[^f36-groot] Un logiciel publié ensuite décrit automatiquement ces vidéos pour moins d'un dollar l'heure, d'après l'entreprise.[^f36-flora] La condition ① de la chronologie se rapproche donc pour la quantité. Elle exige aussi un transfert mesuré entre machines différentes, et cette démonstration publique manque encore.
+
+**Un essai dans un vrai commerce rappelle l'échelle.** À Shanghai, six robots ont accompli 1 730 tâches en vingt-quatre heures dans une supérette.[^f36-agibot] Cela représente une tâche toutes les cinq minutes par robot. C'est un résultat réel, obtenu hors d'un laboratoire. C'est aussi un rythme très inférieur à celui d'un employé, ce qui situe correctement l'étape ④ : les premiers emplois se trouvent là où la présence continue compte plus que la vitesse.
+
+**La concurrence de la spécialisation se confirme.** La dernière réfutation envisagée par le dossier était qu'une machine plus simple prenne le marché avant l'arrivée de la généralité. Plusieurs fabricants d'humanoïdes choisissent déjà une base à roues,[^f36-roues] et des bras industriels ordinaires reçoivent un logiciel capable de saisir des objets variés. La généralité semble donc arriver par morceaux, dans le logiciel et la main, avant d'arriver par la machine entière.
+
+**Un élément n'était pas dans le dossier : la géographie des composants.** La Chine soumet à autorisation, depuis le 29 décembre 2026, l'exportation de certains robots, articulations et mains robotiques.[^f36-chine] Le troisième verrou, celui des actionneurs, n'est plus seulement une question de coût et de série. Il dépend aussi d'une décision politique, qui peut intervenir plus vite qu'une usine ne se construit.
+
+[^f36-atlas]: The Robot Report, [le bilan de l'essai d'Atlas en usine](https://www.therobotreport.com/boston-dynamics-targets-2x-speed-improvement-after-atlas-pilot/), 2026.
+[^f36-groot]: The Robot Report, [NVIDIA publie GR00T 2 et ses vidéos de gestes humains](https://www.therobotreport.com/nvidia-launches-gr00t-2-isaac-lab-3-0-corl/), novembre 2026.
+[^f36-flora]: The Decoder, [un outil libre pour décrire les vidéos de robots](https://the-decoder.com/nvidia-open-sources-flora-to-make-robot-video-labeling-125x-cheaper-than-gpt-6-astra/), 2026.
+[^f36-agibot]: The Robot Report, [six robots dans une supérette de Shanghai](https://www.therobotreport.com/six-agibot-g2-robots-complete-1730-tasks-in-24-hour-shanghai-convenience-store-trial/), 2026.
+[^f36-roues]: IEEE Spectrum, [les humanoïdes passent aux roues](https://spectrum.ieee.org/wheeled-humanoid-robot), 2026.
+[^f36-chine]: The Robot Report, [les contrôles chinois à l'exportation](https://www.therobotreport.com/china-imposes-export-controls-on-robotics/), décembre 2026.
 
 ---

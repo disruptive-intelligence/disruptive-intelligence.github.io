@@ -36,7 +36,7 @@ up:
 | **Percevoir** | mesurer le vivant en continu | biocapteurs (7) |
 | **Vérifier** | statut de ce qui est établi, et cadre | reproductibilité (20) · biosécurité (20) |
 
-**Douze entrées, dont neuf dans un seul chapitre d'atlas** — c'est la dépendance la plus concentrée des six dossiers, et cette concentration est en elle-même un résultat.
+**Douze entrées, dont dix dans un seul chapitre d'atlas** — c'est la dépendance la plus concentrée des six dossiers, et cette concentration est en elle-même un résultat.
 
 ---
 
@@ -44,9 +44,15 @@ up:
 
 **Premier — la montée en échelle de la production.** Le rapport entre surface et volume change avec la taille : dans une grande cuve, l'oxygénation, le mélange et l'évacuation de la chaleur deviennent des problèmes qui n'existaient pas en fiole. **Un procédé qui fonctionne au laboratoire ne fonctionne pas mécaniquement en bioréacteur industriel** — et la purification, qui suit, domine souvent le coût.
 
+**Pourquoi la taille change tout.** Prenez un cube d'un centimètre de côté. Il a un volume de 1 et une surface de 6. Agrandissez-le dix fois dans chaque dimension : son volume est multiplié par mille, sa surface par cent seulement. Chaque unité de volume dispose donc de dix fois moins de surface pour perdre sa chaleur. Une petite fiole refroidit toute seule. Une grande cuve doit être refroidie activement, sinon elle se réchauffe de l'intérieur. Le brassage pose un problème semblable, puisqu'il faut apporter de l'oxygène partout sans malmener des cellules fragiles. On ne passe donc pas d'une échelle à l'autre en recopiant une recette.
+
 **Deuxième — la relation entre séquence et fonction.** Prédire la forme d'une protéine à partir de sa séquence a connu des progrès considérables. **Prédire sa fonction n'a pas suivi**, parce que celle-ci dépend aussi de ses partenaires, de sa localisation, de sa concentration et de son environnement chimique. Les trois problèmes sont régulièrement présentés comme un seul succès.
 
+**L'exemple de la clé.** Connaître la forme exacte d'une clé ne dit pas quelle porte elle ouvre, ni s'il existe une serrure à cet endroit, ni ce qui se trouve derrière. On sait aujourd'hui dessiner la clé avec une précision remarquable. Il reste à savoir ce qu'elle fait dans la maison, avec toutes les autres clés et toutes les autres portes. C'est cette question que l'expérience tranche encore.
+
 **Troisième — la composabilité.** Le pari de l'ingénierie appliqué au vivant suppose qu'un élément caractérisé isolément se comporte de la même façon une fois assemblé. **Il ne le fait pas** : les composants partagent les ressources de la cellule, interagissent avec son métabolisme, et l'hôte tend à éliminer une modification coûteuse par sélection sur les générations.
+
+**Une cellule n'est pas une boîte de briques.** Quand on ajoute une fonction à un programme, le reste du programme n'essaie pas de la supprimer. Une cellule, elle, dépense de l'énergie pour chaque tâche qu'on lui impose. Celles qui perdent la modification grandissent un peu plus vite que les autres. Après de nombreuses divisions, elles deviennent majoritaires et la production s'éteint sans qu'aucune erreur n'ait été commise. L'ingénieur doit donc composer avec un matériau qui évolue.
 
 **Quatrième — la variabilité et la reproductibilité.** Deux cultures conduites identiquement ne donnent pas exactement le même résultat. Cela impose un contrôle par lot bien plus lourd que pour une pièce mécanique, et cela rend la réplication d'un résultat plus difficile que dans les sciences physiques.
 
@@ -67,6 +73,8 @@ up:
 **Position par rapport à la thèse du volume.** La couche éponyme est *fabriquer* ; le maillon en retard y est aussi. **La thèse est partiellement contredite**, et c'était prévu au squelette : quand la couche éponyme est celle où se joue la fabrication, le verrou peut y rester.
 
 ---
+
+**Ce que signifie « qualifié ».** Deux usines peuvent posséder la même cuve. Dans la première, chaque procédure a été écrite, chaque personne formée, chaque nettoyage prouvé et chaque lot archivé ; une autorité est venue le vérifier. Dans la seconde, rien de cela n'existe. La première peut fournir un hôpital, la seconde non. La capacité ne se mesure donc pas en litres installés, mais en litres que quelqu'un accepte de garantir. C'est pour cette raison qu'on ne l'obtient pas en quelques mois, même avec beaucoup d'argent.
 
 ## ⑤ Quel mur domine
 
@@ -140,5 +148,30 @@ Si cette capacité croît, le goulet suivant est **la validation clinique** pour
 **Signaux non informatifs.** Le nombre de séquences conçues. Les performances sur des jeux de test rétrospectifs — qui mesurent la capacité à retrouver ce qu'on sait déjà. Les levées de fonds. Le nombre de publications.
 
 **Ce qui réfuterait l'analyse.** Le coût de production biologique baisse significativement par l'expérience, ce qui indiquerait un apprentissage industriel là où le dossier n'en attend pas. Ou bien un procédé de purification générique réduit le coût de cette étape sur une classe large de produits — ce qui déplacerait le maillon. Ou encore : la capacité de production croît et le goulet ne se déplace pas vers la validation, ce qui invaliderait l'étape ④.
+
+---
+
+## Le dossier relu à la fin de 2026
+
+**Le maillon désigné se mesure désormais.** Dans l'enquête annuelle du cabinet BioPlan, 49 % des entreprises interrogées disent avoir du mal à trouver un sous-traitant disponible pour la production en cellules de mammifères. Elles étaient 41,3 % en 2025 et 39 % en 2024. La difficulté monte à près de 56 % pour les thérapies géniques et cellulaires.[^f41-bioplan] Il s'agit d'une enquête d'opinion auprès de professionnels. Une hausse de dix points en deux ans va cependant dans le sens exact de l'étape ③ : on conçoit plus vite que l'on ne sait produire.
+
+**L'amont s'est encore élargi.** OpenAI affirme que des modèles généralistes savent maintenant proposer des protéines, avec des liaisons confirmées en laboratoire sur cinq cibles.[^f41-openai] D'autres équipes ont conçu par calcul des enzymes qui coupent des protéines choisies, ce qui touche à la fonction et pas seulement à la forme.[^f41-proteases] Le deuxième verrou cède donc par endroits. Ces résultats restent obtenus sur des cibles limitées, et la validation se fait toujours au laboratoire.
+
+**Une voie de contournement mérite l'attention.** Certaines thérapies cherchent à modifier les cellules directement dans le corps du patient, au lieu de les prélever, de les cultiver puis de les réinjecter. Si cette approche réussit, elle supprimera une partie de l'étape de production au lieu de l'accélérer. Une décision américaine sur une première édition génomique de ce type est attendue le 10 mars 2027.[^f41-lonvo] C'est un cas intéressant pour la méthode de ce volume : un goulet peut être élargi, ou bien évité.
+
+**Les règles s'adaptent à la répétition.** L'agence américaine du médicament a proposé un cadre qui évaluerait une plateforme plutôt que chaque variante, pour des traitements destinés à quelques patients.[^f41-plateforme] Le délai réglementaire, second candidat de la section ④, pourrait ainsi raccourcir pour certaines maladies très rares. Rien n'indique qu'il en ira de même pour les traitements courants.
+
+**L'argument de souveraineté remplace celui du prix.** Aux États-Unis, le Pentagone finance une installation de 20 000 litres destinée à produire par voie microbienne des composés jugés essentiels.[^f41-biosphere] Cet acheteur accepte de payer plus cher pour ne pas dépendre d'un fournisseur lointain. C'est précisément le troisième verrou annoncé, la dépendance, qui devient une raison d'investir.
+
+**L'encadrement avance au même moment.** L'Europe discute d'un contrôle obligatoire des commandes de séquences,[^f41-biotech] et les États-Unis l'imposent depuis novembre aux recherches financées par l'État fédéral.[^f41-nstm] Le chapitre 20 explique ce que ces règles vérifient et pourquoi elles s'appliquent aux fournisseurs plutôt qu'aux idées.
+
+[^f41-bioplan]: Contract Pharma, [la tension persistante sur les capacités de production](https://www.contractpharma.com/the-cdmo-capacity-crunch-persists/), août 2026.
+[^f41-openai]: OpenAI, [la conception de protéines par des modèles généralistes](https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities), 2026.
+[^f41-proteases]: Ars Technica, [des protéines conçues pour en couper d'autres](https://arstechnica.com/science/2026/10/researchers-use-ai-to-design-proteins-that-cut-up-other-proteins/), octobre 2026.
+[^f41-lonvo]: Healio, [l'examen prioritaire du traitement d'Intellia](https://www.healio.com/news/allergy-asthma/20260925/fda-grants-priority-review-to-lonvoguran-ziclumeran-for-hereditary-angioedema), septembre 2026.
+[^f41-plateforme]: Hôpital pour enfants de Philadelphie, [un nouveau cadre pour les traitements personnalisés](https://www.chop.edu/news/new-fda-plausible-mechanism-framework-spurs-development-personalized-vivo-prime-editing), 2026.
+[^f41-biosphere]: Breaking Defense, [le contrat de production de Biosphere](https://breakingdefense.com/2026/10/startup-biosphere-wins-pentagon-contract-to-scale-up-production-of-key-chemicals/), octobre 2026.
+[^f41-biotech]: Global Policy Watch, [la proposition européenne sur les biotechnologies](https://www.globalpolicywatch.com/2026/09/the-proposed-eu-biotech-act-new-biosecurity-rules-for-artificial-intelligence-and-biotechnology-companies/), septembre 2026.
+[^f41-nstm]: Maison-Blanche, [la politique nationale sur la synthèse d'acides nucléiques](https://www.whitehouse.gov/wp-content/uploads/2026/11/NSTM-6-NASS-Policy.pdf), novembre 2026.
 
 ---

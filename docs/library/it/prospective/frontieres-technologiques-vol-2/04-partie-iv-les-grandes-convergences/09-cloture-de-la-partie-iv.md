@@ -15,14 +15,14 @@ L'atlas et la taxonomie avaient produit une thèse. Six dossiers l'ont testée.
 
 | Dossier | Couche éponyme | Maillon en retard | Nature du verrou | Thèse |
 |---|---|---|---|---|
-| 36 — Robotique généraliste | agir | fiabilité de la manipulation | technique | **contredite** |
+| 36 — Robotique généraliste | agir | fiabilité de la manipulation | technique | **partiellement contredite** |
 | 37 — Découverte scientifique | apprendre | validation expérimentale | industriel | vérifiée |
 | 38 — Intelligence distribuée | calculer, relier | exploitation du parc | opérationnel | vérifiée |
 | 39 — Autonomie mobile | agir, percevoir | démonstration de sûreté | institutionnel | vérifiée |
 | 40 — Énergie et calcul | calculer, alimenter | raccordement électrique | industriel et institutionnel | vérifiée |
-| 41 — Biologie programmable | fabriquer | capacité de production | industriel | **contredite** |
+| 41 — Biologie programmable | fabriquer | capacité de production | industriel | **partiellement contredite** |
 
-**Quatre vérifications, deux contradictions — et les deux contradictions s'expliquent par la même règle.**
+**Quatre vérifications, deux contradictions partielles — et les deux s'expliquent par la même règle.**
 
 ## La thèse, dans sa formulation corrigée
 
@@ -57,11 +57,11 @@ Une thèse vérifiée quatre fois sur six dont les exceptions s'expliquent vaut 
 
 Ni l'atlas ni la taxonomie ne pouvaient produire ce constat : l'un traite des objets, l'autre des mots. **Les rapports entre objets n'apparaissent qu'en les faisant travailler ensemble.**
 
-### Deux — Le signal qui trancherait n'est jamais publié
+### Deux — Le signal qui trancherait n'est presque jamais publié
 
 Données d'exploitation d'une flotte robotique · coût et durée d'un cycle expérimental · coût annuel d'exploitation par capteur · ratio d'opérateurs par véhicule · délais de raccordement par zone · taux de validation expérimentale.
 
-**Ce sont toutes des grandeurs d'exploitation**, et elles sont systématiquement absentes du discours public — qui porte sur les capacités.
+**Ce sont toutes des grandeurs d'exploitation**, et elles sont très souvent absentes du discours public — qui porte sur les capacités. Quelques exceptions sont apparues en 2026 ; elles sont décrites en fin de clôture.
 
 **Ce n'est pas une dissimulation, c'est une propriété de ce qui se communique.** On publie ce qui progresse, pas ce qui borne. Et ce qui borne relève de l'exploitation, c'est-à-dire du travail le moins visible.
 
@@ -87,6 +87,18 @@ Un seul dossier — la robotique généraliste — a un maillon en retard propre
 
 ---
 
+## Ce que l'année 2026 a changé
+
+Les six dossiers ont chacun reçu une relecture datée. En les rapprochant, trois enseignements apparaissent.
+
+**Certaines grandeurs décisives commencent à sortir.** Un constructeur a publié ensemble la réussite, la cadence et la fréquence d'aide d'un robot en usine. Un exploitant de robotaxis a donné le nombre de personnes qui assistent sa flotte. Une enquête professionnelle suit depuis plusieurs années la difficulté à trouver de la capacité de bioproduction. Ces chiffres ont un point commun : ils ont été obtenus par une question insistante, d'un client, d'un parlement ou d'un cabinet spécialisé. Il faut donc les demander.
+
+**Un goulet peut revenir.** Le dossier 40 décrivait une chaîne où chaque verrou traité révélait le suivant. La pénurie de mémoire a montré qu'un étage jugé en bonne voie redevient limitant si la demande s'emballe. Une carte des goulets se relit donc entièrement, et pas seulement à partir du dernier point connu.
+
+**Quand la vérification devient automatique, tout s'accélère, puis bute sur la compréhension.** Les mathématiques en ont fourni la démonstration la plus nette. C'est à la fois la meilleure confirmation de la thèse de cette partie et son avertissement le plus intéressant : après la capacité de produire et celle de vérifier, la ressource rare devient le temps de quelqu'un qui comprend.
+
+---
+
 ## Passage à la Partie V
 
 Les six dossiers ont répondu à : **que se passe-t-il si ces capacités convergent ?**
@@ -94,7 +106,5 @@ Les six dossiers ont répondu à : **que se passe-t-il si ces capacités converg
 La partie suivante pose une autre question : **que devient le système lorsqu'une capacité se diffuse effectivement ?** Non pas ce qu'elle permet, mais **quels goulets se déplacent, quelles dépendances se constituent, et ce qui ne change pas.**
 
 Quatre chapitres, dont le dernier traite d'un phénomène que le volume 1 avait identifié comme un angle mort de sa propre méthode : **les dépendances que personne n'a décidées.**
-
----
 
 ---

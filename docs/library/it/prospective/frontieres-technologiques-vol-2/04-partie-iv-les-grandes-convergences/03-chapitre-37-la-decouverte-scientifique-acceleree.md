@@ -46,15 +46,21 @@ Un cycle de découverte comporte quatre étapes : **concevoir** une hypothèse, 
 
 **Ce qui ne l'a pas été.** L'exécution et la mesure, dans les domaines où elles impliquent de la matière, du temps biologique ou des instruments lourds. Et l'interprétation, qui dépend de personnes.
 
+**Un exemple chiffré.** Supposons un projet de médicament où la conception prend un an et la vérification neuf ans. Un outil divise la conception par dix. Le total passe de dix ans à neuf ans et un mois environ : on a gagné moins de 10 %. Un second outil, bien moins spectaculaire, divise la vérification par deux. Le total tombe à cinq ans et demi, soit un gain de 45 %. L'outil qui fera la une est le premier. Celui qui change la vie des malades est le second.
+
 **Le verrou est donc un rapport, non une étape.** Quand générer devient quasi gratuit et que vérifier reste cher, **le système produit plus d'hypothèses qu'il ne peut en tester**. Le goulet ne se desserre pas : il se déplace et s'aggrave.
 
 **Les verrous concrets, hiérarchisés.**
 
 **Premier — la validation expérimentale.** Coût, durée, disponibilité d'instruments, et pour les domaines biologiques, temps de croissance et variabilité.
 
+**Prenez l'exemple d'une plante.** Un modèle propose cinquante modifications qui pourraient la rendre plus résistante à la sécheresse. Il lui a fallu une après-midi. Il faut maintenant obtenir les graines, les semer, attendre une saison, mesurer, puis recommencer l'année suivante parce que la première a été pluvieuse. Aucun ordinateur ne fait pousser un épi plus vite. Le cycle entier a la durée de la saison, et les cinquante idées attendent leur tour dans un nombre limité de serres.
+
 **Deuxième — la reproductibilité.** Un résultat non reproductible n'est pas une connaissance. Les taux de réplication varient fortement selon les disciplines, et une accélération de la production sans amélioration de la reproductibilité produit du volume.
 
 **Troisième — la représentativité des données.** Les modèles prédictifs sont entraînés sur ce qui a été publié et mesuré, c'est-à-dire sur **les cas faciles à mesurer**. Ils prédisent donc mieux là où l'on savait déjà, et moins bien là où l'on ne savait pas.
+
+**L'image du lampadaire.** On cherche ses clés sous le lampadaire parce que c'est là qu'il y a de la lumière. Les bases de données scientifiques fonctionnent un peu ainsi. Les protéines faciles à cristalliser, les matériaux faciles à fabriquer et les expériences réussies y sont très représentés. Les échecs y figurent rarement. Un modèle entraîné sur cet ensemble éclaire donc très bien la zone déjà éclairée, et l'utilisateur peut prendre cette assurance pour une connaissance du reste.
 
 **Quatrième — l'interprétation.** Un résultat n'est une connaissance que lorsqu'il est compris, contesté et intégré. Ces opérations dépendent de personnes et n'ont pas de mécanisme d'accélération connu.
 
@@ -106,7 +112,7 @@ C'est l'inverse de la répartition actuelle de l'attention et des financements. 
 
 **Les domaines les plus concernés** sont ceux où l'espace de recherche est vaste, la validation rapide et le critère de succès mesurable : formulation de matériaux, optimisation de procédés, criblage. **Les moins concernés** sont ceux où la validation est intrinsèquement lente — clinique, écologie, sciences du climat.
 
-**Ce qui resterait inchangé.** Les questions dont la difficulté n'est pas le nombre d'expériences mais la conceptualisation. Aucune accélération du cycle ne produit un cadre théorique.
+**Ce qui resterait inchangé.** Les questions dont la difficulté n'est pas le nombre d'expériences mais la conceptualisation. Rien ne montre, pour les sciences expérimentales, qu'une accélération du cycle suffise à produire un cadre théorique. Les mathématiques sont un cas à part, parce que la vérification peut y être confiée à une machine ; la dernière section de ce chapitre leur est consacrée.
 
 ---
 
@@ -168,6 +174,33 @@ Si la validation s'automatise, le goulet devient le nombre de personnes capables
 **Le coût de l'expérience baisse** d'un ordre de grandeur dans un domaine à validation historiquement lente — ce qui invaliderait l'étape ④.
 
 **Ou bien un résultat de fond obtenu par cette voie** dans un domaine où la conceptualisation était le goulet, ce qui contredirait l'affirmation qu'aucune accélération du cycle ne produit un cadre théorique. **C'est la réfutation la plus intéressante, et elle est observable.**
+
+---
+
+### Le dossier relu à la fin de 2026
+
+Aucun dossier de cette partie n'a reçu autant de faits nouveaux en si peu de temps, et ces faits viennent d'un domaine que le texte n'examinait pas : les mathématiques.
+
+**Un laboratoire idéal pour tester l'analyse.** En mathématiques, il n'y a ni culture à faire pousser ni échantillon à déplacer. Mieux, un logiciel comme Lean peut contrôler une démonstration ligne par ligne, à condition qu'elle soit écrite dans son langage. La vérification, qui est le goulet dans tout ce chapitre, y devient presque gratuite. Si l'analyse est juste, le domaine doit alors s'emballer, puis buter sur le verrou suivant, la compréhension humaine.
+
+**C'est ce qui s'est produit.** En octobre, Google DeepMind a publié dans *Science* un système qui a résolu neuf problèmes ouverts posés par Paul Erdős, en laissant Lean vérifier chaque tentative et guider la suivante.[^f37-erdos] Le même mois, OpenAI a mis en ligne d'un coup plusieurs centaines de manuscrits produits par un modèle interne, ce qui a poussé des mathématiciens à appeler au boycott : aucun lecteur ne peut absorber un tel volume.[^f37-boycott] En novembre, un mathématicien d'Anthropic a publié avec l'aide de Claude une preuve de l'hypothèse de Riemann, longue de 17 millions de lignes, et la communauté de Lean en a confirmé la validité.[^f37-lean] L'Institut Clay a salué un moment historique, puis refusé de verser son prix pour l'instant. Son argument tient en une phrase : les mathématiciens doivent aussi **comprendre** la preuve.[^f37-clay]
+
+**Ce que cela confirme, et ce que cela corrige.** Le verrou suivant annoncé à la section ⑧, la capacité d'absorption humaine, est apparu dès que la vérification est devenue bon marché. Sur ce point, le dossier est renforcé. La troisième réfutation proposée à la section ⑩, un résultat de fond obtenu par cette voie, doit en revanche être prise au sérieux. Une grande question a été réglée de cette façon. Il faut attendre que des humains l'aient lue pour savoir si la preuve contient aussi des idées nouvelles, réutilisables ailleurs, ou seulement une réponse.
+
+**La vérification automatique a elle-même une limite.** Une preuve sur la théorie de Yang-Mills, produite par un modèle d'OpenAI, a été acceptée par la machine. Le comité de physiciens chargé de l'examiner a constaté que l'énoncé formalisé au départ était trop faible pour établir le résultat annoncé. Il a dû écrire ses propres tests, que la soumission a passés, puis a tout publié avec la mention « non évalué ».[^f37-yang] Le logiciel garantit que la démonstration prouve l'énoncé. Il ne garantit pas que l'énoncé dit bien ce que l'on croit. Cette dernière relecture reste humaine.
+
+**Dans les sciences de la matière et du vivant, l'ancien verrou tient bon.** Des installations où des modèles proposent et exécutent des expériences attirent beaucoup d'argent.[^f37-nautilus] En décembre, Anthropic a publié 270 hypothèses biologiques produites par ses agents, en finançant des chercheurs pour les tester.[^f37-hypotheses] Le geste illustre mieux que n'importe quel raisonnement la thèse du chapitre : les hypothèses sont offertes, et c'est leur vérification que l'on paie. Le médicament le plus avancé parmi ceux que l'on présente comme conçus par IA a mis plusieurs années à parcourir ses essais, comme tous les autres.[^f37-pharmavoice]
+
+**Une question de méthode pour les années à venir.** Devant une annonce de découverte par IA, demandez de quel type de vérification le domaine dispose. Elle peut être automatique, comme une preuve formelle ou un programme que l'on exécute. Elle peut être rapide, comme une réaction que l'on refait en une journée. Elle peut enfin être lente, comme un essai clinique ou une observation du climat. Cette seule réponse prédit mieux la vitesse des progrès que la puissance du modèle.
+
+[^f37-erdos]: The Decoder, [AlphaProof Nexus et les problèmes d'Erdős](https://the-decoder.com/google-deepminds-alphaproof-nexus-solved-dozens-of-open-math-problems-and-actually-got-peer-reviewed/), octobre 2026.
+[^f37-boycott]: Numerama, [des mathématiciens appellent au boycott d'OpenAI](https://www.numerama.com/tech/2349233-ce-nest-pas-une-demonstration-derudition-mais-de-force-des-mathematiciens-appellent-au-boycott-dopenai-apres-son-nouveau-coup.html), octobre 2026.
+[^f37-lean]: The Decoder, [la communauté de Lean confirme la preuve de l'hypothèse de Riemann](https://the-decoder.com/lean-and-mathlib-community-officially-confirms-levent-alpoges-proof-of-the-riemann-hypothesis-is-correct/), novembre 2026.
+[^f37-clay]: The Decoder, [la position de l'Institut Clay](https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/), décembre 2026.
+[^f37-yang]: Numerama, [une preuve valide pour la machine, trop faible pour les physiciens](https://www.numerama.com/tech/2394483-preuve-dopenai-sur-yang-mills-valide-pour-la-machine-mais-trop-faible-pour-les-physiciens.html), décembre 2026.
+[^f37-nautilus]: Nautilus, [les laboratoires qui se pilotent seuls](https://nautil.us/self-driving-labs-will-revolutionize-how-new-materials-are-discovered-1287766), 2026.
+[^f37-hypotheses]: The Decoder, [des centaines d'hypothèses biologiques produites par IA](https://the-decoder.com/anthropic-publishes-hundreds-of-ai-generated-biology-hypotheses/), décembre 2026.
+[^f37-pharmavoice]: PharmaVoice, [le rôle réel de l'IA dans le zasocitinib](https://www.pharmavoice.com/news/nimbus-takeda-zasocitinib-ai-drug-discovery/831289/), 2026.
 
 ---
 
