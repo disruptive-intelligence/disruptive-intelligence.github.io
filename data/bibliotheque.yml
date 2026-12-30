@@ -222,7 +222,7 @@
           notes: [Applications web]
     - id: infrastructure
       label: 🏗️ Infrastructure & architecture
-      description: Lire et concevoir une infrastructure, du matériel jusqu'à l'architecture du SI.
+      description: Lire et concevoir une infrastructure, du matériel jusqu'à l'architecture du SI et au cloud.
       mots: [datacenter, datacenters, centre de données, centres de données, cloud, infrastructure informatique]
       groups:
         - label: 🏗️ Infrastructure & SI
@@ -231,6 +231,9 @@
         - label: 🔌 Matériel
           description: "Composants, serveurs et connectiques."
           notes: [Matériel informatique & connectique]
+        - label: ☁️ Cloud
+          description: "Les briques du cloud, leurs flux et leur rattachement à l'existant."
+          notes: ["Cloud — briques, flux et rattachement"]
     - id: scripting
       label: ⌨️ Scripting & programmation
       description: Automatiser et programmer — Bash, Python, JavaScript, SQL, assembleur.

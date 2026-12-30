@@ -79,6 +79,7 @@
 
 # IT — Infrastructure, scripting, conteneurs, prospective
 "Infrastructure IT": "Réseau, systèmes, stockage, identité, cloud et exploitation d'une infrastructure."
+"Cloud — briques, flux et rattachement": "Modèles de service, identités, réseau, flux, rattachement, résilience, coûts, sécurité et souveraineté, avec une annexe sur le secteur public."
 "Architecture des systèmes d'information": "Lire puis concevoir une architecture : composants, zones, flux et vue cyber."
 "Matériel informatique & connectique": "Composants, serveurs, écrans, connectiques, réseau physique et énergie."
 "Bash": "Écrire ses scripts Bash pas à pas : variables, conditions, boucles, fonctions et fichiers."
