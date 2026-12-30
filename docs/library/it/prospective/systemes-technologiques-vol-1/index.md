@@ -2,14 +2,14 @@
 title: Systèmes technologiques (vol. 1)
 source: IT/09 Technologies & prospective/Systèmes technologiques (vol. 1).md
 format: cours
-revue: '2026-08-22'
+revue: '2026-12-30'
 ---
 
 *Comprendre les technologies, leurs contraintes et leur diffusion*
 
 **Volume 1 de la collection *Systèmes & Frontières technologiques***
 
-**Version 1.0 — texte figé.** Le fond, l'architecture et le texte sont arrêtés. Les affirmations structurantes sont sourcées ; les données périssables sont isolées et référencées en Annexe I. Restent deux travaux hors rédaction : la production graphique des dix schémas spécifiés, et la vérification des deux entrées ⏱ à très forte sensibilité — restrictions à l'export de minéraux critiques (25.5) et calendrier du règlement européen sur l'IA (28.6) — **immédiatement avant diffusion**, ces deux domaines évoluant plus vite que le cycle éditorial. Le plan de maintenance figure en Annexe L.
+**Version 2.0, à jour au 30 décembre 2026.** Le fond et l'architecture du volume sont inchangés. Chaque chapitre a été complété par des exemples développés, et les données datées ont été vérifiées de nouveau. Les chapitres consacrés aux familles technologiques se terminent par une section « Où en est-on à la fin de 2026 », sourcée et facile à remplacer, afin que le corps du texte reste durable. Les affirmations structurantes sont sourcées, les données périssables sont recensées en Annexe I, et les schémas annoncés sont maintenant dessinés dans les chapitres.
 
 ---
 
@@ -100,7 +100,8 @@ revue: '2026-08-22'
 * 🎓 **À ce stade, vous savez…** — bilan de compétences en fin de chapitre.
 * 🧪 **Lab** — exercice de raisonnement. Aucun n'a de réponse unique lorsque le métier réel n'en a pas.
 * 🗣 **Vocabulaire de réunion** — ce qui se dit, ce que cela signifie, la question à poser.
-* 🖼 **SCHÉMA** — description d'un schéma à produire en mise en page définitive.
+* 🖼 **SCHÉMA** — schéma ou tableau de synthèse, à regarder avant de poursuivre la lecture.
+* **Où en est-on à la fin de 2026** — section datée et sourcée, en fin de chapitre ; elle vieillira plus vite que le reste.
 * ⏱ **Information périssable** — donnée datée, référencée en Annexe I.
 * ⚠️ — **valeur indicative non sourcée sur source primaire.** Aucune ne porte un raisonnement structurant : elles calibrent un ordre de grandeur, et le raisonnement tient sans elles.
 * 🧱 — contenu durable, sans maintenance nécessaire.
@@ -121,8 +122,6 @@ revue: '2026-08-22'
 | **IV** | La méthode à l'épreuve : trajectoires closes | 33 à 39 | la validation et les angles morts |
 | **V** | Raisonner seul | 40 à 42 | le protocole et la décision |
 | — | Annexes | A à M | glossaire, fiches, registres, corrigés |
-
----
 
 ---
 

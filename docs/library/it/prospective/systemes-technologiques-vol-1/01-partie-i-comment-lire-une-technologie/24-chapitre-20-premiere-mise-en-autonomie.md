@@ -131,7 +131,23 @@ Les onze familles rencontrent un très petit nombre de contraintes fondamentales
 
 **Pourquoi le cinquième mur mérite plus d'attention que les autres.** Imaginez deux thermomètres dans un congélateur de vaccins. Le premier tombe en panne et n'affiche plus rien : quelqu'un s'en aperçoit dans l'heure et le remplace. Le second affiche tranquillement quatre degrés alors que la température monte à douze. Personne ne bouge, et tout le stock est perdu. Le premier a pourtant échoué plus complètement que le second. On surveille donc un système en cherchant ce qui paraît normal à tort, et pas uniquement ce qui sonne. La parade est toujours du même ordre : une seconde mesure, indépendante de la première, qui permet au moins de constater un désaccord.
 
-🖼 **SCHÉMA — Les cinq murs et les onze familles.** Reprendre le schéma annoncé au chapitre 8, complété. Cinq colonnes — dissipation, déplacement, incertitude, rendement, défaillance silencieuse — et onze lignes. À chaque intersection significative, le nom de métier du mur dans ce domaine. Faire apparaître visuellement que les colonnes sont peu nombreuses et les noms nombreux. Ce schéma est le résumé graphique de la Partie II.
+🖼 **SCHÉMA — Les cinq murs et les onze familles.** Voici le résumé de la partie II en une seule page. Une case vide ne signifie pas que le mur est absent, seulement qu'il ne domine pas.
+
+| Famille | Dissipation | Déplacement | Incertitude | Rendement de production | Défaillance silencieuse |
+|---|---|---|---|---|---|
+| Information et calcul | énergie par opération | mur de la mémoire | | | corruption non détectée |
+| Semi-conducteurs | densité de puissance | liaisons entre puces | | rendement de plaquette | puce faible qui passe les tests |
+| Matière et fabrication | chaleur de procédé | transport du matériau | tolérances | rebut | fissure interne |
+| Énergie | chaleur fatale | pertes en ligne, congestion | production variable | facteur de charge | dégradation lente |
+| Réseaux et datacenters | refroidissement des baies | débit, distance | limite débit-bruit | taux d'occupation | redondance jamais testée |
+| Capteurs | échauffement du détecteur | volume de données | plancher de détection | étalonnage pièce par pièce | dérive, saturation |
+| Intelligence artificielle | énergie par réponse | bande passante mémoire | qualité des données | essais nécessaires par succès | réponse plausible et fausse |
+| Contrôle et robotique | échauffement des moteurs | masse embarquée | estimation d'état | disponibilité de la machine | jeu mécanique |
+| Biologie | température de culture | purification | variabilité biologique | rendement de lot, échecs cliniques | contamination ou dérive de lot |
+| Spatial | rayonnement seul | masse à lancer | incertitude d'orbite | cadence de production | position fausse après perte de signal |
+| Calcul non classique | refroidissement extrême | lecture des résultats | décohérence, imprécision | composants utilisables | erreur que rien ne signale |
+
+Cinq colonnes et onze lignes donnent plus de cinquante noms. Un lecteur qui retient les cinq colonnes retrouve les autres mots en réfléchissant.
 
 ---
 

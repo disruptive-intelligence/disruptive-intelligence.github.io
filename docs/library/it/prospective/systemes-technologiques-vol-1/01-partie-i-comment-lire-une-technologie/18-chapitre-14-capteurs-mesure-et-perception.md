@@ -33,7 +33,13 @@ Un capteur convertit une grandeur physique en un signal exploitable. Cette conve
 
 ## 14.2 Les cinq caractéristiques d'un capteur
 
-🖼 **SCHÉMA — Le triangle d'arbitrage du capteur.** Triangle dont les sommets sont résolution, cadence et dynamique. Montrer trois profils de capteurs comme trois triangles inscrits de formes différentes. Légende : « aucun capteur ne maximise les trois ; demandez lequel a été sacrifié ».
+🖼 **SCHÉMA — Le triangle d'arbitrage du capteur.** Trois profils réels occupent trois positions différentes. Aucun ne maximise les trois qualités ; demandez laquelle a été sacrifiée.
+
+| Profil | Résolution | Cadence | Dynamique | Ce qui a été sacrifié, et pourquoi |
+|---|---|---|---|---|
+| Appareil photo de paysage | très élevée | faible | élevée | la cadence : la montagne ne bouge pas |
+| Caméra d'analyse de chocs | faible | très élevée | moyenne | la résolution : chaque image dispose d'un temps infime |
+| Caméra de bord d'une voiture | moyenne | moyenne | très élevée | la finesse : il faut survivre à la sortie d'un tunnel |
 
 
 

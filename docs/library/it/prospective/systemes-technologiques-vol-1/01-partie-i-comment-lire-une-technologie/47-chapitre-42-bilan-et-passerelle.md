@@ -42,6 +42,8 @@ Vous êtes entré dans ce volume avec des instruments vides. Voici ce que vous e
 
 **Aucune expertise.** Vous ne savez concevoir, fabriquer ni exploiter aucune des technologies étudiées. Vous pouvez suivre une discussion sérieuse et poser les bonnes questions — c'est différent, et c'était l'objectif.
 
+Cette limite se rappelle vite à vous dans la pratique. Après ce volume, vous pouvez demander à un spécialiste des batteries quel est son rendement de fabrication et comprendre pourquoi sa réponse compte. Vous ne pouvez pas lui dire comment l'améliorer. Gardez cette frontière en vue : l'interlocuteur qui la respecte est écouté, celui qui la franchit perd en une phrase le crédit gagné en une heure.
+
 **Aucune capacité de prévision.** Le chapitre 39.5 l'a établi : ni dates, ni déclencheurs, ni amplitudes.
 
 **Une carte incomplète.** Onze familles ne couvrent pas le monde technologique, et le chapitre 20.5 a expliqué pourquoi ce n'est pas grave — le chapitre 40 l'a démontré.
@@ -59,6 +61,18 @@ Quatre signaux qui doivent vous alerter sur vous-même.
 **Vous ne savez pas dire ce qui vous ferait changer d'avis.** Le chapitre 1.6 : ce n'est alors pas une analyse.
 
 **Vous êtes confortable.** Si une analyse ne vous a coûté aucune révision de ce que vous pensiez au départ, vous avez probablement utilisé la grille pour justifier plutôt que pour éprouver — c'était le critère du Lab 2, et il vaut pour toute votre pratique.
+
+### S'entraîner ensuite
+
+Une méthode s'use lorsqu'on ne s'en sert pas. Voici un entretien qui tient dans une vie normale.
+
+**Chaque semaine, une annonce.** Choisissez un titre sur une technologie et passez-y dix minutes. Notez l'échelon de preuve, un ordre de grandeur et la condition qui bloque. N'écrivez pas plus de cinq lignes.
+
+**Chaque mois, une question posée à quelqu'un du métier.** Un installateur, une acheteuse, un technicien de maintenance. Demandez ce qui tombe en panne, ce qui coûte cher et ce que les brochures oublient. Ces conversations corrigent davantage d'erreurs que la lecture.
+
+**Chaque trimestre, un sujet complet.** Déroulez les onze étapes sur un domaine que vous ne connaissez pas, en une demi-journée, et écrivez la note d'une page.
+
+**Chaque année, la relecture.** Reprenez vos notes de l'année précédente. Comptez celles dont le signal est apparu, celles dont le signal n'apparaîtra plus, et celles qui étaient fausses. Pour chacune de ces dernières, cherchez l'hypothèse qui a cédé. C'est la partie la moins agréable de l'exercice, et la seule qui fasse vraiment progresser.
 
 ## 42.4 Le second volume
 
@@ -85,9 +99,5 @@ Mais l'acquis principal de ce volume n'est pas une liste d'erreurs. C'est une ma
 > **De quoi parle-t-on exactement ? Voici ce qui la contraint. Voici ce qui devrait devenir vrai. Voici ce qui me ferait changer d'avis. Et voici ce que je ne sais pas encore.**
 
 Quatre phrases et un aveu. C'est peu, et c'est plus que ce que produisent la plupart des analyses.
-
----
-
----
 
 ---

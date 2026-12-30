@@ -17,6 +17,7 @@ up:
 | Terme retenu | Synonymes de terrain | Déconseillé | Nuance |
 |---|---|---|---|
 | Abstraction qui fuit | *leaky abstraction* | — | une propriété du niveau inférieur redevient visible |
+| Agent d'IA | système agentique | « employé virtuel » | un modèle qui enchaîne des actions avec des outils, dans des limites données |
 | Ajustement par correction d'erreur | rétropropagation, entraînement | « apprentissage » seul | trop chargé de connotations |
 | Angle mort de la méthode | limite | « faiblesse » | connu et documenté, donc utilisable |
 | Apprentissage négatif | — | « surcoût » | le coût augmente avec l'expérience cumulée |
@@ -45,6 +46,7 @@ up:
 | Dépendance invisible | dépendance cachée | — | élément minuscule dont dépend un système entier |
 | Densité d'énergie / de puissance | énergie massique | « capacité » | deux grandeurs opposées, jamais interchangeables |
 | Dérive | — | « panne » | une dérive n'est pas détectable comme une panne |
+| Distillation | — | « copie » | entraîner un modèle à partir des réponses d'un autre ; la licéité dépend des conditions d'usage |
 | Domaine d'emploi | enveloppe, *ODD* | « périmètre » | conditions dans lesquelles la fiabilité est établie |
 | Dynamique (capteur) | plage de mesure | « échelle » | troisième sommet du triangle d'arbitrage |
 | Échec silencieux | — | « hallucination » | anthropomorphe et imprécis |
@@ -67,10 +69,13 @@ up:
 | Hypothèse de difficulté calculatoire | — | « incassable » | fondement de la cryptographie, non physique |
 | Hypothèse porteuse | hypothèse critique | « pari » | celle dont le retrait fait tomber la conclusion |
 | Inertie (réseau) | inertie mécanique | « stabilité » | propriété physique des masses tournantes |
+| Injection d'instructions | *prompt injection* | « piratage du modèle » | un texte lu par le système y est pris pour un ordre |
 | Jeu | *backlash* | « imprécision » | cause mécanique spécifique |
 | Marge de stabilité | marge de phase | « sécurité » | notion de contrôle |
 | Mesure / inférence | — | « donnée » pour les deux | distinction structurante |
+| Mélange d'experts | *mixture of experts* | « plusieurs IA » | un seul modèle, dont une partie seulement travaille à chaque étape |
 | Mode dégradé | — | « panne » | fonctionnement réduit, pas arrêt |
+| Modèle à poids ouverts | *open weights* | « logiciel libre » | les paramètres se téléchargent ; les données et la licence peuvent rester restrictives |
 | Montée en cadence | *ramp-up* | « démarrage » | processus long, pas un événement |
 | Mur de la mémoire | *memory wall* | « goulet CPU » | c'est le déplacement qui coûte |
 | Niche à haute tolérance au coût | marché d'amorçage | « early adopter » | désigne une fonction, pas un segment |
@@ -190,14 +195,17 @@ accident → risque perçu ↑ → exigence de preuve ↑ → coût ↑ → diff
 
 ## Annexe E — Fiches d'ordres de grandeur
 
-⏱ *Valeurs indicatives vérifiées en août 2026. Voir Annexe I pour le régime de mise à jour.*
+⏱ *Valeurs indicatives, relues en décembre 2026. Voir Annexe I pour le régime de mise à jour.*
+
+Une fiche d'ordres de grandeur ne remplace pas une source. Elle sert à repérer en quelques secondes une affirmation qui se trompe d'un facteur dix, avant de prendre le temps de chercher la valeur exacte.
 
 ### Repères universels — à mémoriser
 
 | Repère | Valeur | Usage |
 |---|---|---|
 | Puissance d'un humain | ~100 W au repos, 100-200 W à l'effort | calibrer toute motorisation |
-| Rayonnement solaire au sol | ~1 kW/m² en crête ; 150-250 kWh/m²/an selon latitude | évaluer toute affirmation sur le solaire |
+| Rayonnement solaire au sol | ~1 kW/m² en crête | évaluer la puissance d'un panneau |
+| Électricité produite par un panneau courant | 150-250 kWh/m²/an selon la latitude | évaluer toute affirmation sur le solaire |
 | Énergie de l'essence | ~12 kWh/kg, rendement d'usage 25-40 % | comparer les vecteurs énergétiques |
 | Énergie d'une cellule lithium-ion | ~0,15-0,25 kWh/kg, rendement > 90 % | écart utile : facteur 15-20 |
 | Grand réacteur électrogène | ~1 GW électrique | calibrer toute discussion énergétique |
@@ -206,6 +214,8 @@ accident → risque perçu ↑ → exigence de preuve ↑ → coût ↑ → diff
 ### Énergie et puissance
 
 Logement, puissance souscrite : 6-9 kW · Recharge lente d'un véhicule : ~7 kW · Recharge en 5 min pour 60 kWh : 720 kW · Datacenter de référence : 10-100 MW · Éolienne terrestre : quelques MW nominaux, facteur de charge ~25 % · Consommation électrique d'un foyer hors chauffage : quelques milliers de kWh/an · Véhicule électrique : ~15-20 kWh/100 km.
+
+**Pour comparer à l'échelle d'un pays ou du monde :** production mondiale d'électricité, environ 30 000 TWh par an · solaire installé dans le monde à la fin de 2025, environ 2 960 GW, dont 690 GW ajoutés dans l'année · pack de batteries, 117 $/kWh en moyenne en 2026, après 108 $ annoncés en 2025.
 
 ### Calcul et données
 
@@ -226,7 +236,7 @@ Addition flottante 32 bits : ~1 pJ · Accès mémoire externe : plusieurs centai
 
 ### Temps de diffusion
 
-Voir Annexe E-bis, tableau des durées de vie du chapitre 30.7.
+Voir le tableau des durées de vie, au chapitre 30.7. À retenir : si un objet dure *N* années, son parc met au moins *N* années à se renouveler entièrement, même lorsque toutes les ventes basculent dès demain.
 
 ### Dessalement
 
@@ -351,14 +361,23 @@ Croire que la meilleure technologie gagne (1.4, 27.5) · Ignorer le coût de bas
 
 | Ch. | Affirmation | Source | Vérifié | Sensibilité |
 |---|---|---|---|---|
-| 1.1 | Waymo : trajets payants hebdomadaires, nombre de villes, flotte | communiqués et déclarations de l'exploitant | 08/2026 | forte |
-| 21.5 | Taux d'accidents aériens, tendance 2005-2025 | IATA, rapport annuel de sécurité | 08/2026 | faible |
-| 25.5 | Restrictions à l'export de minéraux critiques | IEA, *Global Critical Minerals Outlook* | 08/2026 | **très forte** |
-| 26.4 | Délais de raccordement électrique, taux de mise en service des demandes | LBNL ; analyses de marché ; IEA | 08/2026 | forte |
-| 28.6 | Calendrier du règlement européen sur l'IA | Journal officiel de l'UE | 08/2026 | **très forte** |
-| 30.2 | Part du flux et du parc, âge moyen du parc automobile | ACEA | 08/2026 | faible |
+| 1.1, 21.6 | Waymo : trajets payants hebdomadaires, nombre de villes, flotte, restriction sur autoroute | bilan 2026 de l'exploitant ; presse spécialisée | 30/12/2026 | forte |
+| 21.5 | Taux d'accidents aériens, tendance 2005-2025 | IATA, rapport annuel de sécurité | 08/2026, prochain rapport attendu début 2027 | faible |
+| 22.3, 34.4 | Prix moyen des packs de batteries, hausse de 2026 | BloombergNEF, enquête annuelle, d'après la presse | 30/12/2026 | forte |
+| 22, 34.2 | Installations solaires mondiales, recul possible en 2026 | programme photovoltaïque de l'AIE ; presse spécialisée | 30/12/2026 | forte |
+| 25.2, 25.3 | Déficits projetés, part du premier pays raffineur | IEA, *Global Critical Minerals Outlook 2026* | 30/12/2026 | forte |
+| 25.5 | Restrictions à l'export : minéraux, robotique, informatique quantique | IEA ; presse | 30/12/2026 | **très forte** |
+| 26.4 | Délais de raccordement électrique, files britannique et texane, transformateurs | LBNL ; NESO ; ERCOT d'après la presse ; IEA | 30/12/2026 | forte |
+| 28.3 | Exclusions d'assurance liées à l'IA | *Insurance Journal* | 30/12/2026 | forte |
+| 28.6 | Calendrier du règlement européen sur l'IA, transparence, normes | Journal officiel de l'UE ; Commission européenne | 30/12/2026 | **très forte** |
+| 29.6 | Relances et prolongations nucléaires par pays | presse spécialisée | 30/12/2026 | forte |
+| 30.2, 35.3 | Part du flux et du parc, âge moyen du parc automobile | ACEA | 30/12/2026 pour le flux ; 2025 pour le parc | moyenne |
+| 37.2 | Demande d'hydrogène, projets annoncés et crédibles | IEA, *Global Hydrogen Review 2026* | 30/12/2026 | forte |
+| 37.3 | Livraisons de casques et de lunettes | Counterpoint | 30/12/2026 | forte |
+| 38.3 | Robots industriels installés, parc mondial | Fédération internationale de robotique | 30/12/2026 | faible |
+| 9 à 19 | Sections « Où en est-on à la fin de 2026 » | sources citées dans chaque chapitre | 30/12/2026 | **très forte** pour le chapitre 15 |
 | 10.3 | Coûts d'usine, de plaquette, de masques, d'équipement | analyses sectorielles | 2025-2026 | forte |
-| 15.x | Toute donnée d'état de l'art en IA | — | — | **le corps du chapitre n'en contient aucune, par conception** |
+| 15.x | Toute donnée d'état de l'art en IA | — | — | **le corps du chapitre n'en contient aucune, par conception ; elles figurent dans la section datée finale** |
 
 ### Classe B — Vérification à chaque réédition
 
@@ -366,10 +385,10 @@ Croire que la meilleure technologie gagne (1.4, 27.5) · Ignorer le coût de bas
 |---|---|---|---|
 | 6.3 | Événement robotique d'octobre 2024, téléopération rapportée | recoupements journalistiques, note d'analyste | ⚠️ jamais confirmé par l'émetteur — formulation à ne pas durcir |
 | 6.4 | Résultats GSM1k, écarts observés | arXiv:2405.00332, Scale AI, 2024 | ✅ |
-| 6.6 | Calendrier ITER, jalons et surcoût | ITER Organization, référence 2024 | ✅ |
+| 6.6 | Calendrier ITER, jalons et surcoût, avancement de l'assemblage | ITER Organization, référence 2024 et juillet 2026 | ✅ |
 | 22.3 | Prix du module photovoltaïque, taux d'apprentissage | littérature convergente | ✅ |
 | 22.3 | Dispersion des taux lithium-ion | Ziegler & Trancik, 2021 | ✅ |
-| 24.2 | Faits Northvolt | communiqués de l'entreprise, presse | ✅ |
+| 24.2 | Faits Northvolt, reprise des sites par Lyten | communiqués de l'entreprise, presse, septembre 2026 | ✅ |
 | 25.2 | Délai moyen découverte → production minière ; déficits projetés | IEA | ✅ |
 | 35.1 | Conteneur : coûts de chargement 1956, dates de normalisation | Levinson ; ISO/TC 104 | ✅ |
 | 40.3 | Consommations énergétiques du dessalement, record 2025 | littérature ; publication primaire du démonstrateur | ✅ |
@@ -384,21 +403,13 @@ Chapitre 5 (repères d'ordres de grandeur) · 8.1, 8.2 (rendements thermiques et
 
 ### Suivi des affirmations à sourcer
 
-**Levées par la présente correction :** 22.4 et 38.1 — apprentissage négatif du nucléaire, désormais sourcé et présenté comme controverse.
+**Désormais sourcées.** L'apprentissage négatif du nucléaire (22.4 et 38.1) est présenté comme une controverse, avec ses deux études. La perception du risque (29.2) renvoie à l'article de Paul Slovic de 1987. Les vagues d'enthousiasme pour l'hydrogène (37.2) s'appuient sur une étude historique de 2025. Les options d'achat de Concorde (36.2) proviennent d'une réponse au Parlement britannique de 1976. La reproductibilité en biologie (17.6) s'appuie sur l'enquête publiée par *Nature* en 2016.
 
-**Restant à sourcer avant diffusion, par ordre de priorité :**
+**Choix assumé.** Le cas satellitaire du chapitre 23.3 reste volontairement anonyme, parce que le mécanisme ne dépend ni du nom de l'opérateur ni du montant perdu.
 
-| Priorité | Ch. | Affirmation |
-|---|---|---|
-| 1 | 29.2 | régularités de la perception du risque — fonde toute l'analyse d'acceptabilité |
-| 2 | 37.2 | périodisation des vagues hydrogène |
-| 3 | 17.6 | reproductibilité en biologie |
-| 4 | 36.2 | carnets de commandes du programme supersonique |
-| 5 | 23.3 | cas satellitaire — actuellement non nommé, à nommer ou à conserver générique |
+À cette date, aucune autre entrée de cette liste n'est ouverte.
 
 **Restant en ordre de grandeur assumé (aucun raisonnement n'en dépend) :** 8.2 flux thermique air/liquide · 12.5 perte cellule → pack · 14.5 dérive inertielle · 16.3 densités d'actionneurs · 16.8 reprise en main par un opérateur · 11.6 baisse des teneurs · 29.5 décision allemande de 2011.
-
----
 
 ---
 
@@ -412,8 +423,9 @@ Chapitre 5 (repères d'ordres de grandeur) · 8.1, 8.2 (rendements thermiques et
 | « Échec silencieux » plutôt que « hallucination » | le second est anthropomorphe, suggère une pathologie exceptionnelle, et empêche le rapprochement avec la panne de capteur — qui est l'apport majeur du chapitre 15 |
 | « Verrou » et « goulet » conservés tous deux | usage professionnel établi ; convention adoptée : *verrou* pour une condition bloquante identifiée, *goulet* pour la contrainte active d'un système |
 | « Récit » jamais péjoratif | un cadrage peut être excellent ; le rendre péjoratif interdirait d'analyser les bons |
-| Aucun nom de modèle dans le chapitre 15 | maintenabilité : le chapitre doit rester valide plusieurs éditions |
-| Aucun fabricant nommé au chapitre 10 | la concentration y est traitée comme conséquence structurelle ; nommer déplacerait vers une comparaison d'acteurs très périssable |
+| Aucun nom de modèle dans le corps du chapitre 15 | maintenabilité : le corps doit rester valide plusieurs éditions ; la section datée finale en nomme quelques-uns |
+| Sections « Où en est-on » séparées du corps | une édition future pourra les remplacer sans réécrire un raisonnement |
+| Aucun fabricant nommé dans le corps du chapitre 10 | la concentration y est traitée comme conséquence structurelle ; nommer déplacerait vers une comparaison d'acteurs très périssable |
 | Facteur qubits physiques/logiques non chiffré | le rapport dépend du schéma de correction et évolue ; le point pédagogique passe sans lui |
 | Enjeu cryptographique formulé sans date | la question pertinente est la durée de confidentialité requise, pas l'échéance d'une machine |
 | Terme français privilégié, anglicisme entre parenthèses à la première occurrence | le lecteur doit reconnaître les deux |
@@ -474,7 +486,8 @@ Si une mise à jour oblige à réécrire un raisonnement, le passage est mal con
 |---|---|
 | Annuelle | vérifier les entrées de classe A de l'Annexe I |
 | À chaque réédition | vérifier les classes B et C ; relire les chapitres à forte teneur périssable |
-| À chaque réédition | vérifier que les cinq affirmations à sourcer restantes ont été traitées |
+| À chaque réédition | remplacer les sections « Où en est-on » des chapitres 9 à 19 et 22, sans toucher au corps |
+| À chaque réédition | ouvrir les liens des notes : une page déplacée se remplace, une page disparue se signale |
 | Tous les trois ans | réexaminer le corpus de la Partie IV : un cas en cours peut être devenu clos |
 
 ### Chapitres à surveiller en priorité
@@ -485,7 +498,7 @@ Si une mise à jour oblige à réécrire un raisonnement, le passage est mal con
 
 ### Cas particuliers
 
-**Chapitre 15.** Le corps ne contient aucune donnée d'état de l'art, par conception. Vérifier à chaque réédition que cette discipline a été maintenue.
+**Chapitre 15.** Le corps ne contient aucune donnée d'état de l'art, par conception. Ces données se trouvent dans la section datée finale, qui est la plus périssable du volume. Vérifier à chaque réédition que cette discipline a été maintenue.
 
 **Chapitre 19.** S'interdit toute projection. Si une trajectoire s'y clôt — une approche devient industrielle —, le cas doit migrer vers la Partie IV et non enfler le chapitre 19.
 

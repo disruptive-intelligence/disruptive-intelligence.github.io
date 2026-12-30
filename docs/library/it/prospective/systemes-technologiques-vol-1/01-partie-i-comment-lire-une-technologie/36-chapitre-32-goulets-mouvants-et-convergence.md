@@ -30,7 +30,20 @@ C'est une idée simple et constamment ignorée, parce que l'on améliore spontan
 
 ## 32.2 Résoudre un goulet le déplace
 
-🖼 **SCHÉMA — La chaîne de goulets de l'infrastructure de calcul.** Six étages empilés verticalement, du calcul par puce jusqu'aux délais de fabrication des transformateurs. Chaque étage porte le chapitre où il a été établi. Marquer visuellement l'étage actuellement dominant et griser les étages franchis. Le schéma doit rendre évident qu'améliorer l'étage supérieur ne change rien tant qu'un étage inférieur borne.
+🖼 **SCHÉMA — La chaîne de goulets de l'infrastructure de calcul.** Les étages franchis sont en trait fin, ceux qui bornent aujourd'hui la plupart des nouveaux sites en trait épais. Améliorer le premier étage ne change rien tant qu'un étage inférieur limite l'ensemble.
+
+```mermaid
+flowchart TB
+  E1["① Calcul par puce (ch. 10)"] --> E2["② Accès à la mémoire (ch. 9 et 10)"]
+  E2 --> E3["③ Énergie et densité de puissance (ch. 8 et 10)"]
+  E3 --> E4["④ Évacuation de la chaleur (ch. 13)"]
+  E4 ==> E5["⑤ Raccordement électrique (ch. 26)"]
+  E5 ==> E6["⑥ Transformateurs et postes (ch. 26)"]
+  E6 -.->|si les raccordements accélèrent| E1
+  style E5 stroke-width:4px
+  style E6 stroke-width:4px
+```
+
 
 
 

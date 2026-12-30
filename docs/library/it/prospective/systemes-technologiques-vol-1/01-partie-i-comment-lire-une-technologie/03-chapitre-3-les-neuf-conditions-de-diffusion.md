@@ -141,7 +141,26 @@ Une décision publique peut créer la demande initiale qui amorce la boucle pré
 
 Un accident unique et médiatisé peut geler une filière pour une décennie. Cette boucle est asymétrique : elle se déclenche vite et se desserre lentement.
 
-🖼 **SCHÉMA — Les neuf conditions en réseau.** Représenter les neuf conditions comme des nœuds disposés en cercle, sans ordre de lecture imposé, sans flèche d'entrée ni de sortie unique. Superposer les trois boucles décrites ci-dessus, chacune dans une couleur distincte, traversant plusieurs nœuds. Faire figurer en légende : « aucune condition n'est un préalable aux autres ; toutes doivent être réunies, dans un ordre variable ». Le schéma doit rendre visuellement impossible la lecture séquentielle.
+🖼 **SCHÉMA — Les neuf conditions en réseau.** Aucune condition n'est un préalable aux autres. Toutes doivent finir par être réunies, dans un ordre qui varie d'un cas à l'autre. Les traits pleins dessinent la boucle de coût, les traits épais la boucle institutionnelle et les pointillés la boucle du risque.
+
+```mermaid
+flowchart TB
+  C6["⑥ Industrialisation"] -->|apprentissage| C4["④ Coût"]
+  C4 -->|prix plus bas| C5["⑤ Demande"]
+  C5 -->|volume| C6
+  C8["⑧ Institutions"] ==>|marché garanti| C5
+  C5 ==>|investissement| C7["⑦ Infrastructure et compétences"]
+  C7 ==>|capacité disponible| C6
+  C3["③ Fiabilité"] -.->|accident| C8
+  C8 -.->|preuves exigées| C4
+  C1["① Possibilité"] --- C2["② Démonstration"]
+  C2 --- C3
+  C9["⑨ Usage et doctrine"] --- C5
+  C9 --- C7
+```
+
+
+Cherchez le début de ce dessin : il n'y en a pas. On peut entrer par une loi, par un accident, par un client fortuné ou par une usine. C'est la raison pour laquelle deux technologies aussi solides l'une que l'autre peuvent suivre des chemins sans rapport.
 
 ## 3.4 Les niches à haute tolérance au coût
 

@@ -70,7 +70,19 @@ La fabrication procède par **empilement de couches**. On part d'une plaque de s
 
 ## 10.4 Le rendement : le paramètre qui décide
 
-🖼 **SCHÉMA — Rendement en fonction de la surface de puce.** Courbe décroissante, surface en abscisse de 0,25 à 4 cm², rendement en ordonnée. Marquer la zone d'effondrement au-delà de 1 cm². Légende : « modèle simple à un défaut par cm² — la réalité est adoucie par le regroupement des défauts et la redondance ».
+🖼 **SCHÉMA — Rendement en fonction de la surface de puce.** Le modèle est simple, avec un défaut par centimètre carré en moyenne. La réalité est adoucie par le regroupement des défauts et par la redondance, sans que la forme change.
+
+```text
+   Surface     Puces bonnes sur 100
+   0,25 cm²    ███████████████████████████████████████ 78
+    0,5 cm²    ██████████████████████████████ 61
+      1 cm²    ██████████████████ 37
+      2 cm²    ███████ 14
+      4 cm²    █ 2
+```
+
+
+Le calcul qui produit ces valeurs est expliqué juste en dessous.
 
 
 

@@ -115,9 +115,37 @@ Les contraintes ne se rencontrent jamais isolément. Prenons un objet quelconque
 
 Aucune de ces contraintes n'est propre à cet objet. Vous rencontrerez les mêmes, sous d'autres noms, dans un centre de calcul, une chaîne de production, un satellite ou un bioréacteur.
 
-🖼 **SCHÉMA — Les trois blocs et les familles qu'ils traversent.** Représenter les trois blocs A, B et C en colonnes, et les onze familles technologiques en lignes. À chaque intersection, faire figurer le nom que porte la contrainte dans ce domaine (par exemple : bloc A × calcul → « enveloppe thermique » ; bloc A × énergie → « pertes de conversion » ; bloc B × capteurs → « rapport signal sur bruit » ; bloc B × IA → « échec hors distribution »). Le schéma doit rendre visible que les colonnes sont peu nombreuses et les noms nombreux. Ce schéma est structurant pour le volume et sera repris au chapitre 20.
+🖼 **SCHÉMA — Les trois blocs et les familles qu'ils traversent.** Lisez une colonne de haut en bas : la contrainte reste la même, seul son nom de métier change.
 
-🖼 **SCHÉMA — Le spectre électromagnétique en pratique.** Axe horizontal en longueur d'onde, échelle logarithmique, du kilomètre au nanomètre. Trois bandeaux superposés : les régions nommées (radio, micro-ondes, infrarouge, visible, ultraviolet) ; les usages typiques ; les fenêtres atmosphériques, en indiquant les zones de forte absorption. Faire figurer, sous l'axe, les températures d'émission correspondantes (300 K, quelques centaines de °C, 5 800 K) alignées sur leur maximum d'émission. Schéma de référence, à rappeler aux chapitres 13, 14 et 18.
+| Famille | Bloc A : énergie et matière | Bloc B : information et mesure | Bloc C : espace, temps et échelle |
+|---|---|---|---|
+| Information et calcul | coût énergétique d'une opération | corruption de données | latence d'accès à la mémoire |
+| Semi-conducteurs | enveloppe thermique | défauts invisibles à l'inspection | finesse de gravure, longueur d'onde |
+| Matière et fabrication | énergie de transformation | variabilité du procédé, tolérances | passage du laboratoire à la série |
+| Énergie | pertes de conversion | état de charge estimé | équilibre du réseau à chaque instant |
+| Réseaux et datacenters | chaleur à évacuer | rapport signal sur bruit d'une liaison | délai imposé par la distance |
+| Capteurs | consommation, échauffement | plancher de détection, dérive | rapport entre longueur d'onde et ouverture |
+| Intelligence artificielle | énergie par réponse | échec hors distribution | débit de la mémoire |
+| Contrôle et robotique | énergie embarquée, moteurs qui chauffent | estimation de position | délai de boucle, masse et inertie |
+| Biologie | nutriments, chaleur d'une cuve | variabilité du vivant | mélange et oxygène dans une grande cuve |
+| Spatial | masse, refroidissement par rayonnement seul | incertitude d'orbite | délai de liaison, durée de passage |
+| Calcul non classique | refroidissement extrême | bruit, perte de cohérence | nombre d'éléments à relier |
+
+Le tableau a onze lignes et trois idées. Le chapitre 20 le reprendra avec cinq colonnes, une fois les familles parcourues.
+
+🖼 **SCHÉMA — Le spectre électromagnétique en pratique.** Du plus long au plus court, avec ce que chaque région permet de faire et la manière dont l'atmosphère la traite.
+
+| Région | Longueur d'onde | Usages typiques | Traversée de l'atmosphère | Corps qui émet surtout là |
+|---|---|---|---|---|
+| Radio longue | du kilomètre au mètre | radiodiffusion, navigation maritime | très bonne, contourne les obstacles | — |
+| Micro-ondes | du mètre au millimètre | téléphonie, radar, liaisons satellites, positionnement | bonne ; la pluie gêne aux ondes les plus courtes | — |
+| Infrarouge lointain | autour de 8 à 14 micromètres | caméra thermique, observation nocturne | fenêtre bien transparente par temps sec | un corps humain, un bâtiment (environ 300 K) |
+| Infrarouge moyen | autour de 3 à 5 micromètres | détection de moteurs, de flammes, de gaz | seconde fenêtre, encadrée par de fortes absorptions | un objet à quelques centaines de degrés |
+| Proche infrarouge | de 0,8 à 2 micromètres environ | fibre optique, télécommande, lidar | bonne, avec des bandes absorbées par la vapeur d'eau | un métal chauffé au rouge |
+| Visible | de 0,4 à 0,8 micromètre | photographie, microscopie | très bonne par temps clair, nulle à travers les nuages | la surface du Soleil (environ 5 800 K) |
+| Ultraviolet | moins de 0,4 micromètre | désinfection, gravure des puces | en grande partie arrêtée par l'ozone | une étoile très chaude |
+
+Entre la première et la dernière ligne, la longueur d'onde est divisée par plusieurs milliards. Un seul phénomène physique porte donc des métiers qui ne se parlent presque jamais. Revenez à ce tableau en lisant les chapitres 13, 14 et 18.
 
 🗣 **Vocabulaire de terrain**
 

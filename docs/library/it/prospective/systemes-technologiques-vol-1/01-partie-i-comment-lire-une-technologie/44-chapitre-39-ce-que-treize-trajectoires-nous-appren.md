@@ -45,6 +45,8 @@ Sur quinze lignes, une seule voit une impossibilité ou une incapacité techniqu
 
 C'est le résultat le plus important de cette partie, et il justifie rétrospectivement l'architecture du volume : consacrer 35 % du texte à comprendre les technologies et 65 % à comprendre ce qui gouverne leur diffusion n'était pas un choix éditorial, c'est ce que les cas imposent.
 
+**Un conseil de répartition du temps.** Vous avez une journée pour évaluer une technologie. Le réflexe consiste à passer six heures sur son fonctionnement, puis à écrire en fin d'après-midi un paragraphe sur le marché et la réglementation. Inversez. Une heure et demie suffit souvent pour comprendre le mécanisme au niveau utile. Consacrez le reste au prix, aux clients, aux compléments, aux compétences et au cadre. Ces sujets sont moins agréables, et les treize cas montrent que la réponse s'y trouve presque toujours.
+
 **Deuxième observation : les conditions ④ à ⑧ dominent.**
 
 Coût, demande, industrialisation, compléments, institutions. Ce sont les conditions les moins techniques, les moins gratifiantes à étudier, et celles que les analyses spontanées traitent en dernier — quand elles les traitent.
@@ -52,6 +54,8 @@ Coût, demande, industrialisation, compléments, institutions. Ce sont les condi
 **Troisième observation : le blocage est presque toujours multiple.**
 
 Aucun cas ne se réduit à une condition unique. Le chapitre 3.6 recommandait d'en désigner une seule ; la pratique montre qu'il faut désigner **celle dont le déblocage changerait le statut des autres**, ce qui n'est pas la même chose. Dans le cas du conteneur, le standard était cette condition : une fois établi, l'infrastructure devenait finançable et la doctrine se construisait.
+
+**Trouver la condition qui commande les autres.** Dessinez vos conditions bloquées et reliez-les par des flèches : « si celle-ci s'ouvrait, celle-là deviendrait-elle plus facile ? ». Pour les bornes de recharge, un standard commun rend l'investissement plus sûr, l'investissement crée des emplois, les emplois forment des techniciens. L'inverse n'est pas vrai : former des techniciens ne produit pas un standard. La condition d'où partent le plus de flèches mérite votre attention, même lorsqu'elle n'est pas la plus visible.
 
 **Quatrième observation : la même condition produit des issues opposées.**
 
@@ -77,6 +81,8 @@ En reprenant les étapes 5 de chaque cas, un noyau se dégage.
 
 **Elle aurait identifié la nature du verrou.** Dans presque tous les cas, l'application des neuf conditions à T0 désignait correctement le domaine du blocage : coût, infrastructure, demande, standard, régime de production. C'est le résultat le plus solide.
 
+Prenons une précaution, pour ne pas nous accorder un succès facile. Nous avons désigné ces verrous en connaissant la fin de l'histoire, et le chapitre 33 a montré ce que vaut une telle clairvoyance. Un vrai test consisterait à faire instruire le dossier d'époque par quelqu'un qui ignore le dénouement. Cela peut se faire avec un groupe : on retire les noms, on fournit les données disponibles à la date choisie, puis on compare. Les participants trouvent en général le bon domaine de blocage et se trompent souvent de rang. C'est un résultat honorable, et un peu moins brillant que le tableau de la section 39.1.
+
 **Elle aurait distingué les coûts qui baissent de ceux qui ne baissent pas.** Les critères du chapitre 22.4 — série d'objets identiques, producteur répété, part du coût soumise à l'apprentissage — séparaient correctement le photovoltaïque du nucléaire, dès l'origine.
 
 **Elle aurait exigé une rampe d'accès.** Dans chaque cas de diffusion réussie, elle existait et était identifiable. Dans les échecs, elle manquait ou n'a pas été trouvée.
@@ -99,6 +105,8 @@ Le chapitre 22.3 en a donné la raison quantitative : quelques points d'écart s
 
 **Ce n'est pas un défaut à corriger : c'est une propriété du domaine.** La bonne réponse n'est pas de chercher de meilleures dates, mais de formuler des analyses conditionnelles — chapitre 32.6.
 
+**Ce que l'on peut offrir à la place d'une date.** Votre directeur demande : « Alors, en quelle année ? » Répondez avec trois éléments : « Pas avant tel délai, parce que former les installateurs en demande autant. Probablement après tel événement, que l'on verra arriver. Et si ce second événement ne s'est pas produit dans dix-huit mois, je révise mon avis. » C'est une réponse sur laquelle on peut construire un budget. Une date précise paraît plus utile, jusqu'au jour où elle passe.
+
 #### Angle mort 2 — Les déclencheurs extérieurs
 
 **Irréductible.** Le cas ARN messager est net : les conditions ⑤, ⑥ et ⑧ se sont débloquées simultanément pour une raison extérieure à la technologie. Aucune analyse technologique n'anticipe cela.
@@ -112,6 +120,8 @@ Il en va de même pour le rôle de la demande militaire dans la normalisation du
 **Identifié au chapitre 35.4, et c'est le plus intéressant.**
 
 Le cas GPS le montre : le récepteur devient bon marché, chaque système adopte la source de temps la moins coûteuse disponible, et une dépendance mondiale se constitue sans qu'aucun acteur ne l'ait décidée ni observée.
+
+**Le même mécanisme est à l'œuvre avec les assistants d'IA.** Un service l'essaie pour résumer des réunions. Six mois plus tard, plus personne ne prend de notes. Un an plus tard, les comptes rendus nourrissent un tableau de suivi, puis une procédure. Le jour où l'outil change de prix, de comportement ou de propriétaire, on découvre qu'une partie de la mémoire du service en dépendait. À quel moment cette décision a-t-elle été prise ? Il n'y a pas eu de moment. Il y a eu cinquante petites commodités. C'est exactement l'histoire du signal horaire, avec d'autres acteurs.
 
 **Aucune des neuf conditions ne capture ce phénomène.** Elles interrogent ce dont une technologie a besoin pour se diffuser. Elles n'interrogent pas **ce dont elle rendra les autres dépendants**.
 
@@ -138,6 +148,8 @@ Cette question n'est pas une dixième condition : c'est une question de second o
 Trois conclusions opérationnelles.
 
 **Une analyse technologique ne produit pas de prédiction.** Elle produit une identification de verrou, un mécanisme, des signaux à surveiller et une réfutation. Si votre analyse contient une date, vous avez dépassé ce que la méthode permet.
+
+**Une bonne fin de note.** « Je pense que cette technologie se diffusera d'abord dans les hôpitaux et les ports, parce qu'ils paient déjà pour ce problème. Le verrou est la certification. Je regarderai la publication du référentiel et le deuxième client. Je me tromperais si une grande enseigne l'adoptait avant eux. » Quatre phrases, aucun calendrier inventé, un lecteur capable d'agir et une manière de vous donner tort. C'est ce que cette partie voulait vous permettre d'écrire.
 
 **La condition bloquante est rarement dans le domaine technique.** Sur quinze cas, une seule fois. Commencer par la technologie, c'est commencer par la partie la moins déterminante — et c'est pourtant le réflexe de tous, y compris de vous.
 

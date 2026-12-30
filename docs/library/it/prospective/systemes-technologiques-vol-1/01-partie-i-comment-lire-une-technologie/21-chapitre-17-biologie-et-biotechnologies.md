@@ -112,7 +112,7 @@ Point important, et il relève directement du chapitre 6.
 
 Un résultat biologique est plus difficile à reproduire qu'un résultat physique, pour des raisons structurelles : variabilité des organismes, sensibilité à des conditions non documentées, différences entre lots de réactifs, et effets de manipulation difficiles à formaliser.
 
-**Les données disponibles.** Une enquête publiée par *Nature* en 2016 auprès de 1 576 chercheurs indique que plus de 70 % d'entre eux ont tenté sans succès de reproduire l'expérience d'un autre, et plus de la moitié leur propre expérience. Les taux mesurés par des programmes de réplication systématique varient fortement selon les disciplines — de l'ordre de 40 % en psychologie, nettement plus bas dans certains travaux de biologie du cancer. ⏱
+**Les données disponibles.** Une enquête publiée par *Nature* en 2016 auprès de 1 576 chercheurs indique que plus de 70 % d'entre eux ont tenté sans succès de reproduire l'expérience d'un autre, et plus de la moitié leur propre expérience.[^g17-repro] Les taux mesurés par des programmes de réplication systématique varient fortement selon les disciplines — de l'ordre de 40 % en psychologie, nettement plus bas dans certains travaux de biologie du cancer. ⏱
 
 **Deux nuances, et elles comptent.** D'abord, un échec de réplication n'établit pas que le résultat initial était faux : dans la même enquête, moins d'un tiers des répondants tiraient cette conclusion. Ensuite, les écarts entre disciplines sont considérables — la physique et la chimie s'en tirent nettement mieux que la biologie et la psychologie.
 
@@ -185,5 +185,6 @@ Cette famille est parmi les plus encadrées de la carte, et le cadre y est une c
 [^g17-animaux]: FDA, [le plan de réduction des essais sur les animaux](https://www.fda.gov/news-events/press-announcements/fda-announces-plan-phase-out-animal-testing-requirement-monoclonal-antibodies-and-other-drugs), avril 2025.
 [^g17-nstm]: Maison-Blanche, [politique sur la vérification des commandes de séquences](https://www.whitehouse.gov/wp-content/uploads/2026/11/NSTM-6-NASS-Policy.pdf), novembre 2026.
 [^g17-europe]: Global Policy Watch, [la proposition européenne sur les biotechnologies](https://www.globalpolicywatch.com/2026/09/the-proposed-eu-biotech-act-new-biosecurity-rules-for-artificial-intelligence-and-biotechnology-companies/), septembre 2026.
+[^g17-repro]: Monya Baker, [une enquête auprès de 1 576 chercheurs sur la reproductibilité](https://pubmed.ncbi.nlm.nih.gov/27225100/), *Nature*, volume 533, 2016.
 
 ---
