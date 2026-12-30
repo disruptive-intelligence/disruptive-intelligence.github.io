@@ -9,125 +9,126 @@ up:
   - index.md
 ---
 
----
+Ces trois annexes sont des outils : les organismes qui font foi, des fiches à consulter en situation, et cinq exercices pour s'entraîner.
 
 ## Annexe A — Sources et standards à surveiller
 
-Le matériel évolue, et les chiffres de ce cours (débits, puissances, versions) bougent avec les normes. Pour vérifier une information ou suivre les évolutions, voici les **organismes officiels** qui publient et maintiennent chaque standard. En cas de doute, ce sont eux qui font foi — avant les blogs et revendeurs.
+Les débits, les puissances et les versions changent avec les normes. En cas de doute, l'organisme qui publie la norme fait foi, avant les revendeurs et les blogs.
 
 | Domaine | Organisme | Ce qu'il définit |
 |---|---|---|
-| Vidéo HDMI | **HDMI Forum** / HDMI Licensing Administrator | Versions HDMI (2.0, 2.1, 2.2), câbles (Ultra High Speed, Ultra96) |
-| Vidéo PC | **VESA** | DisplayPort (1.4, 2.1), DisplayHDR, Adaptive-Sync |
-| USB & USB-C | **USB-IF** (USB Implementers Forum) | USB 2.0/3.x, USB4, USB Power Delivery, logos de certification |
-| Thunderbolt | **Intel** | Thunderbolt 3/4/5 |
-| Wi-Fi | **Wi-Fi Alliance** / **IEEE 802.11** | Certifications Wi-Fi 6/6E/7, normes 802.11 sous-jacentes |
-| Bus interne | **PCI-SIG** | PCI Express (3.0, 4.0, 5.0…) |
-| Mémoire | **JEDEC** | DDR4, DDR5, vitesses en MT/s, ECC |
-| Stockage flash | **NVM Express (NVMe)** | Interface NVMe des SSD |
-| Stockage entreprise | **SNIA** | Concepts et standards de stockage (RAID, SAN…) |
-| Réseau filaire | **IEEE 802.3** | Ethernet, catégories de câbles, PoE (802.3af/at/bt) |
-| Électricité / sécurité | **IEC** (+ normes nationales) | Normes électriques, connecteurs, sécurité |
+| Vidéo HDMI | [HDMI Licensing Administrator](https://www.hdmi.org/) | Versions HDMI, câbles Ultra High Speed et Ultra96 |
+| Vidéo sur ordinateur | [VESA](https://vesa.org/) | DisplayPort, DisplayHDR, Adaptive-Sync |
+| USB | [USB-IF](https://www.usb.org/) | USB, USB4, Power Delivery, logos |
+| Thunderbolt | [Intel](https://www.thunderbolttechnology.net/) | Thunderbolt 3, 4 et 5 |
+| Wi-Fi | [Wi-Fi Alliance](https://www.wi-fi.org/) et IEEE 802.11 | Certifications et normes sans fil |
+| Bus interne | [PCI-SIG](https://pcisig.com/) | PCI Express |
+| Mémoire | [JEDEC](https://www.jedec.org/) | DDR4, DDR5, CAMM2 |
+| Stockage flash | [NVM Express](https://nvmexpress.org/) | Interface NVMe |
+| Stockage d'entreprise | [SNIA](https://www.snia.org/) | Vocabulaire et bonnes pratiques |
+| Réseau filaire | IEEE 802.3, TIA et ISO/IEC 11801 | Ethernet, PoE, catégories de câbles |
+| Charge sans fil | [Wireless Power Consortium](https://www.wirelesspowerconsortium.com/) | Qi et Qi2 |
+| Domotique | [Connectivity Standards Alliance](https://csa-iot.org/) | Matter et Zigbee |
+| Gestion des serveurs | [DMTF](https://www.dmtf.org/standards/redfish) | Redfish |
+| Électricité | IEC et AFNOR | Sécurité, prises, installations |
 
-> **🎯 À retenir**
-> Quand une fiche produit annonce un chiffre flatteur (« HDMI 2.1 », « 240 W », « Wi-Fi 7 »), le réflexe est de croiser avec l'organisme officiel correspondant : le standard autorise souvent des supports *partiels*, et c'est la source officielle qui dit ce que la mention garantit réellement.
-
----
+Plusieurs de ces organismes tiennent une base publique des produits certifiés. C'est le meilleur moyen de vérifier une mention flatteuse sur un emballage.
 
 ## Annexe B — Fiches réflexes
 
-Sept aide-mémoires condensés, à consulter en situation. Chacun renvoie au chapitre détaillé.
+Chaque fiche tient en quelques lignes, à relire en magasin ou devant la machine.
 
 ### B.1 — Choisir un câble USB-C (ch. 28)
 
-1. **Vidéo ?** → le port hôte doit gérer DisplayPort Alt Mode (logo DP) ou Thunderbolt (⚡), et le câble être « full featured » (pas charge seule).
-2. **Charge > 60 W ?** → câble **e-marked** obligatoire, repérable au logo **« 240 W »**.
-3. **Haut débit ?** → vérifier la mention USB-IF (« 40 Gbps », « 80 Gbps ») et la longueur (1 m max en passif pour 80 Gb/s).
-4. **Thunderbolt / eGPU / dock ?** → câble **certifié Thunderbolt** (éclair + chiffre), pas un câble de charge.
-5. **Règle d'or** : un câble est spécialisé. Étiqueter ses câbles évite des heures de diagnostic.
+1. **Pour de la vidéo**, le port doit gérer l'Alt Mode, l'USB4 ou le Thunderbolt, et le câble ne doit pas être un simple câble de charge.
+2. **Pour plus de 60 W**, prendre un câble marqué 240 W.
+3. **Pour du débit**, lire la mention en Gbps, et rester court : un mètre au plus à 80 Gb/s en passif.
+4. **Pour une station ou une carte graphique externe**, exiger l'éclair suivi d'un chiffre.
+5. **Dans tous les cas**, étiqueter le câble en rentrant.
 
 ### B.2 — Choisir un écran (ch. 19-21, 45)
 
-1. **Usage** : bureautique/code (IPS, 16:10), jeu (haute fréquence + VRR), création (IPS/OLED calibrable, % DCI-P3).
-2. **Densité** = résolution rapportée à la taille, pas la résolution seule.
-3. **Fréquence** : vérifier *via quelle connectique* l'atteindre (DisplayPort pour 144 Hz+).
-4. **HDR** : ignorer « DisplayHDR 400 » (faux HDR) ; viser 600+ nits, Mini-LED ou OLED.
-5. **Connectique** : croiser résolution + fréquence + version de port + câble.
+1. Partir de l'usage : IPS en 16:10 pour écrire, haute fréquence avec VRR pour jouer, écran calibrable pour créer.
+2. Calculer la densité, pas seulement la résolution.
+3. Vérifier par quelle prise on atteint la fréquence annoncée.
+4. Ignorer la mention DisplayHDR 400.
+5. Réserver l'OLED aux usages sans interface fixe permanente.
 
 ### B.3 — Choisir un chargeur (ch. 1, 39, 28)
 
-1. La puissance annoncée est un **plafond**, pas une dose imposée : un gros chargeur ne « grille » pas un petit appareil.
-2. Privilégier un **USB-PD multiport** de qualité ; vérifier la puissance *par port* (elle se partage).
-3. Pour un PC portable : viser la puissance réelle de pointe (un PC gaming peut tirer 130-200 W).
-4. Charge rapide « maison » = souvent **propriétaire** (bon chargeur + bon câble de la marque requis).
-5. Câble à la hauteur : e-marked (logo 240 W) si > 60 W.
+1. Un chargeur conforme plus puissant n'abîme pas un petit appareil.
+2. Préférer un modèle USB-PD à plusieurs prises, en lisant la puissance de chacune.
+3. Viser au moins la puissance du bloc d'origine de l'ordinateur.
+4. Vérifier si le téléphone exige le PPS ou un protocole de la marque.
+5. Associer un câble de la même puissance.
 
 ### B.4 — Diagnostiquer un écran noir (ch. 47.2)
 
-1. Écran allumé, sur la **bonne entrée** (HDMI 1/2, DP) ? (cause la plus fréquente)
-2. Tester **autre câble** + **autre port**.
-3. Brancher sur le **GPU dédié**, pas la carte mère.
-4. Isoler : écran sur un autre PC, PC sur un autre écran.
-5. Si le POST réussit (LED de diagnostic), c'est l'affichage, pas le démarrage.
+1. Vérifier l'entrée sélectionnée sur l'écran.
+2. Changer le câble, puis le port.
+3. Brancher sur la carte graphique, pas sur la carte mère.
+4. Croiser avec un autre écran et un autre ordinateur.
+5. Si l'ordinateur démarre normalement, chercher du côté de l'affichage, pas du démarrage.
 
 ### B.5 — Diagnostiquer un problème réseau (ch. 43, 47.8-47.9)
 
-1. **Filaire fonctionne-t-il ?** Si oui → problème Wi-Fi, pas Internet.
-2. Si rien : **voyants box/ONT** → panne opérateur ?
-3. Décomposer la chaîne : opérateur → routeur → réseau local → Wi-Fi.
-4. Filaire lent : catégorie du **câble** (paire coupée → bridé à 100 Mb/s), carte réseau, port du switch.
-5. Wi-Fi lent : comparer près/loin, bonne bande (5/6 GHz près, 2,4 GHz loin), mesh si grande surface.
+1. Tester en filaire. Si cela marche, le Wi-Fi est en cause.
+2. Lire les voyants de la box et de l'ONT.
+3. Remonter la chaîne : opérateur, routeur, réseau local, Wi-Fi.
+4. Filaire lent : lire la vitesse négociée, changer le câble.
+5. Wi-Fi lent : comparer près et loin, puis choisir la bande.
 
 ### B.6 — Lire une fiche PC portable (ch. 45)
 
-1. **CPU** : génération + suffixe (U/H/HX) bien plus que le nom.
-2. **RAM** : quantité, et surtout **soudée ou non**.
-3. **Stockage** : SSD NVMe, emplacement libre ?
-4. **Connectiques** : quels ports USB-C sortent la vidéo / font Thunderbolt ?
-5. **Autonomie** (Wh, à minorer d'un tiers) et **réparabilité**.
+1. Référence complète du processeur, avec son suffixe.
+2. Quantité de mémoire, soudée ou non.
+3. SSD remplaçable, emplacement libre.
+4. Fonctions exactes de *chaque* port USB-C.
+5. Batterie en wattheures, indice de réparabilité, durée des mises à jour.
 
 ### B.7 — Sécuriser une box / NAS / imprimante (ch. 44)
 
-1. **Changer les identifiants par défaut** (le réflexe n°1).
-2. **Mettre à jour le firmware** régulièrement.
-3. **Ne jamais exposer** un NAS / une interface d'admin (BMC, box) directement à Internet → VPN.
-4. **Segmenter** : IoT, caméras et invités sur un réseau séparé (VLAN/Wi-Fi invité).
-5. Activer la **double authentification** là où c'est possible (NAS, accès distant).
-
----
+1. Changer les identifiants d'usine.
+2. Activer les mises à jour automatiques.
+3. Ne jamais exposer une interface d'administration ou un NAS sur Internet ; passer par un VPN.
+4. Placer les objets connectés et les invités dans un réseau séparé.
+5. Activer la double authentification.
+6. Remplacer l'appareil quand le fabricant cesse de le mettre à jour.
 
 ## Annexe C — Cinq mini-labs de diagnostic (optionnels)
 
-Des exercices pratiques pour ancrer la méthode. Chacun se fait avec du matériel courant ; l'objectif n'est pas de « réparer » mais d'**appliquer la démarche** : isoler une variable à la fois, identifier le maillon faible, vérifier connecteur/câble/protocole. Les pistes de correction renvoient au chapitre 47.
+Ces exercices se font avec du matériel courant, ou simplement avec un papier. L'objectif n'est pas de deviner la bonne réponse, mais de dérouler la démarche. Écrivez la vôtre avant de lire la correction.
 
 ### Lab 1 — L'écran capricieux
-**Mise en situation.** Un écran 1440p 144 Hz n'affiche que 60 Hz une fois branché à un PC.
-**À faire.** Lister, dans l'ordre, les vérifications à mener. Identifier les trois maillons possibles.
-**Attendu.** (1) Réglage de fréquence dans l'OS ; (2) version/qualité du câble pour le couple 1440p+144 Hz ; (3) version du port utilisé. Tester en changeant *une* variable à la fois. → *ch. 47.4*
+
+**La situation.** Un écran 1440p à 144 Hz n'affiche que 60 Hz une fois branché à un PC. Listez vos vérifications dans l'ordre, et nommez les maillons possibles.
+
+**La démarche attendue.** On ouvre d'abord les paramètres d'affichage, car c'est gratuit et c'est la première cause. Si 144 Hz n'est pas proposé, on examine le débit nécessaire à ce couple de résolution et de fréquence. On regarde alors le câble, puis la version du port, des deux côtés. On ne change qu'un élément à la fois. La section 47.4 donne le détail.
 
 ### Lab 2 — La charge qui n'avance pas
-**Mise en situation.** Un PC portable branché en USB-C se décharge quand même en pleine charge de travail.
-**À faire.** Déterminer si c'est une panne ou un sous-dimensionnement, et le prouver.
-**Attendu.** Comparer puissance du chargeur vs consommation de pointe ; vérifier câble (e-marked / logo 240 W) et port (entrée d'alimentation). Test décisif : ça charge au repos mais se vide en charge lourde → sous-dimensionnement, pas panne. → *ch. 47.11 et 1*
+
+**La situation.** Un portable branché en USB-C se décharge en plein travail. Est-ce une panne ou un sous-dimensionnement ? Prouvez-le.
+
+**La démarche attendue.** Le test décisif consiste à laisser la machine au repos. Si la charge remonte, le chargeur fonctionne, mais il ne suit pas la consommation en plein effort. On compare ensuite les puissances, et l'on vérifie le câble et le port. Si la charge ne remonte pas au repos, on suspecte le port, le câble ou la batterie. Les sections 47.5 et 47.11 complètent.
 
 ### Lab 3 — Le SSD fantôme
-**Mise en situation.** Un SSD M.2 neuf n'apparaît nulle part après installation.
-**À faire.** Proposer les causes par ordre de probabilité et la vérification associée.
-**Attendu.** Type M.2 (SATA vs NVMe) compatible avec le port ? Tableau de partage des lignes PCIe (un 2e M.2 peut désactiver des ports SATA) ? SSD bien enfiché/vissé ? Disque neuf à initialiser/formater ? → *ch. 47.7, 6 et 8*
+
+**La situation.** Un SSD M.2 neuf n'apparaît pas dans l'explorateur de fichiers. Classez les causes par probabilité.
+
+**La démarche attendue.** On regarde dans l'UEFI. Présent, le disque n'a probablement pas été initialisé, ce qui est normal pour un disque neuf. Absent, on vérifie son type, puis le tableau de partage des lignes, puis son enfoncement. Cette première question divise le travail par deux. Voir les chapitres 6 et 8, et la section 47.7.
 
 ### Lab 4 — Le Gigabit qui n'en est pas
-**Mise en situation.** Une liaison Ethernet censée faire 1 Gb/s plafonne à 100 Mb/s.
-**À faire.** Identifier le maillon faible le plus probable et le test pour le confirmer.
-**Attendu.** Un câble bridé à 100 Mb/s a souvent une **paire coupée** (le Gigabit utilise les 4 paires). Vérifier catégorie/état du câble, port du switch, carte réseau, auto-négociation. Tester un autre câble certifié. → *ch. 47.8 et 34*
+
+**La situation.** Une liaison censée atteindre 1 Gb/s plafonne à 100 Mb/s. Quel est le maillon le plus probable, et quel test le confirme ?
+
+**La démarche attendue.** Le chiffre exact est un indice. Une liaison à 100 Mb/s n'utilise que deux paires sur quatre, ce qui oriente vers une paire coupée. On remplace le câble par un autre dont on est sûr, et l'on relit la vitesse négociée. Puis on remet l'ancien pour confirmer. Voir le chapitre 34 et la section 47.8.
 
 ### Lab 5 — La baie mystère (orienté admin sys / homelab)
-**Mise en situation.** Dans une petite baie, une prise murale ne donne plus de réseau, et un serveur ne répond plus.
-**À faire.** Décrire la démarche en s'appuyant sur le brassage et la gestion hors-bande.
-**Attendu.** Côté prise : suivre l'étiquetage jusqu'au patch panel, tester le cordon de brassage (souvent coupable), puis la liaison fixe au testeur. Côté serveur figé : se connecter à l'**iDRAC/iLO** (hors-bande) pour voir l'écran et forcer un redémarrage sans déplacement ; en dernier recours, couper/relancer via la **PDU** pilotable. → *ch. 47.8, 38, 15 et 18*
 
-> **🎯 À retenir**
-> Les cinq labs partagent la même colonne vertébrale : on ne devine pas, on **isole**. Une variable change à la fois, du plus probable au plus complexe, en se demandant toujours : est-ce le connecteur, le câble, ou le protocole ? Et quel est le maillon faible de la chaîne ?
+**La situation.** Dans une petite baie, une prise murale ne donne plus de réseau, et un serveur ne répond plus. Décrivez vos deux démarches.
 
----
+**La démarche attendue.** Avant tout, on se demande si les deux pannes ont une *cause commune* : un commutateur éteint, une alimentation coupée, un onduleur en défaut. Si ce n'est pas le cas, on les traite séparément.
 
-*Fin des annexes — Édition 2.1.*
+Pour la prise, on suit l'étiquette jusqu'au panneau de brassage, on change le cordon, puis le port, puis on teste le câble fixe. Pour le serveur, on se connecte à son interface de gestion, iDRAC ou iLO, on regarde l'écran et les alertes matérielles, et l'on force un redémarrage si nécessaire. La prise pilotable de la baie est le dernier recours, car elle coupe le courant sans prévenir. Voir les chapitres 15, 18 et 38.
+
+> **À retenir.** Les cinq exercices ont la même colonne vertébrale. On ne devine pas, on *isole*. Et l'on se demande à chaque fois : est-ce la prise, le câble ou le protocole, et quel est le maillon le plus faible ?

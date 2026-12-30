@@ -7,138 +7,117 @@ up:
   - index.md
 ---
 
-C'est l'une des parties les plus densifiées, car c'est aussi la moins couverte dans les cours grand public.
-
----
+On travaille tous les jours avec des serveurs sans jamais en voir. Cette partie ouvre la porte de la salle, avec ses machines plates, ses disques extractibles et ses équipements réseau. Pour comprendre comment ces éléments s'assemblent en système, poursuivez avec le cours [Architecture des systèmes d'information](../architecture-des-systemes-d-information/index.md).
 
 ## 14. Qu'est-ce qu'un serveur ? Formats et redondance
 
-Un serveur n'est pas un « gros PC » : c'est une machine conçue pour **rester disponible en continu**.
+Un serveur n'est pas un « gros PC ». C'est une machine conçue pour *rester disponible en continu*. Un PC doit être rapide quand on s'en sert ; un serveur doit ne jamais s'arrêter.
 
-Différences clés :
-
-- **Disponibilité** : tourner 24/7 pendant des années.
-- **Redondance** : composants doublés (alimentations, disques, parfois ventilateurs) pour qu'une panne n'arrête pas le service.
-- **Maintenance à chaud (hot-swap)** : remplacer un élément sans éteindre.
-- **Gestion hors-bande** : administration même OS planté (chapitre 15).
+Cette différence explique tout son matériel. Il tourne jour et nuit pendant des années. Ses éléments les plus fragiles sont doublés : alimentations, ventilateurs, disques. On les remplace *à chaud*, sans éteindre la machine. Et on l'administre à distance, même quand son système est en panne, grâce à un petit ordinateur intégré que décrit le [chapitre 15](#15-composants-serveur-et-gestion-hors-bande).
 
 ### Formats
 
-- **Tower** : comme une tour PC, pour PME sans baie.
-- **Rack** : format plat vissé dans une **baie 19 pouces**, mesuré en **U** (1U ≈ 4,4 cm). Serveurs 1U, 2U, 4U… Plus de U = plus de disques et un meilleur refroidissement. On dimensionne une baie en additionnant les U.
-- **Blade** : lames ultra-compactes partageant un châssis commun (alimentation, refroidissement, réseau). Densité maximale en datacenter.
-- **Appliance** : matériel + logiciel livrés ensemble pour une fonction (pare-feu, sauvegarde, stockage).
+La **tour** ressemble à un PC et convient à une petite structure sans salle dédiée. Le format **rack** est plat et se visse dans une baie de 19 pouces de large. Sa hauteur se compte en **U** : 1U mesure 4,45 cm. Une baie standard offre 42U, et l'on y additionne les hauteurs pour savoir ce qui tient. Un serveur 2U accueille plus de disques qu'un 1U, et ses ventilateurs, plus grands, font moins de bruit.
 
-> **🎯 À retenir**
-> Philosophie d'un PC : « être rapide ». Philosophie d'un serveur : « ne jamais s'arrêter ». Tout le matériel (redondance, ECC, hot-swap, gestion hors-bande) découle de cette différence.
+Les serveurs **lames** se glissent dans un châssis commun, qui fournit l'alimentation, le refroidissement et le réseau. La densité est excellente, mais tout dépend du châssis. Une **appliance**, enfin, réunit matériel et logiciel pour une fonction précise : pare-feu, sauvegarde, stockage. On l'installe vite, et l'on dépend de son éditeur pour chaque correctif.
 
----
+![Serveur d'une hauteur d'une unité, capot retiré](../../../assets/materiel-informatique-connectique-serveur.webp)
+
+*Un serveur d'une seule unité de hauteur, capot retiré. Tout est couché à plat, et les ventilateurs poussent l'air d'avant en arrière. Image : Rodzilla, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Inside_and_Rear_of_Webserver.jpg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/deed.fr).*
+
+Dimensionner une baie ne consiste pas seulement à compter des U. Il faut aussi vérifier la puissance électrique disponible, la chaleur à évacuer et le poids admissible au sol. Une baie remplie de serveurs de calcul pour l'intelligence artificielle dépasse largement ce qu'une salle ordinaire peut refroidir par air, d'où l'essor du refroidissement liquide.
 
 ## 15. Composants serveur et gestion hors-bande
 
-- **CPU Xeon (Intel) / EPYC (AMD)** : beaucoup de cœurs, grande capacité de RAM ECC, multi-socket possible.
-- **RAM ECC** : correction d'erreurs (chapitre 7), indispensable quand une corruption silencieuse aurait des conséquences graves.
-- **Alimentations redondantes** : deux blocs (ou plus), souvent sur **deux circuits électriques distincts**. L'un lâche, l'autre prend le relais sans coupure.
-- **Disques hot-swap** : extractibles à chaud par la façade (voir backplane, chapitre 16).
-- **Ventilation redondante** et flux d'air contraint (couloirs chaud/froid en datacenter).
+Les processeurs de serveur, **Xeon** chez Intel et **EPYC** chez AMD, offrent beaucoup de cœurs, beaucoup de lignes PCIe et une très grande capacité de mémoire ECC. Certaines cartes mères en accueillent deux. Les processeurs **ARM** progressent, surtout chez les grands fournisseurs de cloud.
+
+Les **alimentations redondantes** n'ont d'intérêt que si on les branche sur *deux circuits électriques distincts*. Deux blocs sur la même multiprise protègent d'une panne de bloc, pas d'un disjoncteur qui saute. La **ventilation** suit un sens unique, de l'avant vers l'arrière, et les salles organisent des allées froides et des allées chaudes. Laisser un trou dans une baie sans plaque d'obturation suffit à faire recirculer l'air chaud.
 
 ### Gestion hors-bande (out-of-band) : iDRAC / iLO / IPMI
 
-C'est un point essentiel et spécifique au monde serveur. Un **contrôleur de gestion (BMC, Baseboard Management Controller)** est un **mini-ordinateur indépendant intégré au serveur**, avec sa **propre adresse réseau** et sa propre alimentation de veille. Il fonctionne **même si le serveur principal est éteint ou planté**.
+Un serveur contient un second ordinateur, minuscule et indépendant : le **BMC**, pour *Baseboard Management Controller*. Il a son propre processeur, son propre système, sa propre adresse réseau, et reste alimenté dès que le serveur est branché. Il fonctionne donc même si la machine principale est éteinte ou plantée.
 
-- **iDRAC** (Dell), **iLO** (HPE) : interfaces propriétaires.
-- **IPMI** : le standard ouvert sous-jacent.
+Dell appelle le sien **iDRAC**, HPE l'appelle **iLO**, Lenovo **XClarity Controller**. **IPMI** est l'ancien protocole commun, conçu à une époque peu exigeante en sécurité. **Redfish**, plus moderne, le remplace peu à peu.
 
-Ce qu'il permet, à distance, sans se déplacer :
+Grâce à lui, on peut à distance :
 
-- allumer / éteindre / redémarrer le serveur ;
-- voir l'écran depuis le POST (console distante / KVM-over-IP) ;
-- monter une image ISO pour **réinstaller l'OS à distance** ;
-- lire l'état matériel (températures, ventilateurs, pannes de disque).
+- allumer, éteindre ou redémarrer le serveur ;
+- voir son écran dès les premières secondes du démarrage ;
+- monter une image d'installation et réinstaller le système ;
+- lire l'état du matériel, des températures aux disques en panne.
 
-> **🔧 Cas concret (admin sys)**
-> Un serveur ne répond plus à 3 h du matin. Via l'iDRAC/iLO (accessible indépendamment de l'OS), l'administrateur voit l'écran bloqué au démarrage, force un redémarrage, entre dans l'UEFI, corrige — depuis chez lui. C'est tout l'intérêt du hors-bande.
+**Cas concret.** Un serveur ne répond plus à trois heures du matin. L'administrateur se connecte à l'iDRAC depuis chez lui, voit l'écran figé, force un redémarrage, corrige un réglage de l'UEFI et retourne se coucher. Sans cette fonction, il aurait dû traverser la ville.
 
-> **🔒 Sécurité**
-> Un BMC est une cible de choix : il a un contrôle total sur le serveur et tourne en permanence. On ne l'expose **jamais** sur Internet, on le place sur un **réseau d'administration isolé (VLAN dédié)**, on change les identifiants par défaut et on maintient son firmware à jour. Un iLO/iDRAC compromis = serveur entièrement compromis, sous l'OS.
-
----
+**Sécurité.** Ce pouvoir en fait une cible de choix. Qui contrôle le BMC contrôle le serveur, en dessous de son système et de son antivirus. En juin 2025, l'agence américaine CISA a ajouté pour la première fois une faille de BMC à son catalogue des vulnérabilités exploitées. Elle touchait MegaRAC, un firmware d'AMI utilisé par plusieurs marques, et permettait de contourner complètement l'authentification[^m15-ami]. On n'expose donc *jamais* un BMC sur Internet. On le place dans un réseau d'administration isolé, on change les identifiants par défaut, on désactive IPMI quand on ne s'en sert pas, et l'on suit ses mises à jour comme celles du système.
 
 ## 16. RAID matériel vs logiciel, HBA, backplane
 
 ### Les niveaux de RAID
 
-Le RAID assemble plusieurs disques pour la sécurité et/ou la performance.
+Le **RAID** assemble plusieurs disques pour gagner en sécurité, en vitesse, ou les deux.
 
-| Niveau | Principe | Tolérance de panne | Remarque |
+| Niveau | Principe | Pannes supportées | À savoir |
 |---|---|---|---|
-| **RAID 0** | Données réparties (striping) | ❌ Aucune | 1 disque mort = tout perdu. Rapide mais risqué. |
-| **RAID 1** | Miroir (copie identique) | 1 disque | Simple et sûr, capacité divisée par 2. |
-| **RAID 5** | Données + 1 parité (3+ disques) | 1 disque | Reconstruction longue et risquée sur gros disques. |
-| **RAID 6** | Double parité (4+ disques) | 2 disques | Plus sûr que RAID 5 pour les grosses grappes. |
-| **RAID 10** | Miroir + striping (4+ disques) | 1 par paire | Rapide *et* sûr, bon compromis. |
+| **RAID 0** | Données réparties | Aucune | Rapide ; un disque mort et tout est perdu |
+| **RAID 1** | Copie identique | 1 disque | Simple et sûr, capacité divisée par deux |
+| **RAID 5** | Données et une parité, 3 disques ou plus | 1 disque | Reconstruction longue et risquée avec de gros disques |
+| **RAID 6** | Double parité, 4 disques ou plus | 2 disques | Préférable au RAID 5 pour les grandes grappes |
+| **RAID 10** | Miroirs répartis, 4 disques ou plus | 1 par paire | Rapide et sûr, au prix de la moitié de la capacité |
 
-> **🎯 À retenir — LE point capital**
-> **Un RAID n'est PAS une sauvegarde.** Il protège contre la *panne matérielle d'un disque*, pas contre la suppression accidentelle, un ransomware, une corruption logique ou un incendie — qui se répliquent instantanément sur toute la grappe. Une vraie sauvegarde est *séparée*, *versionnée*, et idéalement *hors site et déconnectée*.
+La **parité** est une information calculée à partir des données, qui permet de reconstituer un disque manquant. Si vous connaissez le total de trois nombres et deux d'entre eux, vous retrouvez le troisième ; le principe est le même.
+
+La reconstruction est le moment délicat. Après le remplacement d'un disque, il faut relire l'intégralité des autres pour recalculer le contenu manquant. Avec des disques de 20 To, cela prend une journée ou plus. Pendant ce temps, un RAID 5 ne supporte aucune autre panne, alors que les disques restants, souvent du même âge, sont fortement sollicités.
+
+> **À retenir : un RAID n'est pas une sauvegarde.** Il protège de la panne d'un disque. Il ne protège ni d'une suppression, ni d'un rançongiciel, ni d'une corruption, ni d'un incendie, qui touchent toute la grappe à la fois. Une vraie sauvegarde est *séparée*, *datée*, et de préférence *hors ligne ou hors site*. Le cours [Sauvegardes et reprise d'activité](../../../cyber/gouvernance/sauvegardes-et-reprise-d-activite/index.md) la détaille.
 
 ### RAID matériel vs logiciel : une distinction qui change la gestion
 
-| | **RAID matériel** | **RAID logiciel** |
-|---|---|---|
-| Géré par | Une **carte contrôleur RAID** dédiée | L'OS (mdadm Linux, Storage Spaces Windows, **ZFS**, Btrfs) |
-| Charge CPU | Déportée sur la carte | Sur le CPU de la machine (négligeable aujourd'hui) |
-| Cache + batterie (BBU) | Souvent, protège le cache en cas de coupure | Géré autrement (journal, onduleur) |
-| Portabilité | Liée au modèle de contrôleur (panne = même modèle requis) | Lisible sur n'importe quelle machine compatible |
-| Visibilité des disques | Le contrôleur masque souvent l'état réel | L'OS voit chaque disque (SMART direct) |
+Dans le **RAID matériel**, une carte dédiée gère les disques et présente au système un seul volume. Elle possède souvent une mémoire protégée par une batterie, qui évite de perdre les écritures en cours lors d'une coupure. Le remplacement à chaud est bien intégré. En contrepartie, la grappe dépend du modèle de contrôleur : s'il tombe en panne, il en faut un compatible. Et le système voit mal l'état réel de chaque disque.
 
-> **🎯 À retenir**
-> Le RAID **logiciel moderne** (ZFS en tête) est devenu très répandu, y compris en entreprise et en homelab : il offre intégrité des données (détection de corruption silencieuse), snapshots et portabilité, sans dépendre d'une carte propriétaire. Le RAID **matériel** reste fréquent sur les serveurs de marque pour le hot-swap intégré et le cache protégé par batterie.
+Dans le **RAID logiciel**, le système fait le travail, avec mdadm sous Linux, Storage Spaces sous Windows, ZFS ou Btrfs. La charge est négligeable pour un processeur actuel. La grappe se relit sur n'importe quelle machine compatible, et chaque disque reste visible. **ZFS** ajoute une somme de contrôle à chaque bloc : il détecte une corruption silencieuse, et la répare s'il dispose d'une copie saine.
+
+Le logiciel s'est largement imposé dans les serveurs personnels et le stockage moderne. Le matériel reste fréquent dans les serveurs de marque, pour son intégration et son cache protégé.
 
 ### HBA : le composant souvent confondu avec un contrôleur RAID
 
-Un **HBA** (Host Bus Adapter) est une carte qui connecte des disques (SAS/SATA) à la machine **en les présentant directement à l'OS**, sans couche RAID intermédiaire. C'est précisément ce qu'on veut pour un RAID **logiciel** comme ZFS, qui a besoin d'un accès brut à chaque disque (et à son SMART).
+Un **HBA**, ou *Host Bus Adapter*, est une carte qui relie des disques SATA ou SAS, la version professionnelle du SATA, à la machine et les présente *tels quels* au système, sans former de grappe. C'est précisément ce que demande un RAID logiciel.
 
-> **⚠️ Erreur fréquente**
-> Utiliser une carte RAID matériel configurée en RAID pour faire tourner ZFS par-dessus : ZFS perd la vision directe des disques et son intégrité est compromise. La bonne pratique est un **HBA** (ou une carte RAID basculée en mode « IT »/pass-through) qui expose les disques tels quels.
+**Erreur fréquente.** Installer ZFS au-dessus d'un volume déjà géré par une carte RAID. ZFS ne voit plus les disques, seulement ce que la carte veut bien lui montrer, et ses protections perdent une bonne part de leur efficacité. On utilise un HBA, ou une carte RAID basculée en mode transparent, souvent appelé mode IT.
 
 ### Backplane
 
-Le **backplane** (fond de panier) est la carte à l'arrière des baies de disques en façade d'un serveur. Les disques hot-swap s'y enfichent directement : il distribue alimentation et données (SAS/SATA) et permet l'extraction à chaud sans câbler chaque disque individuellement. C'est ce qui rend possible le remplacement d'un disque défaillant en quelques secondes, sans éteindre la machine.
+Le **backplane**, ou fond de panier, est la carte située derrière les tiroirs de disques. Les disques s'y enfichent directement, et elle leur distribue l'alimentation et les données. C'est elle qui permet de changer un disque en quelques secondes, sans câble ni arrêt.
 
-> **🔧 Cas concret**
-> Une LED orange s'allume sur un tiroir de disque en façade. L'admin extrait le disque à chaud, insère un disque neuf : le backplane et le contrôleur lancent automatiquement la **reconstruction** (rebuild) de la grappe RAID, sans interruption de service. Pendant le rebuild, la grappe est vulnérable à une seconde panne — d'où l'intérêt du RAID 6 sur les grosses grappes.
-
----
+**Cas concret.** Une diode orange s'allume sur un tiroir. L'administrateur vérifie *deux fois* le numéro d'emplacement dans l'outil de gestion, fait clignoter la diode du bon disque, l'extrait et insère un disque neuf. La reconstruction démarre seule. La double vérification n'est pas un luxe : retirer le mauvais disque d'un RAID 5 déjà affaibli détruit la grappe.
 
 ## 17. Stockage en réseau : DAS, NAS, SAN
 
-Trois façons de présenter du stockage, souvent confondues.
+Trois sigles voisins désignent trois façons de donner du stockage à des machines.
 
-- **DAS** (Direct Attached Storage) : disques branchés *directement* à une machine (disque externe, baie reliée par SAS). Simple, non partagé sur le réseau.
-- **NAS** (Network Attached Storage) : un boîtier de stockage *sur le réseau* qui partage des **fichiers** (SMB, NFS). Idéal maison/PME, accès multi-utilisateurs.
-- **SAN** (Storage Area Network) : un réseau **dédié** haute performance (Fibre Channel ou iSCSI) qui présente du stockage *en mode bloc* — la machine le voit comme un disque local. Pour la virtualisation à grande échelle.
+Le **DAS**, stockage à attachement direct, est branché à une seule machine : un disque externe, ou un tiroir de disques relié à un serveur. Il est simple, mais ne se partage pas.
 
-Distinction clé : **NAS = niveau fichier**, **SAN = niveau bloc**. Un NAS dit « voici un dossier partagé » ; un SAN dit « voici un disque, fais-en ce que tu veux ».
+Le **NAS** est un boîtier posé *sur le réseau*, qui partage des **fichiers** avec les protocoles SMB ou NFS. Plusieurs utilisateurs y accèdent en même temps. On le trouve à la maison comme en entreprise.
 
-- **Snapshots** : « photos » instantanées de l'état du stockage pour revenir en arrière. Utiles mais ne remplacent pas une sauvegarde externe.
+Le **SAN** est un réseau *dédié* au stockage, en Fibre Channel ou en iSCSI, qui fournit des **blocs**. Le serveur croit disposer d'un disque local et y installe son propre système de fichiers. On l'emploie avec les grandes plateformes de virtualisation.
 
-> **🔧 Cas concret (cyber)**
-> Une entreprise touchée par un ransomware avait un NAS en RAID 6 « pour la sécurité ». Le rançongiciel a chiffré les fichiers, répliqués aussitôt sur toute la grappe. Sans sauvegarde déconnectée (*air gap*) ou hors site immuable, tout était perdu. La règle **3-2-1** (3 copies, 2 supports, 1 hors site) et des snapshots immuables auraient sauvé les données. RAID ≠ sauvegarde, en grandeur réelle.
+La différence tient en deux phrases. Un NAS dit : « voici un dossier partagé ». Un SAN dit : « voici un disque, faites-en ce que vous voulez ».
 
----
+Tous proposent des **instantanés**, ou *snapshots*, qui figent l'état du stockage à un moment donné. Ils permettent de revenir une heure en arrière, mais vivent en général sur les mêmes disques, et ne remplacent donc pas une sauvegarde.
+
+**Cas concret.** Une entreprise avait un NAS en RAID 6 « pour la sécurité ». Un rançongiciel a chiffré les fichiers partagés, et le RAID a fidèlement conservé les fichiers chiffrés. Il n'existait aucune copie hors ligne. La règle **3-2-1**, trois copies sur deux supports différents, dont une hors site, aurait suffi, complétée par une copie que personne ne peut modifier.
 
 ## 18. La baie : switch, routeur, firewall, PDU, brassage
 
-Les équipements d'une armoire réseau :
+Ouvrez une armoire réseau : vous y trouverez presque toujours les mêmes occupants.
 
-- **Switch** : aiguille le trafic *au sein* d'un réseau local (relie les machines). Notion détaillée en Partie 9.
-- **Routeur** : relie *plusieurs réseaux* (typiquement le LAN à Internet).
-- **Pare-feu (firewall)** : filtre le trafic selon des règles ; souvent une appliance dédiée.
-- **Patch panel** : panneau où aboutissent les câbles fixes du bâtiment, reliés aux switchs par de courts cordons (**brassage**). Détaillé au chapitre 38.
-- **Onduleur (UPS)** : batterie de secours (chapitre 42).
-- **PDU** (Power Distribution Unit) : multiprise professionnelle de baie, parfois pilotable à distance (redémarrer électriquement un équipement bloqué — utile combiné au hors-bande du chapitre 15).
+Le **switch**, ou commutateur, relie les machines d'un même réseau local. Le **routeur** relie des réseaux différents, par exemple celui de l'entreprise et Internet. Le **pare-feu** décide de ce qui a le droit de passer, et réunit souvent les deux dernières fonctions. Le **panneau de brassage** reçoit les câbles fixes du bâtiment, que de courts cordons relient aux commutateurs ; le [chapitre 38](09-partie-9-reseau-physique-et-telecom.md#38-cablage-domestique-et-baie-de-brassage) y revient. L'**onduleur** tient l'ensemble pendant une coupure. Le **PDU**, enfin, est la multiprise professionnelle de la baie. Certains se pilotent à distance, prise par prise.
 
-> **🎯 À retenir**
-> Le **brassage** via patch panel distingue une baie pro propre d'un nid de câbles : les câbles fixes du bâtiment ne bougent jamais, on ne touche qu'aux cordons courts en façade. Une PDU pilotable + un BMC (iDRAC/iLO) permettent de relancer à distance un équipement totalement figé, sans déplacement.
+![Baie contenant des panneaux de brassage et des commutateurs reliés par des câbles](../../../assets/materiel-informatique-connectique-baie.webp)
 
----
+*Dans cette baie, les panneaux de brassage reçoivent les câbles venus des bureaux, et de courts cordons les relient aux commutateurs. Image : Dsimic, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
+Cette dernière fonction complète la gestion hors-bande du [chapitre 15](#15-composants-serveur-et-gestion-hors-bande). Quand un équipement est totalement figé et n'a pas de BMC, on lui coupe puis on lui rend le courant à distance. C'est l'équivalent professionnel du « débranchez et rebranchez ».
+
+> **À retenir.** Dans une baie bien tenue, les câbles fixes ne bougent jamais. On n'intervient que sur des cordons courts, étiquetés, en façade. La propreté du câblage n'est pas une question d'esthétique : c'est elle qui décide si une panne se règle en dix minutes ou en une demi-journée.
+
+[^m15-ami]: CISA, *CISA Adds Three Known Exploited Vulnerabilities to Catalog*, 25 juin 2025 (CVE-2024-54085). https://www.cisa.gov/news-events/alerts/2025/06/25/cisa-adds-three-known-exploited-vulnerabilities-catalog

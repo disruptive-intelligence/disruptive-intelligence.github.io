@@ -7,103 +7,106 @@ up:
   - index.md
 ---
 
-Application directe du chapitre 2 : un connecteur, un câble et un protocole sont trois choses distinctes.
-
----
+Voici l'application la plus directe du [chapitre 2](01-partie-1-fondations-physiques.md#2-connecteur-cable-protocole-la-distinction-fondatrice). Une prise, un câble et un protocole doivent s'accorder pour qu'une image arrive, et chacun des trois peut limiter les deux autres.
 
 ## 23. VGA et DVI (l'héritage analogique)
 
 ### VGA
 
-Connecteur trapèze bleu à 15 broches, **analogique**, conçu pour les écrans cathodiques. Qualité qui se dégrade avec la longueur et la résolution (image floue possible au-delà du Full HD). On le croise sur de vieux projecteurs et matériels pro. À éviter en achat neuf.
+Le **VGA** est la prise trapézoïdale bleue à 15 broches, née en 1987 pour les écrans cathodiques. Il transporte un signal *analogique*. La qualité se dégrade donc avec la longueur du câble et avec la résolution : au-delà du Full HD, l'image devient floue. On le croise encore sur de vieux projecteurs, des équipements industriels et des serveurs, où une simple console de texte suffit. Il n'a plus sa place dans un achat neuf.
 
 ### DVI
 
-La transition VGA → HDMI, avec plusieurs variantes piégeuses : **DVI-A** (analogique), **DVI-D** (numérique), **DVI-I** (les deux). **Single link / Dual link** : le dual link ajoute des broches pour de plus hautes résolutions.
+Le **DVI** a fait la transition entre l'analogique et le numérique, avec plusieurs variantes que l'on distingue aux broches. Le **DVI-A** est analogique, le **DVI-D** numérique, le **DVI-I** transporte les deux. Il existe de plus en *single link* et en *dual link* ; ce dernier possède des broches supplémentaires pour les hautes résolutions. Le DVI ne transporte officiellement pas le son.
 
-> **⚠️ Erreur fréquente**
-> Vouloir convertir du DVI-D (numérique pur) vers du VGA (analogique) avec un adaptateur *passif* : impossible, il n'y a pas de signal analogique à récupérer. Il faut un convertisseur **actif**. La distinction analogique/numérique (chapitre 1) explique pourquoi.
+![Trois fiches DVI présentant des dispositions de broches différentes](../../../assets/materiel-informatique-connectique-dvi.webp)
 
----
+*Trois fiches DVI. La disposition des broches indique la variante : analogique, numérique ou mixte. Image : Hayden Schiff, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DVI_plug_types_HS1.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
+**Erreur fréquente.** Relier une sortie DVI-D à un écran VGA avec un petit adaptateur sans électronique. Rien ne s'affiche, car il n'y a aucun signal analogique à récupérer : l'adaptateur ne fait que relier des fils. Il faut un convertisseur **actif**, qui recalcule le signal. La distinction du chapitre 1 entre analogique et numérique suffit à l'expliquer.
 
 ## 24. HDMI (jusqu'à 2.2 / Ultra96)
 
-Le standard roi du salon. **À la fois connecteur et protocole** (vidéo + audio).
+Le HDMI est le roi du salon. Il désigne *à la fois* une prise et un protocole, et transporte l'image et le son dans le même câble.
+
+![Schéma du brochage d'une prise HDMI à dix-neuf contacts](../../../assets/materiel-informatique-connectique-hdmi.webp)
+
+*Le brochage d'une prise HDMI. Les paires TMDS transportent l'image ; les autres contacts servent au dialogue entre les appareils et à la détection du branchement. Image : Vincent Nys, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HDMI_Connector_Pins.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
 
 ### Les versions — la version compte plus que le mot « HDMI »
 
-| Version | Bande passante | Capacités typiques |
+| Version | Bande passante | Ce qu'elle permet |
 |---|---|---|
-| HDMI 1.4 | ~10 Gb/s | 4K à 30 Hz |
+| HDMI 1.4 | Environ 10 Gb/s | 4K à 30 Hz |
 | HDMI 2.0 | 18 Gb/s | 4K à 60 Hz, HDR |
 | HDMI 2.1 | 48 Gb/s | 4K à 120 Hz, 8K, VRR, eARC |
-| **HDMI 2.2** | **96 Gb/s** | 4K à 240 Hz, 8K à 60 Hz en 4:4:4, jusqu'à 12K/16K |
+| **HDMI 2.2** | **96 Gb/s** | 4K à 240 Hz, 8K à 60 Hz en 4:4:4, au-delà avec compression |
 
-La version 2.2 de la spécification HDMI a été publiée le 25 juin 2025, portant la bande passante maximale à 96 Gb/s et prenant en charge des résolutions allant jusqu'à 16K à 60 Hz, ainsi que la 4K à 240 Hz et la 8K à 60 Hz en 4:4:4 avec 10 ou 12 bits de couleur.
+La version **2.2** a été publiée le 25 juin 2025[^m24-hdmi]. Elle double la bande passante et ajoute un mécanisme qui améliore la synchronisation du son et de l'image à travers une barre de son ou un amplificateur. À la fin de 2026, elle reste une information à suivre plutôt qu'un critère d'achat : les premiers appareils sont attendus pour l'essentiel en 2027, et les téléviseurs, consoles et cartes graphiques du commerce s'arrêtent au HDMI 2.1.
 
 ### Les câbles — la nouveauté Ultra96
 
-Pour exploiter le HDMI 2.2, le câble doit suivre. Le câble « Ultra High Speed » existant gère jusqu'à 48 Gb/s ; pour les 96 Gb/s du HDMI 2.2, un nouveau câble certifié « Ultra96 » est nécessaire — sans lui, les pleines capacités du standard ne sont pas accessibles. « Ultra96 » est un nom de fonctionnalité que les fabricants sont encouragés à utiliser pour indiquer qu'un produit prend en charge un maximum de 64, 80 ou 96 Gb/s.
+Le câble possède sa propre certification, distincte de la version des appareils. Le câble **Ultra High Speed** garantit 48 Gb/s, donc tout ce que permet le HDMI 2.1. Le câble **Ultra96** garantit 96 Gb/s, pour le HDMI 2.2. Les deux portent sur l'emballage une étiquette avec un code à scanner, qui permet de vérifier la certification. C'est le moyen le plus simple d'écarter une contrefaçon.
 
-Bon réflexe d'achat : pour de la 4K/8K classique, un câble **Ultra High Speed (48 Gb/s)** suffit ; on ne paie l'**Ultra96** que pour de la 8K/16K non compressée ou de la 4K à très haute fréquence.
+Le mot *Ultra96* demande de l'attention. Appliqué à un *appareil*, il signale une bande passante maximale qui peut être de 64, 80 ou 96 Gb/s selon le modèle. Il faudra donc lire la fiche jusqu'au bout.
 
-> **🎯 À retenir (veille, pas encore courant)**
-> HDMI 2.2 est une norme **très récente** (publiée mi-2025) : les premiers appareils compatibles arrivent progressivement et resteront minoritaires pendant un temps, comme ce fut le cas lors de l'adoption du HDMI 2.1. À traiter comme une **information de veille** pour anticiper un achat durable, pas comme un standard déjà répandu. En 2026, l'immense majorité du matériel reste en HDMI 2.0/2.1.
+Le bon réflexe d'achat est simple. Pour un téléviseur ou une console d'aujourd'hui, un câble Ultra High Speed court suffit et coûte peu. L'Ultra96 n'a d'intérêt que pour un câble que l'on noie dans un mur pour dix ans.
 
 ### Fonctions à connaître
 
-- **ARC / eARC** : renvoi du son de la TV vers un ampli/barre de son. L'eARC gère l'audio non compressé (Dolby Atmos…).
-- **CEC** : une seule télécommande pilote plusieurs appareils.
-- **Câbles actifs / passifs** : au-delà de quelques mètres en haut débit, câble certifié ou actif (avec électronique).
+L'**ARC** et l'**eARC** renvoient le son du téléviseur vers une barre ou un amplificateur ; l'eARC accepte les formats non compressés. Le **CEC** permet à une seule télécommande de piloter plusieurs appareils. Sa marque commerciale change selon le fabricant, et il explique qu'une console allume le téléviseur toute seule. Le **HDCP**, enfin, est une protection contre la copie. S'il n'est pas reconnu par toute la chaîne, l'écran reste noir uniquement pendant les films ou le streaming, ce qui déroute.
 
-> **⚠️ Erreur fréquente — le piège marketing « HDMI 2.1 »**
-> Le standard autorise un support *partiel* : un appareil peut afficher « HDMI 2.1 » sans gérer le 4K 120 Hz ni le VRR. Le numéro de version ne garantit **pas** les fonctions. On vérifie les fonctions *réellement listées*, pas le seul chiffre. Le même piège guettera « HDMI 2.2 ».
+Au-delà de quelques mètres à haut débit, un câble ordinaire ne suffit plus. On utilise un câble **actif**, qui contient de l'électronique, ou un câble **optique**. Ces câbles ont un sens : une extrémité est marquée pour la source, l'autre pour l'écran.
 
-> **🔧 Cas concret (gaming)**
-> Console récente bloquée en 4K 60 Hz sur une TV « HDMI 2.1 » : souvent le câble n'est pas Ultra High Speed, ou le **port HDMI précis** utilisé ne gère pas les fonctions 2.1 (toutes les prises d'une même TV ne se valent pas). On change de câble, puis de port.
+**Erreur fréquente : le piège « HDMI 2.1 ».** La norme autorise un appareil à ne prendre en charge qu'une partie des fonctions. Un écran peut donc s'afficher « HDMI 2.1 » sans gérer la 4K à 120 Hz ni le VRR. Le numéro ne garantit rien : on lit la liste des fonctions réellement prises en charge et le débit en gigabits par seconde.
 
----
+**Cas concret.** Une console récente reste bloquée en 4K à 60 Hz sur un téléviseur vendu comme « HDMI 2.1 ». Deux vérifications règlent presque tous les cas. Le câble est-il bien Ultra High Speed ? Et la prise utilisée est-elle la bonne ? Beaucoup de téléviseurs n'offrent le 120 Hz que sur une ou deux de leurs entrées, repérées par une mention, et exigent d'activer une option dans leurs réglages.
 
 ## 25. DisplayPort
 
-Le pendant informatique de HDMI, souvent supérieur sur PC.
+Le DisplayPort est l'équivalent informatique du HDMI, défini par l'organisme VESA. On le trouve sur les cartes graphiques et les écrans d'ordinateur, rarement sur les téléviseurs. Sa fiche se verrouille avec deux petits crochets : on appuie sur le bouton avant de tirer.
 
-| Version | Capacités typiques |
-|---|---|
-| DP 1.2 | 4K à 60 Hz |
-| DP 1.4 | 4K à 120 Hz, 8K, HDR (souvent avec compression DSC) |
-| DP 2.0 / 2.1 | Jusqu'à ~80 Gb/s, 8K+ à haute fréquence |
+![Fiche DisplayPort vue de trois quarts avec son loquet](../../../assets/materiel-informatique-connectique-dp.webp)
 
-- **MST** (Multi-Stream Transport) : chaîner plusieurs écrans sur un port (daisy-chain) ou via un hub.
-- **DSC** (Display Stream Compression) : compression quasi sans perte permettant des résolutions/fréquences plus élevées sur une bande passante donnée.
-- **Adaptateurs** : vers HDMI/DVI/VGA, un adaptateur **actif** est souvent nécessaire (surtout vers l'analogique ou en multi-écrans).
+*Une fiche DisplayPort, reconnaissable à son angle coupé. Le bouton du dessus libère les deux petits crochets. Image : D-Kuru, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DisplayPort_connector-male-front_oblique_PNr%C2%B00440.jpg), [CC BY-SA 3.0 at](https://creativecommons.org/licenses/by-sa/3.0/at/deed.fr).*
 
-> **🎯 À retenir**
-> Pour du PC en haute fréquence (144 Hz+), **DisplayPort est généralement le meilleur choix** : c'est la sortie reine des cartes graphiques et il gère souvent mieux ces fréquences que le HDMI de génération équivalente. Note : depuis HDMI 2.2 (96 Gb/s), le HDMI repasse devant le DisplayPort 2.1 (~80 Gb/s) en bande passante brute.
+| Version | Bande passante | Ce qu'elle permet |
+|---|---|---|
+| DP 1.2 | 21,6 Gb/s | 4K à 60 Hz |
+| DP 1.4 | 32,4 Gb/s | 4K à 120 Hz, davantage avec la compression DSC |
+| DP 2.1 | 40, 54 ou 80 Gb/s selon le mode | 4K à 240 Hz, 8K à haute fréquence |
 
----
+La troisième ligne cache un piège désormais familier. Un appareil DisplayPort 2.1 peut fonctionner à trois vitesses différentes, appelées **UHBR10**, **UHBR13.5** et **UHBR20**. Le seul numéro de version ne dit pas laquelle. Du côté des câbles, les mentions **DP40**, **DP54** et **DP80** indiquent le débit garanti en gigabits par seconde. Les câbles DP80 ordinaires sont très courts, de l'ordre du mètre ; la révision 2.1b a introduit en 2025 des câbles actifs **DP80LL**, qui tiennent ce débit jusqu'à trois mètres[^m25-dp80].
+
+Deux fonctions méritent d'être connues. Le **MST** transporte plusieurs images sur une seule prise : on chaîne les écrans l'un derrière l'autre, ou l'on utilise un répartiteur. macOS ne le prend pas en charge pour étendre le bureau, ce qui surprend souvent. La **DSC** est une compression légère, sans perte visible en usage courant, qui permet d'atteindre des résolutions et des fréquences hors de portée du débit brut.
+
+Pour passer vers une autre prise, un adaptateur du DisplayPort vers le HDMI est en général simple, parce que beaucoup de sorties savent émettre les deux signaux. L'inverse, du HDMI vers le DisplayPort, exige un convertisseur actif, souvent alimenté. Les adaptateurs ont donc un *sens*, qu'il faut vérifier avant l'achat.
+
+> **À retenir.** Sur un ordinateur, pour une fréquence élevée, le DisplayPort est généralement le premier choix. Il gère bien le VRR et le chaînage des écrans. Le HDMI 2.2 le dépasse sur le papier, avec 96 Gb/s contre 80, mais les appareils qui en profitent restent à venir.
 
 ## 26. Vidéo sur USB-C et choix d'une connectique vidéo
 
-Ici la distinction connecteur/protocole devient vitale : un port **USB-C** peut transporter de la vidéo… ou pas.
+La distinction entre prise et protocole devient ici vitale. Un port USB-C peut transporter de la vidéo, ou pas, et rien dans sa forme ne le révèle.
 
-- **DisplayPort Alt Mode** : le mode qui fait passer un signal DisplayPort dans le câble USB-C. C'est *lui* qui permet de brancher un écran en USB-C. Sans ce mode, **aucune image**, quel que soit le câble.
-- **HDMI Alt Mode** : équivalent pour HDMI, rare.
-- **Charge + vidéo + données simultanées** : tout l'intérêt de l'USB-C (un dock alimente le PC, affiche l'écran et connecte les périphériques par un câble).
+Le mécanisme s'appelle **DisplayPort Alt Mode**. Le port USB-C prête une partie de ses fils à un véritable signal DisplayPort. Sans ce mode, *aucune image* ne sortira, quel que soit le câble. Avec l'USB4 et le Thunderbolt, la vidéo voyage autrement, encapsulée au milieu des données, mais le résultat est le même pour l'utilisateur. Un équivalent pour le HDMI a existé sans jamais s'imposer : les câbles « USB-C vers HDMI » du commerce contiennent en réalité un convertisseur DisplayPort vers HDMI.
 
-> **⚠️ Erreur fréquente — cause n°1 des écrans USB-C qui restent noirs**
-> Tous les ports USB-C ne savent **pas** sortir de la vidéo. Il faut que le port supporte le **DisplayPort Alt Mode** (souvent un petit logo DP ou un éclair Thunderbolt à côté de la prise). Beaucoup de portables n'ont l'Alt Mode que sur *un seul* de leurs ports USB-C. Un port « données seulement » n'affichera jamais d'image.
+L'intérêt du procédé est de tout réunir. Un seul câble alimente l'ordinateur, affiche l'image et relie le clavier, la souris et le réseau. Il faut toutefois partager. Dans un câble USB-C classique, un écran très exigeant peut prendre toutes les voies rapides, et l'USB retombe alors à 480 Mb/s.
+
+**Erreur fréquente : la première cause des écrans USB-C noirs.** Tous les ports USB-C ne savent pas sortir de la vidéo. Beaucoup de portables ne l'offrent que sur un seul de leurs ports. Un petit logo DisplayPort ou un éclair l'indique parfois ; à défaut, seule la fiche technique du modèle exact fait foi.
+
+Il existe un cas particulier. Certaines stations d'accueil utilisent la technologie **DisplayLink**, qui compresse l'image et l'envoie comme des données USB ordinaires. Elle fonctionne même sans Alt Mode, mais demande un pilote, consomme du processeur et peut poser problème avec les vidéos protégées.
 
 ### Choisir sa connectique vidéo, en résumé
 
 | Besoin | Choix recommandé |
 |---|---|
-| PC, haute fréquence (144 Hz+) | DisplayPort |
-| Salon, TV, console | HDMI (version selon résolution/fréquence) |
-| Portable/dock, un seul câble | USB-C (Alt Mode) ou Thunderbolt |
-| 8K/16K non compressé, 4K très haute fréquence | HDMI 2.2 + câble Ultra96 |
+| Ordinateur fixe, 144 Hz ou plus | DisplayPort |
+| Téléviseur, console, projecteur | HDMI, câble Ultra High Speed |
+| Portable relié par un seul câble | USB-C avec Alt Mode, USB4 ou Thunderbolt |
+| Plusieurs écrans depuis un portable | Station Thunderbolt ou USB4 |
+| Installation prévue pour dix ans | Gaine permettant de changer le câble |
 
-> **🔧 Cas concret**
-> Dock USB-C dont l'écran ne s'affiche pas : voir le diagnostic complet « dock qui ne sort pas la vidéo » au chapitre 47. En une phrase : le port hôte doit gérer l'Alt Mode (ou Thunderbolt), et le dock doit en tenir compte.
+**Cas concret.** Une station d'accueil USB-C alimente l'ordinateur et relie la souris, mais l'écran reste noir. Le port de l'ordinateur est en cause bien plus souvent que la station. On vérifie qu'il gère la vidéo, on essaie l'autre port, puis un câble complet. La section 47.6 détaille la démarche.
 
----
+[^m24-hdmi]: HDMI Licensing Administrator, présentation du HDMI 2.2 et de la mention Ultra96. https://www.hdmi.org/spec2sub/ultra96
+[^m25-dp80]: TFTCentral, *VESA Tackle Short Cable Problem with Updated DisplayPort 2.1b Spec and Active Cables up to 3m*. https://tftcentral.co.uk/news/vesa-tackle-short-cable-problem-with-updated-displayport-2-1b-spec-and-active-cables-up-to-3m
