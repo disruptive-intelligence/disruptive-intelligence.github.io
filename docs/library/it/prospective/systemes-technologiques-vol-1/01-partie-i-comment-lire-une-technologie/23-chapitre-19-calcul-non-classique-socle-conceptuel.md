@@ -41,11 +41,15 @@ Les approches qui suivent attaquent chacune l'un de ces murs. Aucune ne les atta
 
 **La mesure détruit la superposition.** Lorsqu'on observe un qubit, on obtient l'un des deux états, avec une probabilité déterminée par les poids. **On ne peut pas lire une superposition.** C'est la contrainte fondamentale du domaine, et elle explique pourquoi le calcul quantique n'est pas simplement un calcul parallèle massif : l'information est là, mais elle n'est pas directement accessible.
 
+**À quoi sert alors un état que l'on ne peut pas lire ?** L'art du calcul quantique consiste à faire interférer les possibilités entre elles avant de mesurer. Pensez à deux vagues qui se croisent : par endroits elles s'ajoutent, ailleurs elles s'annulent. Un algorithme quantique est construit pour que les mauvaises réponses s'annulent et que les bonnes se renforcent. On mesure à la fin, et l'on obtient la bonne réponse avec une forte probabilité. Il faut pour cela que le problème possède une structure exploitable. Voilà pourquoi quelques familles de calculs en profitent, et pas toutes.
+
 **L'intrication.** Plusieurs qubits peuvent être corrélés de telle façon que leur état ne se décrit pas indépendamment. C'est cette propriété, plus que la superposition seule, qui donne au calcul quantique sa puissance potentielle.
 
 **La décohérence.** Un système quantique interagit inévitablement avec son environnement, et cette interaction détruit progressivement la superposition et l'intrication. **La décohérence est l'ennemi principal**, et elle impose l'isolement extrême — températures très basses, blindages, vide — qui caractérise ces machines.
 
 **Qubit physique et qubit logique — la distinction essentielle.** Les qubits physiques sont bruités et fragiles. Pour effectuer un calcul long, il faut corriger les erreurs en permanence. Les schémas de correction connus consistent à encoder l'information d'un qubit **logique** — fiable — sur un grand nombre de qubits **physiques**, avec un facteur de multiplication considérable.
+
+**Pourquoi il faut tant de copies.** Pour protéger un message ordinaire, on peut l'écrire trois fois et garder la version majoritaire. Un état quantique ne se copie pas, et le regarder le détruit. On répartit donc l'information entre plusieurs qubits, puis on mesure seulement des relations entre eux, du type « ces deux-là sont-ils encore d'accord ? ». La réponse révèle qu'une erreur s'est produite sans révéler l'information elle-même. Ce procédé n'aide que si les composants sont déjà assez bons. En dessous d'un certain seuil de qualité, ajouter des qubits ajoute plus d'erreurs qu'on n'en corrige. Au-dessus, chaque agrandissement améliore le résultat. Franchir ce seuil est donc un événement plus important qu'un record du nombre de qubits.
 
 **Conséquence directe pour votre lecture.** Un nombre de qubits annoncé ne signifie rien s'il ne précise pas de quel type de qubits il s'agit, avec quel taux d'erreur et quelle durée de cohérence. C'est un cas typique du chapitre 6 : une métrique unique, impressionnante, qui n'établit pas ce qu'on lui fait dire. **La question à poser est : physiques ou logiques, avec quel taux d'erreur ?**
 
@@ -71,6 +75,8 @@ Section nécessaire, parce que les attentes diffuses sur ce sujet sont considér
 
 **La difficulté centrale : la conversion.** L'information calculée est électronique ; la transporter optiquement suppose de convertir électron vers photon, puis photon vers électron. Chaque conversion coûte de l'énergie et du temps. **En dessous d'une certaine distance et d'un certain débit, le coût des conversions dépasse le gain du transport.** C'est ce seuil qui détermine où la photonique gagne, et il se déplace à mesure que les composants s'améliorent.
 
+**La gare et le voyageur.** Un train va plus vite qu'une voiture. Pour rejoindre une ville située à cinq cents kilomètres, il est plus rapide, même en comptant le trajet vers la gare et l'attente. Pour aller à deux kilomètres, la voiture gagne toujours. Le transport par la lumière obéit à la même arithmétique, et la conversion joue le rôle de la gare. Rapprocher la gare du domicile, c'est-à-dire intégrer le composant optique tout contre la puce, rend le train intéressant pour des trajets plus courts. Le domaine de la photonique s'étend ainsi des océans vers les bâtiments, puis vers les armoires et bientôt vers les cartes électroniques.
+
 **Ce qui rend le sujet intéressant.** Le mur de la mémoire est un problème de déplacement de données. La photonique attaque directement ce déplacement. Le Volume 2 examinera si et où le seuil bascule.
 
 ## 19.5 Neuromorphique et analogique
@@ -80,6 +86,8 @@ Section nécessaire, parce que les attentes diffuses sur ce sujet sont considér
 **Le gain potentiel.** Certaines opérations qui demandent de nombreuses étapes en numérique se font en une seule opération physique, avec une consommation très inférieure.
 
 **Le problème central : la précision.** Le chapitre 9 l'a annoncé. Une grandeur physique est bruitée, elle dérive avec la température, elle varie d'un composant à l'autre. Le numérique s'affranchit de ces défauts en ne conservant que deux niveaux, largement séparés. **L'analogique renonce à cette protection.** La précision atteignable est donc limitée, et surtout **elle n'est pas reproductible d'un exemplaire à l'autre** — ce qui pose des problèmes de conception, de test et de qualification que le chapitre 24 vous permet d'évaluer.
+
+**L'exemple des verres d'eau.** Pour additionner trois quantités, vous pouvez les écrire et poser l'opération. Vous pouvez aussi verser trois verres dans un récipient et lire le niveau. La seconde méthode est immédiate et ne demande presque aucun effort. Elle donne un résultat à quelques pour cent près, qui dépend de la graduation, de la température et de la goutte restée au fond. Si vous préparez une soupe, c'est parfait. Si vous tenez une comptabilité, c'est inacceptable. Le calcul analogique se trouve exactement là : très efficace pour des usages qui pardonnent.
 
 **Où cela peut convenir.** Aux calculs tolérants à une précision modeste — ce qui inclut une partie des traitements d'apprentissage, où l'on a constaté qu'une précision réduite dégrade peu les résultats.
 
@@ -109,6 +117,22 @@ Le calcul électronique classique bénéficie de décennies d'accumulation : des
 
 ---
 
----
+## Où en est-on à la fin de 2026
+
+*Section datée du 30 décembre 2026.*
+
+**Le quantique progresse là où il fallait.** L'entreprise Quantinuum a montré en octobre des qubits logiques dont certaines erreurs sont divisées par plus de dix à chaque agrandissement.[^g19-quantinuum] C'est le franchissement de seuil décrit plus haut, observé de façon nette. Les calculs restent courts, et les résultats viennent des constructeurs. IBM a de son côté révisé à la baisse le nombre de processeurs reliés dans sa prochaine machine.[^g19-ibm] Aucun usage économique n'a encore été reproduit de façon indépendante.
+
+**Les autorités n'attendent pas la machine pour agir.** Les échéances de migration cryptographique se rapprochent, parfois pour une raison inattendue : les progrès de l'IA en mathématiques font craindre que des hypothèses de difficulté cèdent par le raisonnement plutôt que par le matériel. Des cryptographes ont appelé à ne plus retarder la transition.[^g19-claude] Le conseil de ce chapitre n'en est que plus actuel, puisqu'il ne dépend d'aucune date.
+
+**La photonique gagne du terrain à l'intérieur des centres de calcul.** Le déplacement des données y est devenu si coûteux que les fabricants placent les composants optiques au contact des puces de réseau. Nvidia dit produire ce type d'équipement en série.[^g19-nvidia] Le chapitre 9 du Volume 2 en suit les étapes. Pour le calcul par la lumière elle-même, l'attente continue.
+
+**La place entre le classique et l'analogique est occupée par une solution numérique.** Plutôt que d'accepter un calcul imprécis dans la mémoire, plusieurs fabricants remplissent une puce entière de mémoire rapide ou gravent le modèle dans le circuit.[^g19-taalas] Ils suppriment une grande partie des déplacements en restant reproductibles. L'épisode confirme la section 19.7. L'approche la plus élégante perd souvent contre celle qui réutilise les usines, les outils et les habitudes déjà en place.
+
+[^g19-quantinuum]: Ars Technica, [la correction d'erreur quantique dépasse le seuil](https://arstechnica.com/science/2026/10/quantum-error-correction-goes-well-beyond-breakeven/), octobre 2026.
+[^g19-ibm]: Ars Technica, [un système quantique à deux processeurs en 2027](https://arstechnica.com/science/2026/11/ibm-to-offer-access-to-a-dual-processor-quantum-system-in-2027/), novembre 2026.
+[^g19-claude]: Numerama, [des cryptographes appellent à ne pas retarder la transition](https://www.numerama.com/tech/2388389-apres-lattaque-quantique-de-claude-des-cryptographes-appellent-a-ne-pas-retarder-la-transition-vers-le-chiffrement-du-futur.html), décembre 2026.
+[^g19-taalas]: LeMagIT, [AMD rachète Taalas](https://www.lemagit.fr/actualites/366655133/Puces-IA-AMD-consolide-son-offre-avec-les-puces-de-Taalas), 2026.
+[^g19-nvidia]: Nvidia, [réseaux à photonique sur silicium](https://www.nvidia.com/en-us/networking/products/silicon-photonics/) et [présentation technique de l'optique co-packagée](https://developer.nvidia.com/blog/scaling-ai-factories-with-co-packaged-optics-for-better-power-efficiency/), consultés en décembre 2026.
 
 ---

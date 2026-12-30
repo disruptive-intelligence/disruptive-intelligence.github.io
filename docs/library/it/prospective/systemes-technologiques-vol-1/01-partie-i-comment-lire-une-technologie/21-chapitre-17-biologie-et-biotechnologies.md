@@ -35,6 +35,8 @@ Le point d'entrée le plus efficace pour un lecteur venant de l'informatique est
 
 **Les protéines exécutent.** Chaque protéine est une chaîne d'acides aminés, dont la séquence est déterminée par l'ARN. Cette chaîne se replie spontanément dans une forme tridimensionnelle, et **c'est cette forme qui détermine sa fonction**. Les protéines constituent la machinerie du vivant : elles catalysent les réactions, transportent, signalent, structurent.
 
+**Un exemple que chacun connaît.** L'insuline est une protéine. Sa forme lui permet de s'accrocher à un récepteur placé à la surface des cellules, un peu comme une clé dans une serrure, et ce contact leur signale de faire entrer le sucre. Une seule unité changée au mauvais endroit peut déformer la clé. Le texte est presque identique, et le message ne passe plus. À l'inverse, certaines modifications bien choisies donnent une insuline qui agit plus vite ou plus longtemps. Ces variantes sont utilisées tous les jours par des millions de personnes.
+
 **Le point décisif, et il n'a pas d'équivalent informatique.** La fonction dépend de la forme, la forme dépend de la séquence — mais la relation entre séquence et forme est extraordinairement complexe. C'est la source principale de la difficulté du domaine, et nous y revenons en 17.4.
 
 **Où l'analogie informatique cesse de fonctionner** — application directe de la promesse du chapitre 1 :
@@ -52,6 +54,8 @@ Le point d'entrée le plus efficace pour un lecteur venant de l'informatique est
 
 **Ce que ça a changé, et c'est un cas exemplaire pour ce cours.** Le coût du séquençage d'un génome humain s'est effondré de plusieurs ordres de grandeur en une vingtaine d'années. ⏱ Cette baisse est l'un des cas les plus nets de courbe d'apprentissage du volume — chapitre 22 — et elle a transformé le domaine : ce qui était un projet international est devenu un acte de routine.
 
+**Le livre dans une langue à demi connue.** Imaginez une bibliothèque entière écrite dans une langue dont vous savez lire toutes les lettres et seulement une partie des mots. Vous pouvez recopier un livre sans faute, repérer les différences entre deux exemplaires et même remarquer que certains lecteurs malades possèdent tous la même coquille. Vous ne savez pas pour autant ce que raconte chaque chapitre. La génétique se trouve à peu près dans cette situation. La lecture est devenue rapide et bon marché, et l'essentiel du travail se situe maintenant dans la compréhension.
+
 **Ce que la lecture ne donne pas.** Connaître la séquence ne dit pas ce qu'elle fait. C'est l'écart central du domaine, et il ne s'est pas réduit à la même vitesse que le coût. **Savoir lire ne signifie pas savoir comprendre** — une distinction que le chapitre 8 avait posée sous une autre forme : la mesure n'est pas l'interprétation.
 
 ## 17.3 Écrire : synthèse et édition
@@ -67,6 +71,8 @@ Le point d'entrée le plus efficace pour un lecteur venant de l'informatique est
 **La réparation n'est pas contrôlée.** Après intervention, la cellule répare par ses propres mécanismes, dont le résultat n'est pas entièrement prévisible. On oriente, on ne dicte pas.
 
 **L'efficacité varie.** Toutes les cellules d'une population ne sont pas modifiées. On obtient un mélange, ce qui pose la question de la proportion suffisante — laquelle dépend entièrement de l'application.
+
+**Pourquoi un petit pourcentage peut compter.** Un traitement modifie correctement 90 % des cellules prélevées et en laisse 10 % intactes. Est-ce bien ? Pour une maladie du sang où quelques cellules corrigées suffisent à produire ce qui manque, c'est excellent. Pour éliminer des cellules cancéreuses, laisser une cellule sur dix serait un échec. Le même outil et le même chiffre mènent donc à deux conclusions opposées. Il faut connaître la maladie avant de juger la technique.
 
 **Formulation à retenir :** on ne modifie pas un génome comme on modifie un fichier. **On applique un procédé dont le résultat est statistique et doit être vérifié.**
 
@@ -92,6 +98,8 @@ Trois raisons, cumulatives.
 
 **La montée en volume n'est pas linéaire.** Le chapitre 8 l'a établi : le rapport entre surface et volume change avec la taille. Dans une grande cuve, l'oxygénation, le mélange et l'évacuation de la chaleur deviennent des problèmes qui n'existaient pas à petite échelle. **Un procédé qui fonctionne en fiole ne fonctionne pas mécaniquement en bioréacteur industriel** — c'est le cinquième écart du chapitre 11, dans sa forme la plus marquée.
 
+**Le problème de la grande marmite.** Une cuve dix fois plus haute, large et profonde contient mille fois plus de culture, et sa paroi n'est que cent fois plus grande. Les cellules produisent mille fois plus de chaleur, qui doit sortir par une surface cent fois plus grande seulement. Il faut ajouter des serpentins, brasser davantage et injecter plus d'air. Or un brassage trop énergique abîme les cellules. Le procédé qui donnait satisfaction dans un flacon doit donc être en partie réinventé. Ce travail prend des années et n'apparaît jamais dans l'annonce de la découverte.
+
 **La purification domine souvent le coût.** Le produit se trouve mêlé à tout le reste du contenu cellulaire. L'en extraire au degré de pureté requis représente fréquemment la part principale du coût de production.
 
 **La variabilité biologique.** Deux cultures conduites de la même façon ne donnent pas exactement le même résultat. Le chapitre 24 a établi que la qualité est la maîtrise de la variabilité ; ici, la variabilité est intrinsèque au procédé, ce qui impose un contrôle par lot bien plus lourd que pour une pièce mécanique.
@@ -115,6 +123,8 @@ Un résultat biologique est plus difficile à reproduire qu'un résultat physiqu
 Cette famille est parmi les plus encadrées de la carte, et le cadre y est une condition de diffusion de premier ordre — chapitre 28.
 
 **Le développement d'un traitement est long et sélectif.** Il passe par des étapes successives : études précliniques, puis essais chez l'humain conduits par phases, chacune répondant à une question différente — tolérance, puis efficacité sur un petit groupe, puis efficacité comparative sur une population large. **La majorité des candidats échoue en cours de route**, et l'attrition est concentrée aux étapes les plus coûteuses. ⏱
+
+**L'attrition en nombres simples.** Partons de mille molécules prometteuses. Quelques dizaines donnent un candidat assez solide pour être essayé chez l'humain. Environ une sur dix de celles qui entrent en essai clinique aboutira à une autorisation. Entre la première idée et la pharmacie, il s'écoule couramment dix ans ou davantage. Un outil qui accélère la première étape fait donc gagner des mois sur un parcours de dix ans. Un outil qui améliorerait le choix du candidat, et ferait passer la réussite de une sur dix à deux sur dix, aurait un effet bien plus profond. C'est à cette seconde promesse qu'il faut demander des preuves.
 
 **Ce que cela implique économiquement.** Le coût d'un traitement qui aboutit inclut celui de tous ceux qui ont échoué. C'est une structure de coûts entièrement dominée par le capital et le risque, au sens du chapitre 22, et elle explique des comportements de tarification que l'on ne comprend pas si l'on raisonne sur le seul coût de fabrication.
 
@@ -149,5 +159,31 @@ Cette famille est parmi les plus encadrées de la carte, et le cadre y est une c
 ---
 
 🎓 **À ce stade, vous savez…** décrire la chaîne ADN-ARN-protéine et dire où l'analogie informatique cesse ; expliquer ce que le séquençage a changé et ce qu'il ne donne pas ; énoncer les trois raisons pour lesquelles l'édition reste statistique ; distinguer savoir modifier et savoir prédire l'effet ; nommer les quatre difficultés de la production biologique ; situer le poids particulier de la réplication dans ce domaine.
+
+---
+
+## Où en est-on à la fin de 2026
+
+*Section datée du 30 décembre 2026. Elle reste au niveau des résultats, de l'industrie et du cadre, conformément à la section 17.7.*
+
+**L'édition du génome se rapproche d'un traitement administré directement dans le corps.** L'agence américaine du médicament examine en priorité une thérapie contre une maladie rare qui provoque des gonflements soudains. Sa décision est attendue en mars 2027.[^g17-lonvo] Dans l'essai, 62 % des patients traités n'ont eu aucune crise pendant six mois, contre 11 % avec un placebo.[^g17-essai] Un autre traitement de la même entreprise avait vu ses essais suspendus à la suite d'un problème hépatique. L'espoir et la prudence sont donc justifiés en même temps, par deux faits distincts.
+
+**La prédiction progresse au-delà de la forme.** Des chercheurs ont redessiné par ordinateur des enzymes capables de couper des protéines choisies.[^g17-enzymes] On passe ainsi de « quelle est la forme de cette protéine ? » à « quelle protéine accomplirait cette tâche ? ». Des modèles récents tentent aussi de prévoir comment une cellule entière réagit à un médicament.[^g17-cellule] Ce sont des progrès sur le goulet désigné par la section 17.4. Ils ne le suppriment pas.
+
+**Le premier médicament souvent présenté comme « conçu par IA » arrive en fin de parcours.** Le zasocitinib, contre le psoriasis, est en cours d'examen aux États-Unis.[^g17-zaso] Un dirigeant de l'entreprise qui l'a découvert juge pourtant l'étiquette exagérée, parce que le calcul y a joué un rôle parmi d'autres.[^g17-etiquette] La réserve est venue de l'intérieur, ce qui lui donne du poids. Elle fournit aussi une bonne question pour les annonces suivantes : quelle étape l'IA a-t-elle réellement changée ?
+
+**Les règles sur l'expérimentation animale bougent.** L'agence américaine veut en faire une exception d'ici trois à cinq ans, en commençant par une famille de médicaments.[^g17-animaux] Des cultures de cellules humaines organisées et des modèles de calcul doivent prendre une partie du relais. Le niveau de preuve exigé ne baisse pas. Il faut donc démontrer que ces méthodes prédisent au moins aussi bien ce qui arrivera chez un patient.
+
+**La surveillance des commandes sensibles se renforce.** Une politique américaine de novembre impose aux recherches financées par l'État fédéral de contrôler les commandes de séquences.[^g17-nstm] Un texte européen comparable est proposé et n'est pas adopté.[^g17-europe] L'idée est la même que dans d'autres secteurs dangereux, où le fournisseur doit connaître son client et la nature de ce qu'il livre.
+
+[^g17-lonvo]: Healio, [un examen prioritaire pour lonvo-z](https://www.healio.com/news/allergy-asthma/20260925/fda-grants-priority-review-to-lonvoguran-ziclumeran-for-hereditary-angioedema), septembre 2026.
+[^g17-essai]: Singularity Hub, [la première thérapie qui modifie des gènes dans le corps](https://singularityhub.com/2026/11/24/fda-set-to-approve-first-crispr-therapy-that-edits-genes-inside-the-body/), novembre 2026.
+[^g17-enzymes]: Ars Technica, [des protéines conçues par IA qui en coupent d'autres](https://arstechnica.com/science/2026/10/researchers-use-ai-to-design-proteins-that-cut-up-other-proteins/), octobre 2026.
+[^g17-cellule]: The Decoder, [prédire la réaction d'une cellule](https://the-decoder.com/google-deepminds-new-ai-maps-active-human-genes-to-predict-how-drugs-and-immune-signals-alter-cell-behavior/), 2026.
+[^g17-zaso]: Dermatology Times, [l'examen prioritaire du zasocitinib](https://www.dermatologytimes.com/view/fda-grants-priority-review-to-zasocitinib-for-moderate-to-severe-plaque-psoriasis), 2026.
+[^g17-etiquette]: PharmaVoice, [ce que l'IA a vraiment apporté au zasocitinib](https://www.pharmavoice.com/news/nimbus-takeda-zasocitinib-ai-drug-discovery/831289/), 2026.
+[^g17-animaux]: FDA, [le plan de réduction des essais sur les animaux](https://www.fda.gov/news-events/press-announcements/fda-announces-plan-phase-out-animal-testing-requirement-monoclonal-antibodies-and-other-drugs), avril 2025.
+[^g17-nstm]: Maison-Blanche, [politique sur la vérification des commandes de séquences](https://www.whitehouse.gov/wp-content/uploads/2026/11/NSTM-6-NASS-Policy.pdf), novembre 2026.
+[^g17-europe]: Global Policy Watch, [la proposition européenne sur les biotechnologies](https://www.globalpolicywatch.com/2026/09/the-proposed-eu-biotech-act-new-biosecurity-rules-for-artificial-intelligence-and-biotechnology-companies/), septembre 2026.
 
 ---

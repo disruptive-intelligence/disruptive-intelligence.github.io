@@ -35,7 +35,9 @@ Trois propriétés font tout le reste :
 
 **La troisième est la véritable rupture.** Ce n'est pas le transistor qui a changé le monde : c'est le fait qu'on ait su en fabriquer des milliards d'un coup, à un coût qui décroît avec le volume. Le chapitre 22 vous a donné le nom de ce mécanisme.
 
-## 10.2 De l'interrupteur à la logique et à la mémoire
+**Une image qui aide, et sa limite.** On compare souvent le transistor à un robinet : une petite action sur la poignée commande un débit important. L'image est bonne pour comprendre la commande. Elle trompe sur l'échelle. Une puce récente contient des dizaines de milliards de ces robinets, chacun est ouvert et fermé des milliards de fois par seconde, et l'ensemble tient sur la surface d'un ongle ou d'un timbre. À ce niveau, la difficulté n'est plus de fabriquer un robinet. Elle est de les fabriquer tous semblables.
+
+## 10.2De l'interrupteur à la logique et à la mémoire
 
 En combinant quelques transistors, on obtient des fonctions logiques élémentaires — des dispositifs dont la sortie dépend des entrées selon une règle fixe. En combinant ces fonctions, on obtient des opérations arithmétiques ; en les combinant encore, un processeur.
 
@@ -59,6 +61,8 @@ La fabrication procède par **empilement de couches**. On part d'une plaque de s
 | Coût d'un équipement de lithographie extrême | de l'ordre de 200 à 400 M$ |
 
 ⏱ *Valeurs 2025-2026, à réactualiser. Voir Annexe I.*
+
+**Pourquoi mille étapes sont si redoutables.** Supposons que chaque étape réussisse 99,9 fois sur 100. Le chiffre semble excellent. Après mille étapes, la probabilité que tout se soit bien passé n'est pourtant que de 37 %. À 99,99 %, elle remonte à 90 %. Toute l'industrie se joue donc sur des décimales que personne ne voit, et cela explique l'obsession de la propreté, de la stabilité thermique et de la mesure. Une usine de puces passe une part considérable de son temps à vérifier ce qu'elle vient de faire.
 
 **La lithographie est l'étape critique.** C'est elle qui fixe la finesse des motifs, elle qui coûte le plus cher, et elle qui constitue le point de concentration extrême de toute la chaîne : les équipements les plus avancés proviennent d'un fournisseur unique au monde. Le chapitre 25 vous a donné le cadre pour analyser cette situation ; vous en tenez ici l'exemple le plus net.
 
@@ -94,6 +98,10 @@ Multiplier la surface par huit fait passer le rendement de 61 % à moins de 2 %.
 
 **Deuxièmement, cela explique le mouvement vers les architectures assemblées.** Plutôt qu'une grande puce unique, on en fabrique plusieurs petites — chacune avec un bon rendement — et on les assemble. C'est l'objet de la section suivante, et vous comprenez maintenant que ce n'est pas une élégance de conception : c'est une réponse à une contrainte de rendement.
 
+**Faisons le calcul sur une plaquette entière.** Une plaquette de 300 millimètres offre environ 700 centimètres carrés. Avec notre défaut par centimètre carré, on peut y dessiner 175 grandes puces de 4 centimètres carrés, dont 3 seulement fonctionneront. On peut aussi y dessiner 700 petites puces de 1 centimètre carré. Environ 257 seront bonnes, de quoi composer 64 assemblages de quatre. La même matière donne donc vingt fois plus de produits finis.
+
+**Refaisons-le avec un procédé mûr.** Avec dix fois moins de défauts, la plaquette fournit 117 grandes puces utilisables, contre 158 assemblages de quatre petites. L'avantage tombe à un tiers environ, et il faut en déduire le coût de l'assemblage. Le découpage est donc décisif au début de la vie d'un procédé et beaucoup plus discutable à la fin. C'est un bon exemple de réponse dont la valeur dépend du moment. *Ce calcul ignore les bords de la plaquette et les puces réparables ; il sert à comparer des ordres de grandeur.*
+
 **Troisièmement, cela relie ce chapitre au chapitre 22.** Le rendement s'améliore avec l'expérience de production, et cette amélioration est l'un des principaux moteurs de la baisse de coût. La courbe d'apprentissage des semi-conducteurs est, pour une bonne part, une courbe de rendement.
 
 **La question à poser désormais, devant toute annonce sur une puce :** *quelle surface, et quel rendement en production ?* Elle est presque toujours sans réponse publique, et c'est en soi une information.
@@ -126,7 +134,9 @@ Pendant des décennies, l'assemblage du circuit dans son boîtier était une ét
 
 Ce dernier point mérite attention : en déplaçant la difficulté de la fabrication vers l'assemblage, l'industrie a créé un nouveau goulet, avec sa propre concentration industrielle. C'est le mécanisme du chapitre 32, observé en direct.
 
-## 10.7 Consommation et densité de puissance
+**Tester avant d'assembler devient vital.** Prenez huit puces, chacune bonne à 99 %. L'assemblage complet n'a plus que 92 % de chances de fonctionner, même si l'opération de montage est parfaite. À 95 %, il tombe à 66 %. Or une seule puce défectueuse peut faire jeter les sept autres, qui sont les plus chères du produit. Le métier du test, longtemps placé en bout de chaîne, remonte ainsi au début. On parle de *known good die*, une puce dont on a prouvé le bon fonctionnement avant de la coller à ses voisines.
+
+## 10.7Consommation et densité de puissance
 
 Le chapitre 8 a établi que tout finit en chaleur et que l'évacuation est limitée par la surface. Voici ce que cela donne ici.
 
@@ -150,7 +160,9 @@ Aucune famille ne domine les autres sur les trois critères, et c'est ce qui imp
 
 **Point de vigilance.** Une mémoire non volatile s'use : le nombre de cycles d'écriture qu'elle supporte est fini. C'est une durée de vie exprimée en cycles, exactement comme la fatigue du chapitre 8.
 
-## 10.9 L'électronique de puissance
+**Une distinction utile au quotidien.** On confond souvent la mémoire et le stockage, parce que leurs capacités s'expriment dans la même unité. La mémoire dynamique contient ce sur quoi la machine travaille maintenant, et se vide quand on coupe le courant. Le stockage garde ce que l'on veut retrouver demain. Pour l'IA, la première décide si un modèle peut fonctionner, et la seconde seulement où ranger le fichier. Un ordinateur doté de deux téraoctets de stockage et de seize gigaoctets de mémoire ne fera pas tourner un modèle de quarante gigaoctets dans de bonnes conditions.
+
+## 10.9L'électronique de puissance
 
 Souvent ignorée, elle conditionne l'électrification de tout ce qui bouge.
 
@@ -185,6 +197,23 @@ Souvent ignorée, elle conditionne l'électrification de tout ce qui bouge.
 
 ---
 
----
+## Où en est-on à la fin de 2026
+
+*Section datée du 30 décembre 2026.*
+
+**L'assemblage est bien devenu un goulet, puis la mémoire l'a rejoint.** Des estimations de presse situent la capacité d'assemblage avancé du premier fabricant mondial, TSMC, autour de 130 000 plaquettes par mois à la fin de 2026, avec un doublement visé pour 2028.[^g10-assemblage] Entre-temps, les mémoires empilées, collées au plus près du processeur, sont venues à manquer. Samsung a annoncé pour l'été un bénéfice trimestriel d'environ 80 milliards de dollars, près de neuf fois celui de l'année précédente.[^g10-samsung] Un composant longtemps considéré comme banal est devenu le mieux payé de la chaîne.
+
+**Les clients dessinent leurs propres puces.** Google, Amazon et Microsoft fabriquent des accélérateurs pour leurs centres de calcul. Microsoft veut en faire son principal moteur d'exécution des modèles dès 2027.[^g10-maia] AMD a de son côté racheté une société qui grave un modèle d'IA directement dans le circuit.[^g10-taalas] Une puce de ce genre ne sait faire qu'une chose et devient inutile si le modèle change. Elle évite en échange presque tous les transferts de mémoire. Vous reconnaissez l'arbitrage du chapitre 9, tranché cette fois contre la souplesse.
+
+**La chaîne est un sujet diplomatique permanent.** Les règles américaines ont interrompu des livraisons de puces à des clients chinois.[^g10-controles] La Chine répond en développant ses propres machines et ses logiciels, et tient de son côté le raffinage des terres rares, dont dépendent d'autres composants. Chacun possède un point de passage que l'autre ne peut pas contourner rapidement. Le chapitre 25 explique pourquoi ce type de pression fonctionne à court terme et s'use avec le temps.
+
+**L'électronique de puissance change aussi de dimension.** Le premier semi-conducteur capable de remplacer le silicium pour les fortes tensions, le carbure de silicium, a été produit sur une plaquette de 300 millimètres en janvier 2026.[^g10-sic] C'est une démonstration, pas encore une série. Sa signification est facile à lire avec ce chapitre : une plaquette plus grande porte plus de puces pour presque le même nombre d'étapes, donc un coût plus bas pour chacune.
+
+[^g10-assemblage]: TrendForce, [les capacités d'assemblage avancé de TSMC](https://www.trendforce.com/news/2026/09/14/news-tsmc-reportedly-targets-22-2nm-16-3nm-capacity-boost-by-mid-2027-cowos-to-double-by-2028/), septembre 2026. Estimations d'analystes.
+[^g10-samsung]: Siècle Digital, [le bénéfice record de Samsung](https://siecledigital.fr/2026/10/08/samsung-affole-les-compteurs-avec-80-milliards-de-dollars-de-benefice-grace-a-lia/), octobre 2026.
+[^g10-maia]: The Decoder, [les puces de Microsoft à l'échelle du gigawatt](https://the-decoder.com/microsoft-plans-to-scale-its-own-maia-ai-chips-to-gigawatt-levels-by-2027/), 2026.
+[^g10-taalas]: LeMagIT, [AMD rachète Taalas](https://www.lemagit.fr/actualites/366655133/Puces-IA-AMD-consolide-son-offre-avec-les-puces-de-Taalas), 2026.
+[^g10-controles]: The Decoder, [l'arrêt de livraisons de puces vers la Chine](https://the-decoder.com/chinese-tech-firms-face-a-double-hit-as-chip-shipments-stop-and-overseas-cloud-access-disappears/), 2026.
+[^g10-sic]: Wolfspeed, [une première plaquette de carbure de silicium de 300 mm](https://www.wolfspeed.com/company/news-events/news/wolfspeed-achieves-300mm-silicon-carbide-sic-technology-breakthrough/), janvier 2026.
 
 ---

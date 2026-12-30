@@ -62,6 +62,8 @@ Trois grandeurs distinctes, régulièrement confondues, et le chapitre 8 a montr
 
 **La latence** — délai avant l'arrivée du premier élément. Elle a quatre composantes : le temps de propagation, borné par la vitesse de la lumière ; le temps de mise sur le support, qui dépend du débit ; les temps de traitement dans les équipements traversés ; et les temps d'attente dans les files. **Seule la première est incompressible**, et elle vaut environ 200 km par milliseconde dans une fibre.
 
+**Un calcul que l'on peut refaire de tête.** Paris et New York sont séparées d'environ 5 800 kilomètres. À 200 kilomètres par milliseconde, un signal met 29 millisecondes pour traverser, et 58 pour l'aller-retour. Aucun fournisseur ne pourra vendre mieux par fibre, quel que soit le prix. La plupart des applications supportent sans peine ce délai une fois. Une page qui exige trente échanges successifs avec le serveur attendra en revanche près de deux secondes, sans qu'aucun équipement soit lent. Réduire le nombre d'allers-retours rapporte alors bien plus que d'augmenter le débit.
+
 **La gigue** — la variabilité de la latence. Souvent plus gênante que la latence elle-même : un système peut s'adapter à un délai constant, beaucoup plus difficilement à un délai imprévisible.
 
 **Ce que cela impose.** Le chapitre 8 l'a établi : la simultanéité n'existe pas gratuitement, et toute coordination entre systèmes distants suppose du délai, donc une incertitude sur l'état de l'autre. C'est une contrainte physique et non un défaut d'ingénierie logicielle — elle réapparaîtra au chapitre 16 pour les systèmes autonomes, et au Volume 2 pour la coordination distribuée.
@@ -83,6 +85,8 @@ Un centre de données est généralement décrit par sa capacité de calcul ou d
 | Surface et foncier | contrainte croissante en zone dense |
 | Délai de raccordement | le chapitre 26 l'a chiffré : plusieurs années |
 
+**Un ordre de grandeur pour situer.** Une installation de 100 mégawatts qui fonctionne en continu consomme 876 gigawattheures par an. En comptant 5 000 kilowattheures par foyer, c'est la consommation d'environ 175 000 foyers, concentrée sur quelques hectares. Toute cette énergie en ressort sous forme de chaleur. Un radiateur domestique délivre environ un kilowatt ; il faut donc évacuer l'équivalent de cent mille radiateurs allumés jour et nuit, été compris. Présenté ainsi, le bâtiment ressemble davantage à une usine qu'à un bureau.
+
 **Le refroidissement est la contrainte structurante.** Le chapitre 8 l'a établi en général : évacuer la chaleur exige un écart de température, une surface d'échange et un fluide. À mesure que la densité de puissance par baie augmente — poussée notamment par les équipements de calcul intensif — l'air atteint ses limites, et le refroidissement liquide devient nécessaire. Ce n'est pas un raffinement : c'est un changement de nature de l'installation, avec des conséquences sur la conception du bâtiment, la maintenance et l'exploitation.
 
 > **Résout / coûte.** Le refroidissement liquide : *résout* la densité de puissance évacuable · *coûte* une complexité de plomberie, un risque de fuite au contact d'équipements électriques, une maintenance différente, et une incompatibilité avec le parc existant — donc un problème de base installée.
@@ -98,6 +102,8 @@ Application directe du chapitre 2, et elle mérite d'être faite explicitement.
 Le cloud n'est pas une technologie. C'est un **modèle de déploiement** : mutualisation de ressources physiques, facturation à l'usage, provisionnement à la demande. Les briques sous-jacentes sont des serveurs, des réseaux, du stockage et des bâtiments — objets parfaitement classiques.
 
 **Ce que le modèle change réellement :** la structure de coûts, en transformant du capital en dépense d'exploitation ; l'élasticité, qui est une capacité et non une technologie ; et la localisation de la compétence, qui se déplace vers le fournisseur.
+
+**Une comparaison avec l'hôtel.** Louer une chambre évite d'acheter un immeuble. Vous payez la nuit, vous partez quand vous voulez, et quelqu'un d'autre répare la chaudière. L'hôtel reste pourtant un bâtiment, avec un nombre fini de chambres. Le soir où tout le monde arrive en même temps, la souplesse disparaît, et ceux qui ont réservé passent avant les autres. Le nuage informatique obéit à la même règle. Les clients qui ont besoin d'une capacité précise à une date précise finissent par la réserver des mois à l'avance, donc par retrouver une partie de la rigidité qu'ils avaient quittée.
 
 **Ce qu'il ne change pas :** aucune des contraintes physiques de ce chapitre. Le raccordement, le refroidissement, la latence, le foncier existent identiquement — ils sont simplement supportés par quelqu'un d'autre.
 
@@ -116,6 +122,8 @@ Un système numérique dépend d'éléments minuscules, peu coûteux, rarement i
 * **les câbles sous-marins**, qui portent l'essentiel du trafic intercontinental et dont le nombre sur certaines routes est faible.
 
 **Le point commun.** Aucun de ces éléments n'est cher, et aucun n'apparaît dans les schémas d'architecture. C'est exactement le paradoxe de la criticité du chapitre 25 : **l'élément critique n'est pas l'élément coûteux, c'est celui dont l'absence arrête tout**.
+
+**Comment les découvrir avant la panne.** Une méthode simple consiste à suivre une seule action d'un utilisateur, par exemple l'envoi d'un document, et à noter tout ce qui doit répondre pour qu'elle réussisse. On trouve d'abord l'application et le serveur. On trouve ensuite le service d'identité, la résolution de noms, l'horloge, un certificat, le contrat avec un prestataire et parfois un script qu'un collègue exécute chaque lundi. La liste comporte souvent trente lignes là où le schéma en montrait cinq. Il reste à se demander, pour chacune, qui serait prévenu si elle s'arrêtait.
 
 **Cas de panne.** Un certificat expire sur un composant interne. Le service ne tombe pas immédiatement : il commence à refuser certaines connexions, de façon partielle et intermittente. Les symptômes apparaissent loin de la cause, à plusieurs couches d'abstraction de distance. Le diagnostic prend plus de temps que la correction — c'est la signature du chapitre 9 : la panne est deux couches plus bas que le symptôme.
 
@@ -146,5 +154,31 @@ Un système numérique dépend d'éléments minuscules, peu coûteux, rarement i
 ---
 
 🎓 **À ce stade, vous savez…** relier le choix d'un support de transmission au compromis du chapitre 8 ; décomposer une latence et identifier sa seule composante incompressible ; décrire un datacenter par sa puissance et sa capacité d'évacuation thermique ; expliquer pourquoi le cloud est un modèle de déploiement et où son abstraction fuit ; inventorier les dépendances invisibles d'un système numérique.
+
+---
+
+## Où en est-on à la fin de 2026
+
+*Section datée du 30 décembre 2026.*
+
+**L'accès au courant décide de l'emplacement des centres de données.** La Grande-Bretagne a retiré plus de 300 gigawatts de projets de sa file de raccordement.[^g13-neso] Un an plus tard, des opérateurs renoncent encore à s'y installer, faute d'une date acceptable.[^g13-britannique] Au Texas, 344 grands projets demandaient ensemble 180 gigawatts en décembre, près du double du record de consommation de l'État ; le gestionnaire lui-même juge improbable que tout soit construit.[^g13-texas] La file d'attente renseigne sur les espoirs, pas sur la capacité future.
+
+**L'alimentation électrique des machines change.** Les baies destinées à l'IA absorbent une telle puissance que les fabricants passent à une distribution en courant continu à 800 volts.[^g13-800] Pour une même puissance, une tension plus élevée demande un courant plus faible, donc moins de cuivre et moins de pertes. C'est un exemple de contrainte physique qui remonte jusqu'au plan du bâtiment.
+
+**Certains regardent vers l'orbite.** Google y a fait fonctionner un petit modèle d'IA sur ses propres puces à l'automne.[^g13-orbite] L'argument est l'énergie solaire, disponible presque en permanence. L'obstacle est la chaleur, parce que le vide ne permet pas de souffler de l'air sur une machine. Le chapitre 18 explique pourquoi il faut de grands radiateurs. L'essai montre qu'une puce survit et calcule. Il ne montre pas qu'un centre de données orbital serait rentable.
+
+**Les pannes ont confirmé la liste des dépendances invisibles.** En novembre 2026, une panne mondiale a touché les services de Microsoft, puis une panne de communication a suspendu tous les décollages aux États-Unis pendant environ cinq heures.[^g13-faa] En octobre, un incident chez un hébergeur avait bloqué les paiements d'une banque en ligne.[^g13-revolut] Les autorités américaines n'ont trouvé aucun signe d'attaque dans la série de novembre. L'ancienneté des équipements, les mises à jour et la concentration ont suffi.
+
+**Les réseaux mobiles avancent plus lentement que leur publicité.** Environ 390 opérateurs proposaient la 5G à l'été 2026, et un peu plus de 90 seulement avaient ouvert un réseau 5G complet, indépendant de la génération précédente.[^g13-5g] La liaison directe entre un téléphone ordinaire et un satellite est en revanche devenue un service commercial dans plusieurs pays, le plus souvent grâce à un même fournisseur.[^g13-satellite]
+
+[^g13-neso]: NESO, [les résultats de la réforme des raccordements](https://www.neso.energy/industry-information/connections-reform/connections-reform-results), 2025-2026.
+[^g13-britannique]: Le Monde, [le réseau britannique peine à alimenter les centres de données](https://www.lemonde.fr/economie/article/2026/12/12/vetuste-et-surcharge-le-reseau-electrique-britannique-peine-a-alimenter-les-centres-de-donnees_6821127_3234.html), décembre 2026.
+[^g13-texas]: ActuIA, [les grands projets devant le gestionnaire du réseau texan](https://www.actuia.com/actualite/le-reseau-texan-ecarte-18-grands-projets-apres-laudit-des-centres-de-donnees/), décembre 2026.
+[^g13-800]: Wolfspeed, [des alimentations à 800 volts pour les centres d'IA](https://www.wolfspeed.com/company/news-events/news/wolfspeed-and-liteon-partner-to-support-hyperscale-ai-data-center-deployments-with-800-vdc-power-solutions/), 2026.
+[^g13-orbite]: Numerama, [les puces d'IA de Google ont répondu depuis l'espace](https://www.numerama.com/tech/2365065-google-envoie-un-prompt-a-ses-puces-dia-dans-lespace-elles-ont-repondu.html), 2026.
+[^g13-faa]: Ars Technica, [le troisième arrêt national des décollages](https://arstechnica.com/tech-policy/2026/11/faa-orders-third-nationwide-ground-stop-in-its-history/), novembre 2026.
+[^g13-revolut]: INCYBER, [la panne de Revolut liée à Google Cloud](https://incyber.org/article/revolut-une-panne-majeure-liee-a-un-incident-chez-google-cloud/), octobre 2026.
+[^g13-5g]: Ericsson, [rapport sur la mobilité](https://ericsson.com/en/reports-and-papers/mobility-report/reports/june-2026), juin 2026.
+[^g13-satellite]: Computer Weekly, [le service satellite de Virgin Media O2](https://computerweekly.com/news/366643852/Virgin-Media-O2-to-switch-on-O2-Satellite-for-iPhone), 2026.
 
 ---

@@ -49,7 +49,9 @@ Un capteur convertit une grandeur physique en un signal exploitable. Cette conve
 
 **Un point souvent négligé : la dynamique.** Un capteur réglé pour un phénomène faible sature devant un phénomène fort, et un capteur saturé ne renvoie pas d'erreur : il renvoie sa valeur maximale, qui est une valeur plausible. C'est la première forme de panne silencieuse de ce chapitre.
 
-## 14.3 Le spectre en pratique
+**Une photographie suffit à l'éprouver.** Photographiez une pièce sombre avec une fenêtre en plein soleil. Si l'on règle l'appareil pour la pièce, la fenêtre devient une tache blanche. Si on le règle pour la fenêtre, la pièce devient noire. Dans les deux cas, l'appareil n'a signalé aucun problème et l'image existe. Maintenant, remplacez la fenêtre par les phares d'une voiture qui arrive en face, et le photographe par un système de conduite. Le piéton placé juste à côté des phares se trouve dans la partie de l'image où l'information n'a jamais été enregistrée. Les capteurs modernes combinent plusieurs poses pour réduire ce problème, au prix d'un léger décalage entre elles lorsque la scène bouge.
+
+## 14.3Le spectre en pratique
 
 voir avec ce que les objets émettent ou réfléchissent
 
@@ -69,6 +71,8 @@ Le chapitre 8 a posé le cadre. Voici son application, et c'est ce qui fonde tou
 | Objets chauds, contrastes thermiques fins | infrarouge moyen | détecteurs souvent refroidis, donc plus coûteux |
 | Scène éclairée, faible lumière | proche infrarouge, visible | proche de la photographie |
 | À travers nuages, pluie, poussière | micro-ondes (radar) | résolution moindre à ouverture égale |
+
+**Ce qu'une image thermique ne montre pas.** Elle représente des différences de température apparente, pas des objets. Une vitre ordinaire arrête l'infrarouge lointain : une personne placée derrière une fenêtre fermée disparaît donc de l'image, alors qu'on la voit parfaitement à l'œil nu. Un métal poli renvoie la chaleur des objets voisins et semble afficher une température qui n'est pas la sienne. Ces surprises ne sont pas des défauts de la caméra. Elles rappellent que chaque bande du spectre a ses propres murs, ses propres miroirs et ses propres vitres.
 
 **Le compromis fondamental, rappelé du chapitre 8 :**
 
@@ -105,6 +109,8 @@ Trois fonctions liées, dont dépend une part considérable du monde technologiq
 
 **Le positionnement par satellite** fournit ce recalage. Son principe : des satellites émettent des signaux horodatés très précisément ; le récepteur mesure les écarts de temps d'arrivée et en déduit sa position. **Le positionnement est donc, fondamentalement, une mesure de temps.**
 
+**Combien vaut une petite erreur d'heure ?** Le signal voyage à la vitesse de la lumière, soit trente centimètres par milliardième de seconde. Une erreur d'un millionième de seconde déplace donc la distance calculée de trois cents mètres. On comprend pourquoi les satellites transportent des horloges atomiques, et pourquoi votre téléphone, qui n'en possède pas, a besoin d'un quatrième satellite pour corriger sa propre montre. Trois mesures donneraient une position si l'heure était parfaite. La quatrième sert à découvrir l'heure.
+
 **La référence de temps** est elle-même une infrastructure. Les réseaux, les transactions, les protocoles de sécurité et la corrélation d'événements en dépendent — et beaucoup de systèmes tirent leur temps des mêmes satellites. Le chapitre 13 l'a listée parmi les dépendances invisibles ; on voit ici pourquoi.
 
 **La complémentarité est structurelle.** L'inertiel est autonome mais dérive ; le satellitaire est stable mais dépend d'un signal extérieur faible et distant. Les deux se recalent mutuellement. Cette architecture — un système précis à court terme couplé à un système stable à long terme — est un motif que l'on retrouve dans de nombreux domaines de la mesure.
@@ -121,6 +127,8 @@ Section ajoutée parce qu'elle conditionne plusieurs sujets majeurs. Aucun forma
 
 **Échantillonner correctement.** Le chapitre 8 l'a montré : mesurer moins souvent qu'un phénomène ne varie produit un motif faux et crédible. La règle pratique est qu'il faut échantillonner nettement plus vite que la plus rapide des variations qu'on veut observer — et filtrer, avant l'échantillonnage, tout ce qui varie plus vite.
 
+**La roue du western.** Dans certains films, la roue d'un chariot semble tourner à l'envers. La caméra prend vingt-quatre images par seconde, et la roue accomplit presque un tour complet entre deux images. L'œil relie les positions par le chemin le plus court et voit un léger recul. L'image est nette, le mouvement est fluide, et la conclusion est fausse. Un capteur de vibration mal choisi fait la même chose avec un moteur : il décrit un phénomène lent et rassurant à la place d'un phénomène rapide et dangereux.
+
 **Estimer, c'est combiner mesure et modèle.** Beaucoup de systèmes n'utilisent pas la mesure brute : ils la combinent avec une prédiction issue d'un modèle du comportement attendu, en pondérant selon la confiance accordée à chacune. C'est ce qui permet de suivre une trajectoire malgré des mesures bruitées.
 
 **Le point de vigilance, qui est le plus important du chapitre.** Cette combinaison mesure-modèle produit un résultat **plus lisse et plus plausible** que la mesure brute. Elle est donc plus agréable — et elle peut masquer un désaccord entre la mesure et le modèle. Un estimateur qui accorde trop de confiance à son modèle continue de produire une trajectoire crédible alors que la mesure dit autre chose.
@@ -134,6 +142,8 @@ Combiner plusieurs capteurs paraît une bonne idée : leurs défauts se compense
 **Le recalage.** Deux capteurs ne mesurent pas depuis le même endroit ni au même instant. Il faut les ramener à une référence commune, ce qui suppose de connaître leur position relative — laquelle peut varier avec la température ou les vibrations — et de dater leurs mesures avec précision. **Un défaut de datation produit une erreur de fusion qui ressemble à une erreur de mesure.**
 
 **Le désaccord.** Que faire quand deux capteurs disent des choses différentes ? Moyenner est presque toujours faux : si l'un a raison et l'autre tort, la moyenne est fausse. Il faut donc décider lequel croire, ce qui suppose un critère — et ce critère est une hypothèse de plus.
+
+**Deux thermomètres et une moyenne inutile.** L'un indique 20 degrés et l'autre 26. Leur moyenne, 23 degrés, a l'avantage d'être calme et l'inconvénient d'être presque sûrement fausse. Si l'un est tombé en panne, la bonne réponse est 20 ou 26. Un troisième thermomètre aide à départager, à condition qu'il ne soit pas accroché au même mur ensoleillé que le second. Sans lui, le système honnête ne donne pas de moyenne. Il annonce un désaccord et laisse le niveau supérieur décider de ce qu'il fait d'une information manquante.
 
 **La corrélation des erreurs.** Le chapitre 21 l'a établi pour la redondance : le gain de la combinaison suppose l'indépendance. Deux capteurs affectés par la même cause — brouillard, vibration, éblouissement, alimentation commune — ne sont pas indépendants, et la fusion n'apporte alors pas le bénéfice attendu.
 
@@ -159,6 +169,8 @@ Voici le cas de panne fondateur de ce chapitre, et l'un des plus importants du v
 * **le contrôle de vraisemblance** — vérifier que les mesures restent cohérentes entre elles et avec un modèle physique ; détecte les dérives importantes, pas les lentes ;
 * **l'étalonnage périodique** — efficace, et il ne détecte la dérive qu'au moment du contrôle.
 
+**Combien coûte un étalonnage ?** Une collectivité installe mille capteurs de qualité de l'air à cent euros pièce. L'achat revient à 100 000 euros. Un technicien doit visiter chaque appareil deux fois par an, et chaque visite, trajet compris, coûte environ soixante euros. L'entretien représente alors 120 000 euros par an, plus que l'achat, chaque année. Si le budget ne prévoit pas cette ligne, les capteurs continueront à envoyer des chiffres pendant des années. La carte publiée restera belle, et personne ne saura à partir de quelle date elle a cessé d'être vraie.
+
 **Le lien avec le chapitre 9.** Une mesure peut être signée cryptographiquement, horodatée, transmise avec une intégrité parfaite — et fausse. La signature atteste l'origine et la non-altération ; elle n'atteste **rien** sur la véracité physique. C'est une distinction que le vocabulaire courant efface, et elle deviendra centrale au Volume 2 pour tout ce qui touche à la confiance dans les données de capteurs.
 
 ## 14.9 Ce que cela implique
@@ -182,6 +194,28 @@ Voici le cas de panne fondateur de ce chapitre, et l'un des plus importants du v
 
 ---
 
----
+## Où en est-on à la fin de 2026
+
+*Section datée du 30 décembre 2026.*
+
+**Le positionnement par satellite est perturbé tous les jours.** L'association mondiale des compagnies aériennes a relevé une hausse de 220 % des pertes de signal en vol entre 2021 et 2024.[^g14-iata] Le 3 novembre 2026, le brouillage a dessiné une ligne d'environ 2 000 kilomètres le long des frontières orientales de l'OTAN, sans origine officiellement établie.[^g14-brouillage] Le système européen Galileo offre désormais un service gratuit qui permet de vérifier l'origine du message.[^g14-galileo] Il répond au faux signal. Il ne peut rien contre le bruit qui couvre tout, et la distinction entre les deux est utile dans n'importe quelle discussion sur le sujet.
+
+**Les solutions de secours se diversifient.** Des chercheurs ont guidé un robot en forêt à environ deux mètres près, en comparant ce qu'il voyait à une simple image aérienne.[^g14-foret] Une entreprise australienne a rapporté une navigation en mer fondée sur les variations locales de la pesanteur, à environ un mille marin près.[^g14-pesanteur] Ces deux précisions n'ont rien à voir, et chacune convient à son usage. Le vocabulaire du chapitre permet de les ranger : l'une recale souvent et localement, l'autre donne un repère rare et grossier, mais impossible à brouiller.
+
+**Le lidar est devenu un produit de grande série.** Le premier fabricant mondial en a livré environ 1,6 million en 2025, trois fois plus que l'année précédente.[^g14-lidar] Il équipe des voitures, des tondeuses et des chariots d'entrepôt. Le radar profite d'une autre demande, la détection des petits drones, qui a motivé en novembre un rachat à 5,3 milliards de dollars.[^g14-radar]
+
+**On fait dire davantage aux capteurs existants.** Un modèle de Google repère des signes d'hypertension à partir d'une montre ordinaire, qui ne mesure pourtant pas la tension.[^g14-montre] Il s'agit d'une inférence, au sens précis de la section 14.6. Elle peut inviter à consulter un médecin. Elle ne peut pas servir à ajuster un traitement. Plus ce type d'annonce se répand, plus il est utile de demander ce qui a été mesuré et ce qui a été déduit.
+
+**Les capteurs du quotidien intéressent aussi les armées.** Plusieurs d'entre elles ont pris des mesures face aux caméras de voitures connectées.[^g14-voitures] L'appareil n'a rien d'exceptionnel. Une bonne image, une position précise et une liaison permanente suffisent, ensemble, à en faire un moyen d'observation.
+
+[^g14-iata]: IATA, [les pertes de signal satellitaire en vol](https://www.iata.org/en/pressroom/2025-releases/2025-06-18-01/), juin 2025.
+[^g14-brouillage]: Spécial Défense, [un brouillage du GPS d'une ampleur record](https://specialdefense.over-blog.com/2026/11/guerre-en-ukraine-le-brouillage-gps-atteint-des-sommets-une-ligne-de-front-de-2000-km-identifiee-le-long-des-frontieres-de-l-otan.html), novembre 2026.
+[^g14-galileo]: EUSPA, [l'authentification des messages de Galileo](https://www.euspa.europa.eu/newsroom-events/news/galileo-osnma-day-2026), 2026.
+[^g14-foret]: DCOD, [un robot du MIT se repère sans GPS](https://dcod.ch/2026/12/24/mit-meridian-robots-sans-gps/), décembre 2026.
+[^g14-pesanteur]: The Quantum Insider, [une navigation maritime par la pesanteur](https://thequantuminsider.com/2026/08/27/q-ctrl-demonstrates-gps-free-quantum-gravimetric-navigation-demonstration-in-maritime-field-trial/), août 2026.
+[^g14-lidar]: Automotive World, [les livraisons de lidars de Hesai](https://www.automotiveworld.com/news/hesai-posts-first-ever-profit-as-lidar-shipments-pass-1-6m-units/), 2026.
+[^g14-radar]: Breaking Defense, [Shield AI rachète le fabricant de radars Echodyne](https://breakingdefense.com/2026/11/shield-ai-acquires-radar-firm-echodyne-in-5-3b-deal/), novembre 2026.
+[^g14-montre]: The Decoder, [repérer l'hypertension avec une montre ordinaire](https://the-decoder.com/googles-ai-detects-high-blood-pressure-from-a-regular-smartwatch-without-a-cuff/), 2026.
+[^g14-voitures]: Spécial Défense, [des armées se protègent des caméras embarquées dans les voitures](https://specialdefense.over-blog.com/2026/11/les-voitures-chinoises-peuvent-elles-servir-d-outils-d-espionnage-grace-a-leurs-cameras-embarquees-plusieurs-armees-dont-celles-des-etats-unis-du-royaume-uni-d-israel-et-de-la-norvege-ont-pris-des-mesures-de-protection.html), novembre 2026.
 
 ---
