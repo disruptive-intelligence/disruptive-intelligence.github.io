@@ -11,7 +11,7 @@ up:
 
 ## Ce que les dix-huit entrées font apparaître
 
-**Un. Le verrou de cette couche s'est déplacé de la capacité vers la vérification.** Sur dix-huit entrées, onze ont pour verrou principal non pas ce que le système sait faire, mais **le coût de vérifier ce qu'il a produit** — propagation d'erreur des agents, dégradation non uniforme des modèles compacts, dérive des données synthétiques, prédiction plausible et fausse d'un modèle du monde. Ce n'est pas une limite de performance : c'est une limite d'exploitabilité.
+**Un. Le verrou de cette couche s'est déplacé de la capacité vers la vérification.** Sur dix-huit entrées, onze ont pour verrou principal non pas ce que le système sait faire, mais **le coût de vérifier ce qu'il a produit** — propagation d'erreur des agents, dégradation non uniforme des modèles compacts, dérive des données synthétiques, prédiction plausible et fausse d'un modèle du monde. Ce n'est pas une limite de performance : c'est une limite d'exploitabilité. L'actualité de 2026 le confirme par les deux bouts : là où la vérification est automatique, en mathématiques ou en programmation, les progrès ont été spectaculaires ; là où elle repose sur le jugement, les mêmes modèles surestiment leurs résultats.
 
 **Deux. Les données physiques sont le facteur limitant du chapitre 13, et rien d'autre.** Cinq entrées sur sept y renvoient. C'est cohérent avec l'hypothèse du squelette de convergence, et cela confirme que le dossier 36 doit trancher entre fiabilité et données — les deux étant liés par la même contrainte.
 

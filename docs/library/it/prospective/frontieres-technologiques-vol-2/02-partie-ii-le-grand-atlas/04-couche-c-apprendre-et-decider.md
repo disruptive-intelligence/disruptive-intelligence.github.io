@@ -30,7 +30,9 @@ up:
 > Perception interprétée, décision, action autonome, découverte scientifique assistée, conception générative.
 >
 > ### ⏱ Ce qui a le plus bougé en cinq ans
-> Le passage du modèle unique au système composé d'appels, d'outils et de mémoire externe. L'allocation de calcul au moment de l'inférence plutôt qu'au seul entraînement. L'apparition d'architectures reliant directement observation, instruction et commande motrice. Et l'exécution locale devenue possible sur des appareils ordinaires.
+> Quatre déplacements dominent. On est passé du modèle unique au système composé d'appels, d'outils et de mémoire externe. Une partie du calcul se dépense désormais au moment de répondre, et plus seulement à l'entraînement. Des architectures relient directement ce qu'une machine voit, la consigne qu'elle reçoit et le geste qu'elle fait. Enfin, des modèles utiles s'exécutent sur des appareils ordinaires.
+>
+> Un cinquième est apparu en 2026 : ces modèles contribuent à la recherche qui prépare leurs successeurs, et ils ont provoqué leurs premiers incidents chez des tiers. Les panoramas des chapitres 11, 12 et 13 en font le récit daté.
 >
 > ### 🧱 Ce qui n'a pas bougé
 > **Hors de sa distribution d'entraînement, un modèle produit une sortie plausible sans que rien n'alerte.** C'est le même mode de défaillance qu'un capteur dérivé, et aucune des avancées de la période ne l'a supprimé. N'ont pas bougé non plus : la dépendance à la qualité des données, le coût quadratique de la mise en relation d'éléments dans une séquence, et l'absence de garantie démontrable.
