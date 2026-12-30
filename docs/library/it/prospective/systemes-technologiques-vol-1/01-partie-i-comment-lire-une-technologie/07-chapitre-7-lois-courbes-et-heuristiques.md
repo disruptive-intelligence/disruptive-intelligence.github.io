@@ -24,6 +24,8 @@ Le vocabulaire de la technologie est peuplé de « lois ». Loi de Moore, courbe
 
 Une loi physique interdit. Une régularité empirique décrit tant qu'elle dure. Une heuristique suggère. Un modèle narratif raconte.
 
+**Quatre phrases, quatre statuts.** « Votre pompe à chaleur ne peut pas délivrer de la chaleur sans consommer de travail » : c'est une loi physique, inutile d'en discuter. « Le prix de ces modules baisse d'un cinquième à chaque doublement de la production » : c'est une régularité, observée longtemps, et qui peut s'arrêter. « Méfiez-vous des calendriers à dix-huit mois » : c'est une heuristique, souvent sage, qu'on ne peut pas démontrer. « Cette technologie entre dans le creux de la désillusion » : c'est un récit. Prononcées dans la même réunion, sur le même ton, ces quatre phrases semblent peser le même poids. L'auditeur attentif leur accorde des poids très différents.
+
 **L'erreur type consiste à traiter un modèle narratif comme une régularité empirique**, c'est-à-dire à en tirer une prévision. Nous y venons en 7.5.
 
 ## 7.2 Loi de Moore
@@ -33,6 +35,8 @@ Une loi physique interdit. Une régularité empirique décrit tant qu'elle dure.
 **Ce que ce n'était pas.** Ni une loi physique, ni même une prédiction indépendante des acteurs. C'était une observation devenue **objectif industriel** : l'industrie s'est organisée pour la tenir, avec des feuilles de route communes et des investissements coordonnés. Une régularité qui se réalise parce qu'on la vise n'a pas le même statut épistémique qu'une régularité subie.
 
 **Ce qu'elle est devenue.** Le doublement de la densité de transistors s'est poursuivi longtemps, mais plusieurs corollaires qu'on lui associait ont cessé plus tôt : l'augmentation de la fréquence d'horloge, la baisse du coût par transistor à chaque nœud, et la réduction de la consommation à performance constante. C'est un point capital pour la suite du cours : **quand une régularité cesse, elle cesse rarement d'un coup, et jamais sur toutes ses dimensions en même temps**. On continue à observer la dimension qui tient et on en conclut que rien n'a changé.
+
+**Une prophétie qui s'exécute elle-même.** Pour comprendre ce statut particulier, imaginez un groupe de randonneurs où chacun croit que les autres marchent à cinq kilomètres par heure. Chacun règle son pas sur cette croyance, et le groupe avance effectivement à cinq kilomètres par heure. Un observateur en tirerait une loi de la marche. Le fabricant de machines de gravure, le concepteur de puces et l'éditeur de logiciels ont longtemps fonctionné ainsi : chacun préparait la génération suivante pour la date convenue, parce que les autres faisaient de même. Le jour où l'un des participants n'y croit plus, ou ne peut plus payer, la régularité s'affaiblit sans qu'aucune limite physique ait été touchée.
 
 ## 7.3 Courbes en S de diffusion
 
@@ -45,6 +49,8 @@ D'abord, **on ne connaît pas la hauteur du plateau à l'avance**. Une courbe en
 Ensuite, **une phase de croissance rapide ne prouve pas qu'on est sur une courbe en S**. Beaucoup de croissances rapides s'arrêtent sans plateau.
 
 Enfin, **la courbe décrit et n'explique pas**. Elle ne dit pas quelle condition de diffusion a été franchie ni laquelle bloquera. C'est un résultat, pas un mécanisme — et ce cours porte sur les mécanismes.
+
+**Un cas où le début trompait.** Le lecteur de DVD et le lecteur de disques à haute définition qui lui a succédé ont connu des débuts comparables : une clientèle d'amateurs, des prix en baisse, un catalogue qui s'étoffe. Le premier a fini dans presque tous les foyers. Le second a plafonné bien plus bas, parce que la vidéo en ligne est arrivée pendant sa montée. Pendant les deux premières années, aucune mesure des ventes ne permettait de deviner cette différence. Il fallait regarder ailleurs, du côté du débit des connexions domestiques.
 
 ## 7.4 TRL : ce que l'échelle mesure et ce qu'elle masque
 
@@ -59,6 +65,8 @@ L'échelle de maturité technologique (*Technology Readiness Level*), issue du d
 **Elle s'applique à un objet, pas à un système.** Un composant qualifié dans un contexte redevient immature dans un autre.
 
 **Elle est déclarative.** Le niveau est le plus souvent annoncé par celui qui a intérêt à ce qu'il soit élevé, sans protocole opposable.
+
+**Exemple.** Une jeune entreprise présente un capteur d'humidité « au niveau 8 ». En posant trois questions, on apprend qu'il a fonctionné six mois dans deux serres, que chaque exemplaire est monté à la main en quatre heures, et qu'aucun laboratoire extérieur ne l'a étalonné. La note de 8 est défendable pour le principe de mesure en conditions réelles. Pour la fabrication, l'entreprise est plutôt autour de 4. Pour la certification, elle n'a pas commencé. Un acheteur qui retient seulement « 8 » passera commande d'un prototype.
 
 **En pratique :** un TRL est une information sur l'objet et sur celui qui l'annonce. Demandez toujours *TRL sur quelle dimension, dans quel environnement, évalué par qui*.
 
@@ -85,6 +93,8 @@ Le modèle a été introduit par l'analyste Jackie Fenn chez Gartner en 1995, et
 
 **Paradoxe de Jevons.** Observation historique de William Stanley Jevons : l'amélioration de l'efficacité d'usage d'une ressource peut augmenter sa consommation totale, parce que la baisse du coût d'usage élargit les usages. Ce n'est ni une loi ni une fatalité : l'effet rebond existe, son ampleur varie fortement selon les cas, et il peut être partiel comme total. Sa valeur est de vous imposer une question — *que se passe-t-il si l'usage augmente autant que l'efficacité ?* — plutôt que de vous donner une réponse. Nous le retrouverons au chapitre 31.
 
+**Jevons sur un cas domestique.** Une ampoule à diodes consomme environ sept fois moins qu'une ampoule à filament. Si l'on remplace chaque ampoule à l'identique, la facture d'éclairage est divisée par sept. Beaucoup de foyers en ont profité pour ajouter des spots sous les meubles, une guirlande dans le jardin et une lumière qui reste allumée dans l'entrée. Si le nombre de points lumineux double, la consommation reste malgré tout divisée par plus de trois. Le rebond existe bel et bien, et il n'a mangé qu'une partie du gain. Pour l'éclairage d'une maison, le besoin est vite satisfait. Pour le calcul informatique, on ne voit pas encore de limite comparable, et la même question reçoit une réponse opposée.
+
 **Règle générale d'usage d'une heuristique :** elle sert à **ouvrir une question**, jamais à la clore. Le jour où vous entendez une heuristique servir de conclusion, c'est qu'elle a changé de statut sans prévenir.
 
 ## 7.7 Utiliser un modèle dont on connaît les limites
@@ -94,6 +104,8 @@ Aucun modèle de ce chapitre n'est à jeter. Trois règles suffisent à les util
 **Déclarer le statut.** Dites toujours de quel type d'objet vous parlez : « c'est une régularité empirique, valable tant que le mécanisme sous-jacent tient » plutôt que « c'est la loi de X ». Cette précision, en réunion, change la nature de la discussion.
 
 **Nommer le mécanisme.** Une régularité sans mécanisme est fragile. La loi de Wright a un mécanisme — l'apprentissage industriel par accumulation de production. La courbe en S en a un — la saturation d'un marché. Le *hype cycle* n'en a pas de démontré. Cherchez toujours le mécanisme derrière la courbe ; c'est lui qui vous dira quand elle cessera.
+
+**Un exemple complet des trois règles.** « Je m'appuie sur la baisse du prix des batteries. C'est une régularité empirique. Son mécanisme est l'apprentissage industriel, joint au fait que les usines ont grandi. Elle s'interrompra si les métaux renchérissent, ou si la demande dépasse les capacités de production. » Cette dernière phrase n'est pas une précaution oratoire. En 2026, le prix moyen des batteries a justement augmenté, pour la deuxième fois seulement depuis 2010, à cause des matières premières et de la forte demande de stockage.[^g07-bnef] Quelqu'un qui avait écrit la fin possible de sa régularité a été contrarié. Il n'a pas été surpris.
 
 **Prévoir la fin.** Pour toute régularité que vous mobilisez, écrivez ce qui l'interromprait. C'est la quatrième question, appliquée à vos outils plutôt qu'à votre objet.
 
@@ -105,5 +117,7 @@ Aucun modèle de ce chapitre n'est à jeter. Trois règles suffisent à les util
 * interroger un TRL sur sa dimension, son environnement et son évaluateur ;
 * utiliser le *hype cycle* comme vocabulaire sans le prendre pour une mesure ;
 * exiger un mécanisme derrière toute régularité que vous mobilisez.
+
+[^g07-bnef]: list.solar, [l'enquête 2026 de BloombergNEF sur le prix des batteries](https://list.solar/news/bnef-battery-pack-prices-2026-117-kwh/), décembre 2026.
 
 ---

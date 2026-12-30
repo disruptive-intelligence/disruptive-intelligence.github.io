@@ -40,6 +40,8 @@ Deux règles d'usage.
 
 **Ne jamais franchir un échelon gratuitement.** Chaque saut demande une justification. « Le prototype fonctionne, donc le produit arrivera » est un saut de cinq échelons, dont chacun a fait échouer des projets bien financés.
 
+**Montons l'échelle avec un objet simple.** Une équipe annonce une vitre qui produit de l'électricité. Un article décrit un carré d'un centimètre, qui a fonctionné trois heures : nous sommes au premier échelon. Un laboratoire d'un autre pays obtient un résultat voisin, et l'échelon suivant est franchi. Une fenêtre entière est ensuite présentée dans un salon professionnel : elle peut exister. Une école en installe quarante pendant deux ans, et l'on commence à apprendre quelque chose sur la pluie, les rayures et les élèves. Un industriel en vend, puis en vend assez pour que l'usine tourne, puis gagne de l'argent sans subvention. À chaque étape, le titre dans la presse aurait pu être le même : « La fenêtre solaire est là. » Il aurait désigné neuf réalités différentes.
+
 ## 6.2 L'échelle des annonces
 
 Parallèlement à l'échelle des preuves, il existe une échelle des **déclarations**, qui ne prouvent rien sur la technologie mais renseignent sur l'émetteur.
@@ -61,6 +63,8 @@ La dernière ligne est différente des autres, et c'est une astuce professionnel
 
 La vidéo est la forme de preuve la plus persuasive et la moins informative. Elle montre qu'une chose est arrivée au moins une fois. Elle ne dit rien de la fréquence, des conditions, ni du degré d'intervention humaine.
 
+**Un petit calcul sur le nombre de prises.** Un robot réussit son geste une fois sur dix. Si l'équipe tourne trente prises, elle a environ 96 % de chances d'obtenir au moins une réussite, et le film montrera celle-là. La vidéo d'un système qui échoue neuf fois sur dix est donc presque certaine d'être parfaite. Ce n'est pas un mensonge : personne ne filme pour montrer ses ratés. C'est au spectateur de demander combien il y en a eu.
+
 ### Cinq questions à poser à toute vidéo
 
 1. **Combien de prises ?** Une réussite sur une prise et une réussite sur cinquante donnent la même vidéo.
@@ -81,7 +85,9 @@ La vidéo est la forme de preuve la plus persuasive et la moins informative. Ell
 
 **Ce que ce cas ne permet pas de conclure.** Que la robotique humanoïde est une imposture. La téléopération est un échelon réel de l'échelle des preuves, et c'est même la voie par laquelle plusieurs de ces systèmes collectent les données d'entraînement qui pourraient un jour réduire le besoin de téléopération. Le cas dit seulement à quel échelon nous étions à cette date — et qu'il faut le demander.
 
-⏱ *Événement d'octobre 2024 ; l'état de l'autonomie des systèmes humanoïdes évolue rapidement. Voir Annexe I.*
+**Deux ans plus tard, la bonne question n'a pas bougé.** À la fin de 2026, plusieurs robots humanoïdes travaillent réellement dans des usines et des entrepôts, le plus souvent sur une tâche répétitive, dans une zone délimitée. Le progrès est net. Il se mesure justement avec ce que les vidéos taisent encore : le nombre d'heures travaillées, la part de gestes repris par un humain et ce qui se passe lorsque la pièce attendue n'est pas à sa place. Un exploitant qui publie ces trois nombres vous apprend davantage que dix films.
+
+⏱ *Événement d'octobre 2024 ; l'état de l'autonomie des systèmes humanoïdes évolue rapidement. État général vérifié en décembre 2026. Voir Annexe I.*
 
 ## 6.4 Benchmarks : ce qu'un score mesure
 
@@ -97,6 +103,8 @@ Quatre défaillances à connaître.
 
 **L'écart de distribution.** Le test représente une distribution de cas ; la réalité en représente une autre, généralement plus large et plus désordonnée.
 
+**La conduite accompagnée.** Imaginez une école de conduite où l'examen a toujours lieu sur le même parcours. Au bout de quelques années, les élèves en connaissent chaque virage et le taux de réussite monte à 98 %. Les conducteurs sont-ils devenus meilleurs ? Un peu, sans doute. On a surtout appris à passer cet examen-là. Pour le savoir, il suffit de déplacer l'épreuve dans la ville voisine et de regarder l'écart entre les deux taux. C'est exactement l'expérience que nous allons décrire.
+
 ### Cas documenté — GSM1k, 2024
 
 **Le protocole.** En mai 2024, une équipe de Scale AI publie *A Careful Examination of Large Language Model Performance on Grade School Arithmetic* (arXiv:2405.00332). L'idée est simple et élégante : GSM8k, benchmark de référence pour l'arithmétique de niveau primaire, circule sur Internet depuis des années et peut donc avoir fui dans les corpus d'entraînement. Les auteurs font écrire à la main un nouveau jeu de problèmes, GSM1k, calibré pour être équivalent à GSM8k sur tout ce qui est mesurable : taux de résolution humain, nombre d'étapes, ordre de grandeur des réponses, longueur des énoncés. Si un modèle sait faire de l'arithmétique, les deux scores doivent coïncider.
@@ -108,6 +116,10 @@ Quatre défaillances à connaître.
 **Ce que ce cas enseigne vraiment.** Non pas que les scores mentent, mais que **la seule manière de savoir ce qu'un score mesure est de construire un ensemble de contrôle** — ce que presque personne ne fait pour la plupart des benchmarks cités. En l'absence de contrôle, un score est une information, pas une preuve.
 
 **La question à poser désormais devant tout score :** *sur quelle distribution, et qu'est-ce qui garantit que le système ne l'a pas déjà vue ?*
+
+**Ce qui s'est ajouté depuis.** Les systèmes d'IA accomplissent désormais des tâches de plusieurs heures, avec des outils, au lieu de répondre à une seule question. Trois précautions supplémentaires en découlent. Demandez quel environnement entourait le modèle, car le même modèle obtient des résultats très différents selon les outils et le nombre d'essais qu'on lui accorde. Demandez le coût de la réussite, puisqu'une tâche accomplie après cent tentatives ne vaut pas une tâche accomplie du premier coup. Demandez enfin qui a jugé le résultat : un programme qui vérifie une réponse exacte et un autre modèle qui donne une note ne fournissent pas la même garantie.
+
+**Votre propre épreuve vaut mieux qu'un classement.** Rassemblez cinquante cas tirés de votre travail, avec la réponse que vous jugez bonne. N'en publiez aucun. Faites passer l'épreuve à chaque nouvel outil, dans les mêmes conditions. Vous disposerez, pour deux journées d'effort, d'une mesure que personne n'a pu apprendre par cœur et qui porte sur vos besoins. Aucun classement public n'offre ces deux qualités ensemble.
 
 ## 6.5 Rendement de laboratoire, rendement de production
 
@@ -121,6 +133,8 @@ Trois écarts se combinent.
 
 **Le rendement de fabrication.** En microélectronique, le nombre de puces fonctionnelles par plaquette gouverne l'économie entière. Une même conception peut être rentable à un rendement de 80 % et ruineuse à 40 %. Ce paramètre n'apparaît dans aucune annonce technique, et c'est souvent lui qui décide qui gagne.
 
+Prenons un cas chiffré. Une plaquette traitée coûte 10 000 euros et porte 200 puces. Si 80 % fonctionnent, chaque bonne puce revient à 62 euros environ. Si 40 % fonctionnent, elle revient à 125 euros. Rien n'a changé dans le plan de la puce ni dans ses performances. Un concurrent qui propose un composant un peu moins rapide, avec un meilleur rendement de fabrication, vendra moins cher et gagnera davantage. Aucun tableau comparatif de vitesse ne le laissera deviner.
+
 **La durée de vie.** Un dispositif peut atteindre un excellent rendement initial et se dégrader trop vite pour être commercialisable. C'est aujourd'hui le principal verrou de plusieurs familles de matériaux photovoltaïques émergents : la performance est démontrée, la stabilité ne l'est pas. Nous y reviendrons au chapitre 21, puis dans la famille énergie de la Partie II.
 
 **La question à poser devant tout record :** *sur quelle surface, pendant combien de temps, avec quel rendement de fabrication ?*
@@ -130,6 +144,8 @@ Trois écarts se combinent.
 Les calendriers de projets techniques dérivent, et cette dérive est structurelle plutôt qu'accidentelle. Trois mécanismes concourent.
 
 **L'estimation par la partie connue.** On estime le temps d'après les tâches qu'on sait identifier. Les tâches qu'on ne sait pas encore identifier sont, par construction, absentes de l'estimation.
+
+Vous connaissez ce mécanisme par les travaux d'une maison. On a compté la peinture, le parquet et la cuisine. On n'a pas compté le mur qui sonne creux, puisqu'on ne l'avait pas encore ouvert. Une méthode corrige en partie ce biais : au lieu d'additionner les tâches, on regarde combien de temps ont pris vingt chantiers semblables. Les gens résistent souvent à cette comparaison, au motif que leur projet est particulier. Les vingt autres propriétaires le pensaient également.
 
 **Le premier exemplaire.** Un objet fabriqué pour la première fois révèle des problèmes que la conception ne pouvait pas contenir. Plus l'objet est nouveau, plus cet effet est fort.
 
@@ -143,7 +159,9 @@ Les calendriers de projets techniques dérivent, et cette dérive est structurel
 
 **Ce que vous devez en retenir.** Devant tout glissement de calendrier, la première question n'est pas « de combien ? » mais **« la définition du jalon a-t-elle changé ? »**. Un jalon redéfini est une information différente d'un jalon manqué, et les deux se ressemblent beaucoup dans un communiqué.
 
-⏱ *Calendrier ITER — référence 2024, vérifiée en août 2026. Voir Annexe I.*
+**Un glissement peut aussi aller dans l'autre sens.** En juillet 2026, l'organisation a installé le sixième des neuf secteurs de la chambre où circulera le plasma, avec presque six mois d'avance sur le programme révisé. La pose du dernier secteur est désormais attendue pour le milieu de 2027, au lieu de décembre.[^g06-iter] Appliquons notre propre règle. Le jalon n'a pas été redéfini, il s'agit bien des mêmes pièces. L'avance est donc réelle, et elle concerne une étape de l'assemblage. Elle ne permet pas d'annoncer que la date de 2034 sera avancée, encore moins que la fusion produira du courant plus tôt.
+
+⏱ *Calendrier ITER — référence 2024, état vérifié en décembre 2026. Voir Annexe I.*
 
 ## 6.7 Lire une source pour ce qu'elle peut établir
 
@@ -163,6 +181,8 @@ Aucune source n'est bonne ou mauvaise dans l'absolu. Chacune peut établir certa
 Deux habitudes valent tout un chapitre.
 
 **Remonter d'un cran.** Un article de presse qui rapporte une étude : allez à l'étude. Une étude qui cite un chiffre : allez à la source du chiffre. Cette remontée prend deux minutes et surprend souvent.
+
+Voici ce que la remontée donne souvent. Un article titre : « Cette batterie se recharge en cinq minutes. » L'article cite un communiqué, le communiqué cite une étude, et l'étude décrit une pile de la taille d'une pièce de monnaie, rechargée à 80 % en cinq minutes, dans une enceinte à 60 degrés. Personne n'a menti à aucune étape. Chaque reprise a simplement laissé tomber une condition, jusqu'à ce qu'il n'en reste plus une seule.
 
 **Chercher qui bénéficie de l'affirmation.** Ce n'est pas un argument — un acteur intéressé peut dire vrai. C'est une indication du niveau de vérification à appliquer.
 
@@ -214,5 +234,7 @@ Le chapitre 1 en a montré un exemple : la sous-estimation persistante du photov
 * distinguer rendement de laboratoire, rendement de fabrication et durée de vie ;
 * lire un glissement de calendrier en vérifiant d'abord si le jalon a été redéfini ;
 * appliquer à votre propre scepticisme la même exigence de réfutabilité qu'à l'enthousiasme d'autrui.
+
+[^g06-iter]: ITER Organization, [le sixième module de secteur est installé](https://www.iter.org/node/35141), 29 juillet 2026.
 
 ---

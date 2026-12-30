@@ -30,6 +30,8 @@ Passer de 90 % à 99 % relève généralement de la correction des défauts fré
 
 Le lecteur venant de l'exploitation informatique connaît cette progression et son coût. Le point de ce chapitre est qu'elle est **universelle** : elle vaut pour un moteur, un capteur, une chaîne de production, un réseau électrique et un système autonome. Et surtout, elle est **invisible dans une démonstration**, puisqu'une démonstration ne dure pas assez longtemps pour rencontrer les événements rares.
 
+**Le distributeur de billets.** Une banque possède mille distributeurs. À 99 % de disponibilité, dix sont en panne à tout moment, et des clients s'en plaignent chaque jour. À 99,9 %, il n'y en a plus qu'un. Pour passer du premier niveau au second, il a fallu remplacer un modèle d'imprimante qui se bloquait. Pour gagner le neuf suivant, on découvrira qu'une machine s'arrête chaque année lors du changement d'heure, qu'une autre souffre du soleil de fin d'après-midi sur son écran et qu'une troisième se coupe quand le commerce voisin allume ses fours. Chacune de ces causes demande une enquête et n'en règle qu'une. C'est la raison pour laquelle les derniers gains coûtent cher : on ne répare plus une cause fréquente, on poursuit une foule de causes rares.
+
 > **P6 — La fiabilité n'est pas une performance : les derniers gains sont généralement disproportionnellement difficiles.**
 
 **Précision importante.** Ce principe n'est pas une loi quantitative. Il n'existe pas de règle établissant qu'un neuf supplémentaire coûte exactement un ordre de grandeur. Ce qui est robuste, c'est la forme : les gains de fiabilité deviennent de plus en plus coûteux à mesure qu'on progresse, et le coût marginal croît plus vite que le gain. Traiter cela comme une équation serait exactement l'erreur du chapitre 7.
@@ -46,6 +48,8 @@ Trois notions suffisent pour raisonner, et elles se confondent souvent.
 
 **L'erreur d'analyse la plus fréquente** consiste à confondre une fiabilité de composant avec une fiabilité de système. Un système composé de composants très fiables peut être peu fiable, si les défaillances se combinent ou si l'assemblage introduit ses propres modes. L'inverse est vrai aussi : c'est tout l'objet de la section suivante.
 
+**Le calcul qui surprend.** Un appareil compte cent composants, chacun fiable à 99,9 % sur l'année, et tous sont nécessaires. L'ensemble fonctionne donc toute l'année avec une probabilité d'environ 90 %. Avec mille composants du même niveau, on tombe à 37 %. Chaque pièce est excellente, et la machine tombe en panne presque deux années sur trois. On comprend mieux pourquoi un ingénieur préfère supprimer une pièce plutôt que l'améliorer : la seule pièce qui ne casse jamais est celle qu'on a retirée.
+
 ## 21.3 Redondance
 
 ce qu'elle règle, ce qu'elle coûte, ce qu'elle ne règle pas
@@ -57,6 +61,8 @@ La redondance consiste à dupliquer une fonction pour qu'une défaillance unique
 **Ce qu'elle coûte.** Masse, volume, énergie, prix, complexité, et surtout **un mécanisme de bascule** — un dispositif qui détecte la défaillance et commute. Ce mécanisme devient lui-même un composant critique, et l'expérience industrielle montre qu'il est souvent le point faible de l'ensemble.
 
 **Ce qu'elle ne règle pas.** Les **défaillances de mode commun** : une cause unique qui atteint simultanément tous les exemplaires redondants. Un défaut de conception présent dans les deux unités. Une erreur logicielle identique dans les deux calculateurs. Une alimentation partagée. Un lot de fabrication défectueux. Un incendie dans le local qui contient les deux serveurs. Une inondation qui atteint les deux groupes électrogènes.
+
+**Deux réveils pour un examen.** Vous réglez deux réveils pour ne pas rater un examen. S'ils sont branchés sur la même prise, une coupure de courant les arrête tous les deux. Vous en choisissez donc un à pile. Si vous les avez réglés le soir, fatigué, en recopiant la même mauvaise heure, ils sonneront ensemble, trop tard. Si une amie vous téléphone le matin après avoir noté elle-même l'horaire, la protection devient sérieuse : l'objet, l'énergie et la personne diffèrent. La question n'est donc pas « combien de secours avez-vous ? », mais « qu'est-ce que vos secours ont en commun ? ».
 
 L'hypothèse d'indépendance est **toujours** l'hypothèse porteuse d'un raisonnement de redondance, au sens du chapitre 4. C'est donc elle qu'il faut attaquer en premier.
 
@@ -75,6 +81,8 @@ Pour beaucoup de systèmes, l'objectif n'est pas de ne jamais échouer — c'est
 **Fail-operational** : le système doit continuer à assurer sa fonction malgré la défaillance, parce que s'arrêter n'est pas sûr. Un avion en vol ne peut pas s'arrêter. Un véhicule autonome sur une voie rapide non plus : s'immobiliser au milieu de la circulation est un mode de défaillance dangereux.
 
 **Le saut de coût entre les deux est considérable**, et il est régulièrement sous-estimé dans les analyses. Le fail-operational impose de la redondance sur la chaîne complète — perception, calcul, alimentation, actionneurs — et pas seulement sur le composant qu'on juge le plus fragile. C'est l'une des raisons pour lesquelles l'autonomie de niveau élevé coûte structurellement plus cher que l'assistance à la conduite, indépendamment de la qualité de la perception.
+
+**Le même fauteuil, deux exigences.** Un fauteuil roulant électrique qui s'arrête en cas de doute paraît prudent. Dans un salon, il l'est. Au milieu d'un passage piéton, cet arrêt met son occupant en danger. Il faut alors que le fauteuil termine la traversée, même au ralenti, avec un seul moteur et une batterie de réserve. L'objet n'a pas changé. L'endroit où il peut s'arrêter sans risque a changé, et avec lui le prix du système. Avant de demander si un appareil doit s'arrêter ou continuer, il faut donc dresser la liste des lieux où il se trouvera.
 
 **Un troisième cas, souvent oublié : la défaillance silencieuse.** Le chapitre 14 l'a rencontrée avec le capteur dérivé, le chapitre 15 avec le modèle produisant une sortie plausible hors distribution. Ni fail-safe ni fail-operational ne s'appliquent, parce que **rien ne signale la défaillance**. C'est le mode le plus dangereux, et il est spécifiquement difficile à traiter pour les systèmes apprenants — nous y revenons en 21.6 et au chapitre 28.
 
@@ -112,9 +120,13 @@ Ensuite, **le kilométrage ou le volume d'usage devient la seule mesure crédibl
 
 Enfin, **la vérification exhaustive est impossible**. On ne peut pas énumérer les situations d'entrée d'un système ouvert sur le monde. C'est ce qui rend la certification des systèmes apprenants structurellement différente de la certification classique, et c'est l'objet du chapitre 28.
 
+**Combien de kilomètres faut-il ?** Aux États-Unis, on compte en ordre de grandeur un décès pour 130 millions de kilomètres parcourus en voiture. Une règle simple de statistique dit que, pour affirmer avec une confiance de 95 % qu'un événement est plus rare qu'une fois sur un nombre donné d'essais, il faut observer environ trois fois ce nombre sans qu'il se produise. Il faudrait donc près de 400 millions de kilomètres sans aucun décès, et bien davantage si un seul survient. Une flotte de cent voitures parcourant chacune 80 000 kilomètres par an y mettrait un demi-siècle. Le délai ne vient pas de la lenteur des administrations. Il vient de la rareté de ce qu'on cherche à compter. C'est aussi pourquoi l'on commence par les accidents plus légers, bien plus nombreux, en acceptant qu'ils ne disent pas tout des plus graves.
+
 **Un exemple d'affirmation à lire correctement.** Un exploitant de véhicules autonomes a publié des analyses portant sur plus d'une centaine de millions de kilomètres parcourus, faisant état d'une réduction importante des accidents avec blessures graves par rapport à une référence humaine comparable. ⏱
 
 Que peut-on en conclure, avec les instruments du chapitre 6 ? Que sur **cette flotte**, dans **ces villes**, sur **ces types de voies**, avec **cette référence de comparaison**, le résultat est favorable et repose sur un volume d'exposition sérieux. Que ne peut-on pas en conclure ? Que le résultat se transporte à d'autres environnements, à d'autres conditions météorologiques, ou à d'autres types de voies non incluses dans le domaine d'exploitation. La question à poser n'est donc jamais « est-ce fiable ? » mais **« fiable dans quel domaine d'exploitation, et que se passe-t-il aux frontières de ce domaine ? »**.
+
+**L'année 2026 en a donné une illustration presque parfaite.** L'exploitant américain le plus avancé annonce plus de 420 millions de miles sans conducteur depuis ses débuts, dont plus de la moitié dans la seule année.[^g21-waymo] D'après ses propres analyses, les accidents corporels restent très inférieurs à ceux de conducteurs humains sur des distances comparables.[^g21-gcn] En novembre, l'administration californienne lui a pourtant fermé les autoroutes, à la suite d'intrusions répétées dans des zones de travaux.[^g21-dmv] La statistique d'ensemble était favorable, et une situation précise restait mal traitée. Les deux constats ne se contredisent pas : une moyenne excellente peut recouvrir un trou étroit et profond. Une évaluation de sûreté doit donc toujours donner les deux, le taux général et la liste des circonstances où il ne vaut plus.
 
 C'est exactement la notion d'enveloppe de fonctionnement introduite au chapitre 16.
 
@@ -145,5 +157,9 @@ C'est exactement la notion d'enveloppe de fonctionnement introduite au chapitre 
 * distinguer fail-safe, fail-operational et défaillance silencieuse, et connaître leur écart de coût ;
 * expliquer pourquoi la fiabilité est une construction institutionnelle autant que technique ;
 * dire pourquoi les systèmes appris ont un problème de fiabilité spécifique dans les queues de distribution.
+
+[^g21-waymo]: Waymo, [bilan de l'année 2026](https://waymo.com/blog/2026/12/2026-year-in-review/), décembre 2026. Chiffres déclarés par l'exploitant.
+[^g21-gcn]: GCN, [Waymo à la fin de 2026 : flotte, villes et données de sécurité](https://gcn.com/waymo-closes-2026-000-robotaxis-across/24222/), décembre 2026.
+[^g21-dmv]: The Robot Report, [la Californie interdit les autoroutes à Waymo](https://www.therobotreport.com/california-dmv-bars-waymo-avs-from-operating-on-the-states-freeways/), novembre 2026.
 
 ---

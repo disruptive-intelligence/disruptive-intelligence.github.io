@@ -61,6 +61,20 @@ Cette question transforme une description en analyse. Elle vous oblige à formul
 
 C'est la question qui distingue une analyse d'une opinion, et c'est celle qu'on oublie systématiquement. Nous y revenons en 4.4.
 
+### Les quatre questions en trois minutes : un exemple complet
+
+Vous prenez un café avec une collègue qui dirige un service de livraison. Elle vous dit : « On nous propose des robots de trottoir pour les derniers cinq cents mètres. Ça a l'air génial. Tu en penses quoi ? » Vous n'y connaissez rien. Voici ce que donnent les quatre questions, sans aucune recherche.
+
+**De quoi parle-t-on ?** D'une petite machine à six roues qui apporte un colis jusqu'à une porte. C'est une plateforme. La capacité en jeu est étroite : transporter quelques kilogrammes, à la vitesse d'un piéton, sur un trottoir en bon état. Le mot « livraison autonome » en promettait bien davantage, puisqu'il laisse imaginer les escaliers, les interphones et les immeubles.
+
+**Qu'est-ce qui le contraint ?** Un livreur à pied fait la même chose et sait ouvrir une porte. Le robot doit donc coûter nettement moins cher à l'heure. Il lui faut aussi des trottoirs assez larges, une ville qui l'autorise, et des passants qui ne le renversent pas. Enfin, si un employé surveille chaque machine à distance, l'économie disparaît. La contrainte qui décide est vraisemblablement là : combien de robots une seule personne peut-elle surveiller ?
+
+**Qu'est-ce qui devrait devenir vrai ?** Si une personne peut en surveiller vingt, et si la ville donne une autorisation durable, alors le service devient intéressant dans les quartiers pavillonnaires et sur les campus. Dans un centre ancien, avec des marches partout, il ne le deviendra probablement pas.
+
+**Qu'est-ce qui me ferait changer d'avis ?** Un exploitant qui publierait, sur une année entière, son nombre d'interventions humaines pour cent livraisons. Au-dessous d'une ou deux, j'écouterais avec attention. Au-dessus de dix, le sujet est clos pour l'instant.
+
+Votre collègue repart avec une question précise à poser à son fournisseur. Vous n'avez rien prédit et vous n'avez pas fait semblant de savoir. C'est exactement l'usage prévu pour ces quatre questions.
+
 ## 4.2 Pourquoi quatre, et pas quinze
 
 Un modèle mental n'est utile que s'il est disponible **au moment où l'on en a besoin** : en réunion, en lisant un article, en écoutant un commercial. Une grille de quinze points n'est jamais disponible dans ces moments-là. Elle est consultée après coup, quand elle est consultée.
@@ -101,6 +115,8 @@ Les quatre questions ne servent à rien si l'on confond les statuts de ce qu'on 
 | **Preuve** | une observation qui exclut les explications concurrentes | « le remplacement du composant a supprimé la panne dans les vingt essais suivants » |
 | **Décision** | ce qu'on fait compte tenu de l'incertitude | « nous expérimentons sur un périmètre limité pendant six mois » |
 
+**Les cinq statuts sur une même histoire.** Un hôpital installe un logiciel qui aide à lire les radiographies. Trois mois plus tard, le délai moyen de compte rendu est passé de quatre jours à deux. Voilà l'observation. On l'interprète : le logiciel fait gagner du temps aux radiologues. Mais, durant les mêmes trois mois, deux médecins ont été recrutés. L'effet du logiciel n'est donc encore qu'une hypothèse. Pour obtenir une preuve, on pourrait couper le logiciel une semaine sur deux, à effectif constant, et comparer les délais. La décision, elle, n'attend pas forcément : la direction peut prolonger l'essai de six mois en sachant qu'elle ne sait pas encore. Ce qui serait fautif, ce serait d'annoncer au conseil que « le logiciel divise les délais par deux ».
+
 L'erreur la plus fréquente consiste à sauter directement de l'observation à la décision, en laissant implicites l'interprétation et l'hypothèse. Cela produit des décisions qui paraissent fondées sur des faits alors qu'elles reposent sur une interprétation non formulée — et donc jamais discutée.
 
 L'erreur symétrique consiste à traiter une hypothèse solide comme une preuve parce qu'elle est confortable. Une hypothèse qui explique bien les observations reste une hypothèse tant qu'on n'a pas éliminé les explications concurrentes.
@@ -117,6 +133,8 @@ La quatrième question est un exercice actif, pas une clause de style. Elle se p
 
 **Temps 3 — Fixer un point de réexamen.** Une analyse sans date de péremption devient une croyance. Écrivez la date. C'est la différence entre « je pense que » et « je pense que, et voici quand je vérifierai ».
 
+**Un mot sur la bonne réfutation.** « Si le projet échoue, j'aurai eu tort » ne sert à rien, car on ne l'apprend qu'à la fin. Cherchez un signe qui arrive tôt et qui coûte peu à observer. Pour un logiciel, ce peut être le nombre de personnes qui l'ouvrent encore, de leur plein gré, au bout de six semaines. Pour une usine, la part de pièces conformes au troisième mois. Pour une technologie étrangère à votre métier, l'apparition d'un deuxième client dans le même secteur, sans lien avec le premier. Ces signes ne tranchent pas tout. Ils arrivent pendant qu'il est encore temps de changer de route.
+
 ### Exemple appliqué
 
 Reprenons le cas Ford du chapitre 1, tel qu'il se présentait en 2016.
@@ -131,6 +149,8 @@ Reprenons le cas Ford du chapitre 1, tel qu'il se présentait en 2016.
 
 Cette grille tenait en cinq lignes et pouvait être écrite en 2016 avec l'information disponible à l'époque. Elle n'aurait pas garanti la bonne décision. Elle aurait garanti que la mauvaise soit détectée plus tôt — ce qui, dans la plupart des situations professionnelles, est exactement ce qu'on peut espérer de mieux.
 
+**Ce que la grille aurait donné, relue dix ans après.** L'hypothèse porteuse était bien la bonne : la fiabilité n'a pas progressé au rythme attendu, et c'est ce qui a coûté cinq ans. Le signal secondaire s'est également vérifié. Les premières règles mondiales sur les systèmes de conduite automatisée n'ont été adoptées qu'en juin 2026, sous l'égide des Nations unies.[^g04-onu] En revanche, personne n'aurait lu dans ces cinq lignes que la réussite viendrait d'un autre acteur, avec un service de courses plutôt qu'avec une voiture vendue en série. Une bonne analyse réduit la surprise. Elle ne la supprime pas.
+
 ## 4.5 « Je ne sais pas encore »
 
 Il existe une compétence professionnelle rare et sous-valorisée : formuler précisément l'étendue de son ignorance.
@@ -140,6 +160,8 @@ Comparez trois réponses à la question *« est-ce que cette technologie va s'im
 > **A —** « Oui, c'est l'avenir. »
 > **B —** « Personne ne peut le savoir. »
 > **C —** « Je ne sais pas encore. Ce qui est établi : la capacité fonctionne en conditions réelles chez trois acteurs. Ce qui ne l'est pas : le coût de maintenance sur cinq ans, et l'existence d'un assureur. Je saurai trancher quand le premier déploiement à cent unités aura douze mois de recul. »
+
+**Pourquoi la troisième réponse est difficile à donner.** Elle demande d'avouer une ignorance devant des gens qui attendent une certitude, et de le faire sans paraître mal préparé. L'ordre des phrases aide beaucoup. Commencez par ce qui est établi, car cela montre que vous avez travaillé. Dites ensuite ce qui manque, en le nommant avec précision. Terminez par la date à laquelle vous saurez. L'auditoire retient alors un rendez-vous plutôt qu'une hésitation.
 
 A est une opinion. B est une abdication déguisée en prudence — et elle est fausse, puisqu'on peut toujours savoir quelque chose. C est une analyse.
 
@@ -179,5 +201,7 @@ La réponse C a une propriété que les deux autres n'ont pas : elle **désigne 
 * énoncer votre ignorance de manière qui désigne le travail restant.
 
 **Ce que vous ne savez pas encore :** répondre à la question ② quand elle appelle un chiffre. C'est l'objet du chapitre 5.
+
+[^g04-onu]: Nations unies, [de nouvelles règles mondiales pour les véhicules sans conducteur](https://www.ungeneva.org/en/news-media/news/2026/06/119992/new-global-rules-clear-road-driverless-vehicles), juin 2026.
 
 ---

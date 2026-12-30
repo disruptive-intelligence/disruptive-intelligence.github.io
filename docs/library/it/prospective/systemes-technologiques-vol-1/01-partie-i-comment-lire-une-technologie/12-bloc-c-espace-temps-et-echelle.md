@@ -19,9 +19,13 @@ Rien ne transporte d'information plus vite que la lumière. Dans une fibre optiq
 
 **La latence ne s'achète pas comme le débit.** On peut multiplier le débit en ajoutant de la capacité. On ne peut pas raccourcir une distance. C'est pourquoi certaines architectures rapprochent le traitement de la donnée plutôt que l'inverse.
 
+**Un nombre utile pour les architectes de systèmes.** Une base de données copiée entre Paris et Francfort attend, à chaque écriture confirmée des deux côtés, un aller-retour d'environ mille kilomètres de fibre, soit au moins cinq millisecondes. Si une application enchaîne deux cents écritures, l'une après l'autre, l'utilisateur patiente une seconde entière. Doubler la puissance des serveurs n'y changera rien. En revanche, regrouper ces écritures en une seule fait disparaître presque toute l'attente. La physique fixe le prix d'un voyage ; à vous de choisir le nombre de voyages.
+
 **La simultanéité n'existe pas gratuitement.** Deux systèmes distants ne peuvent pas savoir instantanément ce que fait l'autre. Toute coordination suppose des échanges, donc du délai, donc une incertitude sur l'état de l'autre pendant ce délai. Ce n'est pas un problème d'ingénierie logicielle : c'est une contrainte physique, et elle explique une bonne part de la difficulté des systèmes distribués et des systèmes autonomes coordonnés.
 
 **Une boucle de contrôle est bornée par son délai.** Un système qui corrige sa trajectoire ne peut réagir plus vite que le temps nécessaire pour mesurer, décider et agir. Vouloir corriger plus vite que ce délai ne stabilise pas le système : cela le déstabilise. Le chapitre 16 y reviendra ; retenez que **le délai de boucle fixe un plafond de réactivité**, et que ce plafond n'est pas négociable.
+
+**La douche de l'hôtel.** Chacun a vécu cette boucle. L'eau est froide, on ouvre le robinet d'eau chaude, rien ne change, on ouvre davantage, et l'eau devient soudain brûlante. On referme vivement, puis on gèle. Le tuyau met trois secondes à transmettre l'effet du geste, et l'on corrige toutes les secondes. On réagit donc à une situation déjà passée. La solution n'est ni de tourner plus vite ni d'acheter un robinet plus puissant : il faut attendre le retour avant de corriger à nouveau, ou raccourcir le tuyau. Les ingénieurs du contrôle passent une grande partie de leur temps à raccourcir des tuyaux.
 
 ## 8.8 Ondes et spectre : le cadre commun
 
@@ -63,6 +67,8 @@ C'est pourquoi une caméra thermique voit dans le noir : elle ne capte pas de la
 
 **La finesse de détail accessible dépend du rapport entre la longueur d'onde et la taille de l'ouverture** — antenne, miroir, objectif. Pour un même détail à discerner, allonger la longueur d'onde impose d'agrandir l'ouverture. Cette relation explique la taille des antennes radar, celle des télescopes, la résolution des satellites d'observation, et pourquoi certaines mesures ne peuvent pas être miniaturisées.
 
+**La règle en action.** La finesse angulaire vaut à peu près la longueur d'onde divisée par la taille de l'ouverture. Un satellite placé à 500 kilomètres, avec un miroir d'un mètre et de la lumière visible d'un demi-micromètre, distingue des détails de l'ordre de 25 centimètres. Le même satellite, avec une antenne radar d'un mètre et des ondes de trois centimètres, ne séparerait que des objets distants d'une quinzaine de kilomètres. Pour obtenir un détail d'un mètre par la même voie, il lui faudrait une antenne de quinze kilomètres. Personne ne l'a construite. On simule cette grande antenne en combinant les échos recueillis pendant que le satellite avance, ce qui revient à échanger de la taille contre du temps et du calcul. Vous retrouverez cet échange au chapitre 14.
+
 > **Résout / coûte.** Passer à une longueur d'onde plus longue : *résout* la pénétration à travers nuages, pluie, poussière ou obstacles · *coûte* de la résolution à taille d'ouverture égale, donc de l'encombrement et de la masse.
 
 ## 8.9 Les lois d'échelle physiques
@@ -78,6 +84,8 @@ Quand on change la taille d'un objet, ses grandeurs ne suivent pas toutes le mê
 Un objet deux fois plus grand a quatre fois plus de surface et huit fois plus de masse.
 
 **Première conséquence : la thermique.** La chaleur est produite en proportion du volume et évacuée en proportion de la surface. En grandissant, un objet produit donc de la chaleur plus vite qu'il ne peut l'évacuer. Un petit objet se refroidit tout seul ; un gros ne peut pas. C'est la raison profonde pour laquelle le refroidissement devient un problème dès que l'on agrandit — d'une cellule de batterie à un pack, d'une puce à une baie, d'une baie à un bâtiment.
+
+**En chiffres.** Un cube de dix centimètres de côté a un volume d'un litre et une surface de six décimètres carrés, donc six décimètres carrés de peau par litre. Un cube d'un mètre contient mille litres pour six cents décimètres carrés, soit 0,6 par litre. À puissance égale par litre, le grand cube doit évacuer dix fois plus de chaleur par la même surface. C'est la raison pour laquelle une souris mange sans cesse pour rester chaude, tandis que l'éléphant a de grandes oreilles pour se refroidir. Dans une batterie de voiture, ces oreilles s'appellent des plaques froides parcourues d'un liquide.
 
 **Deuxième conséquence : la structure.** La masse croît comme le cube, la section qui la supporte comme le carré. En grandissant, un objet devient proportionnellement plus lourd pour sa résistance. Il faut donc épaissir, ce qui alourdit encore. C'est pourquoi on ne peut pas simplement agrandir une structure qui fonctionne.
 
@@ -102,6 +110,8 @@ Les contraintes ne se rencontrent jamais isolément. Prenons un objet quelconque
 | Que fait-il quand un capteur dérive ? | B | la mesure fausse ne se signale pas |
 | À quelle vitesse peut-il corriger sa trajectoire ? | C | délai de boucle |
 | Peut-il coordonner son action avec un autre engin ? | C | vitesse finie, absence de simultanéité |
+
+**Lisons le tableau comme une histoire.** On veut que l'engin fonctionne plus longtemps, donc on ajoute de la batterie. Il devient plus lourd, et ses moteurs doivent fournir davantage. Ils chauffent, on ajoute un refroidissement, qui pèse et consomme à son tour. Pour gagner du poids, on choisit un capteur plus petit, qui voit moins bien les détails. L'engin doit alors s'approcher davantage, donc réagir plus vite, alors que son délai de boucle n'a pas changé. Chaque décision était raisonnable et chacune a déplacé la difficulté. Concevoir un système consiste surtout à choisir où la difficulté finira par se loger.
 
 Aucune de ces contraintes n'est propre à cet objet. Vous rencontrerez les mêmes, sous d'autres noms, dans un centre de calcul, une chaîne de production, un satellite ou un bioréacteur.
 
@@ -135,9 +145,5 @@ Aucune de ces contraintes n'est propre à cet objet. Vous rencontrerez les même
 * dérouler la règle du carré-cube et prévoir ce qui diverge quand on agrandit.
 
 **Ce que vous ne savez pas encore :** comment ces contraintes se manifestent concrètement dans chaque domaine. C'est l'objet des onze chapitres suivants, qui commencent par celui où vous êtes le plus à l'aise — et où les limites de vos modèles habituels apparaîtront le plus vite.
-
----
-
----
 
 ---

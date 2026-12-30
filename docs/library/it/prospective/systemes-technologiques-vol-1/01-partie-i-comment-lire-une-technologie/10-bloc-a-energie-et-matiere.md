@@ -19,6 +19,8 @@ Deux règles suffisent. Elles sont, avec la vitesse limite de propagation, parmi
 
 Pourquoi ? Parce que **convertir de la chaleur en travail exige un écart de température**, et que la fraction convertible croît avec cet écart. Une source très chaude face à un environnement froid permet d'extraire beaucoup ; une source tiède, presque rien. C'est la raison pour laquelle les moteurs thermiques plafonnent, dans la pratique industrielle, autour de trente à soixante pour cent selon les technologies et les températures — et non parce que les ingénieurs manqueraient d'idées.
 
+**Deux seaux d'eau.** Prenez un kilogramme d'eau bouillante et dix kilogrammes d'eau tiède, à 28 degrés, dans une pièce à 20 degrés. Les deux contiennent, par rapport à la pièce, exactement la même quantité de chaleur. Avec le premier, on infuse un thé et l'on peut faire tourner un petit moteur. Avec le second, on se lave les mains. L'énergie est identique et les possibilités ne le sont pas. Voilà pourquoi la chaleur rejetée par un centre de données, souvent tiède, chauffe volontiers une piscine voisine et ne produit presque jamais d'électricité.
+
 **Ce que vous devez en retenir, opérationnellement :**
 
 > Deux quantités exprimées en kWh ne sont pas comparables si elles ne sont pas de même nature. Demandez toujours : de l'électricité, de la chaleur, à quelle température ?
@@ -49,6 +51,8 @@ Un peu plus de la moitié. Avec quatre étapes, on tombe sous 41 %.
 
 Un facteur d'environ deux et demi sur l'électricité consommée pour le même service rendu. Ce calcul ne tranche pas le débat sur ces filières — chacune a des propriétés que l'autre n'a pas, notamment sur la masse embarquée et la durée de recharge, et nous y reviendrons au chapitre 12. Mais il pose une contrainte que **aucun progrès d'ingénierie n'effacera** : ajouter des étapes de conversion coûte, et ce coût est multiplicatif.
 
+**Pourquoi l'intuition se trompe.** Devant trois étapes à 80 %, beaucoup de gens répondent « 80 %, donc c'est bon », et d'autres retirent trois fois 20 et trouvent 40 %. Le calcul exact donne 51 %, parce que chaque étape prélève sa part sur ce qui reste, comme trois péages successifs qui garderaient chacun un cinquième de votre argent. Avec dix étapes à 95 %, chacune excellente, il ne reste plus que 60 %. Une longue chaîne de bons maillons peut donc être médiocre.
+
 **La règle d'analyse :** devant toute chaîne technologique, comptez les conversions. Chacune est un facteur.
 
 ### Tout finit en chaleur
@@ -56,6 +60,8 @@ Un facteur d'environ deux et demi sur l'électricité consommée pour le même s
 Les pertes de chaque conversion ne disparaissent pas : elles deviennent de la chaleur. Et cette chaleur doit être évacuée, sans quoi la température monte jusqu'à la destruction.
 
 Une conséquence surprend souvent : **un centre de calcul transforme la quasi-totalité de son électricité en chaleur.** Il n'y a pas d'énergie « consommée par le calcul » qui s'en irait ailleurs — le résultat d'un calcul ne pèse rien et n'emporte aucune énergie. Un bâtiment qui appelle 100 MW électriques est un radiateur de 100 MW. C'est pourquoi le refroidissement n'est pas un accessoire de ces installations mais l'une de leurs contraintes structurantes, et pourquoi il réapparaîtra aux chapitres 10, 13 et 32.
+
+**À l'échelle d'une pièce.** Un adulte au repos chauffe autant qu'une grosse ampoule à filament, environ cent watts. Vingt personnes dans une salle de réunion fermée font donc un radiateur de deux kilowatts, sans compter les ordinateurs. C'est pour cela qu'on y ouvre la fenêtre en hiver. Une seule armoire informatique récente, dédiée au calcul intensif, dégage couramment cinquante à cent kilowatts, soit la chaleur de cinq cents à mille personnes, dans le volume d'un placard. Aucune fenêtre n'y suffirait.
 
 **Évacuer la chaleur suppose trois choses**, et chacune est une limite pratique : un écart de température avec le milieu, une surface d'échange, et un fluide capable d'emporter l'énergie. La quantité de chaleur évacuable par unité de surface est bien plus élevée avec un liquide qu'avec de l'air — l'écart se compte en ordres de grandeur —, ce qui explique le basculement progressif des équipements très denses vers le refroidissement liquide. ⚠️ *Écart donné en ordre de grandeur ; il varie fortement selon les configurations. Le point est le rapport entre les deux modes, non sa valeur exacte.*
 
@@ -67,7 +73,11 @@ Les fiches techniques donnent des propriétés moyennes de matériaux parfaits. 
 
 **Le défaut gouverne, pas la moyenne.** La résistance d'une pièce n'est pas déterminée par la qualité moyenne du matériau mais par son **plus gros défaut**. C'est pourquoi deux pièces issues du même lot peuvent avoir des tenues très différentes, et pourquoi le contrôle industriel s'intéresse à la dispersion autant qu'à la moyenne. Le chapitre 24 en tirera une conséquence économique majeure.
 
+**La chaîne et son maillon.** Testons cent chaînes identiques sur le papier. Quatre-vingt-dix-neuf cèdent autour de dix tonnes et une cède à quatre, à cause d'une minuscule bulle prise dans le métal. La moyenne reste proche de dix tonnes et paraît excellente. L'acheteur qui soulève huit tonnes au-dessus d'un quai s'intéresse pourtant à la centième chaîne. Une fiche technique sérieuse ne donne donc pas seulement une moyenne. Elle donne la valeur que presque toutes les pièces dépassent, et indique la proportion exacte.
+
 **La fatigue : ce sont les cycles qui tuent.** Une pièce soumise à des sollicitations répétées bien inférieures à sa limite de rupture finit par céder. Ce n'est pas de l'usure au sens courant : c'est l'accumulation de micro-dommages à chaque cycle. La fatigue explique pourquoi la durée de vie de nombreux objets se compte en **nombre de cycles** et non en années : cycles de charge d'une batterie, cycles de vol d'une structure, cycles thermiques d'une soudure électronique.
+
+Un trombone le montre très bien. Pliez-le une fois : il résiste. Pliez-le et dépliez-le vingt fois au même endroit : il casse, alors que votre main n'a jamais forcé davantage. Le fuselage d'un avion de ligne vit la même histoire à chaque vol, puisqu'il se gonfle légèrement en altitude et se dégonfle à l'atterrissage. Un appareil court-courrier, qui effectue six vols par jour, vieillit ainsi plus vite qu'un long-courrier ayant volé le même nombre d'heures.
 
 **La dégradation dépend de l'environnement.** Corrosion, oxydation, rayonnement, humidité, ultraviolets. Un matériau qualifié dans un environnement ne l'est pas dans un autre. C'est une des raisons pour lesquelles la qualification d'un composant pour l'espace, le médical ou l'automobile prend des années — et pourquoi le délai de qualification du chapitre 25 est ce qu'il est.
 

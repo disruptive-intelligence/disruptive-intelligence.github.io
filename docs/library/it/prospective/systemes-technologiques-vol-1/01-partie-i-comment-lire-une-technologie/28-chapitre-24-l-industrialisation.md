@@ -29,6 +29,8 @@ Considérons une ligne dont le coût de fonctionnement est fixe — c'est approx
 
 Le rendement ne modifie pas le coût proportionnellement : il le modifie **inversement**, ce qui produit une divergence brutale dans les basses valeurs. Une ligne à 30 % de rendement ne coûte pas « un peu plus » qu'une ligne à 90 % : elle coûte trois fois plus, et chaque unité rebutée a consommé de la matière, de l'énergie et du temps machine.
 
+**Pourquoi cinq petites pertes en font une grande.** Une ligne comporte vingt étapes, et chacune réussit 98 fois sur 100. L'atelier est fier de chaque poste. Au bout de la ligne, il ne sort pourtant que 67 pièces bonnes sur cent, parce que les pertes se multiplient. Avec 99,5 % à chaque étape, il en sort 90. Voilà pourquoi un industriel consacre des mois à gagner un point et demi sur un poste qui paraît déjà excellent. Voilà aussi pourquoi supprimer une étape rapporte souvent plus que l'améliorer.
+
 **Conséquence majeure pour l'analyse.** Le rendement n'apparaît dans aucune fiche technique, dans aucun communiqué, dans aucune démonstration. C'est pourtant, dans un grand nombre d'industries, le paramètre qui décide qui survit. Quand deux acteurs produisent le même objet avec la même technologie et que l'un gagne de l'argent, la différence est souvent là.
 
 **La question à poser :** *quel est le rendement en régime, et depuis combien de temps est-il stable ?*
@@ -42,6 +44,8 @@ Ce qu'il faut faire monter simultanément : le rendement, la cadence, la qualit�
 **Les ordres de grandeur qui structurent la réflexion.** Construire une usine industrielle de taille significative se compte en années, pas en mois. Atteindre le régime nominal après la mise en service se compte également en années dans les procédés complexes. Un projet industriel annoncé pour dans trois ans a donc, dans le meilleur des cas, une production significative dans cinq à six ans — et cette arithmétique élémentaire suffit à disqualifier un grand nombre de calendriers annoncés.
 
 **Le point critique : la course entre la courbe et la trésorerie.** Une usine qui monte consomme de l'argent sans en produire. Le chapitre 22 a montré que le coût baisse avec la production cumulée ; encore faut-il pouvoir financer les premiers doublements. L'industrialisation est donc une course entre deux courbes : celle de l'apprentissage, qui descend, et celle de la trésorerie, qui s'épuise. La technologie peut être bonne, l'apprentissage réel, et la course perdue quand même.
+
+**La course, avec des nombres.** Une usine dépense 30 millions d'euros par mois. Elle en encaisse 3 au départ, et ses recettes progressent de 2 millions chaque mois. L'équilibre arrive au quatorzième mois environ, après une perte cumulée proche de 190 millions. Supposons que les recettes ne progressent que d'un million par mois : l'équilibre recule au vingt-septième mois et la perte approche 380 millions. L'entreprise progresse pourtant chaque mois, dans les deux cas. Si elle disposait de 250 millions, elle survit dans le premier scénario et disparaît dans le second, en plein progrès. La vitesse de l'apprentissage compte donc autant que son existence.
 
 ### Cas documenté — Northvolt
 
@@ -61,7 +65,9 @@ Enfin, que **la demande et l'industrialisation interagissent**. Le ralentissemen
 
 **Ce que ce cas ne permet pas de conclure.** Que l'industrie européenne des batteries est impossible, ni que la technologie était en cause. Un cas unique établit un mécanisme, pas une loi — le chapitre 33 y reviendra.
 
-⏱ *Faits vérifiés en août 2026. Voir Annexe I.*
+**La suite, un an et demi après la faillite.** Le groupe américain Lyten a racheté les sites suédois, dans une opération achevée à la fin de février 2026.[^g24-lyten] Il prévoyait de livrer des cellules dès le second semestre. En septembre, il a repoussé ces livraisons au début de 2027 : les cellules doivent être qualifiées de nouveau par les clients, et l'effectif est encore d'environ 200 personnes, pour 600 visées.[^g24-retard] Relisez cette dernière phrase avec les sections qui suivent. Les bâtiments sont là, les machines aussi, et le repreneur n'a pas dû tout inventer. Il lui faut malgré tout retrouver des gens, réapprendre les réglages et prouver à nouveau la qualité du produit. Acheter une usine arrêtée fait gagner du temps ; cela ne permet pas de reprendre au point où elle s'était arrêtée.
+
+⏱ *Faits vérifiés en décembre 2026. Voir Annexe I.*
 
 ## 24.3 Qualité, variabilité et non-qualité
 
@@ -71,11 +77,15 @@ Le coût de la non-qualité croît violemment avec le moment de la détection. U
 
 **Point important pour le lecteur venant du logiciel.** Le réflexe « on corrigera en production » n'a pas d'équivalent physique. Un correctif logiciel se déploie en heures ; un rappel matériel implique de localiser des objets dispersés, d'organiser leur retour ou l'intervention sur site, de gérer une immobilisation et d'en assumer le coût sur des exemplaires déjà vendus. Cette asymétrie change complètement l'économie de la qualité, et c'est l'un des transferts de modèle mental les plus importants de ce cours.
 
+**Le défaut qui voyage.** Un joint mal posé coûte vingt centimes s'il est vu sur le poste. À la fin de l'assemblage, il faut démonter le boîtier : 20 euros. Chez le distributeur, il faut rappeler un carton et le remplacer : 200 euros. Chez le client, avec une fuite dans un plafond, on parle de milliers d'euros et d'un avis publié en ligne. Le défaut n'a pas changé de taille. Il a seulement pris de l'avance sur ceux qui le cherchent. On contrôle donc le plus tôt possible, y compris lorsque ce contrôle semble ralentir la ligne.
+
 ## 24.4 Le savoir-faire tacite
 
 Une partie substantielle de la compétence industrielle n'est écrite nulle part. Elle réside dans les gestes, les réglages, les réactions aux anomalies, la connaissance des particularités d'une machine donnée. C'est ce qu'on appelle le **savoir-faire tacite**, et il a trois propriétés qui déterminent des trajectoires entières.
 
 **Il se transmet par la pratique et le contact**, pas par la documentation. On peut copier des plans, pas des gestes.
+
+Demandez à quelqu'un d'écrire comment il fait du vélo. Il parlera du guidon et des pédales. Il ne dira pas qu'il se penche légèrement avant de tourner, parce qu'il ne sait pas qu'il le fait. Un soudeur expérimenté reconnaît un mauvais réglage au bruit de l'arc. Un conducteur de presse ajuste une vis lorsque le temps devient humide. Interrogés, ils répondront souvent « c'est l'habitude ». Une machine rachetée arrive avec sa documentation, et cette habitude-là reste dans la mémoire de ceux qui sont partis.
 
 **Il se perd quand la production s'arrête.** Une filière interrompue pendant quinze ans ne redémarre pas là où elle s'était arrêtée : elle réapprend, plus cher. C'est l'un des mécanismes qui expliquent les apprentissages négatifs évoqués en 22.4.
 
@@ -92,6 +102,8 @@ Un objet déployé en grand nombre doit être entretenu. Cette évidence a des c
 **Il faut des techniciens** — en nombre proportionnel au parc déployé, formés, répartis géographiquement. Pour beaucoup de technologies, cette contrainte est le vrai plafond de déploiement : on peut fabriquer plus vite qu'on ne peut former les gens qui entretiendront.
 
 **Il faut une conception qui permette la maintenance.** Un objet conçu pour être performant et non pour être réparé coûte, sur son cycle de vie, bien plus que ce que sa fiche technique laisse croire.
+
+**Une question posée trop tard.** Une ville achète trente bus électriques. Le prix est bon et les essais sont concluants. Au bout de huit mois, six restent au dépôt. Les pannes sont bénignes, mais un seul technicien de la ville est habilité à travailler sur la haute tension, et les pièces viennent d'un autre continent en neuf semaines. Le contrat parlait de l'autonomie et du confort. Il ne disait rien des habilitations ni du stock de pièces. Deux techniciens formés et une armoire de rechange auraient coûté moins cher qu'un seul des bus immobilisés.
 
 **Le lien avec le chapitre 21.** Un système très fiable mais impossible à réparer et un système moins fiable mais réparable en une heure peuvent avoir la même disponibilité effective. La disponibilité dépend autant du temps de réparation que du taux de panne — c'est pourquoi les deux grandeurs doivent toujours être demandées ensemble.
 
@@ -122,5 +134,8 @@ Quatre raisons, toutes réductibles à ce qui précède.
 | « On duplique l'usine » | on copie les plans | qui part sur place, et combien de temps y reste-t-il ? |
 
 🎓 **À ce stade, vous savez…** calculer l'effet d'un rendement sur le coût unitaire ; distinguer capacité nominale et production effective ; expliquer pourquoi l'industrialisation est une course entre apprentissage et trésorerie ; reconnaître le rôle du savoir-faire tacite et sa perte ; poser les bonnes questions sur la maintenance et sur la duplication d'une usine.
+
+[^g24-lyten]: electrive, [Lyten achève le rachat des sites suédois de Northvolt](https://www.electrive.com/2026/02/27/lyten-completes-acquisition-of-swedish-northvolt-units/), février 2026.
+[^g24-retard]: Sweden Herald, [Lyten repousse ses livraisons au début de l'année prochaine](https://swedenherald.com/article/lyten-delays-battery-cell-deliveries-until-early-next-year), septembre 2026.
 
 ---

@@ -33,6 +33,10 @@ Le vocabulaire technologique mélange en permanence des objets qui n'ont pas le 
 * L'emploi coordonné et distribué de cette flotte est une **doctrine**.
 * « Physical AI » est, selon l'usage qu'on en fait, un **récit** — un cadrage transversal utile pour désigner un mouvement, mais qui ne désigne aucun objet précis.
 
+**Suivons l'argent sur cet exemple.** Un responsable de port veut surveiller ses quais la nuit. Le capteur qu'on lui montre coûte quelques centaines d'euros. Le drone équipé en coûte quelques milliers. Pour surveiller toutes les nuits, il faut plusieurs appareils, car les uns volent pendant que les autres rechargent ou passent à l'atelier. Il faut aussi des batteries de rechange, un abri, une liaison qui ne tombe pas, des autorisations de vol, et surtout des personnes présentes à trois heures du matin. À ce stade, le prix du capteur n'a plus aucune importance dans le budget. Le port a également besoin d'une réponse à une question qui n'est pas technique : quand l'opérateur voit une silhouette sur le quai, que fait-il, et qui se déplace ? Sans cette réponse, qui relève de la doctrine, l'ensemble filme très bien et ne protège rien.
+
+À chaque marche, l'objet précédent reste nécessaire et cesse d'être suffisant. C'est tout l'intérêt de l'échelle.
+
 ### Le même exemple, dans votre monde
 
 * Un transistor est une **brique**. Un serveur est une **plateforme**.
@@ -47,6 +51,8 @@ Cette confusion n'est pas un accident. Elle a des causes identifiables, et savoi
 
 **Le glissement commercial.** Vendre une brique est difficile : le client compare les caractéristiques et négocie le prix. Vendre une capacité est plus confortable. Vendre une doctrine l'est encore plus, parce qu'on ne peut pas la comparer. Un vendeur de composants qui parle de « transformation » monte volontairement de trois niveaux.
 
+Voici la même offre dite de quatre manières. « Nous vendons une caméra thermique à neuf cents euros. » « Nous vendons de la détection nocturne. » « Nous vendons de la sécurité périmétrique intelligente. » « Nous accompagnons votre transition vers un site augmenté. » L'objet livré peut être identique. Dans la première phrase, vous pouvez demander trois devis. Dans la dernière, vous ne savez même plus ce qu'il faudrait comparer. Il est rare que la montée d'un niveau s'accompagne d'une baisse du prix.
+
 **Le besoin de catégories.** Les analystes, les journalistes et les financiers ont besoin de regrouper. Un regroupement est utile s'il rassemble des objets qui partagent des contraintes. Il est trompeur s'il rassemble des objets qui ne partagent qu'un mot.
 
 **L'ambiguïté légitime.** Certains termes désignent réellement plusieurs niveaux selon le contexte. « Radar » peut désigner un principe physique, un composant, un équipement ou un système complet. Ce n'est pas de la confusion : c'est une polysémie normale, à condition de savoir de quel niveau on parle dans la phrase en cours.
@@ -60,6 +66,8 @@ Le niveau « récit » mérite un traitement à part, car il attire naturellemen
 Un récit est un **cadrage** : une manière de découper le réel qui met en avant certaines relations. Certains cadrages sont excellents et ont produit des progrès réels : parler de « chaîne d'approvisionnement » plutôt que de fournisseurs isolés a permis de voir des dépendances qu'on ne voyait pas. Parler de « surface d'attaque » a changé la manière de concevoir des systèmes.
 
 Un récit devient trompeur quand il commence à être traité comme un objet. On peut analyser une brique, mesurer une capacité, acheter une plateforme, exploiter un système, appliquer une doctrine. On ne peut rien faire de tout cela avec un récit — sauf y adhérer.
+
+**Un même mot peut servir ou desservir.** « Économie circulaire » aide un industriel lorsqu'il l'amène à demander où partent ses chutes d'aluminium et qui pourrait les racheter. L'expression ne l'aide plus quand elle figure sur une affiche à l'entrée de l'usine et qu'aucune chute n'a changé de destination. Le terme n'a pas varié. Dans le premier cas, il produit des questions ; dans le second, il en dispense.
 
 ### Test du cadrage
 
@@ -86,11 +94,15 @@ C'est l'usage principal de l'échelle : elle vous dit **quelle question est pert
 
 La dernière ligne est la plus utile en réunion. Face à une affirmation de niveau « récit », la réponse n'est pas de contredire : c'est de demander de quel objet concret on parle. La discussion redescend alors d'elle-même à un niveau où l'on peut vérifier quelque chose.
 
+**La descente, sur un échange réel de réunion.** Un prestataire affirme : « Avec notre jumeau numérique, vous entrez dans la maintenance prédictive. » On pourrait lui répondre que l'expression est creuse, et la discussion s'arrêterait là, sur une vexation. Demandons plutôt : quelle machine est modélisée ? La réponse vient : les pompes de l'atelier trois. Que prévoit le modèle ? L'usure des roulements. Combien de temps à l'avance ? Une dizaine de jours. Combien de pannes a-t-il annoncées l'an dernier, et combien étaient de fausses alertes ? À cette question, soit le prestataire donne deux nombres, et l'on tient une vraie proposition, soit il ne les a pas, et chacun a compris. Quatre questions courtes ont mené du récit à la capacité mesurée, sans que personne perde la face.
+
 ## 2.5 Trois pièges spécifiques
 
 **Le saut de niveau silencieux.** Une phrase commence à un niveau et se termine à un autre : « ce capteur coûte trois fois moins cher, donc la surveillance autonome devient rentable ». On est passé de la brique au système sans rien démontrer entre les deux. Entre le capteur et la surveillance autonome, il reste l'intégration, le traitement, la communication, la maintenance, l'exploitation et les opérateurs.
 
 **L'attribution au mauvais niveau.** Un progrès réel sur une brique est attribué au récit qui l'englobe. On dit « l'IA a permis X » alors que c'est une baisse du coût du calcul, ou un jeu de données devenu disponible, qui a permis X. La distinction n'est pas académique : elle change complètement la réponse à la question « est-ce que ça va continuer ? »
+
+Un exemple aide à voir ce qui se joue. Une chaîne de magasins réduit ses ruptures de stock et présente ce résultat comme un succès de l'intelligence artificielle. En regardant de plus près, on découvre que les magasins transmettent désormais leurs ventes toutes les heures au lieu d'une fois par nuit. Un tableur aurait déjà permis une bonne partie du gain. Si l'on se trompe de cause, on achètera l'an prochain un modèle plus puissant, alors qu'il fallait équiper les derniers magasins qui transmettent encore la nuit.
 
 **Le rabattement.** Symétrique du précédent : réduire un système à sa brique la plus visible. « Le problème du véhicule autonome, c'est le lidar. » Non : le lidar est une brique parmi d'autres, et le verrou est ailleurs. Nous verrons au chapitre 3 que le verrou n'est presque jamais là où on le cherche spontanément.
 
@@ -115,6 +127,8 @@ Voici quinze termes réellement employés. Avant de lire la colonne de droite, a
 | Jumeau numérique | ambigu | capacité (simuler) ou doctrine (piloter par la simulation) |
 | CRISPR | brique/capacité | outil moléculaire, et capacité d'édition |
 | Essaim de drones | système + doctrine | le mot désigne l'ensemble et son emploi |
+
+**Pourquoi la pratique compte plus que la réponse.** Deux personnes compétentes peuvent classer « edge computing » différemment, l'une en doctrine, l'autre en capacité. Ce désaccord n'est pas un échec : il oblige chacune à dire ce qu'elle entend par là. L'une pensait à la décision de traiter les images dans la caméra, l'autre au fait de répondre en moins de dix millisecondes. Elles parlaient de deux choses différentes depuis le début de la réunion, avec le même mot.
 
 Les trois dernières lignes sont les plus intéressantes. L'ambiguïté n'est pas une faiblesse de l'échelle : c'est une information. Quand un terme occupe deux niveaux, c'est presque toujours le signe qu'une **capacité technique** et une **manière de l'employer** sont en train de se confondre dans le langage — souvent parce que l'une des deux n'existe pas encore vraiment.
 

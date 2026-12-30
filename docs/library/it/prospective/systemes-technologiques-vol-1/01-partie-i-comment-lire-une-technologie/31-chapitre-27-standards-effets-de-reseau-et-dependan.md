@@ -21,6 +21,8 @@ Un standard est une convention partagée qui permet à des objets conçus indép
 
 **Le standard imposé.** Une autorité publique rend une interface obligatoire. Rare, mais spectaculairement efficace quand la coordination volontaire a échoué — l'unification des connecteurs de charge d'appareils portables dans l'Union européenne en est un exemple récent. ⏱
 
+**Trois objets de votre bureau.** Le format des feuilles de papier vient d'une norme : n'importe quelle feuille A4 entre dans n'importe quelle imprimante, et personne n'y pense. Le format de fichier d'un logiciel de dessin s'est imposé par l'usage : il change lorsque son éditeur le décide, et vos anciens plans peuvent alors s'ouvrir de travers. La prise de charge de votre téléphone a été fixée par une règle européenne, après des années de recommandations qui n'avaient pas suffi. Les trois rendent le même service quotidien. Leur avenir ne dépend pas des mêmes personnes.
+
 **Ce que le mode de création change.** Un standard de droit se déplace lentement mais prévisiblement. Un standard de fait peut disparaître en quelques années, ou se durcir si son propriétaire y a intérêt. Savoir de quel type on parle change complètement l'analyse du risque de dépendance — question directement pertinente pour un lecteur venant du SI.
 
 ## 27.2 Effets de réseau
@@ -30,6 +32,8 @@ Un bien présente un **effet de réseau** quand sa valeur pour chaque utilisateu
 **Effets directs.** La valeur vient des autres utilisateurs eux-mêmes : un réseau de communication, un format d'échange, une langue.
 
 **Effets indirects.** La valeur vient de ce que l'écosystème produit autour : applications disponibles pour une plateforme, pièces détachées pour un véhicule, ingénieurs formés à un outil, littérature technique. Ces effets sont plus lents et bien plus difficiles à renverser que les effets directs, parce qu'ils sont incarnés dans des investissements durables faits par des tiers.
+
+**Compter les liens.** Avec deux téléphones, une seule conversation est possible. Avec dix, il y en a quarante-cinq. Avec cent, près de cinq mille. Le nombre de liens croît beaucoup plus vite que celui des abonnés. Il ne faut pas en déduire que la valeur suit exactement ce calcul, car vous n'appellerez jamais la plupart de ces gens. L'exemple explique cependant pourquoi le deuxième réseau d'une ville part avec un handicap si lourd : son premier client n'a personne à appeler.
 
 **Conséquence.** Un marché à forts effets de réseau ne tend pas vers un équilibre entre concurrents : il tend vers la concentration. Ce n'est pas un jugement, c'est une propriété structurelle, et elle explique pourquoi la question « qui est le meilleur ? » y est souvent moins prédictive que « qui est arrivé assez tôt avec quelque chose d'assez bon ? ».
 
@@ -45,6 +49,8 @@ Tout ce qui est déjà déployé constitue un actif dont la valeur dépend du ma
    changer si :  gain × durée d'usage  >  coût de bascule + risque
 ```
 
+
+**L'inégalité, remplie avec des nombres.** Un hôpital envisage un nouveau logiciel de dossier médical. Il lui ferait gagner 400 000 euros par an et serait utilisé dix ans, soit quatre millions. La reprise des données, la formation de deux mille personnes, les mois de double saisie et la baisse d'activité coûteraient trois millions. Sur le papier, il faut changer. Ajoutons une chance sur cinq que le projet échoue et fasse perdre cinq millions : le risque compte pour un million. L'avantage disparaît. L'établissement garde son vieux logiciel, dont tout le monde se plaint, et cette décision est défendable. Pour la modifier, un concurrent a davantage intérêt à réduire le risque et la durée de la bascule qu'à ajouter des fonctions.
 
 Trois observations découlent de cette inégalité.
 
@@ -64,6 +70,8 @@ L'interopérabilité paraît être une qualité technique. Elle est d'abord une 
 
 **Fermer** protège la marge et le contrôle de l'écosystème — et ralentit l'adoption, encourage les alternatives et attire l'attention du régulateur.
 
+**À quoi se reconnaît le moment de la fermeture.** Une interface gratuite devient payante au-delà d'un certain volume. L'exportation des données reste possible, mais sans les liens entre les fiches. Une fonction très utile n'est disponible qu'avec le reste de la gamme. Les partenaires doivent demander une autorisation qu'ils n'avaient pas à demander l'année précédente. Pris un par un, ces changements se justifient très bien. Lorsqu'ils arrivent dans la même année, le client doit vérifier combien lui coûterait son départ avant de signer un renouvellement de cinq ans.
+
 **Le schéma classique** consiste à ouvrir pendant la phase de conquête, quand l'enjeu est de devenir le standard, puis à refermer progressivement une fois la base installée acquise. Reconnaître à quel moment de ce cycle se trouve une technologie est une compétence d'analyse directement utile : elle dit ce qui va probablement se passer au renouvellement de contrat.
 
 ## 27.5 La dépendance de sentier
@@ -74,6 +82,8 @@ La **dépendance de sentier** désigne le fait que l'état actuel d'un système 
 
 > **P7 — Une technologie suffisamment bonne déjà installée bat une technologie meilleure isolée.**
 
+**La rue tracée par les charrettes.** Dans beaucoup de villes anciennes, une rue fait un coude parce qu'un étang, disparu depuis des siècles, obligeait à le contourner. On a construit des maisons le long du coude, puis enterré des conduites sous la chaussée, puis fait passer une ligne de bus. Aujourd'hui, tout le monde s'accorde à dire qu'un tracé droit serait meilleur. Personne ne le réalisera, car il faudrait déplacer tout ce que le coude a organisé autour de lui. Le choix de départ était raisonnable, sa raison a disparu, et il continue de décider.
+
 **Le mécanisme est clair et se déduit de ce qui précède** : effets de réseau, base installée, coûts de bascule, compléments existants, compétences acquises, risque perçu. Une nouvelle solution ne concourt pas contre les qualités intrinsèques de l'ancienne : elle concourt contre l'ancienne *plus tout l'écosystème accumulé autour d'elle*.
 
 ### Une controverse scientifique qu'il faut connaître
@@ -81,6 +91,8 @@ La **dépendance de sentier** désigne le fait que l'état actuel d'un système 
 L'exemple le plus cité de dépendance de sentier est la disposition du clavier QWERTY. L'économiste Paul David en a fait en 1985 le cas d'école : une disposition conçue sous des contraintes mécaniques disparues se serait verrouillée par apprentissage et effets de réseau, empêchant l'adoption d'alternatives supérieures.
 
 **Cette thèse a été sérieusement contestée.** Stanley Liebowitz et Stephen Margolis ont publié en 1990 une critique dans laquelle ils examinent les preuves de supériorité de la disposition alternative généralement invoquée et concluent que les études favorables étaient méthodologiquement faibles, certaines conduites par une partie intéressée, et que des essais indépendants n'ont pas retrouvé d'avantage significatif. Leur conclusion est que le cas ne démontre pas le verrouillage d'une solution inférieure, faute d'avoir établi qu'elle était inférieure.
+
+Les deux textes se lisent facilement et se répondent point par point. L'article de Paul David est bref et raconte une histoire ;[^g27-david] celui de Liebowitz et Margolis retourne aux essais de dactylographie et en discute la méthode.[^g27-fable] Lire les deux dans la même soirée constitue l'un des meilleurs exercices d'analyse que ce cours puisse vous recommander : on y voit deux auteurs sérieux tirer des conclusions opposées du même dossier, parce qu'ils ne posent pas la même exigence aux preuves.
 
 **Comment traiter cette controverse.** Le débat reste ouvert et il ne se tranche pas ici. Ce qu'il faut en retenir est méthodologique, et c'est plus utile que l'anecdote :
 
@@ -104,6 +116,8 @@ Le verrouillage n'est pas éternel. Quatre voies de sortie sont observables, et 
 
 **Le changement d'ordre de grandeur.** L'alternative devient meilleure d'un facteur, pas de quelques pourcents. Le coût de bascule est alors absorbé.
 
+**Les quatre portes sur un même exemple.** Prenons l'éclairage public d'une ville, équipé d'anciennes lampes. Le saut générationnel se présente lorsque les poteaux doivent être refaits : on installe alors les nouvelles lampes sans surcoût. Le nouveau segment, c'est le lotissement en construction, qui n'a encore aucun poteau. La contrainte externe arrive le jour où une règle interdit la vente des anciennes ampoules. Le changement d'ordre de grandeur tient à la facture, divisée par trois ou quatre. Ici, les quatre portes se sont ouvertes en quelques années, et le basculement a été rapide. Pour un logiciel de comptabilité installé depuis quinze ans, aucune des quatre n'est ouverte, et le meilleur concurrent attendra.
+
 **Signal analytique.** Devant une technologie supérieure qui ne perce pas, la question utile n'est pas « pourquoi le marché est-il irrationnel ? » — il ne l'est pas. C'est : **« laquelle de ces quatre portes est susceptible de s'ouvrir, et quand ? »**
 
 🗣 **Vocabulaire de réunion**
@@ -117,5 +131,8 @@ Le verrouillage n'est pas éternel. Quatre voies de sortie sont observables, et 
 | « Il faut être compatible avec l'existant » | contrainte de base installée | jusqu'à quand, et à quel coût de complexité ? |
 
 🎓 **À ce stade, vous savez…** distinguer standard de droit, de fait et imposé ; identifier des effets de réseau directs et indirects ; poser l'inégalité de bascule du point de vue de l'acheteur ; expliquer la dépendance de sentier et distinguer le mécanisme de son illustration la plus célèbre ; reconnaître les quatre portes par lesquelles un standard se déplace.
+
+[^g27-david]: P. A. David, « Clio and the Economics of QWERTY », *American Economic Review*, 1985, présenté par [JSTOR Daily](https://daily.jstor.org/the-qwerty-truth).
+[^g27-fable]: S. J. Liebowitz et S. E. Margolis, [« The Fable of the Keys »](https://personal.utdallas.edu/~liebowit/keys1.html), *Journal of Law and Economics*, 1990.
 
 ---

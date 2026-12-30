@@ -26,6 +26,8 @@ Entre l'existence d'un problème et l'existence d'une demande solvable, il y a q
 
 **La troisième condition mérite un développement**, parce qu'elle explique un grand nombre d'échecs contre-intuitifs. Un dispositif qui améliore le confort d'un locataire doit être payé par un propriétaire. Un équipement qui réduit les accidents du travail bénéficie au salarié et coûte à l'employeur. Un système qui économise de l'énergie pendant quinze ans est acheté par un promoteur qui revendra le bâtiment dans deux ans. Cette dissociation entre celui qui bénéficie et celui qui paie est un verrou aussi réel qu'une contrainte physique, et il ne se résout pas par la technique.
 
+**L'isolation d'un logement loué.** Une locataire paie 1 800 euros de chauffage par an. Des travaux à 12 000 euros réduiraient cette facture de 900 euros. L'opération serait remboursée en un peu plus de treize ans, ce qui est honorable pour un bâtiment. La locataire ne la financera pas, car elle partira peut-être l'an prochain. Le propriétaire ne la financera pas davantage, car les économies ne sont pas pour lui. L'isolant est excellent, le calcul est bon, et rien ne se passe. Pour débloquer la situation, il faut modifier la règle du jeu : autoriser un partage des économies, interdire la location des logements les plus mal isolés, ou verser une aide. Aucun progrès de l'isolant n'y parviendrait.
+
 **La question à poser, systématiquement :** *qui a le problème, qui a le budget, et est-ce la même personne ?*
 
 ## 23.2 Qui paie, combien, à la place de quoi
@@ -41,6 +43,8 @@ Un acheteur ne compare jamais votre technologie à rien. Il la compare à ce qu'
 
 Le dernier terme est celui qu'on oublie. Changer de solution coûte : apprentissage, réorganisation, migration de données, période de double exploitation, risque, perte temporaire de productivité. Ce coût est souvent supérieur au prix d'achat, et il est presque toujours absent des analyses concurrentielles.
 
+**Appliquons la formule à un logiciel.** Un cabinet de dix personnes paie 6 000 euros par an un outil de gestion correct. Un concurrent propose mieux pour 4 000 euros. L'économie paraît évidente. Mais il faut transférer les dossiers, soit 5 000 euros, former tout le monde pendant deux jours, soit 6 000 euros de temps, et accepter un mois de lenteur. Changer coûte donc plus de 11 000 euros pour en gagner 2 000 par an. Le cabinet reste où il est, et il a raison. Le concurrent s'étonne que « le marché ne comprenne pas ». Il ferait mieux de proposer le transfert gratuit des dossiers, qui s'attaque à la bonne ligne du calcul.
+
 **Conséquence pratique.** Une amélioration de 10 % ne fait rien bouger. Le seuil communément observé dans les décisions d'adoption professionnelle est un facteur, pas un pourcentage : il faut généralement être nettement meilleur, ou nettement moins cher, pour compenser le coût de bascule. Nous retrouverons ce mécanisme au chapitre 27 sous son nom : les coûts de changement.
 
 ## 23.3 L'alternative bouge pendant que vous construisez
@@ -48,6 +52,8 @@ Le dernier terme est celui qu'on oublie. Changer de solution coûte : apprentiss
 Voici l'erreur la plus coûteuse de ce chapitre, et elle est spécifique aux technologies à long cycle de développement.
 
 Vous évaluez la demande en comparant votre solution future à l'alternative **d'aujourd'hui**. Mais si votre développement prend dix ans, la comparaison qui compte est celle avec l'alternative **telle qu'elle sera dans dix ans**. Or l'alternative n'attend pas : elle bénéficie elle aussi de courbes d'apprentissage, d'améliorations incrémentales, et parfois d'un effet de réseau qui la rend meilleure sans qu'elle change.
+
+**L'image du train.** Pour monter dans un train en marche, on ne court pas vers l'endroit où il se trouve. On court vers l'endroit où il sera. Un projet qui met huit ans à aboutir et vise la qualité du concurrent actuel arrive sur un quai vide. Si l'alternative s'améliore de 7 % par an, elle est presque deux fois meilleure au bout de dix ans. Il faut donc viser nettement au-dessus de ce double, simplement pour être considéré.
 
 ### Cas — la téléphonie mobile par satellite de première génération
 
@@ -61,6 +67,8 @@ Vous évaluez la demande en comparant votre solution future à l'alternative **d
 
 **Ce que ce cas enseigne.** La demande n'a pas été mal estimée au moment de la conception : elle a été estimée contre la bonne alternative, mais à la mauvaise date. Le système est d'ailleurs toujours en service aujourd'hui, sur les segments où l'alternative terrestre n'existe toujours pas — maritime, aérien, zones isolées, usages gouvernementaux. **La technologie n'était pas mauvaise ; le marché visé n'était pas le sien.**
 
+**L'histoire a une suite, qui mérite d'être racontée.** Vingt-cinq ans plus tard, la liaison directe entre un satellite et un téléphone est revenue. La différence n'est pas dans l'idée. Elle est dans l'appareil : le client n'achète plus un combiné lourd et cher, il utilise le téléphone qu'il possède déjà, là où son opérateur ne passe pas. Le satellite a cessé de concurrencer le réseau terrestre et vient combler ses trous. La même capacité peut donc échouer comme remplaçante et réussir comme complément.
+
 **La question à poser, pour tout projet à cycle long :** *contre quoi cette technologie sera-t-elle comparée à sa date de disponibilité, et cette alternative sera-t-elle meilleure qu'aujourd'hui ?*
 
 ## 23.4 Les seuils d'adoption
@@ -73,6 +81,8 @@ Trois formes de seuils reviennent constamment.
 
 **Le seuil de performance suffisante.** Le moment où la solution devient « assez bonne » pour l'usage — au-delà duquel un supplément de performance n'est plus valorisé. Ce seuil est souvent atteint bien avant que les ingénieurs le pensent, et une fois franchi, la concurrence se déplace vers le prix, la fiabilité ou la commodité. C'est un mécanisme majeur : beaucoup d'entreprises continuent d'améliorer une dimension que le marché a cessé de payer.
 
+**L'appareil photo des téléphones.** Pendant longtemps, le grand public choisissait un appareil d'après son nombre de pixels. Puis un seuil a été franchi : la photo était assez belle pour être montrée à la famille. À partir de ce moment, l'appareil le plus performant n'a plus gagné. Celui qu'on avait dans la poche a gagné, parce qu'il permettait d'envoyer l'image aussitôt. Les fabricants qui continuaient d'améliorer la netteté progressaient sur une dimension que leurs clients ne payaient plus.
+
 **Le seuil de risque acceptable.** Le moment où l'acheteur cesse de considérer l'adoption comme risquée pour lui personnellement. Ce seuil est social autant qu'économique : il dépend de l'existence d'autres adoptants, de références, de garanties et parfois d'une assurance. Nous y revenons au chapitre 28.
 
 ## 23.5 Le cimetière discret
@@ -84,6 +94,8 @@ Quatre configurations récurrentes :
 **La solution en quête de problème.** Une capacité impressionnante développée sans qu'un utilisateur ait exprimé le besoin correspondant. Le récit qui l'accompagne est généralement une liste d'applications possibles, aucune n'étant portée par un acheteur identifié.
 
 **Le gain trop petit.** Une amélioration réelle mais inférieure au coût de bascule. Elle sera peut-être intégrée un jour, à l'occasion d'un renouvellement, ce qui peut prendre le temps de vie de l'équipement en place — voir le chapitre 30.
+
+**Un exemple domestique du gain trop petit.** Un robinet connecté permet de remplir exactement un litre, à la voix. C'est réel et parfois commode. Une carafe graduée fait la même chose. L'écart d'utilité entre les deux ne justifie ni le prix, ni l'installation, ni la mise à jour du logiciel d'un évier. L'objet n'est pas absurde ; il améliore un geste qui ne posait pas de problème.
 
 **Le bénéficiaire n'est pas le payeur.** Traité en 23.1. Se résout parfois par la réglementation, ce qui déplace le problème vers le chapitre 28.
 

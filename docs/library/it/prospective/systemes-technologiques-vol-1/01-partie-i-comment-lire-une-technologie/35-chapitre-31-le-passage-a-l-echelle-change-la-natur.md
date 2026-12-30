@@ -26,6 +26,8 @@ Multiplier le nombre d'unités ne multiplie pas simplement les grandeurs associ�
 
 Ce principe n'est pas une métaphore. Il signifie que la liste des conditions bloquantes n'est pas la même à chaque échelle : la condition qui bloque à mille exemplaires n'est presque jamais celle qui bloquait à dix.
 
+**Un dîner, une cantine, un festival.** Pour six amis, vous cuisinez en surveillant la casserole. Pour trois cents élèves, vous ne pouvez plus goûter chaque assiette : il faut des quantités écrites, des chambres froides et des horaires. Pour quarante mille festivaliers, la cuisine n'est même plus votre premier souci. Il faut de l'eau, des toilettes, des accès pour les camions, un plan en cas d'orage et une autorisation. La recette est la même du début à la fin. Le bon cuisinier du premier dîner n'est pas forcément la personne dont vous avez besoin au festival.
+
 ## 31.2 Ce qui devient rare
 
 À grande échelle, des ressources qu'on ne comptait pas deviennent contraignantes. Quatre familles, et il faut savoir les inventorier.
@@ -38,6 +40,8 @@ Ce principe n'est pas une métaphore. Il signifie que la liste des conditions bl
 
 **L'espace et les droits associés.** Foncier, spectre radioélectrique, capacité de raccordement, créneaux, orbites. Ces ressources ont une propriété commune : elles sont **attribuées** par une procédure, et non achetées sur un marché fluide. Leur rareté est donc autant institutionnelle que physique.
 
+**L'inventaire sur un exemple.** Un robot domestique contient deux kilogrammes d'aimants puissants. On en imagine cent millions par an. Cela demande 200 000 tonnes d'aimants chaque année. Or le monde en a produit environ 330 000 tonnes en 2025, pour tous les usages réunis, des éoliennes aux écouteurs.[^g31-aimants] Le projet réclame donc à lui seul 60 % de la production actuelle. Il peut quand même exister : il faudra des mines, des usines, des moteurs qui consomment moins d'aimants, et du temps. Une multiplication et une comparaison viennent de transformer une question de robotique en une question de métallurgie. ⚠️ *Le robot et sa masse d'aimants sont des hypothèses, choisies pour la méthode.*
+
 **Méthode d'inventaire.** Prenez la consommation unitaire de chaque ressource, multipliez par l'échelle visée, et comparez à la production ou à la disponibilité mondiale actuelle. Si le rapport dépasse quelques pourcents, vous avez trouvé une contrainte. C'est un calcul de chapitre 5, il prend cinq minutes, et il est rarement fait.
 
 ## 31.3 Ce qui devient impossible
@@ -45,6 +49,8 @@ Ce principe n'est pas une métaphore. Il signifie que la liste des conditions bl
 Certaines pratiques ne survivent pas au changement d'échelle, et leur disparition oblige à changer de méthode.
 
 **La vérification exhaustive.** On peut tester dix exemplaires intégralement. On ne peut pas en tester un million : on échantillonne, on contrôle statistiquement, on surveille en exploitation. C'est un changement de nature du contrôle qualité, pas un ajustement.
+
+**Échantillonner sans se tromper soi-même.** Sur un lot d'un million de pièces, on en contrôle trois cents, prises au hasard. Si aucune n'est défectueuse, on peut affirmer, avec une confiance de 95 %, que moins de 1 % du lot est mauvais. C'est utile. Remarquez toutefois ce que la phrase autorise : jusqu'à dix mille pièces défectueuses, réparties chez dix mille clients. Pour un gobelet en carton, la garantie est largement suffisante. Pour un airbag, elle est inacceptable, et l'on doit alors contrôler le procédé lui-même au lieu de trier les pièces à la fin.
 
 **L'intervention individuelle.** Corriger un problème sur dix objets se fait manuellement. Sur un million, il faut une procédure, une logistique, un financement — et le chapitre 24 a montré ce que coûte un rappel.
 
@@ -60,6 +66,8 @@ Des problèmes absents à petite échelle deviennent structurants.
 
 **La fin de vie.** À petite échelle, on ne s'en occupe pas. À grande échelle, le volume de déchets devient un problème réglementaire, économique et parfois un gisement de matières — mais avec le décalage temporel de la durée de vie du produit, soit une à deux décennies.
 
+Les trottinettes en libre-service ont fait vivre cette séquence en accéléré. Cinquante engins dans une ville amusent les passants. Cinq mille encombrent les trottoirs, gênent les personnes aveugles, remplissent les urgences le samedi soir et finissent parfois dans le fleuve. Aucun de ces effets n'était visible dans l'essai. Plusieurs villes ont ensuite limité leur nombre, imposé des emplacements ou mis fin au service. La machine n'avait pas de défaut nouveau ; le nombre en avait créé un.
+
 **Les externalités.** Ce qui était négligeable unitairement devient mesurable : consommation d'eau, occupation des sols, émissions, congestion, bruit. Une externalité devient un enjeu politique dès qu'elle devient mesurable localement, et c'est alors une condition ⑧.
 
 ## 31.5 Ce qui se retourne : les effets rebond
@@ -74,6 +82,8 @@ Le chapitre 7 a présenté le paradoxe de Jevons comme une heuristique. Voici so
 * **rebond total** — l'augmentation compense exactement le gain ;
 * **rebond supérieur** — la consommation totale augmente. C'est le cas Jevons proprement dit, et il est plus rare qu'on ne le dit.
 
+**Trois nombres pour les distinguer.** Une machine consomme deux fois moins qu'avant. Si l'on s'en sert 20 % de plus, la consommation totale baisse de 40 % : le gain est entamé et reste réel. Si l'on s'en sert deux fois plus, elle ne bouge pas : le gain est annulé. Si l'on s'en sert trois fois plus, elle augmente de moitié. On ne peut pas choisir entre ces trois récits par principe. On peut seulement mesurer l'usage avant et après.
+
 **La règle d'usage.** Le rebond n'est ni une fatalité ni une objection universelle. C'est une **question à poser** : *si le coût d'usage baisse d'un facteur N, de combien l'usage augmente-t-il ?* La réponse dépend de la saturation de la demande. Quand un besoin est proche de la saturation, le rebond est faible. Quand il ne l'est pas, il peut être considérable.
 
 **Application à un cas contemporain.** L'amélioration de l'efficacité énergétique du calcul est réelle et continue. La demande de calcul, elle, n'est manifestement pas saturée. C'est pourquoi les gains d'efficacité par opération n'ont pas fait baisser la consommation totale des infrastructures de calcul. Il n'y a là aucun paradoxe : il y a une demande non saturée rencontrant une baisse du coût unitaire. ⏱
@@ -87,6 +97,8 @@ Exercice systématique, applicable à toute technologie, en cinq questions.
 3. **Qu'est-ce qui cesse d'être possible ?** Vérification, intervention, connaissance directe.
 4. **Qu'est-ce qui apparaît ?** Logistique, maintenance, fin de vie, externalités.
 5. **Où l'usage augmente-t-il ?** Effet rebond, saturation ou non de la demande.
+
+**Le même exercice pour un service d'assistance fondé sur l'IA.** Une équipe de vingt personnes l'utilise avec bonheur : chacun relit les réponses avant de les envoyer. L'entreprise veut passer à vingt mille personnes. Multiplions. Si une réponse sur deux cents contient une erreur gênante et que chacun envoie vingt réponses par jour, on passe de deux erreurs quotidiennes, repérées par l'équipe, à deux mille, dont personne n'a la liste. La relecture attentive ne survivra pas à l'habitude. Il faudra un contrôle par échantillon, un canal pour signaler les erreurs, une personne chargée de les suivre et un moyen de couper le service. Le modèle n'a pas changé d'un iota. L'organisation qui l'entoure est devenue le véritable projet.
 
 Si les cinq réponses sont rassurantes, la technologie passe à l'échelle. En pratique, une ou deux ne le sont jamais, et ce sont elles qui détermineront la trajectoire réelle.
 
@@ -145,5 +157,7 @@ Si le dispositif devient dix fois moins cher, le déploiement s'arrête-t-il à 
 **Éléments attendus.** En (d), le point recherché est qu'un nouveau facteur dix ne fait pas apparaître les mêmes contraintes que le précédent — souvent, une contrainte devient dominante alors qu'elle était négligeable. En (e), les bonnes réponses sont généralement des contraintes physiques unitaires : rendement, densité énergétique, latence. Une copie qui n'en trouve aucune n'a pas distingué ce qui s'additionne de ce qui ne s'additionne pas.
 
 🎓 **À ce stade, vous savez…** dérouler un facteur d'échelle sur cinq dimensions ; inventorier les ressources qui deviennent rares et distinguer rareté physique et rareté attribuée ; identifier ce qui cesse d'être possible ; poser correctement la question du rebond en termes de saturation de la demande.
+
+[^g31-aimants]: Shanghai Metals Market, [le marché des aimants NdFeB en 2025](https://news.metal.com/newscontent/103696189-2025-ndfeb-market-cost-pressures-and-export-policy-shiftssmm-analysis), 2026. Les estimations publiées vont de 315 000 à 350 000 tonnes selon le périmètre.
 
 ---

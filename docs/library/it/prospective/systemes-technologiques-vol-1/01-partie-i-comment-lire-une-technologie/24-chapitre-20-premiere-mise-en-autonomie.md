@@ -61,6 +61,8 @@ Aucune des deux ne se déduit du chapitre 8. Elles ont été rencontrées en obs
 
 Les onze familles rencontrent un très petit nombre de contraintes fondamentales. Chacune leur donne un nom de métier, si bien qu'elles paraissent poser des problèmes différents. Elles ne le font pas.
 
+**Un exemple de vocabulaire qui sépare des voisins.** Le concepteur d'une puce parle de « densité de puissance ». L'exploitant du bâtiment qui l'héberge parle de « capacité de refroidissement ». Le directeur de l'usine d'à côté parle de « chaleur perdue ». Réunis autour d'une table, ils mettront un moment à découvrir qu'ils décrivent le même flux, celui qui sort de la puce, traverse la salle et pourrait sécher les produits du voisin. Le jour où ils le découvrent, une dépense de l'un devient une ressource de l'autre. Reconnaître un mur sous plusieurs noms sert à cela.
+
 #### Mur 1 — La dissipation thermique
 
 | Domaine | Nom du mur | Ce qu'il borne |
@@ -127,6 +129,8 @@ Les onze familles rencontrent un très petit nombre de contraintes fondamentales
 
 **L'origine commune :** un système qui cesse de fonctionner correctement mais continue de produire quelque chose de crédible est plus dangereux qu'un système qui s'arrête. **Ce mur est le seul des cinq qui ne soit pas physique. Il est de nature informationnelle** — et c'est celui qui traverse le plus de familles.
 
+**Pourquoi le cinquième mur mérite plus d'attention que les autres.** Imaginez deux thermomètres dans un congélateur de vaccins. Le premier tombe en panne et n'affiche plus rien : quelqu'un s'en aperçoit dans l'heure et le remplace. Le second affiche tranquillement quatre degrés alors que la température monte à douze. Personne ne bouge, et tout le stock est perdu. Le premier a pourtant échoué plus complètement que le second. On surveille donc un système en cherchant ce qui paraît normal à tort, et pas uniquement ce qui sonne. La parade est toujours du même ordre : une seconde mesure, indépendante de la première, qui permet au moins de constater un désaccord.
+
 🖼 **SCHÉMA — Les cinq murs et les onze familles.** Reprendre le schéma annoncé au chapitre 8, complété. Cinq colonnes — dissipation, déplacement, incertitude, rendement, défaillance silencieuse — et onze lignes. À chaque intersection significative, le nom de métier du mur dans ce domaine. Faire apparaître visuellement que les colonnes sont peu nombreuses et les noms nombreux. Ce schéma est le résumé graphique de la Partie II.
 
 ---
@@ -186,6 +190,8 @@ Vous pouvez poser les grandeurs pertinentes sans les connaître :
 
 **Cette dernière question est la plus intéressante**, et elle ne vient pas du dispositif : elle vient du chapitre 12. Le réseau doit équilibrer à chaque instant, et une pointe de demande simultanée est un problème distinct de la consommation annuelle.
 
+**Mettons des nombres, même approximatifs.** Une maison perd environ cinq kilowatts de chaleur lorsqu'il fait sept degrés dehors, et une dizaine lorsqu'il fait moins sept. Par temps doux, l'appareil restitue peut-être quatre unités de chaleur pour une unité d'électricité : il appelle 1,25 kilowatt. Par grand froid, il n'en restitue plus que deux et demie : il appelle 4 kilowatts. La chaleur demandée a doublé, l'électricité a plus que triplé. Multiplions maintenant par un million de foyers. On passe de 1,25 à 4 gigawatts, le même soir, pour tout le monde. Un appareil très économe sur l'année peut donc être exigeant pour le réseau pendant vingt soirées. Les deux phrases sont vraies et ne répondent pas à la même question.
+
 #### Étape 4 — Quelles autres familles interviennent ? (Partie II)
 
 * **Énergie** : conversion, chaîne, réseau, pointe de puissance.
@@ -240,6 +246,8 @@ Et c'est là que ce chapitre gagne son intérêt.
 
 **Qui garantit, qui certifie, qui assure ?** Performance annoncée contre performance réelle, garanties, qualification des installateurs, dispositifs de soutien public. **Chapitre 28.**
 
+**Une vérification sur les faits récents.** La carte avait expliqué l'appareil. Voyons ce que son marché a fait. Dans douze pays européens, les ventes ont augmenté d'environ 11 % au premier semestre 2026 par rapport à l'année précédente. L'année 2025 avait compté 2,88 millions d'appareils dans vingt et un pays, alors que l'objectif de la filière est de quatre millions par an en 2030.[^g20-pac] Entre deux semestres, la thermodynamique n'a pas changé. Le prix de l'électricité comparé à celui du gaz, les aides publiques et la disponibilité des installateurs ont changé. Rien, dans le chapitre 8, ne pouvait vous l'apprendre.
+
 **Ce que cette liste démontre.** Sur sept questions déterminantes pour savoir si cette technologie se diffusera, **la carte n'en résout aucune**. Elle a permis de comprendre l'objet ; elle ne permet pas de comprendre sa trajectoire.
 
 > **Comprendre une technologie et comprendre sa diffusion sont deux compétences distinctes.**
@@ -258,6 +266,8 @@ Onze familles ne couvrent pas le monde technologique. Manquent, entre autres : l
 **La carte est un moyen.** Son objet n'était pas l'exhaustivité mais de vous fournir assez de matière pour exercer les instruments de la Partie I et pour faire apparaître les cinq murs. Un douzième chapitre n'aurait pas ajouté de mur.
 
 **Les murs, eux, sont peu nombreux.** L'exercice de la section 20.3 l'a montré : un domaine absent de la carte s'analyse avec ce que la carte a établi. C'est exactement ce qu'on attend d'une méthode transférable.
+
+Prenons le traitement de l'eau, qui ne figure pas sur la carte. Une membrane laisse passer l'eau et retient le sel : il faut pousser, donc fournir de l'énergie, et l'on retrouve le mur du déplacement. La membrane s'encrasse peu à peu sans tomber en panne, et l'on retrouve la défaillance silencieuse. Une usine produit une eau conforme une grande partie du temps, puis moins quand la mer est trouble, et l'on retrouve le rendement. Trois murs sur cinq se présentent en un paragraphe, sans avoir ouvert un seul ouvrage spécialisé. Le chapitre 40 reprendra ce sujet avec toute la méthode.
 
 **Une carte exhaustive serait invalidée par sa propre taille.** Elle deviendrait un catalogue, personne ne la retiendrait, et le lecteur croirait devoir tout connaître avant d'analyser quoi que ce soit — ce qui est faux, et l'exercice de ce chapitre en est la démonstration.
 
@@ -284,9 +294,7 @@ L'exercice de la section 20.4 a listé sept questions déterminantes auxquelles 
 
 La Partie III les traite comme des mécanismes. C'est là que ce volume produit ce qu'il a de plus spécifique — et c'est là que se trouvent cinq des dix principes directeurs.
 
----
-
----
+[^g20-pac]: pv magazine, [les ventes européennes de pompes à chaleur au premier semestre 2026](https://www.pv-magazine.com/2026/09/28/european-residential-heat-pump-sales-up-11-in-h1/), septembre 2026.
 
 ---
 

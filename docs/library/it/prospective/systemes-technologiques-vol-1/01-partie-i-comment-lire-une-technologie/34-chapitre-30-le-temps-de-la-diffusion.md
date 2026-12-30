@@ -19,6 +19,8 @@ Une adoption suit fréquemment trois phases : lente, puis rapide, puis saturante
 
 **Extrapoler la phase rapide.** Prolonger linéairement une croissance rapide conduit à des projections absurdes en quelques années. La croissance ralentit toujours ; la question est quand.
 
+Un exemple suffit pour s'en convaincre. Un service compte mille clients, puis deux mille un an plus tard, puis quatre mille. Si l'on prolonge ce doublement, il aura dépassé la population mondiale en vingt-trois ans. Personne ne ferait cette prévision, et pourtant beaucoup de graphiques la font discrètement, en s'arrêtant à la sixième année, juste avant que l'absurdité devienne visible.
+
 **Confondre la part des ventes et la part du parc.** C'est l'erreur la plus coûteuse, et elle a sa section propre ci-dessous.
 
 **Oublier que la courbe décrit un résultat.** Elle ne dit pas quelle condition a été franchie. Deux technologies avec la même courbe peuvent avoir été bloquées par des conditions entièrement différentes.
@@ -34,6 +36,10 @@ Une technologie ne remplace pas instantanément celle qui est en place, même si
 En 2025, les véhicules électriques à batterie représentaient près de **17 % des immatriculations neuves** dans l'Union européenne — le troisième choix des acheteurs de voitures neuves. La même année, ils représentaient **2,3 % du parc en circulation**.
 
 Un facteur sept entre le flux et le stock. La raison est arithmétique : l'âge moyen d'une voiture particulière dans l'Union européenne est d'environ **12,7 ans**, en hausse continue depuis une décennie — il était de 10,9 ans en 2013. Les véhicules utilitaires légers sont à environ 12,9 ans, les poids lourds à plus de 14 ans. ⏱
+
+**L'année 2026 accélère le flux, et le stock suit à son rythme.** De janvier à novembre 2026, les voitures électriques à batterie ont représenté 24,2 % des immatriculations de l'Union, contre 16,9 % un an plus tôt. En novembre, elles approchaient un tiers du marché. Cela fait 2,5 millions de voitures en onze mois, un record.[^g30-acea] Rapportons-les maintenant à un parc d'environ 250 millions de voitures : elles y ajoutent un point. La part du parc est donc passée d'un peu plus de 2 % à un peu plus de 3 %, à peu près. Les ventes ont bondi de moitié et, dans la rue, la différence se remarque à peine. Les deux titres possibles, « l'électrique explose » et « l'électrique reste marginal », décrivent la même année.
+
+**La baignoire, encore.** Le parc est l'eau contenue dans une grande baignoire, les ventes sont le robinet et les mises à la casse sont l'évacuation. Vous pouvez faire couler de l'eau bleue dès maintenant, à plein débit. L'eau restera presque transparente pendant longtemps, et vous n'aurez commis aucune erreur de robinet. Pour que toute l'eau soit bleue, il faut que l'ancienne soit partie.
 
 **Ce qu'il faut en déduire, et c'est généralisable.** Si le renouvellement annuel du parc représente de l'ordre de 6 à 8 % — ce qu'implique une durée de vie moyenne de l'ordre de treize ans —, alors **même une part de marché de 100 % sur le neuf mettrait plus d'une décennie à transformer le parc**. La transformation d'un stock est bornée par le taux de renouvellement, quelle que soit la performance sur le flux.
 
@@ -51,6 +57,8 @@ Au-delà du parc d'objets, trois autres formes d'inertie s'additionnent.
 
 **L'inertie organisationnelle.** Les processus, les métiers et les répartitions de responsabilité se sont construits autour de la technologie en place. Les modifier est un projet en soi, souvent plus long que le changement technique.
 
+**Un changement de téléphonie dans une administration.** Le nouvel outil est prêt en janvier. Le contrat en cours finit dans vingt-deux mois. Les secrétariats ont appris, en dix ans, une douzaine de manipulations qui leur évitent des catastrophes, et le standard repose sur elles. L'organigramme répartit les appels selon des services que le nouvel outil ne connaît pas. La technique était prête la première semaine ; l'usage le sera la troisième année. Personne n'a traîné. Les trois inerties se sont simplement additionnées.
+
 **Conséquence.** Le délai de diffusion observé est presque toujours supérieur au délai technique, et l'écart s'explique par ces trois inerties. Une analyse qui ne raisonne que sur la disponibilité de la technologie se trompe systématiquement, et toujours dans le même sens.
 
 ## 30.4 Pourquoi les prévisions sont trop optimistes à court terme
@@ -65,6 +73,8 @@ Quatre mécanismes convergents, tous rencontrés dans les chapitres précédents
 
 **Les incitations poussent à l'annonce courte.** Le chapitre 6 : annoncer loin coûte immédiatement, le glissement coûte plus tard.
 
+**Une manière simple de se protéger.** Pour chaque étape du projet, demandez une durée à celui qui la réalisera, puis demandez-lui combien de temps a pris la dernière étape semblable. Les deux réponses diffèrent presque toujours, et la seconde est meilleure. Additionnez ensuite les secondes. Vous obtiendrez un calendrier désagréable, souvent deux fois plus long que le premier, et bien plus proche de la réalité.
+
 ## 30.5 Pourquoi elles sont trop pessimistes à long terme
 
 Symétriquement, et pour trois raisons distinctes.
@@ -72,6 +82,8 @@ Symétriquement, et pour trois raisons distinctes.
 **On sous-estime la baisse des coûts.** Le chapitre 22 : un taux d'apprentissage sous-estimé de quelques points produit, sur vingt ans, un écart d'un ordre de grandeur. C'est le cas des projections photovoltaïques du chapitre 1.
 
 **On n'anticipe pas les usages non prévus.** Une technologie diffusée sert à des choses que ses concepteurs n'avaient pas envisagées. Ces usages sont, par construction, absents des projections.
+
+Le positionnement par satellite en donne une belle illustration. Il a été conçu pour des militaires et des navigateurs. Il sert aujourd'hui à commander un repas, à retrouver un chat, à semer du blé en lignes droites et à dater des transactions financières. Aucun de ces usages ne figurait dans une étude de marché. On ne peut pas les prédire ; on peut au moins se souvenir, au moment de chiffrer une technologie générale, que la liste des usages est incomplète.
 
 **On raisonne à système constant.** Les compléments manquants finissent par exister ; les compétences se forment ; les cadres s'écrivent. Les projections figent l'environnement.
 
@@ -86,6 +98,8 @@ Trois issues, dont deux sont oubliées.
 **La coexistence durable** est le cas le plus fréquent. Deux technologies se partagent des segments selon leurs avantages respectifs, parfois pendant des décennies. Une prévision de substitution totale est presque toujours une erreur de cadrage : la bonne question est *quels segments*, pas *quand tout basculera*.
 
 **Le déclassement sans disparition.** La technologie ancienne perd sa position dominante et survit dans des niches — souvent celles où ses caractéristiques restent supérieures.
+
+**La radio n'est pas morte.** On l'a condamnée à l'arrivée de la télévision, puis à celle du web. Elle a perdu le salon et gardé la voiture, la cuisine et l'atelier, c'est-à-dire tous les endroits où les mains et les yeux sont occupés. Sa caractéristique la plus modeste, n'avoir besoin que des oreilles, est devenue sa meilleure protection. Quand vous cherchez le segment qui résistera, demandez dans quelle situation le défaut supposé d'une technologie devient une qualité.
 
 **Règle d'analyse.** Face à une annonce de remplacement, demandez : *sur quels segments précisément, et quels segments resteront à l'ancienne technologie et pourquoi ?* Si personne ne peut nommer un segment de résistance, l'analyse est probablement trop grossière.
 
@@ -114,6 +128,8 @@ Le chapitre a établi que le renouvellement du parc borne toute transformation. 
 
 **Part du parc atteinte après N années.** Multiplier le taux de renouvellement annuel par le nombre d'années, en le pondérant par la part de marché sur le flux. Une part de marché de 50 % sur un parc à 7 % de renouvellement transforme environ 3,5 % du parc par an — soit vingt-huit ans pour la totalité.
 
+**Un calcul complet sur les chaudières.** Un pays compte dix millions de chaudières qui durent vingt ans. Il s'en remplace donc 500 000 par an. Si une pompe à chaleur est choisie une fois sur cinq, 100 000 logements basculent chaque année, soit 1 % du parc. En dix ans, on atteint 10 %. Portons ce choix à une fois sur deux : 25 % en dix ans. Interdisons toute chaudière neuve dès demain : 50 % en dix ans, et pas davantage. Un gouvernement qui annonce 70 % à cette échéance annonce donc, sans toujours le dire, que des chaudières en état de marche seront retirées. Le budget doit contenir cette ligne.
+
 **Trois conséquences que ce tableau rend évidentes.**
 
 **Les transformations les plus lentes portent sur les objets les plus lourds.** Bâtiments, réseaux, centrales : ce sont précisément les infrastructures dont dépend tout le reste. **Une technologie dont la diffusion suppose de modifier un bâtiment ou un réseau hérite de leur temporalité, pas de la sienne.**
@@ -125,5 +141,7 @@ Le chapitre a établi que le renouvellement du parc borne toute transformation. 
 ---
 
 🎓 **À ce stade, vous savez…** distinguer part du flux et part du stock, et calculer le décalage à partir de la durée de vie ; mobiliser des ordres de grandeur de durée de vie pour borner une transformation ; identifier les trois inerties non techniques ; expliquer par des mécanismes précis les erreurs symétriques de court et de long terme ; refuser un scénario de substitution totale sans analyse par segments.
+
+[^g30-acea]: electrive, d'après l'ACEA, [plus de 300 000 voitures électriques immatriculées en un mois](https://www.electrive.com/2026/12/22/record-300000-new-electric-cars-registered-last-month), décembre 2026. Le calcul sur le parc est le nôtre.
 
 ---
