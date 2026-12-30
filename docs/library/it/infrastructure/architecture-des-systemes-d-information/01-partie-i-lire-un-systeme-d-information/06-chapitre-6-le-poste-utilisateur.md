@@ -9,179 +9,133 @@ up:
   - index.md
 ---
 
-> Placé ici, en Partie I, parce que c'est là que commence la majorité des flux et la majorité des incidents — et qu'il ne figure sur presque aucun schéma.
+Ce chapitre est placé dans la première partie parce que c'est du poste que partent la plupart des flux et beaucoup d'incidents, alors qu'il ne figure presque jamais sur un schéma.
 
 ## 6.1 Le grand absent
 
-**Le réflexe de tout débutant** : *Internet → pare-feu → serveur*.
+Le premier réflexe d'un débutant est de lire une architecture de gauche à droite : Internet, puis le pare-feu, puis le serveur. Dans une organisation ordinaire, pourtant, la plupart des connexions partent d'un poste, pas d'Internet. Et nombre de compromissions commencent là.
 
-**La réalité, en volume** : dans une organisation ordinaire, la majorité écrasante des connexions part d'un poste **interne**, pas d'Internet. Et la majorité des compromissions y commence.
+Pourquoi n'est-il pas dessiné ? D'abord parce qu'il y en a des centaines, et que les représenter rendrait le schéma illisible. Ensuite parce qu'on les croit uniformes, ce qu'ils ne sont pas. Souvent, ils relèvent d'une autre équipe. Enfin, on considère qu'ils ne « produisent » rien. C'est une erreur : ils consomment tout et accèdent à tout.
 
-**Pourquoi il n'est jamais dessiné** :
-
-| Raison | Effet |
-|---|---|
-| Il y en a des centaines | Les dessiner rendrait le schéma illisible |
-| Ils sont considérés comme uniformes | **Ils ne le sont pas** — §6.3 |
-| Ils appartiennent à un autre périmètre | Souvent gérés par une autre équipe |
-| **Ils ne « produisent » rien** | Erreur : ils consomment tout, et ils accèdent à tout |
-
-⚠️ **La conséquence de lecture** : sur un schéma sans poste, vous ne voyez ni le point de départ de la plupart des flux, ni la surface d'attaque principale. **C'est l'omission la plus lourde des schémas d'architecture.**
+Sur un schéma sans poste, vous ne voyez donc ni le point de départ de la plupart des flux, ni une part essentielle de la surface d'attaque. C'est l'une des omissions les plus lourdes des schémas d'architecture.
 
 ## 6.2 Ce qu'un poste contient et ce qu'il ouvre
 
-🖼 **SCHÉMA 6.1 — Ce qu'un poste atteint**
-
+```mermaid
+flowchart TB
+  P["POSTE"]
+  P --> I((Internet))
+  P --> SL[Services en ligne]
+  P --> SI["Serveurs internes<br/>fichiers, applications,<br/>messagerie, bases"]
+  P -.dépendance.-> AN[Annuaire]
+  P --- SA[Stockage amovible]
 ```
-                        [ services en ligne ]
-                                  ▲
-   [ Internet ] ◄───────────  [ POSTE ]  ───────────► [ serveurs internes ]
-                                  │  │                  fichiers · applicatifs
-                    stockage      │  └──► [ annuaire ]   messagerie · bases
-                    amovible ◄────┘        (dépendance)
-```
 
 
-| Ce qu'il contient | Ce que ça implique |
-|---|---|
-| Des identifiants en mémoire | Une compromission donne accès à ce que l'utilisateur atteint |
-| Des documents locaux | Souvent une copie de données sensibles |
-| **Des sessions ouvertes** | Vers des services en ligne, **sans nouvelle authentification** |
-| Des accès enregistrés | Mots de passe du navigateur, clés, jetons — §33 |
-| Des logiciels non maîtrisés | Extensions, outils installés par l'utilisateur |
+Un poste contient des identifiants en mémoire : le compromettre donne accès à ce que son utilisateur peut atteindre. Il contient des documents locaux, donc souvent des copies de données sensibles. Il garde des accès enregistrés, comme des mots de passe de navigateur, des clés et des jetons, dont le [chapitre 33](../05-partie-v-les-flux/05-chapitre-33-suivre-un-secret.md) parlera. Il héberge des logiciels que l'on ne maîtrise pas toujours, à commencer par les extensions de navigateur et, de plus en plus, des assistants d'intelligence artificielle capables d'agir au nom de l'utilisateur.
 
-**Ce qu'il ouvre** : tout ce que son utilisateur a le droit d'atteindre — et **le poste ne fait aucune distinction entre un accès légitime et un accès détourné**.
+Il contient surtout des sessions déjà ouvertes vers des services en ligne, et c'est ce que l'on sous-estime le plus. Un second facteur d'authentification protège la connexion ; il ne protège pas une session en cours. Un poste compromis peut donc hériter des sessions actives sans avoir à s'authentifier. C'est le modèle économique des logiciels voleurs d'informations, décrits dans [Cartographie des écosystèmes cybercriminels](../../../../cyber/cti/cartographie-des-ecosystemes-cybercriminels/index.md).
 
-⚠️ **La ligne des sessions ouvertes est celle qu'on sous-estime le plus.** Un second facteur d'authentification protège la connexion ; il ne protège pas une session déjà ouverte. **Un poste compromis hérite de toutes les sessions actives**, sans avoir à s'authentifier nulle part.
+Ce que le poste ouvre, c'est tout ce que son utilisateur a le droit d'atteindre. Et le poste ne fait, par lui-même, aucune distinction entre un accès légitime et un accès détourné.
 
 ## 6.3 Les quatre types de postes
 
-| Type | Où il est | Ce qui change |
-|---|---|---|
-| **Fixe interne** | Sur le réseau de l'organisation | Le cas de référence |
-| **Nomade** | Partout | Il n'est plus derrière le pare-feu. **Il l'est parfois par un tunnel, parfois pas** |
-| **Virtualisé** | Le poste est ailleurs, l'écran est ici | Les données ne quittent pas le centre. **Une dépendance forte au réseau** |
-| **Non maîtrisé** | Poste personnel, poste de prestataire | **Le cas le plus mal traité** — §38.4 |
+Le poste **fixe interne**, raccordé au réseau de l'organisation, est le cas de référence. Le poste **nomade** est partout ; il n'est plus derrière le pare-feu, sauf quand un tunnel l'y ramène. Le poste **virtualisé** s'exécute dans le centre de données, et l'utilisateur n'en voit que l'écran : les données ne sortent pas, mais tout dépend du réseau. Le poste **non maîtrisé**, personnel ou appartenant à un prestataire, est souvent le cas le plus mal traité, et le [§38.4](../06-partie-vi-lire-une-architecture/03-chapitre-38-les-tiers-sur-un-schema.md#384-le-cas-du-prestataire-dinfogerance) y reviendra.
 
-**Le poste nomade est celui qui casse le raisonnement en zones du chapitre 5.** Un poste hors des murs n'est plus dans la zone interne — mais il y accède.
+Le poste nomade bouscule le raisonnement en zones du [chapitre 5](05-chapitre-5-les-grandes-zones.md). Il n'est plus dans la zone interne, et pourtant il y accède. Deux configurations existent.
 
-🖼 **SCHÉMA 6.2 — Les deux chemins d'un poste nomade**
-
-```
-  A — TUNNEL COMPLET
-      poste ══tunnel══► réseau interne ──► serveurs
-                                       └─► Internet
-      → tout le trafic remonte · les contrôles internes s'appliquent
-      → le lien du siège porte tout le trafic Internet des nomades
-
-  B — TUNNEL PARTIEL
-      poste ══tunnel══► réseau interne ──► serveurs internes
-      poste ──────────────────────────────► Internet (direct)
-      → moins de charge sur le lien
-      → ⚠️ le trafic Internet du poste n'est plus filtré ni journalisé
-      → le poste est simultanément dans DEUX réseaux
+```mermaid
+flowchart TB
+  subgraph A["A. Tunnel complet"]
+    PA[Poste] == tunnel ==> RA[Réseau interne]
+    RA --> SA[Serveurs internes]
+    RA --> IA((Internet))
+  end
+  subgraph B["B. Tunnel partiel"]
+    PB[Poste] == tunnel ==> RB[Réseau interne] --> SB[Serveurs internes]
+    PB --> IB((Internet))
+  end
 ```
 
 
-⚠️ **Le mode B crée une situation que le chapitre 5 interdirait sur un serveur** : le poste est simultanément connecté au réseau interne et à Internet, **sans qu'aucun équipement ne s'interpose**. C'est un composant à cheval — §5.4 — et il y en a des centaines.
+Avec un tunnel **complet**, tout le trafic remonte vers le réseau interne et les contrôles de l'organisation s'appliquent, au prix d'un lien central qui porte tout le trafic Internet des nomades. Avec un tunnel **partiel**, seul le trafic interne passe par le tunnel. Le lien est soulagé, mais le trafic Internet du poste échappe au filtrage et aux journaux centraux, sauf si un autre dispositif prend le relais sur le poste ou dans le cloud.
 
-**La question à poser devant tout schéma** : *les postes nomades passent-ils par le même chemin que les postes internes ?*
+Ce second mode crée une situation que l'on interdirait sur un serveur : le poste est relié en même temps au réseau interne et à Internet, sans équipement entre les deux. C'est un composant à cheval, et il y en a des centaines. L'ANSSI recommande d'ailleurs, pour le nomadisme, de faire passer l'ensemble des flux par le système d'information de l'organisation[^c6-nomade]. D'autres organisations choisissent un troisième modèle, où l'accès se fait application par application, après vérification de l'identité et de l'état du poste ; c'est l'approche dite *Zero Trust*, présentée dans [Zero Trust](../../../../cyber/notions/zero-trust.md).
 
-🏭 **TROIS TAILLES — les postes**
+Devant un schéma, demandez donc toujours : *les postes nomades passent-ils par le même chemin que les postes internes ?*
+
+### Trois tailles — les postes
 
 | | Atelier Martin | HELIOMED | Novaris |
 |---|---|---|---|
-| Nombre | 35 | 620 | ≈ 11 000 |
-| Nomades | 3 | 180 | ≈ 4 000 |
-| Postes non maîtrisés | **Oui** — le gérant utilise son portable personnel | Prestataires, encadré | Encadré, avec accès dédié |
-| Poste virtualisé | Non | Pour les prestataires uniquement | Pour plusieurs métiers |
+| Nombre | 35 | 620 | Environ 11 000 |
+| Nomades | 3 | 180 | Environ 4 000 |
+| Postes non maîtrisés | Oui, le portable personnel du gérant | Prestataires, encadrés en principe | Encadrés, avec un accès dédié |
+| Postes virtualisés | Non | Pour certains prestataires | Pour plusieurs métiers |
 
-⚠️ **Principe de la contrainte** : Atelier Martin n'a pas de poste virtualisé *parce qu'elle est petite* — elle n'en a pas **parce qu'aucune contrainte ne le justifie** : pas de prestataire distant, pas de données à confiner, pas de parc hétérogène à uniformiser. Une entreprise de 35 personnes avec des sous-traitants dans trois pays en aurait un.
+Atelier Martin n'a pas de poste virtualisé, mais pas *parce qu'elle est petite*. Elle n'en a pas parce qu'aucune contrainte ne le justifie : pas de prestataire distant, pas de données à confiner, pas de parc hétérogène à uniformiser. Une entreprise de 35 personnes avec des sous-traitants dans trois pays en aurait peut-être un.
 
 ## 6.4 Le poste dans les flux
 
-Reprenons les trois familles du principe des trois flux, du point de vue du poste.
+Reprenons les trois familles de flux du point de vue du poste. Ses *flux métier* sont les requêtes web, l'ouverture de fichiers, la messagerie et l'impression. Ses *flux de dépendance* commencent dès le démarrage : obtention d'une adresse, résolution de noms, ouverture de session auprès de l'annuaire, validation de certificats. Ses *flux d'exploitation* comprennent la remontée d'inventaire, la télémétrie de sécurité, la distribution de logiciels et, parfois, la sauvegarde.
 
-| Famille | Ce qui part du poste |
-|---|---|
-| **Métier** | Requêtes web, ouverture de fichiers, messagerie, impression |
-| **Dépendance** | Résolution de noms · authentification à l'ouverture de session · validation de certificats · **obtention d'une adresse au démarrage** |
-| **Exploitation** | Remontée d'inventaire · télémétrie de sécurité · télédistribution de logiciels · sauvegarde éventuelle |
+Le moment le plus méconnu est l'ouverture de session. Un poste interne interroge l'annuaire, applique des politiques, monte des lecteurs réseau, synchronise son horloge. Si l'un de ces éléments manque, l'utilisateur voit un poste « lent » ou « bloqué », et le diagnostic est difficile parce qu'aucun de ces flux n'est sur le schéma.
 
-**Le flux de dépendance le plus méconnu** : à l'ouverture de session, un poste interne interroge l'annuaire, applique des politiques, monte des lecteurs réseau, synchronise son horloge. **Si l'un de ces éléments manque, l'utilisateur constate un poste « lent » ou « bloqué »** — et le diagnostic est difficile parce qu'aucun de ces flux n'est sur le schéma.
+### Scénario — l'ouverture de session prend cinq minutes
 
-🔥 **SCÉNARIO — l'ouverture de session prend cinq minutes**
+Sur un seul site, les sessions s'ouvrent très lentement. La première idée est que les postes sont vieux. En réalité, l'un des flux d'ouverture attend l'expiration d'un délai : un lecteur réseau injoignable, un contrôleur d'annuaire trop lointain, une politique qui fait référence à un serveur disparu. Le schéma aurait dû montrer ce que fait un poste au démarrage, ce qu'il ne fait presque jamais.
 
-| Question | Réponse |
-|---|---|
-| Symptôme | Les sessions s'ouvrent, très lentement. Uniquement sur un site |
-| Hypothèse naïve | « Les postes sont vieux » |
-| Dépendance réelle | **Un des flux d'ouverture attend l'expiration d'un délai** : un lecteur réseau injoignable, un contrôleur d'annuaire distant, une politique qui référence un serveur disparu |
-| Ce que le schéma aurait dû montrer | Ce que fait un poste au démarrage — **jamais représenté** |
-| Comment le reconnaître | **Une lenteur constante, à la seconde près, est un délai d'attente, pas une charge** |
-
-⚠️ **Un indice de diagnostic utile, et rien de plus** : une lenteur **qui varie** oriente vers une question de charge · une lenteur **constante et reproductible, à la seconde près**, oriente vers un délai d'attente sur quelque chose d'injoignable.
-
-📌 **Ce n'est pas une loi.** Une lenteur constante peut aussi venir d'un traitement systématiquement coûteux, d'une résolution de noms lente mais réussie, ou d'un chiffrement mal négocié. **C'est une piste à explorer en premier, pas une conclusion.**
+Un indice aide à s'orienter. Une lenteur qui *varie* évoque une question de charge. Une lenteur *constante*, reproductible à la seconde près, évoque un délai d'attente sur quelque chose d'injoignable. C'est une piste à explorer en premier, pas une conclusion : une lenteur constante peut aussi venir d'un traitement systématiquement coûteux, d'une résolution de noms lente mais réussie ou d'un chiffrement mal négocié.
 
 ## 6.5 🔬 Mini-lab 3 — Où commence le flux ?
 
-**Objectif** — Reconstituer le point de départ réel des flux d'une organisation.
-**Durée** 20 min · **Difficulté** 🟢 débutant · **Prérequis** §6.1 à §6.4
+L'objectif est de reconstituer le point de départ réel d'un incident. Comptez vingt minutes.
 
-**La situation** : une organisation de 400 personnes. Un incident est survenu — un rançongiciel a chiffré un serveur de fichiers. Le schéma d'architecture montre : Internet → pare-feu → zone démilitarisée → serveurs internes → serveur de fichiers.
+Une organisation de 400 personnes a subi une attaque : un rançongiciel a chiffré un serveur de fichiers. Le schéma d'architecture montre Internet, puis le pare-feu, la zone démilitarisée, les serveurs internes et le serveur de fichiers.
 
-❓ **Questions**
-
-1. En regardant ce schéma, par où l'attaquant est-il entré ?
+1. À en croire ce schéma, par où l'attaquant est-il entré ?
 2. Qu'est-ce que le schéma ne permet pas d'envisager ?
-3. Quelle est l'hypothèse la plus probable, statistiquement ?
-
----
+3. Quelles hypothèses testeriez-vous en premier ?
 
 **Corrigé**
 
-**1.** Le schéma suggère une entrée par Internet, via la zone démilitarisée. C'est la seule voie qu'il représente.
+Le schéma suggère une entrée par Internet, à travers la zone démilitarisée. C'est la seule voie qu'il représente.
 
-**2.** Il ne permet pas d'envisager **le poste utilisateur**, qui n'y figure pas. Ni le poste nomade, ni le prestataire, ni le stockage amovible, ni la messagerie ouverte sur un poste.
+Il ne permet pas d'envisager le poste utilisateur, qui n'y figure pas, ni le poste nomade, ni le prestataire, ni un support amovible, ni un message piégé. Il ne montre pas davantage la passerelle d'accès distant.
 
-**3.** L'hypothèse la plus probable est **le poste** : pièce jointe ouverte, identifiants dérobés, session détournée. Le serveur de fichiers a été atteint **avec des droits légitimes**, depuis l'intérieur.
+Deux familles d'hypothèses méritent d'être testées en premier. La première est le poste ou l'identité de l'utilisateur : pièce jointe ouverte, identifiants dérobés, session détournée. La seconde est l'équipement de bordure, passerelle d'accès distant ou pare-feu, dont les vulnérabilités sont très exploitées depuis quelques années. Dans les deux cas, le serveur de fichiers a probablement été atteint avec des droits valides, depuis l'intérieur.
 
-**La leçon** : *un schéma qui ne montre pas les postes oriente le diagnostic vers la mauvaise hypothèse.* Ce n'est pas un défaut du dessin — c'est un défaut de lecture, si le lecteur oublie ce qui n'est pas dessiné.
+La leçon est la suivante : un schéma qui ne montre pas les postes oriente le diagnostic vers la mauvaise hypothèse. Ce n'est pas un défaut du dessin ; c'est un défaut de lecture, si le lecteur oublie ce qui n'est pas dessiné.
 
 ## 6.6 🔴 FIL ROUGE — décembre 2025 : 620 postes invisibles
 
-Amélie demande à Malik où sont les postes sur le schéma 1.1.
+Amélie demande à Malik où sont les postes sur le schéma 1.1. « Ils ne sont pas dessinés. Il y en a 620, ça n'aurait pas de sens. » Elle pose alors trois questions.
 
-> *« Ils ne sont pas dessinés. Il y en a 620, ça n'aurait pas de sens. »*
+Combien de postes nomades ? Cent quatre-vingts, près d'un tiers du parc. Comment reviennent-ils sur le réseau interne ? Par un tunnel, vers une passerelle d'accès distant qui n'est pas dessinée non plus. Y a-t-il des postes non maîtrisés ? Oui : ceux des prestataires de l'infogérant, qui administrent des serveurs.
 
-**Elle pose alors trois questions**, et les réponses la surprennent :
+La troisième réponse est celle qui compte. Des postes qu'HELIOMED ne maîtrise pas disposent d'un accès d'administration à ses serveurs. Ils ne figurent sur aucun schéma ni dans aucun inventaire, et personne n'en connaît le nombre. La deuxième soulève une question qu'Amélie ne sait pas encore formuler : le tunnel est-il complet ou partiel ? En décembre 2025, personne chez HELIOMED ne connaît la réponse.
 
-| Question | Réponse |
-|---|---|
-| Combien de postes nomades ? | **180** — un tiers du parc |
-| Comment reviennent-ils sur le réseau interne ? | Par un tunnel, vers la passerelle d'accès distant — **qui n'est pas sur le schéma non plus** |
-| Y a-t-il des postes non maîtrisés ? | **Oui** — ceux des prestataires de l'infogérant, qui administrent les serveurs |
+Elle note : *le schéma montre ce qui est à nous. Il ne montre ni ce qui vient de l'extérieur, ni ce qui appartient à d'autres, alors que c'est par là que passent les accès les plus puissants.*
 
-**La troisième réponse est celle qui compte.** Des postes qu'HELIOMED ne maîtrise pas ont un accès d'administration à ses serveurs. Ils ne figurent sur aucun schéma, dans aucun inventaire, et personne n'en connaît le nombre.
-
-⚠️ **Et le tunnel de la deuxième réponse pose une question qu'Amélie ne sait pas encore formuler** : complet ou partiel ? — §6.3. Personne, chez HELIOMED, ne connaît la réponse en décembre 2025.
-
-**Ce qu'Amélie note** :
-
-> *Le schéma montre ce qui est à nous. Il ne montre ni ce qui vient de l'extérieur, ni ce qui appartient à d'autres — alors que c'est par là que passent les accès les plus puissants.*
-
-**Ce que cet épisode annonce** : la question des postes de prestataires reviendra en septembre 2029 dans le volume Renseignement, quand un prestataire compromis fera l'objet d'une évaluation — et en mai 2030, quand un compte de prestataire de 2028, toujours actif, sera découvert dans une fuite.
-
-→ La suite en 🔴 §7.5, avec la question qu'Amélie finit par poser à Claire.
-
-🗣 **VOCABULAIRE DE RÉUNION**
+### Vocabulaire de réunion
 
 | Ce que vous entendrez | Ce que la personne veut dire | À vérifier |
 |---|---|---|
-| « L'utilisateur a cliqué » | Un poste est peut-être compromis | **Ce qui compte n'est pas le clic, c'est ce que ce poste atteint** |
-| « Ils sont en télétravail » | Postes nomades | **Tunnel complet ou partiel ?** — §6.3 |
-| « C'est un poste perso » | Poste non maîtrisé | **Qu'atteint-il ? Avec quels droits ?** |
-| « Le poste rame » | Lenteur | **Constante ou variable ?** La réponse oriente la recherche — elle ne la conclut pas |
+| « L'utilisateur a cliqué » | Un poste est peut-être compromis | Ce qui compte n'est pas le clic, c'est ce que ce poste atteint |
+| « Ils sont en télétravail » | Ce sont des postes nomades | Tunnel complet, partiel, ou accès par application ? |
+| « C'est un poste perso » | Un poste non maîtrisé | Qu'atteint-il, et avec quels droits ? |
+| « Le poste rame » | Une lenteur | Constante ou variable ? La réponse oriente, elle ne conclut pas |
 
----
+## Synthèse mentale du chapitre 6
+
+Le poste est le point de départ de la plupart des flux et le grand absent des schémas. Il contient des identifiants, des documents, des accès enregistrés et des sessions déjà ouvertes, que le second facteur ne protège pas. Il ouvre tout ce que son utilisateur peut atteindre.
+
+Il existe des postes fixes, nomades, virtualisés et non maîtrisés. Le nomade remet en cause le raisonnement en zones, et il faut toujours savoir si son tunnel est complet ou partiel. Une ouverture de session lente et constante évoque un flux de dépendance injoignable. Enfin, un schéma sans postes conduit à chercher l'origine d'un incident au mauvais endroit.
+
+**Questions de vérification**
+
+1. Un poste protégé par un second facteur d'authentification est compromis. Pourquoi l'attaquant peut-il tout de même accéder à des services en ligne ?
+2. Quelle différence y a-t-il entre un tunnel complet et un tunnel partiel, et que perd-on avec le second ?
+3. Citez trois flux de dépendance utilisés à l'ouverture d'une session.
+
+[^c6-nomade]: ANSSI, *Recommandations sur le nomadisme numérique*. https://messervices.cyber.gouv.fr/guides/recommandations-sur-le-nomadisme-numerique

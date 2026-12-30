@@ -7,11 +7,9 @@ up:
   - ../index.md
 ---
 
-Cette partie ne vous apprendra aucun composant. Elle installe **un regard** : quatre questions, six contraintes, trois familles de flux, et l'idée que tout ce que vous verrez est le produit d'arbitrages faits par d'autres, à des époques différentes.
+Cette partie ne présente aucun composant en détail. Elle installe un regard : quatre questions à poser devant un schéma, six contraintes qui expliquent sa forme, trois familles de flux, et l'idée que tout ce que vous verrez est le produit d'arbitrages faits par d'autres, à des époques différentes.
 
-À la fin, vous ne saurez pas encore lire le schéma du chapitre 1. Vous saurez **quoi y chercher**.
-
----
+À la fin, vous ne saurez pas encore lire entièrement le schéma du [chapitre 1](01-chapitre-1-pourquoi-un-systeme-d-information-resse.md). Vous saurez quoi y chercher.
 
 ## Dans cette partie
 

@@ -11,102 +11,56 @@ up:
 
 ## 7.1 Deux métiers, deux temporalités
 
-| | **L'architecte** | **Le lecteur** |
-|---|---|---|
-| Quand | **Avant** — au moment de décider | **Après** — sur ce qui existe |
-| Son objet | Un système qui n'existe pas encore | Un système qui existe et qu'il n'a pas conçu |
-| Sa contrainte | Choisir sous incertitude | Comprendre sans documentation |
-| Son livrable | Une décision et ses justifications | Une compréhension, et des questions |
-| Son erreur type | Optimiser une contrainte au détriment des autres | **Juger sans connaître l'histoire** |
+L'**architecte** intervient *avant*, au moment de décider. Son objet n'existe pas encore. Il choisit sans tout savoir et livre une décision, avec ses justifications. Son erreur type est d'optimiser une contrainte au détriment des autres.
 
-**Ce cours forme d'abord le second, puis le premier.** L'ordre n'est pas négociable : on ne peut concevoir que ce qu'on sait lire.
+Le **lecteur** intervient *après*, sur ce qui existe. Il n'a pas conçu le système et doit le comprendre, souvent sans documentation fiable. Il livre une compréhension et des questions. Son erreur type est de juger sans connaître l'histoire.
+
+Ce cours forme d'abord le second, puis le premier. L'ordre a son importance : on conçoit mal ce que l'on ne sait pas lire.
 
 ## 7.2 Ce qu'un lecteur peut décider
 
-Contrairement à une idée répandue, **lire une architecture permet de décider beaucoup**, sans être architecte.
+Contrairement à une idée répandue, lire une architecture permet de décider beaucoup de choses sans être architecte. Vous pouvez dire :
 
-| Décision | Ce que la lecture apporte |
-|---|---|
-| Où placer un dispositif de sécurité | Les points de passage réels — chapitre 44 |
-| Si une vulnérabilité nous concerne | L'exposition du composant affecté |
-| Ce qu'on peut isoler pendant un incident | Les dépendances — chapitre 35 |
-| Ce qu'on peut arrêter pour une maintenance | Ce qui tombe avec |
-| Ce qu'il faut inventorier en priorité | Les points de rupture |
-| Si une demande de flux est légitime | Ce qu'elle traverse |
-| Ce qu'il faut journaliser | Les points de passage |
+- où placer un dispositif de sécurité, en repérant les points de passage réels ;
+- si une vulnérabilité vous concerne, en regardant l'exposition du composant touché ;
+- ce que l'on peut isoler pendant un incident, en suivant les dépendances ;
+- ce que l'on peut arrêter pour une maintenance, en sachant ce qui tombera avec ;
+- ce qu'il faut inventorier en priorité, à partir des points de rupture ;
+- si une demande d'ouverture de flux est légitime, en voyant ce qu'elle traverse ;
+- ce qu'il faut journaliser, là encore à partir des points de passage.
 
-**Sept décisions, aucune ne nécessite d'être architecte.** C'est la valeur pratique de ce cours pour la majorité de ses lecteurs.
+Ces sept décisions sont la valeur pratique du cours pour la plupart de ses lecteurs.
 
 ## 7.3 Ce que ce cours ne rendra pas capable de faire
 
-Par honnêteté, et pour que la Partie IX soit lue avec les bonnes attentes.
+Autant le dire tout de suite, pour que la Partie IX soit lue avec les bonnes attentes. Vous ne saurez pas *dimensionner* une infrastructure : cela exige des mesures, des essais et une expérience des produits. Vous ne saurez pas *choisir entre deux produits*, car cela dépend du contexte, des contrats et des compétences disponibles. Vous ne saurez pas *concevoir un système à très forte contrainte*, temps réel ou très grande échelle. Et vous ne pourrez pas *garantir* qu'une architecture fonctionnera, puisque seul l'essai le démontre.
 
-| Hors de portée | Pourquoi |
-|---|---|
-| Dimensionner une infrastructure | Exige des mesures, des essais, une expérience produit |
-| Choisir entre deux produits | Dépend du contexte, des contrats, des compétences |
-| Concevoir un système à forte contrainte | Haute disponibilité stricte, temps réel, très grande échelle |
-| Garantir qu'une architecture fonctionnera | Seul l'essai le démontre |
-
-**Ce que la Partie IX apporte réellement** :
-
-> Poser les bonnes questions, proposer une architecture justifiée pour un besoin courant, énoncer ses compromis — et identifier ce qu'il reste à vérifier.
-
-⚠️ **Le lecteur qui terminera ce cours en pensant *« je sais concevoir une architecture »* l'aura mal lu.** Celui qui le terminera en pensant *« je sais quoi demander, quoi proposer, et quoi vérifier »* en aura tiré l'essentiel.
+En revanche, vous saurez poser les bonnes questions, proposer une architecture justifiée pour un besoin courant, énoncer ses compromis et identifier ce qu'il reste à vérifier. Celui qui terminera en pensant « je sais concevoir une architecture » aura mal lu ce cours. Celui qui pensera « je sais quoi demander, quoi proposer et quoi vérifier » en aura tiré l'essentiel.
 
 ## 7.4 Comment progresser après ce cours
 
-| Étape | Comment |
-|---|---|
-| **Lire des architectures réelles** | Demander les schémas de votre organisation, et poser les questions du chapitre 36 |
-| **Suivre un flux de bout en bout** | Une fois, en vrai, avec l'exploitation. C'est irremplaçable |
-| **Assister à une revue d'architecture** | Écouter les arbitrages se faire |
-| **Reconstituer une histoire** | Demander à quelqu'un d'ancien pourquoi un composant est là |
-| **Dessiner** | Le chapitre 50 en fait un exercice |
+La lecture ne suffit pas, il faut pratiquer. Demandez les schémas de votre organisation et posez-leur les questions du [chapitre 36](../06-partie-vi-lire-une-architecture/01-chapitre-36-la-grille-de-lecture-en-sept-passes.md). Assistez à une revue d'architecture, en silence s'il le faut, pour écouter les arbitrages se faire. Demandez à une personne ancienne pourquoi tel composant est là : vous reconstituerez une histoire. Dessinez vous-même ; le [chapitre 50](../09-partie-ix-concevoir/05-chapitre-50-ce-qu-un-schema-ne-dira-jamais.md) en fait un exercice.
 
-**La deuxième ligne est celle qui fait la différence.** Suivre une requête réelle, de la frappe au clavier jusqu'à l'écriture en base, en observant chaque étape, enseigne en une journée ce qu'aucun cours ne transmet.
+Surtout, suivez un flux de bout en bout, une fois, en vrai, avec l'exploitation. Observer une requête depuis la frappe au clavier jusqu'à l'écriture en base, étape par étape, apprend en une journée ce qu'aucun cours ne transmet.
 
 ## 7.5 🔴 FIL ROUGE — décembre 2025 : la question d'Amélie
 
-Le 19 décembre, Amélie rend compte à Claire Nadeau de ses deux semaines. Elle n'a rien inventorié.
+Le 19 décembre, Amélie rend compte à Claire Nadeau de sa première semaine. Elle n'a rien inventorié. Elle apporte une liste de vingt-trois questions et une observation :
 
-**Ce qu'elle a produit** : une liste de vingt-trois questions, et une observation.
+> « Le schéma qu'on m'a donné date de mars 2023. Il ne mentionne pas le site de Nantes, il ne montre ni les postes, ni la zone d'administration, ni les services en ligne, ni les prestataires. Il n'est pas faux. Il a été fait pour montrer à un client que nous avons une zone démilitarisée. »
 
-**L'observation** :
+Puis elle demande : « Est-ce que tu veux que je compte ce qui est sur le schéma, ou que je découvre ce qui existe ? »
 
-> *Le schéma qu'on m'a donné date de mars 2023, il ne mentionne pas le site de Nantes, il ne montre ni les postes, ni la zone d'administration, ni les services en ligne, ni les prestataires. Il n'est pas faux. Il a été fait pour montrer à un client que nous avons une zone démilitarisée.*
+Claire répond : « Les deux, mais dans cet ordre-là : d'abord comprendre, ensuite compter. Sinon, tu vas compter des choses dont tu ne sauras pas si elles comptent. »
 
-**La question qu'elle pose à Claire** :
+Quelques jours plus tôt, le 11 décembre, Sonia Weber avait demandé : « Bon. Combien on en a, alors ? » Claire avait reconnu qu'elle ne pouvait pas encore le dire. Le 19, la raison devient claire. Ce n'est pas un problème de comptage, c'est un problème de compréhension, puis de définition. L'inventaire démarrera officiellement le 5 janvier 2026, et Amélie consacrera ses premières semaines à comprendre.
 
-> *« Est-ce que tu veux que je compte ce qui est sur le schéma, ou que je découvre ce qui existe ? »*
+## Ce que vous savez à la fin de la Partie I
 
-**La réponse de Claire**, qui ouvre le volume suivant :
+Vous savez que toute architecture est un compromis entre six contraintes, et que l'histoire est souvent la plus puissante. Vous distinguez trois familles de flux. Vous pouvez poser quatre questions devant n'importe quel schéma. Vous savez que « serveur », « application » et « service » désignent chacun plusieurs choses, qu'une boîte et un trait sont ambigus, et qu'il faut plusieurs vues pour représenter un système.
 
-> *« Les deux. Mais dans cet ordre-là : d'abord comprendre, ensuite compter. Sinon tu vas compter des choses dont tu ne sauras pas si elles comptent. »*
+Vous avez en tête onze éléments rarement dessinés, dont le poste utilisateur est l'un des plus importants. Vous savez qu'une anomalie a une histoire qu'il faut demander avant de critiquer, qu'une zone se définit par ce qu'il faut traverser, et qu'un schéma est toujours fait pour quelqu'un.
 
-**Ce qui est décidé le 19 décembre** : Amélie consacre janvier à comprendre le système avant de l'inventorier. Sa mission d'inventaire démarre officiellement le 5 janvier 2026.
-
-**Le 11 décembre, Sonia Weber avait demandé** : *« Bon. Combien on en a, alors ? »* — et Claire avait répondu qu'elle ne pouvait pas encore le dire.
-
-**Le 19 décembre, la raison est claire.** Ce n'est pas un problème de comptage. C'est un problème de compréhension, puis de définition.
-
----
-
-> ### 🎓 À ce stade de la Partie I, vous savez…
->
-> ✓ que **toute architecture est un compromis** entre six contraintes qui se contredisent — et que la sixième, l'histoire, est souvent la plus puissante ;
-> ✓ distinguer **trois familles de flux** — métier, dépendance, exploitation — et savoir que la confusion entre les deux dernières fait surdimensionner ce qui n'en a pas besoin ;
-> ✓ poser les **quatre questions du lecteur** devant n'importe quel schéma ;
-> ✓ que **trois mots** — serveur, application, service — désignent chacun au moins trois choses, et quelle question les désambiguïse ;
-> ✓ qu'une **boîte** peut représenter cinq choses et un **trait** cinq autres, et quelles questions poser à chacun ;
-> ✓ que quatre **vues** sont nécessaires, et qu'aucune ne ment ;
-> ✓ **onze éléments qui ne sont jamais dessinés**, et l'effet de leur absence ;
-> ✓ qu'une architecture est un **empilement daté**, et que chaque anomalie a une histoire qu'il faut demander avant de critiquer ;
-> ✓ que la **taille ne justifie jamais une brique** — la contrainte, oui ;
-> ✓ qu'une **zone** se définit par ce qu'il faut traverser, pas par un trait ;
-> ✓ que le **poste utilisateur** est le point de départ de la plupart des flux et le grand absent des schémas ;
-> ✓ qu'un schéma est toujours **fait pour quelqu'un**, et qu'il faut savoir pour qui avant de le lire.
->
-> **Ce que vous ne savez pas encore** : à quoi servent les composants que vous avez appris à repérer, ce qui se passe quand ils disparaissent, et à partir de quelle contrainte ils deviennent nécessaires. C'est l'objet de la Partie II.
+Vous ne savez pas encore à quoi servent les composants que vous avez appris à repérer, ce qui se passe quand ils disparaissent, ni à partir de quelle contrainte ils deviennent nécessaires. C'est l'objet de la Partie II.
 
 ---

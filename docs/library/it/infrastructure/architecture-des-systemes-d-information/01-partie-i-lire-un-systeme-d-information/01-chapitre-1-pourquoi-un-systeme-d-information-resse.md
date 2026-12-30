@@ -11,48 +11,41 @@ up:
 
 ## 1.1 Le schéma que vous ne comprenez pas encore
 
-Voici le système d'information du groupe HELIOMED, en décembre 2025. C'est le schéma que le cours va éclairer, fragment par fragment.
+Voici le système d'information du groupe HELIOMED, tel qu'il est dessiné en décembre 2025. Le cours va l'éclairer morceau par morceau. Nous l'appellerons le schéma 1.1.
 
-🖼 **SCHÉMA 1.1 — HELIOMED, vue d'ensemble** · *Version graphique à produire : quatre bandes horizontales colorées par zone, composants iconographiés, flux principaux en trait plein, flux de dépendance en pointillé.*
-
-```
-                            I N T E R N E T
-                                   │
-                    ┌──────────────┴──────────────┐
-                    │                             │
-              [ pare-feu ]                  [ pare-feu ]
-                    └──────────────┬──────────────┘
-                                   │
-   ╔═══════════════════════════════╪═══════════════════════════════╗
-   ║  ZONE DÉMILITARISÉE           │                               ║
-   ║                    ┌──────────┴──────────┐                    ║
-   ║              [ mandataire inverse ]  [ relais messagerie ]    ║
-   ║                          │                                    ║
-   ║              [ répartiteur de charge ]                        ║
-   ╚══════════════════════════╪════════════════════════════════════╝
-                              │
-   ╔══════════════════════════╪════════════════════════════════════╗
-   ║  RÉSEAU INTERNE          │                                    ║
-   ║              ┌───────────┴───────────┐                        ║
-   ║        [ web 1 ]  [ web 2 ]  [ web 3 ]                        ║
-   ║              └───────────┬───────────┘                        ║
-   ║                    [ applicatif ]                             ║
-   ║                          │                                    ║
-   ║                  [ base de données ]                          ║
-   ║                                                               ║
-   ║   [ annuaire ]   [ fichiers ]   [ sauvegarde ]   [ postes ]   ║
-   ╚═══════════════════════════════════════════════════════════════╝
-                              │
-   ╔══════════════════════════╪════════════════════════════════════╗
-   ║  SITE INDUSTRIEL — Saint-Étienne                              ║
-   ║        [ supervision ]  ──  [ automates ]                     ║
-   ╚═══════════════════════════════════════════════════════════════╝
+```mermaid
+flowchart TB
+  NET((Internet)) --> FA[Pare-feu]
+  NET --> FB[Pare-feu]
+  subgraph DMZ["ZONE DÉMILITARISÉE"]
+    MI[Mandataire inverse] --> RC[Répartiteur de charge]
+    RM[Relais de messagerie]
+  end
+  FA --> MI
+  FB --> MI
+  FA --> RM
+  FB --> RM
+  subgraph INT["RÉSEAU INTERNE"]
+    W1[Web 1] --> APP[Applicatif]
+    W2[Web 2] --> APP
+    W3[Web 3] --> APP
+    APP --> BD[(Base de données)]
+    AN[Annuaire]
+    FI[Fichiers]
+    SA[Sauvegarde]
+    PO[Postes]
+  end
+  RC --> W1
+  RC --> W2
+  RC --> W3
+  subgraph IND["SITE INDUSTRIEL, Saint-Étienne"]
+    SU[Supervision] --- AU[Automates]
+  end
+  INT --- IND
 ```
 
 
-❓ **QUE VOYEZ-VOUS ?**
-
-Ne cherchez pas à comprendre. Répondez seulement à ceci, et notez vos réponses :
+Ne cherchez pas à tout comprendre. Répondez seulement à cinq questions, et notez vos réponses :
 
 1. Combien de zones distinguez-vous ?
 2. Par où arrive un utilisateur venu d'Internet ?
@@ -60,281 +53,173 @@ Ne cherchez pas à comprendre. Répondez seulement à ceci, et notez vos répons
 4. Qu'est-ce qui, sur ce schéma, peut tomber sans que le service s'arrête ?
 5. **Qu'est-ce qui manque ?**
 
-**La cinquième question est la plus importante du cours**, et vous ne pouvez pas encore y répondre. À la fin du chapitre 50, vous saurez qu'il manque au moins onze choses sur ce schéma — dont la résolution de noms, la synchronisation d'horloge, les chemins d'administration, et l'ensemble des services en ligne utilisés par les métiers.
+La cinquième question est la plus importante du cours, et vous ne pouvez pas encore y répondre. Au [chapitre 50](../09-partie-ix-concevoir/05-chapitre-50-ce-qu-un-schema-ne-dira-jamais.md), vous saurez qu'il manque au moins onze choses, dont la résolution de noms, la synchronisation d'horloge, les chemins d'administration et l'ensemble des services en ligne utilisés par les métiers.
 
-👁 **CE QU'IL FALLAIT OBSERVER, dès maintenant**
+Voici tout de même ce qu'un œil exercé remarque dès maintenant. Deux pare-feu sont dessinés côte à côte : c'est une redondance, l'un peut tomber. Il y a trois serveurs web, mais un seul serveur applicatif : la redondance s'arrête à mi-parcours, et c'est probablement un choix plutôt qu'un oubli. La base de données est unique, ce qui en fait le point de rupture le plus probable. Le site industriel n'a qu'un seul lien avec le reste.
 
-| Observation | Ce qu'elle indique |
-|---|---|
-| Deux pare-feu côte à côte | Une redondance : l'un peut tomber |
-| Trois serveurs web, un seul applicatif | La redondance s'arrête à mi-parcours — **c'est un choix, pas un oubli** |
-| Une seule base de données | Le point de rupture le plus probable du schéma |
-| Le site industriel n'a qu'un lien | Il est relié, mais peu |
-| L'annuaire est dessiné, sans aucun trait | **Personne ne s'y connecte, sur ce schéma. C'est faux, et c'est normal** |
-
-**La dernière ligne contient déjà tout le cours.** L'annuaire est utilisé par presque tout ce qui figure sur ce schéma, et aucun trait ne le montre. Ce n'est pas une erreur du dessinateur : c'est une convention. Les schémas ne dessinent pas les flux de dépendance — c'est la règle principe des trois flux, et c'est le chapitre 30.
+L'annuaire, enfin, est dessiné sans aucun trait. À lire le schéma, personne ne s'y connecte. C'est faux, et pourtant c'est normal. Presque tout ce qui figure ici utilise l'annuaire, mais les schémas ne dessinent pas les flux de dépendance. Ce n'est pas une erreur du dessinateur, c'est une habitude du métier, et le [chapitre 30](../05-partie-v-les-flux/02-chapitre-30-suivre-une-authentification.md) lui sera consacré. Cette simple observation contient déjà l'essentiel du cours.
 
 ## 1.2 Ce que ce cours n'est pas
 
-Quatre disciplines voisines sont régulièrement confondues avec celle-ci. Autant le dire en dix lignes.
+Quatre disciplines voisines sont souvent confondues avec celle-ci.
 
-| Ce n'est pas… | Qui s'en occupe | Ce que ce cours en retient |
-|---|---|---|
-| **L'architecture d'entreprise** | Urbanistes, référentiels de cadrage | Rien. Ce cours ne produit ni cartographie d'entreprise, ni référentiel de transformation |
-| **Le fonctionnement des composants** | Formations produit, documentation éditeur | Uniquement ce qui éclaire une décision — *principe de coupe* |
-| **L'administration système et réseau** | Exploitation | Aucune commande, aucune configuration |
-| **L'ingénierie et le dimensionnement** | Architectes techniques, ingénieurs | Le raisonnement, pas les calculs |
+L'**architecture d'entreprise** est le métier des urbanistes : ils cartographient les activités, les applications et les données d'une organisation pour piloter sa transformation. Ce cours ne produit ni cartographie d'entreprise ni référentiel de ce type. Le **fonctionnement détaillé des composants** relève des formations produit et de la documentation des éditeurs ; nous n'en retenons que ce qui éclaire une décision. L'**administration des systèmes et des réseaux** est le travail de l'exploitation : vous ne trouverez ici aucune commande à taper. L'**ingénierie et le dimensionnement**, enfin, appartiennent aux architectes techniques, qui mesurent et calculent ; nous nous arrêtons au raisonnement.
 
-**Ce que ce cours enseigne, et qu'aucune des quatre ne fait** :
+Ce que ce cours enseigne, et qu'aucune de ces quatre disciplines ne fait à sa place, tient en une phrase : pourquoi les choses sont agencées ainsi, ce que chaque agencement résout, ce qu'il coûte, et comment raisonner sur un agencement nouveau.
 
-> **Pourquoi les choses sont agencées ainsi, ce que chaque agencement résout, ce qu'il coûte — et comment raisonner un agencement nouveau.**
-
-⚠️ **La confusion à éviter dès maintenant.** Un cours *« comment fonctionne un système d'information »* expliquerait le détail d'un protocole de résolution de noms. Celui-ci explique **pourquoi la résolution de noms est le point de rupture le plus spectaculaire d'une architecture**. Ce n'est pas le même objet, et ce n'est pas le même métier.
+Un exemple montre la différence. Un cours sur le fonctionnement d'un réseau décrirait le protocole de résolution de noms. Celui-ci explique pourquoi la résolution de noms est l'un des points de rupture les plus spectaculaires d'une architecture. Ce n'est pas le même objet, et ce n'est pas le même métier.
 
 ## 1.3 Les quatre questions du lecteur
 
-Le modèle de poche du cours. Devant n'importe quel schéma, quatre questions — et l'ordre compte.
+Devant n'importe quel schéma, posez quatre questions, dans cet ordre.
 
-🖼 **SCHÉMA 1.2 — Les quatre questions** · *Quatre bandeaux, le quatrième distinct : il ne décrit pas le système, il décrit ce qu'on peut y faire.*
-
-```
-   ┌───────────────────────────────────────────────────┐
-   │  ①  QU'EST-CE QUI CIRCULE ?                       │
-   │      métier · dépendance · exploitation           │
-   ├───────────────────────────────────────────────────┤
-   │  ②  PAR OÙ ?                                      │
-   │      le chemin, dans l'ordre, sans en sauter      │
-   ├───────────────────────────────────────────────────┤
-   │  ③  QU'EST-CE QUI S'ARRÊTE SI ÇA TOMBE ?          │
-   │      ruptures · redondances · dégradations        │
-   ├═══════════════════════════════════════════════════┤
-   │  ④  OÙ PEUT-ON AGIR ?                             │
-   │      observer · filtrer · authentifier            │
-   │      · segmenter · journaliser                    │
-   └───────────────────────────────────────────────────┘
+```mermaid
+flowchart TB
+  Q1["1. Qu'est-ce qui circule ?<br/>flux métier, de dépendance, d'exploitation"] --> Q2["2. Par où ?<br/>zones, frontières, points de passage"]
+  Q2 --> Q3["3. Qu'est-ce qui s'arrête si ?<br/>ruptures, redondances, dégradations"]
+  Q3 --> Q4["4. Où peut-on agir ?<br/>observer, filtrer, authentifier, segmenter, journaliser"]
 ```
 
 
-| Question | Ce qu'elle permet | Chapitres |
-|---|---|---|
-| ① Qu'est-ce qui circule ? | Distinguer trois familles de flux, dont deux invisibles | 3, 29-35 |
-| ② Par où ? | Reconstituer un chemin complet, y compris ce qui n'est pas dessiné | 29-35 |
-| ③ Qu'est-ce qui s'arrête ? | Identifier les points de rupture réels, pas les composants qui font peur | 35 |
-| ④ **Où peut-on agir ?** | **Le raccordement à toute la collection** | 43-45 |
+La première question oblige à distinguer les trois familles de flux, dont deux sont invisibles sur la plupart des schémas. La deuxième demande de reconstituer un chemin complet, y compris les étapes qui ne sont pas dessinées. La troisième cherche les points de rupture réels, qui ne sont pas toujours les composants qui font peur. Les Parties V et VI développent ces trois premières questions.
 
-**La quatrième est la porte de sortie du cours.** Elle ne décrit pas le système : elle décrit ce qu'on peut en faire — et elle est déterminée par des décisions prises avant vous, souvent des années avant.
+La quatrième est la porte de sortie du cours. Elle ne décrit plus le système, elle décrit ce que l'on peut en faire : où observer, où filtrer, où isoler. Elle est déterminée par des décisions prises avant vous, souvent des années plus tôt. Les chapitres 43 à 45 lui sont consacrés, et c'est elle qui relie l'architecture à la détection, à la gestion des vulnérabilités et à la réponse à incident.
 
-🧪 **EN PRATIQUE — le test des quatre questions**
+### En pratique : le test des quatre questions
 
-Prenez le schéma d'architecture de votre organisation. Posez les quatre questions. Comptez les réponses obtenues sans appeler personne.
+Prenez le schéma d'architecture de votre organisation, posez les quatre questions et comptez les réponses que vous obtenez sans appeler personne. Avec quatre réponses, vous lisez déjà une architecture. Avec deux ou trois, vous reconnaissez les composants, mais pas les flux. Avec zéro ou une, vous regardez un dessin.
 
-| Réponses sur 4 | Ce que cela dit |
-|---|---|
-| 4 | Vous lisez déjà une architecture |
-| 2 à 3 | Vous reconnaissez les composants, pas les flux |
-| 0 à 1 | Vous regardez un dessin |
-
-**La question ① est celle qui échoue le plus souvent**, y compris chez des professionnels expérimentés — parce que personne n'enseigne que trois choses différentes circulent.
+La première question est celle qui échoue le plus souvent, y compris chez des professionnels expérimentés, parce que l'on enseigne rarement que trois choses différentes circulent.
 
 ## 1.4 Les six contraintes qui produisent toute architecture
 
-**Le principe fondateur du cours** :
+Le principe fondateur du cours tient en une phrase :
 
-> ### Toute architecture est un compromis.
+> **Toute architecture est un compromis.**
 
-Elle n'a pas été conçue : elle a été **négociée**, entre six contraintes qui se contredisent deux à deux.
+Une architecture n'a pas simplement été conçue : elle a été négociée, entre six contraintes qui se contredisent.
 
-| Contrainte | Ce qu'elle demande | Avec quoi elle entre en conflit |
-|---|---|---|
-| **Disponibilité** | Que le service tienne malgré les pannes | Le **coût** — chaque redondance double quelque chose |
-| **Performance** | Que ce soit rapide | La **sécurité** — chaque contrôle ajoute un temps |
-| **Coût** | Que ce soit finançable | **Tout le reste** |
-| **Sécurité** | Que ce soit cloisonné, contrôlé, tracé | La **performance** et la **simplicité d'exploitation** |
-| **Conformité** | Que ce soit démontrable et conforme aux règles | Le **coût** et le **délai** |
-| **Histoire** | Que ce qui existe continue de fonctionner | **Tout le reste** |
+La **disponibilité** demande que le service tienne malgré les pannes. Elle entre en conflit avec le coût, puisque chaque redondance double quelque chose. La **performance** demande que ce soit rapide. Elle se heurte à la sécurité, car chaque contrôle ajoute un délai. Le **coût** demande que ce soit finançable, et s'oppose donc à tout le reste. La **sécurité** demande que ce soit cloisonné, contrôlé et tracé, au détriment de la performance et de la simplicité d'exploitation. La **conformité** demande que ce soit démontrable et conforme aux règles, ce qui pèse sur le coût et les délais. L'**histoire**, enfin, demande que ce qui existe continue de fonctionner.
 
-⚠️ **La sixième est celle qu'on oublie, et c'est souvent la plus puissante.** Une architecture doit composer avec ce qui est déjà là : un progiciel qui exige une version ancienne, une base qu'on ne peut pas migrer, un site racheté avec son propre annuaire. Le chapitre 4 lui est consacré.
+Cette sixième contrainte est celle que l'on oublie, et c'est souvent la plus puissante. Une architecture doit composer avec ce qui est déjà là : un progiciel qui exige une version ancienne, une base que l'on ne peut pas migrer, un site racheté avec son propre annuaire. Le [chapitre 4](04-chapitre-4-la-sedimentation.md) lui est entièrement consacré.
 
 ### Ce que la contradiction produit concrètement
 
-🖼 **SCHÉMA 1.3 — Trois arbitrages, trois architectures différentes** · *Trois variantes du même besoin, avec le curseur déplacé.*
+Prenons un seul besoin : publier une application interne pour 200 salariés nomades. Selon la contrainte que l'on fait passer en premier, on obtient trois architectures différentes.
 
-```
-  BESOIN : publier une application interne pour 200 salariés nomades
-
-  ARBITRAGE A — coût prioritaire
-  Internet ──► [ pare-feu ] ──► [ serveur applicatif ]
-  → simple · peu cher · une panne = service arrêté · exposition directe
-
-  ARBITRAGE B — disponibilité prioritaire
-  Internet ──► [ pare-feu ×2 ] ──► [ répartiteur ×2 ] ──► [ serveurs ×3 ]
-  → tient aux pannes · trois fois plus de composants à exploiter
-
-  ARBITRAGE C — sécurité prioritaire
-  Internet ──► [ pare-feu ] ──► [ mandataire inverse ] ──► [ authentification ]
-            ──► [ serveur applicatif ]  (aucune exposition directe)
-  → contrôlé · un composant de plus · une latence · une dépendance forte
-    à l'authentification
+```mermaid
+flowchart TB
+  subgraph A["Arbitrage A : le coût d'abord"]
+    A0((Internet)) --> A1[Pare-feu] --> A2[Serveur applicatif]
+  end
+  subgraph B["Arbitrage B : la disponibilité d'abord"]
+    B0((Internet)) --> B1[Pare-feu x2] --> B2[Répartiteur x2] --> B3[Serveurs x3]
+  end
+  subgraph C["Arbitrage C : la sécurité d'abord"]
+    C0((Internet)) --> C1[Pare-feu] --> C2[Mandataire inverse] --> C3[Authentification] --> C4[Serveur applicatif]
+  end
 ```
 
 
-**Aucun des trois n'est meilleur.** Ils répondent à trois arbitrages différents, et chacun serait une erreur dans le contexte des deux autres.
+L'arbitrage A est simple et peu cher. Une panne arrête le service, et le serveur est directement exposé. L'arbitrage B résiste aux pannes, mais il faut exploiter environ trois fois plus de composants. L'arbitrage C ne laisse aucun accès direct au serveur et contrôle l'identité avant tout ; il ajoute en échange un composant, un délai et une dépendance forte à l'authentification.
 
-**Ce que le lecteur doit savoir faire à la fin du cours** : regarder une architecture réelle et **reconstituer l'arbitrage** qui l'a produite. C'est la définition de *raisonner*.
+Aucun des trois n'est meilleur dans l'absolu. Ils répondent à trois priorités différentes, et chacun serait une erreur dans le contexte des deux autres. Regarder une architecture réelle et reconstituer l'arbitrage qui l'a produite : voilà ce que vous devez savoir faire à la fin du cours.
 
 ## 1.5 Les trois familles de flux
 
-Première présentation ; le chapitre 3 la développe et la Partie V l'exploite.
+Reprenons le principe des trois flux sur un exemple. Un salarié ouvre une application interne depuis son poste.
 
-| Famille | Question | Sur les schémas |
-|---|---|---|
-| **Flux métier** | Qu'est-ce que le service transporte ou traite ? | **Dessiné** |
-| **Flux de dépendance** | Sans quoi le service ne peut pas s'établir ? | **Rarement dessiné** |
-| **Flux d'exploitation** | Ce qui permet de tenir, observer, restaurer | **Presque jamais dessiné** |
+Le **flux métier** suit le chemin que l'on dessine : du poste au mandataire, puis au serveur web, à l'applicatif et à la base de données. C'est la réponse à la question « qu'est-ce que le service transporte ? ».
 
-**L'exemple qui installe la distinction** — un salarié ouvre une application interne :
+Les **flux de dépendance** partent en parallèle, et on ne les dessine presque jamais. Le poste interroge la résolution de noms : sans elle, il ne trouve rien. Il s'adresse à l'annuaire : sans lui, pas d'accès. Il fait valider un certificat : sans cela, un avertissement ou un refus. Les serveurs, de leur côté, consultent un serveur de temps : si les horloges divergent, des authentifications sont rejetées.
 
-```
-  FLUX MÉTIER          poste ──► mandataire ──► web ──► applicatif ──► base
-                       (le chemin dessiné)
+Les **flux d'exploitation**, enfin, partent des serveurs vers la collecte de journaux, la supervision et la sauvegarde. Sans eux, l'application fonctionne, mais on ne sait plus ce qui s'y passe et l'on ne pourra peut-être pas la reconstruire.
 
-  FLUX DE DÉPENDANCE   poste ──► résolution de noms      ← sans elle : rien
-                       poste ──► annuaire                ← sans lui : pas d'accès
-                       poste ──► validation certificat   ← sans elle : avertissement
-                       serveurs ──► serveur de temps     ← sans lui : rejets
-
-  FLUX D'EXPLOITATION  serveurs ──► collecte de journaux ← sans elle : on est aveugle
-                       serveurs ──► supervision          ← sans elle : on ne sait pas
-                       serveurs ──► sauvegarde           ← sans elle : pas de reprise
+```mermaid
+flowchart TB
+  P[Poste] ==> M[Mandataire] ==> W[Web] ==> A[Applicatif] ==> B[(Base)]
+  P -.-> D[Résolution de noms]
+  P -.-> AN[Annuaire]
+  P -.-> C[Validation du certificat]
+  A -.-> T[Serveur de temps]
+  W --> J[Collecte de journaux]
+  A --> S[Supervision]
+  B --> SA[Sauvegarde]
 ```
 
 
-**Trois observations essentielles.**
+*Trait épais : flux métier. Pointillés : flux de dépendance. Trait fin : flux d'exploitation.*
 
-**Les flux de dépendance ne sont presque jamais sur le schéma**, et pourtant leur rupture **arrête le service**. C'est l'explication structurelle du *« tout est vert et pourtant ça ne marche pas »*.
+Trois observations sont à retenir. D'abord, les flux de dépendance ne figurent presque jamais sur le schéma, alors que leur rupture arrête le service. C'est l'explication la plus courante de la phrase « tout est vert, et pourtant ça ne marche pas ». Ensuite, les flux d'exploitation ne conditionnent pas le service immédiat : si la collecte de journaux tombe, l'application continue, et vous devenez aveugle, ce qui est grave d'une autre manière. Enfin, les trois familles empruntent des chemins différents, traversent des zones différentes et échouent pour des raisons différentes.
 
-**Les flux d'exploitation ne conditionnent pas le service.** Si la collecte de journaux tombe, l'application continue de fonctionner — vous devenez aveugle, ce qui est grave autrement. **Ne pas confondre les deux est une compétence.**
-
-**Les trois empruntent des chemins différents**, traversent des zones différentes, et échouent pour des raisons différentes.
-
-⚠️ **PIÈGE — l'erreur de catégorie**
-Ranger la sauvegarde ou la journalisation parmi les dépendances conduit à surdimensionner ce qui n'a pas besoin de l'être, et à sous-estimer ce qui compte vraiment. Le test tient en une question : **si ce flux s'arrête, le service continue-t-il de rendre son objet ?** Si oui, c'est de l'exploitation.
+L'erreur à éviter est donc une erreur de catégorie. Ranger la sauvegarde ou la journalisation parmi les dépendances conduit à surdimensionner ce qui n'a pas besoin de l'être et à sous-estimer ce qui compte vraiment. Un test simple tranche : **si ce flux s'arrête, le service continue-t-il de rendre son objet ?** Si oui, c'est de l'exploitation.
 
 ## 1.6 Les trois architectures de référence
 
-Trois organisations accompagneront tout le cours, à côté d'HELIOMED. Elles servent une seule chose : montrer **à partir de quelle contrainte un composant apparaît**.
+Les trois organisations présentées en ouverture reviendront tout au long du cours, pour une seule raison : montrer à partir de quelle contrainte un composant apparaît.
 
-| | **ATELIER MARTIN** | **HELIOMED** | **GROUPE NOVARIS** |
+| | Atelier Martin | HELIOMED | Novaris |
 |---|---|---|---|
 | Effectif | 40 | 1 380 | 12 000 |
-| Sites | 1 | 3 | 40, 6 pays |
+| Sites | 1 | 3 | 40, dans 6 pays |
 | Informatique | 1 personne à mi-temps | 14 personnes | 180 personnes |
 | Activité | Menuiserie industrielle | Dispositifs médicaux connectés | Distribution |
 
-⚠️ **Le principe de la contrainte s'applique à chaque comparaison** :
+La tentation est grande de lire ce tableau comme une échelle : petite, moyenne, grande architecture. C'est précisément ce qu'il faut éviter. On ne dira pas « une organisation de 12 000 personnes a plusieurs forêts d'annuaire », mais « Novaris a plusieurs forêts parce qu'elle a absorbé des sociétés et n'a jamais fusionné leurs annuaires ». On ne dira pas « une petite entreprise n'a pas de zone démilitarisée », mais « Atelier Martin n'en a pas parce qu'elle ne publie aucun service : la contrainte n'existe pas ». On ne dira pas « à partir de mille salariés, il faut une infrastructure de clés interne », mais « HELIOMED en a une parce qu'elle doit émettre des certificats pour des équipements médicaux qu'aucune autorité publique ne signera ».
 
-> **La taille ne justifie jamais seule une brique d'architecture. C'est la contrainte qui la justifie.**
+La question revient à chaque composant : **à partir de quelle contrainte devient-il nécessaire ?**
 
-**Ce que cela interdit d'écrire**, et ce qui sera systématiquement reformulé :
+## 1.7 La doctrine
 
-| Formulation interdite | Formulation retenue |
-|---|---|
-| « Une organisation de 12 000 personnes a plusieurs forêts d'annuaire » | « Novaris a plusieurs forêts **parce qu'elle a absorbé quatre sociétés en huit ans et n'a jamais fusionné les annuaires** » |
-| « Une PME n'a pas de zone démilitarisée » | « Atelier Martin n'en a pas **parce qu'elle ne publie aucun service : la contrainte n'existe pas** » |
-| « À partir de 1 000 salariés, il faut une infrastructure de clés interne » | « HELIOMED en a une **parce qu'elle doit émettre des certificats pour des équipements médicaux qu'aucune autorité publique ne signera** » |
+Le cours défend douze idées. Elles sont listées ici pour y revenir ; chacune sera démontrée en son temps.
 
-**La question posée à chaque composant, dans les cinquante chapitres** :
-
-> ### À partir de quelle contrainte ce composant devient-il nécessaire ?
-
-## 1.7 La doctrine — neuf principes
-
-> **1. Toute architecture est un compromis.** Elle n'a pas été conçue, elle a été négociée.
-
-> **2. Aucune architecture n'a été construite d'un bloc.** Le legacy est l'état normal.
-
-> **3. Un composant s'explique par ce qui se passe s'il disparaît.**
-
-> **4. Le service compte, pas le serveur.**
-
-> **5. Suivre un flux vaut mieux que lire une boîte.**
-
-> **6. Le système d'information n'existe que pour traiter de la donnée.**
-
-> **7. Concevoir, c'est choisir ce qu'on accepte de perdre.**
-
-> **8. La taille ne justifie jamais une brique. La contrainte, oui.**
-
-> **9. Ajouter n'est jamais gratuit.** Avant d'ajouter un composant, savoir énoncer la contrainte qu'il résout **et** le coût qu'il introduit.
-
-> **10. Un schéma révèle une *intention* de redondance ; seul un test établit une *capacité* de basculement.**
-
-> **11. Un composant qu'on ne sait pas exploiter dégrade l'architecture au lieu de l'améliorer.**
-
-> **12. Une architecture dessinée n'est pas une architecture réelle.** *(chapitre 50)*
+1. **Toute architecture est un compromis.** Elle n'a pas seulement été conçue, elle a été négociée.
+2. **Aucune architecture n'a été construite d'un bloc.** L'héritage du passé est l'état normal.
+3. **Un composant s'explique par ce qui se passe s'il disparaît.**
+4. **Le service compte, pas le serveur.**
+5. **Suivre un flux vaut mieux que lire une boîte.**
+6. **Le système d'information n'existe que pour traiter de la donnée.**
+7. **Concevoir, c'est choisir ce que l'on accepte de perdre.**
+8. **La taille ne justifie jamais une brique.** La contrainte, oui.
+9. **Ajouter n'est jamais gratuit.** Il faut savoir énoncer la contrainte résolue et le coût introduit.
+10. **Un schéma révèle une intention de redondance.** Seul un test établit une capacité de basculement.
+11. **Un composant que l'on ne sait pas exploiter dégrade l'architecture** au lieu de l'améliorer.
+12. **Une architecture dessinée n'est pas une architecture réelle.** Le chapitre 50 referme le cours sur ce point.
 
 ## 1.8 La phrase fondatrice
 
-> ### Apprendre à raisonner une architecture, c'est savoir reconstituer les arbitrages qui l'ont produite — et énoncer ceux qu'on propose.
+> **Apprendre à raisonner une architecture, c'est savoir reconstituer les arbitrages qui l'ont produite, et énoncer ceux que l'on propose.**
 
-Elle explique pourquoi ce cours consacre un chapitre à la sédimentation avant tout composant, pourquoi chaque brique porte son coût, et pourquoi il se termine sur ce qu'un schéma ne dira jamais.
+Cette phrase explique la construction du cours. Un chapitre entier est consacré à l'histoire avant tout composant. Chaque brique est présentée avec son coût. Et le parcours se termine sur ce qu'un schéma ne dira jamais. À l'arrivée, vous ne saurez pas tout concevoir. Vous saurez poser les bonnes questions, proposer une architecture justifiée et identifier ce qu'il reste à vérifier.
 
-**Ce que le lecteur saura faire au chapitre 50**, et qui est différent de savoir concevoir :
+### Fil rouge — décembre 2025 : Amélie regarde un schéma
 
-> *Poser les bonnes questions, proposer une architecture justifiée, et identifier ce qu'il lui reste à vérifier.*
+Le 15 décembre 2025, Claire Nadeau propose à Amélie une mission d'un an : établir l'inventaire du système d'information d'HELIOMED. Trois sources donnent trois nombres de serveurs différents, 96, 71 et 118, et personne ne sait lequel est vrai. Amélie accepte et demande le schéma d'architecture du groupe.
 
-🔴 **FIL ROUGE — décembre 2025 : Amélie regarde un schéma**
+Elle reçoit le schéma 1.1. Il date de mars 2023, tient sur une page et porte la mention « version de travail ». Elle comprend qu'il existe des zones séparées, que les serveurs web sont en trois exemplaires, que le site industriel est à part et que la base de données se trouve en bas. Elle ne comprend pas pourquoi la zone du milieu s'appelle « démilitarisée », pourquoi l'applicatif est seul, ni à quoi sert le mandataire inverse, qu'elle prend pour un pare-feu. Elle se demande aussi ce qui se passe si la base tombe.
 
-*Le fil rouge de ce cours suit six semaines. Il se termine exactement là où commence le volume Asset Management de cette collection — à la même réunion, à la même phrase.*
+Elle pose cinq questions à Malik Ferhaoui, et ces questions structurent le cours :
 
-Amélie Roux est administratrice système à Nantes depuis quatre ans. Elle connaît bien la vingtaine de serveurs de la recherche et développement, la chaîne de construction logicielle, et le réseau du bâtiment.
+1. « Le mandataire inverse, c'est un pare-feu ? » La réponse est au [chapitre 12](../02-partie-ii-les-composants-d-infrastructure/06-chapitre-12-le-mandataire-inverse.md).
+2. « Pourquoi trois serveurs web et un seul applicatif ? » Chapitres 13 et 35.
+3. « Si la base tombe, qu'est-ce qui s'arrête ? » Chapitre 35.
+4. « Où sont les postes de travail ? Ils ne sont pas dessinés. » Chapitre 6.
+5. « Et l'annuaire, personne ne s'y connecte ? » Chapitre 30.
 
-**Le 15 décembre 2025**, Claire Nadeau, responsable de la sécurité du groupe, lui propose une mission d'un an : établir l'inventaire du système d'information d'HELIOMED. Trois sources donnent trois chiffres différents — 96, 71 et 118 serveurs — et personne ne sait lequel est vrai.
+La réponse de Malik à la cinquième question est celle qu'Amélie retiendra :
 
-**Amélie accepte, et demande le schéma d'architecture du groupe.**
+> « Tout le monde s'y connecte. On ne le dessine jamais, sinon le schéma serait illisible. »
 
-Ce qu'elle reçoit est le schéma 1.1. Il date de mars 2023, il fait une page, et il porte la mention *« version de travail »*.
-
-**Voici ce qu'elle comprend en le lisant**, et voici ce qu'elle ne comprend pas.
-
-| Ce qu'elle comprend | Ce qu'elle ne comprend pas |
-|---|---|
-| Il y a des zones séparées | Pourquoi la zone du milieu s'appelle « démilitarisée » |
-| Les serveurs web sont en trois exemplaires | Pourquoi trois, et pourquoi l'applicatif est seul |
-| Il y a un « mandataire inverse » | À quoi il sert — elle croit que c'est un pare-feu |
-| Le site industriel est à part | Pourquoi il n'a qu'un seul lien |
-| La base de données est en bas | S'il y en a une seule, et ce qui se passe si elle tombe |
-
-**Les cinq questions qu'elle pose à Malik Ferhaoui, responsable de l'exploitation**, et qui structurent le cours :
-
-1. *« Le mandataire inverse, c'est un pare-feu ? »* → chapitre 12
-2. *« Pourquoi trois serveurs web et un seul applicatif ? »* → chapitres 13 et 35
-3. *« Si la base tombe, qu'est-ce qui s'arrête ? »* → chapitre 35
-4. *« Où sont les postes de travail ? Ils ne sont pas dessinés. »* → chapitre 6
-5. *« Et l'annuaire, personne ne s'y connecte ? »* → chapitre 30
-
-**La réponse de Malik à la cinquième question** est celle qu'Amélie retiendra, et elle contient le cours entier :
-
-> *« Tout le monde s'y connecte. On ne le dessine jamais, sinon le schéma serait illisible. »*
-
-**Ce qu'Amélie note dans son carnet, le 15 décembre** :
-
-> *Je ne pourrai pas inventorier ce système tant que je ne saurai pas ce que je regarde. Avant de compter, il faut comprendre.*
-
-**Livrable de l'épisode.** Le schéma de mars 2023, et la liste de ses cinq questions — qui deviendra, au fil du cours, la liste de ce que le schéma ne dit pas.
-
-→ La suite en 🔴 §2.6, quand un mot employé par trois personnes désignera trois choses différentes.
+Dans son carnet, elle écrit ce soir-là : *je ne pourrai pas inventorier ce système tant que je ne saurai pas ce que je regarde. Avant de compter, il faut comprendre.* Ses cinq questions deviendront, au fil des semaines, la liste de ce que le schéma ne dit pas.
 
 ## Synthèse mentale du chapitre 1
 
-Toute architecture est un compromis : elle n'a pas été conçue, elle a été négociée entre six contraintes qui se contredisent deux à deux — disponibilité, performance, coût, sécurité, conformité, et l'histoire, qu'on oublie et qui est souvent la plus puissante. Trois arbitrages différents produisent trois architectures différentes pour un même besoin, et aucune n'est meilleure : chacune serait une erreur dans le contexte des deux autres. Quatre questions structurent la lecture, et la première échoue le plus souvent parce que personne n'enseigne que trois choses différentes circulent : le flux métier, dessiné · le flux de dépendance, rarement dessiné et dont la rupture arrête le service · le flux d'exploitation, presque jamais dessiné et dont la rupture rend aveugle sans arrêter le service. Confondre les deux derniers conduit à surdimensionner ce qui n'en a pas besoin. Enfin, la taille d'une organisation ne justifie jamais un composant : la contrainte, oui — et ajouter n'est jamais gratuit.
+Toute architecture est un compromis, négocié entre six contraintes qui se contredisent : disponibilité, performance, coût, sécurité, conformité et histoire. La dernière est celle qu'on oublie, et souvent la plus puissante. Trois priorités différentes produisent trois architectures différentes pour un même besoin, et aucune n'est meilleure en soi.
 
-**Trois questions de vérification**
+Quatre questions structurent la lecture : qu'est-ce qui circule, par où, qu'est-ce qui s'arrête, où peut-on agir. La première échoue souvent parce qu'on ignore que trois choses circulent. Le flux métier est dessiné. Le flux de dépendance l'est rarement, et sa rupture arrête le service. Le flux d'exploitation l'est encore moins, et sa rupture rend aveugle sans rien arrêter. Enfin, la taille d'une organisation ne justifie jamais un composant, et ajouter n'est jamais gratuit.
+
+**Questions de vérification**
 
 1. Un même besoin peut produire trois architectures différentes. Qu'est-ce qui les distingue, et laquelle est la meilleure ?
 2. La collecte de journaux s'interrompt. Le service s'arrête-t-il ? À quelle famille de flux appartient-elle, et pourquoi la distinction compte-t-elle ?
-3. Sur un schéma, un annuaire est dessiné sans aucun trait de connexion. Est-ce une erreur ? Que cela vous apprend-il sur les schémas en général ?
-
-→ **Chapitre 2 — Le vocabulaire** : trois personnes emploient le mot « serveur », et désignent trois choses différentes.
-
----
+3. Sur un schéma, un annuaire est dessiné sans aucun trait. Est-ce une erreur ? Que cela vous apprend-il sur les schémas en général ?
