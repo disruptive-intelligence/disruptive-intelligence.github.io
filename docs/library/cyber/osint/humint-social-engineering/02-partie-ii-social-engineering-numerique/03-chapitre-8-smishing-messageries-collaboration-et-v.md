@@ -41,10 +41,7 @@ Les plateformes de collaboration d'entreprise sont devenues des vecteurs de soci
 
 **Le faux support sur Teams.** Scénario devenu courant : la boîte de la victime est inondée de courriels, puis un « Help Desk » la contacte sur Teams depuis un autre tenant et propose son aide. Il lui fait ouvrir Assistance rapide (Quick Assist) ou un autre outil de prise de main, puis installe ses propres outils.[^teams]
 
-- Limiter les échanges externes Teams aux domaines partenaires listés.
-- Bloquer Quick Assist et les outils de prise de main non utilisés par le support.
-- Publier le nom exact du canal et de l'outil du vrai support.
-- Traiter une inondation soudaine de courriels comme un incident, pas comme du spam.
+Quatre mesures réduisent nettement ce risque. On limite les échanges externes Teams aux domaines partenaires listés, et l'on bloque Quick Assist ainsi que les outils de prise de main que le support n'utilise pas. On publie aussi le nom exact du canal et de l'outil du vrai support, pour que chacun puisse comparer. Enfin, une inondation soudaine de courriels se traite comme un incident, pas comme du spam : elle prépare souvent l'appel.
 
 **Faux partages de documents.** Les notifications OneDrive/SharePoint/Google Drive « [Nom] a partagé un document avec vous » sont exploitées pour le phishing. L'attaquant crée un document sur sa propre instance et le partage avec la cible. La notification est donc authentique et le document réellement hébergé chez Microsoft ou Google. C'est le contenu du document qui renvoie, par un lien ou un bouton, vers la fausse page de connexion ou un relais. Les filtres voient un domaine de confiance : seuls l'expéditeur du partage et la seconde connexion demandée permettent de repérer le piège.
 

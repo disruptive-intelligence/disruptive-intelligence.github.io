@@ -31,12 +31,9 @@ Le SIM swapping est une technique de social engineering ciblant les opérateurs 
 
 L'objectif est de prendre le contrôle du numéro de téléphone pour intercepter les codes MFA envoyés par SMS. Une fois le numéro transféré, l'attaquant peut reset les mots de passe de tous les comptes liés au numéro (email, banque, réseaux sociaux, crypto). Le signe d'alerte est une perte soudaine de réseau, sans panne dans la zone. Les pertes financières peuvent être considérables, en particulier dans le monde des crypto-monnaies.
 
-**Défense** :
+**Défense.** La première mesure est de ne pas utiliser le SMS comme second facteur pour les comptes critiques, et de lui préférer une application d'authentification ou, mieux, une clé FIDO2. Il faut aussi le retirer des méthodes de récupération, sinon le contournement reste possible. L'espace client de l'opérateur se protège par un mot de passe unique et un second facteur, car une carte eSIM se commande en ligne.
 
-- Ne pas utiliser le SMS comme second facteur pour les comptes critiques (application d'authentification, ou mieux clé FIDO2), et le retirer aussi des méthodes de récupération.
-- Protéger l'espace client de l'opérateur par un mot de passe unique et un second facteur : une carte eSIM se commande en ligne.
-- En cas de coupure suspecte, appeler l'opérateur depuis un autre téléphone, puis la banque.
-- Côté banque, les établissements français peuvent savoir si une carte SIM vient d'être changée avant de faire confiance à un code reçu par SMS.[^osmp-3]
+En cas de coupure suspecte, on appelle l'opérateur depuis un autre téléphone, puis la banque. Les établissements français peuvent d'ailleurs savoir si une carte SIM vient d'être changée avant de faire confiance à un code reçu par SMS.[^osmp-3]
 
 ## 18.4 L'évolution avec l'IA
 

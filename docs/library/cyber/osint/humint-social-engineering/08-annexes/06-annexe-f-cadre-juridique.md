@@ -30,12 +30,7 @@ up:
 
 **Précisions.** Les articles 226-4 et 315-1 viennent de la loi du 27 juillet 2023.[^loi2023] L'article 226-8 a été étendu aux contenus générés par IA par la loi du 21 mai 2024.[^sren] La loi du 25 juillet 2024 a créé une circonstance aggravante pour les infractions commises pour le compte d'une puissance étrangère.[^ingerences]
 
-**Le red team autorisé.** La lettre de mission établit l'accord de l'organisation, ce qui fait disparaître le caractère frauduleux ou non autorisé de l'accès à **ses** systèmes et à **ses** locaux. Ce n'est pas un droit de commettre des infractions :
-
-- elle ne remplace pas le consentement d'une personne à être enregistrée ;
-- elle n'engage ni le bailleur, ni l'hébergeur, ni l'opérateur, ni le prestataire dont on emprunte le nom ;
-- elle ne permet jamais de jouer un agent public ;
-- elle ne vaut que si le signataire avait le pouvoir de signer.
+**Le red team autorisé.** La lettre de mission établit l'accord de l'organisation, ce qui fait disparaître le caractère frauduleux ou non autorisé de l'accès à **ses** systèmes et à **ses** locaux. Ce n'est pas un droit de commettre des infractions. Elle ne vaut d'abord que si le signataire avait le pouvoir de signer. Elle ne remplace pas le consentement d'une personne à être enregistrée, et n'engage ni le bailleur, ni l'hébergeur, ni l'opérateur, ni le prestataire dont on emprunte le nom. Elle ne permet jamais de jouer un agent public.
 
 Faire relire la lettre par un avocat, et y décrire chaque technique utilisée.
 

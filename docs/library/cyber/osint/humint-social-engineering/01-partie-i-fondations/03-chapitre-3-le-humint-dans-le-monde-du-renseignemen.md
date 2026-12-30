@@ -47,11 +47,13 @@ Les services de renseignement étrangers ciblent activement les employés des en
 
 Les vecteurs de contact les plus fréquents sont les salons professionnels internationaux (où les cibles sont accessibles, ouvertes au networking et éloignées de leur cadre de sécurité habituel), les plateformes professionnelles en ligne (LinkedIn est devenu le terrain de chasse principal pour le repérage et le contact initial), les invitations à des séminaires académiques ou professionnels dans certains pays, et les approches par des « journalistes », « consultants » ou « recruteurs » dont l'identité est difficile à vérifier.
 
-Trois cas publiés par la DGSI montrent la forme concrète de ces approches :
+Trois cas publiés par la DGSI montrent la forme concrète de ces approches.
 
-- **Le faux cabinet d'investissement.** Le dirigeant d'une start-up en difficulté est contacté sur un réseau professionnel par un cabinet qui dit représenter un fonds. Il présente un produit en cours de conception. La vérification juridique révèle ensuite que ni le cabinet ni le fonds n'existent.[^dgsi116]
-- **Le faux collègue.** Un profil se fait passer pour un salarié d'une société sensible et écrit à ses « collègues ». Un nouvel arrivant livre le calendrier de développement et l'état d'avancement technique.[^dgsi116]
-- **L'invitation académique.** Un chercheur est invité par un ancien doctorant devenu enseignant à l'étranger. Sur place, réunions imposées avec cinq « experts » dont il n'obtient ni le nom ni la fonction, puis proposition d'argent en espèces. Au retour, son ordinateur a disparu de son bagage à main.[^dgsi118]
+**Le faux cabinet d'investissement.** Le dirigeant d'une start-up en difficulté est contacté sur un réseau professionnel par un cabinet qui dit représenter un fonds. L'échange paraît sérieux, et le dirigeant présente un produit en cours de conception. La vérification juridique révèle ensuite que ni le cabinet ni le fonds n'existent.[^dgsi116]
+
+**Le faux collègue.** Un profil se fait passer pour un salarié d'une société sensible et écrit à ses « collègues ». Un nouvel arrivant, qui ne connaît pas encore tout le monde, livre le calendrier de développement et l'état d'avancement technique.[^dgsi116]
+
+**L'invitation académique.** Un chercheur est invité par un ancien doctorant devenu enseignant à l'étranger. Sur place, on lui impose des réunions avec cinq « experts » dont il n'obtient ni le nom ni la fonction, puis on lui propose de l'argent en espèces. Au retour, son ordinateur a disparu de son bagage à main.[^dgsi118]
 
 En juin 2026, les services des Five Eyes ont décrit ensemble un mode opératoire attribué au renseignement militaire chinois : faux cabinets de conseil ou de recrutement avec un site crédible, annonces et contacts sur LinkedIn ou des sites d'emploi, commande de petits rapports payés quelques centaines de dollars, passage sur une messagerie privée, puis demandes de plus en plus proches de l'information protégée. Une information non classifiée les intéresse aussi : elle se recoupe.[^fiveeyes]
 
@@ -65,11 +67,11 @@ L'HUMINT d'entreprise — collecte d'information concurrentielle par des moyens 
 
 L'HUMINT d'entreprise légal se limite à la collecte d'informations disponibles ou accessibles par des moyens licites : conversations en salon professionnel (sans faux prétexte), debriefing de collaborateurs après un événement, analyse des déclarations publiques de concurrents, observation du marché. Il ne recourt ni à la tromperie, ni à l'usurpation d'identité, ni au recrutement de sources internes chez un concurrent. Le cadre est celui de la veille concurrentielle et de l'intelligence économique (renvoi vers le cours IE, Ch.8).
 
-La ligne de démarcation est claire dans le principe, plus floue en pratique :
+La ligne de démarcation est claire dans le principe, plus floue en pratique. Un concurrent qui parle librement, lors d'une conférence, à quelqu'un qui s'est présenté honnêtement relève de l'intelligence économique légitime.
 
-- Un concurrent qui parle librement lors d'une conférence à quelqu'un qui s'est présenté honnêtement : intelligence économique légitime.
-- La même conversation obtenue en se faisant passer pour un journaliste ou un universitaire : il n'existe pas en droit français de délit général de « faux prétexte », mais la démarche devient déloyale. Elle peut engager la responsabilité civile (concurrence déloyale, obtention illicite d'un secret des affaires, art. L.151-1 et L.151-4 du Code de commerce).
-- Le délit apparaît selon ce qui est fait : escroquerie si la tromperie obtient un bien, un service ou un acte préjudiciable (art. 313-1), usurpation d'identité si l'on prend celle d'une personne réelle pour nuire (art. 226-4-1), corruption si l'on paie un salarié du concurrent.
+La même conversation obtenue en se faisant passer pour un journaliste ou un universitaire change de nature. Il n'existe pas en droit français de délit général de « faux prétexte », mais la démarche devient déloyale. Elle peut engager la responsabilité civile, pour concurrence déloyale ou obtention illicite d'un secret des affaires (art. L.151-1 et L.151-4 du Code de commerce).
+
+Le délit apparaît selon ce qui est fait. C'est une escroquerie si la tromperie obtient un bien, un service ou un acte préjudiciable (art. 313-1), une usurpation d'identité si l'on prend celle d'une personne réelle pour nuire (art. 226-4-1), une corruption si l'on paie un salarié du concurrent.
 
 ## 3.5 Le rôle de l'OSINT dans le HUMINT
 

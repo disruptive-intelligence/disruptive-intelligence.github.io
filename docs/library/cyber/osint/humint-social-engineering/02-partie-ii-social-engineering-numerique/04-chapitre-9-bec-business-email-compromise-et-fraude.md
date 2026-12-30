@@ -13,10 +13,11 @@ up:
 
 Le Business Email Compromise est l'une des formes de cybercriminalité les plus coûteuses en pertes directes.
 
-- **États-Unis, 2025** : environ 3 milliards de dollars déclarés à l'IC3. C'est le deuxième poste, derrière la fraude à l'investissement.[^ic3-2]
-- **France, 2025, plaintes suivies par la police judiciaire** : 640 affaires de faux ordres de virement visant des entreprises ou des administrations, pour 43 millions d'euros (680 affaires et 36 millions en 2024). Le nombre baisse, le montant moyen monte.[^osmp-2]
-- **France, 2025, vu des banques** : la fraude par détournement de virement augmente de 62 % en valeur. Toutes victimes confondues, la fraude par manipulation atteint 516 millions d'euros (+34 %), soit 41,6 % de la fraude aux moyens de paiement.[^osmp-2]
-- **France, 2026, déclaratif** : 85 % des ETI et grandes entreprises et 60 % des PME disent avoir subi au moins une tentative de fraude en un an ; 40 % des entreprises ciblées en ont vu aboutir une.[^allianz]
+Aux **États-Unis**, environ 3 milliards de dollars ont été déclarés à l'IC3 en 2025, ce qui place le BEC au deuxième rang, derrière la fraude à l'investissement.[^ic3-2]
+
+En **France**, la police judiciaire a suivi en 2025 640 affaires de faux ordres de virement visant des entreprises ou des administrations, pour 43 millions d'euros, contre 680 affaires et 36 millions en 2024. Le nombre baisse, le montant moyen monte. Vue des banques, la fraude par détournement de virement augmente de 62 % en valeur. Toutes victimes confondues, la fraude par manipulation atteint 516 millions d'euros (+34 %), soit 41,6 % de la fraude aux moyens de paiement.[^osmp-2]
+
+Les sondages donnent une troisième image. En 2026, 85 % des ETI et grandes entreprises et 60 % des PME disent avoir subi au moins une tentative de fraude en un an, et 40 % des entreprises ciblées en ont vu aboutir une.[^allianz]
 
 ![Barres : investissement 8,6 milliards, BEC 3 milliards, faux support 2,1 milliards de dollars](../../../../assets/humint-social-engineering-ic3-top5-pertes.webp)
 
@@ -46,13 +47,11 @@ Le timing est choisi pour gêner la vérification : déplacement ou vol du dirig
 
 Les trucages vocaux et vidéo s'ajoutent désormais au BEC. L'affaire Arup (7.5) reste la plus documentée : un faux directeur financier en visioconférence, 15 virements, environ 25 millions de dollars.[^arup-2] L'employé avait d'abord douté de l'email reçu ; c'est la visioconférence qui l'a rassuré. Le trucage a servi à **lever un doute**, pas à formuler la demande.
 
-**Ce que cela change pour la vérification :**
+**Ce que cela change pour la vérification.** Un appel ou une visioconférence **entrants** ne prouvent plus rien, quelle que soit la ressemblance. **Le rappel reste valable**, à condition d'être émis par l'employé, vers un numéro déjà connu et pris dans l'annuaire. L'attaquant peut imiter une voix, pas répondre à la place du vrai numéro, sauf ligne détournée par SIM swap : d'où l'intérêt d'un second contact.
 
-- **Un appel ou une visioconférence entrants ne prouvent plus rien**, quelle que soit la ressemblance.
-- **Le rappel reste valable**, à condition d'être émis par l'employé, vers un numéro déjà connu et pris dans l'annuaire. L'attaquant peut imiter une voix, pas répondre à la place du vrai numéro (sauf ligne détournée par SIM swap, d'où l'intérêt d'un second contact).
-- **Un mot de passe convenu à l'avance**, changé régulièrement et jamais envoyé par email, suffit pour les demandes urgentes du dirigeant.
-- **La question personnelle est à éviter** : la réponse se trouve souvent en ligne.
-- **Le dirigeant doit s'engager par écrit** : « Je ne demanderai jamais un virement hors procédure, et je ne reprocherai jamais une vérification. »
+Pour les demandes urgentes du dirigeant, un **mot de passe convenu à l'avance** suffit, s'il est changé régulièrement et jamais envoyé par email. La question personnelle est en revanche à éviter, car la réponse se trouve souvent en ligne.
+
+Le dernier point relève de la direction plus que de la technique. Le dirigeant **s'engage par écrit** : « Je ne demanderai jamais un virement hors procédure, et je ne reprocherai jamais une vérification. » Sans cet engagement, l'employé hésitera toujours à raccrocher.
 
 ## 9.5 Défense contre le BEC
 
@@ -62,12 +61,9 @@ La défense contre le BEC est fondamentalement procédurale, pas technologique. 
 
 **P0 — Procédure de vérification des changements de coordonnées bancaires.** Tout changement d'IBAN (fournisseur, prestataire, client) fait l'objet d'un callback au fournisseur sur un numéro de référence connu, indépendamment du canal par lequel le changement a été demandé.
 
-**P0 — Utiliser les protections bancaires récentes.**
+**P0 — Utiliser les protections bancaires récentes.** Depuis le 9 octobre 2025, la **vérification du bénéficiaire** oblige la banque à comparer le nom saisi et le titulaire de l'IBAN avant un virement en euros. Un avertissement « ne correspond pas » suspend le paiement et déclenche un rappel. Il faut vérifier si le service couvre les virements envoyés par fichier, où l'entreprise peut y renoncer.
 
-- **Vérification du bénéficiaire** : depuis le 9 octobre 2025, la banque compare le nom saisi et le titulaire de l'IBAN avant un virement en euros. Un avertissement « ne correspond pas » suspend le paiement et déclenche un rappel. Vérifier si le service couvre les virements envoyés par fichier, où l'entreprise peut y renoncer.
-- **Limites du contrôle** : il ne couvre pas les virements internationaux ou en devises, et un compte ouvert au nom d'une société presque homonyme peut passer.
-- **Fichier national des comptes signalés** : opérationnel depuis mai 2026, il permet aux banques de partager les IBAN suspects.[^osmp-2]
-- **Plafonds** : fixer un plafond bas pour le virement instantané et une liste de bénéficiaires approuvés.
+Ce contrôle a ses limites : il ne couvre pas les virements internationaux ou en devises, et un compte ouvert au nom d'une société presque homonyme peut passer. Deux protections le complètent. Le **fichier national des comptes signalés**, opérationnel depuis mai 2026, permet aux banques de partager les IBAN suspects.[^osmp-2] Et l'entreprise peut fixer elle-même un **plafond** bas pour le virement instantané, avec une liste de bénéficiaires approuvés.
 
 **P1 — Formation ciblée.** Les profils à risque (DAF, comptabilité, assistantes de direction, service achats) reçoivent une formation spécifique sur les scénarios de BEC avec des simulations réalistes.
 
@@ -77,13 +73,15 @@ La défense contre le BEC est fondamentalement procédurale, pas technologique. 
 
 ## 9.6 Qui paie, et que faire dans l'heure
 
-**La responsabilité de la banque n'est pas automatique.** Deux situations à ne pas confondre :
+**La responsabilité de la banque n'est pas automatique**, et deux situations sont à distinguer.
 
-- **Faux conseiller bancaire** (un particulier est poussé à valider des opérations par quelqu'un qui affiche le numéro de sa banque) : la Cour de cassation a jugé en 2024 que tomber dans ce piège n'est pas en soi une négligence grave. La preuve de la négligence revient à la banque.[^cassconseiller]
-- **Fraude au président** : le salarié a voulu le virement, qui est donc une opération autorisée. Le remboursement de droit ne joue pas. La banque peut être condamnée si elle a laissé passer une anomalie apparente (montant, pays, fréquence, bénéficiaire inhabituel) sans la vérifier ; les arrêts de juin et novembre 2025 précisent cette appréciation, au cas par cas.[^casspresident]
-- **À venir** : le règlement européen sur les services de paiement, signé en décembre 2026 et applicable environ 21 mois après son entrée en vigueur, impose le remboursement quand le fraudeur s'est fait passer pour la banque. L'usurpation d'un dirigeant ou d'un fournisseur n'est pas couverte par cette règle.[^psr]
+Dans la fraude au **faux conseiller bancaire**, un particulier est poussé à valider des opérations par quelqu'un qui affiche le numéro de sa banque. La Cour de cassation a jugé en 2024 que tomber dans ce piège n'est pas en soi une négligence grave. La preuve de la négligence revient à la banque.[^cassconseiller]
 
-**Dans l'heure :**
+Dans la **fraude au président**, le salarié a voulu le virement, qui est donc une opération autorisée. Le remboursement de droit ne joue pas. La banque peut être condamnée si elle a laissé passer une anomalie apparente (montant, pays, fréquence, bénéficiaire inhabituel) sans la vérifier ; les arrêts de juin et novembre 2025 précisent cette appréciation, au cas par cas.[^casspresident]
+
+Le droit va encore évoluer. Le règlement européen sur les services de paiement, signé en décembre 2026 et applicable environ 21 mois après son entrée en vigueur, impose le remboursement quand le fraudeur s'est fait passer pour la banque. L'usurpation d'un dirigeant ou d'un fournisseur n'est pas couverte par cette règle.[^psr]
+
+**Dans l'heure**, l'ordre des actions compte, car les fonds repartent vite vers d'autres comptes :
 
 1. Appeler sa banque pour demander le rappel des fonds (*recall*) et le blocage des virements en attente. Confirmer par écrit.
 2. Conserver les emails avec leurs en-têtes, les numéros, les heures d'appel, les ordres de virement. Ne rien supprimer.

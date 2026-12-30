@@ -11,11 +11,9 @@ up:
 
 ## 7.1 Pourquoi le vishing est plus dangereux que le phishing
 
-Le vishing (voice phishing) est passé en deux ans du statut de technique secondaire à celui de vecteur majeur :
+Le vishing (*voice phishing*) est passé en deux ans du statut de technique secondaire à celui de vecteur majeur. Dans les enquêtes de Mandiant en 2025, il est le deuxième vecteur initial (11 %), et le premier dans les compromissions d'environnements cloud (23 %).[^mtrends-2]
 
-- **Deuxième vecteur initial** dans les enquêtes de Mandiant en 2025 (11 %), et premier dans les compromissions d'environnements cloud (23 %).[^mtrends-2]
-- **Souvent le point de départ d'extorsions** : l'appel ne vise pas l'argent directement, mais un accès SSO qui ouvre toutes les applications.
-- **Peu entraîné** : la plupart des programmes de sensibilisation ne simulent que l'email.
+Il est souvent le point de départ d'une extorsion : l'appel ne vise pas l'argent directement, mais un accès SSO qui ouvre toutes les applications. Et il trouve des équipes peu entraînées, puisque la plupart des programmes de sensibilisation ne simulent que l'email.
 
 Plusieurs facteurs expliquent son efficacité.
 
@@ -55,13 +53,11 @@ La voix est un outil qui se travaille. Les red teamers expérimentés maîtrisen
 
 Le caller ID spoofing permet à l'attaquant d'afficher un numéro de téléphone arbitraire sur l'écran de la cible. Des services en ligne (SpoofCard, SpoofTel — attention, l'usage est réglementé dans de nombreuses juridictions et interdit pour fraude) et des services VoIP configurables ont longtemps permis de simuler le numéro du standard, du prestataire ou d'un supérieur. C'est devenu plus difficile en France, sans disparaître.
 
-**L'authentification des numéros.**
+**L'authentification des numéros.** Aux **États-Unis**, le protocole STIR/SHAKEN (*Secure Telephony Identity Revisited / Signature-based Handling of Asserted information using toKENs*) est déployé depuis 2021. L'opérateur d'origine signe l'appel, l'opérateur d'arrivée vérifie la signature.
 
-- **États-Unis** : protocole STIR/SHAKEN, déployé depuis 2021. L'opérateur d'origine signe l'appel, l'opérateur d'arrivée vérifie.
-- **France** : le mécanisme d'authentification des numéros (MAN), issu de la loi du 24 juillet 2020, repose sur le même principe. Un appel mal signé doit être coupé. Généralisé depuis octobre 2024, il ne couvrait au départ que les numéros fixes en pratique.
-- **Numéros mobiles** : depuis le 1er janvier 2026, un appel venant de l'étranger avec un 06 ou 07 non authentifié s'affiche en numéro masqué.
-- **Contrôle** : les signalements d'usurpation reçus par l'Arcep sont passés de 531 en 2023 à plus de 19 000 en 2025. Elle a ouvert en janvier 2026 une enquête visant l'ensemble des opérateurs.[^man]
-- **Numéros qui n'appellent jamais** : depuis juin 2026, les banques testent avec les opérateurs le blocage des appels émis depuis des numéros réservés à la réception, comme ceux d'opposition.[^osmp]
+En **France**, le mécanisme d'authentification des numéros (MAN), issu de la loi du 24 juillet 2020, repose sur le même principe : un appel mal signé doit être coupé. Généralisé depuis octobre 2024, il ne couvrait au départ que les numéros fixes en pratique. Depuis le 1er janvier 2026, un appel venant de l'étranger avec un 06 ou 07 non authentifié s'affiche en numéro masqué.
+
+Le dispositif reste imparfait. Les signalements d'usurpation reçus par l'Arcep sont passés de 531 en 2023 à plus de 19 000 en 2025, et l'autorité a ouvert en janvier 2026 une enquête visant l'ensemble des opérateurs.[^man] Une mesure complémentaire concerne les numéros qui n'appellent jamais : depuis juin 2026, les banques testent avec les opérateurs le blocage des appels émis depuis des numéros réservés à la réception, comme ceux d'opposition.[^osmp]
 
 **Ce que cela ne règle pas** : un appel depuis un vrai numéro loué par l'attaquant, un appel par messagerie (WhatsApp, Teams), un opérateur peu rigoureux. La règle reste de ne jamais agir sur la base d'un appel entrant, et de rappeler sur un numéro de référence connu (annuaire interne, site officiel).
 
@@ -69,11 +65,13 @@ Le caller ID spoofing permet à l'attaquant d'afficher un numéro de téléphone
 
 Le clonage vocal est devenu banal : quelques secondes à quelques minutes d'enregistrement suffisent à des services commerciaux ou à des modèles libres. L'oreille n'est plus un contrôle. Dans deux petites études de 2026, les participants ont fait moins bien que le hasard : 37,5 % de bonnes réponses en situation de vishing pour la première, et une parole entièrement synthétique prise le plus souvent pour une vraie voix dans la seconde.[^voix]
 
-**Cas documentés :**
+Plusieurs affaires publiques permettent de voir comment ces trucages sont réellement employés.
 
-- **Arup, Hong Kong, janvier 2024.** Un employé du bureau de Hong Kong exécute 15 virements, pour 200 millions de dollars de Hong Kong (environ 25 millions de dollars), après une visioconférence où apparaissaient le directeur financier et des collègues. D'après la police locale, il s'agissait pour l'essentiel de vidéos préparées à partir d'images publiques, avec très peu d'échanges, et non d'un trucage en temps réel de tous les participants.[^arup]
-- **Groupe industriel français, 2025.** Un responsable de site reçoit une visioconférence avec le visage et la voix de son dirigeant, puis une demande de virement pour une acquisition. La demande lui paraît anormale : il raccroche et vérifie par la voie habituelle.[^dgsi117-2]
-- **New York, novembre 2026.** Trois personnes sont inculpées pour avoir imité la voix, parfois l'image, de PDG, puis celle d'avocats chargés de guider les virements. Le montant avancé par l'accusation est de 129 millions de dollars.[^sdny]
+**Arup, Hong Kong, janvier 2024.** Un employé du bureau de Hong Kong exécute 15 virements, pour 200 millions de dollars de Hong Kong (environ 25 millions de dollars), après une visioconférence où apparaissaient le directeur financier et des collègues. D'après la police locale, il s'agissait pour l'essentiel de vidéos préparées à partir d'images publiques, avec très peu d'échanges, et non d'un trucage en temps réel de tous les participants.[^arup]
+
+**Un groupe industriel français, 2025.** Un responsable de site reçoit une visioconférence avec le visage et la voix de son dirigeant, puis une demande de virement pour une acquisition. La demande lui paraît anormale : il raccroche et vérifie par la voie habituelle.[^dgsi117-2]
+
+**New York, novembre 2026.** Trois personnes sont inculpées pour avoir imité la voix, parfois l'image, de PDG, puis celle d'avocats chargés de guider les virements. Le montant avancé par l'accusation est de 129 millions de dollars.[^sdny]
 
 **Ce que ces cas ont en commun** : le trucage ne sert qu'à l'entrée en matière. Ce qui trahit l'attaque est la demande elle-même (virement inhabituel, secret, urgence, canal inhabituel), pas un défaut de l'image.
 
@@ -92,12 +90,13 @@ C'est aujourd'hui le scénario le plus coûteux pour une entreprise équipée d'
 5. Il supprime les emails d'alerte (« nouvelle méthode de sécurité ajoutée ») et copie les données des applications reliées au SSO.
 6. L'extorsion arrive par message, parfois depuis un compte interne détourné.
 
-**Ce qui l'arrête, du plus efficace au moins efficace :**
+Cette suite se coupe à plusieurs endroits, et les mesures n'ont pas toutes la même force.
 
-- Une authentification liée au domaine (clé FIDO2, passkey) : la page relais ne reçoit rien d'utilisable. Retirer aussi SMS, appel et simple notification des méthodes de secours, sinon l'attaquant demande de passer par là.
-- L'ajout d'un second facteur limité aux appareils gérés, avec une vérification renforcée.
-- Une règle connue de tous : **le support n'appelle jamais pour faire saisir un mot de passe, un code ou enregistrer une clé**. En cas d'appel, raccrocher et ouvrir un ticket.
-- La détection : ajout d'un facteur précédé d'échecs ou d'abandons, même adresse IP qui enregistre plusieurs utilisateurs, suppression des alertes de sécurité dans la boîte, lecture massive de fichiers par un script.
+La plus efficace est une **authentification liée au domaine** (clé FIDO2, passkey), car la page relais ne reçoit alors rien d'utilisable. Il faut aussi retirer SMS, appel et simple notification des méthodes de secours, sinon l'attaquant demande de passer par là. Vient ensuite l'**ajout d'un second facteur limité aux appareils gérés**, avec une vérification renforcée, qui bloque l'étape 4.
+
+Une **règle connue de tous** fait le reste : le support n'appelle jamais pour faire saisir un mot de passe, un code ou enregistrer une clé. En cas d'appel, on raccroche et l'on ouvre un ticket.
+
+La **détection** arrive en dernier recours. Les signaux à surveiller sont l'ajout d'un facteur précédé d'échecs ou d'abandons, une même adresse IP qui enregistre plusieurs utilisateurs, la suppression des alertes de sécurité dans la boîte et la lecture massive de fichiers par un script.
 
 [^mtrends-2]: Mandiant, [M-Trends 2026](https://cloud.google.com/security/resources/m-trends), rapport sur les enquêtes de 2025.
 [^milgram-2]: S. A. Haslam, S. Loughnan et G. Perry, [Meta-Milgram: An Empirical Synthesis of the Obedience Experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC3976349), PLOS ONE, 2014.

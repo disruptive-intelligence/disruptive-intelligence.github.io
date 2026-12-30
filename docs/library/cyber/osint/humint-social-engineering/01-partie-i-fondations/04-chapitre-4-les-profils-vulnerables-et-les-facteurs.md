@@ -51,9 +51,7 @@ Le modèle MICE (Money, Ideology, Coercion, Ego) est le cadre classique du rense
 
 **RASCLS : la critique de MICE.** En 2013, Randy Burkett, dans la revue interne de la CIA, reproche à MICE de réduire la source à ses faiblesses et de mal expliquer pourquoi elle reste. Il propose RASCLS, tiré de Cialdini : Reciprocity, Authority, Scarcity, Commitment (and consistency), Liking, Social proof.[^rascls]
 
-- **MICE** répond à la question « pourquoi cette personne accepterait-elle ? ».
-- **RASCLS** répond à la question « comment la relation est-elle construite et entretenue ? ».
-- Les deux se combinent : pour l'analyse défensive d'une approche, chercher d'abord le levier (MICE), puis la technique visible dans les échanges (RASCLS).
+Les deux grilles ne s'opposent pas. **MICE** répond à la question « pourquoi cette personne accepterait-elle ? », **RASCLS** à la question « comment la relation est-elle construite et entretenue ? ». Pour l'analyse défensive d'une approche, on cherche d'abord le levier (MICE), puis la technique visible dans les échanges (RASCLS).
 
 ## 4.4 Les insiders involontaires
 

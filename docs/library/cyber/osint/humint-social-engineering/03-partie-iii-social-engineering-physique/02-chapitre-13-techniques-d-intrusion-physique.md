@@ -51,16 +51,15 @@ La faisabilité du clonage dépend de la puce, mais aussi de deux points moins v
 
 **RFID basse fréquence (125 kHz)** — HID ProxCard, EM4100 : facilement clonable avec un Proxmark3, un Flipper Zero ou même des lecteurs/graveurs basiques disponibles en ligne. La lecture peut se faire à distance de quelques centimètres (suffisant pour lire un badge dans la poche d'un employé qui passe près de vous) et la copie sur un badge vierge prend quelques secondes.
 
-**RFID haute fréquence (13,56 MHz)** : quatre niveaux très différents.
+**RFID haute fréquence (13,56 MHz).** Sous cette même fréquence se trouvent des technologies de niveaux très différents. **MIFARE Classic** a un chiffrement cassé depuis 2008. En 2024, Quarkslab a en plus trouvé une porte dérobée dans des puces compatibles très répandues (FM11RF08S et la génération précédente), qui permet la copie en quelques minutes d'accès au badge.[^fudan] Ces badges sont à remplacer. **iCLASS d'origine** est également cassé.
 
-- **MIFARE Classic** : chiffrement cassé depuis 2008. En 2024, Quarkslab a en plus trouvé une porte dérobée dans des puces compatibles très répandues (FM11RF08S et la génération précédente), qui permet la copie en quelques minutes d'accès au badge.[^fudan] À remplacer.
-- **iCLASS d'origine** : également cassé.
-- **iCLASS SE et Seos** : la carte Seos est solide, mais la clé standard commune à la plupart des clients a été extraite d'un équipement en 2024. Un site qui utilise cette clé n'est plus protégé contre le clonage ; un site qui a ses propres clés (« Elite » ou personnalisées) l'est.[^iclass]
-- **MIFARE DESFire EV2/EV3** : solide si le contrôle repose sur une application chiffrée et des clés propres au site. Si le lecteur ne lit que le numéro de série (UID), le badge se copie comme un modèle bas de gamme, quel que soit son prix.
+**iCLASS SE et Seos** demandent plus de nuance. La carte Seos est solide, mais la clé standard commune à la plupart des clients a été extraite d'un équipement en 2024. Un site qui utilise cette clé n'est plus protégé contre le clonage ; un site qui a ses propres clés (« Elite » ou personnalisées) l'est.[^iclass]
+
+**MIFARE DESFire EV2/EV3** est solide si le contrôle repose sur une application chiffrée et des clés propres au site. Si le lecteur ne lit que le numéro de série (UID), le badge se copie comme un modèle bas de gamme, quel que soit son prix.
 
 **NFC mobile et badges virtuels** — Apple Wallet, Google Wallet : difficiles à cloner car les clés restent dans une zone protégée du smartphone. C'est l'une des raisons de la migration progressive vers les badges mobiles dans les entreprises à sécurité renforcée.
 
-**Défense, par ordre d'effet :**
+**La défense** suit un ordre d'effet. Avant d'acheter quoi que ce soit, il faut savoir ce que l'installation vérifie vraiment :
 
 1. Demander à l'installateur ce que le lecteur vérifie : UID ou authentification chiffrée ? Clé du fabricant ou clé du site ?
 2. Désactiver sur les lecteurs les technologies anciennes (125 kHz, MIFARE Classic) dès la fin de la migration.

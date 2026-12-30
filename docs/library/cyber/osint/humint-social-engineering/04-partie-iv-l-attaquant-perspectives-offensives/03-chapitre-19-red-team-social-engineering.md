@@ -19,12 +19,11 @@ Le red team social engineering est une prestation professionnelle encadrée par 
 
 **Les rules of engagement** complètent la lettre de mission avec les détails opérationnels : horaires autorisés, zones interdites (zones classifiées, locaux syndicaux, infirmerie), techniques exclues, procédure de communication avec le commanditaire (reports intermédiaires, alertes), gestion des découvertes incidentes (si le red team découvre une intrusion réelle pendant le test — qui prévenir et comment).
 
-**Le cas du secteur financier.** Le règlement DORA impose à certaines entités financières des tests fondés sur la menace (TLPT). Son règlement délégué 2025/1190 est un bon modèle, même hors de ce secteur :[^tlpt]
+**Le cas du secteur financier.** Le règlement DORA impose à certaines entités financières des tests fondés sur la menace (TLPT). Son règlement délégué 2025/1190 est un bon modèle, même hors de ce secteur.[^tlpt]
 
-- phase active d'au moins **12 semaines** ;
-- plan de test qui écrit noir sur blanc les techniques permises et interdites, dont les **limites éthiques de l'ingénierie sociale** et la protection de la vie privée des personnes ;
-- testeurs aux compétences attestées, y compris en intrusion physique et en ingénierie sociale, et couverts par une assurance professionnelle ;
-- **coup de pouce** (*leg-up*) : si l'équipe est bloquée, le commanditaire lui donne l'accès suivant, pour ne pas passer des semaines sur une seule porte.
+La phase active dure au moins **12 semaines**, menée par des testeurs aux compétences attestées, y compris en intrusion physique et en ingénierie sociale, et couverts par une assurance professionnelle. Le plan de test écrit noir sur blanc les techniques permises et interdites, dont les **limites éthiques de l'ingénierie sociale** et la protection de la vie privée des personnes.
+
+Le texte prévoit aussi le **coup de pouce** (*leg-up*) : si l'équipe est bloquée, le commanditaire lui donne l'accès suivant, pour ne pas passer des semaines sur une seule porte.
 
 ## 19.2 La planification
 
@@ -52,12 +51,11 @@ Le red teamer a un pouvoir de manipulation — et la responsabilité qui va avec
 
 La confidentialité des résultats individuels est un impératif. Le rapport ne doit pas permettre au commanditaire d'identifier et de sanctionner un employé spécifique sur la base de sa vulnérabilité au social engineering — sauf si cette vulnérabilité révèle un manquement grave et délibéré aux procédures (ce qui est différent d'un échec face à un social engineering sophistiqué).
 
-**Ce que dit le droit du travail** (le premier point est souvent oublié) :
+**Ce que dit le droit du travail.** Le point le plus souvent oublié est l'**information préalable** : aucun dispositif d'évaluation ou de collecte de données ne peut être utilisé sans que les salariés en aient été informés (art. L.1222-3 et L.1222-4 du Code du travail). On annonce donc que des tests auront lieu dans l'année, sans dire quand ni comment. Le **CSE** est lui aussi informé et consulté, avant la mise en place de moyens permettant de contrôler l'activité (art. L.2312-38).[^cnilcse]
 
-- **Information préalable** : aucun dispositif d'évaluation ou de collecte de données ne peut être utilisé sans que les salariés en aient été informés (art. L.1222-3 et L.1222-4 du Code du travail). On annonce donc que des tests auront lieu dans l'année, sans dire quand ni comment.
-- **CSE** : il est informé et consulté avant la mise en place de moyens permettant de contrôler l'activité (art. L.2312-38).[^cnilcse]
-- **Proportionnalité** : art. L.1121-1. Le détail nominatif reste entre les mains de très peu de personnes et n'est pas conservé.
-- **Sanction** : un simple clic n'est pas une faute. Un arrêt de juin 2026 concerne un cas très différent : un salarié qui cliquait volontairement et saisissait des insultes dans les pages de test. Il rappelle aussi que la violation du RGPD par l'employeur n'ouvre droit à réparation que si un préjudice est prouvé.[^soc2026]
+Le principe de **proportionnalité** (art. L.1121-1) s'applique ensuite aux résultats : le détail nominatif reste entre les mains de très peu de personnes et n'est pas conservé.
+
+Quant à la **sanction**, un simple clic n'est pas une faute. Un arrêt de juin 2026 concerne un cas très différent, celui d'un salarié qui cliquait volontairement et saisissait des insultes dans les pages de test. Il rappelle aussi que la violation du RGPD par l'employeur n'ouvre droit à réparation que si un préjudice est prouvé.[^soc2026]
 
 ## 19.6 OPSEC du praticien
 
@@ -73,12 +71,11 @@ L'OPSEC (Operational Security) du praticien est un aspect souvent négligé de l
 
 **Les limites légales.** La lettre de mission est l'accord de l'organisation. Elle ne remplace pas le consentement des personnes ni celui des tiers.
 
-- **Enregistrer une conversation** : l'article 226-1 du Code pénal exige le consentement de **celui qui parle**. L'employeur ne peut pas le donner à la place de ses salariés. Conserver ou diffuser un enregistrement illicite est aussi un délit (art. 226-2).[^enreg]
-- **Entrer dans des locaux** : l'accord doit venir de celui qui en a la maîtrise. Dans un immeuble partagé, cela inclut le bailleur ou le gestionnaire pour les parties communes.
-- **Usurper une identité réelle** : accord écrit du prestataire ou de la personne, sinon une société fictive.
-- **Jouer un agent public** : interdit dans tous les cas.
-- **Fabriquer un badge ou un bon d'intervention** : seulement les modèles listés au contrat, détruits à la fin.
-- **Ouvrir ou détourner le courrier et la messagerie de quelqu'un** : protégé par le secret des correspondances (art. 226-15).
+**Enregistrer une conversation** est le piège le plus courant. L'article 226-1 du Code pénal exige le consentement de **celui qui parle**, et l'employeur ne peut pas le donner à la place de ses salariés. Conserver ou diffuser un enregistrement illicite est aussi un délit (art. 226-2).[^enreg]
+
+**Entrer dans des locaux** suppose l'accord de celui qui en a la maîtrise. Dans un immeuble partagé, cela inclut le bailleur ou le gestionnaire pour les parties communes. **Usurper une identité réelle** demande l'accord écrit du prestataire ou de la personne ; à défaut, on invente une société fictive. **Jouer un agent public** est interdit dans tous les cas.
+
+**Fabriquer un badge ou un bon d'intervention** n'est possible que pour les modèles listés au contrat, détruits à la fin. Enfin, le courrier et la messagerie de quelqu'un sont protégés par le secret des correspondances (art. 226-15) : les ouvrir ou les détourner sort du cadre du test.
 
 **Un cas d'école.** En 2019, deux testeurs de la société Coalfire sont arrêtés de nuit dans un tribunal de l'Iowa. Ils avaient une lettre, signée par l'administration judiciaire de l'État ; le bâtiment appartenait au comté, dont le shérif n'avait pas été prévenu. Une vingtaine d'heures de détention, des poursuites abandonnées ensuite, et un accord de 600 000 dollars en janvier 2026.[^coalfire] La question à poser avant toute intrusion n'est pas « avons-nous une signature ? », mais « celle de qui ? ».
 

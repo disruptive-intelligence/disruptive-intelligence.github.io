@@ -33,10 +33,9 @@ Le ciblage des prestataires et des partenaires est une technique APT en expansio
 
 **Les informaticiens nord-coréens.** Des travailleurs de Corée du Nord se font embaucher à distance sous une fausse identité, avec CV fabriqué, photo retouchée ou générée, et parfois un visage truqué en entretien.
 
-- **But premier** : le salaire, reversé au régime. S'y ajoutent le vol de code et, une fois démasqués, le chantage.
-- **Relais locaux** : des complices reçoivent les ordinateurs d'entreprise et les gardent allumés dans des « fermes » pour que la connexion paraisse locale. Le FBI en avait repéré plus de 40 en octobre 2026.
-- **Déplacement vers l'Europe** : la pression américaine les pousse vers d'autres pays. L'Union européenne et onze autres pays ont pris des sanctions en octobre 2026.[^rpdc]
-- **Poids réel** : ils expliquent l'essentiel des dossiers de « menace interne » traités par Mandiant en 2025 (6 % des enquêtes).[^mtrends-3]
+Le but premier est le salaire, reversé au régime. S'y ajoutent le vol de code et, une fois ces travailleurs démasqués, le chantage. Le montage repose sur des relais locaux : des complices reçoivent les ordinateurs d'entreprise et les gardent allumés dans des « fermes », pour que la connexion paraisse locale. Le FBI en avait repéré plus de 40 en octobre 2026.
+
+La pression américaine les pousse désormais vers d'autres pays, dont l'Europe. L'Union européenne et onze autres pays ont pris des sanctions en octobre 2026.[^rpdc] Leur poids est loin d'être anecdotique : ils expliquent l'essentiel des dossiers de « menace interne » traités par Mandiant en 2025, soit 6 % des enquêtes.[^mtrends-3]
 
 Les vérifications à l'embauche sont détaillées en 10.3.
 

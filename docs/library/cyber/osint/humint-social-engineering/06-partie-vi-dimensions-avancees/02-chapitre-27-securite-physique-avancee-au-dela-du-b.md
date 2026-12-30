@@ -38,11 +38,11 @@ Dans le cadre d'un red team autorisé, les techniques de bypass physique complè
 
 *Une serrure à goupilles, clé insérée : la clé aligne toutes les goupilles sur la même ligne, et le cylindre peut tourner. Image : Wapcaplet et Pbroks13, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pin_tumbler_with_key.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
 
-**Portes à verrouillage électrique.** Trois points à contrôler lors d'un audit :
+**Portes à verrouillage électrique.** Trois points sont à contrôler lors d'un audit. Le premier est **la demande de sortie (REX, *Request to Exit*)** : une ventouse se libère de l'intérieur par un bouton ou un détecteur. Un détecteur de mouvement trop sensible ou mal orienté peut se déclencher depuis l'extérieur. On vérifie donc son réglage, et que l'ouverture est journalisée.
 
-- **La demande de sortie (REX)** : une ventouse se libère de l'intérieur par un bouton ou un détecteur. Un détecteur de mouvement trop sensible ou mal orienté peut se déclencher depuis l'extérieur. Vérifier son réglage, et que l'ouverture est journalisée.
-- **Le pêne** : une porte simplement claquée, sans pêne verrouillé, ne résiste pas. Contrôler l'ajustement de la porte, le contre-pêne et la présence d'une cornière de protection.
-- **La coupure de courant** : une ventouse s'ouvre quand l'alimentation tombe, ce que la sécurité incendie impose souvent. Prévoir une alimentation de secours et une alarme, jamais supprimer la fonction : l'évacuation des personnes passe avant.
+Le deuxième est **le pêne**. Une porte simplement claquée, sans pêne verrouillé, ne résiste pas ; on contrôle l'ajustement de la porte, le contre-pêne et la présence d'une cornière de protection.
+
+Le troisième est **la coupure de courant**. Une ventouse s'ouvre quand l'alimentation tombe, ce que la sécurité incendie impose souvent. On prévoit une alimentation de secours et une alarme, sans jamais supprimer la fonction : l'évacuation des personnes passe avant.
 
 **Les faiblesses architecturales.** Faux plafonds (passage entre deux pièces par le plénum), gaines techniques (passage par les conduits de câblage ou de ventilation), fenêtres non verrouillées aux étages supérieurs, cloisons légères (une cloison qui s'arrête au faux plafond ne ferme pas la pièce). Un audit de sécurité physique sérieux inclut l'évaluation de ces vecteurs.
 
@@ -54,12 +54,9 @@ Les implants physiques sont des dispositifs matériels déployés par le red tea
 
 **Implant réseau.** LAN Turtle (implant qui se place sur un port Ethernet et fournit un accès distant au réseau interne), rogue access point WiFi (Raspberry Pi ou device dédié émettant un réseau WiFi qui capture les connections ou fournit un accès au réseau filaire), keylogger hardware (se place entre le clavier et le port USB — capture toutes les frappes).
 
-**Des cas réels, pas seulement des tests :**
+Ces implants ne se rencontrent pas seulement dans les tests. Dans **une banque, en 2025**, un Raspberry Pi avec modem 4G est découvert sur le commutateur d'un distributeur de billets. Le modem donnait au groupe, suivi sous le nom UNC2891, un accès qui ne passait pas par le pare-feu.[^unc2891] À Sète, en décembre 2025, un outil d'accès à distance est trouvé à bord du ferry **Fantastic**. Un membre d'équipage est mis en examen et l'enquête est confiée à la DGSI.[^ferry]
 
-- **Une banque, 2025.** Un Raspberry Pi avec modem 4G est découvert sur le commutateur d'un distributeur de billets. Le modem donnait au groupe, suivi sous le nom UNC2891, un accès qui ne passait pas par le pare-feu.[^unc2891]
-- **Ferry Fantastic, Sète, décembre 2025.** Un outil d'accès à distance est trouvé à bord. Un membre d'équipage est mis en examen et l'enquête est confiée à la DGSI.[^ferry]
-
-**Défense** : authentification des équipements sur le réseau (802.1X), ports inutilisés coupés, prises des zones publiques isolées, inventaire des baies avec photos de référence, alerte à l'apparition d'un équipement inconnu, attention aux modems cellulaires qui ne passent pas par le réseau surveillé.
+**La défense** commence sur le réseau, avec l'authentification des équipements (802.1X), les ports inutilisés coupés et les prises des zones publiques isolées. Elle continue dans les locaux : un inventaire des baies avec photos de référence permet de voir ce qui a été ajouté. Une alerte signale l'apparition d'un équipement inconnu, en gardant à l'esprit qu'un modem cellulaire ne passe pas par le réseau surveillé.
 
 La documentation de chaque implant déployé (localisation, horodatage, durée de présence, données collectées) est une obligation du rapport de red team. Chaque implant porte une étiquette avec le contact de la mission et chiffre ses données. Tous doivent être retirés à la fin du test — un implant oublié constitue une vulnérabilité réelle.
 

@@ -33,12 +33,9 @@ Au-delà de l'infrastructure physique, le red teamer observe les comportements d
 
 ## 12.3 Le dumpster diving
 
-La fouille des poubelles (dumpster diving) reste une technique de reconnaissance basique mais efficace. Son cadre en France :
+La fouille des poubelles (dumpster diving) reste une technique de reconnaissance basique mais efficace. En France, un sac déposé sur la voie publique est en principe considéré comme abandonné, donc il n'y a pas de vol. Certaines communes interdisent toutefois la fouille par arrêté, sous peine d'amende.
 
-- **Sac déposé sur la voie publique** : l'objet est en principe considéré comme abandonné, donc pas de vol.
-- **Contenu encore protégé** : la Cour de cassation a jugé en 2022 qu'un sac poubelle peut relever de la vie privée. Prendre et exploiter des documents nominatifs pose aussi une question de RGPD.
-- **Arrêté municipal** : certaines communes interdisent la fouille, sous peine d'amende.
-- **Bennes dans l'enceinte de l'entreprise** : l'accès n'est pas libre. Il faut que la lettre de mission le prévoie, et l'accord du syndic ou du bailleur si le local est partagé.[^poubelles]
+Le contenu, lui, peut rester protégé. La Cour de cassation a jugé en 2022 qu'un sac poubelle peut relever de la vie privée, et prendre ou exploiter des documents nominatifs pose aussi une question de RGPD. Quant aux bennes situées dans l'enceinte de l'entreprise, leur accès n'est pas libre : la lettre de mission doit le prévoir, avec l'accord du syndic ou du bailleur si le local est partagé.[^poubelles]
 
 Les trouvailles typiques incluent : documents imprimés non déchiquetés (organigrammes, listes de diffusion, procès-verbaux de réunion, rapports intermédiaires), badges expirés (qui peuvent servir de modèle pour la fabrication d'un faux badge visuellement crédible), post-its avec des mots de passe ou des codes, matériel informatique mis au rebut (disques durs non effacés, clés USB, téléphones), et emballages de matériel révélant les technologies utilisées (cartons de serveurs, de switches, d'équipements de sécurité).
 

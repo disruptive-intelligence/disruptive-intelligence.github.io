@@ -11,11 +11,11 @@ up:
 
 ## 26.1 Le phishing AI-powered
 
-Les grands modèles de langage changent le phishing sur trois points :
+Les LLM (*Large Language Models*) transforment le phishing sur trois points. **La langue** d'abord : la barrière qui protégeait les cibles francophones, les phishings en mauvais français, a disparu. Une faute reste un indice, son absence n'en est plus un. Le modèle adapte aussi le registre et les conventions au contexte culturel de la cible : un email destiné à un cadre allemand ne ressemblera pas à celui destiné à un ingénieur japonais.
 
-- **La langue** : le message mal écrit n'est plus la norme, en français comme ailleurs. Une faute reste un indice, son absence n'en est plus un.
-- **La personnalisation** : le profil public de la cible (poste, publications, projets) alimente un message sur mesure en quelques secondes. Dans une expérience sur 101 volontaires, les messages entièrement produits par IA ont obtenu 54 % de clics, autant que ceux d'experts humains, contre 12 % pour des messages génériques.[^heiding-3]
-- **Le coût** : ce niveau de personnalisation, réservé aux cibles de valeur, devient rentable pour tout le monde.
+**La personnalisation** ensuite. Le profil public de la cible (poste, publications, projets) alimente un message sur mesure en quelques secondes. Dans une expérience sur 101 volontaires, les messages entièrement produits par IA ont obtenu 54 % de clics, autant que ceux d'experts humains, contre 12 % pour des messages génériques.[^heiding-3]
+
+**Le coût**, enfin, change qui est visé : ce niveau de personnalisation, autrefois réservé aux cibles de valeur, devient rentable pour tout le monde.
 
 Mesure partielle de l'effet : l'IC3 a reçu en 2025 plus de 22 000 plaintes mentionnant l'IA, pour 893 millions de dollars de pertes déclarées, sur près de 21 milliards au total.[^ic3-3] L'IA amplifie des fraudes connues plus qu'elle n'en crée.
 
@@ -25,10 +25,9 @@ Unit 42 le constate aussi en réponse à incident : les acteurs de la menace ont
 
 ## 26.2 Le vishing deepfake
 
-Le clonage de voix fonctionne avec quelques secondes à quelques minutes d'enregistrement, par des services commerciaux ou des modèles libres. Deux usages à distinguer :
+Le clonage de voix fonctionne avec quelques secondes à quelques minutes d'enregistrement, par des services commerciaux ou des modèles libres. Deux usages sont à distinguer. **Le message ou l'extrait préparé** est simple et courant. Il suffit pour un message vocal, ou pour une phrase d'accroche avant de passer à l'écrit.
 
-- **Message ou extrait préparé** : simple, courant, suffisant pour un message vocal ou une phrase d'accroche avant de passer à l'écrit.
-- **Conversion en direct** : l'attaquant parle, sa voix est transformée au fil de la conversation. Plus exigeante, elle demande un opérateur qui connaît le contexte et les tournures de la personne imitée.
+**La conversion en direct** va plus loin : l'attaquant parle, et sa voix est transformée au fil de la conversation. Plus exigeante, elle demande un opérateur qui connaît le contexte et les tournures de la personne imitée.
 
 La limite de l'attaque n'est donc plus la voix, mais la connaissance de la personne et des habitudes de l'entreprise.
 

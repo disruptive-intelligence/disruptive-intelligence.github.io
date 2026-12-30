@@ -15,12 +15,9 @@ usages encadrés et expertise
 
 Les techniques d'élicitation ne sont pas réservées aux attaquants et aux services de renseignement. Elles sont utilisées légalement dans de nombreux contextes professionnels.
 
-**Les enquêteurs privés** sont encadrés par le Code de la sécurité intérieure (art. L.621-1 et suivants) : agrément, carte professionnelle, autorisation du CNAPS. La loi les autorise à recueillir des informations **sans révéler leur qualité ni l'objet de leur mission**.[^detective] Cela ne les autorise pas à :
+**Les enquêteurs privés** sont encadrés par le Code de la sécurité intérieure (art. L.621-1 et suivants) : agrément, carte professionnelle, autorisation du CNAPS. La loi les autorise à recueillir des informations **sans révéler leur qualité ni l'objet de leur mission**.[^detective] Les techniques d'élicitation conversationnelle (questions ouvertes, partage réciproque, silence stratégique) leur sont donc ouvertes.
 
-- se prévaloir de l'autorité publique ou en usurper le titre ;
-- prendre l'identité d'une personne réelle ;
-- enregistrer des paroles privées à l'insu de celui qui parle ;
-- obtenir par ruse des données protégées (banque, santé, opérateur).
+Cette liberté a des bornes nettes. L'enquêteur ne peut ni se prévaloir de l'autorité publique, ni prendre l'identité d'une personne réelle, ni enregistrer des paroles privées à l'insu de celui qui parle. Il ne peut pas davantage obtenir par ruse des données protégées auprès d'une banque, d'un organisme de santé ou d'un opérateur.
 
 **La valeur de la preuve.** Depuis un arrêt d'assemblée plénière du 22 décembre 2023, une preuve déloyale n'est plus écartée d'office devant le juge civil : il met en balance le droit à la preuve et les droits atteints. Admettre la preuve n'efface pas l'infraction éventuellement commise pour l'obtenir.
 
@@ -32,13 +29,9 @@ Les techniques d'élicitation ne sont pas réservées aux attaquants et aux serv
 
 Le pretexting — l'utilisation d'un faux prétexte pour obtenir des informations — est juridiquement encadré de manière stricte.
 
-En France, il n'existe pas d'autorisation générale du prétexte ni d'interdiction générale. Ce sont les moyens employés qui font l'infraction :
+En France, il n'existe pas d'autorisation générale du prétexte ni d'interdiction générale. Ce sont les moyens employés qui font l'infraction. La fabrication et l'usage de faux documents sont réprimés par les articles 441-1 et suivants du Code pénal, l'usurpation de l'identité d'une personne réelle par l'article 226-4-1, l'enregistrement de paroles privées sans le consentement de leur auteur par l'article 226-1. L'obtention d'un bien, d'un service ou d'un acte par tromperie relève de l'escroquerie (art. 313-1), et la collecte déloyale de données personnelles de l'article 226-18.
 
-- faux documents : art. 441-1 et suivants du Code pénal ;
-- usurpation de l'identité d'une personne réelle : art. 226-4-1 ;
-- enregistrement de paroles privées sans le consentement de leur auteur : art. 226-1 ;
-- obtention d'un bien, d'un service ou d'un acte par tromperie : art. 313-1 ;
-- collecte déloyale de données personnelles : art. 226-18.
+Ces règles limitent les techniques disponibles pour les enquêteurs privés et les responsables conformité par rapport aux pratiques anglo-saxonnes.
 
 Aux États-Unis, le prétexte est plus largement toléré, sauf pour obtenir des données financières ou téléphoniques, où des lois fédérales l'interdisent.
 
@@ -62,7 +55,7 @@ La différence fondamentale : l'entretien est consenti et identifié (la personn
 
 Le modèle PEACE a été introduit en Angleterre et au pays de Galles en 1992, après plusieurs erreurs judiciaires fondées sur de faux aveux. Il privilégie le récit libre, les questions ouvertes et non suggestives, puis la confrontation calme avec les éléments déjà réunis. Il a inspiré les **principes de Méndez** (2021), référence internationale actuelle, qui retiennent que les méthodes non coercitives obtiennent de meilleures informations, et que la contrainte produit de faux aveux.[^mendez]
 
-**Application à un incident d'ingénierie sociale**, avec la personne piégée :
+Le modèle s'applique très bien à un **incident d'ingénierie sociale**, avec la personne piégée. Le déroulement suit ses cinq étapes :
 
 1. **Préparer** : ce que l'on sait déjà, ce que l'on cherche. Voir la personne vite, la mémoire s'altère en quelques heures.
 2. **Expliquer** : le but est de comprendre l'attaque, pas de chercher un coupable.

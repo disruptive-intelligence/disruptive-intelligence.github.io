@@ -11,13 +11,11 @@ up:
 
 ## 21.1 Pourquoi la sensibilisation classique ne fonctionne pas
 
-Les formations annuelles en ligne, un module de 30 minutes suivi d'un quiz, changent peu les comportements. L'étude la plus solide à ce jour a suivi 19 500 salariés d'un hôpital universitaire pendant huit mois et dix campagnes, **avec un groupe témoin** :[^ucsd-5]
+Les formations annuelles en ligne, un module de 30 minutes suivi d'un quiz, changent peu les comportements. L'étude la plus solide à ce jour a suivi 19 500 salariés d'un hôpital universitaire pendant huit mois et dix campagnes, **avec un groupe témoin**.[^ucsd-5]
 
-- Aucun lien entre l'ancienneté de la formation annuelle et le fait de cliquer.
-- La formation affichée juste après le clic réduit l'échec de **1,7 point** en moyenne par rapport à l'absence de formation.
-- Plus de la moitié des sessions de formation étaient fermées en moins de 10 secondes ; 24 % étaient terminées.
-- Ceux qui terminaient une formation interactive cliquaient ensuite 19 % de moins. Prudence : ce sont peut-être les plus motivés.
-- Le leurre compte bien plus que la formation : de 1,8 % à 30,8 % de clics selon le message.
+Elle n'a trouvé aucun lien entre l'ancienneté de la formation annuelle et le fait de cliquer. La formation affichée juste après le clic réduit l'échec de **1,7 point** en moyenne par rapport à l'absence de formation. Plus de la moitié de ces sessions étaient fermées en moins de 10 secondes, et 24 % seulement étaient terminées. Ceux qui terminaient une formation interactive cliquaient ensuite 19 % de moins, mais ce sont peut-être les plus motivés.
+
+Le leurre compte bien plus que la formation : de 1,8 % à 30,8 % de clics selon le message.
 
 La plupart des chiffres flatteurs des vendeurs comparent un « avant » et un « après » sans groupe témoin ni leurres de difficulté égale.
 
@@ -25,13 +23,9 @@ Les raisons de cet échec sont identifiées. Le biais d'optimisme (« je sais ma
 
 ## 21.2 Les formations qui fonctionnent
 
-**Les simulations de phishing, pour ce qu'elles savent faire.** Elles n'immunisent pas. Bien menées, elles servent à :
+**Les simulations de phishing, pour ce qu'elles savent faire.** Elles n'immunisent pas. Bien menées, elles entraînent le **signalement** et permettent de mesurer son délai. Elles vérifient aussi que la chaîne technique réagit : bouton de signalement, retrait du message chez les autres, blocage du domaine. Elles révèlent enfin les services où une demande interne ressemble trop à un phishing, ce qui invite à corriger la demande plutôt que les salariés.
 
-- entraîner le **signalement** et mesurer son délai ;
-- vérifier que la chaîne technique réagit (bouton de signalement, retrait du message chez les autres, blocage du domaine) ;
-- repérer les services où une demande interne ressemble trop à un phishing, et corriger la demande.
-
-Retour court, bienveillant, immédiat. Jamais de punition, ni de leurre sur les primes ou les licenciements.
+Le retour individualisé après le clic (« vous avez cliqué parce que l'email exploitait tel mécanisme, voici comment le détecter ») doit être court, immédiat et bienveillant. Jamais de punition, ni de leurre sur les primes ou les licenciements.
 
 **Les exercices de vishing.** Les simulations d'appels téléphoniques de social engineering (par le red team interne ou un prestataire, sans enregistrement) testent la résistance des employés au pretexting vocal — une compétence que les formations e-learning ne développent pas du tout.
 
@@ -56,15 +50,11 @@ Tout le monde n'a pas besoin de la même formation. Les profils à risque doiven
 
 ## 21.4 Mesurer l'efficacité
 
-Les métriques classiques (taux de clic sur le phishing simulé) sont nécessaires mais insuffisantes. Un programme de mesure complet inclut :
+Les métriques classiques (taux de clic sur le phishing simulé) sont nécessaires mais insuffisantes. La mesure la plus utile est **le délai du premier signalement**, car un seul signalement rapide permet de retirer le message chez tous les autres. Vient ensuite **le taux de signalement**, y compris par ceux qui ont cliqué : plus que le taux de clic, il mesure la culture de sécurité.
 
-- **Le délai du premier signalement** : la mesure la plus utile, car un seul signalement rapide permet de retirer le message chez tous les autres.
-- **Le taux de signalement**, y compris par ceux qui ont cliqué.
-- **Le taux de clic**, seulement à difficulté de leurre comparable. Le NIST propose une échelle pour cela, la Phish Scale.[^phishscale]
-- **Le délai entre signalement et action** du SOC.
-- **Les résultats des exercices** d'appel et d'accueil, en nombres et non en pourcentages quand l'échantillon est petit.
+**Le taux de clic** garde un intérêt, mais seulement à difficulté de leurre comparable. Le NIST propose une échelle pour cela, la Phish Scale.[^phishscale] On suit aussi **le délai entre signalement et action** du SOC, puisqu'un signalement resté sans suite ne protège personne, et **les résultats des exercices** d'appel et d'accueil, en nombres et non en pourcentages quand l'échantillon est petit.
 
-Éviter le classement des « récidivistes » : sur une longue période, la plupart des gens finissent par cliquer une fois.
+Le classement des « récidivistes » est à éviter : sur une longue période, la plupart des gens finissent par cliquer une fois.
 
 **Limite importante** : les métriques de phishing ne mesurent pas la résistance au vishing, à l'élicitation ou à l'intrusion physique. Un employé qui ne clique jamais sur les phishings simulés peut se faire piéger par un appel téléphonique convaincant ou une élicitation de face-à-face. La mesure doit être multi-vecteurs.
 

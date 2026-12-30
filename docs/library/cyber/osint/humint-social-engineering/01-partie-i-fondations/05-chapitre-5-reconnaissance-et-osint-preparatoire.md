@@ -43,17 +43,11 @@ La reconnaissance technique alimente les vecteurs d'attaque numériques et physi
 
 **Domaines et email.** L'identification du format d'adresse email (prenom.nom@helios-aero.fr vs p.nom@helios-aero.fr) est critique pour le spear-phishing. Les outils de collecte d'emails (Hunter.io, Snov.io — attention aux limites de quotas et aux conditions d'utilisation) et les fuites de données (Have I Been Pwned, Dehashed) permettent de confirmer les formats et d'identifier des comptes potentiellement compromis.
 
-**Technologies.** Trois sources complémentaires :
+**Technologies.** Les offres d'emploi sont souvent la source la plus riche : une annonce pour un « Administrateur Microsoft 365 / Entra ID » révèle la solution d'identité.
 
-- **Les offres d'emploi**, souvent la plus riche : une annonce pour un « Administrateur Microsoft 365 / Entra ID » révèle la solution d'identité.
-- **Les enregistrements DNS publics** : SPF, DKIM et DMARC s'y lisent sans envoyer un seul message. SPF liste souvent les prestataires d'envoi, donc une partie des outils utilisés ; une politique DMARC à `p=none` signale un domaine facile à usurper.
-- **Les sous-domaines** (vpn.helios-aero.fr, owa.helios-aero.fr), visibles dans les journaux publics de certificats, qui indiquent les services exposés.
+Les enregistrements DNS publics viennent ensuite. SPF, DKIM et DMARC s'y lisent sans envoyer un seul message. SPF liste souvent les prestataires d'envoi, donc une partie des outils utilisés, et une politique DMARC à `p=none` signale un domaine facile à usurper. Les sous-domaines (vpn.helios-aero.fr, owa.helios-aero.fr), visibles dans les journaux publics de certificats, indiquent quant à eux les services exposés.
 
-**Contrôle d'accès physique.** Les photos publiées par les salariés sont une source sous-estimée. Une photo de badge peut révéler :
-
-- le format, les couleurs, le logo et la place de la photo ;
-- parfois un numéro imprimé ou une référence de fabricant au dos, utiles pour identifier la famille de badge ;
-- le modèle du lecteur, visible sur les photos d'entrée.
+**Contrôle d'accès physique.** Les photos publiées par les salariés sont une source sous-estimée. Une photo de badge peut révéler le format, les couleurs, le logo et la place de la photo. On y lit parfois un numéro imprimé, ou au dos une référence de fabricant, utiles pour identifier la famille de badge. Les photos d'entrée montrent souvent le modèle du lecteur.
 
 En revanche, une photo ne permet pas de savoir si un badge fonctionne à 125 kHz ou 13,56 MHz : dans les deux cas, puce et antenne sont noyées dans le plastique. Côté défense, la règle est simple : pas de badge sur les photos, et rien d'imprimé qui identifie l'entreprise ou la technologie.
 

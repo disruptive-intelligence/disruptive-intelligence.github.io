@@ -39,10 +39,9 @@ Les sept principes de Cialdini constituent le socle, mais le praticien de social
 
 **La peur.** La peur court-circuite l'analyse rationnelle. Les scareware (« votre ordinateur est infecté ! ») et les emails menaçant une désactivation de compte exploitent la peur de perdre l'accès, de subir une sanction, d'être exposé. La peur est un levier particulièrement efficace lorsqu'elle est combinée avec l'urgence : la cible doit agir vite pour éviter une conséquence négative, ce qui laisse peu de place à la vérification.
 
-**La fatigue et la charge de travail.** Une personne pressée, interrompue ou en fin de journée vérifie moins. Deux idées reçues sont à écarter :
+**La fatigue et la charge de travail.** Une personne pressée, interrompue ou en fin de journée vérifie moins. L'observation est solide, mais deux idées reçues l'accompagnent souvent. La première est la théorie de la « volonté qui s'épuise » à force de décisions. Elle ne s'est pas confirmée : un test mené par 36 laboratoires sur plus de 3 500 personnes n'a pas retrouvé l'effet.[^ego]
 
-- La théorie de la « volonté qui s'épuise » à force de décisions ne s'est pas confirmée : un test mené par 36 laboratoires sur plus de 3 500 personnes n'a pas retrouvé l'effet.[^ego]
-- Il n'existe pas de « bon moment » universel (lundi matin, vendredi après-midi) démontré pour le phishing. L'attaquant choisit surtout l'heure où la demande paraît normale et où la vérification est difficile : absence du dirigeant, veille de pont, clôture comptable.
+La seconde voudrait qu'il existe un « bon moment » universel pour le phishing, le lundi matin ou le vendredi après-midi. Rien ne le démontre. L'attaquant choisit surtout l'heure où la demande paraît normale et où la vérification est difficile : absence du dirigeant, veille de pont, clôture comptable.
 
 **L'ego et la flatterie.** Être reconnu comme expert, comme la personne indispensable, comme le seul à comprendre un système — cette flatterie est un puissant désinhibiteur. En élicitation, affirmer « vous êtes la seule personne qui comprenne vraiment ce système » transforme la cible en source volontaire. La flatterie fonctionne même lorsqu'elle est perçue comme telle, parce que l'ego apprécie la reconnaissance indépendamment de son authenticité.
 

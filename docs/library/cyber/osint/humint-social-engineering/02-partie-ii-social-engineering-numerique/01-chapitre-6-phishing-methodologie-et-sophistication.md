@@ -23,13 +23,11 @@ Un email de phishing est un système de composantes interdépendantes, chacune c
 
 **Le corps.** Le corps doit être cohérent avec l'expéditeur et l'objet, utiliser la terminologie de l'entreprise cible, et inclure un appel à l'action clair mais non agressif. Les erreurs de langue, autrefois marqueur fiable de phishing, sont en voie de disparition grâce aux LLM qui génèrent des textes grammaticalement parfaits et stylistiquement adaptés au contexte culturel.
 
-**Le lien ou la pièce jointe.** C'est le vecteur technique. Les formats ont changé :
+**Le lien ou la pièce jointe.** C'est le vecteur technique, et ses formats ont changé. Le lien vers une page de collecte d'identifiants reste le cas le plus courant. La page est souvent hébergée sur un service légitime (partage de fichiers, formulaire en ligne), pour passer les filtres.
 
-- **Lien vers une page de collecte d'identifiants** : le cas le plus courant, souvent hébergé sur un service légitime (partage de fichiers, formulaire en ligne) pour passer les filtres.
-- **Documents à macros** : en net recul, car Office bloque par défaut les macros des fichiers venus d'Internet depuis 2022. Les attaquants sont passés aux archives, aux images disque, aux raccourcis Windows et aux fichiers HTML ou SVG.
-- **QR code dans l'image ou le PDF** : la lecture se fait sur le téléphone, hors des protections du poste (Ch.8).
-- **Pièce jointe inoffensive** : dans une réponse à un fil existant, elle sert à installer la confiance avant la vraie demande (BEC).
-- **Aucune pièce jointe, une consigne** : voir ClickFix ci-dessous.
+Les documents à macros, longtemps la référence, sont en net recul : Office bloque par défaut les macros des fichiers venus d'Internet depuis 2022. Les attaquants sont passés aux archives, aux images disque, aux raccourcis Windows et aux fichiers HTML ou SVG. Le QR code placé dans l'image ou le PDF s'est aussi répandu, parce que la lecture se fait sur le téléphone, hors des protections du poste (Ch.8).
+
+Une pièce jointe peut enfin être inoffensive. Dans une réponse à un fil existant, elle sert à installer la confiance avant la vraie demande (BEC). Et certains messages n'en contiennent aucune, seulement une consigne à suivre : c'est ClickFix.
 
 **ClickFix : faire exécuter la commande par la victime.** Une page affiche un faux contrôle « Vérifiez que vous êtes humain » ou une fausse erreur, et demande de copier-coller une commande dans la fenêtre Exécuter, un terminal ou la barre d'adresse de l'explorateur (variante FileFix).
 
@@ -37,10 +35,9 @@ Un email de phishing est un système de composantes interdépendantes, chacune c
 
 *Une maquette de page ClickFix, inoffensive. Le signal d’alarme : aucun vrai contrôle ne demande d’ouvrir « Exécuter » ni de coller quoi que ce soit. Image : contributeurs de Wikimedia, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:ClickFix_Example_English.png), domaine public.*
 
-- **Pourquoi cela marche** : aucun fichier n'est téléchargé par le navigateur, et l'utilisateur lance lui-même l'action. L'antivirus voit une commande légitime.
-- **Ampleur** : plus de la moitié des attaques détectées par Push Security au deuxième trimestre 2026[^pushq2] ; détections en hausse de 108 % entre le second semestre 2025 et le premier semestre 2026 chez ESET.[^esetcf] L'arrivée se fait surtout par des recherches web et des sites compromis, pas par email.
-- **Consigne unique à faire passer** : aucun site ni aucun support ne demande de coller une commande. Celui qui le demande est l'attaquant.
-- **Mesures techniques** : restreindre la fenêtre Exécuter et PowerShell pour les postes qui n'en ont pas besoin, surveiller les interpréteurs lancés par l'explorateur Windows, filtrer les domaines récents.
+La méthode fonctionne parce qu'aucun fichier n'est téléchargé par le navigateur, et que l'utilisateur lance lui-même l'action. L'antivirus voit une commande légitime. Elle s'est imposée très vite : plus de la moitié des attaques détectées par Push Security au deuxième trimestre 2026[^pushq2], et des détections en hausse de 108 % entre le second semestre 2025 et le premier semestre 2026 chez ESET.[^esetcf] Les victimes arrivent surtout par des recherches web et des sites compromis, pas par email.
+
+Une consigne unique suffit à la contrer : aucun site ni aucun support ne demande de coller une commande. Celui qui le demande est l'attaquant. Côté technique, on restreint la fenêtre Exécuter et PowerShell pour les postes qui n'en ont pas besoin, on surveille les interpréteurs lancés par l'explorateur Windows, et l'on filtre les domaines récents.
 
 **La landing page.** Pour le credential harvesting, la landing page reproduit l'interface de connexion de la cible (Microsoft 365, Google Workspace, VPN d'entreprise, portail RH). Les kits de phishing modernes reproduisent ces interfaces pixel par pixel, y compris les certificats TLS (le cadenas prouve seulement que la connexion est chiffrée jusqu'au site affiché, pas que ce site est le bon ; Chrome l'a d'ailleurs retiré en 2023). Les techniques de reverse proxy (Evilginx, Modlishka) capturent non seulement les identifiants mais aussi les tokens de session, contournant ainsi le MFA classique (voir Ch.10 pour le détail).
 
@@ -74,13 +71,11 @@ La construction d'une infrastructure de phishing crédible est un savoir-faire t
 
 **Compromission d'email légitime (reply-chain attack).** L'attaquant compromet une boîte mail réelle (par phishing préalable, credential stuffing ou achat sur le darkweb) et s'insère dans un fil de conversation existant. Cette technique est extrêmement difficile à détecter car l'email provient d'une adresse légitime, dans un fil de conversation légitime, avec un historique de conversation réel.
 
-**Ce que SPF, DKIM et DMARC arrêtent, et ce qu'ils laissent passer.**
+**Ce que SPF, DKIM et DMARC arrêtent, et ce qu'ils laissent passer.** SPF liste les serveurs autorisés à envoyer pour un domaine. Il contrôle l'expéditeur technique, pas l'adresse affichée. DKIM signe le message : une signature valide prouve l'origine du domaine signataire, qui peut être celui de l'attaquant.
 
-- **SPF** liste les serveurs autorisés à envoyer pour un domaine. Il contrôle l'expéditeur technique, pas l'adresse affichée.
-- **DKIM** signe le message. Une signature valide prouve l'origine du domaine signataire, qui peut être celui de l'attaquant.
-- **DMARC** ajoute le contrôle qui manque : le domaine validé par SPF ou DKIM doit correspondre à l'adresse affichée (l'alignement). Il indique aussi quoi faire en cas d'échec : rien (`none`), courrier indésirable (`quarantine`) ou rejet (`reject`).
-- **Avec `p=reject`**, l'usurpation directe du domaine est bloquée chez les destinataires qui appliquent DMARC.
-- **Restent possibles** : domaine ressemblant (qui peut avoir un DMARC parfait), nom affiché trompeur, boîte réellement compromise, envoi depuis un service légitime détourné.
+DMARC ajoute le contrôle qui manque. Le domaine validé par SPF ou DKIM doit correspondre à l'adresse affichée, c'est ce qu'on appelle l'alignement. DMARC indique aussi quoi faire en cas d'échec : rien (`none`), courrier indésirable (`quarantine`) ou rejet (`reject`). Avec `p=reject`, l'usurpation directe du domaine est bloquée chez les destinataires qui appliquent DMARC.
+
+Ces protocoles ne protègent en revanche ni contre un domaine ressemblant, qui peut avoir un DMARC parfait, ni contre un nom affiché trompeur, une boîte réellement compromise ou un envoi depuis un service légitime détourné. La protection email est une défense en profondeur, pas une solution unique.
 
 ## 6.5 Red team phishing vs attaquant réel
 
