@@ -27,7 +27,7 @@ up:
 | **CVSS** | Common Vulnerability Scoring System — score de sévérité technique des vulnérabilités |
 | **Diamond Model** | Modèle d'analyse d'intrusion à 4 sommets (adversaire, capacité, infrastructure, victime) |
 | **Dissémination** | Phase de diffusion du renseignement produit aux consommateurs |
-| **DLL sideloading** | Technique de persistence par placement de DLL malveillante dans le répertoire d'un exécutable légitime |
+| **DLL sideloading** | Faire charger une bibliothèque malveillante par un programme légitime, en la plaçant à côté de lui (T1574.001) |
 | **EPSS** | Exploit Prediction Scoring System — probabilité d'exploitation d'une CVE dans les 30 jours |
 | **False flag** | Indices délibérément plantés pour brouiller l'attribution (imiter un autre acteur) |
 | **Feed** | Flux automatisé de données de renseignement (IoC, TTP, rapports) |
@@ -35,7 +35,7 @@ up:
 | **Hunting** | Recherche proactive de menaces non détectées, souvent guidée par des hypothèses CTI |
 | **IAB** | Initial Access Broker — acteur vendant des accès réseau compromis |
 | **Infostealer** | Malware volant automatiquement credentials, cookies, et données de navigateur |
-| **Intrusion set** | Ensemble d'activités malveillantes liées attribuées à un acteur (terminologie MITRE) |
+| **Intrusion set** | Ensemble d'activités aux propriétés communes, que l'on pense conduites par une même organisation (terme STIX) |
 | **IoA** | Indicator of Attack — signal comportemental indiquant une attaque en cours |
 | **IoC** | Indicator of Compromise — artefact technique observé après une compromission |
 | **IR** | Intelligence Requirement — question de renseignement dérivée d'un PIR |
@@ -64,7 +64,7 @@ up:
 | **Supply chain** | Compromission via un fournisseur de confiance (logiciel ou prestataire) |
 | **TAS** | Techniques Analytiques Structurées — méthodes formelles de raisonnement analytique |
 | **TAXII** | Trusted Automated eXchange of Indicator Information — protocole de transport STIX |
-| **Threat Actor** | Groupe identifié avec un sponsor présumé |
+| **Threat Actor** | Personne, groupe ou organisation qui agit avec une intention malveillante |
 | **TIP** | Threat Intelligence Platform — plateforme de gestion du renseignement |
 | **TLP** | Traffic Light Protocol — protocole de classification de la diffusion (RED/AMBER/GREEN/CLEAR) |
 | **Tradecraft** | Ensemble des choix opérationnels d'un acteur (TTP + OPSEC + habitudes) |
@@ -82,9 +82,9 @@ up:
 |--------|------|-------------------|-----------|------|----------------|
 | CERT-FR / CISA advisories | OSINT gouvernemental | A (très fiable) | Vulnérabilités, campagnes majeures | Gratuit | Biais de seuil (seules les menaces majeures sont publiées) |
 | Rapports Mandiant / CrowdStrike | OSINT commercial | B (fiable) | APT, campagnes, TTP | Gratuit (rapports publics) | Biais commercial (dramatisation), biais de couverture (clients) |
-| Blogs de chercheurs (Twitter/X) | OSINT individuel | C (variable) | Découvertes fraîches, IoC | Gratuit | Non vérifié, bruit élevé, égo |
+| Blogs et comptes de chercheurs (X, Mastodon, Bluesky) | OSINT individuel | C (variable) | Découvertes fraîches, IoC | Gratuit | Non vérifié, bruit élevé, égo |
 | Recorded Future / Intel 471 | Commercial (plateforme) | B (fiable) | Large (dark web, OSINT, technique) | 50-200K$/an | Couverture inégale selon les régions |
-| Flashpoint / Cybersixgill | Commercial (dark web) | B-C | Dark web, forums, Telegram | 50-150K$/an | Couverture des forums fermés limitée |
+| Flashpoint / Bitsight (ex-Cybersixgill) | Commercial (dark web) | B-C | Dark web, forums, Telegram | 50-150K$/an | Couverture des forums fermés limitée |
 | Logs SOC / IR post-mortems | Interne | A (première main) | Organisation spécifique | Inclus | Biais de sélection (seuls les incidents détectés) |
 | Vuln management scans | Interne | A-B | Surface d'attaque de l'organisation | Inclus | Couverture partielle (assets non scannés) |
 | ISAC sectoriel | Communautaire | B-C (variable) | Secteur spécifique | Adhésion (~5-30K$/an) | Biais de contribution (certains membres partagent peu) |
@@ -281,14 +281,15 @@ A = Complètement fiable (historique parfait) | B = Habituellement fiable | C = 
 | **TIP** | OpenCTI | Gratuit (OSS) / Payant (SaaS) | Gestion CTI analytique, graphe de relations, STIX natif |
 | **TIP** | ThreatConnect | Payant | TIP intégré avec SOAR, enrichissement |
 | **Feed commercial** | Recorded Future | Payant | Couverture large, scoring, alerting |
-| **Feed commercial** | Mandiant Advantage | Payant | APT, campagnes, IR context |
+| **Feed commercial** | Google Threat Intelligence (ex-Mandiant Advantage) | Payant | APT, campagnes, IR context |
 | **Feed commercial** | Intel 471 | Payant | Dark web, cybercriminalité, adversary intelligence |
 | **Feed commercial** | Flashpoint | Payant | Dark web, forums, Telegram |
-| **Feed OSINT** | AlienVault OTX | Gratuit | Feeds communautaires d'IoC |
+| **Feed OSINT** | OTX (LevelBlue, ex-AlienVault) | Gratuit | Feeds communautaires d'IoC |
 | **Feed OSINT** | Abuse.ch (URLhaus, MalwareBazaar) | Gratuit | Malware, URLs malveillantes |
 | **Enrichissement** | VirusTotal | Freemium | Multi-scanner, relations, sandbox |
 | **Enrichissement** | Shodan | Freemium | Recherche d'infrastructure exposée |
-| **Enrichissement** | PassiveTotal (RiskIQ) | Payant | Passive DNS, WHOIS, certificats |
+| **Enrichissement** | Microsoft Defender Threat Intelligence (ex-RiskIQ PassiveTotal) | Inclus dans Defender XDR et Sentinel | Passive DNS, WHOIS, certificats |
+| **Suivi des revendications** | Ransomware.live | Gratuit | Publications des groupes de rançongiciels, statistiques, API |
 | **Enrichissement** | GreyNoise | Freemium | Mass scanning, exploitation de CVE |
 | **Vuln intel** | CISA KEV | Gratuit | Vulnérabilités exploitées confirmées |
 | **Vuln intel** | EPSS (FIRST) | Gratuit | Probabilité d'exploitation |
@@ -299,6 +300,10 @@ A = Complètement fiable (historique parfait) | B = Habituellement fiable | C = 
 | **Détection** | Chainsaw | Gratuit (OSS) | Détection Sigma sur Event Logs |
 | **SOAR** | Cortex XSOAR | Payant | Orchestration, playbooks automatisés |
 | **SOAR** | Shuffle | Gratuit (OSS) | Orchestration open source |
+
+**Ces outils changent de mains.** Le portail autonome de Microsoft Defender Threat Intelligence, héritier de PassiveTotal, a fermé le 1er août 2026 ; ses données se consultent désormais dans Defender XDR et Sentinel.[^mdti] Avant de bâtir une procédure autour d'un service, notez ce qui se passerait s'il disparaissait, et quel outil prendrait le relais.
+
+[^mdti]: Microsoft, [MDTI converge vers Sentinel et Defender XDR](https://techcommunity.microsoft.com/blog/defenderthreatintelligence/-/4427991) ; TechRepublic, [fermeture du portail au 1er août 2026](https://www.techrepublic.com/article/news-microsoft-threat-intelligence-retirement/).
 
 ---
 
@@ -329,9 +334,11 @@ A = Complètement fiable (historique parfait) | B = Habituellement fiable | C = 
 | Certification | Organisme | Focus | Prérequis |
 |--------------|-----------|-------|-----------|
 | GCTI (GIAC Cyber Threat Intelligence) | SANS/GIAC | Processus CTI complet | FOR578 recommandé |
-| CREST CTIA (Certified Threat Intelligence Analyst) | CREST | Analyse et production CTI | 2+ ans d'expérience |
+| CREST CRTIA (Registered Threat Intelligence Analyst) | CREST | Analyse et production CTI ; le CPTIA est le premier niveau, le CCTIM s'adresse aux responsables | environ 2 ans d'expérience attendus |
 | CTIA (Certified Threat Intelligence Analyst) | EC-Council | CTI généraliste | — |
-| FOR578 (Cyber Threat Intelligence) | SANS | Formation de référence CTI | — |
+| FOR578 (Cyber Threat Intelligence) | SANS | Formation qui prépare au GCTI (ce n'est pas une certification) | — |
+
+**Faut-il se certifier ?** Une certification aide à passer un premier tri de candidatures et donne un vocabulaire commun. Elle ne montre pas que vous savez écrire.[^crest] Pour un entretien, préparez une note d'une page sur un incident public, avec vos hypothèses, votre niveau de confiance et ce qui vous ferait changer d'avis. Peu de candidats le font, et la conversation change aussitôt de nature.
 
 ### Formations complémentaires
 
@@ -365,7 +372,7 @@ A = Complètement fiable (historique parfait) | B = Habituellement fiable | C = 
 | CISA Advisories | Advisories | Continu | CVE exploitées, alertes sectorielles |
 | CERT-FR Bulletins | Advisories | Continu | Alertes France, recommandations |
 | Recorded Future Insikt Group | Blog | Hebdomadaire | Analyses géopolitiques, dark web |
-| Krebs on Security | Blog | Quasi quotidien | Cybercriminalité, breaches, acteurs |
+| Krebs on Security | Blog | Irrégulier | Cybercriminalité, breaches, acteurs |
 | BleepingComputer | News | Quotidien | Actualité ransomware, vulnérabilités |
 
 ### Communautés
@@ -390,3 +397,5 @@ A = Complètement fiable (historique parfait) | B = Habituellement fiable | C = 
 > La CTI n'est pas un flux d'IoC. Ce n'est pas un résumé de rapports. Ce n'est pas une attribution sensationnaliste. C'est une discipline de raisonnement — avec ses méthodes, sa rigueur, ses limites avouées, et son exigence d'honnêteté intellectuelle.
 >
 > *Collecter • Traiter • Analyser • Produire • Diffuser • Améliorer — avec rigueur et humilité.*
+
+[^crest]: CREST, [CREST Registered Threat Intelligence Analyst](https://www.crest-approved.org/skills-certifications-careers/crest-registered-threat-intelligence-analyst/).

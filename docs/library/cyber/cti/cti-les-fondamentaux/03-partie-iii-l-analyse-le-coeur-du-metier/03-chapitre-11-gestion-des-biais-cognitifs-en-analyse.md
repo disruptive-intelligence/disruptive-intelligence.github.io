@@ -9,6 +9,10 @@ up:
   - index.md
 ---
 
+![Roue de plus de 180 biais cognitifs, regroupés en quatre familles](../../../../assets/cti-les-fondamentaux-codex-biais-cognitifs.webp)
+
+*Plus de 180 biais recensés, en quatre familles : trop d’information, pas assez de sens, besoin d’agir vite, que retenir. Cliquer pour agrandir. Image : John Manoogian III et Buster Benson, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cognitive_bias_codex_en.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
+
 ## 11.1 Le biais de confirmation
 
 Le piège le plus dangereux et le plus universel. L'analyste qui suspecte APT28 cherche les IoC d'APT28, trouve des similitudes (forcément — les techniques ATT&CK sont partagées), et conclut « c'est APT28 » sans avoir testé les alternatives. Contremesure : l'ACH (qui force à tester toutes les hypothèses), le devil's advocate (un collègue est désigné pour argumenter contre la conclusion principale), et la question systématique « qu'est-ce qui pourrait contredire cette conclusion ? ».
@@ -32,5 +36,7 @@ L'équipe converge vers un consensus sans examen critique. Le premier analyste d
 ## 11.6 Le biais d'attribution
 
 L'analyste attribue trop vite et avec trop de confiance. La pression est forte : le RSSI veut savoir « qui », les médias veulent un nom, et l'analyste veut montrer sa valeur. Résultat : une attribution hâtive basée sur un indice fragile (un IoC partagé, une technique commune) présentée avec une confiance excessive. Contremesure : la discipline du niveau de confiance (Ch.13 — jamais de conclusion sans qualification), et le rappel que « insuffisamment déterminé » est une conclusion valide et souvent la plus honnête.
+
+**On ne supprime pas un biais, on installe un garde-fou.** Savoir que le biais de confirmation existe ne protège presque pas : chacun le voit très bien chez les autres. Ce qui fonctionne, ce sont des habitudes qui ne dépendent pas de l'humeur du jour. Écrire son hypothèse avant d'ouvrir les données. Noter pour chaque élément s'il contredit l'hypothèse. Faire relire la conclusion par quelqu'un qui n'a pas participé, et qui reçoit les faits avant de connaître la réponse. Le dernier point est le plus efficace : dès que le collègue sait que vous pensez à un groupe donné, il le voit partout lui aussi.
 
 ---

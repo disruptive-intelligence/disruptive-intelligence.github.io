@@ -11,7 +11,7 @@ up:
 
 ## 10.1 ACH — Analysis of Competing Hypotheses
 
-L'ACH est la technique analytique structurée la plus importante pour l'analyste CTI. Développée par Richards Heuer (CIA, 1999), elle force l'analyste à formuler explicitement les hypothèses concurrentes et à évaluer chaque évidence contre chaque hypothèse — pas seulement contre l'hypothèse préférée.
+L'ACH est la technique analytique structurée la plus importante pour l'analyste CTI. Développée par Richards Heuer à la CIA et exposée dans son livre de 1999,[^heuer] elle force l'analyste à formuler explicitement les hypothèses concurrentes et à évaluer chaque évidence contre chaque hypothèse — pas seulement contre l'hypothèse préférée.
 
 **Le processus ACH en 7 étapes :**
 
@@ -28,6 +28,16 @@ L'ACH est la technique analytique structurée la plus importante pour l'analyste
 **Étape 6 — Conclure :** l'hypothèse la moins réfutée (avec le moins d'incohérences) est la conclusion, accompagnée d'un niveau de confiance. Si plusieurs hypothèses sont également non réfutées, la conclusion est « insuffisamment déterminé — données supplémentaires nécessaires ».
 
 **Étape 7 — Identifier les milestones de révision :** quelles données nouvelles changeraient la conclusion ? Si un IoC de Sandworm est identifié dans l'infrastructure C2, H1 est renforcée. Si un tool custom chinois est trouvé dans les artefacts, H2 est renforcée. Ces milestones guident la collecte future.
+
+**L'ACH sur un problème de bureau.** L'imprimante du deuxième étage ne marche plus. Trois hypothèses : elle est en panne (H1), le réseau de l'étage est coupé (H2), le dernier pilote installé est défectueux (H3). Le premier réflexe est de penser à la panne, car elle est vieille. Listons les éléments. Les ordinateurs du deuxième accèdent à Internet : c'est incompatible avec H2. Elle imprime sa page de test : c'est incompatible avec H1. Trois postes sur vingt impriment encore, et ce sont les trois qui n'ont pas reçu la mise à jour d'hier : tout à fait compatible avec H3, presque incompatible avec les autres.
+
+Observez ce qui s'est passé. « Elle est vieille » s'accordait avec H1 et ne servait à rien, puisqu'une vieille imprimante peut aussi souffrir d'un pilote défectueux. C'est l'élément qui *contredit* qui fait avancer. La matrice force à aller le chercher.
+
+![Matrice ACH : quatre éléments croisés avec quatre hypothèses sur la secte Aum Shinrikyo](../../../../assets/cti-les-fondamentaux-ach-tokyo.webp)
+
+*Un exemple de la CIA, sur la secte Aum Shinrikyo. C : compatible, I : incompatible, N : neutre. La dernière ligne est compatible avec tout : elle ne départage aucune hypothèse. Figure : CIA, [*A Tradecraft Primer*](https://www.cia.gov/resources/csi/static/Tradecraft-Primer-apr09.pdf), 2009 (recadrée).*
+
+**Deux limites à connaître.** La matrice donne une impression de calcul, alors que chaque case reste un jugement. Deux analystes sérieux peuvent remplir la même ligne différemment, et leur désaccord est instructif : discutez-le au lieu de faire une moyenne. Ensuite, elle ne trouve jamais une hypothèse que vous n'avez pas écrite. Si la bonne explication manque dans les colonnes, la moins mauvaise des autres sortira gagnante.
 
 ## 10.2 Fil rouge — MERIDIAN : la matrice ACH
 
@@ -59,5 +69,9 @@ L'ACH est la technique analytique structurée la plus importante pour l'analyste
 **Red Hat Analysis :** se mettre dans la peau de l'adversaire. « Si j'étais UNC-VOLT (un acteur étatique cherchant à pré-positionner dans les infras critiques européennes), pourquoi aurais-je ciblé EDE ? Quelles seraient mes prochaines étapes ? » Cette perspective aide à anticiper les actions futures de l'acteur et à formuler les recommandations défensives.
 
 **Méthode des cônes :** analyse prospective par scénarios. Le cône d'évolution (probable → plausible → possible → imaginable) appliqué à la question « UNC-VOLT va-t-il revenir cibler EDE dans les 12 prochains mois ? ». Scénario probable : oui, avec un vecteur d'accès différent (les vulnérabilités précédentes sont patchées). Scénario plausible : ciblage d'un sous-traitant d'EDE (supply chain). Scénario possible : passage à l'action destructive (sabotage OT). Scénario imaginable : utilisation des accès pour une opération d'influence (fuite de données internes pour déstabiliser).
+
+**Quelle technique pour quelle situation ?** Vous hésitez entre plusieurs explications : ACH. Tout le monde est d'accord trop vite : vérification des hypothèses implicites. Vous devez anticiper le prochain geste de l'adversaire : Red Hat. On vous demande « et l'an prochain ? » : le cône des scénarios. Une seule technique bien menée en une heure vaut mieux que quatre tableaux remplis pour décorer l'annexe.
+
+[^heuer]: Richards J. Heuer Jr., [Psychology of Intelligence Analysis](https://www.cia.gov/resources/csi/books-monographs/psychology-of-intelligence-analysis-2/), CIA, 1999, chapitre 8.
 
 ---

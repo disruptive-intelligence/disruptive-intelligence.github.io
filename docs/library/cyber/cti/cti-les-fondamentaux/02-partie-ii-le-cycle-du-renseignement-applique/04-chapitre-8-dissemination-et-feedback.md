@@ -17,7 +17,9 @@ Les formats par audience : **IoC feed automatisé** (→ SIEM, EDR, pare-feu —
 
 ## 8.2 Le TLP (Traffic Light Protocol)
 
-Le TLP encadre la diffusion du renseignement partagé. **TLP:RED** (yeux seulement — ne pas diffuser au-delà des personnes présentes dans l'échange). **TLP:AMBER** (diffusion limitée à l'organisation et aux partenaires qui ont besoin de savoir — le niveau le plus courant pour les échanges communautaires). **TLP:AMBER+STRICT** (diffusion limitée à l'organisation uniquement). **TLP:GREEN** (diffusion au sein de la communauté — pas au grand public). **TLP:CLEAR** (diffusion libre).
+Le TLP encadre la diffusion du renseignement partagé. Sa version 2.0 comporte quatre étiquettes et une variante.[^tlp] **TLP:RED** : pour les seules personnes présentes dans l'échange. **TLP:AMBER** : pour les personnes qui ont besoin d'en connaître dans l'organisation du destinataire *et chez ses clients*, afin qu'ils puissent se protéger. **TLP:AMBER+STRICT** : pour l'organisation du destinataire uniquement. **TLP:GREEN** : pour la communauté, sans publication ouverte. **TLP:CLEAR** : diffusion libre.
+
+**La différence qui piège les prestataires.** Une société de services reçoit un bulletin en TLP:AMBER. Elle peut en informer ses clients concernés. Si le même bulletin porte la mention TLP:AMBER+STRICT, elle ne le peut plus, même si l'un d'eux est directement menacé. Dans ce cas, on ne contourne pas l'étiquette. On rappelle l'émetteur et l'on demande une version diffusable. La réponse arrive souvent dans l'heure.
 
 L'erreur courante : sur-classifier en TLP:RED par excès de prudence. Résultat : l'information ne circule pas, et les organisations qui auraient pu se protéger ne sont pas informées. L'analyste doit appliquer le niveau TLP minimum nécessaire pour protéger la source sans bloquer l'utilité du renseignement.
 
@@ -26,5 +28,9 @@ L'erreur courante : sur-classifier en TLP:RED par excès de prudence. Résultat 
 Le feedback est la phase qui ferme le cycle et qui est la plus systématiquement négligée. Le SOC signale que les IoC d'un feed génèrent 80 % de faux positifs → la CTI réévalue le scoring du feed. L'IR signale que les TTP d'un rapport ne correspondent pas à ce qu'il observe sur le terrain → la CTI réévalue l'attribution ou identifie un nouveau cluster. Le RSSI signale que les rapports stratégiques sont trop techniques pour le board → la CTI ajuste le format. Le hunting signale qu'une hypothèse CTI a produit un résultat positif (ou négatif) → la CTI met à jour le profil d'acteur.
 
 Sans feedback, le cycle est cassé : la CTI produit dans le vide, les consommateurs reçoivent du renseignement non calibré, et la qualité se dégrade.
+
+**Obtenir un retour sans ennuyer personne.** Un questionnaire de quinze lignes ne reçoit jamais de réponse. Deux questions au bas de chaque note en obtiennent : « Cela vous a-t-il servi ? » et « Qu'avez-vous fait ensuite ? » Ajoutez un quart d'heure mensuel avec le SOC, où l'on regarde les cinq dernières alertes issues de vos indicateurs. Vous apprendrez plus en écoutant l'analyste de nuit soupirer devant un faux positif qu'en lisant un tableau de bord.
+
+[^tlp]: FIRST, [Traffic Light Protocol 2.0](https://www.first.org/tlp/).
 
 ---

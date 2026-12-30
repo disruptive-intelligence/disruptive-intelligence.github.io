@@ -2,7 +2,7 @@
 title: CTI — les fondamentaux
 source: Cyber/01 CTI & renseignement/Menace cyber/CTI — les fondamentaux.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-31'
 ---
 
 *Du renseignement brut à l'intelligence actionnable*
@@ -20,6 +20,9 @@ revue: '2026-12-22'
 > **Élise Moreau**, analyste CTI senior chez **Sentinelle Cyber** — MSSP français de 120 collaborateurs, clientèle ETI et grands groupes, SOC 24/7, CERT qualifié PRIS — reçoit une mission d'intelligence pour un client critique : **Européenne de Distribution Énergétique (EDE)**, opérateur de réseaux de distribution électrique dans 4 pays européens (France, Belgique, Allemagne, Pays-Bas), 6 200 collaborateurs, classé OIV en France et entité essentielle NIS 2.
 >
 > EDE a subi un incident de sécurité il y a 6 mois. L'équipe IR de Sentinelle a détecté et éradiqué l'intrusion (cf. cours IR de la bibliothèque). Les constats post-incident : l'attaquant a pénétré le réseau IT via un phishing ciblé sur un sous-traitant de maintenance, s'est déplacé latéralement via PsExec et RDP, a compromis l'Active Directory (Kerberoasting → DCSync), puis a pivoté vers le réseau de supervision SCADA via un poste d'ingénierie à double connexion. Il a été éjecté avant d'atteindre les automates, mais le CERT a identifié des mécanismes de persistance sophistiqués (DLL sideloading, tâches planifiées déguisées, modifications d'ACL AD) qui suggèrent un acteur de haut niveau. Aucune donnée exfiltrée confirmée, pas de ransomware, pas de sabotage — le positionnement semblait stratégique, pas financier.
+
+>
+> *Ce scénario est inventé. Les entreprises, les personnes, le cluster UNC-VOLT et les observations techniques n'existent pas. Les groupes, les failles et les outils réels qui y sont cités le sont à titre de décor : aucune conclusion de ce récit ne vaut pour eux dans la réalité.*
 >
 > L'équipe IR a catalogué l'activité sous un cluster temporaire : **UNC-VOLT** (« UNC » pour uncategorized, convention Sentinelle). La mission d'Élise couvre cinq objectifs.
 >
@@ -53,9 +56,19 @@ revue: '2026-12-22'
     - [Chapitre 13 — Niveaux de confiance et formulation analytique](03-partie-iii-l-analyse-le-coeur-du-metier/05-chapitre-13-niveaux-de-confiance-et-formulation-an.md)
     - [Chapitre 14 — Corrélation, recoupement et analyse multi-sources](03-partie-iii-l-analyse-le-coeur-du-metier/06-chapitre-14-correlation-recoupement-et-analyse-mul.md)
 - [Partie IV — Profilage d'acteur et attribution](04-partie-iv-profilage-d-acteur-et-attribution.md)
-- [Partie V — CTI opérationnelle : de l'intelligence à l'action](05-partie-v-cti-operationnelle-de-l-intelligence-a-l.md)
+- [Partie V — CTI opérationnelle : de l'intelligence à l'action](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/index.md)
+    - [Chapitre 20 — CTI-to-Detection](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/01-chapitre-20-cti-to-detection.md)
+    - [Chapitre 21 — Vulnerability Intelligence](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/02-chapitre-21-vulnerability-intelligence.md)
+    - [Chapitre 22 — CTI et Threat Hunting](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/03-chapitre-22-cti-et-threat-hunting.md)
+    - [Chapitre 23 — CTI et Incident Response](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/04-chapitre-23-cti-et-incident-response.md)
+    - [Chapitre 24 — CTI pour le RSSI et la direction](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/05-chapitre-24-cti-pour-le-rssi-et-la-direction.md)
+    - [Chapitre 25 — Partage de renseignement et communautés](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/06-chapitre-25-partage-de-renseignement-et-communaute.md)
 - [Partie VI — Production de renseignement](06-partie-vi-production-de-renseignement.md)
-- [Partie VII — Programme CTI et maturité](07-partie-vii-programme-cti-et-maturite.md)
+- [Partie VII — Programme CTI et maturité](07-partie-vii-programme-cti-et-maturite/index.md)
+    - [Chapitre 30 — Construire un programme CTI en entreprise](07-partie-vii-programme-cti-et-maturite/01-chapitre-30-construire-un-programme-cti-en-entrepr.md)
+    - [Chapitre 31 — Métriques et évaluation de la performance CTI](07-partie-vii-programme-cti-et-maturite/02-chapitre-31-metriques-et-evaluation-de-la-performa.md)
+    - [Chapitre 32 — Veille et intelligence continue](07-partie-vii-programme-cti-et-maturite/03-chapitre-32-veille-et-intelligence-continue.md)
+    - [Chapitre 33 — Automatisation, outillage et place réaliste de l'IA](07-partie-vii-programme-cti-et-maturite/04-chapitre-33-automatisation-outillage-et-place-real.md)
 - [Partie VIII — Études de cas et synthèse](08-partie-viii-etudes-de-cas-et-synthese/index.md)
     - [Chapitre 34 — Cas complet : profilage et attribution d'un cluster inconnu (synthèse MERIDIAN)](08-partie-viii-etudes-de-cas-et-synthese/01-chapitre-34-cas-complet-profilage-et-attribution-d.md)
     - [Chapitre 35 — Cas complet : réponse CTI à une campagne de ransomware active](08-partie-viii-etudes-de-cas-et-synthese/02-chapitre-35-cas-complet-reponse-cti-a-une-campagne.md)

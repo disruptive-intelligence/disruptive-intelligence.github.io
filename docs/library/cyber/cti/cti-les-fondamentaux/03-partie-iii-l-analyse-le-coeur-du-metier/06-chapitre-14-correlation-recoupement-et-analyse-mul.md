@@ -25,4 +25,6 @@ Aucune corrélation isolée ne suffit pour une conclusion. C'est la convergence 
 
 La circularité est le piège le plus insidieux de la corrélation. La source A publie un rapport attribuant une campagne à APT28. La source B reprend cette attribution dans son propre rapport, en citant A. La source C cite B. L'analyste voit « 3 sources indépendantes attribuent à APT28 » — mais en réalité, une seule source a fait l'analyse, les deux autres l'ont propagée. La « corroboration » est illusoire. Contremesure : toujours remonter à la source primaire. Si les 3 rapports citent les mêmes IoC et la même analyse, c'est une seule source, pas trois.
 
+**La remonter en pratique.** Prenez trois articles qui affirment la même chose et cherchez dans chacun le premier lien, la première date et les mots communs. Très souvent, les trois mènent au même billet, et une expression inhabituelle, recopiée d'un texte à l'autre, trahit la filiation. Dessinez l'arbre sur un papier. Si toutes les branches rejoignent un seul tronc, vous avez une source. Notez-le tel quel dans la note : « information reprise par trois médias, d'origine unique ».
+
 ---
