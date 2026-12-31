@@ -105,7 +105,7 @@
       groups:
         - label: 🔎 Connaître & prioriser
           description: "Savoir ce qui est exposé et quelles vulnérabilités traiter d'abord."
-          notes: [Vulnerability management & intelligence, Gestion de la surface d'attaque (ASM)]
+          notes: [Vulnerability management & intelligence, Vulnerability intelligence, Gestion de la surface d'attaque (ASM)]
           liens: ["CVE, CWE, CVSS, EPSS, KEV"]
         - label: 🛠️ Maintenir dans la durée
           description: "Garder un système sûr au fil des correctifs et des années."
