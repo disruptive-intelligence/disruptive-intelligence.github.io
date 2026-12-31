@@ -126,10 +126,12 @@ up:
 | Scénarisation | The DFIR Report | Blog | Intrusions complètes pour inspiration |
 | Profilage | Malpedia | Base de données | Profils d'acteurs |
 | Profilage | MITRE ATT&CK Groups | Base de données | Mapping acteurs ↔ TTP |
-| Analyse | ACH 2.0 (Palo Alto) | Logiciel gratuit | Matrice ACH informatisée |
-| Analyse | PARC ACH | Logiciel gratuit | ACH en ligne |
+| Analyse | ACH 2.0 (PARC, Palo Alto Research Center) | Logiciel gratuit, ancien | Matrice ACH informatisée |
+| Analyse | Tableur | Tout logiciel | Matrice ACH simple, partagée et facile à relire |
 | Exercice | CISA Tabletop Exercise Packages | Templates | Scénarios pré-construits |
 | Exercice | ENISA Cyber Exercises | Guides | Conception d'exercices |
+| Exercice | ANSSI — guide d'exercice de crise et kit REMPAR25 | Guides et supports | Exercice en français, à adapter |
+| Exercice | NCSC — Exercise in a Box | Service en ligne | Scénarios courts pour débuter |
 | Wargaming | RAND Corporation | Publications | Méthodologies |
 | Documentation | Obsidian | Gratuit | Suivi des recommandations |
 
@@ -183,10 +185,10 @@ up:
 
 | Formation | Organisme | Focus |
 |-----------|----------|-------|
-| Red Team Leader (UFMCS) | US Army — Fort Leavenworth | Red teaming analytique — référence mondiale |
+| Red Team Leader (UFMCS) | US Army — Fort Leavenworth | Formation de référence historique ; financement arrêté par l'armée fin 2021, manuel toujours consultable |
 | Applied Critical Thinking | UFMCS | Techniques analytiques structurées |
 | FOR578 — Cyber Threat Intelligence | SANS | CTI avec composante analytique |
-| MGT514 — IT Security Strategic Planning | SANS | Stratégie cyber et exercices |
+| LDR514 — Security Strategic Planning, Policy, and Leadership (ancien MGT514) | SANS | Stratégie cyber et exercices |
 | Wargaming courses | King's College London | Wargaming stratégique et cyber |
 | ENISA Cyber Exercises | ENISA | Conception et conduite d'exercices |
 
@@ -210,7 +212,7 @@ up:
 | Good Practice Guide on Exercises | ENISA | Guide européen des exercices cyber |
 | Wargaming Handbook | UK MoD DCDC | Méthodologie britannique |
 | TIBER-EU Framework | BCE | Cadre red team — secteur financier |
-| DORA Testing Requirements (TLPT) | UE | Exigences de tests de résilience |
+| DORA et règlement délégué (UE) 2025/1190 (TLPT) | UE | Tests d'intrusion fondés sur la menace, secteur financier |
 
 ---
 
@@ -238,4 +240,4 @@ up:
 ---
 
 *Fin du cours — Red Teaming Analytique et Simulation Adversaire*
-*Version 2025-2026 — v2*
+*Mise à jour : décembre 2026*
