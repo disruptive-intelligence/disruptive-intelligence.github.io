@@ -94,11 +94,11 @@ Cinq termes que vous entendrez dans la même phrase, et qui appartiennent à cin
 
 | Terme | Niveau | Couche | Ce qu'il ne faut pas en faire |
 |---|---|---|---|
-| **VLA** | architecture, donc capacité | apprendre et décider | ce n'est pas un robot |
+| **VLA** | architecture, donc capacité | Apprendre et décider | ce n'est pas un robot |
 | **Humanoïde** | plateforme | agir — mais dépend de percevoir, décider, alimenter | ce n'est pas la seule forme de robot généraliste |
-| **Optronique** | catégorie industrielle | percevoir | ce n'est pas une technologie unique |
+| **Optronique** | catégorie industrielle | Percevoir | ce n'est pas une technologie unique |
 | **Service autonomy** | capacité organisationnelle | décider et vérifier | ce n'est pas un produit |
-| **Physical AI** | récit, cadrage transversal | percevoir + décider + agir | ce n'est pas une brique comparable à un lidar |
+| **Physical AI** | récit, cadrage transversal | Percevoir, Apprendre et décider, Agir | ce n'est pas une brique comparable à un lidar |
 
 **Si vous savez refaire ce tableau sur cinq termes que vous entendez pour la première fois, ce livre aura atteint son objectif.** Le dernier chapitre vous mettra à l'épreuve sur une technologie absente de l'atlas.
 

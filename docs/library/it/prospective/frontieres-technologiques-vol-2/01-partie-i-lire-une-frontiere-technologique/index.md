@@ -5,6 +5,7 @@ note: Frontières technologiques (vol. 2)
 up:
 - - Frontières technologiques (vol. 2)
   - ../index.md
+tome: Tome I — Lire une frontière et ouvrir l'atlas
 ---
 
 Cette première partie est courte, et c'est délibéré.
@@ -21,3 +22,4 @@ Un lecteur qui n'a pas lu le volume 1 peut commencer ici : les quatre chapitres 
 - [Chapitre 2 — Les niveaux : ne pas comparer ce qui n'est pas comparable](02-chapitre-2-les-niveaux-ne-pas-comparer-ce-qui-n-es.md)
 - [Chapitre 3 — Lire une technologie sans devenir spécialiste](03-chapitre-3-lire-une-technologie-sans-devenir-speci.md)
 - [Chapitre 4 — Maturité, preuve et vocabulaire](04-chapitre-4-maturite-preuve-et-vocabulaire.md)
+- [Avant d'entrer dans l'atlas : neuf capacités et un milieu](05-avant-d-entrer-dans-l-atlas-neuf-capacites-et-un-m.md)

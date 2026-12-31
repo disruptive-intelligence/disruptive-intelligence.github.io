@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>La boucle d'une machine qui agit</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="520" fill="#fff"/><rect x="60" y="30" width="250" height="92" rx="10" fill="#e4f7f8" stroke="#36a3ad" stroke-width="1.8"/>
+<text x="185" y="62.66" font-size="16" font-weight="700" fill="#155f67" text-anchor="middle">Percevoir</text>
+<text x="185" y="86.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">où suis-je ? qu'y a-t-il</text>
+<text x="185" y="103.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">devant moi ?</text>
+<rect x="375" y="30" width="250" height="92" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="500" y="71.3" font-size="16" font-weight="700" fill="#1b5185" text-anchor="middle">Décider</text>
+<text x="500" y="94.78" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">que faire maintenant ?</text>
+<rect x="690" y="30" width="250" height="92" rx="10" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.8"/>
+<text x="815" y="71.3" font-size="16" font-weight="700" fill="#1f5e33" text-anchor="middle">Actionner</text>
+<text x="815" y="94.78" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">moteurs, vérins, pinces</text>
+<rect x="375" y="200" width="250" height="92" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="500" y="232.66" font-size="16" font-weight="700" fill="#97271f" text-anchor="middle">Se maintenir</text>
+<text x="500" y="256.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">équilibre, énergie, usure,</text>
+<text x="500" y="273.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">imprévus</text>
+<line x1="312" y1="76" x2="371" y2="76" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<line x1="627" y1="76" x2="686" y2="76" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<path d="M815 124 L815 246 L633 246" fill="none" stroke="#d9534a" stroke-width="5" fill-opacity="1" marker-end="url(#f)"/>
+<path d="M373 246 L185 246 L185 128" fill="none" stroke="#4a5663" stroke-width="2.4" fill-opacity="1" marker-end="url(#f)"/>
+<text x="826" y="180" font-size="14.5" font-weight="700" fill="#97271f" text-anchor="start">le passage</text>
+<text x="826" y="198.56" font-size="14.5" font-weight="700" fill="#97271f" text-anchor="start">le plus difficile</text>
+<text x="172" y="180" font-size="14" font-weight="500" fill="#4a5663" text-anchor="end">la boucle repart,</text>
+<text x="172" y="197.92" font-size="14" font-weight="500" fill="#4a5663" text-anchor="end">plusieurs fois</text>
+<text x="172" y="215.84" font-size="14" font-weight="500" fill="#4a5663" text-anchor="end">par seconde</text>
+<text x="500" y="346" font-size="16" font-weight="700" fill="#1d2733" text-anchor="middle">Deux réussites que l'on confond souvent</text>
+<rect x="60" y="366" width="425" height="86" rx="10" fill="#fff3e0" stroke="#e8962e" stroke-width="1.8"/>
+<text x="272.5" y="395.66" font-size="16" font-weight="700" fill="#8a5005" text-anchor="middle">En démonstration : 95 %</text>
+<text x="272.5" y="419.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">impressionnant sur une vidéo ;</text>
+<text x="272.5" y="436.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">un échec tous les 20 gestes</text>
+<rect x="515" y="366" width="425" height="86" rx="10" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.8"/>
+<text x="727.5" y="395.66" font-size="16" font-weight="700" fill="#1f5e33" text-anchor="middle">En exploitation : 99,9 % ou davantage</text>
+<text x="727.5" y="419.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">un échec tous les 1 000 gestes,</text>
+<text x="727.5" y="436.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">soit encore un par heure à une bonne cadence</text>
+<text x="500" y="504" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">L'écart entre les deux chiffres décide de l'usage, davantage que le premier chiffre.</text></svg>

@@ -54,7 +54,7 @@ Douze échelons, dont aucun n'implique le suivant.
 
 Parallèlement, il existe une échelle des **déclarations**. Elles ne prouvent rien sur la technologie mais renseignent sur l'émetteur.
 
-Objectif annoncé · feuille de route · levée de fonds · communiqué de presse · projection de marché · **résultats financiers publiés**.
+Objectif annoncé, feuille de route, levée de fonds, communiqué de presse, projection de marché, **résultats financiers publiés**.
 
 **La dernière catégorie est différente des autres**, et c'est une astuce professionnelle utile : les documents financiers réglementés engagent juridiquement leur émetteur. Une entreprise y écrit ce qu'elle ne dirait pas dans un communiqué — dépréciations, échecs de programme, révisions d'objectifs.
 
@@ -156,8 +156,6 @@ Vous n'avez encore rencontré aucune technologie. Vos instruments sont affûtés
 
 La suite du livre est une carte : neuf couches capacitaires, environ cent soixante technologies, puis une taxonomie des termes que vous entendrez, six dossiers de convergence, quatre analyses de transformation systémique, et un protocole final sur une technologie que ce livre ne contient pas.
 
-**Commencez par la carte d'identité de la première couche.** Elle vous dira ce que « percevoir » recouvre, quelle contrainte y domine, ce qui a le plus bougé en cinq ans — et ce qui n'a pas bougé du tout.
-
----
+**Commencez par la page d'ouverture de la première couche.** Elle vous dira ce que « percevoir » recouvre, quelle contrainte y domine, ce qui a le plus bougé en cinq ans — et ce qui n'a pas bougé du tout.
 
 ---

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Ce que l'on programme, ce que l'on apprend, ce que l'on ne maîtrise pas</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="500" fill="#fff"/><rect x="24" y="22" width="850" height="126" rx="10" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.8"/>
+<text x="46" y="56" font-size="18" font-weight="700" fill="#1f5e33" text-anchor="start">Ce que l'on écrit</text>
+<text x="46" y="88" font-size="15" font-weight="500" fill="#1d2733" text-anchor="start">Un humain donne la règle. On peut la relire et la vérifier.</text>
+<text x="46" y="118" font-size="14" font-weight="500" fill="#4a5663" text-anchor="start">Exemples : un thermostat, un calcul d'impôt, l'arrêt d'urgence d'un ascenseur.</text>
+<rect x="24" y="164" width="850" height="126" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="46" y="198" font-size="18" font-weight="700" fill="#1b5185" text-anchor="start">Ce que l'on apprend</text>
+<text x="46" y="230" font-size="15" font-weight="500" fill="#1d2733" text-anchor="start">La machine tire la règle d'exemples. On mesure ses réussites sur un échantillon.</text>
+<text x="46" y="260" font-size="14" font-weight="500" fill="#4a5663" text-anchor="start">Exemples : un modèle de langage, un robot formé par imitation, un détecteur de fraude.</text>
+<rect x="24" y="306" width="850" height="126" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="46" y="340" font-size="18" font-weight="700" fill="#97271f" text-anchor="start">Ce que l'on ne connaît pas</text>
+<text x="46" y="372" font-size="15" font-weight="500" fill="#1d2733" text-anchor="start">Une situation absente des exemples. Le système répond quand même, avec assurance.</text>
+<text x="46" y="402" font-size="14" font-weight="500" fill="#4a5663" text-anchor="start">Exemples : un panneau couvert de neige, une question jamais posée, un capteur sali.</text>
+<line x1="920" y1="430" x2="920" y2="34" stroke="#4a5663" stroke-width="3" marker-end="url(#f)"/>
+<text x="948" y="232" font-size="15" font-weight="700" fill="#1d2733" text-anchor="middle" transform="rotate(90 948 232)">certitude que l'on peut démontrer</text>
+<text x="500" y="484" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">Descendre d'un étage donne plus de capacité et retire de la certitude.</text></svg>

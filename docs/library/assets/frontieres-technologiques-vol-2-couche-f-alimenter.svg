@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Deux chemins pour la même électricité</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="520" fill="#fff"/><text x="20" y="36" font-size="16" font-weight="700" fill="#1f5e33" text-anchor="start">Par la batterie</text>
+<path d="M20 57.5 L255 60.125 L255 159.875 L20 162.5 Z" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.5"/>
+<text x="137.5" y="116" font-size="20" font-weight="700" fill="#1f5e33" text-anchor="middle">100</text>
+<text x="137.5" y="188" font-size="13.5" font-weight="500" fill="#1d2733" text-anchor="middle">électricité produite</text>
+<path d="M255 60.125 L490 63.8 L490 156.2 L255 159.875 Z" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.5"/>
+<text x="372.5" y="116" font-size="20" font-weight="700" fill="#1f5e33" text-anchor="middle">95</text>
+<text x="372.5" y="188" font-size="13.5" font-weight="500" fill="#1d2733" text-anchor="middle">après le réseau</text>
+<path d="M490 63.8 L725 68 L725 152 L490 156.2 Z" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.5"/>
+<text x="607.5" y="116" font-size="20" font-weight="700" fill="#1f5e33" text-anchor="middle">88</text>
+<text x="607.5" y="188" font-size="13.5" font-weight="500" fill="#1d2733" text-anchor="middle">après charge et décharge</text>
+<path d="M725 68 L960 68 L960 152 L725 152 Z" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.5"/>
+<text x="842.5" y="116" font-size="20" font-weight="700" fill="#1f5e33" text-anchor="middle">80</text>
+<text x="842.5" y="188" font-size="13.5" font-weight="500" fill="#1d2733" text-anchor="middle">aux roues</text>
+<text x="20" y="236" font-size="16" font-weight="700" fill="#8a5005" text-anchor="start">Par l'hydrogène</text>
+<path d="M20 257.5 L208 274.3 L208 345.7 L20 362.5 Z" fill="#fff3e0" stroke="#e8962e" stroke-width="1.5"/>
+<text x="114" y="316" font-size="20" font-weight="700" fill="#8a5005" text-anchor="middle">100</text>
+<text x="114" y="388" font-size="13.5" font-weight="500" fill="#1d2733" text-anchor="middle">électricité produite</text>
+<path d="M208 274.3 L396 278.5 L396 341.5 L208 345.7 Z" fill="#fff3e0" stroke="#e8962e" stroke-width="1.5"/>
+<text x="302" y="316" font-size="20" font-weight="700" fill="#8a5005" text-anchor="middle">68</text>
+<text x="302" y="388" font-size="13.5" font-weight="500" fill="#1d2733" text-anchor="middle">après l'électrolyse</text>
+<path d="M396 278.5 L584 292.675 L584 327.325 L396 341.5 Z" fill="#fff3e0" stroke="#e8962e" stroke-width="1.5"/>
+<text x="490" y="316" font-size="20" font-weight="700" fill="#8a5005" text-anchor="middle">60</text>
+<text x="490" y="388" font-size="13.5" font-weight="500" fill="#1d2733" text-anchor="middle">comprimé et transporté</text>
+<path d="M584 292.675 L772 294.25 L772 325.75 L584 327.325 Z" fill="#fff3e0" stroke="#e8962e" stroke-width="1.5"/>
+<text x="678" y="316" font-size="20" font-weight="700" fill="#8a5005" text-anchor="middle">33</text>
+<text x="678" y="388" font-size="13.5" font-weight="500" fill="#1d2733" text-anchor="middle">après la pile</text>
+<path d="M772 294.25 L960 294.25 L960 325.75 L772 325.75 Z" fill="#fff3e0" stroke="#e8962e" stroke-width="1.5"/>
+<text x="866" y="316" font-size="20" font-weight="700" fill="#8a5005" text-anchor="middle">30</text>
+<text x="866" y="388" font-size="13.5" font-weight="500" fill="#1d2733" text-anchor="middle">aux roues</text>
+<rect x="20" y="420" width="960" height="52" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="500" y="451.27" font-size="15.5" font-weight="700" fill="#97271f" text-anchor="middle">Avant tout cela : le raccordement au réseau, qui peut demander plusieurs années</text>
+<text x="500" y="504" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">Ordres de grandeur pour 100 unités produites. L'hydrogène se justifie là où la batterie ne convient pas.</text></svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Le spectre électromagnétique et les capteurs qui l'exploitent</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="560" fill="#fff"/><rect x="40.0" y="230" width="212.3" height="52" fill="#f1f3f5" stroke="#8a96a3" stroke-width="1.6"/>
+<text x="146.154" y="261" font-size="14" font-weight="700" fill="#3c4753" text-anchor="middle">Radio</text>
+<rect x="252.3" y="230" width="212.3" height="52" fill="#fffbe0" stroke="#d6b92a" stroke-width="1.6"/>
+<text x="358.462" y="261" font-size="14" font-weight="700" fill="#6d5c06" text-anchor="middle">Micro-ondes</text>
+<rect x="464.6" y="230" width="70.8" height="52" fill="#fff3e0" stroke="#e8962e" stroke-width="1.6"/>
+<text x="500" y="261" font-size="12" font-weight="700" fill="#8a5005" text-anchor="middle">Térahertz</text>
+<rect x="535.4" y="230" width="152.5" height="52" fill="#fdecea" stroke="#d9534a" stroke-width="1.6"/>
+<text x="611.635" y="261" font-size="14" font-weight="700" fill="#97271f" text-anchor="middle">Infrarouge</text>
+<rect x="687.9" y="230" width="17.2" height="52" fill="#4aa564" stroke="#4aa564" stroke-width="1.6"/>
+<rect x="705.1" y="230" width="113.4" height="52" fill="#f2ecfb" stroke="#8c6bc4" stroke-width="1.6"/>
+<text x="761.773" y="261" font-size="14" font-weight="700" fill="#4f347f" text-anchor="middle">Ultraviolet</text>
+<rect x="818.5" y="230" width="141.5" height="52" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.6"/>
+<text x="889.231" y="261" font-size="14" font-weight="700" fill="#1b5185" text-anchor="middle">Rayons X</text>
+<text x="696.485" y="318" font-size="14" font-weight="700" fill="#1f5e33" text-anchor="middle">lumière visible</text>
+<line x1="696.485" y1="303" x2="696.485" y2="286" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<text x="40" y="222" font-size="13" font-weight="600" fill="#4a5663" text-anchor="middle">1 km</text>
+<text x="252.308" y="222" font-size="13" font-weight="600" fill="#4a5663" text-anchor="middle">1 m</text>
+<text x="464.615" y="222" font-size="13" font-weight="600" fill="#4a5663" text-anchor="middle">1 mm</text>
+<text x="676.923" y="222" font-size="13" font-weight="600" fill="#4a5663" text-anchor="middle">1 µm</text>
+<text x="889.231" y="222" font-size="13" font-weight="600" fill="#4a5663" text-anchor="middle">1 nm</text>
+<rect x="278.278" y="128" width="163.605" height="38" rx="10" fill="#fffbe0" stroke="#d6b92a" stroke-width="1.8"/>
+<text x="360.081" y="151.93" font-size="14.5" font-weight="700" fill="#6d5c06" text-anchor="middle">Radar, radar imageur</text>
+<line x1="360.081" y1="166" x2="360.081" y2="206" stroke="#4a5663" stroke-width="1.8" marker-end="url(#f)"/>
+<rect x="432.939" y="60" width="137.36" height="38" rx="10" fill="#fff3e0" stroke="#e8962e" stroke-width="1.8"/>
+<text x="501.619" y="83.93" font-size="14.5" font-weight="700" fill="#8a5005" text-anchor="middle">Scanner corporel</text>
+<line x1="501.619" y1="98" x2="501.619" y2="206" stroke="#4a5663" stroke-width="1.8" marker-end="url(#f)"/>
+<rect x="508.616" y="128" width="147.075" height="38" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="582.154" y="151.93" font-size="14.5" font-weight="700" fill="#97271f" text-anchor="middle">Caméra thermique</text>
+<line x1="606.154" y1="166" x2="606.154" y2="206" stroke="#4a5663" stroke-width="1.8" marker-end="url(#f)"/>
+<rect x="579.548" y="60" width="183.542" height="38" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="671.319" y="83.93" font-size="14.5" font-weight="700" fill="#97271f" text-anchor="middle">Lidar, infrarouge proche</text>
+<line x1="671.319" y1="98" x2="671.319" y2="206" stroke="#4a5663" stroke-width="1.8" marker-end="url(#f)"/>
+<rect x="693.806" y="128" width="153.165" height="38" rx="10" fill="#f2ecfb" stroke="#8c6bc4" stroke-width="1.8"/>
+<text x="770.389" y="151.93" font-size="14.5" font-weight="700" fill="#4f347f" text-anchor="middle">Contrôle des puces</text>
+<line x1="726.389" y1="166" x2="726.389" y2="206" stroke="#4a5663" stroke-width="1.8" marker-end="url(#f)"/>
+<line x1="480" y1="362" x2="60" y2="362" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<text x="270" y="388" font-size="14.5" font-weight="500" fill="#1d2733" text-anchor="middle">ondes longues : traversent brouillard, nuages, parfois les murs</text>
+<line x1="520" y1="362" x2="940" y2="362" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<text x="735" y="388" font-size="14.5" font-weight="500" fill="#1d2733" text-anchor="middle">ondes courtes : montrent des détails plus fins</text>
+<text x="500" y="432" font-size="14.5" font-weight="700" fill="#1d2733" text-anchor="middle">Hors du spectre : ces capteurs ne reçoivent aucune onde électromagnétique</text>
+<rect x="30" y="448" width="226" height="62" rx="10" fill="#e4f7f8" stroke="#36a3ad" stroke-width="1.8"/>
+<text x="143" y="473.96" font-size="15" font-weight="700" fill="#155f67" text-anchor="middle">Inertiel</text>
+<text x="143" y="496.16" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">accélération et rotation</text>
+<rect x="268" y="448" width="226" height="62" rx="10" fill="#e4f7f8" stroke="#36a3ad" stroke-width="1.8"/>
+<text x="381" y="473.96" font-size="15" font-weight="700" fill="#155f67" text-anchor="middle">Acoustique</text>
+<text x="381" y="496.16" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">sons et ultrasons</text>
+<rect x="506" y="448" width="226" height="62" rx="10" fill="#e4f7f8" stroke="#36a3ad" stroke-width="1.8"/>
+<text x="619" y="473.96" font-size="15" font-weight="700" fill="#155f67" text-anchor="middle">Tactile</text>
+<text x="619" y="496.16" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">pression et contact</text>
+<rect x="744" y="448" width="226" height="62" rx="10" fill="#e4f7f8" stroke="#36a3ad" stroke-width="1.8"/>
+<text x="857" y="473.96" font-size="15" font-weight="700" fill="#155f67" text-anchor="middle">Chimique</text>
+<text x="857" y="496.16" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">molécules, gaz, odeurs</text>
+<text x="500" y="544" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">Aucune onde ne réunit la portée, la pénétration et la finesse : chaque capteur choisit.</text></svg>

@@ -108,7 +108,7 @@ Ce volume se lit de trois manières, et les trois sont légitimes.
 
 **En continu**, pour construire une culture d'ensemble. C'est le mode le plus exigeant, et le plus rentable.
 
-**Par couche**, pour comprendre un domaine. Chaque sous-partie s'ouvre sur une carte d'identité qui donne la question de la couche, sa contrainte dominante, ce qui a bougé et ce qui n'a pas bougé.
+**Par couche**, pour comprendre un domaine. Chaque couche s'ouvre sur une page de présentation, qui définit toutes ses technologies en une phrase, et sur une page de bases, qui explique les notions à partir de zéro.
 
 **Par entrée**, pour répondre à une question précise. L'index alphabétique de l'annexe A renvoie chaque terme vers la fiche qui le traite, et l'annexe B fait de même pour les synonymes qui n'ont pas d'entrée propre.
 
