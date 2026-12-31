@@ -176,6 +176,14 @@ Pour annexe technique :
 - Niveau 1 (adresses) si nécessaire.
 - Tout le graphe d’investigation.
 
+## Choisir la bonne image
+
+Une carte de réseau montre des relations. Une chronologie explique une succession. Un diagramme de flux montre combien d’argent suit chaque chemin. On utilise trop souvent la première pour toutes les questions, simplement parce que le logiciel la propose. Pour convaincre un lecteur que 80 % des fonds ont rejoint deux plateformes, deux barres peuvent être plus claires que cent cercles.
+
+La mise en page influence aussi l’interprétation. Une couleur rouge suggère la culpabilité, un gros cercle suggère l’importance et une position centrale donne l’impression d’un chef. Choisissez des couleurs neutres et expliquez la taille des éléments. Une plateforme utilisée par tout le monde sera souvent au centre, alors que le bénéficiaire se trouve discrètement au bord.
+
+Vérifiez enfin les fichiers exportés. Une image peut conserver un titre interne, un nom d’enquêteur ou une adresse complète que vous aviez cachée derrière un rectangle. Produisez une copie destinée au partage et ouvrez-la sur un autre poste avant l’envoi.
+
 ## 21.10 Fil rouge — MIXSHADOW : visualisations finales
 
 > **🔗 MIXSHADOW — Épisode 14 : graphes finaux du rapport**

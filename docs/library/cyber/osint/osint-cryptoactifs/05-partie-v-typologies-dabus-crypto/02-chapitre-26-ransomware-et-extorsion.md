@@ -119,8 +119,18 @@ Distinction importante.
 
 **Sanctions et démantèlements** : LockBit (Operation Cronos février 2024), AlphaV/BlackCat, Hive (saisie 2023). Écosystème en mutation continue.
 
-**Akira, Black Basta, Play, LockBit (relaunch), Medusa** : groupes actifs 2025-2026.
+**Akira, Qilin, Play, Medusa** et un LockBit relancé figurent parmi les groupes actifs en 2025-2026. Black Basta s’est arrêté au début de 2025. Cette liste vieillit vite : vérifiez-la avant chaque rapport.
 
-**Pour l’enquêteur** : la **typologie ransomware est pleine d’enjeux** mais aussi de **success stories** (Bitfinex saisie 3,6 Mrd, Colonial Pipeline récupération 2,3 M, opérations Cronos). L’enquête contribue.
+**Pour l’enquêteur** : la **typologie ransomware est pleine d’enjeux** mais aussi de **success stories** (Colonial Pipeline : 2,3 M USD récupérés ; opération Cronos contre LockBit). En 2025, les rançons repérées ont diminué de 8 %, à environ 820 millions de dollars, alors que les attaques revendiquées augmentaient de 50 %[^rancons]. L’enquête contribue.
+
+## Suivre une rançon sans oublier la crise
+
+Au moment du paiement, l’entreprise pense à ses hôpitaux, ses salariés ou ses clients. L’enquêteur a pourtant besoin d’informations très précises : adresse complète, montant exact, frais, heure, identifiant et copie du portail. Désignez une personne chargée de les conserver. Quelques heures plus tard, le portail peut avoir disparu.
+
+La décision de payer dépasse le travail de l’analyste. Elle suppose d’examiner la vie des personnes, les sauvegardes, le droit, les sanctions et la crédibilité du groupe. L’analyste apporte des faits : ce groupe est-il sanctionné ? A-t-il déjà livré des clés ? Les victimes ont-elles été attaquées une seconde fois ? Il indique la part inconnue et ne promet pas que le paiement résoudra la crise.
+
+Observez aussi le partage de la somme. Un transfert de 80 % vers une adresse et de 20 % vers une autre peut représenter la rémunération de l’affilié et celle du groupe. Ce motif est classique. Il doit tout de même être confirmé, car des frais, un intermédiaire ou une nouvelle convention peuvent modifier les proportions.
 
 -----
+
+[^rancons]: The Register, [Ransomware payments cratered in 2025, but attacks surged](https://www.theregister.com/2026/02/27/ransomware_chainalysis/), février 2026.

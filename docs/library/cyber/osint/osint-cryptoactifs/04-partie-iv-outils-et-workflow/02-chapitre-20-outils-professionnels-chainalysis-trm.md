@@ -151,6 +151,14 @@ Ne pas idéaliser. Limites communes :
 - Étude pro pour analyse principale.
 - Outils gratuits pour vérifications, captures publiques (les rapports peuvent référer à Mempool/Etherscan, plus accessible que captures Reactor pour le lecteur externe).
 
+## Comprendre ce que l’on achète
+
+Le prix d’une licence ne rémunère pas l’accès à la blockchain, qui est publique. Il rémunère des étiquettes, des années de regroupements, le suivi entre réseaux et une équipe capable de répondre. Lors d’une démonstration, évitez donc de demander seulement « combien de blockchains couvrez-vous ? ». Apportez dix cas anonymisés, dont deux particulièrement difficiles, et comparez les réponses.
+
+Posez une question inconfortable : « Montrez-moi une étiquette que vous avez corrigée. » Un fournisseur sérieux explique la source, la date et la procédure de révision. Les fournisseurs ne sont pas toujours d’accord. Leur divergence est utile, car elle vous oblige à examiner la preuve et rappelle que le nom affiché à l’écran reste une évaluation.
+
+Dans un contentieux, la partie adverse peut demander comment la conclusion a été obtenue. Gardez la version de l’outil, la date et les transactions déterminantes. Vous devez pouvoir reproduire le cœur de la démonstration avec un explorateur public, même si l’outil professionnel vous a permis de trouver la piste.
+
 ## 20.7 Fil rouge — MIXSHADOW : workflow Chainalysis + TRM
 
 > **🔗 MIXSHADOW — Épisode 13 : usage des outils pro**

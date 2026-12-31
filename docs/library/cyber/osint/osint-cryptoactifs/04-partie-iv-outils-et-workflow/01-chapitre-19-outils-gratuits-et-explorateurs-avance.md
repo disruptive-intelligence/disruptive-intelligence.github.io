@@ -33,7 +33,7 @@ Déjà couverts Ch.11. En usage avancé :
 
 ## 19.2 OXT.me — l’outil Bitcoin avancé gratuit
 
-**OXT** (OpenX Tools) est un outil communautaire dédié à l’analyse Bitcoin avancée. Maintenu par Samourai Wallet historiquement, accessible via oxt.me.
+**OXT** (OpenX Tools) était un outil communautaire dédié à l’analyse Bitcoin avancée, maintenu par l’équipe de Samourai Wallet. Le service a disparu en 2024, après l’arrestation de ses responsables. Sa description reste utile : de nombreux rapports publiés avant cette date s’appuient sur lui, et ses fonctions donnent la liste de ce qu’il faut chercher dans un remplaçant. Aucun outil gratuit ne les réunit aujourd’hui toutes. On combine donc Mempool.space, un explorateur graphique et ses propres scripts.
 
 **Capacités** :
 
@@ -191,7 +191,7 @@ Recommandation pour cabinet en démarrage ou analyste indépendant :
 **100% gratuit** (budget zéro) :
 
 - Mempool, Etherscan, Tronscan + autres explorateurs.
-- OXT pour Bitcoin avancé.
+- Mempool.space et des scripts pour Bitcoin avancé (OXT n’est plus disponible).
 - DeBank pour Ethereum portfolios.
 - Arkham public.
 - Chainabuse pour fraude.
@@ -218,5 +218,13 @@ Recommandation pour cabinet en démarrage ou analyste indépendant :
 - Plateforme CTI complète intégrée.
 
 L’analyste expérimenté **utilise les bons outils pour les bons cas**. Pas besoin de licence Chainalysis pour suivre une simple transaction Bitcoin. Pas judicieux d’utiliser Etherscan seul pour un dossier multi-chaînes complexe à enjeux M USD.
+
+## Construire une boîte à outils qui survivra
+
+Un site gratuit peut fermer demain. OXT, longtemps indispensable, a disparu en 2024 avec l’affaire Samourai. Les liens de centaines de tutoriels ne fonctionnent plus. La méthode doit donc être indépendante du nom de l’outil : lire une transaction, vérifier sur une seconde source, exporter, dessiner, conserver.
+
+Testez chaque trimestre vos outils avec cinq transactions connues. Notez les réseaux couverts, les limites d’export et les erreurs. Prévoyez une solution de secours pour chaque fonction. Un simple tableau « besoin, premier outil, second outil » vaut mieux que quarante favoris jamais ouverts.
+
+La gratuité ne signifie pas la neutralité. Certains sites vivent de publicité, d’autres vendent les données ou proposent une version payante de leurs étiquettes. Lisez les conditions d’utilisation et ne transmettez pas d’informations confidentielles dans les notes partagées d’un service public.
 
 -----

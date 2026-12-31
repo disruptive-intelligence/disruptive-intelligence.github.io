@@ -103,13 +103,21 @@ L’écosystème crypto et son investigation ont profondément évolué.
 
 **Saisies massives**. La saisie Bitfinex (3,6 Mrd USD en 2022, Ch.41), Colonial Pipeline (2,3 M USD récupérés, Ch.42), opérations contre mixers (Helix, Bitcoin Fog, Chipmixer, Tornado Cash, Samourai) montrent que **le traçage fonctionne** — quand les ressources et la coopération internationale s’alignent.
 
-**Diversification des typologies**. Le ransomware reste dominant en volume médiatique, mais le **pig butchering** est devenu un fléau retail en explosion (estimations Chainalysis 2024-2025 : plusieurs milliards USD/an), les **hacks DeFi** alimentent des vols récurrents, les **acteurs étatiques** (Lazarus en tête) mobilisent des techniques de plus en plus sophistiquées.
+**Diversification des typologies**. Le ransomware reste dominant en volume médiatique, mais le **pig butchering** est devenu un fléau retail en explosion (plusieurs milliards de dollars par an), les **hacks** de plateformes et de DeFi alimentent des vols récurrents, et les **acteurs étatiques** (Lazarus en tête) changent l’échelle du phénomène. Entre janvier et début décembre 2026, plus de 10 milliards de dollars ont été volés, dont environ 8 milliards attribués à la Corée du Nord. Un seul vol, celui de Binance le 29 octobre 2026, compte pour 6,4 milliards.[^vols26]
 
-**Essor des stablecoins**. USDT et USDC sont devenus la **monnaie de transaction** de pans entiers de l’écosystème, légitime comme illicite. Le FATF souligne en 2024-2025 que les stablecoins représentent une part majeure des volumes on-chain et une fraction significative des flux illicites observables. TRON est devenu la blockchain dominante pour les flux USDT illicites en volume.
+**Essor des stablecoins**. USDT et USDC sont devenus la **monnaie de transaction** de pans entiers de l’écosystème, légitime comme illicite. Chainalysis estime que les adresses illicites ont reçu au moins 154 milliards de dollars en 2025, dont 84 % en stablecoins.[^illicite25] Ce montant reste une petite part de l’activité totale. TRON est devenu la blockchain dominante pour les flux USDT illicites en volume.
 
-**Pression réglementaire**. MiCA en UE (entrée en vigueur 2024), Travel Rule étendue, sanctions OFAC ciblant des entités crypto (Garantex, Suex, Bitzlato, et Tornado Cash d’août 2022 à mars 2025), durcissement KYC sur les exchanges centralisés. L’écosystème devient progressivement **moins anonyme** par couche réglementaire.
+**Pression réglementaire**. MiCA en UE (période transitoire terminée le 1er juillet 2026),[^mica] Travel Rule étendue, sanctions OFAC ciblant des entités crypto (Garantex, Suex, Bitzlato, et Tornado Cash d’août 2022 à mars 2025), durcissement KYC sur les exchanges centralisés. L’écosystème devient progressivement **moins anonyme** par couche réglementaire.
 
 **Intégration IA**. Les outils de blockchain intelligence intègrent du ML pour détection de patterns, automatisation d’attribution, scoring de risque. Côté criminel, l’IA assiste la création de faux profils (pig butchering automatisé), le contournement de KYC.
+
+## La même transparence pour tout le monde
+
+Imaginez une ville où chaque paiement serait affiché sur un mur, avec le montant et l’heure, mais avec un numéro à la place du nom. Un voleur pourrait payer sans se présenter. Il laisserait pourtant une trace que personne ne pourrait effacer. Dix ans plus tard, il suffirait d’associer un seul numéro à son nom pour relire toute son histoire. La blockchain fonctionne largement ainsi.
+
+Cette image explique deux erreurs opposées. La première consiste à croire que les cryptoactifs sont anonymes. La seconde consiste à croire qu’ils sont transparents au point de tout révéler. L’enquêteur se trouve entre les deux : il voit parfaitement les mouvements et ignore, au départ, qui les commande. Son métier consiste à réunir ces deux moitiés.
+
+Les montants volés en 2026 montrent l’enjeu. Lors du vol de Binance, l’essentiel des fonds est parti en vingt minutes. Une partie importante a cependant pu être gelée, parce que des milliers de personnes surveillaient les mêmes adresses. La transparence n’a pas empêché le vol ; elle a permis une réaction mondiale.
 
 ## 1.8 Fil rouge — MIXSHADOW : la sollicitation
 
@@ -133,3 +141,7 @@ L’écosystème crypto et son investigation ont profondément évolué.
 > Première action : préparer son environnement d’investigation et démarrer le traçage. Ch.5 détaillera l’OPSEC ; Ch.6 l’environnement ; Ch.13 le démarrage formel.
 
 -----
+
+[^vols26]: PPC Land, [Suspected North Korean hackers took $8bn of 2026's record $10bn crypto haul](https://ppc.land/suspected-north-korean-hackers-took-8bn-of-2026s-record-10bn-crypto-haul/), d'après Chainalysis, 20 décembre 2026.
+[^illicite25]: Help Net Security, [Crypto crime hits record levels as state actors move billions](https://www.helpnetsecurity.com/2026/01/12/nation-state-crypto-crime-activity/), d'après Chainalysis, janvier 2026.
+[^mica]: AMF, [fin de la période transitoire le 1er juillet 2026](https://www.amf-france.org/fr/actualites-publications/actualites/lamf-rappelle-que-la-periode-transitoire-pour-les-psan-pour-continuer-de-fournir-des-services-sur) ; [nouveau rôle de l'AMF après la loi Pacte](https://www.amf-france.org/en/news-publications/news-releases/crypto-assets-end-pacte-law-and-european-mica-regulation-transitional-period-establishes-new-role).

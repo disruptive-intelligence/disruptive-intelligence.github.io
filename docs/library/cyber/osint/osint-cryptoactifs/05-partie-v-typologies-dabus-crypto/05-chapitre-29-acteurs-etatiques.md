@@ -30,9 +30,12 @@ Les acteurs étatiques sophistiqués utilisent le crypto à grande échelle. **L
 - **Atomic Wallet** (juin 2023, 100 M USD).
 - **CoinEx** (septembre 2023, 54 M USD).
 - **Stake.com** (septembre 2023, 41 M USD).
-- **Multiple incidents** 2024-2025.
+- **DMM Bitcoin** (mai 2024, 308 M USD).
+- **Bybit** (février 2025, environ 1,5 Mrd USD).
+- **Drift** (avril 2026, 280 M USD) et **Bitget** (septembre 2026, 387,5 M USD).
+- **Binance** (29 octobre 2026, environ 6,3 Mrd USD), le plus gros vol de cryptoactifs jamais enregistré, attribué par le FBI au groupe TraderTraitor.[^binance]
 
-Estimations cumulées : **plusieurs milliards USD** volés depuis 2017. Selon TRM Labs et Chainalysis, Lazarus est l’acteur étatique le plus prolifique en crypto.
+Estimations cumulées : **près de 15 milliards USD**, en ajoutant les quelque 8 milliards de 2026 aux 6,75 milliards comptés jusqu’à fin 2025. Selon TRM Labs et Chainalysis, Lazarus est l’acteur étatique le plus prolifique en crypto.
 
 **Usage des fonds** : finance les programmes étatiques DPRK, contourne les sanctions internationales.
 
@@ -92,7 +95,7 @@ Depuis 2022, contournement de sanctions Russie via crypto est documenté.
 **Outils** :
 
 - Stablecoins (USDT-TRON dominant).
-- P2P trading (LocalBitcoins historiquement, Binance P2P, autres).
+- P2P trading, sur des plateformes ou par messagerie (LocalBitcoins, le plus connu, a fermé en 2023).
 - OTC desks dans juridictions permissives.
 
 **Pour l’enquêteur** : flux Russie-related identifiables par patterns. Coopération avec exchanges pour gel possible (USDT-Tether a gelé multiples adresses Russie sur réquisition).
@@ -137,4 +140,16 @@ Depuis 2022, contournement de sanctions Russie via crypto est documenté.
 
 **Pour l’analyste** : les acteurs étatiques sont **angle stratégique** pour les services de renseignement et CTI privé senior. Pour l’analyste défensif d’organisation, les détecter dans son périmètre = **alerte rouge** justifiant escalade immédiate (ANSSI, DGSI selon contexte).
 
+## Une course à l’intérieur du blanchiment
+
+Le vol peut prendre vingt minutes. Transformer des milliards en argent utilisable demande des mois. Le voleur doit traverser des plateformes, trouver des acheteurs et éviter les gels. Le groupe agit donc très vite au début, pour quitter les jetons blocables, puis ralentit lorsqu’il cherche des intermédiaires. Le calendrier contient ces deux rythmes.
+
+En 2026, les défenseurs ont bloqué une part inhabituelle des sommes volées à Binance. Cette réussite vient de la préparation : contacts déjà connus, adresses partagées rapidement et procédures ouvertes la nuit. Une entreprise qui cherche le numéro du bon service après le vol commence la course avec du retard.
+
+## Attribuer sans faire de politique
+
+L’attribution à un État combine le suivi des fonds, les logiciels malveillants, les serveurs, les comptes utilisés et parfois du renseignement non publié. Une adresse seule ne suffit pas. Lorsque le FBI attribue un vol, votre rapport doit écrire « le FBI attribue », surtout si les preuves détaillées ne sont pas publiques. Vous rapportez une position officielle, avec sa date et ses limites, au lieu d’affirmer que vous l’avez démontrée vous-même.
+
 -----
+
+[^binance]: BleepingComputer, [FBI links $6.3 billion Binance crypto heist to North Korean hackers](https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/), 1er novembre 2026.

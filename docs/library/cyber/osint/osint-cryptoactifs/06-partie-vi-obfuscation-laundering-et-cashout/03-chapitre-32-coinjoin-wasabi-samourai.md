@@ -74,7 +74,7 @@ Le **CoinJoin** est une technique d’anonymisation Bitcoin différente des mixe
 
 **Patterns de timing**. Les CoinJoin ont des cycles temporels. Wasabi v2 fait des CoinJoin réguliers.
 
-**Outils d’analyse** : KYCP.org analyse spécifiquement les CoinJoin. Détecte les transactions, calcule l’anonymity set, score la qualité du mix.
+**Outils d’analyse** : KYCP.org, qui calculait la qualité d’un mélange, n’est plus disponible depuis 2024. Mempool.space signale certaines transactions CoinJoin, et les outils professionnels les reconnaissent automatiquement. Un contrôle manuel des montants identiques reste indispensable.
 
 ## 32.5 Limites du dé-mixage CoinJoin
 
@@ -122,5 +122,13 @@ Le **CoinJoin** est une technique d’anonymisation Bitcoin différente des mixe
 **Lightning Network** : autre approche privacy (pas CoinJoin technique, mais effet similaire — paiements off-chain limitent traçabilité on-chain).
 
 **Pour l’enquêteur** : CoinJoin reste une **rupture analytique** sur Bitcoin, mais pas absolue. Combinaison avec autres indices et analyse temporelle / behavioral peut donner des angles.
+
+## Voir le mélange avant d’appliquer la règle
+
+La règle « plusieurs entrées, un seul propriétaire » fonctionne souvent. Une transaction coopérative est précisément construite pour la contredire. Avant de regrouper des adresses, cherchez donc de nombreuses sorties d’un même montant et plusieurs personnes qui paient ensemble. Une seule erreur à cet endroit peut attribuer à un suspect les fonds de cent inconnus.
+
+La vie privée peut se perdre après le mélange. Si l’utilisateur réunit ensuite ses sorties, conserve le même montant ou envoie tout à la même plateforme, il recrée des liens. L’analyse se concentre alors sur ce comportement ultérieur. Elle ne « casse » pas la cryptographie ; elle exploite une erreur d’utilisation.
+
+L’affaire Samourai rappelle enfin que la technique et le droit évoluent séparément. Un logiciel peut être open source et ses responsables poursuivis pour le service qu’ils exploitaient. Un utilisateur ordinaire n’est pas pour autant coupable parce qu’il a téléchargé le programme.
 
 -----

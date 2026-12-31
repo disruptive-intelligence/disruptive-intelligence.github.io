@@ -155,6 +155,14 @@ Pour évaluer la qualité d’une enquête crypto :
 
 **Satisfaction mandant** : feedback du donneur d’ordre.
 
+## Mettre des rendez-vous dans l’enquête
+
+Une affaire urgente se découpe utilement. Pendant la **première heure**, on cherche ce qui peut être bloqué. Pendant la **première journée**, on confirme le trajet principal et on prévient les bons interlocuteurs. Pendant la **première semaine**, on élargit, on vérifie et on rédige. Ce découpage évite qu’un analyste passe deux jours sur un petit détour alors que le montant principal attend sur une plateforme.
+
+À chaque rendez-vous, la même question est posée : quelle nouvelle information modifierait l’action de quelqu’un ? Si personne ne sait répondre, il est peut-être temps d’arrêter cette branche. Les fonds secondaires pourront rester sous surveillance pendant que l’équipe écrit le rapport.
+
+Prévoyez enfin la passation. La personne qui prend la suite doit comprendre en quinze minutes le résultat, les pistes ouvertes et les alertes actives. Un bon dossier continue de fonctionner pendant vos vacances.
+
 ## 24.11 Fil rouge — MIXSHADOW : workflow complet
 
 > **🔗 MIXSHADOW — Épisode 16 : bilan workflow**

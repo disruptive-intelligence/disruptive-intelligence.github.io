@@ -218,4 +218,12 @@ Pour clients avec risque récurrent (banques, gros corps, fonds d’investisseme
 > 
 > Bonne enquête.
 
+## Commencer petit et durer
+
+Une surveillance de 10 000 adresses paraît ambitieuse. Au bout de deux semaines, elle produit parfois 700 alertes par jour et plus personne ne les lit. Choisissez plutôt cinquante adresses liées à un besoin réel. Pour chacune, décidez qui recevra l’alerte, sous quel délai et pour quelle action. Une alerte sans réaction prévue devient du bruit.
+
+Chaque mois, supprimez les adresses devenues inutiles et vérifiez celles qui restent. Notez les fausses alertes et le temps passé. Ce petit bilan montre s’il faut mieux trier, former quelqu’un ou acheter un outil. Il évite aussi que le programme dépende entièrement de la mémoire d’une seule personne.
+
+Le domaine change très vite. Entre 2024 et 2026, un outil gratuit de référence a disparu, les règles européennes ont changé et le record du plus gros vol a été battu deux fois. La méthode, elle, reste reconnaissable : partir d’un fait, vérifier la source, garder plusieurs hypothèses et dire jusqu’où l’on sait. C’est cette base qu’il faut entretenir en priorité.
+
 -----

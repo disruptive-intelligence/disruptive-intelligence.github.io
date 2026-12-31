@@ -175,4 +175,12 @@ C’est ce que le cours OSINT Crypto a tenté de transmettre, à travers méthod
 
 La Partie IX va aborder la **production professionnelle** : rapport, calibration formelle, coopération, éthique, et programme durable.
 
+## Ce que Sarah referait autrement
+
+Dans son retour d’expérience, Sarah ne commence pas par les réussites. Elle a perdu plusieurs jours sur une petite branche de Tornado Cash, alors que des fonds se trouvaient déjà sur une plateforme capable de répondre. La prochaine fois, elle classera les branches selon les possibilités d’action, pas selon leur intérêt technique.
+
+Elle a aussi découvert qu’une étiquette professionnelle était fausse. La vérification avec une seconde source a évité d’envoyer une demande à la mauvaise plateforme. Cette erreur ne disqualifie pas l’outil. Elle rappelle pourquoi l’équipe conserve une étape manuelle avant toute transmission.
+
+Enfin, les 45 000 USDT gelés ne représentent que 2,3 % environ du paiement. Présentée seule, cette proportion semble faible. L’identification de trois intermédiaires, le lien avec d’autres dossiers et les adresses transmises aux plateformes possèdent aussi une valeur. Sarah explique les deux, sans transformer le renseignement obtenu en argent imaginaire.
+
 -----

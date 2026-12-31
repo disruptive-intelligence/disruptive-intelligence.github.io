@@ -84,13 +84,13 @@ L’enquête OSINT crypto produit son maximum de valeur **en coopération** avec
 **Pharos** :
 
 - Plateforme de signalement de contenus illicites.
-- Pour scams crypto repérés.
+- Pour signaler un faux site d’investissement. PHAROS ne remplace pas une plainte et ne traite pas la récupération des fonds.
 
 **Police / Gendarmerie cyber** :
 
-- SDLC (Sous-direction de la lutte contre la cybercriminalité, gendarmerie).
-- BL2C / OFCS (police).
-- Plaintes formelles.
+- Unité nationale cyber (gendarmerie).
+- OFAC, Office anti-cybercriminalité (police nationale, à ne pas confondre avec l’OFAC américain), et BL2C à Paris.
+- Plaintes formelles. Un particulier victime d’une escroquerie en ligne peut aussi utiliser THESEE.
 
 **Magistrats spécialisés** :
 
@@ -231,4 +231,14 @@ L’enquête OSINT crypto produit son maximum de valeur **en coopération** avec
 
 C’est un investissement sur années, mais structurant pour efficacité.
 
+## Donner le bon travail à la bonne personne
+
+La **plateforme** possède les informations du client et peut agir sur son compte. L’**émetteur** peut parfois bloquer un jeton. La **police** et le **magistrat** disposent des pouvoirs d’enquête. L’**analyste** explique les flux et prépare les preuves. La **victime** fournit son histoire et dépose plainte. Une affaire se bloque lorsque l’un tente de remplacer l’autre.
+
+Un analyste privé ne reçoit donc pas librement l’identité d’un utilisateur, même si sa démonstration est excellente. Il transmet les éléments au service compétent. Il évite aussi de contacter le suspect : un simple message peut provoquer le déplacement des fonds. Pour les demandes urgentes, les bons interlocuteurs sont cherchés avant la crise et l’annuaire est vérifié tous les trois mois.
+
+En Europe, le cadre est devenu plus clair en 2026. Un prestataire qui sert des clients doit posséder un agrément MiCA, et les transferts entre prestataires transportent des informations sur les parties.[^mica-3] L’enquêteur vérifie donc le pays, l’entité juridique et l’agrément précis, au lieu de se contenter de la marque affichée dans l’application.
+
 -----
+
+[^mica-3]: AMF, [fin de la période transitoire le 1er juillet 2026](https://www.amf-france.org/fr/actualites-publications/actualites/lamf-rappelle-que-la-periode-transitoire-pour-les-psan-pour-continuer-de-fournir-des-services-sur) ; [nouveau rôle de l'AMF après la loi Pacte](https://www.amf-france.org/en/news-publications/news-releases/crypto-assets-end-pacte-law-and-european-mica-regulation-transitional-period-establishes-new-role).

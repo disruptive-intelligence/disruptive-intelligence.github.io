@@ -131,6 +131,18 @@ Pour rapport exécutif (audience non-technique), un **graphe minimal** :
 
 Si l’enquête a 100+ adresses, le rapport contient le **graphe minimal** dans le corps, et le **graphe détaillé** en annexe technique.
 
+## Dessiner pour quelqu’un qui découvre l’affaire
+
+Le graphe de travail aide l’analyste à penser. Celui du rapport aide le lecteur à comprendre. Le premier peut contenir trois cents adresses ; le second devrait rarement dépasser une dizaine d’éléments. Regroupez les adresses intermédiaires en une seule boîte : « 42 adresses, même comportement, liste en annexe ».
+
+Indiquez le montant qui circule et la partie que vous n’avez pas suivie. Sans cette précision, une grosse flèche vers une plateforme laisse croire que tout l’argent y est arrivé. Ajoutez une légende : trait plein pour une transaction observée, pointillé pour une relation supposée.
+
+![Trois transactions Bitcoin chaînées par les clés publiques et les signatures](../../../../assets/osint-cryptoactifs-transaction-bitcoin.webp)
+
+*Chaque transaction signe la précédente : l’historique complet est public, et c’est ce qui rend le suivi possible. Image : Graingert, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bitcoin_Transaction_Visual.svg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.fr).*
+
+Faites enfin un test simple. Cachez le texte du rapport et demandez à un collègue de raconter le graphe. S’il comprend une histoire différente de la vôtre, le dessin doit être changé, même s’il est techniquement exact.
+
 ## 15.8 Fil rouge — MIXSHADOW : graphe à 4 semaines
 
 > **🔗 MIXSHADOW — Épisode 10 : visualisation d’étape**

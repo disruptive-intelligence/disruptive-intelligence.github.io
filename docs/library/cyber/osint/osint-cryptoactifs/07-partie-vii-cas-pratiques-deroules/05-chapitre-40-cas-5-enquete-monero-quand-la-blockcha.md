@@ -19,7 +19,7 @@ up:
 
 - Compromission via vulnérabilité VPN Fortinet non patchée.
 - Chiffrement le 2026-03-22.
-- Helldown demande **35 XMR** (~6 000 USD au cours, mais valeur de levier psychologique liée à la criticité).
+- Helldown demande **35 XMR** (une somme modeste, de l’ordre de dix mille dollars, choisie pour être payée vite).
 
 **Décision** : SantéTech décide de payer (impossibilité de reprise rapide, données sensibles en jeu — patients).
 
@@ -237,5 +237,13 @@ Cinq cas, cinq typologies, cinq logiques d’enquête :
 - **Calibration honnête** maintient la crédibilité.
 
 La Partie VIII va aborder des **cas historiques réels emblématiques** où des enquêtes complètes ont permis des saisies majeures. Ces cas montrent ce qui est possible **avec ressources, coopération internationale, et persévérance** sur des années.
+
+## La qualité d’une impasse
+
+Après la conversion en Monero, un mauvais rapport invente une continuation à partir de deux transactions proches. Un rapport paresseux écrit seulement : « traçage impossible ». Entre les deux, le travail sérieux explique la rupture et montre ce qui reste : le service utilisé, l’heure de conversion, les messages, l’entrée dans l’entreprise et les ressemblances avec d’autres attaques.
+
+L’équipe peut encore produire un résultat important. Un serveur mal configuré, une adresse de messagerie réutilisée ou un outil retrouvé chez une autre victime peuvent identifier le même groupe. La piste financière était seulement une porte. Elle s’est refermée ; les portes techniques, humaines et judiciaires demeurent.
+
+SantéTech doit aussi vérifier ses obligations. Des données de patients ont peut-être été copiées, même si la clé de déchiffrement fonctionne. L’autorité de protection des données, les personnes concernées et les clients doivent être informés selon le risque et les textes applicables. Le paiement ne prouve jamais que les copies ont été supprimées.
 
 -----

@@ -19,7 +19,8 @@ Les **mixers** (ou tumblers) sont des services qui mélangent les fonds de multi
 
 **Types** :
 
-- **Mixers custodial** : service centralisé qui détient les fonds pendant le mélange. Tornado Cash (originellement), Helix, Bitcoin Fog, Chipmixer, Samourai Whirlpool partiellement.
+- **Mixers custodial** : service centralisé qui détient les fonds pendant le mélange. Helix, Bitcoin Fog, ChipMixer.
+- **Mixers par contrat automatique** : le programme conserve les fonds, sans qu’un opérateur puisse les prendre. Tornado Cash (31.3).
 - **CoinJoin (peer-to-peer, non-custodial)** : protocole coopératif sans custodian central. Wasabi, Samourai. Cf Ch.32.
 
 **Différence** :
@@ -131,7 +132,7 @@ Bien que Tornado casse le lien direct, **analyse statistique** peut réduire l�
 
 **Bitcoin Fog** (saisi 2021) : opérateur Roman Sterlingov condamné en 2024.
 
-**Chipmixer** (saisi mars 2023) : opération Allemagne / Belgique, 46 000 BTC (~2,7 Mrd EUR) saisis ou identifiés.
+**Chipmixer** (saisi mars 2023) : opération menée par l’Allemagne et les États-Unis avec Europol. 1 909 BTC ont été saisis, soit environ 44 M EUR. Les 152 000 BTC (2,73 Mrd EUR) souvent cités correspondent au volume que le service aurait aidé à blanchir, pas à la saisie.[^chipmixer]
 
 **Sinbad.io** (sanctionné OFAC novembre 2023) : successeur d’autres mixers démantelés.
 
@@ -176,6 +177,14 @@ Bien que Tornado casse le lien direct, **analyse statistique** peut réduire l�
 
 **Côté autorités** : poursuite des opérateurs (Pertsev, Storm, fondateurs de Samourai), sanctions contre les services custodial (Sinbad, Blender.io).
 
+## Mesurer honnêtement un mélange
+
+Dix personnes déposent chacune une pièce identique dans un sac. L’une en retire une. Si aucun autre indice n’existe, vous avez une chance sur dix de désigner le bon dépôt. L’heure, les frais, l’adresse de destination ou une habitude peuvent améliorer cette estimation. Ils ne la transforment pas automatiquement en certitude.
+
+La taille affichée du groupe peut aussi tromper. Si un même voleur a effectué six des dix dépôts, le véritable nombre de participants est beaucoup plus petit. À l’inverse, dix retraits semblables peuvent appartenir à dix personnes. Présentez donc le calcul et les données exclues.
+
+Un passage par un mélangeur n’est pas non plus une preuve de crime. Une personne peut vouloir cacher son patrimoine à un employeur, à un ancien conjoint ou à des voleurs. Le contexte décide : origine connue des fonds, sanctions applicables au moment des faits, comportement avant et après. Une plateforme peut refuser le risque sans accuser son client.
+
 ## 31.10 Fil rouge — MIXSHADOW : analyse Tornado
 
 > **🔗 MIXSHADOW — Épisode 18 : limite de l’analyse Tornado**
@@ -218,3 +227,5 @@ Bien que Tornado casse le lien direct, **analyse statistique** peut réduire l�
 > Sarah ajoute pour le rapport : **possibilité de coordination internationale** sur les 30 retraits candidats. Si la DGSI / FBI peuvent confronter ces 30 adresses à leurs propres données (renseignement, autres enquêtes), des matches peuvent émerger qui passeront du statut « possible » à « probable ». Cf Ch.43 — Tornado Cash dans le cas Ronin / Lazarus a été partiellement « démêlé » par cette approche multi-source.
 
 -----
+
+[^chipmixer]: eucrim, [ChipMixer Taken Down](https://eucrim.eu/news/chipmixer-taken-down), d'après Europol, 2023.

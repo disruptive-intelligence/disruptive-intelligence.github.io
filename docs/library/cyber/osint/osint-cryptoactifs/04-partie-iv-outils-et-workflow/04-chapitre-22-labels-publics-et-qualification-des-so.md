@@ -196,4 +196,12 @@ Pour cabinets ou organisations qui investiguent régulièrement, **base label in
 
 **Partage** : avec partenaires sectoriels (ISAC, autorités) selon TLP. Contribution à l’écosystème.
 
+## Remonter à la personne qui a posé l’étiquette
+
+Cinq sites affichent « escroquerie » pour la même adresse. L’accord paraît solide. Vous découvrez pourtant qu’ils ont tous copié une liste publiée par un utilisateur anonyme. Il n’existe donc qu’une source. Inversement, une annonce officielle, une transaction de test et un document judiciaire forment trois confirmations indépendantes.
+
+Une étiquette possède aussi une durée de vie. Une plateforme peut abandonner une adresse, un service peut être vendu, un portefeuille compromis peut changer d’utilisateur. Inscrivez la période observée. « Attribuée à la plateforme X en mars 2026 » est plus exact qu’« adresse de la plateforme X » pour toujours.
+
+Quand votre propre équipe crée une étiquette, appliquez la même exigence. Un nom, une source, une date, un niveau de confiance et la personne qui l’a validée suffisent. Sans ces éléments, l’étiquette deviendra dans un an une certitude dont plus personne ne connaît l’origine.
+
 -----

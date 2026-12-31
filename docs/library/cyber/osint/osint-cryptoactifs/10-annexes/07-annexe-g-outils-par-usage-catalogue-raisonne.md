@@ -17,7 +17,7 @@ up:
 - Blockstream.info (Esplora) — solide
 - Blockchain.com — historique
 - BTC.com — statistiques mining
-- OXT.me — analyses Bitcoin avancées
+- OXT.me — analyses Bitcoin avancées (hors service depuis 2024)
 - Blockchair.com — multi-chain
 
 **Ethereum et EVM** :

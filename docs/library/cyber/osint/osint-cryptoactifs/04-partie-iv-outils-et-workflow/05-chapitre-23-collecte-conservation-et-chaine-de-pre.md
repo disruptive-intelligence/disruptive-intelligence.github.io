@@ -190,6 +190,14 @@ Chaque pièce a sa fiche. Ensemble forme la chain of custody.
 - « Cluster Reactor ID […] avec [N] adresses, label ‘Akira’ attribué avec confiance high par Chainalysis le [date] ».
 - Captures Reactor en annexe.
 
+## Conserver ce qui peut disparaître
+
+La transaction restera sur le réseau. Le reste est beaucoup plus fragile : page de l’escroc, étiquette d’un explorateur, conversation, compte de messagerie ou adresse web. Commencez donc par les éléments temporaires. Prenez la page entière, son adresse, la date, le fuseau et l’export lorsqu’il existe. Calculez ensuite une empreinte du fichier.
+
+Pour la partie blockchain, notez le réseau, l’identifiant complet, le numéro de bloc et le nombre de confirmations. Une transaction affichée mais pas encore confirmée peut disparaître. Une adresse abrégée par trois points convient à une figure ; l’annexe doit toujours contenir l’adresse complète.
+
+Ne modifiez jamais la seule copie. Si vous devez surligner, traduire ou masquer une donnée personnelle, créez un autre fichier et indiquez son lien avec l’original. La preuve reste ainsi vérifiable, et le document partagé reste lisible.
+
 ## 23.10 Fil rouge — MIXSHADOW : chain of custody
 
 > **🔗 MIXSHADOW — Épisode 15 : preuve solide**

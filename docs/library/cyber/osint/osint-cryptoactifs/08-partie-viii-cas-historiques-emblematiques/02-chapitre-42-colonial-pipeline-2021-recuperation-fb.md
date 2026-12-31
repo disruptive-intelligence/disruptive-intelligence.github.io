@@ -60,9 +60,8 @@ Le cas **Colonial Pipeline** est emblématique pour deux raisons : impact géopo
 
 Différence de 11,3 BTC (~15%). Explications probables :
 
-- Commission affilié : DarkSide opérait en RaaS (affilié garde ~70-80%, opérateur 20-30%). 11,3 BTC pourrait correspondre à la part affilié déjà extraite vers son propre wallet (qu’autorités n’ont pas pu saisir).
-- Frais opérationnels (gas, mixing).
-- Conversion partielle déjà effectuée.
+- Partage de la rançon : 63,7 BTC représentent presque exactement 85 % de 75 BTC. C’est la part habituelle de l’**affilié**, celui qui a mené l’attaque. Les 11,3 BTC restants (15 %) correspondent à celle des **développeurs** de DarkSide, partie vers une autre adresse.
+- Les autorités ont donc vraisemblablement saisi la part de l’affilié, et non celle du groupe. Ce partage visible sur la blockchain est un bon exemple de ce qu’un simple pourcentage peut révéler.
 
 ## 42.4 Méthodes mobilisées
 
@@ -106,9 +105,17 @@ Différence de 11,3 BTC (~15%). Explications probables :
 
 **DarkSide** se dissout officiellement après Colonial Pipeline. Mais **rebranding probable** :
 
-- **BlackMatter** apparaît juillet 2021. Patterns techniques similaires à DarkSide. Saisi novembre 2021.
-- **ALPHV / BlackCat** apparaît novembre 2021. Patterns continuant lignée. Démantelé 2024.
+- **BlackMatter** apparaît juillet 2021. Patterns techniques similaires à DarkSide. Le groupe annonce lui-même son arrêt en novembre 2021, sous la pression des autorités.
+- **ALPHV / BlackCat** apparaît novembre 2021. Son infrastructure est perturbée par le FBI en décembre 2023. Le groupe disparaît en mars 2024 après l’attaque de Change Healthcare, en gardant la part de son affilié.
 
 Cycle classique du RaaS : démantèlement → rebranding → re-démantèlement. L’écosystème est résilient mais pressurized.
+
+## Une rapidité préparée avant la crise
+
+Colonial Pipeline a prévenu rapidement les autorités et conservé les informations du paiement. Le FBI connaissait déjà le groupe et savait lire ses adresses. Quelques semaines plus tard, il disposait de la clé d’une adresse. L’opération paraît spectaculaire, mais elle repose sur des gestes préparés : un contact, une procédure et une équipe disponible.
+
+La récupération n’efface pas le coût de l’arrêt. Des automobilistes ont manqué de carburant, l’entreprise a travaillé dans l’urgence et l’argent récupéré avait perdu de la valeur. Présenter seulement les 63,7 bitcoins comme une victoire donnerait une image incomplète. Un tableau honnête additionne la rançon, l’interruption, la remise en service, les frais et les sommes retrouvées.
+
+Une prudence demeure sur la clé. Le ministère de la Justice n’a pas expliqué publiquement comment il l’avait obtenue. Les hypothèses techniques peuvent être discutées, mais aucune ne doit devenir un fait parce qu’elle est souvent répétée. L’expression « moyen non rendu public » suffit.
 
 -----

@@ -211,4 +211,12 @@ Patterns techniques cohérents avec **groupe BEC russophone** (même infrastruct
 
 **Apprentissage clé** : pour fraude multi-chaîne sophistiquée, l’enquête est **fastidieuse mais payante**. Les outils pro permettent le tracking cross-chain. La coopération exchanges régulés finit par produire des KYC. Le bilan financier est modeste mais le bilan **renseignement** est solide.
 
+## Une fraude ordinaire dans un décor compliqué
+
+Le parcours traverse plusieurs réseaux, un pont et des échanges. L’origine reste très simple : un collaborateur a cru un message qui annonçait de nouvelles modalités de paiement. La complexité technique ne doit pas cacher cette première erreur. Un appel au numéro habituel de M. Tran aurait eu une bien meilleure chance de protéger les 800 000 dollars que n’importe quel graphe réalisé ensuite.
+
+L’analyste concentre d’abord le travail sur les jetons que leur émetteur peut encore bloquer. Il laisse provisoirement de côté les petites branches. Une fois l’urgence passée, il relie les entrées et les sorties du pont, vérifie les frais et classe chaque lien selon sa solidité. Le client voit ainsi pourquoi une branche atteint 95 % de confiance et une autre seulement 50 %.
+
+L’entreprise tire enfin une règle permanente du dossier : un nouveau moyen de paiement ou une nouvelle adresse doivent être confirmés par un appel et approuvés par deux personnes. Un partenaire qui impose soudain des cryptoactifs déclenche une vérification renforcée, même s’il est connu depuis trois ans.
+
 -----

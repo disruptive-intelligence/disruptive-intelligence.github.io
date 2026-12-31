@@ -19,7 +19,7 @@ up:
 
 - Vecteur initial : email phishing ciblé sur compte VPN d’un commercial.
 - Découverte : 2026-03-04 vers 06:00 UTC. Postes de production chiffrés.
-- Note de rançon : groupe « Black Basta » (cluster bien documenté).
+- Note de rançon : groupe « Black Basta » (cluster bien documenté). Le cas est fictif : le groupe réel a cessé son activité au début de 2025, après la fuite de ses conversations internes. Son nom est conservé ici parce que ses habitudes de paiement sont bien décrites publiquement.
 - Demande initiale : 60 BTC (~3,5 M EUR au cours).
 - Négociation : descend à 22 BTC (~1,3 M EUR).
 - Décision direction : payer (impossibilité de reprise rapide via backups, pression production).
@@ -197,5 +197,13 @@ Pour les flux USDT-TRON via hubs, Tether contacté via DGSI. **Réponse Tether**
 - ROI cyber-assurance : positif (rapport produit + récupération partielle dépasse coût mission).
 
 **Apprentissage clé** : pour ransomware d’opérateur établi (Black Basta, Akira), la **threat intel cumulative** finit par produire des résultats. L’investissement Athéna sur la base de connaissance interne paie sur le long terme.
+
+## Ce que l’assureur peut réellement utiliser
+
+L’assureur a besoin de savoir si le paiement correspond bien au contrat négocié, à quelle heure il est parti et si le bénéficiaire apparaît sur une liste de sanctions. L’équipe technique veut savoir comment l’attaquant est entré. La police cherche des liens avec d’autres affaires. Un seul rapport trop général risque de ne satisfaire personne.
+
+Thomas prépare donc une base commune, puis trois annexes courtes. La chronologie du paiement est la même partout. L’annexe d’assurance ajoute les pièces du contrat ; celle destinée à la police contient les adresses complètes ; celle de l’entreprise décrit les mesures de sécurité. Les données sensibles ne circulent pas inutilement.
+
+Il corrige aussi une phrase tentante : « Les fonds ont été blanchis par la plateforme X. » Il écrit plutôt : « Une partie des fonds a été déposée à une adresse attribuée à la plateforme X. » La plateforme peut ignorer leur origine, et le compte peut appartenir à un intermédiaire. Cette différence de quelques mots protège le dossier.
 
 -----

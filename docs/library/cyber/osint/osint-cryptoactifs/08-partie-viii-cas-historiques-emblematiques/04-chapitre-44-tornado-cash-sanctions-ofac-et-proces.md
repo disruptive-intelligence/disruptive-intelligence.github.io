@@ -135,4 +135,12 @@ Le cas Tornado Cash illustre l’**évolution réglementaire rapide** de l’éc
 
 Ces cadres déterminent **ce qui est légitimement enquêtable**, **ce qui peut faire l’objet d’action** (gel, saisie), et **ce qui expose l’utilisateur final** (interaction avec sanctioned).
 
+## Un programme, un service et des personnes
+
+Le dossier devient plus clair si l’on sépare trois objets. Le **programme** installé sur Ethereum continue de fonctionner. L’**interface** et les services qui aident à l’utiliser peuvent être modifiés ou arrêtés. Les **personnes** peuvent avoir pris des décisions, reçu de l’argent ou participé à l’activité. La réponse juridique n’est pas forcément identique pour les trois.
+
+Un tribunal américain a jugé que les programmes impossibles à modifier ne pouvaient pas être bloqués comme la propriété d’une personne. Cette décision n’a pas mis fin aux poursuites contre Roman Storm. Aux Pays-Bas, un autre tribunal a condamné Alexey Pertsev selon un autre droit. Les deux affaires racontent un même outil, sans former une règle mondiale.
+
+Pour l’enquêteur, la date devient essentielle. Une interaction intervenue pendant la période de sanction ne s’apprécie pas comme une interaction ultérieure. Le rapport indique la date, le pays et la personne concernée, puis laisse le juriste conclure. « A utilisé Tornado Cash » reste un fait. « A violé la loi » demande une démonstration supplémentaire.
+
 -----

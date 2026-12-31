@@ -40,7 +40,7 @@ Un **stablecoin** est un crypto-actif dont la valeur est arrimée à une référ
 
 **Multi-chaînes**. USDT existe sur Ethereum, TRON, BNB Chain, Solana, Polygon, Avalanche, Arbitrum, Optimism, et des dizaines d’autres. Permet l’arbitrage entre chaînes selon coûts et disponibilités.
 
-**Rapidité et coût**. Sur TRON, un transfer USDT coûte ~1 centime et confirme en 3 secondes. Sur Ethereum, plus cher (5-30 USD) mais flexible.
+**Rapidité et coût**. Sur TRON, un bloc est produit toutes les 3 secondes et le transfert coûte de presque rien à quelques dollars. Sur Ethereum, les frais, longtemps de 5 à 30 USD, sont souvent tombés à quelques centimes en 2026 et remontent en période de congestion.[^frais-2]
 
 **Inclusion bancaire informelle**. Dans des pays à banking dysfonctionnel (Argentine, Liban, Nigeria, Venezuela, Zimbabwe), USDT sert de **dollar de remplacement** accessible.
 
@@ -51,28 +51,28 @@ Un **stablecoin** est un crypto-actif dont la valeur est arrimée à une référ
 - Multi-chaînes pour cross-chain laundering.
 - Volume liquide pour fondre les flux dans le bruit légitime.
 
-Selon les rapports Chainalysis 2024-2025, **les stablecoins représentent une part dominante des volumes de transactions on-chain** et une fraction significative et croissante des **flux illicites identifiables**. TRON est devenu particulièrement central pour USDT illicite.
+En 2025, **84 % des montants illicites identifiés par Chainalysis étaient en stablecoins**.[^illicite25-2] Le bitcoin, qui dominait ces flux quelques années plus tôt, garde surtout sa place dans les rançons. TRON est devenu particulièrement central pour l’USDT illicite.
 
 ## 10.3 USDT vs USDC — différences pour l’enquête
 
 **USDT (Tether)** :
 
 - Émetteur : **Tether Limited**, opaque historiquement, basée hors juridictions strictes.
-- **Dominant** en volume (~110 Mrd USD en circulation 2025).
-- Coopération avec autorités : **variable**. Tether gèle des adresses sur réquisition mais pas systématiquement, et avec délais variables. Plus rapide depuis 2023.
+- **Dominant** en volume (environ 170 Mrd USD en circulation fin 2026, après un pic proche de 190 Mrd au printemps).[^stable26]
+- Coopération avec autorités : **beaucoup plus active qu’avant 2023**. Tether annonce avoir gelé plus de 10 100 adresses et 7,2 Mrd USD depuis l’origine, dont plus de 3 800 adresses pendant la seule année 2026.[^tether] Les délais restent variables selon le pays et l’urgence.
 - Disponible sur **toutes les chaînes principales**.
 
 **USDC (Circle)** :
 
 - Émetteur : **Circle**, US-based, régulé.
-- ~30 Mrd USD en circulation 2025.
+- Environ 78 Mrd USD en circulation au printemps 2026.
 - Coopération avec autorités : **forte et rapide**. Circle gèle les adresses listées par OFAC quasi-immédiatement. Bien intégré aux processus US.
 - Disponible sur multiples chaînes mais moins que USDT.
 
 **Pour l’analyste** :
 
 - Voir des fonds illicites passer par **USDC** est moins fréquent que par USDT (les criminels savent que Circle gèle vite).
-- **USDT-TRON** est aujourd’hui le pipeline majeur des flux illicites stablecoin (frais bas + Tether moins réactif + multi-juridictionnel).
+- **USDT-TRON** est aujourd’hui le pipeline majeur des flux illicites stablecoin (habitudes installées + forte liquidité + usage dans de nombreux pays).
 - **USDT-Ethereum** reste utilisé, surtout pour interactions DeFi.
 - Identifier dès qu’un fonds passe en USDC = potentiel **angle de gel** rapide.
 
@@ -94,7 +94,7 @@ Les stablecoins centralisés (USDT, USDC, autres) ont une **fonction blacklist**
 
 **Cas réels** :
 
-- Tether a gelé des centaines de millions USDT cumulés depuis 2017, en réponse à demandes OFAC, FBI, autorités étrangères.
+- Tether a gelé plus de 7,2 Mrd USDT depuis l’origine, à la demande d’autorités de 76 pays. Environ 1,2 Mrd ont été rendus à des victimes ou remis à des services d’enquête.[^tether]
 - Circle a gelé Tornado Cash addresses immédiatement après la sanction OFAC d’août 2022.
 - En cas de hack majeur (ex : Ronin, Wormhole), les fonds qui transitent par stablecoins sont parfois gelés à la requête des victimes.
 
@@ -114,7 +114,7 @@ Les stablecoins centralisés (USDT, USDC, autres) ont une **fonction blacklist**
 
 **Les soldes sont distincts**. Une adresse Ethereum peut avoir 1000 USDT, et l’« même utilisateur » sur TRON peut avoir 500 USDT — c’est deux balances séparées.
 
-**Les frais sont radicalement différents**. Transfer USDT-TRON ~1 centime. Transfer USDT-Ethereum 5-30 USD selon congestion. Cette différence explique pourquoi les flux à haute fréquence (pig butchering, certains blanchiments) privilégient TRON.
+**Les frais sont radicalement différents**. Sur TRON, l’expéditeur consomme de l’« énergie » : il la reçoit en immobilisant des TRX, la loue, ou paie quelques dollars par transfert. Sur Ethereum, le prix dépend de la congestion. L’écart historique a installé les flux à haute fréquence (pig butchering, certains blanchiments) sur TRON. Il s’est réduit, et parfois inversé, en 2026.[^frais-2]
 
 **L’enquêteur** vérifie toujours **sur quelle chaîne** il regarde. Mentions « USDT » sans préciser la chaîne sont ambiguës et doivent être clarifiées.
 
@@ -126,7 +126,7 @@ Les stablecoins centralisés (USDT, USDC, autres) ont une **fonction blacklist**
 
 **Pattern 3 — Layering USDT-TRON**. Multiple transferts entre adresses TRON contrôlées, peeling chain-style, avec frais minimes. Alimente la dispersion.
 
-**Pattern 4 — Off-ramp via P2P**. Conversion USDT → fiat via plateformes P2P (Binance P2P, LocalCryptos, etc.) ou OTC desks. Permet de quitter la blockchain en monnaie locale.
+**Pattern 4 — Off-ramp via P2P**. Conversion USDT → fiat via plateformes P2P (Binance P2P par exemple) ou OTC desks. Permet de quitter la blockchain en monnaie locale.
 
 **Pattern 5 — Obfuscation pré-cashout**. Avant cashout final, mélange via DEX ou usage de protocoles DeFi pour ajouter du bruit.
 
@@ -151,6 +151,14 @@ Les stablecoins centralisés (USDT, USDC, autres) ont une **fonction blacklist**
 - Outils forensiques moins matures que pour Bitcoin/Ethereum.
 - Documentation communautaire moins riche.
 - Cooperation Tron Foundation variable.
+
+## Pourquoi un gel réussit ou échoue
+
+Le jeton stable possède une particularité importante : son émetteur peut bloquer une adresse. Le voleur garde sa clé, mais l’argent ne bouge plus. Pour y parvenir, il faut transmettre très vite des éléments fiables : réseau, adresse exacte, identifiant de transaction, montant, plainte et coordonnées du service d’enquête. Une simple capture postée sur les réseaux sociaux ne suffit pas.
+
+La course se joue parfois en minutes. Selon Chainalysis, les groupes nord-coréens gardaient les stablecoins volés plus d’une journée en 2025 avant de les déplacer. En 2026, la moyenne était tombée à environ 29 minutes.[^minutes] De leur côté, les défenseurs ont eux aussi accéléré : plus de 2,7 milliards de dollars liés au vol de Binance ont été bloqués.
+
+Conservez cependant une distinction juridique. Une adresse gelée n’est pas un bien rendu. L’émetteur doit savoir à qui restituer la somme, vérifier les demandes et attendre souvent une décision. Plusieurs victimes peuvent réclamer les mêmes fonds. Le gel ouvre une possibilité ; il ne termine pas le dossier.
 
 ## 10.8 Fil rouge — MIXSHADOW : transit par stablecoins
 
@@ -183,3 +191,9 @@ Les stablecoins centralisés (USDT, USDC, autres) ont une **fonction blacklist**
 > Au passage, Sarah documente les **patterns Akira** observés : peeling Bitcoin → swap partiel via FixedFloat → Tornado Cash sur Ethereum → conversion vers USDT-TRON via exchange non-KYC → dispersion TRON. C’est un pattern qu’elle pourrait reconnaître chez d’autres victimes Akira pour corroboration. Elle alerte d’autres investigateurs Athéna et la DGSI : si d’autres victimes Akira nécessitent investigation, ce template de blanchiment est potentiellement réutilisé.
 
 -----
+
+[^frais-2]: Tangem, [coût d'un transfert USDT sur TRON](https://tangem.com/en/learning-hub/post/usdt-trc20-transfer-fee/) ; Eco, [comparaison des frais USDT par réseau](https://eco.com/support/en/articles/15010637-cheapest-way-to-send-usdt-network-fee-comparison-2026). Ces montants changent avec le cours des jetons et la congestion : relever le prix réel sur l'explorateur.
+[^illicite25-2]: Help Net Security, [Crypto crime hits record levels as state actors move billions](https://www.helpnetsecurity.com/2026/01/12/nation-state-crypto-crime-activity/), d'après Chainalysis, janvier 2026.
+[^stable26]: Protos, [2026 was rough for stablecoins](https://protos.com/2026-was-rough-for-stablecoins/), décembre 2026.
+[^tether]: The Block, [Tether froze more than 3,800 wallets in 2026](https://www.theblock.co/news/regulation/2026-12-14-tether-froze-3800-wallets-2026-7-2-billion-usdt-455309), 14 décembre 2026. Il s'agit des chiffres annoncés par Tether.
+[^minutes]: Decrypt, [North Korea Can Drain a Crypto Exchange in Minutes. Cashing Out Still Takes Months](https://decrypt.co/385402/north-korea-drain-crypto-exchange-minutes-cashing-takes-months), décembre 2026.

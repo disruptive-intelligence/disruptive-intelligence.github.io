@@ -148,4 +148,14 @@ Quelques cas où **refus est obligatoire** :
 
 L’analyste a la responsabilité de **détecter et refuser** ces cas. Si pression interne du cabinet, escalade.
 
+## Public ne veut pas dire sans conséquence
+
+Une adresse peut révéler le salaire, les dons, les achats ou le patrimoine d’une personne. Une fois son nom publié, il est impossible de rendre l’historique de nouveau privé. Avant de relier publiquement une identité à une adresse, demandez si cette publication est nécessaire, autorisée et proportionnée. Dans la plupart des enquêtes, une transmission confidentielle suffit.
+
+La hausse des agressions contre les détenteurs rend cette règle très concrète.[^wrench-2] Un graphe publié pour montrer son savoir-faire peut désigner une famille à des criminels. Masquez les adresses des victimes, les montants récents et les détails personnels, même si un spécialiste pourrait encore les retrouver. Il ne faut pas faire le travail à sa place.
+
+L’enquêteur se protège lui aussi. Il n’utilise pas son portefeuille personnel pour tester un service suspect, ne reçoit pas de fonds « pour vérifier » et n’achète rien sans cadre clair. Un petit transfert expérimental peut révéler son identité, avertir la cible ou le placer dans la chaîne de blanchiment qu’il observe.
+
 -----
+
+[^wrench-2]: The Block, [France emerges as 'wrench attack' hotspot](https://www.theblock.co/news/regulation/2026-08-06-more-than-30-million-stolen-in-violent-crypto-attacks-in-2026-as-france-emerges-as-wrench-attack-hotspot-chainalysis-410984), d'après Chainalysis, août 2026.

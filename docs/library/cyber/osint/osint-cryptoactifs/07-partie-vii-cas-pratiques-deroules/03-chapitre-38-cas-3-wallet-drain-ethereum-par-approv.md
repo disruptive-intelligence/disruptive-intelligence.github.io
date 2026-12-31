@@ -160,7 +160,7 @@ NFT volés signalés. OpenSea a délisté les NFT compromis. **Action partielle*
 
 **Étape 2 — Coordination autorités**.
 
-Plainte de Karim auprès de la gendarmerie. L’analyste fournit son rapport. Coordination via gendarmerie cyber → Pharos → potentiel relais vers FBI Cyber Division (drainer service est multi-juridictionnel).
+Plainte de Karim auprès de la gendarmerie. L’analyste fournit son rapport. Coordination par l’unité cyber de la gendarmerie → parquet → potentiel relais vers FBI Cyber Division (drainer service est multi-juridictionnel).
 
 **Étape 3 — Communauté**.
 
@@ -216,5 +216,13 @@ Information partagée sur Chainabuse. ScamSniffer alerté avec nouvelles indicat
 - Récupération : indirecte (NFT délistsés sur OpenSea, mais valeur incertaine).
 
 **Apprentissage clé** : pour wallet drain individuel, l’enquête **caractérise** mais récupère rarement. Valeur principale = clarification pour la victime et alimentation communauté.
+
+## Refaire le film de la signature
+
+Karim se souvient d’avoir cliqué une fois. La blockchain montre plusieurs transferts. Il pense donc que quelqu’un connaît sa phrase secrète. L’analyse remonte à l’autorisation signée sur le faux site : elle permettait au programme de prendre les objets de plusieurs collections. Les transactions suivantes n’avaient plus besoin de lui.
+
+Il faut néanmoins vérifier les deux hypothèses. Si seuls les biens autorisés ont disparu, l’autorisation explique bien les faits. Si des ETH sont partis sans signature correspondante, ou si une nouvelle adresse est vidée plus tard, la phrase secrète peut être compromise. L’ordinateur est alors examiné et un nouveau portefeuille est créé ailleurs.
+
+Karim aide aussi les autres. Il transmet l’adresse du faux site, le message Discord et les transactions à la plateforme et au service de police. Il ne publie pas son nom ni le reste de son patrimoine. Un signalement utile n’oblige pas la victime à devenir une nouvelle cible.
 
 -----

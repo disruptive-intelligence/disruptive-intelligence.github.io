@@ -56,13 +56,13 @@ Les **privacy coins** sont des cryptomonnaies conçues pour l’anonymat. Contra
 - **Transparent** : transactions comme Bitcoin, lisibles publiquement.
 - **Shielded** : transactions privées via zk-SNARKs.
 
-**Adoption** : majoritairement transparent. La fraction shielded est faible. Des recherches indiquent que les transactions Zcash sont à >80% transparentes.
+**Adoption** : longtemps presque entièrement transparente, Zcash a changé en deux ans. Fin septembre 2026, environ 29 % des ZEC se trouvaient dans la partie protégée.[^zcash] La plupart des unités restent donc visibles, mais l’ancienne formule « presque personne n’utilise le mode privé » n’est plus vraie.
 
 ## 35.4 Limites Zcash
 
 **Mode transparent** : analysable comme Bitcoin.
 
-**Mode shielded** : opaque, mais **anonymity set faible** (peu d’utilisateurs en mode shielded). Patterns d’entrée/sortie shielded peuvent réduire l’incertitude.
+**Mode shielded** : opaque, avec un **groupe d’anonymat plus petit que l’ensemble du réseau**, mais en nette augmentation. Patterns d’entrée/sortie shielded peuvent réduire l’incertitude.
 
 **Trusted setup** : Zcash early required a trusted setup ceremony. Si la randomness a été compromise, attaque théorique possible. Ceremonies multiples, peu probable d’être compromis pour les versions récentes.
 
@@ -101,19 +101,19 @@ Les **privacy coins** sont des cryptomonnaies conçues pour l’anonymat. Contra
 
 ## 35.7 Cas réels Monero
 
-**Ransomware Monero-only** : Akira (cf MIXSHADOW), REvil (historique), DarkSide variantes. Demandent paiement en XMR pour rupture immédiate.
+**Ransomware et Monero** : REvil avait fait du Monero son moyen de paiement par défaut, et DarkSide facturait un supplément aux victimes qui préféraient le bitcoin. Akira demande au contraire habituellement des bitcoins, comme dans MIXSHADOW. Obtenir rapidement une grosse somme en Monero est difficile pour une victime, ce qui limite l’exigence des groupes.
 
 **Darknet markets** : multiple marchés russophones et anglophones acceptent ou exigent Monero.
 
 **Acteurs étatiques Lazarus** : utilisation de Monero documentée pour certaines opérations.
 
-**Limitation** : exchanges régulés ont **massivement délistsé Monero** depuis 2020. Coinbase, Kraken, Binance ont retiré Monero. Cela limite cashout pour criminels (plus difficile de revenir en fiat sans suspicion). Effet partiel — exchanges secondaires et P2P continuent.
+**Limitation** : les plateformes régulées ont **massivement retiré Monero**. Coinbase ne l’a jamais proposé, Binance l’a retiré en février 2024 et Kraken l’a retiré pour ses clients de l’Espace économique européen la même année. À partir du 10 juillet 2027, le règlement européen interdira aux prestataires agréés de tenir des comptes utilisant des cryptoactifs conçus pour renforcer l’anonymat.[^amlr79] Cela limite cashout pour criminels (plus difficile de revenir en fiat sans suspicion). Effet partiel — exchanges secondaires et P2P continuent.
 
 ## 35.8 Tendances 2024-2026
 
 **Pression réglementaire** : Monero ciblé par autorités. Multiples démarches pour limiter accessibilité.
 
-**Améliorations techniques Monero** : protocole évolue (Bulletproofs, Triptych, autres). Augmente anonymat.
+**Améliorations techniques Monero** : aujourd’hui, l’émetteur se cache parmi 16 possibilités. La prochaine grande évolution, appelée FCMP++, doit porter ce groupe à plus de 150 millions. Elle est testée sur un réseau d’essai depuis octobre 2026. Aucune date définitive n’est fixée pour le réseau principal ; les développeurs visent 2027.[^fcmp]
 
 **Recherche académique active** : papers réguliers sur dé-anonymisation partielle.
 
@@ -122,6 +122,14 @@ Les **privacy coins** sont des cryptomonnaies conçues pour l’anonymat. Contra
 ## 35.9 Le message à intérioriser
 
 > Monero est une rupture de visibilité quasi-totale pour l’analyse on-chain. L’enquêteur OSINT honnête le reconnaît, le documente, et déplace l’enquête vers les angles off-chain. Promettre un « démêlage » Monero = sur-promesse risquée.
+
+## Déplacer la question
+
+Lorsque les fonds passent en Monero, la question « vers quelle adresse sont-ils allés ? » peut rester sans réponse. D’autres deviennent plus utiles. Quel service a effectué la conversion ? L’utilisateur possédait-il un compte ? A-t-il conservé un reçu, une adresse IP, un message ou une phrase de récupération ? Une saisie de matériel ou une information de plateforme peut révéler ce que le réseau cache.
+
+L’utilisation de Monero ne prouve pas une intention criminelle. Elle peut répondre à un désir ordinaire de confidentialité. La note indique donc un **risque** ou une **rupture de visibilité**, puis s’appuie sur l’origine des fonds et le contexte pour aller plus loin.
+
+Suivez aussi les changements techniques. Une méthode statistique publiée contre une ancienne version peut perdre sa valeur après une mise à jour. La date de la transaction et la version du protocole font partie du raisonnement. Quelqu’un qui promet une lecture complète de Monero sans expliquer sa méthode vous demande surtout de lui faire confiance.
 
 ## 35.10 Fil rouge — MIXSHADOW : pas de Monero pour Akira… cette fois
 
@@ -146,3 +154,7 @@ Les **privacy coins** sont des cryptomonnaies conçues pour l’anonymat. Contra
 > La Partie VII va dérouler **5 cas pratiques** complets pour appliquer toutes les méthodes apprises.
 
 -----
+
+[^zcash]: Blockworks, [Zcash Token Holder Report, troisième trimestre 2026](https://blockworks.com/api/investor-report/zcash-token-holder-report-q3-2026/pdf).
+[^amlr79]: CPO Magazine, [EU Looks to Ban Privacy Coins and Anonymous Crypto Accounts by 2027](https://www.cpomagazine.com/data-privacy/eu-looks-to-ban-privacy-coins-and-anonymous-crypto-accounts-by-2027/) ; règlement (UE) 2024/1624, article 79.
+[^fcmp]: CryptoTicker, [pourquoi le fork Monero du 5 octobre ne touche pas vos XMR](https://cryptoticker.io/fr/monero-fcmp-stressnet-fork-octobre-2026/), 2026 ; projet Monero, [billet du 10 mai 2026](https://web.getmonero.org/2026/05/10/deprecating-unlock-time.html).

@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-Le hack du **Ronin Network** est le plus gros vol crypto à ce jour. Attribué à **Lazarus** (DPRK) par FBI et Chainalysis. Cas emblématique de l’intersection entre vulnérabilité technique et acteur étatique sophistiqué.
+Le hack du **Ronin Network** était le plus gros vol de cryptoactifs connu au moment des faits. Il a été dépassé par Bybit en février 2025, puis par Binance en octobre 2026, deux vols attribués aux mêmes services nord-coréens.[^binance-2] Attribué à **Lazarus** (DPRK) par FBI et Chainalysis. Cas emblématique de l’intersection entre vulnérabilité technique et acteur étatique sophistiqué.
 
 ## 43.1 Le hack — mars 2022
 
@@ -52,7 +52,7 @@ Le hack du **Ronin Network** est le plus gros vol crypto à ce jour. Attribué �
 
 **Étape 1 — Conversion**. ETH et USDC convertis. USDC partiellement gelé par Circle (Circle a gelé ~250k USDC sur réquisition).
 
-**Étape 2 — Tornado Cash**. Massive utilisation. ~25-30k ETH déposés à Tornado Cash dans les semaines post-hack. Volume tel que ils représentaient une fraction substantielle des dépôts Tornado.
+**Étape 2 — Tornado Cash**. Utilisation massive. Le Trésor américain estime que plus de 455 millions de dollars volés par Lazarus sont passés par Tornado Cash.[^tornado455] À ce niveau, le voleur représente une part si importante du mélange qu’il devient plus facile à reconnaître.
 
 **Étape 3 — Bridges**. Une partie passe via bridges vers Bitcoin (Ren BTC ou autre).
 
@@ -112,6 +112,18 @@ Le hack du **Ronin Network** est le plus gros vol crypto à ce jour. Attribué �
 
 ## 43.7 Suite
 
-Lazarus continue à opérer. Hacks majeurs subséquents attribués (Atomic Wallet, CoinEx, Stake.com, autres). **Plusieurs milliards USD/an** estimés volés par Lazarus selon Chainalysis. L’écosystème reste vulnérable à des acteurs ressourcés.
+Lazarus continue à opérer. Hacks majeurs subséquents attribués (Atomic Wallet, CoinEx, Stake.com, autres). Environ **2 milliards de dollars en 2025 et 8 milliards en 2026** sont attribués aux groupes nord-coréens par Chainalysis.[^vols26-3] L’écosystème reste vulnérable à des acteurs ressourcés.
+
+## Neuf clés, mais combien de mains ?
+
+Sur le papier, neuf validateurs protégeaient le pont. Le voleur n’en a pas trompé neuf. Plusieurs clés dépendaient de la même entreprise, et une autorisation ancienne lui permettait d’en utiliser une de plus. Le nombre affiché donnait une impression de répartition que l’organisation réelle ne possédait pas.
+
+Cette leçon dépasse les cryptoactifs. Trois signatures détenues par le même directeur ne forment pas trois contrôles. Deux sauvegardes administrées avec le même mot de passe ne constituent pas deux protections indépendantes. Pour auditer une sécurité, ne comptez pas seulement les verrous. Cherchez combien de personnes, d’appareils et d’erreurs suffisent à tous les ouvrir.
+
+La découverte tardive frappe tout autant. Un utilisateur qui ne parvenait pas à retirer ses fonds a révélé un vol vieux de six jours. Une alarme aurait dû comparer en permanence les réserves et les jetons en circulation. Lors d’un vol récent, les groupes nord-coréens peuvent déplacer les premiers fonds en quelques minutes ; six jours représentent alors une éternité.
 
 -----
+
+[^binance-2]: BleepingComputer, [FBI links $6.3 billion Binance crypto heist to North Korean hackers](https://www.bleepingcomputer.com/news/security/fbi-links-63-billion-binance-crypto-heist-to-north-korean-hackers/), 1er novembre 2026.
+[^tornado455]: Trésor américain, [communiqué du 8 août 2022](https://home.treasury.gov/news/press-releases/jy0916).
+[^vols26-3]: PPC Land, [Suspected North Korean hackers took $8bn of 2026's record $10bn crypto haul](https://ppc.land/suspected-north-korean-hackers-took-8bn-of-2026s-record-10bn-crypto-haul/), d'après Chainalysis, 20 décembre 2026.

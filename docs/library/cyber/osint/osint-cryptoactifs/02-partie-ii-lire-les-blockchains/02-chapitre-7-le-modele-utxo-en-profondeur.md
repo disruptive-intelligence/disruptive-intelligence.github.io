@@ -134,9 +134,9 @@ Au-delà du co-spend (Ch.6), plusieurs heuristiques affinent le clustering Bitco
 
 **Mempool.space** : excellent pour lecture transaction par transaction.
 
-**OXT.me** (OpenX Tools) : outil communautaire orienté Bitcoin avancé. Visualisations de peeling chains, analyses heuristiques. Gratuit.
+**OXT.me** (OpenX Tools) : outil communautaire de référence jusqu’en 2024, disparu avec l’infrastructure de Samourai. Il reste cité dans beaucoup de guides. Ne vous connectez pas à un site qui reprendrait aujourd’hui ce nom.
 
-**KYCP.org** : outil dédié à l’analyse CoinJoin (« Know Your CoinJoin Privacy »). Permet d’évaluer la qualité d’un mélange CoinJoin.
+**KYCP.org** : outil dédié à l’analyse des CoinJoin, lui aussi hors service depuis 2024, car il utilisait les données d’OXT.
 
 **Breadcrumbs.app** : interface graphique pour exploration de flux. Tier gratuit limité.
 
@@ -145,6 +145,21 @@ Au-delà du co-spend (Ch.6), plusieurs heuristiques affinent le clustering Bitco
 **TRM Labs Investigations** : alternative pro. Même type de capacités.
 
 **Scripts custom Python** : pour analyses spécifiques (parsing, statistiques sur des milliers de transactions). Bibliothèques : `python-bitcoinlib`, `electrum-protocol`, ou directement via API d’explorateurs.
+
+## Savoir où s’arrêter
+
+Une chaîne d’épluchage peut continuer pendant des centaines de transactions. La tentation consiste à toutes les suivre. Fixez plutôt une règle liée à la question : jusqu’à la première plateforme connue, jusqu’à 90 % du montant ou jusqu’à une date. Une règle écrite avant l’analyse évite de s’arrêter seulement lorsque le résultat vous convient.
+
+Le mélange pose une autre difficulté. Une transaction réunit 5 BTC volés et 15 BTC sans lien connu, puis envoie 4 BTC à une plateforme. Ces 4 BTC sont-ils volés ? On peut les considérer comme volés en priorité, répartir proportionnellement ou suivre l’ordre d’arrivée. Chaque méthode donne une réponse différente. Aucune ne lit l’intention du propriétaire. Indiquez votre règle et, dans un dossier judiciaire, vérifiez celle qui sera acceptée.
+
+```mermaid
+flowchart TB
+    A["5 BTC volés"] --> C["Transaction commune<br/>20 BTC"]
+    B["15 BTC sans lien connu"] --> C
+    C --> D["4 BTC vers une plateforme<br/>origine à calculer selon une règle"]
+    C --> E["16 BTC vers une nouvelle adresse"]
+```
+
 
 ## 7.8 Fil rouge — MIXSHADOW : premier mouvement Akira
 

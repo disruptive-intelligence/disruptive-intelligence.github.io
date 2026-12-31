@@ -179,6 +179,14 @@ Une transaction Ethereum peut **Fail** (échouer) : par exemple, si le smart con
 
 **Chainalysis Reactor / TRM Labs** : pour Ethereum aussi (Ch.20).
 
+## Trois niveaux dans une même page
+
+Sur Ethereum, la première ligne d’un explorateur peut tromper. Elle affiche « 0 ETH », alors que 100 000 dollars viennent de changer de main. L’expéditeur a envoyé une **instruction** à un programme, et le programme a déplacé le jeton. Il faut donc lire l’appel principal, les événements produits et, si nécessaire, les appels internes.
+
+Pensez à une personne qui demande à sa banque d’exécuter un ordre. Le courrier envoyé à la banque est la transaction visible. Les écritures passées sur les comptes sont les événements. Les échanges entre les services de la banque correspondent aux appels internes. Lire uniquement le courrier ne dit pas toujours ce qui s’est réellement passé.
+
+Une transaction échouée reste également intéressante. Elle consomme des frais et montre ce que l’utilisateur a tenté. Plusieurs échecs suivis d’une réussite peuvent révéler un test, une erreur ou un automatisme. Ne les supprimez pas de la chronologie sans les avoir regardés.
+
 ## 8.9 Fil rouge — MIXSHADOW : un détour par Ethereum
 
 > **🔗 MIXSHADOW — Épisode 5 : un peeling vers Ethereum**
@@ -209,9 +217,9 @@ Une transaction Ethereum peut **Fail** (échouer) : par exemple, si le smart con
 > 
 > - Value : 0 ETH (suspect au premier abord).
 > - To : `0x47CE...` (adresse smart contract).
-> - Section logs : ERC-20 Token Transferred — **12 ETH transférés vers Tornado Cash 10 ETH pool**.
+> - Section logs : ERC-20 Token Transferred — **12 ETH transférés vers Tornado Cash, en trois dépôts**.
 > 
-> Sarah identifie **deux dépôts Tornado Cash de 5 ETH** + **un dépôt de 2 ETH résiduel**. Akira a utilisé Tornado Cash pour anonymiser une partie des fonds.
+> Sarah identifie **un dépôt de 10 ETH** + **deux dépôts de 1 ETH**, puisque Tornado Cash n’accepte que des montants fixes. Akira a utilisé Tornado Cash pour anonymiser une partie des fonds.
 > 
 > **Implication enquête** : à partir du dépôt Tornado Cash, la **traçabilité directe est cassée** (Ch.31 expliquera Tornado Cash). L’analyse va se déplacer vers l’analyse statistique des sorties Tornado Cash pour tenter d’identifier les retraits correspondants — possible mais probabiliste.
 > 

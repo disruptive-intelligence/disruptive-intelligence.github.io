@@ -39,7 +39,7 @@ L’analyste qui passe ses journées dans des explorateurs doit en maîtriser la
 - Géré par Bitmain.
 - Statistiques mining riches.
 
-**OXT.me** :
+**OXT.me** (hors service depuis 2024, présent ici pour comprendre les anciens rapports) :
 
 - Spécialisé analyses Bitcoin avancées.
 - Excellent pour peeling chains et clusters.
@@ -49,7 +49,7 @@ L’analyste qui passe ses journées dans des explorateurs doit en maîtriser la
 - Multi-chain (BTC, ETH, autres).
 - Recherche cross-chain pratique.
 
-**Pour l’analyste** : Mempool.space en premier choix, OXT pour analyses avancées, autres en validation croisée.
+**Pour l’analyste** : Mempool.space en premier choix, puis un second explorateur en validation croisée.
 
 ## 11.2 Les explorateurs Ethereum
 
@@ -181,6 +181,14 @@ Document de référence: MIXSHADOW_journal.md ligne 42
 **Performance sur grosses adresses**. Une adresse avec 100 000 transactions sera lente à charger. Outils pro paginent et indexent mieux.
 
 **Conclusion** : explorateurs publics = base nécessaire et gratuite pour vérification. Outils pro = amplification de capacité pour investigations sérieuses. Combiner les deux. Voir Ch.19 (gratuits) et Ch.20 (pro).
+
+## Un explorateur montre des données, puis ajoute des opinions
+
+Le montant, le bloc et l’adresse proviennent du réseau. Le nom « Plateforme X », l’avertissement « phishing » ou la valeur en euros sont ajoutés par le site. Les premiers peuvent être vérifiés sur un autre nœud. Les seconds peuvent être faux, anciens ou calculés avec un taux différent. Dans vos notes, utilisez deux colonnes : **donnée du réseau** et **interprétation de l’explorateur**.
+
+La date mérite une attention particulière. Un explorateur peut afficher votre heure locale, l’heure universelle ou une durée comme « il y a 3 heures ». Cette dernière devient incompréhensible dans une capture ouverte trois mois plus tard. Relevez toujours la date complète avec son fuseau.
+
+Pensez enfin à la discrétion. Un service en ligne peut enregistrer votre adresse IP et les adresses que vous consultez. Pour un dossier sensible, utilisez un environnement adapté ou votre propre nœud. Évitez aussi de regrouper quarante adresses confidentielles dans une requête envoyée à un site inconnu.
 
 ## 11.7 Fil rouge — MIXSHADOW : navigation multi-explorateurs
 

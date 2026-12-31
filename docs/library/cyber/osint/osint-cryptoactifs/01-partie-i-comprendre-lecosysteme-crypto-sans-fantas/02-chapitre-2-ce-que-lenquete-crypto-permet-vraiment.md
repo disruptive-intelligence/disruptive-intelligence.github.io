@@ -79,4 +79,10 @@ L’industrie de la blockchain intelligence est, à juste titre, en croissance. 
 
 Phrase à intérioriser : **« Je vais documenter tout ce que les données publiques permettent de dire. Je ne vais pas inventer ce qu’elles ne permettent pas de conclure. »** C’est la signature de l’analyste pro.
 
+## La question à poser avant d’accepter une mission
+
+Un client vous demande : « Pouvez-vous retrouver mon argent ? » La réponse honnête comporte trois parties. Vous pouvez probablement montrer où il est allé. Vous pouvez parfois identifier la plateforme où il s’est arrêté. Vous ne pouvez pas obliger cette plateforme à le rendre ; seules les autorités ou une décision de justice y parviendront.
+
+Dites-le par écrit avant de commencer. Une victime désespérée entend facilement une promesse dans une phrase prudente. Méfiez-vous aussi des sociétés qui garantissent une récupération contre un paiement à l’avance. Certaines appartiennent au même groupe que les premiers escrocs. Aucun enquêteur ne peut « pirater la blockchain » pour annuler un transfert confirmé.
+
 -----

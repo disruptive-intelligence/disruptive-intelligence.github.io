@@ -122,4 +122,10 @@ Les fiches s’articulent en **graphe** :
 
 Outils de visualisation (Ch.21) consomment ce graphe pour produire des vues exploitables.
 
+## Faire vivre une fiche
+
+Le jour de sa création, une fiche contient surtout des faits. Avec le temps, elle accumule des suppositions. Pour éviter qu’elles se confondent, donnez à chaque hypothèse une date, une source et une condition de rejet. « Adresse probablement liée à la plateforme X ; à rejeter si une seconde source ne confirme pas » reste une phrase utile après trois mois.
+
+Évitez les surnoms trop affirmatifs. « Voleur principal » influence tous ceux qui ouvriront le fichier. « Adresse A7, premier destinataire du vol » décrit la même chose sans attribuer un rôle définitif. Si l’adresse se révèle être celle d’un service, vous n’aurez pas à réécrire tout le dossier.
+
 -----

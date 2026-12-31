@@ -126,4 +126,12 @@ L’**identité civile** derrière n’est pas dans le cluster. Elle nécessite 
 
 Le cluster est un outil pour **structurer la vue**, pas pour conclure. L’analyste avisé manipule les clusters comme des hypothèses calibrées, pas comme des vérités.
 
+## Un regroupement doit pouvoir être défait
+
+Le regroupement automatique fait gagner des semaines. Il transforme aussi une petite erreur en grande accusation. Si une transaction commune est interprétée à tort comme une preuve de propriété, deux ensembles de milliers d’adresses peuvent fusionner. Le graphe devient impressionnant et faux.
+
+Conservez donc la raison de chaque ajout. L’adresse B a rejoint le groupe parce qu’elle a signé avec A ; l’adresse C, à cause d’une étiquette commerciale ; l’adresse D, sur simple ressemblance. Vous pourrez alors retirer D sans détruire le reste. Un logiciel qui n’explique pas ses regroupements fournit une piste, et demande une vérification avant tout usage judiciaire.
+
+Testez les ponts fragiles. Existe-t-il une seule transaction qui relie les deux moitiés du groupe ? Ouvrez-la en priorité. S’il s’agit d’un mélange coopératif ou d’un service partagé, la séparation peut changer toute la conclusion.
+
 -----

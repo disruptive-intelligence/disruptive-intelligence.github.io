@@ -154,6 +154,22 @@ Les bridges ont été ciblés massivement pour leurs vulnérabilités.
 
 **Layer-2 et bridges natifs** : Arbitrum, Optimism, Base bridges ont architectures différentes (rollups), tracking spécifique.
 
+## Chercher les deux moitiés d’un passage
+
+Un pont produit deux événements : une entrée sur le premier réseau et une sortie sur le second. L’enquêteur doit les rapprocher par un identifiant commun, un destinataire ou un message transmis entre les contrats. Lorsqu’un identifiant existe, le lien peut être solide. Lorsqu’on dispose seulement d’un montant et d’une heure proches, il reste une hypothèse.
+
+Calculez les frais avant de comparer. Une entrée de 100 000 et une sortie de 99 640 peuvent correspondre. Deux sorties proches peuvent aussi exister dans la même minute. Notez les candidats rejetés, avec la raison, au lieu de montrer seulement celui qui vous convient.
+
+Les services d’échange instantané ajoutent une rupture. Ils reçoivent une monnaie et envoient l’autre à partir de leurs réserves. La sortie ne contient pas « les mêmes » fonds. Le véritable lien se trouve dans leur commande interne. Une demande légale rapide peut alors être plus efficace que des jours de comparaison statistique.
+
+```mermaid
+flowchart TB
+    A["Entrée sur le réseau 1<br/>100 000 unités"] --> B["Pont ou service d'échange"]
+    B --> C["Sortie sur le réseau 2<br/>99 640 unités"]
+    B -.-> D["Preuve du lien :<br/>identifiant commun ou registre interne"]
+```
+
+
 ## 33.10 Fil rouge — MIXSHADOW : tracking cross-chain Akira
 
 > **🔗 MIXSHADOW — Épisode 19 : la branche cross-chain**

@@ -141,6 +141,14 @@ L’attribution **engage**. Une attribution incorrecte peut :
 
 **Discipline** : l’analyste calibre **systématiquement**. Mieux vaut « probable » correct que « certain » incorrect. Mieux vaut « identité non déterminable sans réquisition » que « propriétaire X » erroné.
 
+## Monter une marche à la fois
+
+L’enquête relie d’abord une transaction à une adresse, puis une adresse à un ensemble, un ensemble à un service, un compte à un titulaire et enfin ce titulaire à une action. Chaque marche demande une preuve différente. L’identité fournie par une plateforme établit le titulaire du compte. Elle ne prouve pas qui tenait le téléphone, ni si cette personne agissait volontairement.
+
+Prenons un étudiant qui a loué son compte contre 200 euros. Son nom apparaît, son document est authentique et les fonds y sont passés. L’appeler « opérateur de l’escroquerie » serait pourtant une erreur. Les connexions, les messages et ses gains permettront de décrire son rôle réel.
+
+Dans le rapport, employez des phrases séparées. « Les fonds ont atteint une adresse attribuée à la plateforme X par deux sources. » Puis : « L’identité du titulaire du compte n’est pas connue de nos services. » Cette précision oriente immédiatement la réquisition et évite une accusation inutile.
+
 ## 18.8 Fil rouge — MIXSHADOW : attribution prudente
 
 > **🔗 MIXSHADOW — Épisode 12 : calibration d’attribution**

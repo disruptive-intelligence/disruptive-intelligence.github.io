@@ -107,4 +107,12 @@ Les **DEX** (decentralized exchanges) et plus largement les **protocoles DeFi** 
 
 **Pour l’enquêteur** : DEX est **moins une rupture de visibilité qu’un détour traçable**. Ne pas avoir peur, mais ajouter au temps d’analyse.
 
+## Un échange ne casse pas forcément la piste
+
+Un échange décentralisé remplace un jeton par un autre à l’intérieur d’un programme. Si l’entrée et la sortie se trouvent dans la même transaction, l’opération est souvent très lisible. L’analyste débutant s’arrête pourtant au nom du contrat et croit que les fonds y sont restés. Il doit regarder ce que l’utilisateur a reçu à la fin.
+
+Les agrégateurs compliquent le chemin sans toujours cacher le résultat. Ils divisent l’achat entre plusieurs marchés pour obtenir un meilleur prix. Le graphe compte alors dix étapes, alors que l’utilisateur n’a fait qu’un clic. Résumez-les dans le rapport et gardez le détail en annexe.
+
+Le véritable obstacle apparaît lorsque plusieurs échanges, réseaux et prêts sont combinés pendant une longue période. Il ne suffit plus de suivre un montant, car les prix changent. Suivez les positions et notez le taux utilisé. Une valeur de sortie supérieure peut simplement venir d’une hausse du marché, et non d’un second dépôt caché.
+
 -----

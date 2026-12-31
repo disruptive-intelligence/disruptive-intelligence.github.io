@@ -106,4 +106,12 @@ Sur Solana 2024-2026, l’écosystème **memecoin** (pump.fun et associés) indu
 
 **Cross-chain rug pulls** : exploitation de bridges et confusion multi-chaîne.
 
+## Échec, imprudence ou escroquerie ?
+
+La plupart des nouveaux jetons perdent leur valeur. Cette perte ne prouve pas une fraude. Un projet peut échouer après avoir réellement payé des développeurs, publié son code et informé les acheteurs. Dans une escroquerie, on cherche une tromperie : faux partenariat, équipe inventée, vente interdite aux acheteurs ou promesse de blocage des fonds qui n’était pas vraie.
+
+Comparez les promesses datées avec les actions. Le site affirme le lundi que la liquidité est bloquée pendant un an. Le contrat permet en réalité au créateur de la retirer, et il le fait le mercredi. Conservez les deux éléments. Leur contradiction vaut davantage que cent messages d’acheteurs en colère.
+
+Les volumes se fabriquent facilement. Une même personne peut acheter et vendre à elle-même avec plusieurs portefeuilles. Cherchez leur financement commun, leurs horaires et la circulation des fonds avant de conclure que « des milliers d’investisseurs » participaient. Un cercle fermé peut donner l’illusion d’une foule.
+
 -----

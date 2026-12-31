@@ -142,6 +142,14 @@ Quand l’analyste a **plusieurs indices** au démarrage (ce qui est commun dans
 
 **Effort vs valeur**. Investir 20h sur une adresse Monero qui ne donnera rien vs 5h sur une adresse Bitcoin avec angles multiples → choix évident.
 
+## Le premier entretien avec une victime
+
+Commencez par arrêter la perte. La personne a-t-elle encore un paiement prévu ? Le portefeuille contient-il toujours des fonds ? Quelqu’un lui demande-t-il des frais pour débloquer l’argent ? Ce n’est qu’ensuite que l’on remonte l’histoire.
+
+Laissez-la raconter sans l’interrompre, puis reconstruisez les événements avec les preuves : premier contact, installation d’une application, achat des cryptoactifs, premier envoi, tentative de retrait. Demandez les fichiers d’origine, les adresses complètes et les identifiants. Une adresse recopiée à la main contient facilement une erreur.
+
+Ne demandez jamais la phrase de récupération, même « pour vérifier ». Un enquêteur n’en a pas besoin pour lire les transactions. Cette règle doit être dite clairement à la victime, car le prochain faux spécialiste la lui demandera peut-être.
+
 ## 13.12 Fil rouge — MIXSHADOW : priorisation des branches
 
 > **🔗 MIXSHADOW — Épisode 9 : choix d’angles**

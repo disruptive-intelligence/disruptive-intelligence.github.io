@@ -111,4 +111,12 @@ Si plusieurs analystes désaccordent sur calibration :
 
 Le désaccord sain renforce la qualité.
 
+## Une phrase juste vaut mieux qu’un pourcentage décoratif
+
+Écrire « 87 % » donne une impression de mesure scientifique. Si vous ne pouvez pas expliquer pourquoi ce n’est pas 80 ou 92 %, préférez une fourchette ou un mot défini. L’échelle sert à communiquer un jugement. Elle ne transforme pas quelques indices en expérience statistique.
+
+Attachez la confiance à la phrase exacte. « Très probable que l’adresse appartienne à la plateforme » ne signifie pas « très probable que Paul soit coupable ». Les certitudes ne se multiplient pas non plus naturellement : une chaîne de cinq liens assez solides peut produire une conclusion finale fragile. Montrez le lien le plus faible, car c’est lui qui décidera souvent de l’ensemble.
+
+La confiance peut baisser. Une nouvelle étiquette, une erreur de date ou une autre explication doivent conduire à une version corrigée. Gardez l’ancienne note et indiquez ce qui a changé. Cette transparence protège mieux votre crédibilité qu’un silence embarrassé.
+
 -----

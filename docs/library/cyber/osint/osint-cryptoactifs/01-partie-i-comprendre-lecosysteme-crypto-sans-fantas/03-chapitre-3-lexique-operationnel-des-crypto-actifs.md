@@ -101,9 +101,9 @@ Maîtriser le vocabulaire est la condition pour comprendre le reste du cours, ma
 
 **AML (Anti-Money Laundering) / CFT (Counter-Financing of Terrorism)**. Cadre réglementaire de lutte contre le blanchiment et le financement du terrorisme.
 
-**Travel Rule**. Recommandation FATF étendue aux VASP : pour transferts au-delà d’un certain seuil (1 000 USD/EUR), l’expéditeur doit transmettre des informations sur l’expéditeur et le destinataire au VASP destinataire.
+**Travel Rule**. Recommandation FATF étendue aux VASP : le prestataire de l’expéditeur transmet à celui du destinataire des informations sur les deux parties. Le GAFI admet un seuil de 1 000 USD/EUR. L’Union européenne est plus stricte : depuis le 30 décembre 2024, l’obligation s’applique **quel que soit le montant**. Au-delà de 1 000 euros, le prestataire vérifie aussi que l’adresse personnelle utilisée par son client lui appartient bien.[^travel]
 
-**MiCA (Markets in Crypto-Assets)**. Règlement UE 2023/1114, entré en vigueur progressivement à partir de 2024. Cadre réglementaire crypto unifié pour l’UE.
+**MiCA (Markets in Crypto-Assets)**. Règlement UE 2023/1114, appliqué progressivement à partir de 2024. Depuis le 1er juillet 2026, un prestataire doit être agréé (statut PSCA, CASP en anglais) pour servir des clients en France ; l’ancien enregistrement PSAN ne suffit plus.[^mica-2] L’AMF publie la liste des prestataires autorisés.
 
 **Sanctions OFAC**. Sanctions américaines ciblant entités, individus, et désormais adresses crypto. Tornado Cash (août 2022, levée en mars 2025), Garantex, Suex, Bitzlato, multiples wallets Lazarus.
 
@@ -127,4 +127,15 @@ Maîtriser le vocabulaire est la condition pour comprendre le reste du cours, ma
 
 **Dust attack**. Envoi de petits montants vers de nombreuses adresses pour tenter de les corréler par heuristiques de co-spending si elles « consolident » la poussière.
 
+## Trois mots qui changent toute une enquête
+
+Un **portefeuille** ne contient pas réellement de bitcoins. Il conserve les clés qui permettent de les déplacer. Saisir un téléphone ne suffit donc pas, si une copie de la phrase de récupération existe ailleurs : le complice peut vider les fonds pendant que l’appareil se trouve sous scellés.
+
+Une **adresse** n’est ni un compte ni une personne. Un même individu peut en utiliser mille, et une plateforme peut réunir les fonds de milliers de clients sur une seule. Une **plateforme**, enfin, tient sa propre comptabilité. Quand deux clients de la même plateforme se paient, rien n’apparaît forcément sur la blockchain. L’historique public s’arrête alors à la porte d’entrée, et la suite se trouve dans les fichiers de l’entreprise.
+
+Gardez ces trois distinctions sous les yeux. Une grande partie des erreurs de débutant vient d’une phrase comme « le portefeuille de Paul a envoyé », alors que l’on a seulement observé une adresse, dont Paul est peut-être l’utilisateur.
+
 -----
+
+[^travel]: Parlement européen, [résumé du règlement (UE) 2023/1113](https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1747057) ; ACPR, [orientations EBA/GL/2024/11](https://acpr.banque-france.fr/system/files/2024-12/20241218_Orientations_EBA_GL_2024_11.pdf).
+[^mica-2]: AMF, [fin de la période transitoire le 1er juillet 2026](https://www.amf-france.org/fr/actualites-publications/actualites/lamf-rappelle-que-la-periode-transitoire-pour-les-psan-pour-continuer-de-fournir-des-services-sur) ; [nouveau rôle de l'AMF après la loi Pacte](https://www.amf-france.org/en/news-publications/news-releases/crypto-assets-end-pacte-law-and-european-mica-regulation-transitional-period-establishes-new-role).

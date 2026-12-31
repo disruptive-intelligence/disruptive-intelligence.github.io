@@ -181,4 +181,12 @@ Le **journal d’enquête** est la trace écrite quotidienne de la chaîne de ra
 
 Ce journal **n’est pas le rapport final**. C’est la matière brute qui alimentera le rapport, mais aussi la **trace** pour reproduire/contester l’analyse plus tard.
 
+## Tenir plusieurs histoires en parallèle
+
+Une adresse reçoit des fonds puis les envoie vers une plateforme. L’explication la plus rapide dit : « Le voleur a vendu. » Une autre dit : « Il a payé un intermédiaire, et cet intermédiaire a vendu. » Une troisième dit : « L’adresse appartient déjà au service. » Écrivez les trois avant de choisir.
+
+Demandez ensuite quelle observation les départagerait. Une adresse de dépôt qui transfère systématiquement son solde vers le même grand portefeuille soutient la troisième. Une activité identique dans vingt affaires différentes soutient la deuxième. Sans cette étape, chaque nouvelle donnée semble confirmer la première idée.
+
+L’hypothèse abandonnée garde sa place dans le journal. Elle montre que l’équipe l’a examinée et précise pourquoi elle ne convient plus. Lorsqu’une étiquette change ou qu’un nouveau document arrive, vous pourrez la rouvrir sans repartir de zéro.
+
 -----

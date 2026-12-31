@@ -145,6 +145,14 @@ L’heuristique du co-spend est **la base du clustering Bitcoin**. Les outils mo
 
 **Sur-attribuer trop tôt**. Voir un cluster de 50 adresses ne dit pas qui les contrôle. Documenter le cluster = OK. Conclure « ces adresses appartiennent à X » = pas OK sans preuve externe.
 
+## Raconter une transaction comme un paiement en billets
+
+Vous possédez un billet de 50 euros et achetez un livre à 20 euros. Le vendeur garde 20 euros et vous rend 30 euros, moins une petite commission dans notre exemple. Une transaction Bitcoin ressemble à cet échange. Le billet est entièrement utilisé ; deux nouvelles sommes apparaissent : le paiement et la monnaie.
+
+La difficulté tient au fait que la blockchain n’indique pas laquelle est la monnaie. Si vous choisissez la mauvaise sortie, vous suivez le vendeur en croyant suivre l’acheteur. Relevez donc au moins deux indices : format d’adresse, montant rond, première utilisation ou comportement ultérieur. Lorsqu’ils se contredisent, conservez les deux branches et marquez le point de doute.
+
+Une bonne note décrit d’abord ce qui est certain : « La transaction consomme trois entrées et crée deux sorties. » Elle ajoute ensuite l’interprétation : « La seconde sortie est probablement le retour de monnaie. » Le lecteur sait alors où commence votre raisonnement.
+
 ## 6.7 Fil rouge — MIXSHADOW : la transaction de paiement
 
 > **🔗 MIXSHADOW — Épisode 3 : lecture du paiement**

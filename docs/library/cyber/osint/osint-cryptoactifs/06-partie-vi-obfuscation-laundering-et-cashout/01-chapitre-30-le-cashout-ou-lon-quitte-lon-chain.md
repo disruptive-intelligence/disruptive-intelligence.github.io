@@ -29,7 +29,7 @@ Le **cashout** est le moment où les fonds quittent la blockchain pour entrer da
 **Exchange centralisé non-KYC ou faible KYC**. Plateformes dans juridictions permissives. KYC inexistant ou contournable.
 
 - Cas connus : multiple petits exchanges (souvent peu durables, fermés / sanctionnés).
-- Garantex (sanctionné OFAC 2022). Bitzlato (sanctionné 2023). Suex (sanctionné 2021). Successeurs émergent et sont sanctionnés à leur tour.
+- Garantex (sanctionné par l’OFAC en 2022, infrastructure saisie en mars 2025, puis remplacé par Grinex, sanctionné à son tour en août 2025).[^garantex] Bitzlato (sanctionné 2023). Suex (sanctionné 2021). Successeurs émergent et sont sanctionnés à leur tour.
 
 **OTC desks (Over-The-Counter)**. Brokers qui matchent acheteurs / vendeurs hors orderbook public.
 
@@ -40,7 +40,7 @@ Le **cashout** est le moment où les fonds quittent la blockchain pour entrer da
 **P2P (peer-to-peer) trading**. Plateformes où particuliers échangent crypto/fiat directement.
 
 - **Binance P2P** : marché P2P intégré à Binance, KYC requis pour comptes.
-- **HodlHodl, AgoraDesk** : alternatives sans KYC.
+- **HodlHodl** : échange entre particuliers sans vérification d’identité. AgoraDesk, longtemps cité avec lui, a fermé en 2024.
 - **LocalCoinSwap, autres** : variantes.
 - Permet conversion en monnaie locale par virement bancaire entre individus.
 
@@ -54,7 +54,7 @@ Le **cashout** est le moment où les fonds quittent la blockchain pour entrer da
 - Voitures, luxe (cars, montres, art).
 - Or et métaux précieux.
 
-**Mules / muleware**. Réseaux de personnes (souvent recrutées en ligne) qui reçoivent fonds crypto et convertissent / transfèrent. Communs dans pig butchering et fraudes massives.
+**Mules**. Réseaux de personnes (souvent recrutées en ligne) qui reçoivent fonds crypto et convertissent / transfèrent. Communs dans pig butchering et fraudes massives.
 
 **Gambling**. Casinos crypto (Stake, Bitcasino, autres). Permettent conversion via dépôt crypto + retrait fiat ou autres crypto. Moins efficace mais pratiqué.
 
@@ -139,6 +139,14 @@ Pour défense :
 
 L’OSINT identifie. Les autorités agissent. La coopération entre les deux est le multiplicateur de capacité.
 
+## Préparer une demande à une plateforme
+
+La plateforme reçoit chaque jour beaucoup de messages. Une demande efficace tient sur une page : identifiant de transaction, réseau, adresse de dépôt, montant, heure universelle, résumé des faits et référence de la procédure. On demande la conservation des données et, si le droit le permet, le blocage temporaire. L’identité du client est transmise à l’autorité compétente, pas à un enquêteur privé curieux.
+
+Vérifiez l’adresse avant l’envoi. Une erreur d’un caractère ou de réseau peut conduire à bloquer un innocent. Joignez la preuve que l’adresse appartient réellement à cette plateforme et indiquez la source de l’étiquette. Si elle n’est pas certaine, dites-le.
+
+Pensez aux données au-delà du nom : téléphone, appareils, connexions, comptes bancaires de retrait et bénéficiaires. Une photographie d’identité peut être volée. Le lieu et l’appareil habituels aident parfois davantage à retrouver la personne qui utilisait réellement le compte.
+
 ## 30.9 Fil rouge — MIXSHADOW : les cashouts identifiés
 
 > **🔗 MIXSHADOW — Épisode 17 : points de cashout**
@@ -180,3 +188,5 @@ L’OSINT identifie. Les autorités agissent. La coopération entre les deux est
 > 45 000 USDT sur 2 M EUR initial = **~2,3% récupération nominale**, mais **valeur de renseignement** beaucoup plus large : 3 mules identifiées, alimentent dossier multi-juridictionnel sur réseau Akira.
 
 -----
+
+[^garantex]: The Hacker News, [U.S. Sanctions Garantex and Grinex](https://thehackernews.com/2025/08/us-sanctions-garantex-and-grinex-over.html), août 2025.

@@ -169,6 +169,14 @@ L’analyste crypto manipule des données sensibles : adresses de criminels acti
 
 **Rémunération** (indicatif France 2025-2026) : junior 45-55 k€, senior 65-90 k€, lead 100-150 k€+. Plus élevé chez vendors (Chainalysis, TRM) et en finance (banques d’investissement, hedge funds).
 
+## Une journée réelle ressemble peu à une poursuite
+
+Le matin, Sarah relit les alertes de la nuit. Deux sont des erreurs d’étiquette. Une troisième montre un petit mouvement sur une adresse suivie depuis des mois. Elle passe ensuite une heure à vérifier la date d’une capture, puis explique à un avocat pourquoi une adresse n’identifie pas son propriétaire. L’après-midi, elle reprend un graphe devenu illisible et supprime la moitié des points. À 18 heures, elle a produit une page de conclusions.
+
+Le métier demande donc plus que de la technique. Il faut écrire clairement, résister à la pression d’un client et accepter de ne pas conclure. Une personne issue de la comptabilité, du droit, du journalisme ou de la police peut très bien réussir si elle apprend le fonctionnement des réseaux. À l’inverse, un excellent développeur peut produire des accusations fragiles s’il ne sait pas qualifier une preuve.
+
+Pour progresser, reprenez des affaires publiques dont la solution est connue. Suivez les fonds sans lire la conclusion, notez vos hypothèses, puis comparez-les au dossier. L’écart entre les deux constitue votre meilleur programme de formation.
+
 ## 5.7 Fil rouge — MIXSHADOW : préparation de l’analyste
 
 > **🔗 MIXSHADOW — Épisode 2 : setup**

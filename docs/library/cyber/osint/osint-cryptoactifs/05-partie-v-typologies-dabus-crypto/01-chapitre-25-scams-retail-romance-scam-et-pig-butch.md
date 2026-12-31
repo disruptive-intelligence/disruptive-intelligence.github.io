@@ -67,7 +67,7 @@ L’approche est **généralement chaleureuse**, sans demande financière initia
 - **Réseau de blanchiment** : flux USDT-TRON consolidant les paiements des victimes.
 - **Infrastructure** : plateformes web crédibles, sites de phishing, canaux Telegram/WhatsApp.
 
-**Cooperation avec le crime organisé**. ZachXBT, OFAC et plusieurs reports (Chainalysis, TRM, Elliptic) documentent depuis 2022-2024 le rôle de syndicats criminels asiatiques dans le pig butchering. Sanctions contre certains compounds documentées.
+**Cooperation avec le crime organisé**. ZachXBT, OFAC et plusieurs reports (Chainalysis, TRM, Elliptic) documentent depuis 2022-2024 le rôle de syndicats criminels asiatiques dans le pig butchering. En octobre 2025, la justice américaine a inculpé le dirigeant du groupe cambodgien Prince et demandé la confiscation de 127 271 bitcoins, la plus grande procédure de ce type engagée par les États-Unis.[^prince] Le groupe conteste les accusations.
 
 **Pour la victime** : dans la grande majorité des cas, le « scammeur » qui lui parle quotidiennement n’est **pas le décideur** — c’est un opérateur de bas niveau sous pression (parfois traffiqué). La structure derrière est ce qui prélève les fonds et organise le blanchiment.
 
@@ -187,4 +187,22 @@ L’approche est **généralement chaleureuse**, sans demande financière initia
 
 **Pour l’enquêteur** : la **typologie évolue**. Les patterns 2026 incluent IA et stablecoins multi-chaînes. La méthodologie de base reste mais s’adapte.
 
+## Pourquoi le petit retrait convainc autant
+
+La victime ne reçoit pas seulement une promesse. Elle place 500 euros, voit un gain, retire de l’argent et le retrouve sur son compte. Cette expérience compte davantage que les avertissements de ses proches. Elle pense avoir vérifié. En réalité, l’escroc vient de dépenser quelques centaines d’euros pour gagner sa confiance.
+
+L’enquêteur explique ce mécanisme sans demander « comment avez-vous pu y croire ? ». Il aide aussi la personne à avertir ses proches et sa banque. Certaines victimes ont emprunté, confié leurs documents ou communiqué le contact d’un ami. Le dommage peut donc continuer après le dernier paiement en cryptoactifs.
+
+## De l’adresse au réseau
+
+L’intérêt collectif apparaît lorsque plusieurs plaintes sont comparées. Le même modèle de site, une adresse de collecte ou un compte de messagerie peuvent réunir des dossiers jusque-là séparés. Il faut rester prudent : une grande adresse de dépôt de plateforme réunit aussi des clients sans rapport. La relation doit être confirmée par plusieurs traces.
+
+L’affaire Prince montre l’ampleur possible de ces organisations. Les accusations américaines décrivent des sites d’escroquerie où des personnes étaient retenues et forcées à travailler. Dans une conversation, l’interlocuteur peut donc être lui-même victime. Cette réalité n’efface pas le préjudice de la personne trompée ; elle change la façon de chercher les responsables.
+
+![Courbe des pertes déclarées au FBI, de 17,8 millions de dollars en 2001 à 20,9 milliards en 2025](../../../../assets/osint-cryptoactifs-ic3-pertes-par-an.webp)
+
+*Les pertes déclarées au FBI : 17,8 millions de dollars en 2001, 20,9 milliards en 2025. Attention, l’axe des années n’est pas régulier. Graphique : FBI, [rapport IC3 2025](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), page 4 (recadré).*
+
 -----
+
+[^prince]: Ministère américain de la Justice, [plainte en confiscation, octobre 2025](https://www.justice.gov/usao-edny/media/1416266/dl) ; Baker McKenzie, [présentation de l'affaire](https://blockchain.bakermckenzie.com/2025/10/17/department-of-justice-seizes-about-15-billion-in-bitcoin-relating-to-pig-butchering-scheme/).

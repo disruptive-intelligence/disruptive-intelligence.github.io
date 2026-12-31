@@ -24,9 +24,9 @@ Marie (nom d’emprunt), 52 ans, cadre supérieure dans une PME française, cont
 - Février 2026 : Marie liquide une partie de son épargne et investit 130 000 USDT supplémentaires.
 - Mi-février : Marie tente un retrait de 50 000 USDT. La plateforme demande une « caution fiscale » de 20 000 USDT pour débloquer. Marie refuse et tente de contacter Daniel. Plus de réponse. Plateforme inaccessible.
 
-**Total perdu** : ~198 000 USDT (~ 198 000 EUR au cours du moment).
+**Total perdu** : ~198 000 USDT (environ 170 000 EUR au cours du moment).
 
-Marie a porté plainte (gendarmerie locale + signalement Pharos + cybermalveillance.gouv.fr). Elle mandate un cabinet privé pour cartographier les flux et préparer un dossier solide pour la procédure.
+Marie a porté plainte (gendarmerie locale, après un premier diagnostic sur 17Cyber). Elle mandate un cabinet privé pour cartographier les flux et préparer un dossier solide pour la procédure.
 
 ## 36.2 Le cadrage de la mission
 
@@ -108,7 +108,7 @@ T-HUB envoie ses fonds vers :
 - 25% : 4 adresses « hub-niveau-2 » (probable layering supplémentaire).
 - 20% : DEX SunSwap (TRON DEX) pour swap USDT → TRX → puis re-swap.
 - 15% : adresses inconnues sans label.
-- 10% : Garantex (avant sanctions OFAC), sinon successeur identifié.
+- 10% : plateforme russe identifiée comme un successeur de Garantex, fermé en mars 2025.
 
 **Insight** : opération **structurée** avec consolidation, layering, et points de cashout multiples.
 
@@ -166,7 +166,7 @@ Patterns cohérents avec **compound asiatique** (Cambodge, Myanmar, Laos selon d
 **Points de cashout identifiés** :
 
 - Exchange asiatique (KYC faible).
-- Garantex (sanctionné).
+- Successeur de Garantex (à vérifier dans les listes de sanctions).
 - DEX TRON.
 - Adresses inconnues (probables OTC/P2P).
 
@@ -228,5 +228,13 @@ Le rapport est transmis par Marie au procureur en charge. Devenir ultérieur : f
 - Calibration : tous les éléments avec WEP explicite.
 
 **Apprentissage clé** : pour pig butchering, l’enquête **fonctionne** (cartographie, identification écosystème, alimente justice) mais ne **récupère** pas les fonds dans la grande majorité des cas. Honnêteté du mandat dès le départ = relation client saine.
+
+## Ce que le rapport apporte à Marie
+
+Le rapport ne lui rend pas son argent. Il lui donne une histoire compréhensible, des montants exacts et la preuve que la même adresse a reçu d’autres dépôts. Pour l’enquêteur judiciaire, ces éléments évitent de recommencer. Pour Marie, ils déplacent aussi la responsabilité : elle n’a pas seulement « fait une erreur », elle a rencontré une organisation capable de tromper des centaines de personnes.
+
+Le nombre de 400 victimes doit rester une estimation. Une même personne peut utiliser plusieurs adresses, et une plateforme peut envoyer les dépôts de nombreux clients depuis une seule. L’analyste explique donc comment il compte et propose une fourchette. Un chiffre trop précis serait plus impressionnant, mais moins fiable.
+
+Un mois plus tard, un inconnu écrit à Marie : il aurait récupéré ses fonds et demande 3 000 euros de taxes. Comme elle avait été prévenue, elle ne répond pas et transmet le message au service chargé de sa plainte. Cette dernière victoire paraît modeste. Elle évite pourtant que l’escroquerie recommence.
 
 -----

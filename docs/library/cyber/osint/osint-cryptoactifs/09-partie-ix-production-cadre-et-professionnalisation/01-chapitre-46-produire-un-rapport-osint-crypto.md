@@ -241,4 +241,12 @@ Pour enquêtes longues, **rapport intermédiaire** + rapport final, avec version
 
 Pour surveillance continue, **rapports périodiques** (mensuels, trimestriels) selon mandat.
 
+## Ouvrir le rapport par la réponse
+
+Le lecteur a posé une question : où est l’argent, qui peut agir et combien reste-t-il de temps ? Répondez-y dans les premières lignes. « Sur 35 BTC, 28 ont été suivis jusqu’à cinq destinations. Deux plateformes peuvent encore agir sur environ 120 000 dollars. Les demandes doivent partir aujourd’hui. » Le détail des transactions vient ensuite.
+
+Chaque montant doit pouvoir être retrouvé. Indiquez s’il s’agit du total versé, d’une estimation ou d’un solde actuel, et donnez la date du cours en euros. Un rapport qui passe de dollars en bitcoins puis en USDT sans explication donne rapidement l’impression que des fonds ont disparu.
+
+Avant l’envoi, refaites le calcul principal à partir des annexes et ouvrez cinq identifiants choisis au hasard. Demandez à un collègue de lire seulement la première page et de résumer l’action attendue. Si sa réponse est « étudier le graphe », le texte n’a pas encore rempli son rôle.
+
 -----

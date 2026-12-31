@@ -101,6 +101,12 @@ L’enquête crypto **gagne** quand on corrèle avec des événements off-chain.
 
 **Cohérence dans tout le rapport**. Si le rapport mélange UTC pour blockchain et heure locale pour comms, expliciter au début et marquer chaque mention.
 
+## Attention aux fausses coïncidences
+
+Deux transactions séparées de trois minutes semblent liées. Sur un réseau où passent des milliers d’opérations chaque minute, cette proximité peut n’avoir aucun sens. Regardez combien d’autres opérations de même montant ont eu lieu dans le même intervalle. S’il y en a quatre cents, l’indice est faible. S’il n’y en a qu’une, pour un montant inhabituel, il devient intéressant.
+
+Les horaires d’activité posent le même problème. Une série de transactions entre 8 heures et 18 heures UTC peut suggérer une région. Elle peut aussi provenir d’un programme, d’une équipe répartie ou d’une personne qui travaille la nuit. L’horaire aide à poser une question. Il ne donne pas une nationalité.
+
 ## 16.7 Fil rouge — MIXSHADOW : insight temporel
 
 > **🔗 MIXSHADOW — Épisode 11 : pattern horaire Akira**

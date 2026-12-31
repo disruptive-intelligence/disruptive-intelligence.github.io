@@ -140,6 +140,14 @@ Les attaques par smart contract phishing sont devenues un vecteur majeur 2022-20
 - Si le drainer est public, analyser le code pour comprendre la mécanique.
 - Identifier le **draining service** sous-jacent (services-as-a-service comme Inferno Drainer, Pink Drainer, Angel Drainer en 2023-2024 — multiples variantes ensuite).
 
+## L’autorisation, la clé que l’on oublie de reprendre
+
+Lorsqu’un utilisateur emploie un service d’échange, il l’autorise souvent à prendre ses jetons. Cette autorisation peut être limitée au montant du jour ou presque illimitée. Elle reste valable après la fermeture du site. C’est comme confier un double de ses clés à un artisan et ne jamais le récupérer.
+
+Un escroc n’a donc pas toujours besoin de la phrase secrète. Il fait signer une autorisation, attend, puis vide le portefeuille. La victime regarde ses dernières actions et ne comprend pas, car la signature dangereuse peut dater de plusieurs semaines. L’enquêteur remonte aux autorisations antérieures et identifie leur bénéficiaire.
+
+La révocation d’une autorisation coupe un accès futur. Elle ne rend pas les fonds partis et ne protège pas si la phrase secrète est elle aussi connue. Dans ce second cas, il faut créer un nouveau portefeuille sur un appareil sain et y déplacer ce qui reste. Donnez ce conseil avant de commencer l’analyse détaillée, car chaque minute compte.
+
 ## 9.7 Fil rouge — MIXSHADOW : analyse smart contract Tornado
 
 > **🔗 MIXSHADOW — Épisode 6 : Tornado Cash inspection**
@@ -156,7 +164,7 @@ Les attaques par smart contract phishing sont devenues un vecteur majeur 2022-20
 > 
 > **Logs** : un événement `Deposit` émis par le contrat Tornado, contenant un **commitment** (hash cryptographique).
 > 
-> Sarah note : Tornado Cash fonctionne par **pools de montants fixes** (0,1 ETH, 1 ETH, 10 ETH, 100 ETH). Akira a utilisé le pool 10 ETH × 2 + le pool 1 ETH × 2 pour anonymiser les 12 ETH (en pratique, légèrement moins parce que des frais de gaz s’appliquent).
+> Sarah note : Tornado Cash fonctionne par **pools de montants fixes** (0,1 ETH, 1 ETH, 10 ETH, 100 ETH). Akira a utilisé une fois le pool de 10 ETH et deux fois celui de 1 ETH, soit 12 ETH. Les frais de réseau ont été payés en plus.
 > 
 > Le **commitment** est un engagement cryptographique. Pour retirer, l’utilisateur fournira un **proof zero-knowledge** prouvant qu’il connaît le secret correspondant à un commitment dans la pool, sans révéler **lequel**. C’est la magie cryptographique de Tornado Cash.
 > 

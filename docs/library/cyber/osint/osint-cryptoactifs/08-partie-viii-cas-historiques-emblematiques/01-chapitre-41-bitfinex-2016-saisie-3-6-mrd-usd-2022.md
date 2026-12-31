@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-Le hack Bitfinex de 2016 et la saisie de 2022 constituent le **plus gros cas de récupération crypto** documenté à ce jour. Six ans entre le vol et la saisie. Démonstration que la traçabilité on-chain, combinée à la persévérance et la coopération, peut aboutir.
+Le hack Bitfinex de 2016 et la saisie de 2022 ont longtemps constitué le **plus gros cas de récupération crypto** documenté. Depuis, le Royaume-Uni a saisi environ 61 000 BTC et les États-Unis ont demandé la confiscation de 127 271 BTC dans l’affaire Prince.[^prince-2] Six ans entre le vol et la saisie. Démonstration que la traçabilité on-chain, combinée à la persévérance et la coopération, peut aboutir.
 
 ## 41.1 Le hack — août 2016
 
@@ -59,6 +59,10 @@ Le fichier était sécurisé par mot de passe. Le DOJ accède au mot de passe (m
 
 **Étape 6 — Inculpation**. Indictment publié, charges expliquées, fonds publiquement annoncés.
 
+![Schéma de l’escrow de Silk Road : l’argent de l’acheteur est bloqué jusqu’à la validation](../../../../assets/osint-cryptoactifs-silk-road-paiement.webp)
+
+*L’escrow de Silk Road, dessiné par l’accusation au procès : les bitcoins restent bloqués jusqu’à la validation, puis le site prend sa commission. Image : gouvernement américain, pièce 113 A du procès Ulbricht, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Silk_road_payment.jpg), domaine public.*
+
 ## 41.3 Le procès — 2023-2024
 
 **Lichtenstein** : plaide coupable en août 2023 pour conspiracy to commit money laundering et fraud against the United States.
@@ -69,6 +73,7 @@ Le fichier était sécurisé par mot de passe. Le DOJ accède au mot de passe (m
 
 - **Lichtenstein** : condamné en novembre 2024 à 5 ans de prison.
 - **Morgan** : condamnée en novembre 2024 à 18 mois de prison.
+- Les deux ont été libérés par anticipation. Lichtenstein a annoncé sa sortie de prison début janvier 2026.[^licht]
 
 **Restitution** : les BTC saisis vont en partie à la restitution des victimes (utilisateurs Bitfinex de 2016 ayant subi le haircut). Procédure complexe étant donné l’évolution de la valeur (BTC valait ~600 USD en 2016, ~40-70k en 2024).
 
@@ -134,4 +139,15 @@ Le fichier était sécurisé par mot de passe. Le DOJ accède au mot de passe (m
 - Bitfinex a survécu à l’incident, reste exchange actif (et Tether y est lié).
 - Cas étudié dans formations forensiques (Chainalysis utilise comme étude de cas).
 
+## Le temps travaille des deux côtés
+
+Pendant des années, presque tout le butin est resté visible. Le voleur pouvait attendre, mais les progrès des outils et les saisies de services criminels jouaient contre lui. Une transaction apparemment anonyme en 2017 pouvait être comprise en 2021 grâce au fichier d’une plateforme fermée. Ce que l’on ne peut pas expliquer aujourd’hui mérite donc d’être bien conservé.
+
+L’étape décisive a mélangé la blockchain et un mandat de perquisition. Les adresses avaient permis de reconnaître les mouvements. Un fichier stocké en ligne a donné accès aux clés. Aucun algorithme n’a « cassé » Bitcoin. Des enquêteurs ont trouvé l’endroit où un être humain avait placé ce qu’il devait garder secret.
+
+Le débat sur la restitution prolonge l’histoire. Le bitcoin vaut beaucoup plus qu’au moment du vol. Faut-il rendre un nombre de bitcoins ou leur ancienne valeur ? Que faire des clients déjà indemnisés ? Le traçage indique où se trouvent les biens ; le droit décide à qui ils reviennent.
+
 -----
+
+[^prince-2]: Ministère américain de la Justice, [plainte en confiscation, octobre 2025](https://www.justice.gov/usao-edny/media/1416266/dl) ; Baker McKenzie, [présentation de l'affaire](https://blockchain.bakermckenzie.com/2025/10/17/department-of-justice-seizes-about-15-billion-in-bitcoin-relating-to-pig-butchering-scheme/).
+[^licht]: The Hacker News, [Bitfinex Hack Convict Ilya Lichtenstein Released Early](https://thehackernews.com/2026/01/bitfinex-hack-convict-ilya-lichtenstein.html), janvier 2026.
