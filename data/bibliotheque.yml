@@ -122,7 +122,7 @@
           liens: [Manuel d'enquête de sécurité]
         - label: 💾 Résilience
           description: "Sauvegarder, restaurer et reprendre l'activité."
-          notes: [Sauvegardes et reprise d'activité]
+          notes: [Résilience au rançongiciel, Sauvegardes et reprise d'activité]
     - id: ia
       label: 🤖 IA & sécurité
       description: Les menaces propres à l'IA, la sécurisation de ses déploiements et le travail avec des agents.

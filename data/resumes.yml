@@ -49,6 +49,7 @@
 # Cyber — Gouvernance & résilience
 "Gouvernance, risques et conformité (GRC)": "Gouvernance, analyse de risques, réglementation (NIS2, DORA…), tiers et continuité."
 "Sécurité IT en entreprise": "Inventaire, phishing, navigation, correctifs, analyse de risque et protection des données."
+"Résilience au rançongiciel": "Reconstruire après une destruction volontaire : hyperviseurs, sauvegardes inatteignables, restauration de l'annuaire, environnement isolé, mode dégradé et exercices."
 "Sauvegardes et reprise d'activité": "Types de sauvegarde, restauration, sécurité des sauvegardes et reprise après sinistre."
 
 # Cyber — IA, outils, concepts
