@@ -27,16 +27,33 @@ En pratique, les équipes SOC/IR/CTI utilisent un modèle plus granulaire que la
 
 **Phase 7 — Exfiltration / Impact (J45+) :** sortir les données (via HTTPS, DNS, services cloud) ou réaliser l'action finale (déployer un wiper, manipuler un automate OT, publier des données volées). Certaines APT ne réalisent jamais cette phase — elles se pré-positionnent et attendent (Volt Typhoon).
 
+```mermaid
+flowchart TB
+  A["<b>1. Observer</b><br/>personnes, prestataires, équipements exposés"] --> B["<b>2. Entrer</b><br/>message, faille, compte volé, fournisseur"]
+  B --> C["<b>3. S'installer</b><br/>plusieurs moyens de revenir"]
+  C --> D["<b>4. Prendre du pouvoir</b><br/>compte d'administration"]
+  D --> E["<b>5. Se déplacer</b><br/>vers ce qui intéresse le commanditaire"]
+  E --> F["<b>6. Choisir et rassembler</b><br/>peu de fichiers, bien choisis"]
+  F --> G["<b>7. Sortir, détruire… ou attendre</b>"]
+```
+
+
+Les jours indiqués donnent un ordre de grandeur, et non une règle. L'attaquant revient en arrière, attend un correctif raté ou abandonne une piste. Le modèle sert surtout au défenseur : devant une alerte, il demande où elle se situe dans la chaîne, puis ce qui a dû se produire *avant*. Un vol de comptes d'administration découvert aujourd'hui suppose une entrée et une installation que personne n'a vues. C'est là qu'il faut chercher, et non uniquement sur la machine qui a sonné.
+
 ## 2.2 Dwell time
 
-Médiane mondiale selon Mandiant M-Trends : 10 jours en 2023, 11 en 2024, **14 en 2025**. Pour les intrusions d'**espionnage**, elle monte à **122 jours**. Pour la porte dérobée chinoise BRICKSTORM, la moyenne est de 393 jours. À l'inverse, un groupe criminel aidé par des agents d'IA peut aller de l'accès à l'effet en quelques heures. Une seule médiane ne décrit donc pas la menace : il faut regarder par type d'acteur.
+Médiane mondiale selon Mandiant M-Trends : 10 jours en 2023, 11 en 2024, **14 en 2025**. Pour les intrusions d'**espionnage**, elle monte à **122 jours**. Pour la porte dérobée chinoise BRICKSTORM, la moyenne est de 393 jours.[^mtrends26] À l'inverse, un groupe criminel aidé par des agents d'IA peut aller de l'accès à l'effet en quelques heures. Une seule médiane ne décrit donc pas la menace : il faut regarder par type d'acteur.
 
 Les gaps de détection typiques par phase : pas de logs DNS (C2 invisible), pas d'EDR sur les serveurs (mouvement latéral invisible), pas de monitoring cloud/identity (token theft invisible), pas de DLP (exfiltration invisible).
+
+**Ce que ces durées exigent de vous.** Beaucoup d'entreprises gardent leurs journaux trente jours. Si l'intrus est là depuis quatre mois, la preuve de son entrée a été effacée par la rotation normale, sans qu'il ait eu à y toucher. L'enquête commence alors au milieu de l'histoire. Conserver un an de journaux de connexion, de VPN et de résolution de noms coûte peu, et répond à la question que la direction posera en premier : « Depuis quand ? »
 
 ## 2.3 Fil rouge — BLACKOUT : la timeline
 
 > **⚡ BLACKOUT — Épisode 2**
 >
 > Le CERT reconstitue la timeline : exploitation Ivanti à J0, DLL sideloading pour la persistence à J+3, Kerberoasting ciblant les comptes de service à J+5, mouvement latéral via PsExec à J+8, pivot vers le poste d'ingénierie OT à J+15, lecture de la documentation et copie de quelques dizaines de Mo de schémas entre J+15 et J+30, puis inactivité de J+30 à la détection J+42. L'attaquant s'est pré-positionné et a cessé toute activité visible — comme s'il attendait un signal.
+
+[^mtrends26]: Mandiant, [M-Trends 2026](https://cloud.google.com/blog/topics/threat-intelligence/m-trends-2026).
 
 ---

@@ -31,14 +31,21 @@ up:
 
 ## 6.6 Static Tundra / Berserk Bear / Ghost Blizzard (FSB Centre 16)
 
-- **Mission :** énergie et équipements réseau. C'est l'ancien Dragonfly, celui de Havex (2013-2014).
-- **TTP :** Cisco Smart Install (CVE-2018-0171), SNMP faible, pare-feu FortiGate, copie de configurations.
-- **Changement de rôle :** dix ans d'accès sans effet, puis la Pologne le **29 décembre 2025** : plus de 30 parcs éoliens et solaires, une centrale de cogénération, une usine. Le CERT Polska rattache l'infrastructure à ce groupe ; ESET penche pour Sandworm.
-- **2026 :** attribution par la France et l'UE en juillet, puis par le Royaume-Uni en décembre pour une attaque contre son énergie.
+**Mission :** ce groupe s'intéresse à l'énergie et aux équipements qui font circuler les données. Il s'agit de l'ancien Dragonfly, connu pour avoir piégé, avec le programme Havex, les logiciels de fournisseurs industriels en 2013 et 2014. Quatre agents russes ont été inculpés en 2022 pour des campagnes de cette période.[^doj-fsb16]
+**TTP dominants :** il n'a pas besoin d'outils spectaculaires. Il exploite encore une faille de 2018 dans la fonction Smart Install d'équipements Cisco (CVE-2018-0171), des mots de passe d'administration réseau trop faibles et des pare-feu mal protégés. Il copie ensuite les fichiers de configuration.[^static-tundra] Un tel fichier vaut un plan du bâtiment : il montre les liaisons, les règles et parfois les secrets. L'équipement, lui, continue de fonctionner, ce qui explique que certains accès aient duré des années.
+**Changement de rôle :** pendant plus de dix ans, le groupe est entré sans rien casser. Puis vient la Pologne, le **29 décembre 2025** : plus de trente parcs éoliens et solaires, une centrale de cogénération et une usine sont visés le même jour. Le CERT Polska rattache l'infrastructure de l'attaque à ce groupe.[^certpl-2] ESET, qui a étudié l'effaceur, penche pour Sandworm. Les deux équipes n'ont pas regardé la même trace, et leur désaccord reste ouvert.
+**Attribution :** la France et l'Union européenne ont publiquement mis en cause ce centre du FSB en juillet 2026,[^fr-fsb16] puis le Royaume-Uni en décembre, à propos d'une attaque contre son secteur de l'énergie. La leçon pour un exploitant tient en une phrase : un accès ancien et silencieux n'est pas un accès inoffensif.
 
 ## 6.7 Star Blizzard et Laundry Bear
 
-- **Star Blizzard / COLDRIVER (FSB Centre 18) :** échange long sous une fausse identité, puis vol du compte. Élus, chercheurs, journalistes, ONG.
-- **Laundry Bear / Void Blizzard :** révélé en 2025 par les Pays-Bas. Cookies achetés, puis lecture en masse des messageries cloud.
+**Star Blizzard / COLDRIVER (FSB Centre 18)** pratique la patience. Le faux chercheur écrit à un vrai, commente son dernier article et propose un échange. Aucun lien ne figure dans les premiers messages. Le document piégé arrive quand la relation existe, et la page qui le protège demande simplement de se reconnecter. Les cibles sont des élus, des chercheurs, des journalistes et des associations. Deux personnes, dont un officier du FSB, ont été inculpées en décembre 2023.[^star-doj]
+**Laundry Bear / Void Blizzard**, révélé en 2025 par les services néerlandais, fait presque l'inverse.[^laundry] Il n'entretient aucune relation : il achète des sessions déjà volées sur les marchés criminels, puis lit en masse les messageries hébergées dans le cloud. Le premier groupe se combat par la formation de quelques personnes très exposées. Le second se combat en raccourcissant la durée des sessions et en les liant à un appareil connu.
+
+[^doj-fsb16]: Département de la Justice, [quatre agents russes inculpés pour des attaques contre l'énergie](https://www.justice.gov/archives/opa/pr/four-russian-government-employees-charged-two-historical-hacking-campaigns-targeting-critical), 24 mars 2022.
+[^static-tundra]: Cisco Talos, [Static Tundra](https://blog.talosintelligence.com/static-tundra/), 20 août 2025, publié en même temps que l'alerte du FBI.
+[^certpl-2]: CERT Polska, [rapport sur l'incident du secteur de l'énergie](https://cert.pl/en/posts/2026/01/incident-report-energy-sector-2025/), 30 janvier 2026.
+[^fr-fsb16]: Ministère de l'Europe et des Affaires étrangères, [attribution à la Russie d'activités d'espionnage](https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/attribution-a-la-russie-d-activites-cyber-malveillantes-a-des-fins-d-espionnage-en-france), 13 juillet 2026.
+[^star-doj]: Département de la Justice, [deux Russes inculpés, dont un officier du FSB](https://www.justice.gov/archives/opa/pr/two-russian-nationals-working-russias-federal-security-service-charged-global-computer), 7 décembre 2023.
+[^laundry]: AIVD et MIVD, [Laundry Bear](https://therecord.media/laundry-bear-void-blizzard-russia-hackers-netherlands), 27 mai 2025, via The Record.
 
 ---

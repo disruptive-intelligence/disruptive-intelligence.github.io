@@ -125,7 +125,7 @@ up:
 |--------|-----------|----------|
 | **Mandiant** | APT + numéro (attribué), UNC + numéro (non attribué) | APT28, APT41, UNC2452 |
 | **CrowdStrike** | Animal par pays : Bear (Russie), Panda (Chine), Chollima (DPRK), Kitten (Iran), Spider (cybercrime), Jackal (hacktivisme) | Fancy Bear, Wicked Panda, Labyrinth Chollima |
-| **Microsoft** | Météo : Blizzard (Russie), Typhoon (Chine), Sleet (DPRK), Sandstorm (Iran), Tempest (cybecrime), Storm (en cours d'analyse), Flood (influence), Tsunami (offensif privé) | Forest Blizzard, Volt Typhoon, Diamond Sleet |
+| **Microsoft** | Météo : Blizzard (Russie), Typhoon (Chine), Sleet (DPRK), Sandstorm (Iran), Tempest (cybercrime), Storm (en cours d'analyse), Flood (influence), Tsunami (offensif privé) | Forest Blizzard, Volt Typhoon, Diamond Sleet |
 | **Kaspersky** | Noms descriptifs ou de projets | Equation Group, DarkHotel, Turla |
 | **ESET** | Noms propres ou code | Sednit (APT28), Turla, Winnti |
 | **Secureworks** (Sophos) | Métal par origine : Iron (Russie), Bronze (Chine), Cobalt (Iran), Nickel (DPRK), Gold (crime) | Iron Liberty, Bronze Union |
@@ -152,7 +152,7 @@ up:
 | 2017 | Triton/TRISIS | Russie (TsNIIKhM) | Ciblage SIS industriel | Usine pétrochimique Arabie Saoudite |
 | 2020 | SolarWinds/SUNBURST | Russie (APT29/SVR) | Supply chain | ~18 000 orgs touchées, ~100 exploitées |
 | 2021 | Exchange/Hafnium | Chine | Espionnage | 250 000 serveurs vulnérables |
-| 2021 | Colonial Pipeline | Cybecrime (DarkSide) | Ransomware → impact OT | Perturbation approvisionnement fuel US |
+| 2021 | Colonial Pipeline | Cybercrime (DarkSide) | Ransomware → impact OT | Perturbation approvisionnement fuel US |
 | 2022 | Industroyer2 (Ukraine) | Russie (Sandworm) | Tentative sabotage OT | Déjouée par CERT-UA/ESET |
 | 2022 | Attaque Albanie | Iran | Wiper | Rupture diplomatique Iran-Albanie |
 | 2023 | Volt Typhoon révélé | Chine (PRC) | Pré-positionnement | Infras critiques US |

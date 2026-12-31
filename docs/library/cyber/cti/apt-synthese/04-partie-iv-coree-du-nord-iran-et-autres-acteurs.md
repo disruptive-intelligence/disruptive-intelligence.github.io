@@ -20,6 +20,11 @@ La DPRK est un cas unique : c'est le seul État qui utilise le cyber principalem
 
 Les **opérateurs IT DPRK** sont un phénomène unique : des milliers de nord-coréens travaillent sous de fausses identités comme développeurs freelance dans des entreprises occidentales, générant des revenus (estimés entre 250 et 600 M$ par an par le panel d'experts de l'ONU) qui financent le régime. Ils utilisent des identités volées, des VPN, et des intermédiaires pour masquer leur nationalité.
 
+**Reconnaître le faux salarié sans suspecter tout le monde.** Le candidat est compétent, l'entretien se passe bien, le travail est livré. Les indices apparaissent dans la logistique : une adresse de livraison différente de l'adresse déclarée, un ordinateur utilisé à distance dès le premier jour, un compte bancaire qui change souvent.[^it-fbi] Ces contrôles s'appliquent à toutes les embauches, de la même manière, et relèvent des ressources humaines. Une nationalité ou un accent ne constituent pas des indices. Dans l'affaire Chapman, une seule personne hébergeait aux États-Unis des ordinateurs destinés à tromper plus de trois cents entreprises.[^chapman]
+
+[^it-fbi]: FBI, avis [d'octobre 2023](https://www.ic3.gov/PSA/2023/PSA231018) et [de janvier 2025](https://www.ic3.gov/PSA/2025/PSA250123).
+[^chapman]: Département de la Justice, [condamnation dans l'affaire Chapman](https://www.justice.gov/opa/pr/arizona-woman-sentenced-17m-information-technology-worker-fraud-scheme-generated-revenue), 2025 : plus de 300 entreprises trompées, 17 millions de dollars.
+
 ---
 
 
@@ -33,6 +38,17 @@ Les **opérateurs IT DPRK** sont un phénomène unique : des milliers de nord-co
 
 **Vols de cryptomonnaies massifs** : Ronin Network $620M (2022), Harmony Bridge $100M (2022), Atomic Wallet $100M (2023), Bybit ~$1,5 Mrd (février 2025), puis **Binance ~$6,3 Mrd (29 octobre 2026)**, le plus gros vol crypto connu, attribué par le FBI. Cumul depuis 2017 : environ $12,8 Mrd selon TRM Labs. L'ONU et ses successeurs relient ces fonds au programme d'armement nord-coréen. Les mécanismes de blanchiment (mixeurs — Tornado Cash, sanctionné par l'OFAC de 2022 à 2025 —, ponts cross-chain, mules) évoluent en permanence.
 
+![Carte du monde : en rouge, les pays touchés par WannaCry](../../../assets/apt-synthese-wannacry-pays.webp)
+
+*En rouge, les pays touchés dès les premiers temps de l’attaque. Image : TheAwesomeHwyh, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Countries_initially_affected_in_WannaCry_ransomware_attack.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
+**Bybit, ou la signature aveugle.** Plusieurs personnes devaient approuver le transfert, et toutes l'ont fait. Leur écran montrait une opération normale. La page du prestataire avait été modifiée, et l'opération réellement signée était différente.[^bybit-safe] Demander trois signatures protège contre une personne malhonnête ; cela ne protège pas contre un écran menteur que les trois personnes regardent ensemble. Il faut vérifier la transaction sur un second appareil, qui n'utilise pas la même page.
+
+**Le recrutement, porte d'entrée préférée.** Le vol attribué à la Corée du Nord contre Binance, en octobre 2026, a lui aussi commencé par un faux entretien d'embauche.[^binance-vol] Un développeur qui cherche un poste accepte volontiers d'exécuter un « test technique ». La règle à donner aux équipes est simple et ne vexe personne : un exercice de recrutement se lance dans une machine jetable, jamais sur l'ordinateur du travail.
+
+[^bybit-safe]: BleepingComputer, [Lazarus a compromis Bybit par le poste d'un développeur de Safe{Wallet}](https://www.bleepingcomputer.com/news/security/lazarus-hacked-bybit-via-a-breached-safe-wallet-developer-machine/), mars 2025 ; NCC Group, [analyse technique](https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/).
+[^binance-vol]: BleepingComputer, [un faux entretien d'embauche à l'origine du vol de 6,3 milliards](https://www.bleepingcomputer.com/news/security/binance-says-fake-job-interview-led-to-63-billion-crypto-heist/), novembre 2026.
+
 ---
 
 
@@ -43,6 +59,10 @@ Priorités : rivalités régionales (Golfe, Israël), surveillance des dissident
 **APT33 / Peach Sandstorm (IRGC)** : énergie, aérospatial, pétrochimie. Password spraying massif, backdoors custom. **APT34 / OilRig / Hazel Sandstorm (MOIS)** : gouvernements Moyen-Orient, finance, énergie. DNS tunneling, webshells, credential harvesting. **APT35 / Charming Kitten / Mint Sandstorm (IRGC)** : social engineering ultra-ciblé — faux profils LinkedIn, impersonation de journalistes et d'universitaires, ciblage de chercheurs, dissidents, et opposants politiques. Le social engineering d'APT35 est parmi les plus aboutis pour usurper une personne précise. **APT42 / Calanque (IRGC-IO)** : surveillance ciblée, credential harvesting, opérations contre des cibles spécifiques de l'IRGC. **MuddyWater / Mango Sandstorm (MOIS)** : gouvernements et télécoms Moyen-Orient/Asie, PowerShell obfusqué, outils open source. **Void Manticore / Handala (MOIS)** : destruction et fuites sous une façade de pirates militants. **CyberAv3ngers / Shahid Kaveh (CGRI-CEC)** : automates exposés, eau, froid commercial.
 
 Le cyber iranien est croissant mais moins sophistiqué que la Russie et la Chine. Sa spécificité : les opérations destructives ponctuelles (wipers) comme substitut/complément aux opérations conventionnelles en période de tension régionale.
+
+**« Moins sophistiqué » ne veut pas dire « moins dangereux ».** Un mot de passe d'usine sur un automate suffit pour modifier une température ou arrêter une pompe. Les opérations iraniennes de 2026 ont produit des effets visibles avec des moyens modestes, parce que les équipements étaient accessibles.[^plc] La sophistication mesure l'effort de l'attaquant. Le dommage dépend surtout de ce que la victime a laissé ouvert.
+
+[^plc]: FBI, CISA et partenaires, [automates visés par des acteurs liés à l'Iran](https://www.ic3.gov/CSA/2026/260722.pdf), AA26-097A, mis à jour le 22 juillet 2026.
 
 ---
 
@@ -55,11 +75,14 @@ Le cyber iranien est croissant mais moins sophistiqué que la Russie et la Chine
 
 **Opérations contre l'Albanie (2022)** : wipers et ransomware déployés contre les systèmes gouvernementaux albanais après que l'Albanie a hébergé un groupe d'opposition iranien (MEK). L'Albanie a rompu les relations diplomatiques avec l'Iran — premier cas de rupture diplomatique pour cause de cyberattaque.
 
-**CyberAv3ngers (fin 2023)** : automates Unitronics de l'eau américaine, exposés avec un mot de passe d'usine.
+**CyberAv3ngers (fin 2023)** : ce groupe, présenté comme militant et rattaché par Washington aux Gardiens de la révolution, s'en prend à des automates Unitronics utilisés notamment par de petits services des eaux américains. Ils étaient visibles depuis Internet et protégés par le mot de passe d'usine. Le geste technique était élémentaire. Les opérateurs ont dû passer en conduite manuelle, ce qu'ils savaient heureusement encore faire.
 
-**Stryker (mars 2026)** : Handala efface des dizaines de milliers d'appareils **avec Intune**, l'outil d'administration de la victime. Aucun malware : un compte administrateur suffit.
+**Stryker (mars 2026)** : Handala efface des dizaines de milliers d'appareils **avec Intune**, l'outil d'administration de la victime. Aucun malware : un compte administrateur suffit.[^handala] L'outil qui permet au service informatique d'effacer un téléphone perdu permet aussi à un intrus de les effacer tous. La parade n'est pas un antivirus : l'effacement en nombre doit exiger l'accord d'une seconde personne, et les comptes capables de l'ordonner doivent se compter sur les doigts d'une main.
 
-**Supermarchés français (11-12 octobre 2026)** : régulateurs de froid modifiés à distance dans environ 700 magasins, au moins 15 départs de feu. Attribué par la France à l'unité iranienne Shahid Kaveh en novembre. Porte d'entrée : des équipements visibles depuis Internet.
+**Supermarchés français (11-12 octobre 2026)** : régulateurs de froid modifiés à distance dans environ 700 magasins, au moins 15 départs de feu. Attribué par la France à l'unité iranienne Shahid Kaveh en novembre. Porte d'entrée : des équipements visibles depuis Internet.[^cti009] Personne n'avait considéré la vitrine réfrigérée d'un supermarché comme une infrastructure sensible. Elle réunissait pourtant trois ingrédients : un accès à distance, un effet physique et sept cents exemplaires identiques.
+
+[^handala]: Département de la Justice, [des opérations psychologiques iraniennes perturbées](https://www.justice.gov/opa/pr/justice-department-disrupts-iranian-cyber-enabled-psychological-operations), 19 mars 2026.
+[^cti009]: C4 / CERT-FR, [attaque contre des équipements frigorifiques en France](https://cert.cyber.gouv.fr/cti/CERTFR-2026-CTI-009/), CERTFR-2026-CTI-009, 9 novembre 2026 ; [déclaration du ministère](https://www.diplomatie.gouv.fr/en/presse-et-ressources/decouvrir-et-informer/actualites/declaration-d-attribution-a-l-iran-de-cyberattaques-visant-la-france).
 
 ---
 
@@ -79,5 +102,9 @@ Pourquoi la CTI les documente : leurs outils apparaissent dans les campagnes d'e
 ### 15.3 Zones grises crime-État
 
 APT41 (double casquette espionnage/cybercrime), groupes ransomware russophones (tolérance étatique), DPRK (le vol de crypto est du cybercrime par la méthode, de l'action étatique par la finalité), et les hacktivistes instrumentalisés (NoName057(16), que la justice américaine décrit comme un projet monté par un organisme d'État russe et que l'UE a sanctionné en novembre 2026 ; IT Army of Ukraine, volontaires coordonnés par l'État).
+
+**Une façade ne se démasque pas avec une intuition.** Un groupe se dit composé de citoyens indignés. Il choisit ses cibles le lendemain d'une annonce diplomatique et ne revendique jamais une opération gênante pour un pays donné. Ces éléments justifient une hypothèse. Ils ne remplacent pas une preuve d'organisation, de financement ou de commandement. Dans le cas de NoName057(16), il a fallu attendre un acte d'accusation américain, en décembre 2025, pour que le lien soit affirmé publiquement.[^doj-hacktivistes] Avant cette date, la formule correcte était « prorusse », pas « russe ».
+
+[^doj-hacktivistes]: Département de la Justice, [actions contre CARR et NoName057(16)](https://www.justice.gov/opa/pr/justice-department-announces-actions-combat-two-russian-state-sponsored-cyber-criminal), 9 décembre 2025.
 
 ---
