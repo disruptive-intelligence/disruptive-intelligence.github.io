@@ -83,6 +83,14 @@ Hypothèses :
 - **H2 — Montage d’opacification et d’optimisation agressive** : couches sans substance économique réelle, ingénierie pour brouiller le contrôle et minimiser la fiscalité. *Probable.*
 - **H3 — Montage incluant des éléments de blanchiment** : certaines entités servent au transit de fonds illicites. *Possible, à confirmer par l’analyse de flux.*
 
+## Une cascade a-t-elle une raison ?
+
+Les groupes utilisent des holdings pour séparer les risques, accueillir un investisseur ou transmettre une entreprise familiale. Un étage peut donc avoir une fonction parfaitement claire. Pour chacun, posez trois questions simples : quel service rend-il, qui y travaille et que perdrait le groupe s’il disparaissait ? Une société qui possède une marque, emploie des juristes et facture une licence cohérente répond facilement. Une société sans salarié qui reçoit chaque année 95 % des bénéfices en répond moins bien.
+
+Suivez ensuite deux courants en sens opposé. Le **contrôle** descend de la personne vers les filiales. L’**argent** remonte sous forme de dividendes, d’intérêts, de loyers, de redevances ou de frais de gestion. Quand les deux chemins ne coïncident pas, examinez l’entité qui se trouve sur l’un et pas sur l’autre. Elle explique fréquemment la raison d’être du montage.
+
+La complexité augmente enfin avec le temps. Des rachats successifs laissent derrière eux des sociétés que plus personne n’ose fermer. Avant d’écrire « opacification volontaire », vérifiez les dates de création : dix sociétés créées en trois semaines racontent une décision ; dix sociétés créées en trente ans racontent peut-être seulement une histoire d’entreprise.
+
 ## Erreurs fréquentes
 
 - **Confondre montage complexe et illégalité.** Beaucoup de groupes internationaux légitimes ont des montages très complexes.

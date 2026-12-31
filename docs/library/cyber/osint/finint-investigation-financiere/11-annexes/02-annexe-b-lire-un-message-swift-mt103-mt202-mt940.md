@@ -23,12 +23,13 @@ Structure simplifiée :
 {4:
 :20:REF1234567890         <- Référence unique du message
 :23B:CRED                 <- Type de transaction
-:32A:240315EUR12500,00    <- Date valeur + devise + montant
+:32A:240315USD12500,00    <- Date valeur + devise + montant
 :50K:/FR7612345678901234567890123  <- Donneur d'ordre (IBAN + nom)
 NEXUS TRADING SAS
 12 RUE Y PARIS 9E
 :52A:BNPAFRPP              <- Banque du donneur d'ordre (BIC)
-:57A:CHASUS33              <- Banque correspondante intermédiaire (US ici)
+:56A:CHASUS33              <- Banque intermédiaire (US ici, car le paiement est en dollars)
+:57A:BCYPCY2N              <- Banque qui tient le compte du bénéficiaire
 :59:/CY01234567890123      <- Bénéficiaire (compte + nom)
 NEXUS HOLDINGS LTD
 NICOSIA CYPRUS
@@ -45,7 +46,8 @@ NICOSIA CYPRUS
 - :32A donne **date + devise + montant** sur une seule ligne (format YYMMDD).
 - :50 = donneur d’ordre. K = nom + adresse en clair. A = BIC.
 - :52 = banque du donneur.
-- :57 = banque correspondante (peut révéler un transit US si USD).
+- :56 = banque intermédiaire (révèle souvent un transit américain lorsque le paiement est en dollars). Les champs :53 et :54 peuvent indiquer d’autres correspondants.
+- :57 = banque du bénéficiaire, celle qui tient son compte.
 - :59 = bénéficiaire (IBAN + nom + adresse).
 - :70 = libellé.
 - :71 = qui paie les frais.

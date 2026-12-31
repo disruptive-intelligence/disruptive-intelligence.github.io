@@ -59,6 +59,14 @@ La note FININT est le **point culminant** du travail. Sa qualité détermine son
 - Une note claire et calibrée est utilisée par les magistrats.
 - Une note confuse ou non calibrée est mise de côté.
 
+## Une première page qui suffit
+
+Beaucoup de lecteurs ne dépasseront pas la première page. Placez-y la conclusion, son degré de confiance, les trois faits qui la soutiennent, la principale incertitude et la décision demandée. Le reste du document sert à vérifier. Évitez le récit chronologique de votre propre enquête : le lecteur ne cherche pas à savoir que vous avez consulté le registre le mardi et la presse le mercredi.
+
+Comparez deux versions. « L’analyse des éléments collectés met en évidence une structuration complexe présentant plusieurs caractéristiques atypiques. » Puis : « Quatre sociétés créées le même mois ont reçu 3,2 millions d’euros et en ont renvoyé 95 % vers deux comptes étrangers. Aucune activité commerciale n’a été trouvée. Nous recommandons de demander les contrats avant toute nouvelle opération. » La seconde est plus courte, plus prudente et beaucoup plus utile.
+
+Faites enfin relire la note par quelqu’un qui cherche à la réfuter. Il souligne chaque phrase dépourvue de source, chaque adjectif et chaque déduction trop rapide. Corrigez, puis limitez la diffusion aux personnes qui doivent agir. Une note sensible transmise « pour information » à quinze personnes ne reste jamais confidentielle très longtemps.
+
 ## Erreurs fréquentes
 
 - **Note trop longue** : un magistrat lit le résumé exécutif. S’il est obscur, le reste est ignoré.

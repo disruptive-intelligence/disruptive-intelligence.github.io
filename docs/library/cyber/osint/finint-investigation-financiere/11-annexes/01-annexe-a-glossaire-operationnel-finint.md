@@ -143,7 +143,7 @@ up:
 
 **JIRS** — Juridiction Interrégionale Spécialisée (France).
 
-**JUNALCO** — Juridiction Nationale de Lutte contre la Criminalité Organisée.
+**JUNALCO** — Juridiction Nationale de Lutte contre la Criminalité Organisée, dont les dossiers ont été repris par le PNACO en janvier 2026.
 
 **KYC / KYB** — Know Your Customer / Know Your Business.
 
@@ -207,7 +207,7 @@ up:
 
 **SCT / SCT Inst** — SEPA Credit Transfer / SEPA Credit Transfer Instant.
 
-**SEJF** — Service d’Enquêtes Judiciaires des Finances (France).
+**SEJF** — Service d’Enquêtes Judiciaires des Finances (France), devenu l’ONAF (Office National Anti-Fraude) le 1er mai 2024.
 
 **Shell company** — Société écran.
 

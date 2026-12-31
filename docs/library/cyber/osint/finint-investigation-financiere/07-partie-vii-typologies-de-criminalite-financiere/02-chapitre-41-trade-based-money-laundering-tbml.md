@@ -57,6 +57,16 @@ Une société A en France importe « 200 tonnes d’huile de palme » depuis une
 
 Hypothèse forte : opération **fictive ou sur-facturée**, le flux de 850 K€ ayant une finalité de transfert de valeur déguisée. Probable TBML.
 
+## Pourquoi le commerce offre un bon camouflage
+
+Un virement de deux millions d’euros sans explication attire l’attention. Le même virement, accompagné d’une facture de machines, ressemble à une journée normale dans une entreprise d’import. La banque voit l’argent, la douane voit la caisse, le transporteur voit le camion. Aucun ne dispose de tout. Le schéma profite de cette séparation, et la détection consiste à la supprimer.
+
+Les banques ne financent directement qu’une partie du commerce mondial. Pour les autres échanges, l’importateur paie simplement son fournisseur, et l’établissement connaît peu la marchandise. Il doit alors s’appuyer sur la cohérence du client : ses produits habituels, ses pays, ses volumes et ses saisons.
+
+## Un commerce réel peut servir à une fraude
+
+L’existence d’un vrai camion ne suffit pas à écarter le doute. Dans un schéma habile, la marchandise arrive bien, mais son prix est faux. Dans un autre, le premier chargement est authentique et la même facture sert à trois paiements. Contrôlez donc l’unicité du numéro de facture, du conteneur et du document de transport. À l’inverse, un prix étrange peut provenir d’une remise, d’une garantie ou d’une clause cachée dans le contrat. Demandez le contrat avant de choisir entre les deux explications.
+
 ## Erreurs fréquentes
 
 - **Confondre marge atypique et TBML.** Certains secteurs (luxe, technologies de pointe) ont des marges très élevées légitimement.

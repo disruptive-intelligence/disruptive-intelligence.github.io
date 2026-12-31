@@ -78,6 +78,12 @@ Sur le dirigeant Monsieur X (gestionnaire des SAS françaises liées à Haddad) 
 
 Conclusion : profil avec **historique contentieux significatif**, à mentionner dans la fiche personne (chapitre 27) avec niveau de confiance approprié et précautions sur la présomption d’innocence.
 
+## Une condamnation, une accusation et une rumeur
+
+Une même recherche peut remonter une plainte, une mise en examen, un jugement, un appel et une relaxe. Ils n’ont pas la même valeur. Indiquez toujours le stade exact de la procédure et sa date. Un jugement de première instance frappé d’appel n’est pas définitif. Une affaire classée ne doit pas rester sous la forme d’un titre accusateur trouvé dans la presse. Recherchez systématiquement la suite, surtout lorsqu’elle est favorable à la personne.
+
+Les procédures collectives demandent la même mesure. Une faillite peut résulter d’un client qui ne paie pas, d’une maladie ou d’une crise. Le signal vient plutôt de la répétition : trois sociétés successives, le même métier, les mêmes dettes sociales, et chaque fois un transfert de l’activité vers la suivante quelques semaines avant la liquidation. Comparez les dates, les adresses, les salariés et le matériel. Le motif devient visible, et il reste vérifiable.
+
 ## Erreurs fréquentes
 
 - **Confondre instruction et condamnation.** La présomption d’innocence est un principe — l’analyste ne diabolise pas un mis en examen.

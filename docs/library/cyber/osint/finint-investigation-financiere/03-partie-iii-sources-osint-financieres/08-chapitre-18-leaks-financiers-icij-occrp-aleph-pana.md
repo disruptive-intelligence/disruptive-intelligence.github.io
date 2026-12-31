@@ -70,6 +70,14 @@ Pour un analyste FININT, les leaks permettent :
 - Aleph (OCCRP) : recoupement avec un article OCCRP de 2023 sur les flux entre Liban et Afrique de l’Ouest, mentionnant un homme d’affaires correspondant à Haddad sans le nommer.
 - Calibration : la présence dans Pandora est *quasi-certaine* (document authentique, attribution claire). L’usage du trust pour des fins illicites n’est pas démontré par le seul leak — il est *compatible* avec, et nécessite recoupement des flux et de l’activité.
 
+## Se servir d’une fuite sans se laisser conduire par elle
+
+Une base de fuites répond à une question : « Ce nom apparaît-il ici ? » Elle ne répond pas à « cette personne a-t-elle commis une infraction ? ». L’ICIJ le rappelle lui-même sur son site. Une société peut avoir été créée, déclarée au fisc puis fermée sans jamais recevoir d’argent.
+
+Procédez dans l’ordre. Vérifiez que la personne est la bonne, avec une date de naissance, une adresse ou un associé connu. Établissez la période couverte : une information de 2009 ne décrit pas la situation actuelle. Recherchez ensuite un document extérieur qui la confirme. Si vous n’en trouvez aucun, écrivez que l’élément provient d’une seule source.
+
+Le mode d’obtention compte aussi. Une base publiée par un consortium de journalistes n’a pas le même statut qu’une archive volée et vendue sur un forum. Télécharger la seconde peut constituer une infraction et exposer des milliers de personnes étrangères au dossier. Avant tout usage professionnel, demandez l’avis du juriste ou du délégué à la protection des données.
+
 ## Erreurs fréquentes
 
 - **Présence dans un leak = culpabilité.** Non. La détention d’une structure offshore peut être parfaitement légale (planification successorale, protection patrimoniale légitime, résidence à l’étranger).

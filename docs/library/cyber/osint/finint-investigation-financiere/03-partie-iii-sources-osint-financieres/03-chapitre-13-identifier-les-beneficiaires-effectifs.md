@@ -47,6 +47,8 @@ Depuis la 4ème puis la 5ème directive AML, l’UE a imposé aux États membres
 
 **Pays tiers** (BVI, Cayman, Émirats, etc.) — registres existent mais accès quasi-systématiquement réservé aux autorités locales.
 
+**En France, l’accès est maintenant organisé en détail.** Depuis le 31 juillet 2024, il faut justifier d’un intérêt légitime. Le décret du 24 avril 2026 précise la procédure : demande à l’INPI ou au greffe, réponse encadrée dans le temps, certificat valable trois ans.[^rbe] Un journaliste ou une association qui travaille sur le blanchiment peut donc y accéder, à condition de constituer un dossier.
+
 **AMLA et nouveau paquet AML européen (2024-2026)** : prévoit une **interconnexion européenne** des registres UBO et un encadrement plus précis de l’accès. Les règles d’accès des États membres devaient être transposées pour le [10 juillet 2026](https://eucrim.eu/news/new-anti-money-laundering-directive-amld-6/) : accès sur intérêt légitime, notamment pour les journalistes, les chercheurs et la société civile.
 
 ## L’utilité opérationnelle
@@ -79,6 +81,24 @@ Cible : OMEGA HOLDINGS LTD (Chypre).
 - Calibration : UBO probable = settlor (Karim Haddad ou personne associée), niveau de confiance *probable* sur la base du recoupement Pandora.
 - Lacune : la liste exacte des bénéficiaires du trust est inaccessible — il faudrait Egmont avec Mokas ou MROS selon l’évolution.
 
+## Calculer une participation indirecte
+
+Alice possède 60 % de la société A, qui possède 50 % de la société B. Sa part économique dans B est de 30 %, car on multiplie les pourcentages de la chaîne. Si elle détient aussi 10 % de B par une autre société, on additionne les deux chemins : 40 %. Le règlement européen applicable à partir de juillet 2027 retient cette méthode, avec un seuil de 25 % *ou plus*.
+
+Le calcul ne termine pourtant pas l’analyse. Bruno possède seulement 10 % de B, mais un contrat lui permet de nommer tous les dirigeants. Il contrôle davantage la société qu’Alice. À l’inverse, quatre frères et sœurs peuvent détenir chacun 24 % et décider toujours ensemble. Un pourcentage placé juste sous le seuil mérite donc une question, sans constituer une faute.
+
+```mermaid
+flowchart TB
+    A["Alice"] -->|60 %| B["Société A"]
+    B -->|50 %| D["Société B<br/>part indirecte : 30 %"]
+    A -->|100 %| C["Société C"]
+    C -->|10 %| D
+    E["Bruno : 10 % du capital"] -->|nomme les dirigeants| D
+```
+
+
+Présentez toujours les deux réponses séparément : **qui possède ?** et **qui décide ?** Elles coïncident dans la plupart des petites entreprises. Quand elles divergent, vous avez trouvé un point important du dossier.
+
 ## Erreurs fréquentes
 
 - **Croire l’UBO déclaré sans vérification.** Beaucoup d’UBO déclarés sont des prête-noms.
@@ -104,3 +124,5 @@ L’identification de l’UBO réel d’une structure complexe **multi-juridicti
 - L’UBO réel d’une structure complexe peut être *indéterminable* sans coopération.
 
 -----
+
+[^rbe]: Service Public Entreprendre, [nouvelles conditions d'accès au registre des bénéficiaires effectifs](https://entreprendre.service-public.gouv.fr/actualites/A17554?lang=fr) ; Lefebvre Dalloz, [procédure depuis le 26 avril 2026](https://formation.lefebvre-dalloz.fr/actualite/registre-des-beneficiaires-effectifs-nouvelles-regles-dacces-et-procedure-renforcee-depuis-le-26-avril-2026).

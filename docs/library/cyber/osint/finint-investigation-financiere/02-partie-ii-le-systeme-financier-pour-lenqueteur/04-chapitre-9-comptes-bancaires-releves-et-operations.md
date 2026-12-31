@@ -106,6 +106,12 @@ Un compte personnel d’un dirigeant français, secteur « consultant indépenda
 
 Lecture FININT initiale : profil compatible avec **(H1)** prestation de conseil légitime mais à clientèle restreinte hors France ; **(H2)** rétrocommissions ou facturation de complaisance ; **(H3)** prête-nom pour le compte d’un tiers. Niveau de confiance : impossible à trancher sur les seules données du relevé. Sollicitations recommandées : coopération avec les CRF chypriote et émiratie pour qualifier les contreparties, OSINT sur l’activité réelle du « consultant », réquisition des libellés détaillés des dépôts cash si possible.
 
+## Un relevé se lit d’abord de loin
+
+L’erreur naturelle consiste à commencer par la première ligne. Prenez plutôt le document à distance. Combien d’argent entre et sort chaque mois ? Le compte grandit-il, se vide-t-il, reste-t-il presque à zéro ? Un compte ordinaire respire : salaire, loyer, courses, impôts, vacances. Un compte de passage n’a pas cette vie. Il reçoit, il renvoie, et l’on n’y trouve ni abonnement, ni assurance, ni achat du quotidien.
+
+L’**absence** est l’indice que les logiciels montrent le moins bien. Une société de transport qui ne paie jamais de carburant, un restaurant sans fournisseur alimentaire, un employeur sans cotisations sociales : rien n’est anormal sur le relevé, puisque la ligne attendue n’existe pas. Avant l’analyse, écrivez donc sur une feuille cinq dépenses que l’activité devrait forcément produire, puis cherchez-les. Il se peut qu’elles passent par un autre compte. Vous aurez alors appris qu’il en existe un.
+
 ## Erreurs fréquentes
 
 - **Lire un relevé ligne à ligne sans vue panoramique préalable.** L’analyste se noie dans les détails et passe à côté du schéma.

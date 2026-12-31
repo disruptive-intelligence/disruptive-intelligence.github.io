@@ -100,6 +100,14 @@ Rapport à la banque BANQUE-PARTNER :
 
 Une enquête de due diligence approfondie ne **prouve pas** la corruption. Elle qualifie un **profil de risque** avec un niveau de confiance *probable* à élevé. La décision opérationnelle (rupture, signalement, vigilance) appartient à la banque. La qualification judiciaire éventuelle relève de la procédure pénale dans le pays d’origine ou via Convention OCDE Anti-Corruption (1997).
 
+## Ne pas confondre fortune et corruption
+
+L’ancien ministre peut avoir une réelle valeur de conseiller. Il connaît les institutions, les acteurs et les procédures. Un prix élevé ne suffit donc pas. La banque doit demander ce que n’importe quel client sérieux pourrait fournir : contrat signé, objet de la mission, comptes rendus, échanges, livrables et justification du prix. Si huit millions d’euros ont acheté dix-huit mois de travail, il devrait en exister des traces.
+
+La chronologie organise ensuite l’analyse. À gauche, on place les marchés attribués pendant le mandat. À droite, les contrats de conseil, les sociétés clientes et les paiements. Deux lignes se croisent : les propriétaires de deux clients apparaissent aussi dans les groupements qui ont remporté des marchés. Ce croisement justifie la déclaration de soupçon. Il ne permet pas encore d’affirmer que l’argent récompensait une décision.
+
+La banque doit enfin choisir ses mots avec le client. Elle demande des justificatifs dans le cadre normal de sa vigilance, sans révéler une déclaration éventuelle. Un gestionnaire trop bavard peut avertir la personne et détruire le travail des autorités. La décision de poursuivre ou de fermer la relation est prise séparément et documentée.
+
 ## Leçons FININT
 
 - Le **statut PEP** déclenche une vigilance, pas une accusation.

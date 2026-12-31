@@ -60,6 +60,16 @@ Une demande typique : *« Voici un dirigeant suspect, dis-moi ce que tu peux dir
 
 Conclusion calibrée : *« Le patrimoine identifié dépasse de plusieurs ordres de grandeur les revenus déclarés sur la période. Les origines des fonds ne sont pas établies par les sources mobilisées. Hypothèses non exclusives : revenus non déclarés, héritage non documenté, prête-nom, financement par tiers. Recommandation : approfondir via […] »*.
 
+## D’un résultat à une décision
+
+Les six familles de résultats n’ont d’intérêt que si quelqu’un en fait quelque chose. Prenons la même information, « cette société est probablement contrôlée par une autre personne que son gérant ». La banque y lit une raison de demander des justificatifs ou de fermer la relation. Le magistrat y voit une personne à identifier et un compte à examiner. Le journaliste y trouve une question à poser, avant toute publication. Le service achats décide de ne pas signer.
+
+Avant de rédiger, demandez-vous donc ce que le lecteur aura à décider lundi matin. Cette question raccourcit la note de moitié. Elle modifie aussi le niveau de preuve nécessaire : refuser un nouveau fournisseur demande un doute raisonnable et documenté ; bloquer les comptes d’une personne exige beaucoup plus.
+
+## Un résultat négatif est un résultat
+
+Une enquête qui n’a rien trouvé n’est pas un échec, à condition d’indiquer où l’on a cherché. « Aucun lien identifié entre les deux sociétés dans les registres français, britannique et luxembourgeois, consultés le 4 mars » est une phrase utile. « Rien à signaler » ne l’est pas, puisque le lecteur ne sait pas si l’on a examiné trois registres ou aucun. Écarter clairement une piste évite à un collègue de la reprendre six mois plus tard, et protège parfois une personne injustement soupçonnée.
+
 ## Erreurs fréquentes
 
 - **Promettre l’identification certaine d’un UBO masqué** dans une juridiction opaque sans sources fermées — souvent impossible.

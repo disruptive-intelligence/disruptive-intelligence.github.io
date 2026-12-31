@@ -50,6 +50,12 @@ Cette section n’est pas un aveu de faiblesse : c’est un **élément de quali
 
 **Exemple 3 — Intentionnalité.** Le FININT décrit des comportements et leur compatibilité avec des schémas. Il ne décrit pas les intentions internes des personnes. Affirmer *« X savait qu’il blanchissait »* relève du tribunal, sur la base de preuves d’intention (correspondances, témoignages, expertises).
 
+## Dire « je ne sais pas » de façon professionnelle
+
+La phrase embarrasse les débutants, alors qu’elle rassure les lecteurs expérimentés. Elle doit simplement être complète. On indique ce que l’on ignore, pourquoi, et ce qui permettrait de l’apprendre. « Le bénéficiaire réel n’est pas identifié : le registre de cette juridiction n’est pas public ; une demande entre cellules de renseignement ou une réquisition pourrait l’établir. » Le lecteur sait alors que le vide n’est pas une négligence, et il connaît le prix à payer pour le combler.
+
+Méfiez-vous en revanche des formules qui cachent une ignorance derrière une impression de savoir. « Montage complexe », « profil atypique » ou « juridiction sensible » suggèrent beaucoup et n’affirment rien. Remplacez-les par le fait précis : trois sociétés interposées, une création datant de deux mois, un registre fermé au public.
+
 ## Erreurs fréquentes
 
 - **Présenter une corrélation comme une preuve** — *« Mr X et Mr Y figurent dans les Panama Papers, donc ils sont complices »*. Non — ils figurent dans une fuite documentaire ; cela alimente une hypothèse, pas une conclusion.

@@ -55,6 +55,14 @@ Cas type : une SARL française importe du matériel agricole d’occasion (tract
 
 Lecture FININT : profil compatible avec une **sur-facturation TBML** où le surplus payé (~400 K€) est en réalité une **rétrocession** vers le payeur ou un destinataire désigné. C’est un schéma classique pour transférer de la valeur sous couvert de commerce.
 
+## Suivre la marchandise avec un crayon
+
+Imaginez la caisse, et posez des questions physiques. Combien pèse-t-elle ? Combien de palettes faut-il ? Qui l’a chargée ? Dans quel entrepôt a-t-elle passé la nuit ? Une facture de 200 tonnes transportée par une camionnette se contredit toute seule. Ces calculs simples découvrent parfois davantage qu’une recherche très élaborée sur les actionnaires.
+
+Rapprochez au moins trois documents produits par des acteurs différents : la facture du vendeur, le document du transporteur et la déclaration de douane. Comparez les quantités, les dates, le poids et la description. Une facture parle de « machines neuves », le transporteur de « pièces d’occasion » : l’écart peut venir d’une mauvaise traduction ou d’une fraude. Un appel au transporteur, avec un numéro cherché indépendamment, permet souvent de trancher.
+
+Le prix demande un comparable honnête. Même modèle, même état, même quantité, même date, même région et mêmes conditions de livraison. Un tracteur révisé et garanti ne vaut pas le même prix qu’une machine accidentée. Présentez une fourchette, avec les annonces et les catalogues utilisés, et consultez un spécialiste avant de transformer l’écart en préjudice.
+
 ## Erreurs fréquentes
 
 - **Confondre prix sur facture et valeur réelle** : prendre la facture au pied de la lettre.

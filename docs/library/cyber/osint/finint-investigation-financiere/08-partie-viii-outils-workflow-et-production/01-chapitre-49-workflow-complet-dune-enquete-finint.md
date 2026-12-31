@@ -46,6 +46,16 @@ Le workflow structure :
 - **La coopération** : chaque acteur sait où on en est.
 - **La répétabilité** : un même protocole pour différents dossiers permet apprentissage et amélioration.
 
+## Un journal d’enquête, dès la première heure
+
+Le dossier final paraît logique parce qu’il a été rangé. Le travail réel contient des impasses, des erreurs et des retours en arrière. Un journal de quelques lignes par jour les conserve : question du moment, source consultée, résultat, décision et prochaine action. Il protège contre deux problèmes. Vous évitez de refaire une recherche oubliée, et vous pouvez expliquer pourquoi une piste a été abandonnée.
+
+Fixez aussi des rendez-vous avec vous-même. À la fin de chaque semaine, relisez les questions initiales. Laquelle a progressé ? Laquelle ne dépend plus de vous ? Laquelle n’intéresse plus personne ? Une enquête meurt rarement par manque de données. Elle s’épuise plus souvent sous les vérifications intéressantes qui ne répondent à aucune question.
+
+## Savoir terminer
+
+Arrêtez-vous lorsque la prochaine heure de travail n’a presque aucune chance de modifier la décision, ou lorsque l’information manquante appartient à une autorité. Un rapport à 80 % remis avant le gel des fonds vaut mieux qu’un rapport complet livré trois semaines après leur départ. Écrivez simplement ce qu’il manque et qui peut l’obtenir.
+
 ## Erreurs fréquentes
 
 - **Sauter le cadrage initial** : on commence à collecter avant de savoir ce qu’on cherche.

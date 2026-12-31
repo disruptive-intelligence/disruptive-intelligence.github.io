@@ -15,6 +15,8 @@ Synthétiser les **principales évolutions réglementaires** qui structurent ou 
 
 ## 1. Le paquet AML européen et l’AMLA
 
+Trois textes portent cette réforme. Leur logique est simple : jusqu’ici, chaque pays traduisait à sa façon des directives communes, et les criminels choisissaient le pays le plus accommodant. Un règlement s’applique au contraire directement et de la même manière partout. Pour l’enquêteur, le changement le plus concret arrivera le 10 juillet 2027 : seuil de bénéficiaire effectif fixé à « 25 % ou plus », participations indirectes additionnées le long de chaque chaîne,[^art52] et paiements en espèces à un professionnel plafonnés à 10 000 euros dans toute l’Union, chaque pays pouvant conserver un plafond plus bas.[^especes]
+
 L’**AML Package** européen a été publié au Journal officiel de l’UE le **19 juin 2024**. Il comprend principalement :
 
 - **Le règlement AMLR** (Anti-Money Laundering Regulation) — règles harmonisées directement applicables.
@@ -54,14 +56,14 @@ Le **règlement européen sur les paiements instantanés** oblige les PSP à pro
 - Les fraudes type BEC voient leur efficacité réduite — sans la disparaître (les fraudeurs adaptent, créent des comptes au nom du fournisseur, exploitent les transitions, manipulent les utilisateurs).
 - L’analyste FININT doit suivre la pratique réelle des PSP au moment de l’enquête.
 
-## 3. Corporate Transparency Act (CTA) américain — trajectoire 2024-2025
+## 3. Corporate Transparency Act (CTA) américain — trajectoire 2024-2026
 
 Le **Corporate Transparency Act** de 2021 a connu une trajectoire **particulièrement instable** :
 
 - 2024 : mise en œuvre démarrée par FinCEN. Obligation aux LLC et corporations US de déclarer leurs UBO à FinCEN.
 - Fin 2024 - début 2025 : multiples décisions judiciaires contradictoires (injonctions, suspensions, levées).
 - **Mars 2025 — interim final rule FinCEN** : les sociétés domestiques américaines (« domestic reporting companies ») sont **exemptées** de l’obligation de déclaration BOI à FinCEN. L’obligation **subsiste pour certaines entités étrangères enregistrées pour faire des affaires aux États-Unis**.
-- Situation susceptible d’évolutions futures (contentieux, textes, administration).
+- **Août 2026 — règle définitive** : l’exemption des sociétés créées aux États-Unis devient permanente. Les personnes américaines n’ont plus à fournir ces informations, et seules certaines sociétés étrangères enregistrées aux États-Unis restent concernées.[^fincen]
 
 **Conséquences pour l’analyste** :
 
@@ -95,7 +97,7 @@ L’arrêt de la **CJUE du 22 novembre 2022** (affaires C-37/20 et C-601/20) a i
 - **France (RBE)**, **Allemagne (Transparenzregister)**, **Luxembourg (RBE)**, **Pays-Bas (UBO-register)**, **Chypre**, etc. : accès public restreint. Accès maintenu pour autorités, assujettis LCB-FT, presse d’investigation sous conditions, professionnels avec intérêt légitime.
 - **UK (PSC)** : non concerné par l’arrêt CJUE (hors UE depuis Brexit), reste **public et gratuit**.
 - Variabilité d’application selon les États membres et les catégories d’acteurs.
-- **AMLD6** harmonise l’accès sur intérêt légitime (journalistes, chercheurs, société civile) : transposition attendue pour le 10 juillet 2026, à vérifier pays par pays.
+- **AMLD6** harmonise l’accès sur intérêt légitime (journalistes, chercheurs, société civile). La France a transposé ces règles par la loi du 30 avril 2025 et le décret du 24 avril 2026 : la demande se fait auprès de l’INPI ou du greffe, et un certificat valable trois ans évite de rejustifier son intérêt à chaque consultation.[^rbe-2] La situation des autres États reste à vérifier au cas par cas.
 
 **Conséquences** :
 
@@ -105,9 +107,11 @@ L’arrêt de la **CJUE du 22 novembre 2022** (affaires C-37/20 et C-601/20) a i
 
 ## 6. Sanctions : intensification post-2022
 
+Les sanctions ne sont plus une simple liste de noms que l’on compare à un fichier. Elles portent sur des biens, des navires, des banques, des services et désormais des plateformes d’échange de cryptoactifs. Un dossier peut donc être en infraction alors qu’aucune personne citée ne figure sur une liste. L’analyste vérifie quatre choses : qui, quoi, vers où et avec quel service.
+
 L’invasion russe de l’Ukraine (février 2022) a entraîné une **intensification massive et continue** des sanctions UE, US (OFAC), UK (OFSI), Suisse, Canada, Australie, Japon contre la Russie, la Biélorussie et des entités liées. Conséquences :
 
-- Multiplication des paquets de sanctions UE (12+ depuis 2022).
+- Multiplication des paquets de sanctions UE : le vingt et unième a été adopté le 23 juillet 2026, avec 218 nouvelles inscriptions et un volet consacré aux banques et aux cryptoactifs.[^paquet21]
 - Renforcement OFAC, élargissement progressif.
 - Accent sur le **contournement** via pays tiers (Émirats, Turquie, Géorgie, Asie centrale, Caucase).
 - Mobilisation forte des CRF, douanes, banques sur ces flux.
@@ -133,6 +137,14 @@ L’analyste FININT a, depuis 2022, un **volet sanctions** quasi-systématique �
 - **ICIJ, OCCRP** : leaks et investigations récentes.
 - **Veille presse spécialisée** : Financial Times, Reuters, Bloomberg, Le Monde, Mediapart, OCCRP daily.
 
+## Comment lire un texte nouveau sans se tromper de date
+
+Un règlement européen possède plusieurs dates : adoption, publication, entrée en vigueur et application. Les confondre produit de mauvaises conclusions. Le paquet de 2024 est en vigueur, alors que l’essentiel de ses obligations commencera le 10 juillet 2027. À l’inverse, l’accès français au registre des bénéficiaires effectifs a déjà changé. Pour chaque texte, remplissez quatre colonnes : ce qui s’applique aujourd’hui, ce qui s’appliquera plus tard, ce qui attend un décret et ce qui reste contesté.
+
+Appliquez ensuite cette règle à votre dossier. On juge en principe une opération avec les règles en vigueur au moment des faits. Une entreprise ne peut pas avoir violé en 2024 une obligation commencée en 2026. Une loi nouvelle peut néanmoins modifier la procédure, les pouvoirs d’enquête ou l’accès aux informations. En cas de doute, la question est posée au juriste avec la date précise de l’opération.
+
+Révisez ce chapitre deux fois par an. Notez la date de votre vérification et remplacez les anciennes affirmations, au lieu d’ajouter une nouvelle ligne contradictoire en dessous. Un cours juridique périmé inspire une confiance d’autant plus dangereuse que ses phrases restent très bien écrites.
+
 ## Lien avec le fil rouge
 
 > **CLEARFLOW — Pertinence des évolutions**
@@ -150,3 +162,9 @@ L’analyste FININT a, depuis 2022, un **volet sanctions** quasi-systématique �
 - Veille indispensable sur sources primaires.
 
 -----
+
+[^art52]: [Règlement (UE) 2024/1624, article 52](https://www.springlex.eu/fr/packages/aml/amlr-regulation/article-52/).
+[^especes]: ACPR, [le paquet européen de lutte contre le blanchiment](https://acpr.banque-france.fr/system/files/import/acpr/medias/documents/20241209_article_revue_acpr_paquet_aml.pdf), 2024.
+[^fincen]: FinCEN, [Beneficial Ownership Information Reporting](https://fincen.gov/boi), alerte du 11 août 2026.
+[^rbe-2]: Service Public Entreprendre, [nouvelles conditions d'accès au registre des bénéficiaires effectifs](https://entreprendre.service-public.gouv.fr/actualites/A17554?lang=fr) ; Lefebvre Dalloz, [procédure depuis le 26 avril 2026](https://formation.lefebvre-dalloz.fr/actualite/registre-des-beneficiaires-effectifs-nouvelles-regles-dacces-et-procedure-renforcee-depuis-le-26-avril-2026).
+[^paquet21]: White & Case, [EU adopts 21st sanctions package against Russia](https://www.whitecase.com/insight-alert/eu-adopts-21st-sanctions-package-against-russia), 2026.

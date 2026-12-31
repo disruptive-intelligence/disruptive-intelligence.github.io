@@ -73,6 +73,25 @@ Trois sociétés A, B, C en cycle. A vend en intracommunautaire à B (exonéré 
 
 Lecture FININT : pattern carrousel TVA classique. Vérification : registres (durée de vie des sociétés), comptes (TVA déclarée vs collectée), flux (cycles), liens entre A/B/C (mêmes UBO ou dirigeants partagés).
 
+## Le carrousel, raconté avec une caisse de téléphones
+
+Une société vend des téléphones à une entreprise d’un autre pays de l’Union. Cette vente est exonérée de TVA, car l’impôt doit être payé à l’arrivée. L’entreprise importatrice revend les téléphones avec 20 % de TVA à un client. Elle encaisse cette somme, ne la reverse pas à l’État et disparaît. Le client, lui, demande la déduction de la TVA qu’il a payée. L’administration rembourse donc un impôt qu’elle n’a jamais reçu. La même caisse peut ensuite recommencer un tour.
+
+```mermaid
+flowchart TB
+    A["Société A, pays 1<br/>vend sans TVA"] --> B["Société B, pays 2<br/>encaisse la TVA puis disparaît"]
+    B --> C["Société intermédiaire<br/>donne une apparence normale"]
+    C --> D["Société D<br/>déduit la TVA et revend à l'étranger"]
+    D --> A
+```
+
+
+Le client final peut être complice, imprudent ou trompé. Un prix inférieur au marché, un fournisseur né le mois précédent et une insistance pour payer très vite auraient dû conduire à une vérification. Pour l’enquêteur, la clé réside dans la **durée de vie** des entreprises et la répétition des mêmes numéros de série ou des mêmes trajets.
+
+## Trois mots à ne pas confondre
+
+L’**optimisation** utilise une possibilité prévue par la loi. L’**abus de droit** repose sur un montage artificiel ou recherchant, contre l’intention du texte, un avantage essentiellement fiscal. La **fraude** suppose une dissimulation volontaire. La frontière demande souvent un fiscaliste. Dans votre note, décrivez donc le montage et ses effets, puis demandez une qualification, au lieu de l’imposer.
+
 ## Erreurs fréquentes
 
 - **Confondre optimisation fiscale légale et fraude fiscale.** La frontière est juridique et factuelle.

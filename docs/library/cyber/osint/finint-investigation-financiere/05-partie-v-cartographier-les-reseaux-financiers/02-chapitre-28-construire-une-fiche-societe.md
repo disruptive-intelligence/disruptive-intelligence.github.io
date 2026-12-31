@@ -126,6 +126,14 @@ SOURCES
 ```
 
 
+## Donner une existence concrète à l’entreprise
+
+La fiche société ne recopie pas le registre. Elle répond à une question que n’importe qui comprend : que fait réellement cette entreprise ? Essayez de l’expliquer en deux phrases : « Elle achète des pièces agricoles en Allemagne et les revend à des coopératives. Elle emploie douze personnes près de Tours. » Si vous n’y parvenez pas après plusieurs heures, cette difficulté devient une information.
+
+Comparez ensuite ce que disent quatre témoins différents. Le registre annonce un objet. Les comptes montrent des ressources. Le site présente une offre. Les partenaires décrivent une relation. Une petite incohérence est banale, car un code d’activité peut dater de la création. Quatre versions incompatibles méritent un examen.
+
+Conservez enfin l’état exact des données. Une mention « dirigeant : Mme Z » doit devenir « dirigeante : Mme Z, depuis le 12 mai 2024, registre consulté le 8 mars 2026 ». Quelques mots supplémentaires évitent de lui attribuer une décision prise deux ans avant son arrivée.
+
 ## Erreurs fréquentes
 
 - **Confondre dénomination commerciale et dénomination sociale.** Toujours utiliser la dénomination officielle.

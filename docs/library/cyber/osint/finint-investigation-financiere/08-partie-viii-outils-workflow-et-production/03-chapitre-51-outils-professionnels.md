@@ -64,6 +64,14 @@ Les outils professionnels apportent :
 - **Cotées et marchés** : Refinitiv Eikon, S&P, Bloomberg.
 - **Crypto** : renvoi OSINT Crypto.
 
+## Acheter une réponse ou acheter un accès
+
+Une base professionnelle fait gagner du temps : elle rapproche des registres, traduit des noms et propose des liens. Avant de signer, testez-la avec dix dossiers que vous connaissez déjà. Trouve-t-elle les bonnes sociétés ? Montre-t-elle la source d’un lien ? Quelle est la date de la donnée ? Que se passe-t-il lorsqu’elle se trompe, et comment une personne peut-elle faire corriger sa fiche ?
+
+Demandez également la couverture réelle des pays qui vous intéressent. « 200 juridictions » ne signifie pas que l’on dispose partout de l’historique, des actionnaires et des comptes. Un outil excellent en Amérique du Nord peut être très pauvre en Afrique de l’Ouest. Comparez enfin son prix à une solution mixte : quelques extraits officiels achetés à l’unité et l’aide ponctuelle d’un spécialiste local suffisent parfois largement.
+
+Les résumés automatiques par IA ajoutent un confort et un risque. Ils peuvent mélanger deux homonymes dans une phrase parfaitement convaincante. Chaque fait repris dans la note doit donc conduire, par un lien ou une référence, au document d’origine. S’il n’y conduit pas, il ne quitte pas le brouillon.
+
 ## Erreurs fréquentes
 
 - **Croire que l’outil remplace l’analyse.** Un graphe Sayari ne fait pas l’analyse à votre place.

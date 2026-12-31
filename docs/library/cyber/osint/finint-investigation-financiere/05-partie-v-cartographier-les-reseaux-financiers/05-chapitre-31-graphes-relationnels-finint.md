@@ -62,6 +62,22 @@ Le graphe central du dossier Haddad compte ~40 nœuds (14 sociétés, 12 personn
 
 Cette représentation, présentée en réunion, communique en quelques secondes ce que 30 pages de note racontent.
 
+## Un graphe doit répondre à une seule question
+
+Le premier graphe d’un débutant contient tout et ressemble à une pelote de laine. Écrivez d’abord une question en haut de la page : « Qui contrôle les sociétés françaises ? » Supprimez ensuite tout ce qui n’y répond pas. Vous pourrez produire un autre graphe pour les virements et un troisième pour les adresses. Trois images simples valent mieux qu’une carte impossible à lire.
+
+Méfiez-vous de la beauté du résultat. Un logiciel place au centre l’élément qui possède le plus de liens. Il peut s’agir du chef, mais aussi du comptable, du domiciliataire ou de la grande banque utilisée par tous. Demandez toujours *pourquoi* un point est central. Retirez-le provisoirement : si tout le réseau se sépare, il jouait un rôle de passage ; si rien ne change, il était seulement très connu.
+
+![Graphe coloré du rouge au bleu selon la centralité d’intermédiarité](../../../../assets/finint-investigation-financiere-centralite-intermediarite.webp)
+
+*La centralité d’intermédiarité en couleurs : du rouge (nulle) au bleu (maximale). Les nœuds bleus sont les points de passage obligés, donc les brokers. Image : Claudio Rocchini, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Graph_betweenness.svg), [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/deed.fr).*
+
+![Grand graphe social : un noyau dense, des grappes périphériques et de nombreux nœuds isolés](../../../../assets/finint-investigation-financiere-reseau-gephi.webp)
+
+*Un grand graphe bien mis en page : les métadonnées des archives de la Société des Nations. Les communautés et les nœuds de liaison se voient d’un coup d’œil. Image : Martin Grandjean, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Social_Network_Analysis_Visualization.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
+
+Un graphe s’appuie enfin sur les données collectées. L’absence d’une ligne signifie parfois « aucun lien », et beaucoup plus souvent « lien non recherché ». Représentez en pointillé les liens supposés, avec leur source et leur date dans un tableau joint. Le lecteur pourra ainsi distinguer le dessin de la preuve.
+
 ## Erreurs fréquentes
 
 - **Graphe trop chargé** : illisible. Limiter à 30-50 nœuds visibles à la fois.

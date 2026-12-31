@@ -59,6 +59,16 @@ Lecture FININT : le profil est compatible avec un **schéma de transit avec rét
 
 Hypothèses : TBML (probable), corruption avec rétrocommissions (possible), simple optimisation fiscale agressive (peu probable seul à expliquer le schéma).
 
+## L’argent mélangé
+
+Un compte contient 10 000 euros honnêtes. Une fraude en apporte 40 000. Le titulaire en dépense ensuite 25 000. A-t-il dépensé l’argent honnête ou l’argent volé ? Les euros sont identiques, et aucune étiquette ne permet de répondre. Les praticiens emploient donc des **conventions** : premier entré, premier sorti ; répartition proportionnelle ; ou hypothèse que l’argent licite reste jusqu’à la fin. Chacune donne un résultat différent.
+
+Annoncez votre convention et appliquez-la jusqu’au bout. Si le dossier est destiné à la justice, demandez laquelle est admise dans le pays concerné. Une démonstration impeccable avec la mauvaise règle peut être rejetée. Vous pouvez aussi présenter deux calculs et montrer que la conclusion principale ne change pas.
+
+## Accepter les ruptures
+
+Une piste se termine souvent dans un retrait d’espèces, une plateforme étrangère ou un compte collectif. N’inventez pas la suite. Marquez la rupture, le montant et la date, puis cherchez si la même somme réapparaît ailleurs. Une réapparition proche dans le temps constitue un indice. Pour la relier au retrait, il faut encore un déplacement, un témoin, un document ou une répétition très particulière.
+
 ## Erreurs fréquentes
 
 - **Ne suivre qu’un sens.** Toujours combiner forward et backward.

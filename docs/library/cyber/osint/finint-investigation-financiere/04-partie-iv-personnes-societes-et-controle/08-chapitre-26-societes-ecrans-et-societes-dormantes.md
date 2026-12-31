@@ -76,6 +76,14 @@ Aucun indice n’est suffisant ; **plusieurs convergents** qualifient *probable*
 
 Cumul d’indices : opacité, absence de substance visible, activité non identifiable, flux disproportionnés, cluster d’entités liées. *Probable* société écran à finalité de transit. La finalité (blanchiment ? optimisation ? simple holding ?) reste à confirmer par l’analyse globale des flux et la coopération.
 
+## Vide, endormie ou simplement petite ?
+
+Trois situations se confondent facilement. La société **de projet** possède un seul immeuble ou un seul contrat ; elle a peu de salariés et une fonction bien définie. La société **dormante** n’a pas d’activité, parce que l’affaire a échoué ou n’a pas encore commencé. La société **écran** sert à placer un nom entre une opération et la personne qui en profite. Les deux premières ne sont pas des infractions. La troisième peut avoir des usages licites, et devient un problème lorsqu’elle cache un délit ou trompe un partenaire.
+
+La **substance** aide à les distinguer. Existe-t-il un bureau, des achats, des salariés, un site qui fonctionne, des clients capables de confirmer une prestation ? Pour vérifier, visitez les sources, pas forcément les lieux : bail, offres d’emploi, avis de clients, déclarations d’exportation, publications professionnelles. Une activité réelle laisse presque toujours des traces ennuyeuses.
+
+Le réveil d’une société endormie représente un signal particulier. Créée depuis huit ans, elle semble expérimentée. Elle a pourtant changé la semaine dernière de dirigeant, d’adresse et d’objet, avant de recevoir 400 000 euros. La date d’immatriculation rassure ; l’historique montre qu’une société ancienne vient de recevoir une vie nouvelle.
+
 ## Erreurs fréquentes
 
 - **Qualifier « société écran » trop facilement.** Beaucoup de PME légitimes ont peu de personnel, un site web minimaliste, une faible présence en ligne.

@@ -67,6 +67,14 @@ Lecture FININT :
 - Dans la pratique opérationnelle : la coopération via les autorités prend du temps. La réactivité passe par la **CRF** qui peut activer des canaux plus directs avec les compliance des fintechs concernées (FIU.NET en EU).
 - Renvoi crypto pour la suite : vers Sarah Marin / OSINT Crypto.
 
+## Où se trouve réellement l’argent ?
+
+Un client ouvre l’application d’une fintech française. Il reçoit un IBAN lituanien. L’argent est déposé dans une banque allemande, au nom de la fintech, sur un compte réservé aux clients. La carte est émise par une quatrième société. L’enquêteur qui adresse sa demande à la banque allemande apprend seulement que l’argent appartient à « la clientèle de la fintech ». Il a perdu deux semaines.
+
+La première question à poser est donc : « Qui connaît la personne ? » L’établissement qui a vérifié la pièce d’identité, enregistré l’adresse IP et le téléphone possède les informations utiles. Ce n’est pas forcément celui dont le nom apparaît dans l’IBAN. Cherchez ensuite le statut exact dans le registre du régulateur. Un simple agent ou distributeur agit sous la responsabilité d’un autre établissement, à qui il faudra s’adresser.
+
+Ces acteurs ne sont pas suspects par nature. Certains disposent même de données plus riches qu’une banque ancienne : modèle du téléphone, localisation, photographie de l’ouverture du compte, bénéficiaires ajoutés puis supprimés. Demandez ces informations rapidement, car leur durée de conservation varie.
+
 ## Erreurs fréquentes
 
 - **Considérer toutes les fintechs comme « suspectes ».** Elles sont des outils financiers majeurs et largement légitimes. Le profil de risque dépend de l’usage par l’utilisateur, pas de la marque.

@@ -47,7 +47,7 @@ Architecture actuelle (2025) :
 
 - Identification de la société (Company Number, denomination, forme, statut).
 - Officers (directors, secretaries) — actuels et historiques, avec dates et adresses.
-- **Persons with Significant Control (PSC)** — depuis 2016, le UK rend public le registre des personnes exerçant un contrôle significatif (équivalent UBO). Seuils : 25 % de capital ou de droits de vote, ou contrôle effectif. Accessible en ligne, gratuit, par société.
+- **Persons with Significant Control (PSC)** — depuis 2016, le UK rend public le registre des personnes exerçant un contrôle significatif (équivalent UBO). Seuils : 25 % de capital ou de droits de vote, ou contrôle effectif. Accessible en ligne, gratuit, par société. Longtemps, personne ne contrôlait ces déclarations. Depuis le 18 novembre 2025, les dirigeants et les PSC doivent faire vérifier leur identité, et la période de transition d’un an vient de se terminer.[^chidv] Une identité vérifiée ne prouve pas pour autant que la personne contrôle réellement la société.
 - Comptes annuels (filings) publiés pour la quasi-totalité des sociétés actives.
 - Confirmations annuelles (Annual Confirmation Statement).
 - Mortgages and charges (sûretés inscrites).
@@ -66,7 +66,7 @@ Les US n’ont pas de registre fédéral des sociétés. Chaque État a son prop
 
 **SEC EDGAR** : pour les **sociétés cotées** ou émettrices de titres aux US, la SEC (Securities and Exchange Commission) publie via [EDGAR](https://www.sec.gov/edgar) les déclarations détaillées (10-K, 10-Q, 8-K, S-1, proxy statements, etc.). Source d’or pour les grandes entreprises et leurs filiales.
 
-**Corporate Transparency Act (CTA)** : loi US de 2021 ayant obligé les LLC et corporations à déclarer leurs UBO à FinCEN. Trajectoire très instable en 2024-2025 (contestations judiciaires, décisions successives). **Depuis l’interim final rule FinCEN de mars 2025**, les sociétés domestiques américaines (« domestic reporting companies ») **ne sont plus tenues** de déclarer leurs bénéficiaires effectifs à FinCEN ; l’obligation subsiste principalement pour **certaines entités étrangères enregistrées pour faire des affaires aux États-Unis**. La situation reste sujette à évolution (textes, décisions, contentieux) — un analyste consulte la mise à jour la plus récente sur le site FinCEN avant toute conclusion.
+**Corporate Transparency Act (CTA)** : loi US de 2021 ayant obligé les LLC et corporations à déclarer leurs UBO à FinCEN. Après des mois de contestations judiciaires, l’exemption des sociétés américaines est devenue définitive en août 2026 (chapitre 70). **Depuis l’interim final rule FinCEN de mars 2025**, les sociétés domestiques américaines (« domestic reporting companies ») **ne sont plus tenues** de déclarer leurs bénéficiaires effectifs à FinCEN ; l’obligation subsiste principalement pour **certaines entités étrangères enregistrées pour faire des affaires aux États-Unis**. La situation reste sujette à évolution (textes, décisions, contentieux) — un analyste consulte la mise à jour la plus récente sur le site FinCEN avant toute conclusion.
 
 **FinCEN files** : le leak FinCEN 2020 (BuzzFeed/ICIJ) a révélé que les SAR américains contenaient des éléments sur la criminalité financière mondiale. Pas une source courante mais à connaître (Chapitre 18).
 
@@ -93,6 +93,14 @@ Cible : *« NEXUS TRADING SAS, suspectée d’être une société écran frança
 
 Conclusion : à ce stade, NEXUS est **possible-à-probable** une société de façade ou un véhicule à usage spécifique. Le statut de « société écran » exige des éléments complémentaires (chapitre 26).
 
+## Lire un registre comme une histoire
+
+Une fiche d’entreprise donne une photographie. Les actes déposés donnent le film. On y voit une société créée par une personne, transmise à une autre six mois plus tard, déplacée dans une troisième ville puis dotée d’un nouveau nom. Cette succession en dit davantage que la situation actuelle. Téléchargez donc les statuts d’origine, leurs modifications et les procès-verbaux, et placez les dates sur une ligne.
+
+Les détails matériels aident. Deux sociétés sans lien apparent peuvent avoir employé le même modèle de statuts, la même erreur d’orthographe, le même signataire pour la formalité ou deux numéros attribués le même matin. Aucun de ces points ne suffit. Ensemble, ils peuvent révéler qu’une seule personne a créé le groupe.
+
+Gardez enfin la preuve de votre consultation : adresse de la page, date, heure, fichier téléchargé et empreinte. Un registre est mis à jour, et la version que vous avez vue peut disparaître.
+
 ## Erreurs fréquentes
 
 - **Se fier uniquement à Pappers** sans aller voir les actes officiels (Pappers est utile mais peut être en retard sur certaines mises à jour).
@@ -118,3 +126,5 @@ Les registres sont **déclaratifs**. Les fraudeurs peuvent fausser les déclarat
 - Toujours archiver. Toujours croiser.
 
 -----
+
+[^chidv]: Gouvernement britannique, [Verifying your identity for Companies House](https://www.gov.uk/guidance/verifying-your-identity-for-companies-house).

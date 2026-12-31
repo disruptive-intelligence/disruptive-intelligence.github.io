@@ -68,6 +68,23 @@ Un flux typique dans un dossier de TBML : *« 4 virements, libellés “trade pa
 
 Lecture : (1) Émirats → UK → France, trajet avec étapes correspondantes en ligne avec les usages du commerce ; (2) HSBC est à la fois banque émettrice et correspondant — concentration sur un acteur donnant une bonne traçabilité par recoupement ; (3) montants tous sous le seuil de 100 000 € — pourrait être de la structuration intentionnelle ou un ordre de grandeur typique du secteur ; (4) libellés vagues, à creuser. Cette lecture rapide oriente la suite de l’analyse.
 
+## L’argent ne voyage pas, les écritures changent
+
+Lorsque vous envoyez cent euros à un ami client d’une autre banque, aucun billet ne se déplace. Votre banque diminue votre solde ; la sienne augmente le sien ; les deux établissements règlent leur dette entre eux, directement ou par la banque centrale. Entre deux pays dont les banques ne se connaissent pas, il faut un intermédiaire chez qui chacune possède un compte. C’est la **banque correspondante**.
+
+Cette mécanique a deux conséquences pour l’enquête. La première est favorable : même si les deux banques aux extrémités refusent de répondre, l’intermédiaire a vu passer l’opération et en garde une trace. Un paiement en dollars traverse presque toujours un établissement américain, ce qui explique la compétence que les États-Unis s’attribuent dans tant d’affaires. La seconde l’est moins : la correspondante connaît la banque qui lui envoie l’argent, mais très peu le client final. Elle dépend de la qualité des contrôles effectués à l’autre bout de la chaîne.
+
+```mermaid
+flowchart TB
+    A["Client A<br/>donneur d'ordre"] --> B["Banque de A<br/>connaît bien A"]
+    B --> C["Banque correspondante<br/>voit le paiement, connaît peu A et B"]
+    C --> D["Banque de B<br/>connaît bien B"]
+    D --> E["Client B<br/>bénéficiaire"]
+```
+
+
+L’affaire Danske Bank, étudiée au chapitre 63, a été racontée en grande partie grâce à ces intermédiaires. Certaines banques américaines avaient posé des questions puis fermé la relation, des années avant le scandale.
+
 ## Erreurs fréquentes
 
 - **Confondre un IBAN national « exotique » avec une fraude.** Beaucoup de fintechs européennes (Revolut, Wise) opèrent depuis la Lituanie ou l’Estonie pour des raisons réglementaires parfaitement légales. Un IBAN LT n’est pas suspect en soi.

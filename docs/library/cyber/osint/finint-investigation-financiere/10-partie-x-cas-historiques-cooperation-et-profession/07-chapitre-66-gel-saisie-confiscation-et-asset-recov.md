@@ -27,7 +27,7 @@ L’**asset recovery** est l’ensemble des procédures permettant de retirer au
 
 **Gel administratif** :
 
-- **Gel TRACFIN** (article L.561-25 CMF) : opposition à l’exécution d’une opération pour 5 jours ouvrés (10 jours avec décision motivée), renouvelable.
+- **Droit d’opposition de TRACFIN** (article L.561-24 du CMF) : le service peut s’opposer à l’exécution d’une opération pendant dix jours ouvrables. Le président du tribunal judiciaire de Paris peut prolonger ce délai ou ordonner le séquestre des fonds, après avis du parquet.[^opposition] En 2025, TRACFIN l’a utilisé pour la première fois sur des cryptoactifs.
 - **Gel des avoirs sanctions** : par décret ou arrêté ministériel (sanctions UE, ONU, OFAC en partie).
 
 **Saisie pénale** :
@@ -68,6 +68,14 @@ Sur les ~10,4 M€ identifiés :
 
 Estimation de recouvrement à 24 mois : ordre de grandeur de quelques millions d’euros (fourchette pédagogique, dépendant de la coopération suisse, émiratie et maltaise).
 
+## Geler, saisir, confisquer : trois verbes différents
+
+**Geler** ou s’opposer à une opération empêche provisoirement l’argent de bouger. **Saisir** place le bien sous le contrôle de la justice pendant la procédure. **Confisquer** retire définitivement la propriété, en principe après une décision sur le fond. Dans le langage courant, les trois se mélangent. Dans un rapport, une erreur modifie complètement la situation : la personne dont le bien est saisi en reste propriétaire et peut contester la mesure.
+
+L’écart entre les chiffres illustre ce chemin. En 2025, les juridictions françaises ont saisi 1,44 milliard d’euros d’avoirs. Les confiscations définitives ont atteint 212 millions d’euros, dont 145 millions versés au budget de l’État, et 27 millions ont servi à indemniser des victimes.[^agrasc] On ne peut pas calculer un taux de réussite en divisant simplement ces nombres, puisqu’une confiscation concerne souvent une saisie réalisée des années auparavant.
+
+Pensez aux victimes dès le premier jour. Un bien peut être vendu, son prix consigné et une partie leur revenir. Pour cela, le préjudice doit être documenté, les personnes identifiées et leurs demandes présentées dans les délais. Un beau dossier patrimonial qui oublie cette étape atteint seulement la moitié de son but.
+
 ## Erreurs fréquentes
 
 - **Sous-estimer l’urgence** : la dissipation est rapide, l’asset recovery est lent. La vitesse de gel initial est critique.
@@ -87,3 +95,6 @@ L’asset recovery n’est jamais total. Les criminels les plus expérimentés o
 - Recouvrement partiel est la norme.
 
 -----
+
+[^opposition]: TRACFIN, [fiche sur le droit d'opposition](https://test.tracfin.finances.gouv.fr/Documentation/FicheFocus-DroitDoppositionVF.pdf).
+[^agrasc]: Ministère de la Justice, [bilan 2025 de l'AGRASC](https://www.justice.gouv.fr/actualites/espace-presse/saisies-confiscations-biens-criminels-gerald-darmanin-dresse-bilan-2025-lagrasc), janvier 2026.

@@ -62,6 +62,12 @@ Cible : « NEXUS HOLDINGS », mentionnée dans une DS comme contrepartie d’un 
 - Historique : pas de changement de dénomination depuis création.
 - Entités liées : la société est associée majoritaire d’une SAS française et d’une LLC US — graphe à étendre.
 
+## Une société change de nom, rarement de numéro
+
+Le nom commercial se trouve sur la façade, la dénomination sociale sur le contrat, l’abréviation sur le relevé bancaire. Au milieu de ces variantes, le numéro d’enregistrement reste généralement stable. Faites-en votre clé principale, accompagnée du pays. Le numéro LEI, attribué à de nombreuses entités présentes sur les marchés financiers, permet aussi de relier plusieurs registres et indique parfois la société mère.
+
+Les fraudeurs exploitent la confusion entre deux noms presque identiques. Une société « Horizon Trading Ltd », créée la semaine dernière à Hong Kong, n’a pas nécessairement de lien avec « Horizon Trading GmbH », fondée il y a trente ans. Comparez le site, l’adresse, les coordonnées bancaires et le numéro inscrit sur la facture. Appelez ensuite l’entreprise connue avec un numéro trouvé par vous-même, jamais avec celui figurant sur le document à vérifier.
+
 ## Erreurs fréquentes
 
 - **Confondre des sociétés de même nom dans des juridictions différentes** — c’est l’erreur n°1 dans les enquêtes multi-juridictionnelles.

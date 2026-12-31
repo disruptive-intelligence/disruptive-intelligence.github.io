@@ -76,6 +76,14 @@ Cible : « Karim Haddad », mentionné dans une DS comme dirigeant suspect.
     - Karim Haddad C, né 1981, journaliste basé à Paris → exclu (profession différente).
 - Recoupement complémentaire : RBE des SAS françaises identifie un UBO Karim Haddad, né 1968 à Beyrouth, nationalité française. Convergence : nom + date + lieu + nationalité + profession + mandats → identification *quasi-certaine*.
 
+## L’erreur la plus grave du métier
+
+Se tromper sur un montant se corrige. Se tromper de personne peut entraîner la fermeture d’un compte, la perte d’un emploi ou une interpellation. Le risque augmente avec les noms fréquents, les traductions et les logiciels qui annoncent « correspondance à 92 % ». Ce pourcentage mesure souvent la ressemblance entre deux suites de lettres, et non la probabilité qu’il s’agisse du même individu.
+
+Raisonnez par élimination. Le prénom, le nom et le pays créent une liste de candidats. La date de naissance la réduit beaucoup. Un mandat commun, une adresse ancienne ou une signature la réduisent encore. Cherchez ensuite ce qui **contredit** l’identité supposée. Si l’homme recherché dirigeait une usine à Lyon le jour où son homonyme siégeait à Montréal, un seul élément suffit à écarter la piste.
+
+Gardez deux fiches séparées tant que le doute existe. Les fusionner trop tôt mélange leurs adresses, leurs sociétés et leurs contentieux. Les démêler ensuite demande souvent plus de temps que l’enquête elle-même.
+
 ## Erreurs fréquentes
 
 - **Conclure sur 2 attributs faibles** (nom + secteur) — risque homonyme élevé.

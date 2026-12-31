@@ -55,6 +55,12 @@ Calibration : lien personnel et professionnel fort entre K. Haddad et Mme Z, *qu
 
 Un analyste novice repère : K. Haddad et M. P étaient employés de la même entreprise en 2002 (LinkedIn). Tentation : « lien historique ». Calibration : *possible* mais lien faible — beaucoup de personnes ont travaillé pour les mêmes employeurs sans être en relation. Sans recoupement, ne pas mentionner comme un fait structurant.
 
+## Additionner des indices sans compter deux fois le même
+
+Quatre articles, deux publications et une fiche indiquent que deux hommes sont associés. En remontant, vous découvrez que tous reprennent le même communiqué. Il n’y a donc qu’un indice. L’accumulation n’a de valeur que si les sources sont réellement indépendantes. Une signature dans un registre, un virement et le témoignage d’un client proviennent de trois systèmes différents ; leur accord compte davantage.
+
+Tenez également compte de la fréquence. Partager une adresse avec quelqu’un paraît significatif. Si l’adresse est celle d’un centre qui héberge 6 000 sociétés, le lien devient presque nul. Partager une petite maison dans un village en dit beaucoup plus. Pour chaque indice, demandez combien d’inconnus présenteraient la même coïncidence. Cette simple question remplace avantageusement bien des scores compliqués.
+
 ## Erreurs fréquentes
 
 - **Surinterpréter un lien faible** : tirer une hypothèse forte d’une coïncidence.

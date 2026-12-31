@@ -51,6 +51,14 @@ Un réseau acquiert plusieurs PME du BTP en région française, via plusieurs SA
 
 Lecture FININT : *probable* infiltration de la criminalité organisée dans le BTP régional. Schémas combinés : faux salariat, sous-traitance fictive, fraude TVA. Coopération avec services spécialisés (JIRS, OCLCIFF en France).
 
+## Une entreprise offre plus que des recettes
+
+Un commerce légal fournit de l’argent, mais aussi une adresse, des emplois, des véhicules, des fausses attestations et une respectabilité. Une société de transport possède une raison de circuler la nuit. Une agence immobilière connaît les propriétaires. Une entreprise de travaux peut employer des proches et obtenir des marchés publics. Pour comprendre l’intérêt d’une acquisition, demandez donc quel **service** elle rend au groupe, au-delà de sa rentabilité.
+
+La prise de contrôle ne passe pas toujours par un achat. Un prêt en espèces à un commerçant en difficulté, l’obligation d’embaucher quelqu’un ou l’imposition d’un fournisseur suffisent. Le registre indique toujours le même propriétaire. Les signes apparaissent ailleurs : changement brutal de fournisseurs, départ d’anciens employés, dettes subitement remboursées, peur au moment de l’entretien.
+
+Cette dernière observation impose une grande prudence. Un gérant peut être complice et victime à la fois. Une question maladroite peut le mettre en danger. Un analyste privé ne va pas « vérifier discrètement » dans un établissement soupçonné. Il transmet ses éléments aux autorités et protège l’identité des personnes qui ont parlé.
+
 ## Erreurs fréquentes
 
 - **Stigmatiser un secteur entier.** La grande majorité des entreprises de chaque secteur sont parfaitement légales.

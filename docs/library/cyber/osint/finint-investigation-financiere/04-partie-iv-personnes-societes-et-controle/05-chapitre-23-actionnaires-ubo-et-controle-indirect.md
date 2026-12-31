@@ -70,6 +70,16 @@ Niveau de confiance :
 
 Lacunes : la formulation « famille Haddad » dans les bénéficiaires masque le pourcentage et la nature exacte du contrôle. Une coopération avec Mokas (CRF chypriote) serait nécessaire pour clarifier.
 
+## Remonter puis redescendre
+
+Remonter une chaîne consiste à demander à chaque étage : qui possède cette société ? On arrive finalement à une personne, à un État, à une entreprise cotée ou à un mur. Le travail n’est qu’à moitié terminé. Redescendez maintenant depuis la personne trouvée : que possède-t-elle d’autre ? Cette seconde recherche révèle les sociétés sœurs, qui partagent un propriétaire sans avoir de lien direct entre elles. Beaucoup de fausses factures circulent précisément entre ces sœurs.
+
+Datez chaque flèche. Un schéma qui réunit le capital de 2021, le dirigeant de 2024 et l’adresse de 2026 représente une organisation qui n’a jamais existé. Pour un dossier important, dessinez une version à la date des faits, puis une autre à la date actuelle. L’écart entre les deux raconte souvent qui est parti juste avant les difficultés.
+
+## Le contrôle sans action
+
+Un prêteur peut diriger une société dont il ne possède aucune part. S’il finance tout, s’il peut exiger le remboursement demain et s’il approuve chaque dépense, son influence est réelle. Un fournisseur unique, le propriétaire d’une licence ou le titulaire du compte publicitaire possèdent parfois le même pouvoir. Cherchez donc les contrats et les dettes, en plus du capital.
+
 ## Erreurs fréquentes
 
 - **S’arrêter au premier niveau.** Identifier un associé personne morale sans remonter = travail incomplet.

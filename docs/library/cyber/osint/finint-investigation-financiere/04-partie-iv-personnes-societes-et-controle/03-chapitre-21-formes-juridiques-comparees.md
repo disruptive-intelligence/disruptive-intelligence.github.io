@@ -106,6 +106,14 @@ Cette annotation simple oriente immédiatement la stratégie d’investigation :
 
 Une lecture : le réseau combine des **entités visibles** (UK et France, pour l’opérationnel et l’apparence légitime), des **véhicules opaques** (LLC US, IBC BVI, trust CY), et des **holdings intermédiaires** (SOPARFI Luxembourg) qui structurent le contrôle. Schéma classique d’**ingénierie offshore** sans préjuger de sa légalité.
 
+## Ce que la forme révèle sur l’intention
+
+On ne choisit pas une forme juridique au hasard. Une SAS laisse une grande liberté dans les statuts : deux associés à parts égales peuvent avoir des pouvoirs très différents. Une société civile immobilière sert à détenir et transmettre un immeuble. Une société cotée doit publier énormément d’informations. Une LLC américaine se crée rapidement et en révèle très peu. Demandez-vous donc quelle propriété intéressait le créateur : la souplesse, la responsabilité limitée, la fiscalité ou la discrétion ?
+
+Comparez ensuite l’outil au besoin. Un artisan local détenu par une fondation étrangère, elle-même contrôlée par une société d’un troisième pays, possède une structure plus lourde que son activité. Ce décalage peut venir d’un héritage, d’une ancienne vente ou d’un conseil fiscal trop zélé. Il mérite une question. Il ne constitue pas une réponse.
+
+Méfiez-vous enfin des équivalences rapides. Une « Limited » britannique, une « GmbH » allemande et une SARL française se ressemblent, sans obéir aux mêmes obligations de capital, de publication ou de signature. Le tableau comparatif sert à orienter la recherche ; seul le droit local tranche.
+
 ## Erreurs fréquentes
 
 - **Considérer toutes les formes comme équivalentes.** Une LLC Delaware ≠ une SAS française ≠ un trust BVI. Les régimes et les transparences diffèrent radicalement.

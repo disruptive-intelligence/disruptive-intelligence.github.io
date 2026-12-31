@@ -93,4 +93,12 @@ C’est la **réalité opérationnelle** d’une enquête FININT complexe : ni t
 - **Articulation FININT / OSINT Crypto** : chacun fait son métier, le rapport FININT renvoie.
 - **Pas de happy ending** : le FININT produit du renseignement actionnable, pas la conclusion judiciaire.
 
+## Ce que Nassim a appris en chemin
+
+L’hypothèse de départ était celle d’un réseau de blanchiment centré sur un homme. Huit semaines plus tard, le dossier ressemble davantage à plusieurs histoires superposées : une activité commerciale en partie réelle, des sociétés très opaques, une probable évasion fiscale, des marchandises surévaluées et quelques opérations qui pourraient appartenir à d’autres fraudeurs. Présenter tout cela comme un unique « système Haddad » aurait été plus simple et moins exact.
+
+Trois décisions ont fait progresser l’enquête. Nassim a retiré du graphe deux homonymes auxquels il tenait beaucoup. Il a séparé les vingt-deux millions d’euros entrés des montants comptés plusieurs fois dans le réseau. Il a enfin demandé une expertise du prix des machines, au lieu de s’appuyer sur trois annonces trouvées en ligne. Aucun de ces gestes n’est spectaculaire. Tous ont rendu la note plus difficile à contester.
+
+La réponse à QR1 reste la plus fragile, car l’origine de certains fonds dépend de pays qui n’ont pas répondu. Nassim l’écrit dès la première page. Il recommande de bloquer rapidement les biens accessibles et de poursuivre séparément les questions fiscales, douanières et de corruption. Le dossier quitte son bureau sans être terminé. Il est devenu utilisable, ce qui était le mandat.
+
 -----

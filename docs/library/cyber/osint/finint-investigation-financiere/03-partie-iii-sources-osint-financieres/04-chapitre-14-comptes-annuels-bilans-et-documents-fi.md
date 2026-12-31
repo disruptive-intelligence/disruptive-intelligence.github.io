@@ -80,6 +80,14 @@ NEXUS TRADING SAS (France), 1er exercice clos. Comptes publiés (non confidentie
 
 Lecture FININT : profil compatible avec une activité de **pure intermédiation commerciale** (pas de stock, pas de salariés autres que le dirigeant) sur un volume élevé pour un 1er exercice. Marge faible mais cohérente avec une intermédiation. Attention : un tel profil est aussi compatible avec une **société de transit** dans un schéma TBML (passage de fonds avec apparence commerciale). Ne tranche pas — élément de soupçon **possible**, à recouper avec la cohérence des contreparties et des marchandises.
 
+## Commencer par ce que l’entreprise dit d’elle-même
+
+Avant les chiffres, lisez l’annexe et le rapport de gestion lorsqu’ils sont publiés. L’entreprise y explique ses méthodes, ses litiges, ses engagements et ses relations avec d’autres sociétés du groupe. Beaucoup de lecteurs sautent ces pages, alors que les informations gênantes y sont souvent écrites en toutes lettres, au milieu d’un paragraphe ennuyeux.
+
+Comparez ensuite trois exercices. Une seule année ne montre rien. Un chiffre d’affaires qui double sans embauche, sans stock ni investissement demande une explication. Elle peut être excellente : l’entreprise revend un logiciel ou sous-traite. Vérifiez alors que la sous-traitance apparaît bien dans les charges.
+
+L’absence de comptes se note elle aussi correctement. En France, certaines petites sociétés peuvent demander légalement la confidentialité de leurs comptes. « Comptes confidentiels » et « comptes non déposés » ne veulent pas dire la même chose, et la seconde mention seule indique un manquement éventuel.
+
 ## Erreurs fréquentes
 
 - **Lire les chiffres sans les comparer.** Un CA de 12 M€ ne dit rien sans le secteur, la taille, l’historique.

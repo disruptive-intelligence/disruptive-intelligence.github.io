@@ -99,7 +99,7 @@ T+18h (mercredi 9h)   : ALPHA découvre la fraude.
 
 - Identification précise des attaquants : *indéterminable* au niveau de l’enquête privée. Reste à l’enquête judiciaire et aux coopérations internationales (Europol EC3, INTERPOL).
 - Récupération crypto : la portion convertie en USDT est *peu probable* à récupérer (cashout déjà effectué dans des juridictions à faible coopération).
-- La portion encore en comptes ES/PT (si non vidés) : *possible* à geler par requête judiciaire urgente, avec saisine du parquet européen via le PNF si applicable.
+- La portion encore en comptes ES/PT (si non vidés) : *possible* à geler par requête judiciaire urgente, au moyen d’un certificat de gel européen (règlement 2018/1805), émis par le magistrat saisi. Le parquet européen n’est pas compétent : l’escroquerie vise une entreprise privée, pas le budget de l’Union.
 
 ## Livrable
 
@@ -108,7 +108,7 @@ Rapport au client (ALPHA, via le cabinet d’avocats) :
 - Reconstitution de la séquence.
 - Cartographie des comptes et des juridictions.
 - Pour la procédure : éléments à transmettre au parquet (déjà saisi par la plainte).
-- Pour la récupération : actions immédiates (saisine du parquet européen pour gel des comptes ES et PT non vidés ; coopération via FIU.NET pour les comptes LT).
+- Pour la récupération : actions immédiates (certificat de gel européen pour les comptes ES et PT non vidés, avec l’aide d’Eurojust si plusieurs pays agissent ; coopération entre CRF via FIU.NET pour les comptes LT).
 - Pour les leçons : audit des procédures internes (process de validation des changements d’IBAN, double signature, vérification téléphonique).
 
 ## Bilan honnête
@@ -116,6 +116,14 @@ Rapport au client (ALPHA, via le cabinet d’avocats) :
 La fraude est constatée. La portion fiat (encore en comptes ES/PT) peut être partiellement gelée si action très rapide (24-48h après dépôt de plainte) — en pratique, les délais administratifs et judiciaires ramènent souvent ces espoirs à 10-25 % de récupération réelle. La portion crypto (~75 % du montant) est *quasi-certainement* perdue. L’identification des attaquants est *indéterminable* au niveau du cabinet ; elle dépend des coopérations internationales et des renseignements policiers (cluster connu = identification *possible* avec temps et coopération).
 
 Le travail FININT et OSINT Crypto a un double rôle : (1) tenter de sauver la partie fiat encore mobilisable, (2) alimenter la procédure judiciaire et les coopérations pour démantèlement à terme du réseau.
+
+## Reconstituer ce que chacun pouvait savoir
+
+À 14 h 31, le directeur financier voit une demande cohérente, au bon moment, avec le nom d’un vrai fournisseur. À 14 h 32, il autorise le paiement. À 14 h 41, l’argent a déjà quitté le premier compte. Le lendemain, tout paraît évident. L’enquête doit résister à cette illusion et regarder l’écran tel qu’il était la veille : un caractère de différence dans l’adresse, une relation ancienne et une journée chargée.
+
+La question intéressante devient : comment l’attaquant connaissait-il la facture ? Trois hypothèses se présentent. La boîte d’ALPHA est compromise, celle du fournisseur l’est, ou le document a circulé ailleurs. Leur examen a une conséquence immédiate, puisque l’attaquant peut encore lire les échanges. On compare les règles de transfert, les connexions et la date à laquelle la facture exacte a été envoyée. On prévient le fournisseur par téléphone, car lui aussi peut avoir d’autres clients trompés.
+
+La nouvelle vérification du nom du bénéficiaire aurait probablement signalé que le compte appartenait à IBERICA et non à TAIDA. Elle n’aurait arrêté le paiement que si l’entreprise avait décidé à l’avance qu’une différence impose un blocage et un rappel téléphonique. Le dispositif technique produit l’alerte ; l’organisation décide de ce qu’elle vaut.
 
 ## Leçons FININT
 

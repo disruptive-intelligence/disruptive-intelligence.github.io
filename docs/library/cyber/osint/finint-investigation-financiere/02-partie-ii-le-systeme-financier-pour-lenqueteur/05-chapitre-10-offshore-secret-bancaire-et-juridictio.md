@@ -26,7 +26,7 @@ Comprendre ce qu’est l’**offshore**, comment fonctionne le **secret bancaire
 **Listes GAFI.**
 
 - **Liste noire** (« High-Risk Jurisdictions subject to a Call for Action »). Juridictions présentant des défaillances stratégiques en matière de LCB-FT. La liste évolue ; un analyste consulte le site officiel du GAFI au moment de l’analyse.
-- **Liste grise** (« Jurisdictions under Increased Monitoring »). Juridictions sous surveillance renforcée mais coopérantes. La liste évolue plusieurs fois par an. Pour une donnée actuelle, consulter le site officiel du GAFI (fatf-gafi.org).
+- **Liste grise** (« Jurisdictions under Increased Monitoring »). Juridictions sous surveillance renforcée mais coopérantes. La liste évolue trois fois par an. En octobre 2026, la Bulgarie, la Côte d’Ivoire, Monaco et la République démocratique du Congo en sont sortis ; le Liban y figure depuis octobre 2024.[^gafi] Pour une donnée actuelle, consulter le site officiel du GAFI (fatf-gafi.org).
 
 **Listes UE.** L’UE publie sa propre liste de juridictions tierces non coopératives à des fins fiscales. Liste mise à jour régulièrement, à consulter sur EUR-Lex et le site du Conseil.
 
@@ -60,7 +60,7 @@ Outils gratuits : site GAFI, base UE, CRS country status (OCDE), Tax Justice Net
 
 **Chypre.** Membre UE et Egmont. Adhérente CRS. Coopération via Mokas (CRF chypriote). Densité de sociétés détenues par des non-résidents (notamment liées à des intérêts russes pré-2022, libanais, turcs). Réformes post-2018 sous pression EU. Point d’attention pour les schémas d’opacification européens.
 
-**Émirats arabes unis (EAU).** Place financière en croissance, hub commercial régional. Membre Egmont. Adhérente CRS. Sur liste grise GAFI 2022 (sortie en 2024 — vérifier la liste actuelle au moment de l’analyse). Coopération possible mais variable selon les émirats (Dubai vs Abu Dhabi vs autres). Free zones (Jebel Ali, DMCC, ADGM, DIFC) avec régimes spécifiques.
+**Émirats arabes unis (EAU).** Place financière en croissance, hub commercial régional. Membre Egmont. Adhérente CRS. Inscrits sur la liste grise du GAFI en 2022, ils en sont sortis en février 2024. Coopération possible mais variable selon les émirats (Dubai vs Abu Dhabi vs autres). Free zones (Jebel Ali, DMCC, ADGM, DIFC) avec régimes spécifiques.
 
 **British Virgin Islands (BVI).** Juridiction britannique d’outre-mer. Adhérente CRS. Densité historique d’IBC. Registre des bénéficiaires effectifs introduit progressivement (BOSS — Beneficial Ownership Secure Search), accessible aux autorités sous conditions.
 
@@ -73,6 +73,18 @@ Outils gratuits : site GAFI, base UE, CRS country status (OCDE), Tax Justice Net
 **Singapour, Hong Kong.** Centres financiers asiatiques. Adhérents CRS. Coopération possible mais avec des inflexions politiques notables (notamment HK depuis 2020).
 
 **Delaware (US).** Sans être offshore au sens géographique, Delaware (et certains autres États US comme le Wyoming, le Nevada) propose des structures (LLC) à transparence très limitée — registre PSC limité, pas d’EAR/CRS sortant équivalent (FATCA asymétrique). C’est un point d’attention sous-estimé.
+
+## Sortir des clichés
+
+Le mot « offshore » évoque une plage et une valise. La réalité est plus banale : un cabinet, un formulaire, une adresse partagée par des milliers de sociétés. Des fonds d’investissement, des armateurs ou des familles vivant dans plusieurs pays emploient ces structures pour des motifs réguliers. La présence d’une société aux Îles Vierges ne prouve donc rien.
+
+L’inverse est tout aussi important : l’opacité ne se trouve pas seulement au soleil. Pendant longtemps, des sociétés en commandite écossaises ont servi d’écran dans de grandes affaires, et plusieurs États américains permettent de créer une société sans révéler publiquement son propriétaire. Depuis l’exemption définitive décidée en août 2026, cette situation est appelée à durer. Une carte du monde coloriée en rouge et en vert vous ferait passer à côté.
+
+## Trois questions plus utiles que la réputation du pays
+
+Remplacez l’étiquette par un examen. **Qui sait ?** Il existe peut-être un registre réservé aux autorités, un agent local ou une banque. **Qui répond ?** Un pays peut posséder l’information et mettre un an à la transmettre. **Pourquoi ici ?** Si l’entreprise a des clients, un bureau ou un navire dans ce pays, le choix s’explique. Si elle n’y possède qu’une boîte aux lettres, il faut chercher l’avantage obtenu.
+
+Les listes du GAFI complètent cette analyse sans la remplacer. Elles évaluent le dispositif national de lutte contre le blanchiment, pas l’honnêteté d’une entreprise. Pensez à noter le statut du pays **à la date des faits**. Un paiement de 2023 vers les Émirats concernait un pays inscrit sur la liste grise, ce qui n’est plus le cas aujourd’hui.
 
 ## Erreurs fréquentes
 
@@ -99,3 +111,5 @@ Les listes GAFI et UE évoluent. La liste précise à un instant donné doit êt
 - Delaware / Nevada / Wyoming sont des points d’attention transatlantiques sous-estimés.
 
 -----
+
+[^gafi]: GAFI, [juridictions soumises à une surveillance renforcée, octobre 2026](https://www.fatf-gafi.org/fr/publications/Juridictions-haut-risques-et-sous-surveillance/increased-monitoring-october-2026.html).

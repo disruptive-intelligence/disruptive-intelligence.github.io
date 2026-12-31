@@ -128,6 +128,14 @@ SOURCES (extrait)
 ```
 
 
+## Écrire une fiche que l’on pourrait montrer à la personne
+
+Ce test améliore immédiatement la rédaction. Si la personne lisait la fiche, pourrait-elle contester un fait précis ? « Dirige quatre sociétés, selon le registre consulté le 8 mars » se vérifie. « Homme d’affaires douteux » se plaide. Écrire de cette façon n’adoucit pas l’analyse ; elle la rend plus solide.
+
+La fiche ne doit contenir que ce qui sert le mandat. Une nationalité, une fonction publique ou un lien familial peuvent être pertinents. La religion supposée, une maladie ou une photographie d’enfant ne le sont presque jamais. Fixez également une date de réexamen. Une fiche oubliée continue d’influencer des décisions alors que l’adresse, le mandat et même l’accusation ont changé.
+
+Terminez par deux courtes listes : **ce qui soutient l’hypothèse** et **ce qui la fragilise**. La seconde est souvent vide dans les mauvaises fiches. Son absence ne prouve pas que l’hypothèse est solide, mais que personne n’a cherché à la contredire.
+
 ## Erreurs fréquentes
 
 - **Fiche incomplète sans mention des lacunes.** Un livrable lisse passe pour exhaustif et trompe le lecteur.

@@ -75,6 +75,14 @@ Estimation : le patrimoine total (France + étranger) est *probable* à **25-40 
 
 Hypothèse : patrimoine global cohérent avec une activité réussie ; sa **construction multi-juridictionnelle opaque** est un signal de *probable* contournement fiscal et possiblement d’autres schémas, à confirmer.
 
+## L’écart inexpliqué
+
+La méthode patrimoniale repose sur une addition que chacun peut comprendre. Au début de la période, la personne possédait une certaine richesse. Elle a perçu des revenus, contracté des emprunts et peut-être reçu un héritage. Elle a dépensé de l’argent pour vivre. À la fin, sa richesse devrait se situer dans une fourchette. Si le patrimoine observé la dépasse largement, il reste une ressource à expliquer.
+
+Un exemple rend le calcul concret. Départ : 100 000 euros. Revenus nets en cinq ans : 250 000. Emprunt : 200 000. Dépenses estimées : 180 000. On attend environ 370 000 euros d’actifs, avant déduction de la dette. On en découvre 900 000. L’écart de 530 000 euros ne porte pas de nom : gains réguliers non repérés, cadeau, vente ancienne ou fonds illicites. Le tableau permet de demander des explications précises.
+
+Les dépenses de vie sont la ligne la plus fragile. Une estimation trop basse fait disparaître l’écart ; trop haute, elle le fabrique. Donnez donc deux scénarios et montrez leur effet. La démonstration est plus forte quand l’écart demeure même dans le scénario le plus favorable à la personne.
+
 ## Erreurs fréquentes
 
 - **Sous-estimer le patrimoine étranger.** Beaucoup de patrimoines de personnes d’affaires internationales sont majoritairement à l’étranger.

@@ -68,6 +68,14 @@ Une SARL de BTP en région française, dans un dossier de soupçon de corruption
 
 Conclusion : signal de **conflit d’intérêts probable** à approfondir. Pas de qualification de corruption à ce stade — exige des éléments d’intentionnalité et de contrepartie.
 
+## Suivre un marché après sa signature
+
+L’avis d’attribution annonce un vainqueur et un montant. L’histoire continue ensuite. Un marché de 800 000 euros peut recevoir quatre avenants et atteindre 1,3 million. Une société inconnue peut l’obtenir, puis tout confier à un sous-traitant dont le nom était absent de la procédure. Recherchez donc les avis modificatifs, les délibérations et les rapports de contrôle, et pas seulement l’annonce initiale.
+
+Regardez aussi les perdants. Si les trois mêmes entreprises répondent toujours et gagnent chacune à leur tour, si leurs offres comportent les mêmes fautes ou si l’une devient régulièrement sous-traitante du vainqueur, l’hypothèse d’une entente mérite d’être transmise à une autorité compétente. Restez prudent : dans une petite région, trois entreprises suffisent parfois à composer tout le secteur.
+
+Les données ouvertes contiennent des erreurs de saisie. Un montant de 12 millions peut correspondre à 120 000 euros mal enregistrés. Vérifiez la pièce originale avant toute conclusion spectaculaire.
+
 ## Erreurs fréquentes
 
 - **Lire un marché public comme une preuve.** Beaucoup de marchés sont gagnés légitimement par des entreprises locales — la concentration n’est pas la preuve.

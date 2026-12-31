@@ -33,11 +33,19 @@ Le détournement a combiné plusieurs typologies :
 
 ## Conséquences
 
-- **Najib Razak** condamné en 2022 à 12 ans de prison.
+- **Najib Razak** a commencé à purger en 2022 une peine de 12 ans, réduite à 6 ans en 2024. Le 26 décembre 2025, le procès principal lui a valu 15 ans supplémentaires et une amende de 11,4 milliards de ringgits. Il a fait appel.[^najib]
 - **Goldman Sachs** : amende de 2,9 milliards USD aux US et autres juridictions ; un ancien directeur poursuivi.
-- **Récupération d’actifs** : plusieurs centaines de millions USD recouvrés (œuvres d’art, immobilier, fonds).
+- **Récupération d’actifs** : des œuvres d’art, des immeubles, un yacht et des fonds ont été saisis dans plusieurs pays, puis en partie restitués à la Malaisie.
 - **Réformes en Malaisie** et pression sur banques internationales pour renforcement compliance.
 - **Jho Low** : fuite, soupçonné d’être en Chine, mandat international.
+
+## Suivre l’argent jusqu’au cinéma
+
+L’affaire frappe par la visibilité de ses dépenses. De l’argent destiné au développement d’un pays a financé des tableaux, des propriétés, des bijoux et un film sur la fraude financière. Cette dernière ironie a fait le tour du monde. Pour l’enquêteur, elle rappelle que l’étape finale est souvent la moins discrète : un vendeur, un notaire, un producteur ou un transporteur connaît le bien et peut fournir un document.
+
+La taille des opérations n’a pas empêché leur passage. Elle a au contraire apporté des avocats, des auditeurs et une grande banque, dont la présence rassurait les autres participants. Chacun pouvait croire que quelqu’un d’autre avait posé les questions difficiles. Méfiez-vous de cette confiance circulaire. Une signature prestigieuse prouve qu’une institution est entrée dans le dossier, pas qu’elle l’a compris.
+
+Le calendrier judiciaire montre enfin la durée du travail. Le fonds est créé en 2009, les premières actions américaines de grande ampleur datent de 2016, et un nouveau verdict important tombe fin décembre 2025. Une équipe qui conserve mal ses pièces la première année en paiera le prix quinze ans plus tard.
 
 ## Leçons FININT
 
@@ -48,3 +56,5 @@ Le détournement a combiné plusieurs typologies :
 - **La sanction des banques** (FINMA, MAS, autorités US) montre que les institutions sont responsables de leur compliance, pas seulement les clients.
 
 -----
+
+[^najib]: CTV News, [condamnation du 26 décembre 2025](https://www.ctvnews.ca/world/article/former-malaysian-leader-najib-razak-sentenced-to-15-years-and-hefty-fine-in-1mdb-corruption-trial/) ; The Star, [suite de l'appel, décembre 2026](https://thestar.com.my/news/nation/2026/12/02/najib-gets-90-day-extension-to-file-petition-of-appeal-in-1mdb-case).

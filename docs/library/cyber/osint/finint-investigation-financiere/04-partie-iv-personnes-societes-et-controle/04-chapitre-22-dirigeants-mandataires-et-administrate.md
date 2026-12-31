@@ -86,6 +86,12 @@ Profilage de Mme Z :
 
 → Profil compatible avec un **collaborateur de confiance** plutôt qu’un prête-nom anonyme. La qualification UBO reste à confirmer (un collaborateur peut être lui-même un prête-nom).
 
+## Un nom sur un document ou une personne qui décide ?
+
+Le dirigeant officiel signe, répond devant la loi et apparaît dans le registre. Il peut aussi ne presque rien décider. Pour le savoir, observez l’activité plutôt que le titre. Qui négocie avec la banque ? Qui possède les accès au compte ? À qui les salariés écrivent-ils en cas de problème ? Qui voyage pour rencontrer les clients ? Une seule réponse ne suffit pas, mais leur répétition dessine le véritable centre de décision.
+
+Le nombre de mandats demande du contexte. Un professionnel de la domiciliation peut être administrateur de deux cents sociétés tout à fait légalement dans certains pays. Un retraité sans expérience, nommé la même semaine à la tête de quatre entreprises de travaux, présente un autre profil. Il peut être complice, rémunéré quelques centaines d’euros ou victime d’une usurpation d’identité. Dans ce dernier cas, votre fiche accuserait la personne qu’il faudrait protéger.
+
 ## Erreurs fréquentes
 
 - **Conclure « prête-nom » sans recoupement.** Un mandataire avec plusieurs mandats peut être un gestionnaire légitime (cabinet d’expertise comptable, par exemple).

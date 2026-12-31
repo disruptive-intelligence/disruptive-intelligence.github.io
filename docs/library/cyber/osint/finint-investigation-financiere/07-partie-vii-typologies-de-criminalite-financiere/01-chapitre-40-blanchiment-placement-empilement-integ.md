@@ -57,6 +57,16 @@ Un trafiquant accumule 1 M€ en espèces. **Placement** : dépôts par 10-50 mu
 
 L’analyste qui intervient à un point quelconque doit reconstituer en amont et en aval pour identifier infraction prédécesseur et bénéficiaire final.
 
+## Utiliser les trois phases sans s’y enfermer
+
+Le modèle aide à poser trois questions : où l’argent est-il entré, comment sa trace s’est-elle affaiblie et sous quelle apparence réapparaît-il ? Il fonctionne très bien pour un trafic payé en espèces. Il convient moins à une corruption versée directement sur un compte étranger, où il n’y a presque pas de placement, ou à une fraude dont l’argent est déjà bancaire. Certains dossiers mélangent les phases, reviennent en arrière ou s’arrêtent au milieu parce que la personne dépense simplement ses gains.
+
+La phase d’intégration mérite plus d’attention qu’elle n’en reçoit. Le criminel finit souvent par vouloir quelque chose de très ordinaire : une maison, un restaurant, une voiture, une école pour ses enfants. Il doit alors signer, assurer, réparer et payer des impôts locaux. Chacune de ces actions recrée un lien entre la personne et l’argent. Une enquête bloquée au milieu d’une cascade de virements peut donc repartir de la fin.
+
+## La preuve en droit français
+
+En France, le blanchiment suppose en principe une infraction d’origine. Le procureur n’a pas toujours à la décrire dans le détail. L’article 324-1-1 du Code pénal prévoit une présomption lorsque les conditions matérielles, juridiques ou financières d’une opération n’ont pas d’autre justification que de dissimuler l’origine ou le bénéficiaire des fonds. La personne peut apporter une explication. Pour l’analyste, la conséquence est pratique : décrivez avec soin ce que l’opération a **d’économiquement inutile**, son coût, ses détours et les explications demandées. Ces éléments intéressent directement le magistrat.
+
 ## Erreurs fréquentes
 
 - **Considérer toute opération inhabituelle comme blanchiment.** Beaucoup ont des explications légitimes.

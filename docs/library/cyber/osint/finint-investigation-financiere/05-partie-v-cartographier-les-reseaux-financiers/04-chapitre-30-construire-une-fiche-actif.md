@@ -103,6 +103,12 @@ SOURCES
 ```
 
 
+## Deux valeurs pour un même bien
+
+Un appartement est estimé à un million d’euros. Il reste 700 000 euros d’emprunt à rembourser, et l’épouse du suspect en possède la moitié. La valeur visible est d’un million ; la valeur que l’on pourra peut-être récupérer est très inférieure. La fiche actif doit donc comporter le prix estimé, les dettes, les autres propriétaires et les frais de conservation. Un yacht saisi doit être assuré, gardé et entretenu. Il peut perdre de la valeur chaque mois.
+
+La date d’achat est tout aussi importante. Un bien acheté dix ans avant les faits ne peut pas avoir été payé avec l’argent de la fraude, sauf travaux ou remboursement anticipé. Le droit permet parfois de saisir un bien de valeur équivalente, même s’il a une origine régulière. Cette décision relève du juge. L’analyste lui donne la chronologie et ne présente pas toute fortune comme le produit de l’infraction.
+
 ## Erreurs fréquentes
 
 - **Confondre détenteur juridique et UBO.** Une SCI détient ; l’UBO contrôle la SCI.

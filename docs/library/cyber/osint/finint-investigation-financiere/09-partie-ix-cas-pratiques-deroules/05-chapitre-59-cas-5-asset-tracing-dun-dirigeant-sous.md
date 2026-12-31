@@ -115,6 +115,14 @@ L’asset tracing a permis d’identifier ~10,4 M€ d’actifs (vs 15 M€ de p
 
 Récupération espérée : une **fraction significative** du patrimoine identifié si action rapide et coopération satisfaisante, sur le préjudice global, le recouvrement est **structurellement partiel**, sur 18 à 36 mois ou plus. Les ordres de grandeur donnés dans le cours sont **pédagogiques** ; la réalité varie fortement selon les juridictions, la qualité du dossier judiciaire, la coopération et les stratégies de protection adverses.
 
+## Une course entre deux calendriers
+
+Le dirigeant peut vendre un véhicule en une journée. Une demande adressée à un autre pays peut prendre plusieurs mois. L’équipe classe donc les biens selon trois critères : leur valeur, leur facilité de disparition et la rapidité de l’action possible. Un solde bancaire français passe avant une villa étrangère estimée dix fois plus cher, parce que l’on peut réellement le bloquer aujourd’hui.
+
+Les photographies permettent de découvrir le yacht, pas d’en établir la propriété. On cherche le nom, le numéro d’identification, le pavillon, l’assurance, le contrat de location et la société qui paie le port. Même méthode pour l’appartement à l’étranger : une présence régulière oriente vers un lieu ; un registre, un bail ou une facture d’électricité permettent d’avancer.
+
+Le proche qui détient un bien ne devient pas automatiquement complice. Il a peut-être payé avec son argent, reçu une donation ancienne ou ignoré l’origine des fonds. La fiche présente les éléments de financement et de contrôle, puis laisse le magistrat examiner les droits de cette personne. Une saisie trop rapide sur un tiers de bonne foi peut être annulée et fragiliser le reste du dossier.
+
 ## Leçons FININT
 
 - L’**asset tracing** combine OSINT (signaux visibles), sources fermées (FICOBA, EAR/CRS), et coopération internationale.

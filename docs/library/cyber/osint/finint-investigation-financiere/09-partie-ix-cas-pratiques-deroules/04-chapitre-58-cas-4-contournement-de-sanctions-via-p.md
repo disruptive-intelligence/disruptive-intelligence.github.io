@@ -102,6 +102,14 @@ Note FININT interne CRF + signalement :
 
 Le contournement de sanctions est une typologie particulièrement sensible. La qualification définitive est souvent **politique** autant que judiciaire. Le rôle de la CRF est de produire un dossier solide et de saisir les autorités spécialisées. Les sanctions secondaires OFAC (impact sur les opérateurs européens) ajoutent une dimension géopolitique. Le dossier peut conduire à des suites variées : enquête judiciaire en France, sanctions sur les acteurs (gel), pression diplomatique sur la Turquie pour coopération.
 
+## La destination réelle, question centrale
+
+Le dossier réunit une petite société, des produits sensibles et un client récent. La carte d’arrivée indique la Turquie. L’enquête doit établir ce qui se passe **après**. Le client possède-t-il une usine capable d’utiliser ces contrôleurs ? Combien en consomme une activité comparable ? Qui assure l’installation et la maintenance ? Le fournisseur européen dispose souvent des numéros de série et des demandes d’assistance, qui permettent de découvrir l’emplacement final.
+
+Une déclaration d’utilisateur final est utile et ne suffit pas. Elle peut être sincère, inexacte ou fabriquée. On compare le signataire, l’adresse, l’activité et les volumes. Une réponse vague ou l’abandon soudain de la commande apportent aussi une information. La banque ou l’exportateur suspend alors l’opération et consulte les spécialistes, au lieu de chercher seul une preuve parfaite pendant que la marchandise avance.
+
+Gardez l’hypothèse innocente dans la note : une nouvelle entreprise peut servir une industrie en croissance. Indiquez ce qui la confirmerait. Cette méthode protège le client honnête et rend la conclusion plus convaincante si les documents demandés n’arrivent jamais.
+
 ## Leçons FININT
 
 - **Pays tiers** (Turquie, Émirats, Géorgie, Arménie, Asie centrale) sont des canaux d’attention prioritaire depuis 2022.

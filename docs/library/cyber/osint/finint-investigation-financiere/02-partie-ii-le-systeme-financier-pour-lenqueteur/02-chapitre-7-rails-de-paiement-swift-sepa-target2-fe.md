@@ -23,7 +23,7 @@ Un « rail de paiement » est l’**infrastructure technique** qui permet à un 
 - **MT202** — transfert interbancaire (financial institution transfer). Mouvement de fonds entre banques correspondantes pour le compte de leurs clients ou pour leurs propres besoins de trésorerie.
 - **MT940** — relevé de compte SWIFT (customer statement message). Utilisé pour la reconstitution de flux quand le compte est tenu par une banque tierce.
 
-Depuis 2022-2024, SWIFT migre progressivement vers le format **ISO 20022** (richesse des données plus grande, structuration améliorée). C’est une bonne nouvelle pour l’analyse FININT (champs plus complets, structurés), à condition que les contreparties soient également migrées.
+Depuis le 22 novembre 2025, la période de cohabitation est terminée pour les ordres de paiement internationaux : le message **pacs.008** remplace le MT103, et le **pacs.009** remplace le MT202.[^iso] Les anciens formats restent dans les archives, et donc dans la plupart des enquêtes, qui portent sur des années passées. SWIFT est ainsi passé au format **ISO 20022** (richesse des données plus grande, structuration améliorée). C’est une bonne nouvelle pour l’analyse FININT (champs plus complets, structurés), à condition que les contreparties soient également migrées.
 
 **SEPA** (Single Euro Payments Area). Espace de paiement européen unifié pour les virements en euros. Couvre 36 pays (UE + EEE + UK + Suisse + Andorre + Monaco + Saint-Marin + Vatican). Les rails :
 
@@ -74,6 +74,16 @@ Un dossier BEC : *« mardi 14h32, virement de 215 000 € depuis le compte d’u
 
 Lecture FININT : SCT Inst utilisé exclusivement (irréversibilité — fenêtre de gel quasi-nulle si la banque PME n’a pas réagi dans la minute), pattern de layering rapide multi-PSP, sortie crypto en moins de 4 heures. Le suivi du dossier exige : (a) immédiat contact avec la banque PME française et la banque espagnole pour gel, (b) saisine CRF française pour droit d’opposition, (c) ouverture d’un volet OSINT Crypto avec Sarah Marin pour le suivi blockchain.
 
+## Choisir un rail, c’est choisir une vitesse et une trace
+
+Un virement ordinaire peut attendre le lendemain. Un virement instantané arrive en dix secondes, un dimanche à 3 heures du matin. Pour le commerçant, c’est un progrès. Pour l’enquêteur, la fenêtre pendant laquelle on peut encore bloquer l’argent se referme presque aussitôt. Dans une fraude, le fractionnement commence souvent avant que la victime ait reposé son téléphone.
+
+Le rail utilisé donne aussi une indication sur l’organisation. Celui qui choisit l’instantané en cascade cherche la vitesse. Celui qui préfère de longs virements internationaux, étalés sur des mois et accompagnés de factures, cherche plutôt une apparence de normalité. Il ne faut pas en faire une règle, mais la question mérite d’être posée : pourquoi *ce* moyen de paiement, alors qu’un autre était plus simple ou moins cher ?
+
+## Lire deux générations de messages
+
+Une enquête commencée aujourd’hui porte généralement sur plusieurs années. Vous rencontrerez donc des MT103 anciens et des pacs.008 récents pour le même client. Les seconds distinguent mieux le donneur d’ordre, la personne pour le compte de laquelle il agit et le bénéficiaire final. Ils contiennent aussi des adresses plus précises, les formats entièrement libres étant progressivement supprimés depuis novembre 2026. Quand vous rapprochez les deux périodes dans un même tableau, gardez une colonne « format d’origine ». Un champ vide avant novembre 2025 ne signifie pas que l’information était cachée : il n’existait peut-être pas.
+
 ## Erreurs fréquentes
 
 - **Croire que SWIFT « contrôle » les paiements.** SWIFT est un réseau de messages ; il ne valide pas les paiements (les banques le font). Les sanctions SWIFT (déconnexion d’une banque) sont une exception à valeur politique forte (cas Iran, Russie partielle 2022).
@@ -98,3 +108,5 @@ L’analyse du rail ne dit rien sur la **légalité** du flux. Un SCT Inst de 20
 - ISO 20022 améliorera la richesse des données disponibles à l’analyse.
 
 -----
+
+[^iso]: Standard Chartered, [ISO 20022, étape de novembre 2026](https://www.sc.com/en/uploads/sites/66/content/docs/ISO-20022-Milestone-for-November-2026.pdf).

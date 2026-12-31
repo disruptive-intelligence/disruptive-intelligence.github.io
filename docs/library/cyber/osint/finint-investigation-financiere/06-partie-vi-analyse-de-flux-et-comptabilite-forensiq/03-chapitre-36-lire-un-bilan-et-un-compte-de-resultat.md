@@ -108,6 +108,14 @@ Bilan :
 
 Lecture FININT : profil typique d’une **société d’intermédiation à très faible substance**. Charges de « conseil » à la holding chypriote représentent 70 % des services extérieurs — *probable* canal d’évasion de bénéfices vers la juridiction chypriote (à juridiction CRS, mais le levier de taxation peut être différent). Marge brute de 4 % cohérente avec intermédiation pure, ne tranche pas en soi. Le faible niveau d’immobilisations (12 K€) et l’absence de salariés signalent une coquille sans substance économique réelle propre.
 
+## Les trois documents doivent se répondre
+
+Le bilan montre ce que l’entreprise possède et doit un jour donné. Le compte de résultat raconte ce qu’elle a gagné et dépensé pendant l’année. Le tableau des flux de trésorerie, lorsqu’il existe, explique pourquoi le compte bancaire a augmenté ou diminué. Une fraude réussit rarement à modifier les trois avec une parfaite cohérence.
+
+Supposons qu’une entreprise invente un million d’euros de ventes. Le bénéfice augmente. Comme aucun client ne paie, les créances augmentent aussi. L’année suivante, il faut inventer davantage de ventes et expliquer ces anciennes factures impayées. Le mensonge produit une bosse qui se déplace dans le bilan. Suivez donc le **délai de paiement des clients** : s’il passe de 45 à 160 jours pendant que les ventes progressent miraculeusement, demandez la liste des principaux débiteurs et la preuve des encaissements.
+
+Wirecard montre l’étape extrême, puisqu’il manquait 1,9 milliard d’euros de trésorerie. Une confirmation obtenue directement auprès de la banque aurait posé la question plus tôt. Un document transmis par l’entreprise contrôlée, même muni d’un joli cachet, ne remplace pas cette confirmation.
+
 ## Erreurs fréquentes
 
 - **Lire les chiffres absolus** sans comparaison sectorielle ou ratiométrique.

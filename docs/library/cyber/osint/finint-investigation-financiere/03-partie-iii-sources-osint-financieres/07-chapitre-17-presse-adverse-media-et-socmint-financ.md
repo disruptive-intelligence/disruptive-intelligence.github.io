@@ -82,6 +82,18 @@ Trois usages majeurs dans une enquête FININT :
 - Recherche image : photo de profil utilisée également sur un site de cabinet de domiciliation (corrélation forte).
 - Conclusion : profil compatible avec un **professionnel multi-mandats** au service d’un cabinet de domiciliation. Pas une preuve, mais un facteur ajouté à l’hypothèse de prête-nom (chapitre 25).
 
+## Remonter à la première information
+
+Dix articles qui citent la même dépêche ne représentent pas dix sources. Remontez jusqu’au premier texte, au document judiciaire ou au communiqué. Vous découvrirez parfois qu’une phrase prudente (« selon une plainte, la société aurait… ») est devenue en trois reprises : « la société a… ». Dans la note, citez l’origine et non la reprise la plus frappante.
+
+Évaluez également celui qui publie. Un concurrent, un ancien associé ou une campagne d’influence peuvent placer un contenu négatif juste avant une négociation. Une information intéressée peut être vraie. Elle exige seulement une vérification indépendante.
+
+## Les réseaux sociaux montrent ce que l’on choisit de montrer
+
+Une photographie devant une voiture de luxe ne prouve pas sa possession. Le véhicule peut être loué pour une heure, appartenir à un ami ou avoir été généré par un logiciel. Notez ce qui est visible, puis cherchez la confirmation : immatriculation dans un cadre autorisé, lieu, date, autre image du même jour. Le cours OSINT détaille ces vérifications.
+
+Tenez-vous à ce qui sert la question. Les enfants, l’état de santé, les opinions et les relations amicales sans rapport avec le dossier n’ont rien à y faire. Une information publique ne devient pas utilisable simplement parce qu’elle est accessible.
+
 ## Erreurs fréquentes
 
 - **Considérer la presse comme preuve.** La presse est une source d’information ; certains articles peuvent être imprécis, partiels ou orientés.

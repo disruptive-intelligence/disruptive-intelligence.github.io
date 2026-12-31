@@ -80,6 +80,16 @@ Détecter les anomalies oriente :
 
 Signal principal : **les charges de conseil**. *Probable* mécanisme d’évasion de bénéfices vers la holding chypriote, à investiguer (substance des prestations, contrats sous-jacents).
 
+## Une anomalie est une question, pas une réponse
+
+Un logiciel sort cinquante factures aux montants ronds. Avant de crier à la fraude, demandez comment l’entreprise fixe ses prix : un abonnement à 1 000 euros est normal. Le bon travail commence après la détection. On sélectionne quelques cas, on consulte la commande, la livraison, le paiement et l’explication. Si dix cas sur dix sont réguliers, on modifie la règle au lieu d’accuser les quarante autres.
+
+La loi de Benford illustre bien ce danger. Dans de nombreuses séries de nombres naturels, le chiffre 1 apparaît en tête plus souvent que le 9. Certains outils signalent les séries qui s’en écartent. Mais des tarifs réglementés, des plafonds de remboursement ou de petites séries s’en éloignent sans fraude. Ce test permet de choisir où regarder ; il ne démontre rien.
+
+## Regarder la personne qui saisit
+
+Les écritures passées un dimanche soir, juste avant la clôture, annulées le lendemain ou toujours créées par le même compte forment un ensemble intéressant. Elles parlent moins du montant que du comportement. Vérifiez toutefois les congés, les automatisations et le calendrier de clôture. Dans une petite entreprise, une seule personne enregistre naturellement presque tout.
+
 ## Erreurs fréquentes
 
 - **Considérer une anomalie comme une preuve.** L’anomalie est un signal d’investigation, pas une preuve.

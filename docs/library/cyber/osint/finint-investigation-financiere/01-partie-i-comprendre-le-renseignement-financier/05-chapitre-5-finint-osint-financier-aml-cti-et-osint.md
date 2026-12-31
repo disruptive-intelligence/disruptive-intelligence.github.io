@@ -56,6 +56,12 @@ Trois principes :
 
 C’est le FININT qui **intègre** toutes les contributions et produit le livrable final unifié. Sans intégration, on a une collection de rapports déconnectés.
 
+## Le même dossier, vu par cinq personnes
+
+Imaginons une entreprise victime d’un faux changement de coordonnées bancaires. Le spécialiste de la **menace** examine le message : domaine imité, serveur utilisé, ressemblance avec d’autres campagnes. L’équipe de **conformité** de la banque observe un compte récent qui reçoit puis renvoie aussitôt une grosse somme. L’enquêteur en **sources ouvertes** identifie la société titulaire du compte et découvre qu’elle a été créée quatre mois plus tôt. L’analyste **blockchain** suit la partie convertie en cryptoactifs. Le **FININT** place ces éléments sur une même chronologie et montre que le compte a déjà servi dans deux autres affaires.
+
+Aucun n’aurait vu l’ensemble. La principale difficulté n’est pas technique : elle vient des mots. « Attribution » désigne un groupe d’attaquants pour l’un et le titulaire d’une adresse pour l’autre. « Compte » peut vouloir dire compte bancaire, compte de plateforme ou compte de messagerie. Dix minutes consacrées à un vocabulaire commun au début de l’enquête en économisent beaucoup à la fin.
+
 ## Erreurs fréquentes
 
 - **Demander à une discipline ce qu’elle ne fait pas** — par exemple demander à un analyste OSINT Crypto une analyse des comptes annuels d’une SAS française.

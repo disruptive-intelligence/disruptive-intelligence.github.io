@@ -58,6 +58,16 @@ Réponse opérationnelle : il **ne s’agit pas** de conclure que la SAS blanchi
 
 Tout l’art réside dans le passage de l’intuition (« ça sent mauvais ») à un livrable structuré et défendable.
 
+## Ce que l’argent dit et ce qu’il tait
+
+Un témoin peut mentir, oublier ou se taire. Un virement, lui, a eu lieu un jour précis, entre deux comptes, pour un montant exact. Cette solidité explique l’attrait du renseignement financier. Elle crée aussi une illusion : le virement prouve que l’argent a bougé, pas pourquoi. Deux mille euros envoyés chaque mois à la même personne peuvent être un loyer, une pension, un remboursement ou un chantage. La donnée est certaine, son interprétation ne l’est jamais.
+
+Tout le métier consiste à réduire cet écart. On rapproche le virement d’un contrat, d’une livraison, d’un voyage, d’une nomination ou d’un changement de dirigeant. Chaque rapprochement élimine quelques explications. À la fin, il en reste une ou deux, que l’on présente avec leur degré de confiance.
+
+## L’ordre de grandeur
+
+Le volume donne une idée du travail. TRACFIN a reçu 278 484 déclarations de soupçon en 2025, soit 32 % de plus qu’un an auparavant et six fois plus qu’en 2015.[^tracfin25] Aucune équipe ne peut lire un tel flux ligne à ligne. La valeur se déplace donc vers le tri, le rapprochement automatique et la qualité des déclarations. Un signalement bien écrit, qui explique *pourquoi* une opération surprend, a beaucoup plus de chances d’être utilisé qu’un formulaire rempli pour se protéger.
+
 ## Erreurs fréquentes
 
 - **Confondre intuition et analyse** : un signal n’est pas une conclusion. Il déclenche une enquête, il ne la termine pas.
@@ -84,3 +94,5 @@ Le FININT ne **prouve pas** au sens judiciaire (chapitre 4). Il **oriente**. Il 
 - Les limites du FININT — non-preuve judiciaire, sources partielles, dépendance aux cadres légaux — sont à intégrer dès le cadrage.
 
 -----
+
+[^tracfin25]: Vie publique, [TRACFIN, rapport d'activité et d'impact 2025](https://www.vie-publique.fr/rapport/304658-tracfin-rapport-dactivite-et-dimpact-2025) ; ministère de l'Économie, [tome 1 du rapport](https://www.economie.gouv.fr/files/files/media-document/Tracfin_RA_Tome1_FR_web.pdf).

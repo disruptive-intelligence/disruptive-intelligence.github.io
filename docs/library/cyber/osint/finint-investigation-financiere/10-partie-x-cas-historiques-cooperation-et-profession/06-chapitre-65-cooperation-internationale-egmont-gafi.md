@@ -17,9 +17,9 @@ Maîtriser les **principaux canaux de coopération internationale** mobilisables
 
 Aucune enquête FININT multi-juridictionnelle n’aboutit sans coopération. Plusieurs niveaux et canaux coexistent :
 
-**Egmont Group** : réseau mondial des **Cellules de Renseignement Financier (CRF / FIU)**, créé en 1995, basé à Toronto. ~170 CRF membres. Coopération CRF-CRF par échange sécurisé via Egmont Secure Web (ESW). Demandes de renseignement, réponses, dissémination. Pas une autorité opérationnelle : un canal d’échange. Délais variables (jours à mois selon membres).
+**Egmont Group** : réseau mondial des **Cellules de Renseignement Financier (CRF / FIU)**, créé en 1995, dont le secrétariat est installé au Canada. Il compte 186 CRF membres depuis sa plénière de juillet 2026.[^egmont] Coopération CRF-CRF par échange sécurisé via Egmont Secure Web (ESW). Demandes de renseignement, réponses, dissémination. Pas une autorité opérationnelle : un canal d’échange. Délais variables (jours à mois selon membres).
 
-**FIU.NET** : réseau européen des CRF de l’UE et apparentés. Plus rapide et plus structuré qu’Egmont pour les coopérations UE. Adossé à Europol.
+**FIU.NET** : réseau européen des CRF de l’UE et apparentés. Plus rapide et plus structuré qu’Egmont pour les coopérations UE. Longtemps hébergé par Europol, il est géré par la Commission européenne depuis 2021, et sa gestion doit passer à l’AMLA au plus tard le 10 juillet 2027.[^fiunet]
 
 **GAFI / FATF** : organisme intergouvernemental (basé à Paris, OCDE), 40 recommandations sur LCB-FT, listes (noire, grise) des juridictions à risque, méthodologie d’évaluation. Pas un canal de coopération opérationnel, mais cadre normatif.
 
@@ -29,7 +29,7 @@ Aucune enquête FININT multi-juridictionnelle n’aboutit sans coopération. Plu
 
 **Eurojust** : agence européenne de coopération **judiciaire** (procureurs, magistrats). Particulièrement utile pour l’asset recovery et les saisies transfrontalières.
 
-**Parquet européen (EPPO)** : créé en 2021, compétent pour les infractions portant atteinte aux intérêts financiers de l’UE (fraude TVA, détournement de fonds européens, corruption transnationale). Procédure judiciaire harmonisée entre les 22 États membres participants.
+**Parquet européen (EPPO)** : créé en 2021, compétent pour les infractions portant atteinte aux intérêts financiers de l’UE (fraude TVA, détournement de fonds européens, corruption transnationale). Vingt-cinq États membres y participent, dont la Hongrie, qui vient de le rejoindre. Le Danemark et l’Irlande n’en font pas partie.[^eppo]
 
 **Réseau Camden Asset Recovery Inter-agency (CARIN)** : réseau informel pour l’asset recovery international.
 
@@ -66,6 +66,14 @@ Dans CLEARFLOW, Nassim mobilise :
 - Egmont avec Liban : pas de réponse exploitable.
 - Préparation d’une MLA franco-suisse pour gel et coopération bancaire (délai estimé 3-6 mois).
 
+## Poser une question à laquelle un autre pays peut répondre
+
+Une demande qui commence par « merci de transmettre toutes les informations utiles sur cette personne » a peu de chances d’être traitée rapidement. Le service étranger ignore ce que l’on cherche, la période et l’urgence. Il doit aussi pouvoir justifier son action dans son propre droit. Expliquez donc les faits en dix lignes, identifiez la personne sans ambiguïté, limitez la période et posez trois questions précises.
+
+« Le compte a-t-il été ouvert en ligne ? Qui en est le bénéficiaire effectif ? Où les 90 000 euros reçus le 14 mars ont-ils été envoyés dans les quarante-huit heures ? » Ces questions appellent des réponses utilisables. Indiquez également si la personne risque d’être avertie et quel usage vous souhaitez faire de la réponse. Une information donnée pour le renseignement exige souvent une nouvelle autorisation, ou une demande judiciaire, avant d’être versée à un procès.
+
+Remerciez et rendez compte du résultat. La phrase « votre réponse a permis de relier trois affaires » prend une minute à écrire. Elle explique au correspondant pourquoi son travail comptait et facilitera la prochaine demande. La coopération internationale repose sur des textes, mais aussi beaucoup sur des personnes qui se souviennent les unes des autres.
+
 ## Erreurs fréquentes
 
 - **Confondre les canaux** : Interpol n’est pas une autorité judiciaire ; Egmont n’est pas une police.
@@ -83,3 +91,7 @@ La qualité et la rapidité de coopération varient énormément. Certaines juri
 - Délais réalistes à intégrer dans la planification.
 
 -----
+
+[^egmont]: Groupe Egmont, [déclaration de la plénière de Bakou, juillet 2026](https://egmontgroup.org/news/2026-egmont-plenary-baku-azerbaijan-co-chairs-statement/).
+[^fiunet]: Commission européenne, [« Next-Generation » FIU.net](https://finance.ec.europa.eu/news/next-generation-fiunet-2025-02-04_en) ; [directive (UE) 2024/1640, article 73](https://www.springlex.eu/en/packages/aml/aml6-directive/article-73/).
+[^eppo]: Parquet européen, [États membres participants](https://www.eppo.europa.eu/en/about/members).

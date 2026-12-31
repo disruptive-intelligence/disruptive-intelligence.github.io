@@ -39,7 +39,7 @@ up:
 - **AFA** — Agence Française Anticorruption.
 - **HATVP** — Haute Autorité pour la Transparence de la Vie Publique.
 - **AGRASC** — Agence de gestion et recouvrement des avoirs saisis et confisqués.
-- **PNF, JUNALCO, JIRS** — Sources de jurisprudence et communiqués publics.
+- **PNF, PNACO, JIRS** — Sources de jurisprudence et communiqués publics.
 
 ## Autorités américaines
 

@@ -88,6 +88,14 @@ Cible : OMEGA HOLDINGS LTD, Chypre, identifiée dans une DS comme contrepartie d
 - Recherche complémentaire via leaks : présence d’OMEGA HOLDINGS dans Pandora Papers ? (chapitre 18).
 - Sayari (si disponible) : recoupement avec dossiers similaires.
 
+## Quand la langue devient un obstacle
+
+Un nom arabe, russe ou chinois possède plusieurs écritures latines. Yousef, Youssef, Yusuf et Joseph peuvent désigner la même personne ou quatre personnes différentes. Cherchez toujours l’écriture d’origine, qui se trouve souvent sur une carte professionnelle, un site officiel ou un document de société. Copiez-la, puis interrogez le registre local avec elle.
+
+La traduction automatique permet aujourd’hui de comprendre la plupart des fiches. Elle se trompe plus facilement sur les termes juridiques : « directeur », « gérant », « représentant autorisé » et « fondateur » n’ont pas la même portée selon le pays. Pour un point décisif, faites confirmer la traduction et conservez le mot original entre parenthèses.
+
+Quand un registre est payant ou fermé, ne vous arrêtez pas là. Un contrat public, une marque déposée, un permis d’exploitation, une décision de justice ou une annonce légale peuvent contenir la même information. Le détour prend du temps et donne parfois un résultat plus riche que la fiche recherchée.
+
 ## Erreurs fréquentes
 
 - **Se contenter d’OpenCorporates.** Utile pour la vue agrégée mais souvent en retard sur les modifications récentes.

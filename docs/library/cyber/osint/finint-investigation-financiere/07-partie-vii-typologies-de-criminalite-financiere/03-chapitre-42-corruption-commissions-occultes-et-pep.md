@@ -68,6 +68,16 @@ Un haut fonctionnaire signe régulièrement des marchés publics avec une PME. C
 
 Lecture FININT : pattern de rétrocommissions probable. Vérification : marchés publics gagnés (BOAMP, DECP), flux PME → société de conseil (réquisition), UBO de la société (registre, leaks), lien familial fonctionnaire-oncle (état civil, presse, SOCMINT). Si tous les éléments se confirment, schéma *quasi-certain*.
 
+## Repérer la contrepartie
+
+La corruption ressemble rarement à une valise sur un bureau. Elle peut prendre la forme d’un emploi pour un neveu, d’un appartement prêté, d’une école payée, d’un don à une association ou d’un contrat de conseil signé deux ans après la fin du mandat. L’argent et la décision sont parfois très éloignés. Construisez donc deux chronologies parallèles : celle des **décisions** (attribution, dérogation, autorisation, vote) et celle des **avantages** (voyages, contrats, prêts, achats). Rapprochez-les ensuite.
+
+Une proximité dans le temps ne démontre pas un accord. Il faut chercher le chemin : qui connaissait qui, qui a rédigé le contrat de conseil, quel travail a été livré, qui a validé son prix ? Un rapport de douze pages copié sur Internet et facturé 600 000 euros dit davantage qu’une photographie des deux hommes à un dîner.
+
+## Le statut de personne politiquement exposée
+
+La personne n’a rien fait pour mériter un soupçon ; elle occupe une fonction qui lui donne du pouvoir. Le contrôle doit donc rester proportionné. Un ancien conseiller municipal et un ministre chargé des mines ne présentent pas le même risque. Vérifiez les définitions applicables, la date de fin des fonctions et l’influence qui demeure. Une bonne note explique la fonction, le risque concret et les vérifications effectuées. Une mauvaise se contente de l’étiquette « PPE » en rouge.
+
 ## Erreurs fréquentes
 
 - **Considérer toute relation PEP / entreprise comme corruption.** Beaucoup sont parfaitement légales.

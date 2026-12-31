@@ -26,7 +26,7 @@ Toute cybercriminalité monétisée passe par un **cashout** : conversion des fo
 Le cashout final passe souvent par :
 
 - **Exchanges KYC dans juridictions à faible application** des règles.
-- **P2P** (LocalBitcoins historiquement, Paxful, ou alternatives modernes).
+- **P2P** : échanges entre particuliers, sur des plateformes ou par messagerie. LocalBitcoins, longtemps la plus connue, a fermé en 2023.
 - **Bureaux de change crypto** dans certaines villes.
 - **Stablecoins** comme valeur intermédiaire avant cashout fiat.
 
@@ -59,10 +59,20 @@ Pour les dossiers ransomware, vol crypto, BEC majeur, fraude DeFi :
 
 Une PME française est victime d’un ransomware. Rançon de 80 K€ demandée en USDT vers une adresse Tron. La PME paie (déconseillé, mais souvent fait).
 
-FININT : identification de l’incident, signalement ANSSI/PHAROS, plainte, coopération avec CRF.
+FININT : identification de l’incident, orientation par 17Cyber, plainte, notification aux autorités si des données sont concernées, coopération avec la CRF.
 OSINT Crypto : traçage de l’adresse de paiement, identification du cluster (TRM Labs / Chainalysis / outils Athéna), suivi jusqu’aux off-ramps, possiblement attribution à un groupe ransomware connu.
 
-Synthèse FININT : note de transmission au PNF JUNALCO et à Europol EC3, avec annexe technique d’OSINT Crypto, et recommandations (poursuite internationale, monitoring continu).
+Synthèse FININT : note de transmission à la section cybercriminalité du parquet de Paris et, par les services d’enquête, à Europol EC3, avec annexe technique d’OSINT Crypto, et recommandations (poursuite internationale, monitoring continu).
+
+## Le moment où deux mondes se rejoignent
+
+Un groupe de rançonneurs peut contrôler des milliers d’ordinateurs et ne pas savoir payer discrètement son loyer. À un moment, la valeur doit devenir utilisable : une plateforme échange les cryptoactifs, une carte est créditée, un intermédiaire remet des billets, un complice achète une voiture. Les techniciens suivent le programme et les serveurs. Le FININT s’intéresse à ce passage vers la vie ordinaire.
+
+Les deux chronologies doivent utiliser la même horloge. Une transaction inscrite à 23 h 40 UTC a lieu à 0 h 40 à Paris en hiver. Une date convertie sans précaution déplace l’événement au lendemain et détruit une corrélation. Conservez l’heure d’origine, le fuseau et la conversion dans trois colonnes séparées.
+
+## Une rançon payée n’est pas la fin du dossier
+
+L’adresse de paiement, le montant et l’heure permettent parfois de relier plusieurs victimes. Une plateforme peut geler une partie des fonds, même des mois plus tard. Il faut donc conserver la note, les échanges et les identifiants, y compris lorsque l’entreprise a repris son activité. En France, le remboursement d’une cyberattaque par l’assurance suppose également une plainte dans les 72 heures après que la victime en a eu connaissance. L’aspect financier et l’aspect judiciaire commencent donc le même jour.
 
 ## Erreurs fréquentes
 

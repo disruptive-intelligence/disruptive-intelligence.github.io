@@ -68,6 +68,18 @@ Une société turque récemment créée commence à recevoir des virements signi
 
 Lecture FININT : *probable* contournement de sanctions UE/US. Signalement et coopération sont prioritaires (CRF turque, sanctions UE et US, services nationaux dédiés).
 
+## Vérifier un acheteur, un produit et une route
+
+Une liste de sanctions répond à une question très étroite : ce nom est-il désigné ? Or une petite société créée hier n’y figurera pas. Examinez donc aussi le **produit**, son code douanier, ses caractéristiques et son utilisation habituelle. Une entreprise de restauration qui commande des composants de navigation constitue un signal, même si son nom ne provoque aucune alerte. Examinez enfin la **route**. Une livraison qui traverse trois pays alors qu’une ligne directe existe demande une explication.
+
+Les statistiques commerciales donnent une vue d’ensemble. Si les exportations européennes d’un composant vers un petit pays sont multipliées par vingt juste après une interdiction visant son voisin, le détour devient plausible. Le chiffre ne dit rien d’une entreprise en particulier. Il indique où approfondir : utilisateur final, stock, revente, contrat et preuve de livraison.
+
+## Posséder et contrôler, encore une fois
+
+Une entreprise peut être concernée parce qu’une personne sanctionnée la détient ou la contrôle, même si son propre nom est absent de la liste. Les règles américaines et européennes ne calculent pas toujours cette relation de la même manière. Un analyste ne conclut donc pas à partir d’un pourcentage trouvé dans un tableau étranger. Il précise le régime applicable et saisit le juriste compétent.
+
+Les mises à jour comptent autant que la première vérification. Un client autorisé le lundi peut être désigné le jeudi. Conservez l’heure du contrôle, la version de la liste et le résultat, puis recommencez aux moments décisifs : signature, expédition et paiement.
+
 ## Erreurs fréquentes
 
 - **Considérer toute opération avec un pays tiers comme contournement.** La grande majorité du commerce avec Émirats, Turquie, Géorgie est légitime.

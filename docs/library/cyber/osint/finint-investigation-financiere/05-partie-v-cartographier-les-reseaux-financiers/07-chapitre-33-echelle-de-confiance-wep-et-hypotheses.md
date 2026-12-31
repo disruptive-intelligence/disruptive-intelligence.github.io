@@ -67,6 +67,16 @@ Hypothèse : *« Karim Haddad est l’UBO réel de NEXUS TRADING SAS (France) »
 
 À chaque étape, l’évolution de la calibration est documentée. La note finale présente la calibration *finale*, mais les annexes peuvent retracer l’évolution pour transparence.
 
+## Des mots communs, sinon des malentendus
+
+« Probable » peut signifier 55 % pour l’auteur et 90 % pour le lecteur. Le tableau n’a donc d’intérêt que s’il accompagne la note. Certaines équipes ajoutent directement la fourchette : « probable (60 à 80 %) ». Le chiffre ne transforme pas le jugement en mesure. Il réduit le risque que deux personnes signent la même phrase en pensant à deux choses différentes.
+
+Séparez également la **probabilité** et la **confiance**. Vous pouvez estimer qu’une hypothèse a une chance sur deux d’être vraie en disposant d’excellentes informations : l’incertitude appartient alors à la situation. Vous pouvez donner la même estimation avec presque aucune donnée. Le nombre est identique, la solidité non. Écrivez donc : « Nous jugeons probable que…, avec une confiance faible, car nous ne disposons que d’une source. »
+
+## Revenir sur ses jugements
+
+Conservez une liste de vos conclusions et relisez-les lorsque l’affaire se termine. Parmi celles que vous aviez qualifiées de « très probables », la plupart devraient se révéler exactes. Si la moitié s’effondre, vous êtes trop sûr de vous. Si toutes vos hypothèses qualifiées de « possibles » se vérifient, vous êtes sans doute trop prudent. Ce retour coûte peu et améliore davantage l’analyste qu’une nouvelle échelle.
+
 ## Erreurs fréquentes
 
 - **Utiliser un vocabulaire affirmatif sans calibration** : « c’est l’UBO », « il blanchit » — sans support, c’est faux ou exposé à contestation.

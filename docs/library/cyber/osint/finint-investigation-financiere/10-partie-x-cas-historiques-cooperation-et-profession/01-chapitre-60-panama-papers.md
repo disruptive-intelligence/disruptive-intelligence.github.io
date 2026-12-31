@@ -48,6 +48,14 @@ L’enquête a duré **plus d’un an** avant publication. Les vérifications on
 - Réformes législatives sur la transparence des UBO (renforcement des directives AML UE notamment).
 - Mossack Fonseca fermé en 2018.
 
+## La vraie innovation : travailler ensemble
+
+Onze millions de documents ne valent rien si personne ne sait les lire. L’ICIJ a transformé cette masse en archive consultable, puis réuni des journalistes capables de reconnaître un nom local, une entreprise ou une affaire ancienne. Une signature sans intérêt pour un lecteur allemand pouvait être une découverte majeure pour un journaliste islandais. La coopération n’a donc pas seulement réparti le travail ; elle a apporté le contexte qui manquait aux documents.
+
+Elle exigeait aussi une grande discipline. Pendant un an, plusieurs centaines de personnes ont gardé le secret, partagé leurs découvertes et accepté de publier au même moment. Un service d’enquête peut s’en inspirer : une plateforme commune, des règles de vérification, un responsable de la coordination et un moment prévu pour confronter les résultats.
+
+La leçon éthique est tout aussi forte. Publier l’archive entière aurait exposé des personnes sans intérêt public. Les journalistes ont choisi, vérifié et demandé une réponse aux intéressés. Posséder une information ne crée pas le droit de tout diffuser.
+
 ## Leçons FININT
 
 - Les **leaks** sont devenus une source d’enquête majeure. Aujourd’hui, ICIJ Offshore Leaks reste consultable et utilisable (chapitre 18).

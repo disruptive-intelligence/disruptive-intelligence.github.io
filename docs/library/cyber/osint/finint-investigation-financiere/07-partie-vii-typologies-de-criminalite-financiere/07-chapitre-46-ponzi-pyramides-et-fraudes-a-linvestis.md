@@ -43,7 +43,23 @@ Les fraudes à l’investissement représentent des pertes massives pour les vic
 
 Une victime française rencontre sur application de rencontre un faux ami sentimental basé prétendument à Hong Kong. Après plusieurs mois, le contact recommande une « opportunité d’investissement » sur une plateforme crypto. La victime investit 50 K€ qui sont convertis en USDT, transitent par plusieurs adresses, et atteignent rapidement un exchange asiatique non-KYC. Tentative de retrait : refus pour « frais bloquants ».
 
-Lecture FININT : pig butchering quasi-certain. Volet on-chain renvoyé à OSINT Crypto (Athéna ou équivalent). Signalement à la PHAROS et au PNF JUNALCO (cybercriminalité). Le réseau organisé derrière ces opérations est souvent identifié à terme avec coopération internationale (notamment SE Asie).
+Lecture FININT : pig butchering quasi-certain. Volet on-chain renvoyé à OSINT Crypto (Athéna ou équivalent). Plainte de la victime sur THESEE, puis regroupement éventuel des dossiers par la section cybercriminalité du parquet de Paris. Le réseau organisé derrière ces opérations est souvent identifié à terme avec coopération internationale (notamment SE Asie).
+
+## Pourquoi les premiers investisseurs défendent l’escroc
+
+Dans une pyramide de Ponzi, certaines personnes gagnent réellement de l’argent au début. Elles reçoivent leurs intérêts, retirent parfois leur mise et recommandent l’offre à leurs proches. Leur sincérité rend le mensonge efficace. Lorsqu’une première critique apparaît, elles expliquent que « le système fonctionne, la preuve, j’ai été payé ». Le paiement ne prouve pourtant pas qu’un investissement existe ; il montre que quelqu’un d’autre vient d’entrer.
+
+L’analyse financière met cette mécanique en évidence. Additionnez les versements des nouveaux participants, les sommes versées aux anciens et les frais. Cherchez ensuite les achats de titres, les ventes ou les revenus annoncés. Si presque tout l’argent redistribué vient des participants, vous tenez le cœur du dossier.
+
+![Courbe des pertes déclarées au FBI, de 17,8 millions de dollars en 2001 à 20,9 milliards en 2025](../../../../assets/finint-investigation-financiere-ic3-pertes-par-an.webp)
+
+*Les pertes déclarées au FBI : 17,8 millions de dollars en 2001, 20,9 milliards en 2025. Attention, l’axe des années n’est pas régulier. Graphique : FBI, [rapport IC3 2025](https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf), page 4 (recadré).*
+
+## La seconde escroquerie
+
+Les victimes reçoivent souvent, quelques semaines plus tard, l’appel d’un « avocat », d’un « enquêteur » ou d’une prétendue autorité qui promet de récupérer leur argent contre une avance. Le premier groupe a simplement vendu ou réutilisé leurs coordonnées. Avertissez-les dès le premier entretien : aucune autorité ne demande un paiement pour rendre des fonds. Cette phrase, dite à temps, peut éviter une nouvelle perte.
+
+Parlez à la victime avec tact. Dans les escroqueries sentimentales, elle perd à la fois ses économies et une relation à laquelle elle croyait. La honte retarde le signalement. Des questions simples et sans reproche donnent davantage d’informations qu’une leçon de prudence.
 
 ## Erreurs fréquentes
 

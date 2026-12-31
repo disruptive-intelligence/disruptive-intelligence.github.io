@@ -2,7 +2,7 @@
 title: FININT — investigation financière
 source: Cyber/02 OSINT/Finance & cryptoactifs/FININT — investigation financière.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-31'
 ---
 
 *Suivre l’argent dans l’économie réelle — Registres, sociétés, bénéficiaires effectifs, flux bancaires, criminalité financière et asset recovery*
@@ -61,7 +61,7 @@ Plusieurs conventions sont utilisées tout au long du cours :
 
 ### Actualité
 
-Le cours est calibré pour la période **2025-2026** : paquet AML européen et création de l’AMLA, transposition LCB-FT, MiCA et Travel Rule (uniquement quand elles croisent les crypto-actifs), évolutions GAFI, pratiques TRACFIN, sanctions OFAC/UE/ONU, accès aux registres UBO post-arrêt CJUE 2022, fraudes BEC modernes, néobanques, fintechs, stablecoins comme rail de blanchiment. Lorsqu’une donnée est susceptible d’évoluer rapidement, le cours le signale et oriente vers la source primaire.
+Le cours est à jour de **décembre 2026** : paquet AML européen et création de l’AMLA, transposition LCB-FT, MiCA et Travel Rule (uniquement quand elles croisent les crypto-actifs), évolutions GAFI, pratiques TRACFIN, sanctions OFAC/UE/ONU, accès aux registres UBO post-arrêt CJUE 2022, fraudes BEC modernes, néobanques, fintechs, stablecoins comme rail de blanchiment. Lorsqu’une donnée est susceptible d’évoluer rapidement, le cours le signale et oriente vers la source primaire.
 
 -----
 
@@ -184,6 +184,10 @@ Pas besoin d’être comptable pour faire du FININT. Mais quelques notions sont 
 - **Capital social** : apport initial des associés au lancement de la société. Inscrit au passif. Peut être très faible (1 € pour une SAS) ou substantiel.
 
 > **Formulation simple** : le **compte de résultat** raconte ce que l’entreprise a gagné et dépensé pendant une période. Le **bilan** montre ce qu’elle possède et ce qu’elle doit à une date donnée. L’analyste FININT lit ces documents pour vérifier la **cohérence** entre l’activité déclarée et la réalité économique observable.
+
+**Un exemple en quatre lignes.** Une société achète pour 60 000 euros de marchandises et les revend 100 000 euros. Elle a gagné de l’argent, et son compte de résultat le montre. Le client n’a pourtant pas encore payé : le compte bancaire est vide. Trois mois plus tard, l’argent arrive, alors qu’aucune vente nouvelle n’a eu lieu. Le bénéfice et la trésorerie racontent donc deux histoires différentes, et les deux sont vraies.
+
+L’enquêteur tire de cet écart une première habitude. Un bénéfice élevé sans argent en banque peut signaler des ventes inventées. De l’argent en banque sans vente correspondante peut signaler des fonds dont l’origine reste à expliquer. Aucun des deux ne prouve une fraude. Un client en retard ou un apport d’associé suffisent souvent. Mais ils disent où poser la prochaine question.
 
 -----
 

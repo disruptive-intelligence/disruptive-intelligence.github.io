@@ -100,6 +100,14 @@ LACUNES
 ```
 
 
+## Découper sans perdre l’histoire
+
+Un flux regroupe des opérations qui partagent une logique. Choisir cette logique est un acte d’analyse. On peut réunir les virements par contrepartie, par facture, par période ou par destination. Essayez deux découpages et regardez lequel explique le plus simplement les faits. Conservez toujours la référence de chaque opération d’origine, afin qu’un lecteur puisse vérifier le total.
+
+Prenez garde aux doubles comptes. Cent mille euros qui passent par quatre sociétés produisent quatre cent mille euros de mouvements et correspondent toujours aux mêmes cent mille euros. Une note qui annonce « quatre cent mille euros blanchis » perd immédiatement sa crédibilité. Distinguez le **volume brut**, le **montant initial** et le **solde restant** à une date.
+
+Les devises posent un piège voisin. Convertissez à la date de l’opération, indiquez la source du taux et conservez le montant d’origine. Une différence de 3 % peut être une commission, une variation du change ou de l’argent sorti en route. Sans ces trois informations, vous ne pourrez pas choisir.
+
 ## Erreurs fréquentes
 
 - **Mélanger plusieurs séquences dans une seule fiche.** Une fiche = un flux ou une séquence cohérente.

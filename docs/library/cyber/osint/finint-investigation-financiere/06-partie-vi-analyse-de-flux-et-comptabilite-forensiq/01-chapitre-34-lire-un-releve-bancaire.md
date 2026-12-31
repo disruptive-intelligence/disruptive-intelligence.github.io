@@ -95,6 +95,14 @@ Cohérence : la SAS déclare une activité de négoce de matériel agricole. Auc
 
 Hypothèses : transit financier (probable), TBML (possible à probable), pure structure d’opacification (probable).
 
+## Faire parler un compte par comparaison
+
+Un montant n’est ni petit ni grand en lui-même. Cinquante mille euros représentent une matinée pour un grossiste et dix ans pour un club de quartier. Il faut donc comparer le compte à trois références : son propre passé, des entreprises semblables et ce que le client avait annoncé. La rupture avec le passé est souvent la plus parlante. Un compte tranquille pendant quatre ans puis agité pendant trois semaines a peut-être changé de main.
+
+Observez les rythmes. Une entreprise paie ses salaires à date fixe, ses fournisseurs par vagues et ses impôts selon un calendrier. Une activité fabriquée possède parfois une régularité étrange : factures toujours payées le même jour que la réception des fonds, montants ronds, solde ramené à presque rien chaque soir. Ces motifs apparaissent très bien sur un simple graphique, alors que mille lignes les dissimulent.
+
+Enfin, gardez les opérations refusées, annulées ou remboursées. Une tentative rejetée révèle une intention, un ancien bénéficiaire ou un compte déjà fermé. Les filtres utilisés pour « nettoyer » les données la suppriment trop souvent.
+
 ## Erreurs fréquentes
 
 - **Lire ligne à ligne sans agrégation préalable.** L’analyste se perd.

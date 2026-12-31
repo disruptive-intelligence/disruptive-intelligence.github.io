@@ -59,6 +59,16 @@ Une équipe FININT mature se reconnaît à :
 - Anticipation des évolutions (formation continue, veille).
 - Coopérations multiples et fluides.
 
+## Les six premiers mois d’une petite équipe
+
+Il est tentant de commencer par acheter une plateforme. Commencez plutôt par vingt dossiers terminés. Combien de temps ont-ils pris ? Quelle information manquait le plus souvent ? Quelles notes ont conduit à une action ? L’équipe apprend ainsi ce dont elle a réellement besoin. Elle rédige ensuite un modèle de note, une règle de nommage et une méthode de vérification des homonymes. Ces trois documents améliorent déjà fortement la qualité.
+
+Au bout de trois mois, choisissez deux spécialités utiles, par exemple les marchés publics et les fraudes au virement. Formez deux personnes pour chacune, afin qu’un départ ne fasse pas disparaître le savoir. Installez aussi une relecture croisée. Elle dure vingt minutes et transmet davantage de méthode que beaucoup de formations.
+
+Au sixième mois, l’achat d’un outil devient une décision éclairée. L’équipe peut dire : « Nous perdons huit heures par dossier à rapprocher des sociétés étrangères. » Elle teste alors un produit sur ce problème précis et mesure le temps gagné.
+
+Protégez enfin les personnes. Lire chaque jour des récits de fraude, d’exploitation ou de violence laisse des traces. Prévoyez une rotation, un endroit pour en parler et des périodes sans dossiers difficiles. Une équipe durable n’est pas celle qui résiste à tout, mais celle qui remarque assez tôt que l’un de ses membres n’en peut plus.
+
 ## Erreurs fréquentes
 
 - **Dépendance excessive aux outils** : un bon analyste fait beaucoup avec peu ; un outil ne fait pas l’analyse.
@@ -72,14 +82,14 @@ Nassim, après 7 ans dans la CRF fictive et avec une certification CAMS + format
 
 ## Conclusion du cours
 
-Le FININT, en 2025-2026, est une discipline en pleine évolution :
+Le FININT est une discipline en pleine évolution :
 
 - Cadres réglementaires se renforcent (AMLA, AML Package).
 - Typologies évoluent (sanctions massives post-2022, cybercrime financier).
 - Coopérations s’intensifient (EPPO, AMLA).
 - Outils progressent (IA pour le screening, graphes plus puissants).
 
-L’analyste FININT compétent en 2025-2026 :
+L’analyste FININT compétent :
 
 - Connaît la matière et les évolutions.
 - Maîtrise les outils et les méthodes.

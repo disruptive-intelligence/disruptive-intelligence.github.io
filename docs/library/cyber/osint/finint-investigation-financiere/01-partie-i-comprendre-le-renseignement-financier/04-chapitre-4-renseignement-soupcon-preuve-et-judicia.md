@@ -60,6 +60,16 @@ Reprenons un fragment du dossier Haddad pour illustrer la chaîne complète :
 
 À chaque étape, ce qui change : la **qualification** (de l’observation à la qualification typologique à la qualification pénale), le **régime** (fait observable, déclaration légale, livrable analytique, pièce judiciaire), et l’**autorité** qui en est responsable (banque → analyste → magistrat).
 
+## Pourquoi séparer si nettement les étapes
+
+La distinction peut sembler théorique jusqu’au jour où elle manque. Une banque écrit à un client : « Nous avons déclaré vos opérations. » Elle vient de violer l’interdiction de révéler l’existence d’une déclaration de soupçon, et la personne concernée peut faire disparaître les fonds. Un enquêteur joint par erreur la déclaration elle-même au dossier judiciaire : l’auteur du signalement se retrouve exposé. Un analyste utilise au tribunal une information obtenue auprès d’une cellule étrangère qui ne l’avait autorisée que pour le renseignement : la coopération suivante risque de ne jamais avoir lieu.
+
+Chaque étape protège donc quelqu’un : celui qui signale, celui qui coopère, celui qui est soupçonné à tort. Inscrivez en tête de chaque document sa nature, son origine et les usages permis. Cette ligne prend dix secondes à écrire et évite des mois de procédure.
+
+## Le soupçon n’est pas une accusation
+
+Dans la vie courante, soupçonner quelqu’un signifie presque l’accuser. En matière de blanchiment, le mot a un sens plus modeste : le professionnel a cherché une explication et n’en a pas trouvé de satisfaisante. Il n’a pas à prouver l’infraction, ni même à la nommer précisément. Il décrit ce qu’il a vu, ce qu’il a demandé et ce qui reste inexpliqué. Cette modestie explique que l’on puisse déclarer de bonne foi sans engager sa responsabilité, y compris si l’opération se révèle finalement normale.
+
 ## Erreurs fréquentes
 
 - **Confondre DS et preuve** : une DS est un signalement légal, pas une affirmation de culpabilité. Le déclarant n’a pas besoin d’être certain — il a besoin d’avoir un soupçon qualifié.

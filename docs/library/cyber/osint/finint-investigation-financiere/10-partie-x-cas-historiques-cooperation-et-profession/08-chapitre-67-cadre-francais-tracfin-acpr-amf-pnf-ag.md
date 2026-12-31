@@ -25,13 +25,13 @@ Connaître l’**architecture institutionnelle française** en matière de LCB-F
 
 **PNF** (Parquet National Financier) : parquet spécialisé, créé en 2013. Compétence nationale pour les délits financiers complexes : grande corruption, fraude fiscale grave et complexe, manquements aux obligations de transparence des marchés.
 
-**JUNALCO** (Juridiction Nationale de Lutte contre la Criminalité Organisée) : parquet et juge d’instruction pour la criminalité organisée et la cybercriminalité.
+**PNACO** (Parquet National Anti-Criminalité Organisée) : créé par la loi du 13 juin 2025, il est entré en fonction le 5 janvier 2026. Il a repris les affaires de criminalité organisée les plus complexes que suivait jusque-là la JUNALCO, une division du parquet de Paris. Le blanchiment figure parmi ses premiers motifs de saisine.[^pnaco] La grande cybercriminalité continue de relever de la section spécialisée du parquet de Paris.
 
 **JIRS** (Juridiction Interrégionale Spécialisée) : 8 JIRS en France, traitent la criminalité économique et financière complexe au niveau interrégional.
 
 **OCLCIFF** (Office Central de Lutte contre la Corruption et les Infractions Financières et Fiscales) : office de police judiciaire spécialisé, sous la direction de la PJ.
 
-**Service d’Enquêtes Judiciaires des Finances (SEJF)** : service du ministère de l’Économie, double tutelle (douanes + fiscalité), pour les infractions financières et fiscales graves.
+**ONAF** (Office National Anti-Fraude) : il a remplacé le SEJF le 1er mai 2024. Placé sous la double tutelle des douanes et des finances publiques, dirigé par un magistrat, il réunit plus de 300 enquêteurs et sert de chef de file pour la fraude fiscale complexe, la fraude douanière et les atteintes aux finances publiques.[^onaf]
 
 **AGRASC** : déjà détaillée (chapitre 66).
 
@@ -45,7 +45,7 @@ Connaître l’**architecture institutionnelle française** en matière de LCB-F
 
 - **Article 40 CPP** : tout agent public ayant connaissance d’un crime ou d’un délit doit informer le procureur. Vecteur d’entrée dans le judiciaire.
 - **DS TRACFIN** : du périmètre des assujettis vers la CRF.
-- **CSF** (Conseil de Stratégie Financière) : coordination interministérielle.
+- **COLB** (Conseil d’orientation de la lutte contre le blanchiment de capitaux et le financement du terrorisme) : coordination entre ministères, autorités de contrôle et services d’enquête.
 - **Réunions inter-services** : coordination opérationnelle.
 
 ## Méthode — interactions selon profil
@@ -53,8 +53,18 @@ Connaître l’**architecture institutionnelle française** en matière de LCB-F
 - **Cabinet conseil** : alerte client, accompagne déclaration de soupçon (via assujetti), conseille rupture commerciale.
 - **Banque assujettie** : DS TRACFIN, KYC, monitoring, droit d’opposition.
 - **CRF (TRACFIN)** : produit renseignement, transmet articles 40 CPP au parquet, dissémine internationalement.
-- **Magistrat** : ouvre enquête / instruction, mandate police judiciaire (OCLCIFF, SEJF, JIRS), saisit AGRASC, dialogue avec EPPO si applicable.
+- **Magistrat** : ouvre enquête / instruction, confie l’enquête à la police judiciaire (OCLCIFF, ONAF), saisit AGRASC, dialogue avec EPPO si applicable.
 - **Police judiciaire** : enquête, réquisitions, auditions, perquisitions.
+
+## Le parcours d’une information
+
+Une notaire remarque qu’un acheteur paie un appartement avec l’argent de trois sociétés inconnues. Elle demande des explications, qui ne la convainquent pas. Elle envoie une déclaration à **TRACFIN**. Le service rapproche son signalement de deux autres, consulte des fichiers auxquels il a accès et rédige une note. Selon les faits, celle-ci part vers l’administration fiscale ou vers un procureur : le **PNF** pour une grande affaire financière, le **PNACO** pour une organisation criminelle de très haut niveau, une **JIRS** ou un parquet local pour d’autres dossiers.
+
+Le magistrat confie ensuite l’enquête à un service, par exemple l’**ONAF** ou l’**OCLCIFF**. L’appartement peut être saisi et géré avec l’aide de l’**AGRASC**. De son côté, l’autorité de contrôle vérifie que les professionnels ont respecté leurs obligations. Pour une banque, il s’agit de l’**ACPR** ; chaque profession possède la sienne.
+
+La notaire n’apprendra peut-être jamais la suite. Cette discrétion frustre, mais elle protège l’enquête et la personne déclarée. TRACFIN peut faire un retour général sur la qualité d’une déclaration. Il ne peut pas raconter le dossier.
+
+Certaines saisines demandent un arbitrage : une même affaire mêle fraude fiscale, trafic et corruption. Les procureurs se coordonnent alors. L’analyste n’a pas à deviner le tribunal compétent avec certitude. Il doit décrire clairement les faits qui permettent à d’autres de choisir.
 
 ## Points clés à retenir
 
@@ -62,6 +72,9 @@ Connaître l’**architecture institutionnelle française** en matière de LCB-F
 - PNF = parquet financier spécialisé.
 - ACPR + AMF = supervision financière.
 - AGRASC = gestion des avoirs saisis.
-- OCLCIFF + SEJF = police judiciaire spécialisée.
+- OCLCIFF + ONAF = police judiciaire spécialisée ; PNACO = criminalité organisée du plus haut niveau.
 
 -----
+
+[^pnaco]: Gouvernement, [le parquet national anti-criminalité organisée entre en fonction](https://www.info.gouv.fr/actualite/lutte-contre-le-narcotrafic-le-parquet-national-anti-criminalite-organisee-entre-en-fonction) ; Actu-Juridique, [entretien avec la procureure](https://www.actu-juridique.fr/penal/parquet-national-anticriminalite-organisee-on-nest-pas-un-fbi-a-la-francaise-mais-un-parquet-qui-joue-collectif/).
+[^onaf]: Douane française, [Office national anti-fraude](https://www.douane.gouv.fr/office-national-anti-fraude-onaf).

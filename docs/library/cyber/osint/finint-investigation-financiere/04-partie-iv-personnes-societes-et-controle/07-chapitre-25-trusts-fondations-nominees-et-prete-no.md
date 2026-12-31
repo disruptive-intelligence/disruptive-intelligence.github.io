@@ -84,6 +84,16 @@ Aucun de ces signaux ne suffit. **Plusieurs convergents** justifient le qualific
 
 Lecture FININT : structure typique d’un trust patrimonial à finalité d’opacification du contrôle. Le settlor est identifié *quasi-certain* (leak Pandora). Le contrôle effectif est *probable* chez le settlor (letter of wishes), avec autonomie nominale du trustee. Les bénéficiaires (famille Haddad) restent à identifier précisément — recherche presse et OSINT sur l’entourage familial.
 
+## Comprendre un trust avec une clé et un coffre
+
+Une mère confie à un ami un coffre destiné à ses enfants. L’ami en devient responsable, sans pouvoir dépenser le contenu pour lui-même. La mère a donné les instructions. Les enfants profiteront du contenu selon les règles fixées. On reconnaît les trois rôles du trust : le **constituant**, le **trustee** et les **bénéficiaires**. Un quatrième, le **protecteur**, peut surveiller l’ami et le remplacer.
+
+La difficulté de l’enquêteur vient de cette séparation. Demander « qui est le propriétaire ? » n’a pas de réponse unique. Il faut demander qui a apporté les biens, qui prend les décisions, qui reçoit l’argent et qui peut changer les règles. Une lettre non contraignante du constituant suffit parfois à guider toutes les décisions du trustee. Son existence se découvre rarement dans une source ouverte.
+
+## Prête-nom : un mot à employer avec prudence
+
+Un administrateur professionnel, un proche de confiance, une personne payée pour signer et une victime d’usurpation peuvent se ressembler sur le papier. Ils n’ont pas la même responsabilité. Décrivez d’abord les faits : âge, expérience, mandats, revenus connus, absence de décision visible. Utilisez ensuite « prête-nom probable » si plusieurs éléments concordent, et précisez ce qui vous manque. Dans une note, un qualificatif trop rapide survit longtemps, même après sa correction.
+
 ## Erreurs fréquentes
 
 - **Considérer tout trust comme illégal.** Les trusts sont des outils juridiques largement utilisés et légitimes, notamment en droit anglo-saxon (planification successorale, protection des incapables, donations conditionnelles, etc.).

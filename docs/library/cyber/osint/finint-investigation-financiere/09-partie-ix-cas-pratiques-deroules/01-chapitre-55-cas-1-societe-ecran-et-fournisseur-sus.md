@@ -102,6 +102,14 @@ Rapport au client (CONSTRUCT) :
 
 L’enquête a permis de qualifier rapidement (2 semaines) un fournisseur à risque, sans coût ni outils professionnels lourds (gratuits : Pappers, Companies House, BODACC, LinkedIn, presse locale, recherches d’état civil partielles). La qualification reste à un niveau *probable* — la confirmation *quasi-certaine* exigerait des éléments accessibles seulement en cadre judiciaire ou inspection. C’est une qualification utile à CONSTRUCT : suffit à motiver des décisions internes (rupture commerciale, signalement) sans engager judiciairement CONSTRUCT au-delà de ses obligations.
 
+## Le raisonnement qui fait progresser l’affaire
+
+Au départ, tout pousse vers l’étiquette « société écran » : capital réduit, absence de site, domiciliation. Ces trois signes décrivent pourtant des milliers de petites entreprises honnêtes. L’élément décisif vient de la comparaison avec la prestation. Une société qui a facturé 1,4 million d’euros de gros œuvre a forcément mobilisé des ouvriers, des engins, des assurances et des fournisseurs. Or personne ne parvient à montrer les feuilles de présence.
+
+L’enquête interne peut continuer sans pouvoir particulier. Le contrôleur demande les attestations d’assurance et de vigilance sociale, les badges d’accès au chantier, les bons de livraison et le nom des chefs d’équipe. Il parle aux conducteurs de travaux. Il compare enfin les montants avec les travaux réellement exécutés. Ces vérifications permettent souvent de distinguer une prestation réelle confiée à une société fragile et une prestation inventée.
+
+Il faut également regarder vers l’intérieur. Qui a choisi ce fournisseur ? Qui a validé sa création dans le logiciel ? Qui a signé la réception du travail ? Un faux prestataire a fréquemment besoin d’une aide dans l’entreprise. La communication reste donc très limitée jusqu’à la conservation des preuves, et la rupture du contrat est décidée avec un juriste.
+
 ## Leçons FININT
 
 - **Le profil du dirigeant** est souvent un signal de premier ordre. Un retraité agro à la tête d’une société de gros œuvre = signal fort.

@@ -56,6 +56,14 @@ Le mauvais outil :
 - **Cache** la complexité (graphe illisible).
 - **Trompe** par mauvais layout.
 
+## Une chronologie avant un graphe
+
+Le graphe répond à « qui est lié à qui ? ». Dans une fraude, la première question est souvent « dans quel ordre ? ». Une simple ligne du temps, avec les créations de sociétés, les virements, les messages et les changements de dirigeant, peut révéler la solution en quelques minutes. Placez chaque type d’événement sur une rangée différente et utilisez la même échelle.
+
+Pour suivre des montants, un diagramme dont la largeur des flèches représente la somme convient mieux qu’un réseau de points. Pour comparer des mois, un histogramme suffit. Pour une structure de propriété, une arborescence reste la plus lisible. Choisissez l’image selon la question, et non selon les possibilités du logiciel.
+
+Avant de l’envoyer, faites le test du collègue. Montrez l’image pendant vingt secondes à quelqu’un qui ne connaît pas l’affaire, puis cachez-la. Demandez ce qu’il a compris. S’il décrit la couleur ou un personnage secondaire, simplifiez.
+
 ## Erreurs fréquentes
 
 - **Penser que la visualisation prouve quelque chose.** Elle illustre.
