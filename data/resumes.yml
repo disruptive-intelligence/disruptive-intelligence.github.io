@@ -28,6 +28,7 @@
 "Forensic Windows par la pratique": "Monter un laboratoire, y jouer une fausse attaque, puis collecter, lire et interpréter les traces de Windows, du niveau débutant au rapport."
 "Investigation numérique (forensic)": "Acquérir les preuves, analyser disque, mémoire et réseau, puis produire un rapport recevable."
 "Sécurité système Windows": "Comptes, GPO, UAC, authentification, correctifs, antivirus et journalisation sous Windows."
+"Gestion des identités et des accès (IAM)": "Clés d'accès, fédération, droits, cycle de vie, privilèges, comptes de machines et agents d'IA : tout le domaine, jusqu'à la feuille de route."
 "Identités et contrôle d'accès": "IAAA, facteurs d'authentification, cycle de vie des accès, RBAC et ABAC."
 "Sécurité applicative (AppSec)": "Vulnérabilités web, API, supply chain, DevSecOps et protection en production."
 

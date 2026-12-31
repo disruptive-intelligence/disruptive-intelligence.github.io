@@ -74,7 +74,7 @@
           notes: [Sécurité système Windows]
         - label: 🔑 Identités & accès
           description: "Qui peut accéder à quoi, et comment le prouver."
-          notes: [Identités et contrôle d'accès]
+          notes: [Gestion des identités et des accès (IAM), Identités et contrôle d'accès]
           liens: [Certificats numériques et PKI en entreprise]
         - label: 🧩 Applications
           description: "Sécuriser le code, les API et la chaîne de livraison."

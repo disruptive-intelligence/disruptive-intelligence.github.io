@@ -88,6 +88,26 @@
     - note: Threat hunting avec l'EDR
       pourquoi: Chasser dans la télémétrie EDR, puis trois labs Wazuh — minage, PowerShell encodé, reconnaissance.
 
+- id: identites
+  domaine: cyber
+  titre: Maîtriser les identités et les accès
+  description: Du principe de moindre privilège à la conduite d'un programme complet, annuaire et certificats compris.
+  etapes:
+    - note: Moindre privilège
+      pourquoi: Le principe que tout le reste cherche à appliquer.
+    - note: MFA
+      pourquoi: Ce qu'est un facteur, et ce que la double authentification arrête.
+    - note: Identités et contrôle d'accès
+      pourquoi: Le vocabulaire en une lecture — identifier, authentifier, autoriser, tracer.
+    - note: Gestion des identités et des accès (IAM)
+      pourquoi: Le cours complet, des clés d'accès aux agents d'IA.
+    - note: Active Directory
+      pourquoi: L'annuaire que l'on rencontre partout, ses attaques et son durcissement.
+    - note: Certificats numériques et PKI en entreprise
+      pourquoi: Les clés sur lesquelles reposent signatures, cartes et connexions.
+    - note: Zero Trust
+      pourquoi: Le modèle qui relie identité, appareil et ressource.
+
 - id: conteneurs
   domaine: it
   titre: Conteneurs, de Docker à Kubernetes
