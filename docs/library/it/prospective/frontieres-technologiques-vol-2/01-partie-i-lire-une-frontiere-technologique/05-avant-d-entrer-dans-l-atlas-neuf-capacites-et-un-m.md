@@ -29,7 +29,7 @@ Une cuisine range ses ustensiles selon l'usage : ce qui coupe, ce qui cuit, ce q
 
 S'y ajoute **l'espace**. Ce n'est pas une dixième capacité mais un milieu, au même titre que la mer. On y perçoit, on y calcule et on y communique, dans des conditions si particulières qu'il mérite sa propre partie.
 
-![Les neuf couches de l'atlas. Percevoir, apprendre et décider, puis agir forment une chaîne. Relier, calculer, alimenter et fabriquer la soutiennent. Interagir et vérifier la surplombent. L'espace traverse l'ensemble.](assets/Frontieres technologiques/atlas-carte-des-couches.svg)
+![Les neuf couches de l'atlas. Percevoir, apprendre et décider, puis agir forment une chaîne. Relier, calculer, alimenter et fabriquer la soutiennent. Interagir et vérifier la surplombent. L'espace traverse l'ensemble.](../../../../assets/frontieres-technologiques-vol-2-atlas-carte-des-couches.svg)
 
 *Les neuf couches et le milieu spatial. Une technologie prend place là où elle apporte l'essentiel, et les autres couches y renvoient.*
 
