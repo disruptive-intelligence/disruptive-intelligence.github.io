@@ -154,7 +154,7 @@ import tldextract
 t = tldextract.extract("https://news.bbc.co.uk/article")
 print(t.domain)         # bbc
 print(t.suffix)         # co.uk
-print(t.registered_domain)  # bbc.co.uk
+print(t.top_domain_under_public_suffix)  # bbc.co.uk (ancien nom : registered_domain)
 ```
 
 
@@ -233,20 +233,20 @@ Ce ne sont pas de **nouvelles** données — ce sont des **vues** sur les donné
 Les dates affichées sur le web sont infiniment variées (« 17 mai 2026 », « il y a 3 jours », « 2026-05-17T10:00:00Z », « 05/17/26 »). Une stratégie défensive :
 
 ```python
-from datetime import datetime
+from datetime import datetime, timezone
 
 def safe_parse_date(value):
     """Tente de parser une date ISO. Retourne None sinon."""
     if not value:
         return None
     # ISO 8601 (le cas idéal — depuis <time datetime="...">)
-    for fmt in ("%Y-%m-%dT%H:%M:%SZ", "%Y-%m-%dT%H:%M:%S",
-                "%Y-%m-%dT%H:%M:%S%z", "%Y-%m-%d"):
-        try:
-            return datetime.strptime(value, fmt)
-        except ValueError:
-            continue
-    return None
+    # fromisoformat lit aussi le « Z » final et +02:00 depuis Python 3.11.
+    try:
+        date = datetime.fromisoformat(value.strip())
+    except ValueError:
+        return None
+    # Sans fuseau, on suppose UTC : à noter dans les limites de la collecte.
+    return date if date.tzinfo else date.replace(tzinfo=timezone.utc)
 ```
 
 
@@ -254,16 +254,21 @@ def safe_parse_date(value):
 
 ### Validation simple
 
-Quelques regex utiles pour valider — sans tomber dans l’over-engineering :
+Pour une URL, le découpage fourni par Python est plus sûr qu’une expression régulière maison, qui oublie vite les ports, les ancres ou certains caractères. Pour un e-mail, un contrôle simple suffit :
 
 ```python
 import re
+from urllib.parse import urlsplit
 
-URL_RE = re.compile(r"^https?://[\w.-]+(?:/[\w./?=&%-]*)?$", re.I)
 EMAIL_RE = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 
 def is_valid_url(s):
-    return bool(URL_RE.match(s)) if s else False
+    try:
+        p = urlsplit(s or "")
+        _ = p.port                      # lève ValueError si le port est faux
+        return p.scheme in {"http", "https"} and bool(p.hostname)
+    except ValueError:
+        return False
 
 def is_valid_email(s):
     return bool(EMAIL_RE.match(s)) if s else False
@@ -363,6 +368,18 @@ r = session.get(url, timeout=10)   # ensuite : récupéré depuis le cache local
 
 
 À utiliser **uniquement en développement**. En production, on veut des données fraîches et un cache explicite.
+
+### Nettoyer sans effacer un indice
+
+Le nettoyage paraît neutre, mais il peut changer une preuve. Deux noms qui se ressemblent peuvent utiliser des lettres différentes : un « а » cyrillique et un « a » latin, par exemple. Ce détail peut révéler une imitation de site. Si tu remplaces trop vite tous les caractères, l’indice disparaît.
+
+Conserve donc trois niveaux : la page brute, le texte extrait et la valeur préparée pour comparer. Dans le rapport, montre l’original si un caractère compte. Écris les règles de transformation dans le code et change leur version quand elles évoluent. Une personne pourra alors comprendre pourquoi un résultat de janvier diffère de celui de mars.
+
+### « Même nom » ne veut pas dire « même personne »
+
+Le rapprochement de deux fiches demande plus de prudence qu’une suppression de doublons. Deux personnes peuvent porter le même nom ; une société peut avoir changé d’adresse. Cherche un identifiant solide, comme un numéro officiel, puis ajoute d’autres éléments indépendants. Garde aussi ce qui contredit le rapprochement.
+
+Évite de fusionner définitivement les fiches. Crée plutôt un lien avec un niveau de confiance et une explication : « même numéro d’entreprise dans deux registres ». Si le lien se révèle faux, tu pourras le retirer sans perdre les deux fiches d’origine.
 
 ## ❌ Erreur classique
 

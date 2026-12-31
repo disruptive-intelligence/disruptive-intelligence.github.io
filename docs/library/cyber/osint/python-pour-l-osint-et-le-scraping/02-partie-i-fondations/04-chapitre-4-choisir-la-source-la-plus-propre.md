@@ -200,6 +200,32 @@ Pour un sujet donné, avant de scraper : **vérifie qu’un dataset open data n�
 |Suivre les nouveaux noms de domaine en `.fr`    |Open data AFNIC            |
 |Comparer des prix sur un site sans API ni RSS   |Scraping (avec précautions)|
 
+```mermaid
+flowchart TB
+    Q[Question précise] --> A{API, flux RSS<br/>ou fichier officiel ?}
+    A -->|oui| U[Utiliser cette source]
+    A -->|non| V{Peu de pages,<br/>besoin ponctuel ?}
+    V -->|oui| M[Lire à la main]
+    V -->|non| D{Collecte permise<br/>et utile ?}
+    D -->|non ou doute| S[S'arrêter et demander]
+    D -->|oui| C[Petit programme<br/>limité et testé]
+```
+
+
+Le schéma place volontairement le programme de collecte en dernier. La plupart des bonnes économies de temps se trouvent avant : une source officielle, une question plus précise ou une simple lecture.
+
+### Comparer deux sources avant de choisir
+
+Prenons des avis de sécurité. La page web est agréable à lire, mais chaque titre contient des boutons, des couleurs et des éléments de navigation. Le flux RSS donne directement le titre, la date et le lien. L’API ajoute parfois le numéro CVE, la gravité et la liste des produits. Pour un suivi quotidien, le flux ou l’API demandera moins de code et moins d’entretien.
+
+La source la plus facile à lire par un programme n’est pourtant pas toujours la meilleure pour conclure. Un agrégateur peut corriger des noms, retarder une information ou perdre une nuance. Garde donc l’adresse du document d’origine. Une collecte sérieuse peut utiliser l’agrégateur pour découvrir une alerte et le site de l’éditeur pour la vérifier.
+
+### Un résultat gratuit peut disparaître
+
+L’API REST Countries était souvent citée comme un service gratuit sans clé. En 2026, ses anciennes adresses ne renvoient plus les données et sa version 5 demande une clé. La réponse d’erreur contient tout de même du JSON, et elle arrivait avec le code `200` lors de l’essai mené pour ce cours. Un script qui ne vérifie que le code de réponse pouvait donc croire que tout allait bien.
+
+Pour chaque source importante, note qui la gère, depuis quand elle existe et quelle solution utiliser si elle ferme. Vérifie aussi un champ attendu, pas seulement le code HTTP. Une petite source publique bien documentée vaut mieux qu’un service séduisant dont personne ne connaît les règles.
+
 ## ❌ Erreur classique
 
 ```

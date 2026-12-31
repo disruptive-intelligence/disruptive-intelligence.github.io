@@ -311,6 +311,18 @@ while url:
 
 Certaines APIs paginent par **cursor** : la réponse contient un jeton qu’on renvoie pour la suivante. C’est plus stable que `page=N` quand les données changent en cours de collecte. On y reviendra au chapitre 11.
 
+### Une collecte complète n’est pas toujours cohérente
+
+Tu parcours un site page après page. Pendant ce temps, trois nouveaux articles sont publiés. Les anciens titres descendent : celui qui était en bas de la première page passe en haut de la deuxième, et tu le collectes deux fois. Dans d’autres cas, un article peut changer de place juste avant ton passage et disparaître de ta collecte.
+
+Les doublons sont faciles à retirer si tu possèdes un identifiant stable. Les oublis sont plus discrets. Compare le nombre obtenu avec le nombre annoncé par le site, puis relis la première page à la fin. Si elle a changé, écris-le dans le journal et relance seulement ce qui est nécessaire. Quand une API propose un curseur ou une date de fin fixe, préfère cette solution au simple numéro de page.
+
+### Reprendre sans mentir sur la date
+
+Une collecte interrompue le lundi peut reprendre le mercredi. Le résultat contient alors deux moments différents. Le point de reprise doit garder les pages déjà obtenues, la prochaine adresse et la date de chaque partie. Ton rapport ne doit pas annoncer « état du site le mercredi » si la moitié des pages date du lundi.
+
+Pour une information qui change vite, il vaut souvent mieux recommencer avec un nouveau `run_id`. Pour des archives stables, reprendre évite des demandes inutiles au serveur. Décide de cette règle avant le lancement, car on trouve toujours une bonne excuse une fois la collecte à moitié terminée.
+
 ## ❌ Erreur classique
 
 ```python

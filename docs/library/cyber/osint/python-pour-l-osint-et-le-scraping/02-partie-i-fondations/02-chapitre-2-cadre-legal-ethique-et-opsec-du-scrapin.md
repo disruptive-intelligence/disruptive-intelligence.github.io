@@ -140,7 +140,7 @@ Ces métadonnées sont **non négociables**. Sans elles, ta collecte n’est pas
 
 ### Identifier honnêtement ton script
 
-Quand tu envoies une requête, le serveur reçoit un header `User-Agent`. Par défaut, `requests` envoie quelque chose comme `python-requests/2.31.0`. C’est honnête, mais peu informatif.
+Quand tu envoies une requête, le serveur reçoit un header `User-Agent`. Par défaut, `requests` envoie quelque chose comme `python-requests/2.34.2`. C’est honnête, mais peu informatif.
 
 **Bonne pratique** : un User-Agent identifiable, qui dit qui tu es et comment te contacter en cas de problème :
 
@@ -172,6 +172,30 @@ Voici un modèle, à adapter et signer (au sens : à t’engager intérieurement
 10. En cas de doute, je m’arrête et je consulte.
 ```
 
+
+### Ce qui a changé avec la collecte pour l’IA
+
+Pendant longtemps, un robot de recherche visitait un site et envoyait ensuite des lecteurs vers lui. Les robots des entreprises d’intelligence artificielle ont changé cet équilibre : ils peuvent lire beaucoup de pages sans renvoyer de visiteurs. De nombreux sites ont donc ajouté des blocages. Depuis 2025, Cloudflare propose notamment le blocage par défaut de certains robots d’IA aux nouveaux clients.[^cloudflare] Un script de veille modeste peut être arrêté par une règle destinée à des collecteurs bien plus gros.
+
+La bonne réaction reste simple. Tu lis le message, tu vérifies le `robots.txt` et tu cherches une API ou un flux officiel. Si la page est importante, tu demandes l’accès ou tu la consultes à la main. Un code `403` n’est pas une énigme à résoudre par une fausse identité.
+
+### Ce que dit la CNIL
+
+En France, la CNIL ne traite pas le moissonnage comme une activité toujours permise ou toujours interdite. Elle demande de fixer des critères avant la collecte, d’écarter les données inutiles et de supprimer sans attendre celles qui sont arrivées par erreur. Pour les modèles d’IA fondés sur l’intérêt légitime, elle demande aussi d’exclure les sites qui s’opposent clairement à la collecte par `robots.txt` ou CAPTCHA.[^cnil] Une simple convention technique peut donc compter dans l’analyse juridique.
+
+L’affaire KASPR montre la limite. L’entreprise récupérait des coordonnées sur LinkedIn, y compris celles de personnes qui en avaient restreint la visibilité. Elle a été sanctionnée de 240 000 euros en décembre 2024.[^kaspr] Le fait qu’un compte connecté puisse voir une information ne la rend pas disponible pour tout usage.
+
+### Des décisions qui ne disent pas toutes la même chose
+
+Aux États-Unis, un juge a rejeté en juillet 2026 l’action de Google contre SerpApi au sujet de résultats de recherche considérés comme des faits publics.[^serpapi] Quelques jours plus tard, une autre juridiction a laissé avancer l’essentiel de l’action de Reddit contre Perplexity et SerpApi.[^reddit] Les deux affaires parlent de collecte automatisée, mais les demandes, les protections et le stade du procès diffèrent.
+
+La leçon pratique tient en une phrase : ne transforme pas un titre de presse en autorisation générale. Conserve les conditions du site, la date de ta vérification et la raison de ta collecte. En France, pense aussi aux règles pénales sur l’accès et l’extraction frauduleuse de données. Si l’accès est contourné ou si le cadre reste incertain, arrête-toi avant l’exécution.
+
+[^cloudflare]: MIT Technology Review, [Cloudflare will now block AI bots by default](https://www.technologyreview.com/2025/07/01/1119498/cloudflare-will-now-by-default-block-ai-bots-from-crawling-its-clients-websites/), juillet 2025.
+[^cnil]: CNIL, [intérêt légitime : mesures à prendre en cas de moissonnage](https://www.cnil.fr/fr/focus-interet-legitime-collecte-par-moissonnage). Cette fiche porte sur le développement de systèmes d'IA.
+[^kaspr]: CNIL, [sanction de 240 000 euros contre KASPR](https://cnil.fr/fr/aspiration-de-donnees-sanction-de-240-000-euros-lencontre-de-la-societe-kaspr), décembre 2024.
+[^serpapi]: The Next Web, [Google's DMCA case against SerpApi dismissed](https://thenextweb.com/news/google-serpapi-dmca-scraping-lawsuit-dismissed), juillet 2026.
+[^reddit]: Bloomberg Law, [Reddit advances AI scraping suit against Perplexity, SerpApi](https://news.bloomberglaw.com/ip-law/reddit-advances-ai-scraping-suit-against-perplexity-serpapi), été 2026. Il ne s'agit pas du jugement final.
 
 ## ❌ Erreur classique
 

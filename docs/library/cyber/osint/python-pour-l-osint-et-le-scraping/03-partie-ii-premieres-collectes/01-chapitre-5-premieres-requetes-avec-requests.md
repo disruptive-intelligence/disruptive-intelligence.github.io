@@ -174,7 +174,7 @@ except requests.exceptions.RequestException as e:
 
 ### Le User-Agent identifiable
 
-Sans header explicite, `requests` envoie un User-Agent type `python-requests/2.31.0`. C’est honnête, mais peu informatif.
+Sans header explicite, `requests` envoie un User-Agent type `python-requests/2.34.2`. C’est honnête, mais peu informatif.
 
 Pour un outil OSINT, identifie-toi proprement :
 
@@ -290,6 +290,37 @@ C’est plus efficace et c’est la bonne pratique dès qu’on dépasse une req
 ### `verify=False` : à ne **pas** utiliser
 
 Tu croiseras dans des tutos `requests.get(url, verify=False)` pour ignorer les erreurs de certificat SSL. **Ne fais jamais ça en production OSINT** : tu désactives un mécanisme de sécurité qui protège ta connexion contre les interceptions. Si un site a un vrai problème de certificat, c’est un signal qu’il faut interroger.
+
+### Limiter ce que tu acceptes de recevoir
+
+Un lien nommé « rapport » peut mener à une vidéo de quatre gigaoctets. Si tu lis `response.content` sans précaution, Python charge tout en mémoire. Le délai `timeout=10` ne protège pas complètement contre ce cas : il limite l’attente entre deux morceaux, pas la durée totale du téléchargement.
+
+Le programme suivant lit la réponse par petits morceaux et s’arrête au-delà d’une taille choisie :
+
+```python
+import requests
+
+def get_limited(url, session, max_bytes=5_000_000, timeout=(5, 20)):
+    """Télécharge au maximum max_bytes octets, ou lève ValueError."""
+    chunks, size = [], 0
+    with session.get(url, stream=True, timeout=timeout) as r:
+        r.raise_for_status()
+        for chunk in r.iter_content(64 * 1024):
+            size += len(chunk)
+            if size > max_bytes:
+                raise ValueError(f"Réponse trop grande : plus de {max_bytes} octets")
+            chunks.append(chunk)
+        return b"".join(chunks), r.status_code, r.headers.get("Content-Type", "")
+```
+
+
+Les deux valeurs de `timeout` séparent la connexion et l’attente d’une réponse. Cette fonction ne remplace pas `fetch` partout. Utilise-la lorsque les adresses viennent d’une liste extérieure ou lorsque la taille peut varier beaucoup.
+
+### Une adresse reçue n’est pas une adresse sûre
+
+Si ton outil accepte des URL données par d’autres personnes, il pourrait être dirigé vers une adresse interne de ton entreprise. Une page anodine peut aussi rediriger ton programme vers un autre site. Pour un petit script local, choisis toi-même les sites autorisés et vérifie l’adresse finale. Pour un service partagé, demande une revue de sécurité : filtrer seulement le mot `localhost` ne suffit pas.
+
+Garde enfin le contenu téléchargé comme un simple fichier de données. N’exécute ni les macros, ni les scripts, ni les pièces jointes qui se trouvent dedans. Un document public reste un document inconnu.
 
 ## ❌ Erreur classique
 

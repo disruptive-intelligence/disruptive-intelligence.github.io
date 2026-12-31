@@ -347,6 +347,40 @@ def notify_discord(webhook_url, message):
 - **Ne pousse jamais** de données personnelles ou sensibles dans un webhook public.
 - **Tronque** les messages — la plupart des services rejettent les longs payloads.
 
+```mermaid
+flowchart TB
+    N[Nouveau relevé] --> P{Relevé plausible ?}
+    P -->|non| K[Le garder à part<br/>et relancer plus tard]
+    P -->|oui| C[Comparer avec<br/>le dernier bon relevé]
+    C --> X{Changement utile ?}
+    X -->|non| L[Noter : rien n'a changé]
+    X -->|oui| H[Vérifier la source<br/>puis alerter]
+```
+
+
+### Une disparition peut venir de ton programme
+
+Le veilleur annonce que 48 publications ont été retirées. Avant d’écrire une alerte, pose la question la moins spectaculaire : est-ce que la page a mal chargé ? Vérifie le nombre d’éléments, le code reçu et la page brute. Relance ensuite une fois, un peu plus tard. Si les 48 publications reviennent, tu as trouvé une panne, pas une suppression massive.
+
+Le programme peut appliquer cette prudence. Si la nouvelle liste est vide ou contient moins de la moitié des éléments habituels, il la garde à part et demande une vérification. Il ne l’utilise pas comme nouvelle référence. Sans cette règle, la page vide deviendrait la normale, puis le retour du site produirait 48 fausses nouveautés le lendemain.
+
+```python
+def releve_plausible(nouveaux, anciens, minimum=0.5):
+    """Faux si le relevé est vide ou a brutalement perdu trop d’éléments."""
+    if not anciens:
+        return bool(nouveaux)
+    return len(nouveaux) >= max(1, len(anciens) * minimum)
+```
+
+
+Le seuil de 50 % est un point de départ. Une page qui affiche seulement les cinq dernières annonces ne se surveille pas comme un registre de 10 000 lignes.
+
+### Écrire une alerte utile
+
+« La page a changé » oblige le destinataire à tout refaire. Une bonne alerte dit ce qui a changé, où le vérifier et pourquoi cela compte : « Le délai de correction passe de 30 à 14 jours. Ancienne et nouvelle versions jointes. Peut toucher deux applications. Vérification humaine à faire aujourd’hui. »
+
+Regroupe les petits changements dans un message quotidien et réserve l’alerte immédiate aux cas convenus à l’avance. Au bout d’un mois, demande au lecteur lesquelles lui ont servi. Supprimer une alerte inutile améliore la veille autant que d’ajouter une source.
+
 ## ❌ Erreur classique
 
 ```python

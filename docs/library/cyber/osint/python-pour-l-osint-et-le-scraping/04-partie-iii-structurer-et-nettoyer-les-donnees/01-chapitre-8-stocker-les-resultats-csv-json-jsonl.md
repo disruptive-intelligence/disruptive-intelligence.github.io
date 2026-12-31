@@ -326,6 +326,42 @@ def write(items, chemin, format="auto"):
 
 À glisser dans `src/store.py` de ton projet.
 
+### Quand passer à SQLite
+
+Un fichier JSON convient très bien pour une petite collecte. Après plusieurs semaines, une question simple peut devenir pénible : « Quels titres ont changé depuis mars ? » SQLite répond à ce besoin avec un seul fichier et le module `sqlite3`, déjà fourni avec Python. Il n’y a pas de serveur à installer.
+
+```python
+import sqlite3
+from contextlib import closing
+
+def save_items(items, path="data/processed/collecte.db"):
+    """Ajoute les items ; un même item n’est enregistré qu’une fois par collecte."""
+    with closing(sqlite3.connect(path)) as db, db:
+        db.execute("""CREATE TABLE IF NOT EXISTS items (
+            run_id TEXT, item_id TEXT, titre TEXT, source_url TEXT,
+            collected_at TEXT, PRIMARY KEY (run_id, item_id))""")
+        db.executemany(
+            "INSERT OR IGNORE INTO items VALUES "
+            "(:run_id, :item_id, :titre, :source_url, :collected_at)", items)
+```
+
+
+Les valeurs passent par `:titre` et les autres noms. Ne construis jamais cette commande en collant toi-même du texte dans la phrase SQL : un titre contenant une apostrophe ou un contenu malveillant pourrait la modifier.
+
+### Le piège des formules dans un tableur
+
+Une cellule CSV qui commence par `=`, `+`, `-` ou `@` peut être comprise comme une formule quand tu ouvres le fichier dans un tableur. Une personne qui contrôle le titre d’une page peut ainsi placer une formule dans ta collecte. Pour un fichier destiné à être ouvert à la main, ajoute une apostrophe devant ces cellules :
+
+```python
+def csv_safe(value):
+    """Empêche un tableur de lire un texte collecté comme une formule."""
+    text = str(value if value is not None else "")
+    return "'" + text if text.lstrip().startswith(("=", "+", "-", "@")) else text
+```
+
+
+Garde l’original dans `data/raw/` et dans le JSON. La version CSV est une présentation adaptée au tableur. Attention aussi aux longs numéros et aux dates : importe-les comme du texte, sinon le tableur peut retirer un zéro ou changer le format.
+
 ## ❌ Erreur classique
 
 ```python

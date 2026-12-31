@@ -52,8 +52,8 @@ def make_session():
     session.headers["User-Agent"] = "MonOutilOSINT/0.1 (+contact: osint-projet@example.org)"
 
     retry = Retry(
-        total=4,                       # nombre max d’essais
-        backoff_factor=1.5,            # délai = backoff * (2 ** (essai - 1))
+        total=4,                       # nouveaux essais, après la première demande
+        backoff_factor=1.5,            # 0 s, 3 s, 6 s, 12 s
         status_forcelist=[429, 500, 502, 503, 504],
         allowed_methods={"GET", "HEAD"},
         raise_on_status=False,
@@ -65,7 +65,7 @@ def make_session():
 ```
 
 
-Avec `backoff_factor=1.5`, les délais sont : 0, 1.5, 3, 6, 12 s.
+Avec `backoff_factor=1.5` et `total=4`, `requests` envoie la demande initiale puis jusqu’à quatre nouveaux essais. Avec `urllib3` 2, le premier part tout de suite ; les suivants attendent 3, 6, puis 12 secondes. Si le serveur envoie un en-tête `Retry-After`, c’est ce délai qui s’applique.
 
 > **Important :** ce retry **automatique** se déclenche sur les statuts définis. Pour autant, tu dois **toujours** plafonner par toi-même (`MAX_PAGES`, `MAX_ITEMS`) — la combinaison « retry + plafond » te protège de tous les côtés.
 
@@ -237,7 +237,7 @@ WEATHER_API_KEY=
 Pour qu’une enquête soit reproductible, conserve :
 
 1. **`requirements.txt`** figé (`pip freeze > requirements.txt`).
-1. **Version Python** documentée dans le README (`Python 3.12+`).
+1. **Version Python** exacte documentée dans le README (par exemple `Python 3.14`).
 1. **`run_id` partagé** entre tous les artefacts d’une exécution.
 1. **Fiche d’enquête** complète, archivée dans `reports/`.
 1. **Le code lui-même versionné** (Git), avec une **release** ou un **commit** identifiable cité dans le rapport.
@@ -414,6 +414,35 @@ def log_level(verbose):
 logging.basicConfig(level=log_level(args.verbose), ...)
 ```
 
+
+### Tester sans déranger le site
+
+Le programme le plus propre peut casser après une petite modification. Un test simple donne un texte à une fonction et vérifie la réponse attendue. Pour l’analyse d’une page, enregistre un exemple HTML dans le projet, sans donnée personnelle, puis teste cet exemple hors ligne. Tu peux lancer le test cent fois sans toucher au vrai site.
+
+```python
+# tests/test_parse.py
+from bs4 import BeautifulSoup
+
+def titres(html):
+    soup = BeautifulSoup(html, "lxml")
+    return [a.get_text(" ", strip=True) for a in soup.select("article h2 a")]
+
+def test_titres_normaux():
+    html = "<article><h2><a href='/1'>Un <em>titre</em></a></h2></article>"
+    assert titres(html) == ["Un titre"]
+
+def test_page_vide():
+    assert titres("<p>Aucun résultat</p>") == []
+```
+
+
+Ajoute un exemple chaque fois que tu rencontres une panne. Le test devient alors la mémoire du projet : la même erreur ne pourra pas revenir sans être remarquée. Garde un seul essai avec le vrai site, lancé plus rarement, pour savoir si sa page a changé.
+
+### Un échec doit rester visible
+
+Un script lancé chaque nuit peut échouer pendant trois semaines sans que personne ne le voie. Prévois donc deux messages différents : « rien n’a changé » et « je n’ai pas pu vérifier ». Le second doit alerter quelqu’un. Conserve aussi la date de la dernière réussite, car un ancien tableau rempli peut donner l’illusion que tout fonctionne.
+
+Contrôle enfin les résultats eux-mêmes. Si une page donne normalement 80 à 100 éléments et en donne soudain 2, arrête la publication et regarde. Un tel seuil n’a rien de compliqué, mais il attrape la panne la plus dangereuse : celle qui produit un beau fichier incomplet.
 
 ## ❌ Erreur classique
 

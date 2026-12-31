@@ -16,8 +16,8 @@ up:
 |`https://httpbin.org`                                                     |Bac à sable HTTP : statuts personnalisés, headers, délais. Indispensable pour tester `requests`.|
 |`https://jsonplaceholder.typicode.com`                                    |API REST fictive pour s’entraîner aux APIs.                                                     |
 |`https://api.open-meteo.com`                                              |API météo réelle, sans clé. Très bien pour s’entraîner aux APIs publiques.                      |
-|`https://restcountries.com`                                               |API REST sur les pays. Sans clé.                                                                |
-|`https://en.wikipedia.org/api/rest_v1/`                                   |API Wikipedia (lecture, modifications, métadonnées). Doc claire, rate limit raisonnable.        |
+|`https://restcountries.com`                                               |API REST sur les pays. L’ancienne version sans clé est fermée ; la version 5 demande une clé.   |
+|`https://www.mediawiki.org/wiki/API:Main_page`                            |Documentation des API de Wikipédia. User-Agent avec contact exigé, limites renforcées en 2026.   |
 |`https://news.ycombinator.com` / API : `https://github.com/HackerNews/API`|API Hacker News (lecture seule). Sans clé.                                                      |
 |`https://www.data.gouv.fr/api/`                                           |Open data administratif français.                                                               |
 |`https://data.europa.eu/api/hub/search`                                   |Portail européen d’open data.                                                                   |

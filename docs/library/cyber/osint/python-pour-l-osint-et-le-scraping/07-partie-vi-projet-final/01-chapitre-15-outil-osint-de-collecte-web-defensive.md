@@ -342,6 +342,66 @@ Une fois la version de base livrée, plusieurs directions :
 
 > **Conseil :** ne te lance dans les extensions qu’**après** avoir une version de base parfaitement propre. Mieux vaut un outil minimal et carré qu’un outil ambitieux et fragile.
 
+### Une proposition pour lire `robots.txt`
+
+Le plus délicat est de choisir quoi faire quand le fichier ne répond pas. La norme distingue deux cas. S’il n’existe pas, avec une réponse `404` par exemple, elle permet de continuer. Si le serveur est en panne, le robot doit considérer que tout est interdit pour le moment.[^rfc9309] Une panne ne vaut pas une autorisation.
+
+Voici une version simple du module attendu :
+
+```python
+# src/robots.py
+import random
+import time
+from urllib.parse import urlsplit
+from urllib.robotparser import RobotFileParser
+
+import requests
+
+class RobotsCache:
+    def __init__(self, session, timeout=10):
+        self.session, self.timeout, self.cache = session, timeout, {}
+
+    def _rules(self, url):
+        p = urlsplit(url)
+        root = f"{p.scheme}://{p.netloc}"
+        if root not in self.cache:
+            rules = RobotFileParser()
+            rules.modified()          # indique que les règles ont été évaluées
+            try:
+                r = self.session.get(root + "/robots.txt", timeout=self.timeout)
+                if r.ok:
+                    rules.parse(r.text.splitlines())
+                elif r.status_code == 429 or r.status_code >= 500:
+                    rules.disallow_all = True
+                else:
+                    rules.allow_all = True
+            except requests.RequestException:
+                rules.disallow_all = True
+            self.cache[root] = rules
+        return self.cache[root]
+
+    def is_allowed(self, url, user_agent):
+        return self._rules(url).can_fetch(user_agent, url)
+
+    def crawl_delay(self, url, user_agent="*"):
+        return float(self._rules(url).crawl_delay(user_agent) or 0)
+
+    def sleep_after(self, url, base=1.5):
+        time.sleep(base + random.uniform(0, 0.5))
+```
+
+
+Ce module bloque aussi après un `429`, par prudence. Les règles restent en mémoire pendant une exécution. Si ton programme tourne plusieurs jours, recharge-les au moins une fois par jour. Avec une version de Python qui n’a pas reçu les corrections de 2026, le module standard peut appliquer la première règle trouvée au lieu de la plus précise.[^robotpy] Si un fichier mélange `Allow` et `Disallow`, relis donc le résultat à la main.
+
+### Présenter ton projet en cinq minutes
+
+Commence par la question d’enquête, puis montre une page source et la ligne correspondante dans le résultat. Explique ensuite ce qui se passe si une page est absente. Termine par une limite réelle du projet. Cette démonstration dit beaucoup plus que la liste des bibliothèques utilisées.
+
+Prépare aussi un essai sans Internet avec deux pages enregistrées. Il permet à quelqu’un d’autre de vérifier ton travail, même si le site d’entraînement est en panne. Si cette personne peut installer le projet, lancer l’essai et comprendre le rapport sans t’appeler, le projet est vraiment terminé.
+
+[^rfc9309]: RFC 9309, [Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309), sections 2.3.1.3 et 2.3.1.4.
+[^robotpy]: CPython, [prise en charge de la RFC 9309 dans robotparser](https://github.com/python/cpython/pull/149374), 2026.
+
 ## ✅ Tu sais maintenant…
 
 - Concevoir et architecturer un projet OSINT complet

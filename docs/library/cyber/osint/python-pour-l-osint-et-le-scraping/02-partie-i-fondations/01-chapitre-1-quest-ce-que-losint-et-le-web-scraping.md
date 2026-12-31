@@ -127,6 +127,20 @@ Pour situer Python dans le paysage :
 
 Ces outils existent et sont puissants. Apprendre à scripter en Python te donne quelque chose qu’ils n’ont pas : la flexibilité totale. Tu peux construire **exactement** ce dont tu as besoin, sans dépendance.
 
+### Un exemple du début à la fin
+
+Imagine qu’une collègue te demande : « Est-ce que les alertes de sécurité publiées cette semaine concernent nos outils ? » Le premier réflexe serait d’écrire un programme qui parcourt des centaines de sites. Pourtant, la question est beaucoup plus petite. Il faut une liste d’outils, une source fiable d’alertes et une période de sept jours.
+
+Tu commences donc à la main. Tu lis cinq alertes et tu notes où se trouvent la date, le produit et l’adresse de la page. Tu découvres que l’organisme publie déjà un flux RSS. Quelques lignes de Python suffisent alors pour lire ce flux, garder les titres utiles et produire une petite liste. La collègue ouvre ensuite chaque alerte pour vérifier les versions concernées.
+
+Le programme n’a pas répondu à sa place. Il a retiré un travail répétitif et lui a laissé la décision. C’est une bonne définition de l’automatisation en OSINT. Si une source manque, si un produit porte deux noms ou si une alerte est ambiguë, un résultat vide ne veut pas dire « aucun risque ». Il veut dire : « ma recherche, avec ces règles, n’a rien trouvé ».
+
+### Quand vaut-il la peine d’automatiser ?
+
+Une recherche faite une seule fois sur dix pages se termine souvent plus vite à la main. Un programme devient intéressant si la tâche revient, si le volume augmente ou si l’ordre des étapes doit être toujours identique. Compte aussi l’entretien : un site modifié dans trois mois te demandera peut-être une heure de réparation.
+
+Avant de coder, réalise donc trois exemples à la main. Ils deviendront tes tests. Si tu n’arrives pas à expliquer comment tu choisis une bonne réponse, Python ne pourra pas le deviner pour toi.
+
 ## ❌ Erreur classique
 
 ```

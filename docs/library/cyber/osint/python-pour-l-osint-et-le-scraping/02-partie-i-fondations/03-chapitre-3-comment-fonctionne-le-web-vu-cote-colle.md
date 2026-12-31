@@ -267,6 +267,20 @@ Un scraper est par nature **fragile**. Voici les causes typiques de casse :
 
 > **À retenir :** un scraper sera révisé. Plusieurs fois. C’est normal. La qualité d’un scraper se mesure non pas à sa beauté du premier jour, mais à la facilité avec laquelle on le maintient quand le site change.
 
+### Pourquoi une page correcte peut être vide
+
+Tu demandes une page. Le serveur répond `200`, la taille semble normale et aucune erreur n’apparaît. Pourtant, ton programme trouve zéro article. Le code `200` signifie seulement que le serveur a envoyé une réponse. Cette réponse peut être une page de connexion, un message « trop de demandes », une demande d’accepter les cookies ou une coquille que JavaScript remplira plus tard.
+
+Commence par ouvrir le fichier enregistré. Cherche ensuite dans son texte un titre que tu vois dans le navigateur. S’il y est, ton sélecteur est probablement faux. S’il n’y est pas, regarde l’onglet Réseau et cherche la demande qui a apporté cette donnée. Cette vérification évite de passer une heure à corriger BeautifulSoup alors que la donnée n’est jamais arrivée jusqu’à lui.
+
+Un bon collecteur vérifie donc une preuve de réussite : par exemple, la présence du titre de la rubrique et au moins un article. Si cette preuve manque, il écrit « page inattendue » et conserve la réponse. Il ne remplace surtout pas la collecte de la veille par une liste vide.
+
+### Ce que le serveur sait de toi
+
+Une demande porte beaucoup d’informations. Le serveur voit ton adresse IP, l’heure, la page et les en-têtes envoyés. Une suite de recherches peut révéler ton sujet : le nom d’une société, puis ses filiales, puis ses dirigeants. Cela compte pour la confidentialité de l’enquête, même si toutes les pages sont publiques.
+
+Avant une affaire sensible, décide quelles recherches peuvent partir de ton réseau habituel, avec l’accord de ton équipe. Sépare les outils et n’envoie pas de recherche sensible à un service tiers sans vérifier ce qu’il conserve. La discrétion ne signifie pas mentir à une plateforme ; elle signifie éviter de révéler inutilement la question que tu étudies.
+
 ## ❌ Erreur classique
 
 ```

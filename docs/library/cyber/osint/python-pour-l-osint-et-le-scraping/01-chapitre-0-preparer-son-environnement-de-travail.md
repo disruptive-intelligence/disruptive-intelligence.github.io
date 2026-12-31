@@ -218,6 +218,29 @@ N’importe quel éditeur fait l’affaire, mais **VS Code** avec l’extension 
 - terminal intégré,
 - gestion de Git directement dans l’interface.
 
+### Se protéger des paquets piégés
+
+`pip install` télécharge et peut exécuter le code d’un inconnu. Une faute de frappe suffit pour installer un paquet au nom presque identique à celui que tu voulais. Un paquet connu peut aussi être compromis. Le 24 mars 2026, des versions piégées de LiteLLM ont été publiées sur PyPI, le dépôt officiel des paquets Python. Elles ont été téléchargées plus de 119 000 fois avant leur retrait.[^litellm] Les victimes n’avaient pas forcément commis d’erreur : elles avaient seulement installé la mauvaise version au mauvais moment.
+
+Trois habitudes réduisent beaucoup ce risque. D’abord, copie le nom depuis la documentation officielle du projet. Ensuite, évite les versions publiées il y a quelques heures : la plupart des paquets malveillants sont repérés rapidement. Les versions récentes de `pip` savent appliquer ce délai :
+
+```bash
+python -m pip install --upgrade pip
+python -m pip install --uploaded-prior-to P7D requests beautifulsoup4 lxml
+```
+
+
+Ici, `P7D` veut dire « publié depuis au moins sept jours ». Garde une exception pour les corrections de sécurité urgentes, après avoir lu l’annonce du projet. Enfin, conserve la liste exacte des versions avec ton enquête. Une clé d’API précieuse ne doit pas se trouver dans l’environnement où tu testes un nouveau paquet.
+
+### Et `uv` ?
+
+Tu verras souvent `uv` dans les projets récents. Cet outil crée l’environnement, installe les bibliothèques et enregistre leurs versions dans un fichier de verrouillage. Il est très rapide. Pour ce cours, `venv` et `pip` restent un bon choix : ils arrivent avec Python et montrent clairement chaque étape. Une fois ces étapes comprises, passer à `uv` ne change pas la méthode d’enquête.
+
+Choisis aussi une version de Python encore maintenue. La version 3.15 est sortie en octobre 2026.[^python315] La précédente reste un excellent choix si l’une de tes bibliothèques n’est pas encore prête. Le bon critère n’est pas « la plus récente », mais « corrigée, comprise par mes outils et notée dans le README ». Sous Windows, si `python3` n’est pas reconnu, utilise `py -m venv .venv`.
+
+[^litellm]: PyPI, [rapport sur la compromission de LiteLLM et Telnyx](https://blog.pypi.org/posts/2026-04-02-incident-report-litellm-telnyx-supply-chain-attack/), 2 avril 2026.
+[^python315]: Python, [présentation de Python 3.15.0](https://www.python.org/downloads/release/python-3150/), 9 octobre 2026.
+
 ## ❌ Erreur classique
 
 ```bash
@@ -239,11 +262,11 @@ git add data/raw/
 
 
 ```bash
-# Lancer python tout court alors qu'on est en venv
+# Croire que le venv est actif alors qu’il ne l’est pas
 $ python script.py
-# → sur certains systèmes, ça contourne le venv.
-# Sur Linux/Mac, utilise `python3` explicitement, ou vérifie avec :
-$ which python
+# → « ModuleNotFoundError: No module named 'requests' »
+# Vérifie quel Python répond (le chemin doit contenir .venv) :
+$ python -c "import sys; print(sys.executable)"
 ```
 
 

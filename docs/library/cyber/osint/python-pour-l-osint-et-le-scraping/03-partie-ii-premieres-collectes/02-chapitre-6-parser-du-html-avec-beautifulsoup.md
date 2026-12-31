@@ -275,6 +275,18 @@ for s in scripts:
 
 Quand le JSON-LD existe, **utilise-le en priorité** : il est explicitement publié pour la consommation programmatique, c’est plus stable et plus propre que de parser le HTML rendu.
 
+### Construire un sélecteur comme une phrase
+
+Un bon sélecteur raconte ce que tu cherches. `article h2 a` veut dire : « dans un article, prends le lien placé dans le titre ». `body > div:nth-child(4) > div:nth-child(2) > a` raconte seulement un chemin fragile. Si le site ajoute une bannière, le chemin change alors que la phrase reste vraie.
+
+Pars toujours du bloc qui représente un objet complet : une citation, un livre, une annonce. Compte d’abord ces blocs. Ensuite seulement, cherche le titre, l’auteur et la date à l’intérieur de chacun. Si la page affiche dix objets et que ton programme en trouve douze, regarde les deux premiers et les deux derniers : tu as peut-être pris une publicité ou un menu.
+
+### Le petit test qui évite une grande erreur
+
+Enregistre une page qui fonctionne et écris le résultat attendu pour trois éléments. Chaque fois que tu modifies ton code, relance-le sur cette page. Tu verras immédiatement si une correction casse un cas ancien, sans demander de nouveau la page au serveur.
+
+Ajoute ensuite une page difficile : auteur absent, titre avec des accents, aucun résultat. Ces cas montrent si ton programme distingue « le champ n’existe pas » et « je ne l’ai pas trouvé ». La différence semble petite, mais elle change la conclusion d’une enquête.
+
 ## ❌ Erreur classique
 
 ```python

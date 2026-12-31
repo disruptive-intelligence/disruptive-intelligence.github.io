@@ -233,13 +233,24 @@ Le pattern « cursor » est le plus robuste pour les APIs qui changent en cours 
 
 ```python
 # src/api_client.py
-import os
 import time
 import logging
 import requests
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 
 logger = logging.getLogger(__name__)
+
+def retry_after(value, default=30, maximum=300):
+    """Retry-After contient des secondes OU une date HTTP."""
+    try:
+        wait = int(value)
+    except (TypeError, ValueError):
+        try:
+            wait = (parsedate_to_datetime(value) - datetime.now(timezone.utc)).total_seconds()
+        except (TypeError, ValueError):
+            wait = default
+    return min(max(wait, 1), maximum)
 
 class ApiClient:
     def __init__(self, base_url, api_key=None, user_agent=None, timeout=10):
@@ -256,8 +267,8 @@ class ApiClient:
         for attempt in range(3):
             r = self.session.get(url, params=params, timeout=self.timeout)
             if r.status_code == 429:
-                wait = int(r.headers.get("Retry-After", 30))
-                logger.warning("Rate limit, attente %ds (essai %d/3)", wait, attempt + 1)
+                wait = retry_after(r.headers.get("Retry-After"))
+                logger.warning("Rate limit, attente %.0fs (essai %d/3)", wait, attempt + 1)
                 time.sleep(wait)
                 continue
             r.raise_for_status()
@@ -323,7 +334,7 @@ Avant d’interroger une API CTI avec une vraie clé, **lis ses CGU** : usage d�
 |API                          |Sans clé ?|Cas d’usage                                 |
 |-----------------------------|----------|--------------------------------------------|
 |**Open-Meteo**               |✅         |Météo, climat.                              |
-|**REST Countries**           |✅         |Données pays (frontières, devises, langues).|
+|**API de quotes.toscrape**   |✅         |Citations paginées, pour l’entraînement.    |
 |**Hacker News API**          |✅         |Actualité tech.                             |
 |**MediaWiki / Wikipedia API**|✅         |Articles, métadonnées, modifications.       |
 |**JSONPlaceholder**          |✅         |Bac à sable pour apprendre.                 |
@@ -372,6 +383,26 @@ Souvenir du chapitre 3 : si une page charge ses données en JavaScript, le navig
 
 Si tu n’es pas certain du cadre, **demande**. Beaucoup de sites répondent positivement à un mail « j’ai vu votre endpoint X, puis-je l’interroger à hauteur de Y requêtes/heure pour Z ? ».
 
+### Une API est aussi une source qu’il faut comprendre
+
+Une API renvoie des données bien rangées, ce qui leur donne un air de vérité. Pourtant, un champ `created_at` peut désigner la création de la fiche, pas celle de l’objet. Un score peut mélanger plusieurs indices sans expliquer leur poids. Avant d’utiliser un champ dans une conclusion, trouve sa définition et compare trois réponses avec la page officielle.
+
+Fais la même chose avec les absences. Une liste vide peut signifier qu’il n’existe aucun résultat, que ta clé n’a pas accès à cette catégorie ou que la recherche a mal compris ton texte. Garde la demande envoyée, sans la clé, à côté de la réponse. Cette trace permet de distinguer ces cas plus tard.
+
+### Ne révèle pas l’enquête par la requête
+
+Envoyer un nom de domaine à un service peut parfois le rendre visible à d’autres clients. Envoyer un fichier peut être pire encore : le document complet peut devenir accessible à des tiers selon le service et l’abonnement. Cherche d’abord un résultat existant, puis vérifie les réglages avant toute nouvelle analyse.
+
+Pour les affaires sensibles, prépare une courte liste de services autorisés. Note ce que chacun reçoit, combien de temps il conserve les demandes et qui peut voir le résultat. Donne à la clé les droits les plus faibles possibles et remplace-la immédiatement si elle apparaît dans un message, un journal ou un dépôt de code.
+
+### Lire une limite de débit
+
+Un code `429` veut dire : « trop de demandes pour le moment ». L’en-tête `Retry-After` indique parfois un nombre de secondes, parfois une date. Le client présenté plus haut accepte les deux. Il s’arrête après trois essais, car attendre toute la nuit sans prévenir personne serait une autre forme d’échec.
+
+Répartir les demandes entre plusieurs comptes pour dépasser une limite contourne la règle du service. Réduis plutôt le nombre de champs, garde les réponses déjà reçues et demande une limite plus haute si le besoin est réel. Wikipédia, par exemple, demande un User-Agent avec un moyen de contact et accorde un meilleur accès aux clients identifiés.[^wikimedia]
+
+[^wikimedia]: MediaWiki, [règles d'accès aux API de Wikimedia](https://www.mediawiki.org/wiki/Wikimedia_APIs/Access_policy).
+
 ## ❌ Erreur classique
 
 ```python
@@ -417,7 +448,7 @@ for i in range(10000):
 
 **Autonome :**
 
-1. Choisis une API publique sans clé qui t’intéresse (REST Countries, MediaWiki, etc.).
+1. Choisis une API publique sans clé qui t’intéresse (Open-Meteo, MediaWiki, data.gouv.fr, etc.).
 1. Identifie un endpoint et un paramètre intéressants.
 1. Écris `src/api_explore.py` qui : prend un argument en CLI, interroge l’API, sauvegarde la réponse brute, et affiche un résumé.
 1. Gère explicitement les erreurs 404 et 429.

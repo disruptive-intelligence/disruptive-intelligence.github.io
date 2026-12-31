@@ -18,7 +18,7 @@ Une enquête se termine **toujours** par un rapport lisible par un humain. Pas p
 |Donnée                |Rapport                          |
 |----------------------|---------------------------------|
 |`CSV`, `JSON`, `JSONL`|Markdown, HTML, PDF              |
-|Lit par un programme  |Lu par un humain                 |
+|Lu par un programme   |Lu par un humain                 |
 |Brut, exhaustif       |Synthétique, hiérarchisé         |
 |Pas de contexte       |Source, méthode, dates, auteur   |
 |Pas d’interprétation  |Conclusion bornée par la collecte|
@@ -297,6 +297,39 @@ Pour les rapports lus en ligne, des indicateurs simples améliorent la lecture :
 
 
 À utiliser avec parcimonie — ne transforme pas un rapport en sapin de Noël.
+
+### Séparer le fait, l’explication et le doute
+
+Un programme observe : « l’annonce a disparu le 12 mai ». Un rapport pressé écrit : « l’entreprise a supprimé l’annonce pour cacher un échec ». La seconde phrase contient une intention que la page ne montre pas. Tu peux écrire à la place : « L’annonce n’était plus accessible lors du passage du 12 mai. La raison n’est pas connue. »
+
+Cette phrase est moins spectaculaire, mais elle tient debout. Ajoute ensuite les explications possibles et ce qui permettrait de les départager : une archive, une réponse de l’entreprise, une seconde source. Le lecteur sait alors exactement où s’arrête le constat et où commence l’analyse.
+
+### Montrer que le fichier n’a pas changé
+
+Tu peux joindre une empreinte SHA-256 à chaque fichier. Si un seul caractère change, l’empreinte change aussi. Le programme suivant prépare la liste :
+
+```python
+import hashlib
+from pathlib import Path
+
+def manifest(folder, output):
+    """Écrit l’empreinte SHA-256 de chaque fichier du dossier."""
+    folder, output = Path(folder), Path(output)
+    lines = []
+    for path in sorted(folder.rglob("*")):
+        if path.is_file() and path.resolve() != output.resolve():
+            with path.open("rb") as f:
+                digest = hashlib.file_digest(f, "sha256").hexdigest()
+            lines.append(f"{digest}  {path.relative_to(folder).as_posix()}")
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8")
+```
+
+
+Conserve cette liste ailleurs que le dossier, sinon quelqu’un pourrait remplacer les deux. L’empreinte montre que le fichier est resté le même depuis son calcul. Elle ne prouve ni que la page disait vrai, ni que la collecte était complète. Pour une affaire judiciaire ou un litige, demande tôt quelle forme de constat sera acceptée.
+
+### Le contenu collecté peut aussi modifier ton rapport
+
+Un titre peut contenir du code HTML ou un lien trompeur. Si ton programme le copie directement dans un rapport HTML, le navigateur peut l’interpréter. Avec Jinja2, active l’échappement automatique pour le HTML. Dans un tableau Markdown, remplace aussi les retours à la ligne. Le rapport doit afficher le texte de la source, pas lui obéir.
 
 ## ❌ Erreur classique
 
