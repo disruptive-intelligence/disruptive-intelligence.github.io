@@ -335,7 +335,7 @@ En dessous de soixante points, reprenez les chapitres 8 et 16. Au-dessus de quat
 
 Le travail de la deuxième semaine surprend. Presque tout le monde découvre une date fausse dans son propre curriculum vitæ. On devient ensuite plus indulgent avec celui des autres.
 
-Les tomes II et III se lisent après, ou séparément. Une personne chargée d'une procédure d'habilitation commencera par la partie VIII. Une personne qui vient de recevoir un signalement ouvrira directement l'annexe B, *Les vingt-quatre premières heures*.
+Les tomes II, III et IV se lisent après, ou séparément. Pour le tome IV, comptez deux semaines de plus : les chapitres 84 à 88 avec l'annexe O, puis les chapitres 89 à 95 avec le dossier GOÉLAND. Une personne chargée d'une procédure d'habilitation commencera par la partie VIII. Une personne qui vient de recevoir un signalement ouvrira directement l'annexe B, *Les vingt-quatre premières heures*.
 
 
 ## Annexe M — Un rapport complet
@@ -365,3 +365,285 @@ Voici le rapport remis par Salomé Kerdoncuff le 12 février 2026, à la suite d
 **À observer.** Le rapport mentionne deux fois une insuffisance d'Orvane : son formulaire et ses offres d'emploi. Un rapport qui n'aurait relevé que les défauts de la personne aurait été moins exact, et moins utile. Il ne contient aucune phrase que l'on ne pourrait lire à Alexandre Martin. Chaque question du mandat y possède sa réponse, dans l'ordre où elle avait été posée.
 
 Il contient pourtant une faiblesse. La mesure du point 8 désigne les sociétés par leur **nom**, sans numéro d'immatriculation. L'exercice du chapitre 24 montre ce qu'il en advient six mois plus tard.
+
+
+## Annexe N — Check-list : l'habilitation en France
+
+Cette liste et les suivantes sont **reconstituées à partir de documents publics**, résumées et traduites pour ce cours. Aucune n'est la procédure interne complète d'un service. La colonne ou la mention « privé » indique ce qu'une entreprise ou un enquêteur privé peut reprendre. Celle-ci s'appuie sur les textes cités aux chapitres 29 à 31.
+
+**Avant la personne**
+
+- [ ] Le poste figure au catalogue des emplois qui exigent un accès.
+- [ ] Le niveau demandé, Secret ou Très Secret, correspond au besoin réel.
+- [ ] L'officier de sécurité a expliqué les obligations et les sanctions.
+
+**La notice**
+
+- [ ] Identité complète, noms d'usage, nationalités présentes et passées.
+- [ ] Domiciles et parcours, sans interruption inexpliquée.
+- [ ] Entourage demandé par le formulaire.
+- [ ] Séjours et liens à l'étranger.
+- [ ] Dates approximatives signalées comme telles.
+- [ ] Notice signée, cohérente, transmise par un canal protégé.
+
+**L'enquête du service**
+
+- [ ] Fichiers prévus par les textes ; toute mention est replacée dans la procédure complète.
+- [ ] Vérifications complémentaires et, si nécessaire, entretien.
+- [ ] Vulnérabilités recherchées : pression, dépendance, dette cachée, relation dissimulée, ingérence.
+- [ ] Protections recherchées : situation déclarée, dette suivie, soutien, éloignement du risque.
+
+**L'avis et la suite**
+
+- [ ] Avis sans objection, restrictif ou défavorable.
+- [ ] Mise en éveil de la personne, mise en garde de l'employeur, si besoin.
+- [ ] Décision de l'autorité, qui n'est pas liée par l'avis.
+- [ ] Engagement de responsabilité signé, puis changements de situation signalés.
+
+*Privé : seule la première partie et la cohérence du parcours professionnel relèvent de l'employeur. Il ne copie pas la notice.*
+
+
+## Annexe O — Check-list : l'habilitation aux États-Unis
+
+**Ce que demande le formulaire SF-86.** Les durées indiquent jusqu'où remonte la question principale ; certaines questions portent sur la vie entière.
+
+| Sections | Thème | Durée principale |
+|---|---|---|
+| 1 à 10 | Identité, autres noms, contacts, passeport, citoyennetés | Situation actuelle et passée |
+| 11 | Domiciles, avec un témoin pour les trois dernières années | 10 ans, sans interruption |
+| 12 | Études et diplômes | 10 ans, et diplômes plus anciens |
+| 13 | Emplois, chômage compris, incidents professionnels | 10 ans, sans interruption |
+| 14 et 15 | Obligations et passé militaires | Vie entière |
+| 16 | Trois personnes qui connaissent bien le candidat | 7 ans couverts à elles trois |
+| 17 et 18 | Situation conjugale, cohabitants, famille | Actuelle et passée |
+| 19 et 20 | Contacts, intérêts, activités et voyages à l'étranger | 7 ans pour les contacts et les voyages |
+| 21 | Santé psychologique | Selon la question |
+| 22 | Antécédents judiciaires | 7 ans, puis questions sans limite |
+| 23 et 24 | Drogues, alcool | 7 ans pour la question principale |
+| 25 | Enquêtes et habilitations antérieures | Vie entière |
+| 26 | Faillites, dettes, impôts, jeu | 7 ans ; vie entière pour le jeu |
+| 27 | Usage illicite de systèmes informatiques | 7 ans |
+| 28 | Procès civils | 10 ans |
+| 29 | Appartenance à des groupes violents ou terroristes | Vie entière |
+
+**Les treize critères d'appréciation.** Le texte associe à chaque critère des éléments défavorables **et** des éléments favorables. C'est ce qu'il faut en retenir.
+
+| Critère | Question posée | Ce qui peut rassurer |
+|---|---|---|
+| A. Allégeance | Soutien à des actes contre l'État ? | Ignorance du but réel, rupture, ancienneté |
+| B. Influence étrangère | Un contact crée-t-il un risque accru de pression ? | Lien ténu, déclaré, attaches solides dans le pays |
+| C. Préférence étrangère | Des actes favorisent-ils un autre État ? | Double nationalité de naissance, déclaration |
+| D. Comportement sexuel | Infraction, ou prise pour un chantage ? | Vie privée, consentie, sans prise ; l'orientation ne compte pas |
+| E. Conduite personnelle | Mensonge, omission, refus de coopérer ? | Correction rapide et spontanée |
+| F. Finances | Dettes ignorées, aisance inexpliquée ? | Accident de la vie, plan suivi, source légale |
+| G. Alcool | Incidents, jugement altéré ? | Ancienneté, traitement suivi |
+| H. Drogues | Usage, détention, refus de cesser ? | Ancienneté, abstinence établie |
+| I. État psychologique | Jugement ou fiabilité altérés ? | Suivi régulier ; consulter n'est pas un signe défavorable |
+| J. Conduite délictueuse | Faits graves ou répétés ? | Temps écoulé, réinsertion, faits non établis |
+| K. Informations protégées | Négligence ou divulgation ? | Formation, erreur isolée et déclarée |
+| L. Activités extérieures | Conflit avec le poste ? | Activité déclarée ou arrêtée |
+| M. Informatique | Accès ou usage interdits ? | Acte mineur, ancien ou involontaire |
+
+**Les neuf facteurs à appliquer à chaque fait**
+
+- [ ] Nature, étendue et gravité.
+- [ ] Circonstances, et conscience qu'en avait la personne.
+- [ ] Fréquence et ancienneté.
+- [ ] Âge et maturité au moment des faits.
+- [ ] Caractère volontaire.
+- [ ] Changement durable depuis.
+- [ ] Motif.
+- [ ] Prise offerte à une pression ou à un chantage.
+- [ ] Probabilité que cela recommence.
+
+*Privé : les neuf facteurs s'appliquent très bien à une erreur professionnelle établie. Les critères A à D et G à J n'ont pas leur place dans un recrutement ordinaire en France.*
+
+Sources : [SF-86](https://www.opm.gov/forms/pdf_fill/sf86.pdf) et [SEAD 4](https://www.energy.gov/sites/prod/files/2018/02/f48/SEAD4_20170608.pdf).
+
+
+## Annexe P — Check-list : les niveaux britanniques
+
+| Vérification | BPSS | CTC | SC | eSC | DV |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Identité, droit au travail, emplois | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Condamnations non effacées | ✔ | ✔ | ✔ | ✔ | ✔ |
+| Condamnations effacées | | ✔ | ✔ | ✔ | ✔ |
+| Questionnaire de sécurité | | ✔ | ✔ | ✔ | ✔ |
+| Dossiers internes de l'employeur | | ✔ | ✔ | ✔ | ✔ |
+| Archives du Security Service | | ✔ | ✔ | ✔ | ✔ |
+| Historique de crédit | | | ✔ | ✔ | ✔ |
+| Examen complet des finances | | | si doute | ✔ | ✔ |
+| Questionnaire sur la présence en ligne | | | | ✔ | |
+| Entretien approfondi | | si doute | si doute | ✔ | ✔ |
+| Entretiens avec des références | | | | | ✔ |
+| Réexamen au plus tard | | 10 ans | 10 ans | | 7 ans |
+
+BPSS désigne le contrôle de base, qui n'est pas une habilitation. CTC concerne le risque terroriste. SC ouvre l'accès régulier au niveau Secret, eSC des postes particuliers et DV le niveau Très Secret. Les délais sont plus courts pour certains prestataires. Un tiers cité dans le questionnaire peut faire l'objet de vérifications à partir du niveau SC.
+
+*Privé : la première colonne ressemble au contrôle qu'une entreprise peut mener, à l'exception des condamnations, soumises en France à des règles strictes.*
+
+Source : [UK Security Vetting](https://www.gov.uk/government/publications/united-kingdom-security-vetting-clearance-levels/national-security-vetting-clearance-levels).
+
+
+## Annexe Q — Check-list : une personne disparaît
+
+**Dès l'appel**
+
+- [ ] Heure de l'appel, identité et numéro de la personne qui signale.
+- [ ] Dernier lieu et dernière heure **certains**, selon qui.
+- [ ] Absence inhabituelle ? Raisons possibles ? Destinations possibles ?
+- [ ] Âge, santé, traitement et heure de la prochaine prise.
+- [ ] Menaces, dispute, lettre, violences antérieures.
+- [ ] Description, vêtements, photographie récente.
+- [ ] Au moindre signe inquiétant : 17 ou 112, sans délai.
+
+**Dans la première heure**
+
+- [ ] Fouille complète du domicile, des dépendances et des véhicules.
+- [ ] Inventaire de ce qui manque et de ce qui est resté.
+- [ ] Chambre, brosse à dents, brosse à cheveux et ordinateur préservés.
+- [ ] Témoins entendus **séparément**, chacun donnant la dernière heure où il l'a vue.
+- [ ] Question à chacun : « Que pensez-vous qu'il s'est passé ? »
+- [ ] Liste des lieux importants, anciens compris.
+- [ ] Hôpitaux, école, travail, transports.
+
+**Réservé aux enquêteurs**
+
+- [ ] Évaluation du risque et ouverture du cadre d'enquête.
+- [ ] Inscription au fichier des personnes recherchées.
+- [ ] Demandes aux opérateurs, aux banques et aux transporteurs.
+- [ ] Caméras, avant effacement automatique.
+- [ ] Enquête de voisinage, chiens, hélicoptère, plongeurs.
+- [ ] Recherche du téléphone et des objets connectés.
+- [ ] Pour un mineur, examen des conditions de l'Alerte enlèvement.
+- [ ] En cas de soupçon de crime, saisine d'un service spécialisé.
+
+**Avec la famille**
+
+- [ ] Un interlocuteur unique, avec un nom et un numéro.
+- [ ] Explication de ce qui est fait et de ce qui ne l'est pas encore.
+- [ ] Consignes sur les médias, les réseaux et les escrocs.
+- [ ] Orientation vers le 116 000 ou une association.
+
+**Au retour**
+
+- [ ] État de santé, sécurité, sans interrogatoire immédiat.
+- [ ] Adulte : a-t-il accepté que ses proches soient informés ?
+- [ ] Clôture des avis de recherche et retrait des publications.
+- [ ] Comprendre la cause, pour éviter une nouvelle disparition.
+
+Sources : [Colombie-Britannique](https://www2.gov.bc.ca/assets/gov/law-crime-and-justice/criminal-justice/police/standards/5-1-3-response-appendix-a.pdf), [liste américaine pour les enfants disparus](https://mbcc.mt.gov/_docs/Events/Crime-Prevention-Conference/2020/Sessions/MissingChildInitialResponseLEChecklist.pdf), [justice.fr](https://www.justice.fr/fiche/disparition-adulte).
+
+
+## Annexe R — Check-list : retrouver un contribuable ou un débiteur
+
+**États-Unis, administration fiscale.** Les vérifications s'ajoutent à mesure que la somme augmente. Les seuils ne sont pas publics.
+
+*Socle, pour tous les dossiers*
+
+- [ ] Lettre de rendez-vous à la dernière adresse.
+- [ ] Appel aux numéros connus.
+- [ ] Visite pour observer l'extérieur du lieu.
+- [ ] Outils de recherche d'adresses et de biens.
+- [ ] Contact avec ceux qui versent de l'argent à la personne.
+- [ ] Relecture de la dernière déclaration, si elle est récente.
+
+*Niveau supérieur*
+
+- [ ] Demande d'adresse à la poste si le courrier revient.
+- [ ] Immatriculations, registres immobiliers officiels, emploi.
+- [ ] Recherche financière en présence d'un compte étranger déclaré.
+
+*Enjeu important*
+
+- [ ] Autorités qui délivrent les licences professionnelles.
+- [ ] Passeport et signalement à la frontière, si la personne voyage souvent.
+- [ ] Biens déclarés à l'étranger.
+- [ ] Rapport de crédit complet, pour les montants les plus élevés.
+
+*Règles permanentes*
+
+- [ ] Ne révéler à un tiers que le strict nécessaire.
+- [ ] Ne pas interagir sur les réseaux sociaux.
+- [ ] Vérifier au registre officiel avant toute saisie.
+- [ ] Le lieu l'emporte sur le fichier.
+
+**France, commissaire de justice.** Le procès-verbal de recherches décrit chaque démarche, avec sa date et son résultat.
+
+- [ ] Éléments fournis par le créancier, y compris une adresse plus récente.
+- [ ] Déplacement : nom sur la boîte aux lettres, voisins, gardien.
+- [ ] Mairie, employeur connu, annuaire, services postaux.
+- [ ] Avec un titre exécutoire : administrations et organismes publics, pour l'adresse, l'employeur et les immeubles.
+- [ ] Fichier des comptes bancaires.
+- [ ] Si tout échoue : procès-verbal et lettre recommandée à la dernière adresse connue.
+
+**Privé**
+
+- [ ] Motif écrit et légitime.
+- [ ] Coordonnées déjà détenues, puis courrier « faire suivre ».
+- [ ] Message transmis par un tiers, sans demander l'adresse.
+- [ ] Registres publics, seulement en lien avec le motif.
+- [ ] Commissaire de justice dès qu'un droit est en jeu.
+- [ ] Aucun prétexte, aucun faux profil, aucune donnée volée.
+
+Sources : IRS, [5.1.18](https://www.irs.gov/irm/part5/irm_05-001-018r) et [5.16.1](https://www.irs.gov/irm/part5/irm_05-016-001r) ; chapitre 91.
+
+
+## Annexe S — Check-list : l'enquête de police, du motif au moyen
+
+| Palier | Ce qu'il faut pour y entrer | Moyens typiques | Qui autorise |
+|---|---|---|---|
+| 1. Renseignement ouvert | Un but légitime | Sources publiques, dossiers internes, témoins volontaires | L'enquêteur, sa hiérarchie |
+| 2. Enquête ouverte | Un fait ou une allégation précise | Réquisitions, auditions, fichiers, surveillance visible | Le responsable, le procureur selon l'acte |
+| 3. Faits graves étayés | Une base factuelle que l'on sait exposer | Perquisition, géolocalisation | Procureur ou juge |
+| 4. Criminalité grave, moyens épuisés | Nécessité et proportionnalité motivées | Écoutes, sonorisation, captation de données | Juge |
+
+Avant chaque acte :
+
+- [ ] Dans quel cadre suis-je, et jusqu'à quelle date ?
+- [ ] Quelle question cet acte doit-il trancher ?
+- [ ] Un moyen moins intrusif répondrait-il ?
+- [ ] Qui d'autre sera touché : proches, collègues, voisins ?
+- [ ] Qu'est-ce qui, dans le résultat, **écarterait** la personne ?
+- [ ] Comment l'acte sera-t-il écrit, daté et conservé ?
+
+Le tableau simplifie des règles qui diffèrent entre la France et les États-Unis. Il montre une progression commune, et non un régime applicable.
+
+Sources : [directives de l'Attorney General](https://www.justice.gov/archive/opa/docs/guidelines.pdf) ; [circulaire JUSD1915381C](https://www.justice.gouv.fr/sites/default/files/migrations/portail/bo/2019/20190612/JUSD1915381C.pdf) ; chapitres 87 et 93.
+
+
+## Annexe T — Deux fiches à recopier
+
+Ces deux fiches rassemblent les précédentes. Elles conviennent à un analyste privé et renvoient vers le bon service dès que la limite est atteinte.
+
+**Fiche 1. Enquêter sur une personne**
+
+| Étape | À faire | Fait le | Source | À transmettre à |
+|---|---|---|---|---|
+| 1 | Motif, question, base légale, personne informée | | | |
+| 2 | Deux identifiants stables, homonymes écartés | | | |
+| 3 | Frise des emplois et des études, trous signalés | | | |
+| 4 | Vérification de chaque ligne à la source primaire | | | |
+| 5 | Mandats, sociétés, publications en rapport avec le poste | | | |
+| 6 | Déclaration d'intérêts, question générale sur les proches | | | |
+| 7 | Références, avec accord, mêmes questions à chacun | | | |
+| 8 | Deux colonnes : ce qui inquiète, ce qui rassure | | | |
+| 9 | Entretien sur les écarts | | | |
+| 10 | Appréciation, mesures, limites, date de destruction | | | |
+| ⛔ | Infraction grave, menace ou ingérence découverte | | | Police, gendarmerie, service compétent |
+
+**Fiche 2. Retrouver une personne**
+
+| Étape | À faire | Fait le | Résultat |
+|---|---|---|---|
+| 0 | **Danger ?** Alors 17 ou 112 tout de suite | | |
+| 1 | Identité et motif du demandeur vérifiés | | |
+| 2 | Signes d'une demande dangereuse recherchés | | |
+| 3 | Joindre suffit-il, ou faut-il une adresse ? | | |
+| 4 | Dernière information **certaine**, avec sa date | | |
+| 5 | Coordonnées connues essayées | | |
+| 6 | Courrier « faire suivre », message par un tiers | | |
+| 7 | Voie spécialisée : commissaire de justice, notaire, Croix-Rouge, association | | |
+| 8 | Personne retrouvée : contactée seule, libre de refuser | | |
+| 9 | Réponse au demandeur, sans adresse sauf accord ou titre | | |
+| 10 | Données effacées, trace des démarches conservée | | |

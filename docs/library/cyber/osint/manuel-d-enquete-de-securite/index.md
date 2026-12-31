@@ -7,7 +7,7 @@ revue: '2026-12-31'
 
 *Investigation des personnes, habilitations et enquêtes internes : établir les faits, apprécier un risque, conclure sans accuser à tort*
 
-**Cours complet — 3 tomes • 83 chapitres • 15 parties • 13 annexes**
+**Cours complet — 4 tomes • 95 chapitres • 17 parties • 20 annexes**
 
 *Recherche documentaire • OSINT centré sur la personne • Conflits d'intérêts • Contre-ingérence • Habilitation • Entretiens • Rapport • Enquête interne*
 
@@ -17,7 +17,7 @@ revue: '2026-12-31'
 
 Il existe deux façons de se tromper sur quelqu'un. On peut lui faire confiance sans rien vérifier. On peut aussi le soupçonner à partir de presque rien. Ce manuel apprend à éviter les deux : raisonner, documenter et rédiger comme un analyste chargé d'une enquête de sécurité, avec les seules méthodes que la loi permet et que des textes publics décrivent.
 
-Il se compose de trois tomes, qui peuvent se lire séparément.
+Il se compose de quatre tomes, qui peuvent se lire séparément.
 
 Le **tome I**, parties I à VI, traite de l'**investigation de sécurité des personnes physiques**. Il répond à une question posée *avant* : peut-on confier cette responsabilité à cette personne, et à quelles conditions ? On y suit un dossier complet, de l'ouverture à la remise du rapport. La recherche documentaire en occupe le centre. Chaque chapitre se termine par un exercice corrigé, avec une mission, des documents, une incohérence volontaire et une appréciation à rendre.
 
@@ -25,7 +25,9 @@ Le **tome II**, parties VII et VIII, présente la **dimension institutionnelle**
 
 Le **tome III**, parties IX à XV, concerne ce qui arrive *après* : une information a fuité, un ordinateur a disparu, une personne raconte des mois d'humiliations. Une organisation doit alors établir des faits sans se tromper de coupable, sans abîmer les preuves et sans enfreindre la loi.
 
-Ce manuel s'inspire des principes généraux de l'analyse de renseignement, de la vérification préalable et des enquêtes administratives. **Il ne reproduit les procédures internes d'aucun service.** Il ne donne pas de méthode pour localiser un domicile, surveiller une personne ou explorer la vie de ses proches. Ces pratiques sont illégales dans presque tous les cas, et inutiles dans les autres : on verra qu'une question claire, posée à une personne informée, obtient mieux.
+Le **tome IV**, parties XVI et XVII, montre **comment travaillent les services** quand ils enquêtent sur une personne et son entourage, reconstituent un patrimoine, recherchent un disparu, un débiteur ou un fugitif, et localisent un téléphone. Il s'appuie sur des documents que ces services ont eux-mêmes publiés. Les annexes N à T en tirent des listes de contrôle, service par service.
+
+Ce manuel s'appuie **uniquement sur des sources publiques**. Il ne prétend reproduire la procédure interne complète d'aucun service : quand une partie est masquée ou inconnue, on le dit. Chaque méthode est présentée avec **la personne qui a le droit de l'employer**. Suivre quelqu'un, poser une balise, obtenir ses relevés ou fouiller la vie de ses proches appartient à des agents habilités, sous contrôle. Pour les autres, ces gestes sont des délits, et l'on verra qu'il existe presque toujours une voie légale plus efficace.
 
 Le droit présenté est le droit français, à la fin de décembre 2026. Il évolue vite. Une enquête réelle se prépare avec un juriste et un délégué à la protection des données ; ce cours permet de comprendre ce qu'ils diront et de leur poser les bonnes questions.
 
@@ -103,4 +105,18 @@ Dans les deux affaires, les noms, les entreprises et les faits sont inventés.
 - [Partie XIII — Entendre](13-partie-xiii-entendre.md)
 - [Partie XIV — Sept affaires types](14-partie-xiv-sept-affaires-types.md)
 - [Partie XV — Conclure](15-partie-xv-conclure.md)
-- [Annexes](16-annexes.md)
+- [Partie XVI — Enquêter sur une personne](16-partie-xvi-enqueter-sur-une-personne/index.md)
+    - [Chapitre 84 — Qui peut enquêter sur quelqu'un, et avec quels moyens](16-partie-xvi-enqueter-sur-une-personne/01-chapitre-84-qui-peut-enqueter-sur-quelqu-un-et-ave.md)
+    - [Chapitre 85 — Du nom à la biographie : la méthode commune](16-partie-xvi-enqueter-sur-une-personne/02-chapitre-85-du-nom-a-la-biographie-la-methode-comm.md)
+    - [Chapitre 86 — L'entourage et les proches](16-partie-xvi-enqueter-sur-une-personne/03-chapitre-86-l-entourage-et-les-proches.md)
+    - [Chapitre 87 — L'enquête judiciaire sur une personne](16-partie-xvi-enqueter-sur-une-personne/04-chapitre-87-l-enquete-judiciaire-sur-une-personne.md)
+    - [Chapitre 88 — L'argent, le patrimoine et le train de vie](16-partie-xvi-enqueter-sur-une-personne/05-chapitre-88-l-argent-le-patrimoine-et-le-train-de.md)
+- [Partie XVII — Retrouver quelqu'un](17-partie-xvii-retrouver-quelqu-un/index.md)
+    - [Chapitre 89 — Avant de chercher : qui, pourquoi, pour qui](17-partie-xvii-retrouver-quelqu-un/01-chapitre-89-avant-de-chercher-qui-pourquoi-pour-qu.md)
+    - [Chapitre 90 — Une disparition : les premières heures](17-partie-xvii-retrouver-quelqu-un/02-chapitre-90-une-disparition-les-premieres-heures.md)
+    - [Chapitre 91 — Retrouver une adresse par les voies légales](17-partie-xvii-retrouver-quelqu-un/03-chapitre-91-retrouver-une-adresse-par-les-voies-le.md)
+    - [Chapitre 92 — Retrouver une personne en fuite](17-partie-xvii-retrouver-quelqu-un/04-chapitre-92-retrouver-une-personne-en-fuite.md)
+    - [Chapitre 93 — Les techniques de localisation](17-partie-xvii-retrouver-quelqu-un/05-chapitre-93-les-techniques-de-localisation.md)
+    - [Chapitre 94 — Ne pas être localisé contre son gré](17-partie-xvii-retrouver-quelqu-un/06-chapitre-94-ne-pas-etre-localise-contre-son-gre.md)
+    - [Chapitre 95 — Grand exercice : le dossier GOÉLAND](17-partie-xvii-retrouver-quelqu-un/07-chapitre-95-grand-exercice-le-dossier-goeland.md)
+- [Annexes](18-annexes.md)

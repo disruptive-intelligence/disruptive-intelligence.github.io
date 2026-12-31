@@ -44,7 +44,7 @@ La quatrième mérite que l'on s'y arrête. Une enquête bien menée protège au
 
 ## 1.3 Ce que ce manuel n'est pas
 
-Les services de l'État disposent de moyens que la loi leur réserve : consultation de fichiers, entretiens menés par leurs agents, techniques de renseignement soumises à un contrôle. Ce premier tome ne prétend pas décrire leurs procédures internes. Il enseigne une démarche fondée sur des sources publiques, des documents remis et des entretiens loyaux. Les règles qui encadrent l'action des services sont présentées dans le tome II, à partir de textes publiés.
+Les services de l'État disposent de moyens que la loi leur réserve : consultation de fichiers, entretiens menés par leurs agents, techniques de renseignement soumises à un contrôle. Ce premier tome ne prétend pas décrire leurs procédures internes. Il enseigne une démarche fondée sur des sources publiques, des documents remis et des entretiens loyaux. Les règles qui encadrent l'action des services sont présentées dans le tome II, à partir de textes publiés, et ce que l'on sait de leurs méthodes dans le tome IV.
 
 La différence n'est pas un détail de forme. Une entreprise qui imiterait un service de renseignement commettrait plusieurs infractions. Une bonne part de la compétence professionnelle consiste à obtenir un résultat solide **avec les moyens que l'on a le droit d'employer**.
 
