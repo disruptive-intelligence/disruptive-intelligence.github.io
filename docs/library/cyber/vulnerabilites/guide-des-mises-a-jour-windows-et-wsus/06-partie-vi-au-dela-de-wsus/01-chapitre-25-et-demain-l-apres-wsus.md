@@ -1,11 +1,11 @@
 ---
-title: 'Chapitre 14 — Et demain : l''après-WSUS'
+title: 'Chapitre 25 — Et demain : l''après-WSUS'
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Guide des mises à jour Windows et WSUS.md
 note: Guide des mises à jour Windows et WSUS
 up:
 - - Guide des mises à jour Windows et WSUS
   - ../index.md
-- - Partie V — Notre pratique
+- - Partie VI — Au-delà de WSUS
   - index.md
 ---
 
@@ -14,9 +14,9 @@ up:
 > - **Intune** est le service cloud de Microsoft pour gérer les appareils (configuration, applications, mises à jour).
 > - La **co-gestion** (*co-management*) permet de gérer un même parc à la fois par Configuration Manager (local) et par Intune (cloud), en répartissant les tâches.
 
-WSUS est déprécié, et la prochaine version de Windows Server ne le proposera plus (Ch.9). Ce chapitre ne décrit pas une migration : il donne au nouvel arrivant **les repères** pour comprendre les discussions en cours.
+WSUS est déprécié, et la prochaine version de Windows Server ne le proposera plus (Ch.13). Ce chapitre ne décrit pas une migration : il donne au nouvel arrivant **les repères** pour comprendre les discussions en cours.
 
-## 14.1 Les options
+## 25.1 Les options
 
 | Option | Principe | Ce qu'elle apporte par rapport à WSUS | Contraintes |
 |---|---|---|---|
@@ -26,21 +26,23 @@ WSUS est déprécié, et la prochaine version de Windows Server ne le proposera 
 | **Azure Update Manager** + Azure Arc | évaluation et déploiement des mises à jour des serveurs, y compris locaux (via Arc) | hotpatch pour Server 2025 (sans supplément), fenêtres de maintenance | facturé par serveur et par mois hors Azure, connexion à Azure |
 | **Microsoft Connected Cache** | cache local du contenu Microsoft pour les sources cloud | réduit la bande passante sans WSUS | à déployer et dimensionner |
 
-## 14.2 Ce que WSUS ne fera jamais
+Le Ch.26 montre ces outils en pratique, et le passage progressif depuis WSUS.
+
+## 25.2 Ce que WSUS ne fera jamais
 
 - le **hotpatch** (Windows 11 Entreprise et Server 2025) ;
 - les **blocages de protection** automatiques sur les mises à niveau ;
 - les **rapports cloud** et les nouvelles fonctions de déploiement ;
 - la gestion de **Microsoft 365 Apps** (Click-to-Run) seul.
 
-## 14.3 Ce que WSUS reste seul à bien faire
+## 25.3 Ce que WSUS reste seul à bien faire
 
 - les **réseaux sans Internet** ou qui ne doivent pas dépendre du cloud (environnements sensibles, industriels, classifiés) : WSUS déconnecté, avec import par support contrôlé ;
 - un **contrôle par approbation explicite**, gratuit, sans licence supplémentaire.
 
-**Pour les réseaux isolés, il n'y a pas encore de successeur annoncé.** Microsoft dit travailler sur la mise à jour de serveurs déconnectés et renvoie les clients intéressés vers son programme d'adoption anticipée, sans produit ni date[^w14-2028]. La décision raisonnable aujourd'hui : installer le WSUS isolé sur **Server 2025**, ce qui le couvre jusqu'en 2034, et revoir la question chaque année.
+**Pour les réseaux isolés, il n'y a pas encore de successeur annoncé.** Microsoft dit travailler sur la mise à jour de serveurs déconnectés et renvoie les clients intéressés vers son programme d'adoption anticipée, sans produit ni date[^w25-2028]. La décision raisonnable aujourd'hui : installer le WSUS isolé sur **Server 2025**, ce qui le couvre jusqu'en 2034, et revoir la question chaque année.
 
-## 14.4 Les questions à poser avant de choisir
+## 25.4 Les questions à poser avant de choisir
 
 1. Les postes ont-ils un accès Internet direct et fiable (y compris nomades) ?
 2. Quelles licences avons-nous (Entreprise E3/E5, Microsoft 365) ?
@@ -61,6 +63,6 @@ La réponse est souvent **hybride** : postes vers Intune/Autopatch, serveurs sen
 > - WSUS reste pertinent pour les réseaux isolés et le contrôle par approbation.
 > - La méthode (veille, qualification, anneaux, preuve) ne change pas avec l'outil.
 
-[^w14-2028]: BleepingComputer, [Microsoft removes WSUS server role in Windows Server 2028](https://www.bleepingcomputer.com/news/microsoft/microsoft-removes-wsus-server-role-in-windows-server-2028/), novembre 2026.
+[^w25-2028]: BleepingComputer, [Microsoft removes WSUS server role in Windows Server 2028](https://www.bleepingcomputer.com/news/microsoft/microsoft-removes-wsus-server-role-in-windows-server-2028/), novembre 2026.
 
 ---

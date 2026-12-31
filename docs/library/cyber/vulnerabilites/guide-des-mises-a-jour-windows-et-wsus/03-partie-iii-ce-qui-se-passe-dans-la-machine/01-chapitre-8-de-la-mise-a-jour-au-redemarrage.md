@@ -1,5 +1,5 @@
 ---
-title: Chapitre 7 — De la mise à jour au redémarrage
+title: Chapitre 8 — De la mise à jour au redémarrage
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Guide des mises à jour Windows et WSUS.md
 note: Guide des mises à jour Windows et WSUS
 up:
@@ -15,7 +15,7 @@ up:
 > - Une **DLL** est une bibliothèque de code partagée par plusieurs programmes. Quand un programme l'utilise, elle est **chargée en mémoire** et le fichier est verrouillé.
 > - Une **signature numérique** prouve qu'un fichier provient bien de son éditeur et n'a pas été modifié.
 
-## 7.1 Les formats de paquets
+## 8.1 Les formats de paquets
 
 | Format | Ce que c'est | Outil |
 |---|---|---|
@@ -35,7 +35,7 @@ DISM /Online /Remove-Package /PackageName:Package_for_RollupFix~31bf3856ad364e35
 ```
 
 
-**UUP dans WSUS : le prérequis oublié.** Depuis mars 2023, les mises à jour de Windows 11 arrivent dans WSUS au format UUP. Deux conséquences côté serveur[^w7-uup][^w7-plan] :
+**UUP dans WSUS : le prérequis oublié.** Depuis mars 2023, les mises à jour de Windows 11 arrivent dans WSUS au format UUP. Deux conséquences côté serveur[^w8-uup][^w8-plan] :
 
 - **IIS doit savoir servir les fichiers `.wim` et `.msu`.** Les serveurs WSUS à jour (cumulative de février 2023 ou plus récente) ont ces deux types MIME. Sur un serveur ancien ou durci à la main, leur absence donne une erreur 404 sur le téléchargement, donc **0x80244019** côté poste.
 - **Il faut de la place** : Microsoft compte 10 Go de plus par version de Windows et par architecture.
@@ -48,7 +48,7 @@ DISM /Online /Remove-Package /PackageName:Package_for_RollupFix~31bf3856ad364e35
 
 **Signature et intégrité.** Chaque paquet et chaque fichier système est signé par Microsoft. Les **catalogues de signatures** (fichiers .cat) sont stockés dans `C:\Windows\System32\catroot` et leur base dans `catroot2`. Le client WSUS vérifie aussi que les fichiers téléchargés correspondent aux **empreintes** (hash) annoncées dans les métadonnées. Une mise à jour non signée par Microsoft (ou par un certificat explicitement approuvé pour la publication locale) est **refusée**.
 
-## 7.2 Les services impliqués
+## 8.2 Les services impliqués
 
 | Service | Nom | Rôle |
 |---|---|---|
@@ -62,7 +62,7 @@ DISM /Online /Remove-Package /PackageName:Package_for_RollupFix~31bf3856ad364e35
 
 > ⚠️ **Piège** — Désactiver `wuauserv` pour « bloquer les mises à jour » ne marche pas durablement : `WaaSMedicSvc` le réactive. On contrôle les mises à jour **par les stratégies** (GPO, Intune), pas en cassant les services.
 
-## 7.3 Les étapes d'une mise à jour
+## 8.3 Les étapes d'une mise à jour
 
 1. **Recherche** (*scan*) : l'agent demande à sa source (WSUS ou Windows Update) les **métadonnées**, puis évalue lui-même les **règles d'applicabilité** de chaque mise à jour (version, build, fichiers présents, prérequis, mises à jour déjà installées). Résultat : applicable, non applicable, ou déjà installée. **C'est le client qui décide de ce dont il a besoin**, pas le serveur.
 2. **Téléchargement** : via Delivery Optimization ou BITS selon la version et la configuration, dans `C:\Windows\SoftwareDistribution\Download`. Vérification des empreintes.
@@ -80,7 +80,7 @@ flowchart LR
 ```
 
 
-## 7.4 Le magasin de composants (WinSxS) et la CBS
+## 8.4 Le magasin de composants (WinSxS) et la CBS
 
 **CBS** (*Component-Based Servicing*) : Windows n'est pas un ensemble de fichiers posés en vrac, mais un ensemble de **composants** décrits par des **manifestes** (quels fichiers, quelles clés de registre, quelles dépendances). La CBS sait quelle version de chaque composant est installée, et laquelle doit l'être.
 
@@ -94,7 +94,7 @@ DISM /Online /Cleanup-Image /StartComponentCleanup     # supprime les anciennes 
 
 > ⚠️ **Piège** — `DISM /Online /Cleanup-Image /StartComponentCleanup /ResetBase` supprime **définitivement** les versions remplacées : on ne peut **plus désinstaller** aucune des mises à jour déjà installées. À réserver aux images de référence (masters), jamais sur un poste en production en plein cycle de déploiement.
 
-## 7.5 Le redémarrage en attente
+## 8.5 Le redémarrage en attente
 
 Une machine « installée, redémarrage en attente » **n'est pas corrigée**. Comment le savoir :
 
@@ -115,7 +115,7 @@ Test-Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\WindowsUpdate\Auto Up
 ```
 
 
-L'orchestrateur (`UsoSvc`) gère le moment du redémarrage selon les stratégies : **heures d'activité** (période pendant laquelle Windows ne redémarre pas seul), **échéances** (au-delà, le redémarrage est forcé), notifications à l'utilisateur. Les réglages sont vus au Ch.9 (GPO) et au Ch.12 (fenêtres de maintenance).
+L'orchestrateur (`UsoSvc`) gère le moment du redémarrage selon les stratégies : **heures d'activité** (période pendant laquelle Windows ne redémarre pas seul), **échéances** (au-delà, le redémarrage est forcé), notifications à l'utilisateur. Les réglages sont détaillés au Ch.9 ; leur place dans la GPO au Ch.13, les fenêtres de maintenance des serveurs au Ch.21.
 
 > 🧵 **Fil rouge — Jeudi 22 janvier 2026**
 >
@@ -128,7 +128,7 @@ L'orchestrateur (`UsoSvc`) gère le moment du redémarrage selon les stratégies
 > - On ne bloque pas Windows Update en désactivant des services ; on le pilote par stratégie.
 > - `/ResetBase` rend les mises à jour **non désinstallables**.
 
-[^w7-uup]: Microsoft, [Adding file types for Unified Update Platform on premises](https://techcommunity.microsoft.com/blog/windows-itpro-blog/adding-file-types-for-unified-update-platform-on-premises/3620876).
-[^w7-plan]: Microsoft Learn, [Plan your WSUS deployment](https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/plan/plan-your-wsus-deployment), section *UUP considerations*.
+[^w8-uup]: Microsoft, [Adding file types for Unified Update Platform on premises](https://techcommunity.microsoft.com/blog/windows-itpro-blog/adding-file-types-for-unified-update-platform-on-premises/3620876).
+[^w8-plan]: Microsoft Learn, [Plan your WSUS deployment](https://learn.microsoft.com/en-us/windows-server/administration/windows-server-update-services/plan/plan-your-wsus-deployment), section *UUP considerations*.
 
 ---

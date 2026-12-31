@@ -1,5 +1,5 @@
 ---
-title: Chapitre 13 — Microsoft Edge
+title: Chapitre 22 — Microsoft Edge
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Guide des mises à jour Windows et WSUS.md
 note: Guide des mises à jour Windows et WSUS
 up:
@@ -14,7 +14,7 @@ up:
 > - **Chromium** est le moteur open source de Google Chrome. Edge est construit dessus depuis 2020 : **une faille Chromium touche en général Chrome et Edge**.
 > - Le navigateur est l'application **la plus exposée** du poste : elle traite en permanence du contenu venu d'Internet.
 
-## 13.1 Les canaux et le rythme
+## 22.1 Les canaux et le rythme
 
 | Canal | Rythme | Usage |
 |---|---|---|
@@ -23,7 +23,7 @@ up:
 | **Beta** | la version majeure suivante, environ 2 semaines avant Stable | tester la prochaine version (pilote IT) |
 | **Dev** / **Canary** | hebdomadaire / quotidien | développeurs, curiosité ; pas en production |
 
-**Ce que change le passage à deux semaines.** Chrome a pris le même rythme, et Edge a suivi[^w13-cyc]. Pour une équipe MCS, la question du canal se repose :
+**Ce que change le passage à deux semaines.** Chrome a pris le même rythme, et Edge a suivi[^w22-cyc]. Pour une équipe MCS, la question du canal se repose :
 
 | Votre situation | Canal conseillé |
 |---|---|
@@ -31,13 +31,13 @@ up:
 | Applications métier fragiles, mode Internet Explorer, peu de testeurs | **Extended Stable** : une vraie campagne de test toutes les 8 semaines |
 | Parc mixte | Stable sur le pilote, Extended Stable en production : le pilote a jusqu'à 6 semaines d'avance |
 
-**Extended Stable ne dispense pas du rythme de sécurité.** Il espace les nouveautés, pas les correctifs. En décembre 2026, le canal Stable a reçu **cinq** publications en trois semaines (les 3, 10, 17, 18 et 21), et Extended Stable a été corrigé les 17 et 18[^w13-sec].
+**Extended Stable ne dispense pas du rythme de sécurité.** Il espace les nouveautés, pas les correctifs. En décembre 2026, le canal Stable a reçu **cinq** publications en trois semaines (les 3, 10, 17, 18 et 21), et Extended Stable a été corrigé les 17 et 18[^w22-sec].
 
-**Les dates à prévoir** (indicatives, publiées par Microsoft) : version 160 la semaine du 7 janvier 2027, prochaine Extended Stable ; version 164 la semaine du 4 mars ; version 168 celle du 29 avril[^w13-plan].
+**Les dates à prévoir** (indicatives, publiées par Microsoft) : version 160 la semaine du 7 janvier 2027, prochaine Extended Stable ; version 164 la semaine du 4 mars ; version 168 celle du 29 avril[^w22-plan].
 
-Les failles Chromium **exploitées** (0-day) sont régulières : Google publie un correctif de Chrome, Microsoft publie l'équivalent pour Edge en général dans les jours qui suivent. En novembre 2026, CVE-2026-125350, exploitée, a été corrigée le 9 dans Edge Stable et le 10 dans Extended Stable[^w13-sec]. Pour le MCS, **Edge est donc un cycle à part, beaucoup plus rapide que le Patch Tuesday**.
+Les failles Chromium **exploitées** (0-day) sont régulières : Google publie un correctif de Chrome, Microsoft publie l'équivalent pour Edge en général dans les jours qui suivent. En novembre 2026, CVE-2026-125350, exploitée, a été corrigée le 9 dans Edge Stable et le 10 dans Extended Stable[^w22-sec]. Pour le MCS, **Edge est donc un cycle à part, beaucoup plus rapide que le Patch Tuesday**.
 
-## 13.2 Le mécanisme de mise à jour
+## 22.2 Le mécanisme de mise à jour
 
 - Edge se met à jour par son propre composant, **Microsoft Edge Update** (`MicrosoftEdgeUpdate.exe`), avec deux services (`edgeupdate`, `edgeupdatem`) et des **tâches planifiées** qui vérifient régulièrement la disponibilité d'une nouvelle version **directement chez Microsoft**.
 - Il est **aussi** publié dans **WSUS** (produit *Microsoft Edge*, classification *Updates*), et dans Intune / ConfigMgr.
@@ -56,7 +56,7 @@ Les valeurs se trouvent sous `HKLM\SOFTWARE\Policies\Microsoft\EdgeUpdate`, avec
 >
 > Si Edge Update reste libre de se mettre à jour **et** que l'équipe approuve Edge dans WSUS, c'est le plus rapide qui gagne : le navigateur se met à jour seul depuis Internet, et le groupe test ne teste rien. **Choisir un seul mécanisme maître** (WSUS ou Edge Update piloté par stratégie), le documenter, et vérifier sur le pilote que l'installation fonctionne avec les stratégies choisies.
 
-## 13.3 La cadence bi-hebdomadaire
+## 22.3 La cadence bi-hebdomadaire
 
 Un rythme de **deux passes par semaine, avec un groupe test, principalement pour les mises à jour de sécurité**, est adapté au rythme Chromium. Une organisation possible :
 
@@ -83,8 +83,8 @@ Un rythme de **deux passes par semaine, avec un groupe test, principalement pour
 > - Un seul mécanisme maître (WSUS ou Edge Update piloté), sinon le groupe test ne sert à rien.
 > - 0-day Chromium exploité : production sous 24 à 48 h.
 
-[^w13-cyc]: Microsoft, [Faster updates, enterprise-friendly schedule: the new Microsoft Edge release cycle](https://blogs.windows.com/msedgedev/2026/06/11/faster-updates-enterprise-friendly-schedule-the-new-microsoft-edge-release-cycle/), 11 juin 2026.
-[^w13-sec]: Microsoft Learn, [Release notes for Microsoft Edge Security Updates](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security), consulté le 24 décembre 2026.
-[^w13-plan]: Microsoft Learn, [Microsoft Edge release schedule](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-release-schedule).
+[^w22-cyc]: Microsoft, [Faster updates, enterprise-friendly schedule: the new Microsoft Edge release cycle](https://blogs.windows.com/msedgedev/2026/06/11/faster-updates-enterprise-friendly-schedule-the-new-microsoft-edge-release-cycle/), 11 juin 2026.
+[^w22-sec]: Microsoft Learn, [Release notes for Microsoft Edge Security Updates](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-relnotes-security), consulté le 24 décembre 2026.
+[^w22-plan]: Microsoft Learn, [Microsoft Edge release schedule](https://learn.microsoft.com/en-us/deployedge/microsoft-edge-release-schedule).
 
 ---

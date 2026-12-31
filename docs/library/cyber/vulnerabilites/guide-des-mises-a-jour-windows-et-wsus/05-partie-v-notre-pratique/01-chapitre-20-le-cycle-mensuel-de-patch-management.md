@@ -1,5 +1,5 @@
 ---
-title: Chapitre 12 — Le cycle mensuel de patch management
+title: Chapitre 20 — Le cycle mensuel de patch management
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Guide des mises à jour Windows et WSUS.md
 note: Guide des mises à jour Windows et WSUS
 up:
@@ -15,7 +15,7 @@ up:
 > - Un **anneau** (*ring*) est un groupe de machines qui reçoit les mises à jour à une étape donnée : d'abord un petit groupe, puis de plus en plus large. Dans WSUS, un anneau = un **groupe d'ordinateurs**.
 > - Une **dérogation** est une exception écrite, datée et validée, à la règle de mise à jour.
 
-## 12.1 Le processus de bout en bout
+## 20.1 Le processus de bout en bout
 
 ```mermaid
 flowchart LR
@@ -27,16 +27,16 @@ flowchart LR
 
 | Étape | Question | Chapitre |
 |---|---|---|
-| Inventaire | Qu'avons-nous (produits, versions, éditions, rôles) ? | Ch.2, 3 |
-| Veille | Qu'est-ce qui a été publié, qu'est-ce qui casse ? | Ch.5, 6 |
-| Qualification | Quelle urgence pour nous ? | Ch.6 |
-| Test | Est-ce que ça casse chez nous ? | §12.5 |
-| Déploiement | Comment, quand, pour qui ? | §12.2 à 12.4, Ch.10 |
-| Vérification | Est-ce réellement actif ? | §12.7 |
-| Rapport | Comment le prouver ? | §12.7 |
+| Inventaire | Qu'avons-nous (produits, versions, éditions, rôles) ? | Ch.3, 4 |
+| Veille | Qu'est-ce qui a été publié, qu'est-ce qui casse ? | Ch.6, 7 |
+| Qualification | Quelle urgence pour nous ? | Ch.7 |
+| Test | Est-ce que ça casse chez nous ? | §20.5 |
+| Déploiement | Comment, quand, pour qui ? | §20.2 à 20.4, Ch.16 |
+| Vérification | Est-ce réellement actif ? | §20.7 |
+| Rapport | Comment le prouver ? | §20.7 |
 | Amélioration | Qu'apprend-on de ce mois ? | post-mortem |
 
-## 12.2 Les anneaux
+## 20.2 Les anneaux
 
 | Anneau | Contenu | Rôle |
 |---|---|---|
@@ -49,9 +49,9 @@ flowchart LR
 >
 > Un pilote composé uniquement des postes de l'équipe IT ne teste rien de l'application de tiers payant, du logiciel de numérisation ou de l'imprimante de l'agence. Construire le pilote **à partir de l'inventaire** : chaque modèle de poste, chaque application critique et chaque site doit y être représenté, avec un **référent** qui sait signaler un problème.
 
-## 12.3 Le cycle mensuel en J+n
+## 20.3 Le cycle mensuel en J+n
 
-J = le Patch Tuesday (2e mardi, ~19 h à Paris). Le cycle ci-dessous est celui de l'équipe d'ORIAN, réécrit en J+n (Ch.5) :
+J = le Patch Tuesday (2e mardi, ~19 h à Paris). Le cycle ci-dessous est celui de l'équipe d'ORIAN, réécrit en J+n (Ch.6) :
 
 | Jour | Applicatifs (.NET, serveurs applicatifs, composants tiers…) | Système (cumulatives Windows) | Autres |
 |---|---|---|---|
@@ -78,22 +78,22 @@ flowchart LR
 > 💡 **Exemple — Les vraies dates, de novembre 2026 à janvier 2027**
 >
 > - **Novembre 2026** : J = mardi 10. **J+1 = mercredi 11 novembre, jour férié** (Armistice). La qualification et le pilote applicatif glissent au jeudi 12 : à prévoir dans le planning d'astreinte. J+8 = 18 ; J+15 = 25 ; J+22 = 2 décembre. Patch Tuesday suivant : 8 décembre (J+28).
-> - **Décembre 2026** : J = mardi 8 ; J+8 = 16 ; J+15 = **mercredi 23 décembre**, effectifs réduits. Décision à prendre en CAB dès novembre : avancer la production système, ou la décaler début janvier avec une analyse de risque écrite. Les publications du 10 et du 11 décembre (Ch.5) sont tombées **entre J et le pilote** : le pilote du 16 est donc parti avec la dernière version, sans refaire le cycle.
+> - **Décembre 2026** : J = mardi 8 ; J+8 = 16 ; J+15 = **mercredi 23 décembre**, effectifs réduits. Décision à prendre en CAB dès novembre : avancer la production système, ou la décaler début janvier avec une analyse de risque écrite. Les publications du 10 et du 11 décembre (Ch.6) sont tombées **entre J et le pilote** : le pilote du 16 est donc parti avec la dernière version, sans refaire le cycle.
 > - **Janvier 2027** : J = mardi 12 ; J+1 = 13 ; J+8 = 20 ; J+15 = 27 ; J+22 = 3 février. Patch Tuesday suivant : 9 février (J+28). C'est le mois du dernier correctif gratuit de Server 2016 : le déployer sur **tous** les 2016, y compris ceux qu'on va éteindre.
 
 **Forces et limites de ce cycle**
 
 | Forces | Limites | Réponse |
 |---|---|---|
-| progressif, séparation applicatifs/système | les failles système exploitées attendent **15 jours** | **voie d'urgence** (§12.4) |
+| progressif, séparation applicatifs/système | les failles système exploitées attendent **15 jours** | **voie d'urgence** (§20.4) |
 | nettoyage planifié, donc réellement fait | formulation en « Nième mercredi » piégeuse | J+n |
 | rythme connu de tous (CAB, utilisateurs) | jours fériés et congés (novembre, décembre, mai, août) | calendrier annuel publié en janvier |
-| | serveurs et postes au même jour | vagues serveurs avec fenêtres dédiées (§12.8) |
+| | serveurs et postes au même jour | vagues serveurs avec fenêtres dédiées (§20.8) |
 | | la préversion de la 4e semaine n'est pas exploitée | l'installer sur le pilote IT à J+22 : un mois d'avance sur les régressions |
 
-## 12.4 La voie d'urgence
+## 20.4 La voie d'urgence
 
-Déclenchée par une qualification **P0** (Ch.6) : faille exploitée sur un actif exposé ou critique, OOB de sécurité, alerte CERT-FR.
+Déclenchée par une qualification **P0** (Ch.7) : faille exploitée sur un actif exposé ou critique, OOB de sécurité, alerte CERT-FR.
 
 | Étape | Délai indicatif | Qui |
 |---|---|---|
@@ -105,7 +105,7 @@ Déclenchée par une qualification **P0** (Ch.6) : faille exploitée sur un acti
 | Mesures temporaires si le correctif ne peut pas être déployé (désactiver un rôle, bloquer un port, isoler) | en parallèle | RSSI, réseau |
 | Vérification (UBR, état WSUS, scanner) et compte rendu | H+72 | MCS |
 
-## 12.5 Tests, suspension et retour arrière
+## 20.5 Tests, suspension et retour arrière
 
 **Que tester sur le pilote** (tests de fumée, en quelques minutes par poste) : démarrage et ouverture de session, VPN, impression, applications métier critiques, accès aux partages, lecture de documents, visioconférence, périphériques spécifiques (numériseurs, lecteurs de cartes).
 
@@ -121,18 +121,18 @@ Déclenchée par une qualification **P0** (Ch.6) : faille exploitée sur un acti
 
 > ⚠️ **Piège** — Retirer une cumulative, c'est retirer **tous** les correctifs de sécurité du mois. Ce n'est jamais une décision technique seule : c'est une décision de risque, prise avec la RSSI, limitée dans le temps.
 
-## 12.6 Dérogations
+## 20.6 Dérogations
 
 Une dérogation contient au minimum : machines concernées, correctif(s) non installé(s), raison, **mesures compensatoires** (isolement réseau, désactivation d'un service, surveillance renforcée), **date de fin**, validation RSSI. Elle est revue à chaque cycle. Une dérogation sans date de fin n'est pas une dérogation, c'est un oubli organisé. Modèle en Annexe C.
 
-## 12.7 Vérifier et prouver
+## 20.7 Vérifier et prouver
 
 **Trois sources qui ne disent pas la même chose :**
 
 | Source | Ce qu'elle mesure | Limite |
 |---|---|---|
 | **WSUS** | ce que les clients ont **déclaré** à leur dernier rapport | une machine silencieuse garde un état ancien ; hors support = « conforme » |
-| **UBR** (registre, inventaire) | le niveau de cumulative **réellement installé et actif** | ne couvre pas .NET, Office, Edge ; valeur différente en hotpatch (Ch.2) |
+| **UBR** (registre, inventaire) | le niveau de cumulative **réellement installé et actif** | ne couvre pas .NET, Office, Edge ; valeur différente en hotpatch (Ch.3) |
 | **Scanner de vulnérabilités** | les failles détectables depuis le réseau ou un agent | faux positifs (KB remplacée, redémarrage en attente, détection par version de fichier) |
 
 Une conformité sérieuse **croise** les trois et traite les écarts.
@@ -148,17 +148,21 @@ Une conformité sérieuse **croise** les trois et traite les écarts.
 
 **Un chiffre honnête se présente avec son dénominateur.** « 97,8 % » n'a de sens que si l'on dit : 97,8 % de quoi, mesuré quand, avec combien de machines qui n'ont pas répondu. Les trois lignes à toujours joindre au taux : le nombre de machines **connues de l'annuaire mais absentes de WSUS**, les silencieuses, les versions hors support.
 
-**Le cadre** : le guide d'hygiène informatique de l'ANSSI demande une politique de mises à jour définie et appliquée ; l'ISO/IEC 27001:2022 en fait une mesure (A.8.8, gestion des vulnérabilités techniques) ; la directive **NIS2** inclut la gestion des vulnérabilités parmi les mesures exigées des entités concernées. En France, elle est transposée par la loi du 23 décembre 2026, dite « loi Résilience »[^w12-res] ; ses décrets restent à suivre sur le site de l'ANSSI. Pour le secteur financier, **DORA** et son règlement délégué 2024/1774 sont plus précis : l'article 10 demande une procédure de gestion des correctifs, des délais, une procédure d'urgence, et une analyse de vulnérabilités **au moins hebdomadaire** sur les actifs qui soutiennent des fonctions critiques ou importantes[^w12-dora]. Dans tous les cas, l'auditeur demandera : **la politique, les délais, la preuve, les exceptions**.
+**Le cadre** : le guide d'hygiène informatique de l'ANSSI demande une politique de mises à jour définie et appliquée ; l'ISO/IEC 27001:2022 en fait une mesure (A.8.8, gestion des vulnérabilités techniques) ; la directive **NIS2** inclut la gestion des vulnérabilités parmi les mesures exigées des entités concernées. En France, elle est transposée par la loi du 23 décembre 2026, dite « loi Résilience »[^w20-res] ; ses décrets restent à suivre sur le site de l'ANSSI. Pour le secteur financier, **DORA** et son règlement délégué 2024/1774 sont plus précis : l'article 10 demande une procédure de gestion des correctifs, des délais, une procédure d'urgence, et une analyse de vulnérabilités **au moins hebdomadaire** sur les actifs qui soutiennent des fonctions critiques ou importantes[^w20-dora]. Dans tous les cas, l'auditeur demandera : **la politique, les délais, la preuve, les exceptions**.
 
-## 12.8 Encart : les serveurs
+La définition précise de ces indicateurs, leurs cibles et le bilan mensuel sont au Ch.24.
+
+## 20.8 Encart : les serveurs
 
 - **Ordre** : serveurs de test, puis non critiques, puis critiques ; **le serveur WSUS et les serveurs exposés tôt** dans la séquence.
 - **Contrôleurs de domaine** : un par un, en vérifiant la réplication entre chaque ; jamais tous la même nuit.
 - **Clusters** : *Cluster-Aware Updating* (CAU) bascule les rôles d'un nœud à l'autre pendant la mise à jour.
 - **Avant** : sauvegarde ou instantané (*snapshot*) vérifié pour les serveurs critiques, fenêtre de maintenance convenue avec le métier, plan de retour arrière.
-- **Windows Server 2016** : approuver la SSU **et** la cumulative (Ch.4) ; fin de support le **12 janvier 2027**.
-- **Hotpatch** sur Server 2025 : possible via Azure Arc, sans supplément depuis mai 2026, hors WSUS (Ch.14).
-- **Serveurs IIS exposés** : à traiter en premier quand un OOB touche IIS, comme le 10 décembre 2026 (Ch.5).
+- **Windows Server 2016** : approuver la SSU **et** la cumulative (Ch.5) ; fin de support le **12 janvier 2027**.
+- **Hotpatch** sur Server 2025 : possible via Azure Arc, sans supplément depuis mai 2026, hors WSUS (Ch.25).
+- **Serveurs IIS exposés** : à traiter en premier quand un OOB touche IIS, comme le 10 décembre 2026 (Ch.6).
+
+Le Ch.21 reprend chacun de ces points, avec les vérifications à faire avant, pendant et après la fenêtre.
 
 > 🧵 **Fil rouge — Mardi 10 novembre 2026 (et après)**
 >
@@ -173,7 +177,7 @@ Une conformité sérieuse **croise** les trois et traite les écarts.
 > - Pilote représentatif ; suspendre = retirer l'approbation ; désinstaller = décision de risque + dérogation.
 > - Prouver = croiser WSUS, UBR et scanner ; suivre les silencieux, les hors-support, les redémarrages en attente.
 
-[^w12-res]: [Loi n° 2026-1234 du 23 décembre 2026](https://www.senat.fr/dossier-legislatif/pjl24-033.html) relative à la résilience des infrastructures critiques et au renforcement de la cybersécurité, JO du 24 décembre 2026 (dossier du Sénat).
-[^w12-dora]: Règlement délégué (UE) 2024/1774, article 10, sur [EUR-Lex](https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj).
+[^w20-res]: [Loi n° 2026-1234 du 23 décembre 2026](https://www.senat.fr/dossier-legislatif/pjl24-033.html) relative à la résilience des infrastructures critiques et au renforcement de la cybersécurité, JO du 24 décembre 2026 (dossier du Sénat).
+[^w20-dora]: Règlement délégué (UE) 2024/1774, article 10, sur [EUR-Lex](https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj).
 
 ---

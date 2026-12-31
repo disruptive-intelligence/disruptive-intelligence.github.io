@@ -1,5 +1,5 @@
 ---
-title: Chapitre 3 — Le cycle de vie
+title: Chapitre 4 — Le cycle de vie
 source: Cyber/07 Vulnérabilités & MCS/Maintenir dans la durée/Guide des mises à jour Windows et WSUS.md
 note: Guide des mises à jour Windows et WSUS
 up:
@@ -16,14 +16,14 @@ combien de temps une version est corrigée
 > - **Fin de service** (*end of servicing*, *end of updates*) : date après laquelle Microsoft ne publie **plus aucun correctif**, même de sécurité, pour cette version. La machine continue de démarrer, mais chaque nouvelle faille découverte reste ouverte pour toujours.
 > - **Support standard / étendu** (*mainstream / extended*) : pour les produits à cycle fixe (serveurs, LTSC). Pendant le support standard : correctifs de sécurité + améliorations. Pendant le support étendu : **correctifs de sécurité uniquement**. Après : plus rien.
 
-## 3.1 Les deux politiques de Microsoft
+## 4.1 Les deux politiques de Microsoft
 
 | Politique | Produits | Principe |
 |---|---|---|
 | **Modern Lifecycle Policy** | Windows 11 (hors LTSC), Microsoft 365 Apps, Edge | chaque **version** a une durée de vie fixe (24 ou 36 mois) ; rester supporté = **changer de version** régulièrement |
 | **Fixed Lifecycle Policy** | Windows Server, Windows 11 LTSC, Office en licence perpétuelle | une date de fin annoncée dès la sortie (typiquement 5 ans standard + 5 ans étendu) |
 
-## 3.2 Les durées
+## 4.2 Les durées
 
 | Produit | Durée de support | Remarque |
 |---|---|---|
@@ -33,7 +33,7 @@ combien de temps une version est corrigée
 | Windows Server (LTSC) | 5 ans standard + 5 ans étendu | |
 | Windows 10 | fin le **14 octobre 2025** | puis **ESU** payantes (organisations : jusqu'à 3 ans) |
 
-## 3.3 Le calendrier concret (vérifié le 24 décembre 2026)
+## 4.3 Le calendrier concret (vérifié le 24 décembre 2026)
 
 **Windows 11**
 
@@ -59,25 +59,25 @@ combien de temps une version est corrigée
 | Windows 10, ESU grand public | prolongées jusqu'au **12 octobre 2027** (annonce de juin 2026) |
 | Windows 10 Entreprise LTSB 2016 | terminé le 13 octobre 2026 ; ESU payantes possibles |
 
-*Sources : pages de versions et de cycle de vie de Microsoft[^w3-rel][^w3-srv][^w3-2012][^w3-2016].*
+*Sources : pages de versions et de cycle de vie de Microsoft[^w4-rel][^w4-srv][^w4-2012][^w4-2016].*
 
 > 🧭 **Ce qui presse maintenant**
 >
 > 1. **Server 2016** : le Patch Tuesday du 12 janvier 2027 est le dernier gratuit. Chaque serveur doit avoir une décision écrite avant cette date : migrer, souscrire l'ESU, isoler ou éteindre.
-> 2. **23H2 Entreprise et Server 2012 R2** : les machines restantes ne reçoivent plus rien. Dans WSUS, elles paraissent conformes (§3.4).
+> 2. **23H2 Entreprise et Server 2012 R2** : les machines restantes ne reçoivent plus rien. Dans WSUS, elles paraissent conformes (§4.4).
 > 3. **12 octobre 2027** : une échéance triple, à inscrire dès maintenant au plan de charge. Ce jour-là s'arrêtent 24H2 Entreprise, 25H2 Famille/Pro et la deuxième année d'ESU de Windows 10.
 
 > ⚠️ **Piège — Les dates bougent**
 >
 > Microsoft a prolongé les ESU grand public de Windows 10 en juin 2026, par une simple note ajoutée à un billet de blog. Beaucoup de documents citent encore l'ancienne date. **Règle : une date de fin de support se vérifie à la source** (pages *Lifecycle* et *Windows release health* de Microsoft) au moment de la décision.
 
-## 3.4 Les ESU (*Extended Security Updates*)
+## 4.4 Les ESU (*Extended Security Updates*)
 
 Les ESU sont des **correctifs de sécurité payants** (critiques et importants uniquement, pas de nouvelles fonctions ni de correctifs non sécurité) pour un produit arrivé en fin de support.
 
 - **Mécanisme** : on achète une licence par machine et par an ; on installe et active une **clé ESU** sur la machine (pour Windows 10 commercial, avec `slmgr /ipk` puis `slmgr /ato` et l'identifiant d'activation de l'année). Une fois activée, la machine voit les mises à jour ESU via Windows Update ou WSUS comme une cumulative normale.
-- **Coût** : pour Windows 10 commercial, le prix **double chaque année** (61 $, puis 122 $, puis 244 $ par poste au tarif public) et les années sont **cumulatives** : on ne peut pas acheter l'année 2 sans l'année 1[^w3-esu]. Trois ans coûtent donc 427 $ par poste, souvent plus que l'avance prise sur un remplacement.
-- **Windows Server 2016** : jusqu'à trois années d'ESU, de janvier 2027 à janvier 2030[^w3-2016].
+- **Coût** : pour Windows 10 commercial, le prix **double chaque année** (61 $, puis 122 $, puis 244 $ par poste au tarif public) et les années sont **cumulatives** : on ne peut pas acheter l'année 2 sans l'année 1[^w4-esu]. Trois ans coûtent donc 427 $ par poste, souvent plus que l'avance prise sur un remplacement.
+- **Windows Server 2016** : jusqu'à trois années d'ESU, de janvier 2027 à janvier 2030[^w4-2016].
 - **Certains usages en sont dispensés** : des machines virtuelles Windows 10 hébergées dans Windows 365 ou Azure reçoivent l'ESU sans supplément. À vérifier au contrat avant d'acheter.
 - **Piège** : une machine dont la clé ESU n'est pas activée n'a **aucune** mise à jour applicable. Dans WSUS, elle paraît « à jour ».
 
@@ -93,7 +93,7 @@ Les ESU sont des **correctifs de sécurité payants** (critiques et importants u
 ```
 
 
-## 3.5 Piloter un parc par le cycle de vie
+## 4.5 Piloter un parc par le cycle de vie
 
 Une équipe MCS tient à jour un **tableau d'obsolescence** : pour chaque couple produit/version, le nombre de machines, la date de fin de service, l'action prévue (mise à niveau, remplacement, ESU, isolement) et le responsable. On le revoit chaque mois, et on alerte au plus tard **6 mois** avant une échéance (le temps de tester une mise à niveau, de commander du matériel, de négocier une dérogation).
 
@@ -107,10 +107,10 @@ Une équipe MCS tient à jour un **tableau d'obsolescence** : pour chaque couple
 > - Dernières échéances passées : 23H2 Entreprise (10 novembre 2026), Server 2012 R2 sous ESU (13 octobre 2026). Prochaines : **Server 2016 le 12 janvier 2027**, puis 24H2 Entreprise et 25H2 Pro le 12 octobre 2027.
 > - Une machine hors support paraît **conforme** dans WSUS : toujours croiser conformité **et** version.
 
-[^w3-rel]: Microsoft Learn, [Windows 11 release information](https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information), consulté le 24 décembre 2026.
-[^w3-srv]: Microsoft Learn, [Windows Server release information](https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info).
-[^w3-2012]: Microsoft Lifecycle, [Windows Server 2012 R2](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012-r2).
-[^w3-2016]: Microsoft Lifecycle, [Windows Server 2016](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016) ; [Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support](https://techcommunity.microsoft.com/t5/windows-it-pro-blog/plan-for-windows-server-2016-and-windows-10-2016-ltsb-end-of/ba-p/4496136).
-[^w3-esu]: Microsoft Learn, [Extended Security Updates program for Windows 10](https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates).
+[^w4-rel]: Microsoft Learn, [Windows 11 release information](https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information), consulté le 24 décembre 2026.
+[^w4-srv]: Microsoft Learn, [Windows Server release information](https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info).
+[^w4-2012]: Microsoft Lifecycle, [Windows Server 2012 R2](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2012-r2).
+[^w4-2016]: Microsoft Lifecycle, [Windows Server 2016](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016) ; [Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support](https://techcommunity.microsoft.com/t5/windows-it-pro-blog/plan-for-windows-server-2016-and-windows-10-2016-ltsb-end-of/ba-p/4496136).
+[^w4-esu]: Microsoft Learn, [Extended Security Updates program for Windows 10](https://learn.microsoft.com/en-us/windows/whats-new/extended-security-updates).
 
 ---
