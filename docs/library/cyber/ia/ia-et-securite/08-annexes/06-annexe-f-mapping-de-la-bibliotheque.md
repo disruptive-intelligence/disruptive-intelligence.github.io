@@ -24,6 +24,8 @@ up:
 |Certificats, mTLS, chiffrement|Ch. 12|[Certificats numériques et PKI en entreprise](../../../cryptographie/certificats-numeriques-et-pki-en-entreprise/index.md)|
 |Identités et Active Directory|Ch. 9, 23|[Identités et contrôle d'accès](../../../hardening/identites-et-controle-d-acces.md)|
 |Continuité et coupures|Ch. 16, 25|[Sauvegardes et reprise d'activité](../../../gouvernance/sauvegardes-et-reprise-d-activite/index.md)|
+|Preuve et enquête sur un agent|Ch. 9, 15 (15.6)|[Investigation numérique (forensic)](../../../forensic/investigation-numerique-forensic/index.md), [Forensic Windows par la pratique](../../../forensic/forensic-windows-par-la-pratique/index.md)|
+|Chaîne d’intégration et code|Ch. 18|[Sécurité applicative (AppSec)](../../../hardening/securite-applicative-appsec/index.md)|
 
 Chaque cours de la bibliothèque est autonome mais s’enrichit mutuellement. Les renvois sont informatifs, pas créateurs de dépendance.
 

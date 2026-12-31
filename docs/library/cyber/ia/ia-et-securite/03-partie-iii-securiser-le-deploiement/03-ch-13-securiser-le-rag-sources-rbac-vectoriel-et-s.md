@@ -15,6 +15,10 @@ Seuls les documents validés et provenant de sources approuvées doivent être i
 
 Le RAG poisoning (voir Ch.7) exploite précisément l’absence de ces contrôles. Un prestataire avec un accès en écriture trop large sur le SharePoint peut insérer un document malveillant qui sera indexé sans validation.
 
+**La qualité du fonds documentaire est un sujet de sécurité.** Beaucoup de projets indexent d’abord et trient ensuite. L’assistant répond alors avec une procédure abandonnée depuis trois ans, un brouillon jamais validé ou deux versions contradictoires du même contrat. Personne n’a attaqué qui que ce soit, et la décision prise est mauvaise. Un index sain a donc un responsable par source, une date de péremption par document, et une règle simple : ce qui n’est pas daté ni attribué n’entre pas.
+
+**Le RAG révèle aussi les anciennes erreurs de partage.** Un dossier ouvert à toute l’entreprise par négligence en 2019 ne posait guère de problème tant que personne ne connaissait son existence. L’assistant, lui, le trouve en une question. Avant d’indexer un espace partagé, il faut passer en revue les droits trop larges, en commençant par les dossiers de ressources humaines, de direction et de contentieux. Ce travail ingrat évite l’incident le plus fréquent des assistants bureautiques, celui où aucun contrôle n’a été contourné puisque les droits étaient faux.
+
 ## 13.2 RBAC vectoriel en détail
 
 L’implémentation du RBAC vectoriel passe par plusieurs étapes. Lors de l’indexation, chaque chunk de document est enrichi avec les métadonnées de permission : identifiant du propriétaire, groupe(s) autorisé(s), niveau de classification, date de validité. Ces métadonnées sont stockées dans la base vectorielle aux côtés du vecteur d’embedding.
@@ -44,5 +48,13 @@ Chaque réponse de l’assistant RAG doit citer les sources utilisées — les d
 L’anti-exfiltration complète la traçabilité : un filtre de sortie vérifie que la réponse ne contient pas de données que l’utilisateur n’est pas censé voir (même après le filtrage RBAC — défense en profondeur), de PII non pertinentes pour la requête, ou de patterns d’injection (l’attaquant tente d’injecter du code ou des URLs dans la réponse via un document RAG poisoned).
 
 **Bloquer le chargement automatique.** L’interface n’affiche ni image ni lien vers un domaine externe non approuvé. Cette mesure simple coupe le canal utilisé par EchoLeak (ch. 5).
+
+## 13.5 Quand l’agent cherche lui-même
+
+Le RAG classique prépare un index à l’avance. Les agents travaillent autrement : ils interrogent directement la messagerie, le partage de fichiers, le web ou une base, reformulent leur recherche et recommencent jusqu’à trouver. Cette recherche en direct a un avantage de sécurité réel. Les droits du système source s’appliquent à l’instant, sans copie à synchroniser, et un document supprimé disparaît vraiment.
+
+Elle ouvre en contrepartie trois difficultés. **Le contrôle à l’entrée disparaît** : plus aucun nettoyage ne précède la lecture, et un courriel reçu il y a deux minutes entre tel quel dans le contexte. **Le chemin devient imprévisible** : on ne sait plus à l’avance quelles sources seront lues, ce qui complique le test comme l’audit. **Les sources se mélangent** : une même réponse peut combiner un contrat confidentiel et une page web écrite par un inconnu.
+
+La parade consiste à garder l’étiquette collée à la donnée. Chaque extrait conserve son origine et son niveau de confiance, du début à la fin de la tâche. Dès qu’un contenu externe a été lu, l’agent perd certains droits pour le reste de la session : il ne peut plus envoyer, ni modifier, ni consulter les sources les plus sensibles sans validation. C’est l’application directe de la règle des trois conditions vue au chapitre 5.
 
 -----

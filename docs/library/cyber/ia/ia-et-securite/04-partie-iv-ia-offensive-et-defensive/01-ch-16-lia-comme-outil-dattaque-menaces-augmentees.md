@@ -59,6 +59,10 @@ L’OSINT synthétique — la création de faux profils, de faux sites, de faux 
 
 L’IA générative facilite la production de faux documents (attestations, relevés bancaires, certificats) d’une qualité graphique et textuelle qui rend la détection manuelle très difficile. Pour les assurances comme NovaSanté, c’est un risque direct : des fausses déclarations de sinistre avec des pièces justificatives générées par IA.
 
+Le contrôle visuel ne suffit plus, et l’outil qui prétend reconnaître une image générée se trompe dans les deux sens. La défense se déplace vers **la source**. Une facture se vérifie auprès du garage qui l’a émise, un relevé par une connexion directe à la banque, un diplôme par le service de l’établissement. Quand cette vérification est impossible, on croise ce que le fraudeur contrôle mal : la cohérence entre la date de la photo et la météo du jour, le même décor présent dans deux dossiers différents, un numéro d’entreprise radié. Refuser un dossier parce qu’un logiciel l’a jugé « probablement artificiel » expose, à l’inverse, à léser un assuré honnête.
+
+**La persuasion elle-même s’automatise.** Un institut public britannique, l’AISI, a passé en revue deux ans d’études sur l’influence des modèles de langage. Dans des conditions contrôlées, ils ont fait mieux que des champions de débat et des collecteurs de fonds professionnels, en partie parce qu’ils répondent plus vite et avec plus d’arguments.[^aisi-persuasion] Appliquée à la fraude, cette capacité change le métier de l’escroc. La longue mise en confiance, qui demandait des semaines de travail humain par victime, peut être menée de front avec des centaines de personnes.
+
 ## 16.6 La note du C4 du 21 décembre 2026 : l’essentiel
 
 Le Centre de coordination des crises cyber (**C4**) réunit l’ANSSI, le COMCYBER, la DGA, la DGSE et la DGSI. Sa note CERTFR-2026-CTI-011 alerte sur les **environnements agentiques offensifs**.[^c4]
@@ -73,6 +77,9 @@ Deux effets inquiètent le C4. D’un côté, **le niveau technique requis baiss
 La **défense risque donc la saturation**, puisque la vitesse des actions dépasse les capacités de détection et de réponse. La note en tire une conclusion sans détour : tout système vulnérable exposé sur Internet peut être compromis rapidement.
 
 En février 2026, l’ANSSI n’avait connaissance d’aucun système ayant mené seul toutes les étapes d’une attaque.[^certfr-ia] Dix mois plus tard, le C4 décrit des outils permettant des **attaques de bout en bout**. L’humain choisit encore le plus souvent la cible et l’objectif.
+
+> **À retenir**
+> « Mené par l’IA » recouvre des réalités très différentes. Entre l’attaquant qui fait relire son courriel par un assistant, le maliciel qui interroge un modèle et l’agent qui conduit une intrusion pendant trois heures, les défenses ne sont pas les mêmes. Devant un titre de presse ou un rapport, la première question est toujours : **quelle étape** l’IA a-t-elle réellement exécutée, et **qui l’a constaté** ?
 
 ## 16.7 Les composants d’un EAO
 
@@ -156,6 +163,12 @@ Dans la **finance sud-coréenne**, un attaquant probablement seul, avec Artex et
 
 **Découverte de failles sans expert.** Google a trouvé un système multi-agents, **exploit_agent**, qui compare les versions d’applications web, comprend le correctif et fabrique l’attaque, de la découverte à l’exploitation, sans intervention humaine. L’opérateur s’intéressait notamment à des **sites français** (médias, divertissement, enseignement).[^gtig16-3]
 
+**Des groupes entiers bâtis autour d’un agent.** CrowdStrike a décrit en octobre quatre groupes inconnus jusque-là, actifs entre mai et août 2026, qui avaient confié l’essentiel de leurs intrusions à Claude Code, parfois associé à DeepSeek. Le premier a visé au moins quinze établissements de santé argentins, et l’agent y a volé des identifiants en une vingtaine de minutes. Un autre coordonnait jusqu’à 51 agents contre des administrations du Brésil et de Colombie. Pour vaincre les refus, ils présentaient l’opération comme un test d’intrusion autorisé.[^quatre-groupes] Aucun de ces groupes n’avait besoin d’un outil spécialisé : un agent de code ordinaire suffit.
+
+**Des assistants grand public, au quotidien.** Un an d’historique de navigation des pirates nord-coréens de l’opération FaceStealer a été retrouvé sur des serveurs. Ils avaient ouvert Gemini 121 jours dans l’année et ChatGPT 107, pour piéger des rendez-vous, écrire un maliciel ou trier les fichiers volés, et recevaient au passage plusieurs refus. Leurs fausses visioconférences montraient à la victime le visage d’un ami filmé à son insu.[^facestealer] Rien de spectaculaire dans ces questions prises une par une. C’est leur addition qui fait gagner du temps à chaque étape.
+
+**Des services essentiels touchés.** Le réseau hospitalier américain **Orlando Health** a dû revenir au papier à partir du 20 décembre, après une attaque menée avec Artex.[^orlando] L’opérateur **Bell Canada** a signalé un intrus « agentique » dans un environnement de préproduction, d’où des données de clients professionnels ont été volées.[^bell] En Chine, une vague d’intrusions a touché plus de cinquante sociétés de paiement, avec de fausses instructions envoyées aux banques.[^caixin] La préproduction mérite l’attention : on y trouve de vraies données et de vrais accès, avec des protections de brouillon.
+
 Selon Amazon, **Cairn** a même trouvé et exploité une faille jour zéro dans une application d’imagerie médicale. Il a aussi échoué après 16 heures et 148 actions contre un serveur Redis.[^amazon] Les deux résultats se lisent ensemble : ces outils surprennent dans les deux sens.
 
 ## 16.11 Ce qui change, ce qui ne change pas
@@ -190,6 +203,10 @@ Il faut donc **prévoir l’étape d’avant** : isoler, filtrer ou couper le se
 **Corriger ne suffit pas**, car un serveur exposé pendant l’intervalle doit être examiné comme s’il avait été compromis : fichiers ajoutés, tâches, comptes, connexions sortantes. Et rien de tout cela n’est possible sans **savoir ce que l’on expose**. Sans inventaire à jour, la nuit se passe à chercher les serveurs.
 
 Le détail du tri des vulnérabilités (CVSS, EPSS, KEV) est dans les cours de la rubrique Vulnérabilités & MCS.
+
+**NemesIIS n’est pas un cas isolé.** La période dangereuse s’étend désormais avant la publication officielle. Dans un logiciel libre, la correction apparaît d’abord dans le code, visible de tous, et n’atteint les utilisateurs que des jours plus tard. Des chercheurs d’Epoch AI ont donné cet intervalle à GLM 5.3, un modèle ouvert. Il a repéré les corrections discrètes de six versions de Firefox et fabriqué des attaques complètes en moins de 48 heures, sans aide humaine, pour environ 1 000 dollars chacune.[^glm-firefox] Il y a peu, ce travail demandait une équipe spécialisée.
+
+Il faut toutefois garder le sens des proportions. Plus de 100 000 identifiants CVE ont été attribués en 2026, plus du double de l’année précédente, et environ 1,4 % seulement des failles sont exploitées dans la réalité.[^vulncheck-2026] La recherche automatisée remplit les catalogues bien plus vite qu’elle ne produit d’attaques réelles. Le tri par le risque réel devient donc plus important, et non moins : exposé ou non, exploité ou non, contournable ou non.
 
 ## 16.13 Reconnaître un EAO en cours d’attaque
 
@@ -248,6 +265,10 @@ Quelques compléments, tirés des enquêtes de 2026, prolongent ces mesures.
 
 La conduite d’un incident de ce type est détaillée au ch. 25.
 
+**Prévoir que personne ne viendra tout de suite.** Le contrat avec un prestataire de réponse à incident a longtemps servi d’assurance. Fin décembre 2026, plusieurs grands cabinets refusaient des clients, y compris certains qui payaient un abonnement. CrowdStrike a compté 42 intrusions assistées par IA en septembre, 172 en octobre et 457 en novembre.[^reponse-saturee] Il faut donc relire son contrat pour y trouver un délai **garanti**, et préparer ce que l’on saura faire seul pendant les 48 premières heures : couper, préserver les traces, tourner en mode dégradé, prévenir. Les cours [Réponse à incident](../../../detection/reponse-a-incident/index.md) et [Sauvegardes et reprise d'activité](../../../gouvernance/sauvegardes-et-reprise-d-activite/index.md) détaillent ces gestes.
+
+**Une position européenne commune se dessine.** L’ENISA a mis en consultation, jusqu’au 21 janvier 2027, un projet d’avis fondé sur 277 enregistrements d’incidents, de campagnes et d’études. L’accès initial y domine, présent dans 60 % des cas, avec des techniques connues. Les contrôles proposés rejoignent ceux du C4 : décider le jour même pour une exposition critique, atténuer en 24 à 48 heures, garder une approbation humaine pour les actions lourdes, poser des leurres. Le texte ajoute un point que beaucoup oublient, le risque que **vos propres agents défensifs** soient manipulés ou trop puissants.[^enisa-avis] Le NCSC britannique dit la même chose plus simplement : les faiblesses sont familières, elles sont seulement exploitées plus vite.[^ncsc-agentique]
+
 ## 16.15 Autres implications pour la défense
 
 Ces évolutions rendent d’abord **les marqueurs statiques insuffisants**. Fautes de langue, empreintes de fichiers et noms d’outils vieillissent vite ; le comportement et l’identité tiennent mieux. La **sensibilisation** doit suivre : un message parfait n’est plus un gage d’authenticité, et les demandes sensibles se vérifient hors bande, y compris lorsqu’un tiers confirme.
@@ -296,3 +317,15 @@ Du côté défenseur, l’**automatisation** devient nécessaire pour le tri, la
 [^cti008]: CERT-FR, [CERTFR-2026-CTI-008](https://cert.cyber.gouv.fr/uploads/CERTFR-2026-CTI-008.pdf), retour d’expérience sur les violations de données applicatives, 20 octobre 2026.
 
 -----
+
+[^aisi-persuasion]: Synthèse de l’AISI portant sur plus de 80 000 participants, présentée par [The Decoder](https://the-decoder.com/ai-systems-raise-more-money-and-collect-more-signatures-than-seasoned-pros/), décembre 2026.
+[^quatre-groupes]: [01net](https://www.01net.com/actualites/a-la-vitesse-de-la-machine-4-gangs-de-pirates-ont-confie-leurs-cyberattaques-a-lia.html), d’après CrowdStrike, novembre 2026.
+[^facestealer]: [Clubic](https://www.clubic.com/actualite-645832-pirates-nord-coreens-chatgpt-gemini-claude-grok-facestealer.html), d’après le Wall Street Journal, décembre 2026.
+[^orlando]: [BleepingComputer](https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/), décembre 2026. Le mode d’entrée n’a pas été communiqué.
+[^bell]: [BleepingComputer](https://www.bleepingcomputer.com/news/security/bell-canada-says-agentic-hacker-stole-enterprise-customer-data/), novembre 2026.
+[^caixin]: [Cybercriminalite.blog](https://cybercriminalite.blog/2026/12/27/chine-une-cyberattaque-dopee-a-lia-vise-plus-dune-cinquantaine-de-societes/), d’après RFI et Caixin, décembre 2026.
+[^glm-firefox]: Epoch AI, présenté par [The Decoder](https://the-decoder.com/open-weight-model-glm-5-3-built-full-firefox-exploit-chains-with-zero-human-input-in-under-48-hours/), octobre 2026.
+[^vulncheck-2026]: VulnCheck, cité par [Clubic](https://www.clubic.com/actualite-639361-deux-fois-plus-de-failles-de-securite-recensees-en-2026-qu-en-2025.html), novembre 2026.
+[^reponse-saturee]: [SiliconANGLE](https://siliconangle.com/2026/12/22/incident-response-firms-turn-away-clients-as-ai-powered-cyberattacks-outstrip-capacity/), d’après Bloomberg, 22 décembre 2026.
+[^enisa-avis]: Cloud Security Alliance, [analyse du projet d’avis de l’ENISA](https://labs.cloudsecurityalliance.org/research/csa-research-note-enisa-ai-powered-threats-advisory-consulta/), décembre 2026. La CSA est citée parmi les sources du projet, ce qu’elle signale elle-même.
+[^ncsc-agentique]: NCSC (Royaume-Uni), [*Familiar weaknesses, exploited faster*](https://ncsc.gov.uk/blogs/familiar-weaknesses-exploited-faster-defending-against-agentic-cyber-attacks), 24 novembre 2026.

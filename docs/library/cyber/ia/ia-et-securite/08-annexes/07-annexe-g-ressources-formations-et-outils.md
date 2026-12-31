@@ -26,10 +26,16 @@ up:
 |NIST, NSA, CISA|Incidents d’agents en entraînement et évaluation (octobre 2026)|[nist.gov](https://www.nist.gov/news-events/news/2026/10/key-practices-incident-readiness-and-response-super-intelligence-training)|
 |NIST|AI RMF et AI 100-2 E2025 (attaques contre l’IA)|[csrc.nist.gov](https://csrc.nist.gov/pubs/ai/100/2/e2025/final)|
 |ANSSI|Sécurité d’un système d’IA générative (avril 2024)|[messervices.cyber.gouv.fr](https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-pour-un-systeme-dia-generative)|
-|ANSSI et BSI|Assistants de programmation (octobre 2024)|cyber.gouv.fr|
-|ANSSI|Développer la confiance dans l’IA par les risques cyber (février 2025)|cyber.gouv.fr|
+|ANSSI et BSI|Assistants de programmation (octobre 2024)|[cyber.gouv.fr](https://cyber.gouv.fr/actualites/lanssi-et-le-bsi-publient-leurs-recommandations-de-securite-concernant-les-assistants-de-programmation-bases-sur-lia/)|
+|ANSSI|Développer la confiance dans l’IA par les risques cyber (février 2025)|[messervices.cyber.gouv.fr](https://messervices.cyber.gouv.fr/guides/developper-la-confiance-dans-lia-par-une-approche-par-les-risques-cyber)|
 |CNIL|Recommandations IA et RGPD (juillet 2025)|[cnil.fr](https://www.cnil.fr/fr/developpement-des-systemes-dia-les-recommandations-de-la-cnil-pour-respecter-le-rgpd)|
-|NCSC (Royaume-Uni) et partenaires|Guidelines for secure AI system development (2023)|ncsc.gov.uk|
+|NCSC (Royaume-Uni) et partenaires|Guidelines for secure AI system development (2023)|[ncsc.gov.uk](https://www.ncsc.gov.uk/collection/guidelines-secure-ai-system-development)|
+|AISI (Royaume-Uni)|Bonnes pratiques pour les modèles avancés (décembre 2026)|[aisi.gov.uk](https://aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices)|
+|ISO/IEC|27090:2026, menaces de sécurité sur les systèmes d’IA|[dossier du site](https://disruptive-intelligence.github.io/dossiers/iso-iec-27090-securiser-l-ia-ce-que-la-norme-apporte-et-ce-qu-elle-laisse-de-cote/)|
+|ETSI|EN 304 223, exigences de base pour les modèles et systèmes d’IA (2026)|[etsi.org](https://www.etsi.org/deliver/etsi_en/304200_304299/304223/)|
+|NIST|Cyber AI Profile, IR 8596 (version préliminaire, décembre 2025)|[csrc.nist.gov](https://csrc.nist.gov/pubs/ir/8596/iprd)|
+|Commission européenne|Code de bonnes pratiques sur les contenus générés (juin 2026)|[digital-strategy.ec.europa.eu](https://digital-strategy.ec.europa.eu/en/faqs/code-practice-transparency-ai-generated-content)|
+|OWASP|AI Exchange, guide des menaces et contrôles|[owaspai.org](https://owaspai.org/)|
 
 ## Outils de sécurité IA
 
@@ -44,6 +50,9 @@ up:
 |Prisma AIRS (Palo Alto Networks, ex-Protect AI)|Plateforme|Sécurité des modèles et des agents|Commercial |
 |Nightfall               |DLP IA                       |Détection PII/secrets dans les flux IA  |Commercial |
 |Rebuff                  |Détection injection          |Projet archivé, à ne plus déployer      |Open source|
+|Blacklight (SpecterOps)|Investigation|Inventaire des traces d’agents sur un poste|Open source|
+|Model Signing (OpenSSF)|Intégrité|Signature et vérification des fichiers d’un modèle|Open source|
+|CycloneDX ML-BOM|Inventaire|Format de description des composants d’IA|Standard ouvert|
 
 ## Formations et certifications
 
@@ -68,8 +77,9 @@ up:
 |Publications CNIL — section IA     |Veille réglementaire données personnelles |
 |ArXiv — cs.CR + cs.AI              |Publications de recherche                 |
 |AI Incident Database               |Base de cas d’incidents IA documentés     |
+|SANS Internet Storm Center|Veille quotidienne, dont l’enquête sur les agents|
 
-**Sur ce site** : les analyses [Google : ARTEX et les cadres offensifs agentiques](https://disruptive-intelligence.github.io/analyses/google-artex-et-les-cadres-offensifs-agentiques-quand-l-intrusion-passe-a-la-vitesse-machine/) et [FBI : ARTEX, l’outil de pentest autonome devenu arme d’intrusion](https://disruptive-intelligence.github.io/analyses/fbi-artex-l-outil-de-pentest-autonome-devenu-arme-d-intrusion-a-la-vitesse-machine/) complètent le ch. 16.
+**Sur ce site** : les analyses [Google : ARTEX et les cadres offensifs agentiques](https://disruptive-intelligence.github.io/analyses/google-artex-et-les-cadres-offensifs-agentiques-quand-l-intrusion-passe-a-la-vitesse-machine/) et [FBI : ARTEX, l’outil de pentest autonome devenu arme d’intrusion](https://disruptive-intelligence.github.io/analyses/fbi-artex-l-outil-de-pentest-autonome-devenu-arme-d-intrusion-a-la-vitesse-machine/) complètent le ch. 16. L’analyse des [recommandations de l’ANSSI pour un système d’IA générative](https://disruptive-intelligence.github.io/analyses/recommandations-de-securite-pour-un-systeme-dia-generative/) accompagne les ch. 11 à 14.
 
 -----
 

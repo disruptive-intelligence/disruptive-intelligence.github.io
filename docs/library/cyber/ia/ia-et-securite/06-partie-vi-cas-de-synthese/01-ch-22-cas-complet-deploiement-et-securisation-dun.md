@@ -71,4 +71,12 @@ Le COMEX reçoit un rapport factuel et un plan de remédiation.
 
 **Retex.** Le threat model est mis à jour avec le vecteur « prestataire avec accès en écriture sur les sources RAG ». Le contrôle d’accès en écriture est revu : seuls les référents documentaires internes ont désormais l’accès en écriture direct, les prestataires passent par un workflow de soumission avec validation.
 
+## 22.6 Ce que ce cas enseigne
+
+Aucun des contrôles techniques n’a arrêté l’attaque. Le nettoyage a laissé passer le document, le filtre d’entrée regardait la question de l’utilisateur et non le contenu lu, et la réponse contaminée semblait parfaitement normale. **C’est une personne qui a donné l’alerte**, parce qu’elle connaissait son métier et trouvait l’adresse étrange. Elle l’a fait en quelques minutes, parce qu’elle savait à qui s’adresser.
+
+Deux choses ont ensuite limité les dégâts. L’assistant ne pouvait rien envoyer lui-même : il ne pouvait que conseiller, et il fallait un humain pour agir. Les journaux, eux, permettaient de retrouver les quatorze réponses. Sans cette trace, NovaSanté aurait dû prévenir ses 80 gestionnaires et relire trois jours d’activité.
+
+Le cas montre aussi une limite de l’organisation. Le document est resté trois jours en ligne. Le prestataire avait un droit d’écriture que personne n’avait réexaminé depuis deux ans, et ce droit était anodin tant que le SharePoint n’était lu que par des humains. **Brancher une IA sur un système change la valeur de tous les droits existants sur ce système.** C’est la vérification à faire avant chaque nouvelle source.
+
 -----

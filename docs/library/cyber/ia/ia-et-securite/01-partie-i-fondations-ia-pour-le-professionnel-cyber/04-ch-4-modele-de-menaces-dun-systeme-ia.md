@@ -93,6 +93,46 @@ L’articulation entre ces trois référentiels est la suivante : OWASP donne le
 
 *Les attaques contre l’IA générative selon le NIST. Au centre, l’objectif de l’attaquant ; autour, l’accès dont il a besoin. Figure : [NIST AI 100-2 E2025](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf), figure 2 (recadrée).*
 
+## 4.5 Les autres référentiels, et à quoi ils servent
+
+OWASP, ATLAS et le NIST AI RMF couvrent l’essentiel. D’autres textes sont apparus en 2025 et 2026, souvent cités dans les appels d’offres et les audits. Mieux vaut savoir ce que chacun apporte, et surtout ce qu’il n’apporte pas.
+
+**ISO/IEC 27090:2026**, publiée le 14 octobre 2026, est la norme internationale consacrée aux menaces de sécurité visant les systèmes d’IA. Elle décrit les façons de compromettre un système et propose des mesures pour chacune. Elle parle la langue de la famille 27000, ce qui aide à rattacher l’IA à un système de management existant. Ce sont des recommandations : **aucune organisation ne peut être « certifiée ISO 27090 »**, et un fournisseur qui l’affirme se trompe ou trompe. Le site lui consacre un [dossier complet](https://disruptive-intelligence.github.io/dossiers/iso-iec-27090-securiser-l-ia-ce-que-la-norme-apporte-et-ce-qu-elle-laisse-de-cote/).
+
+**ISO/IEC 42001** répond à une autre question : l’entreprise gère-t-elle l’IA de façon organisée ? Elle demande une politique, des rôles, des analyses d’impact et une amélioration continue. Elle est certifiable, et c’est elle que l’on rencontre dans les contrats. Un certificat 42001 atteste d’une organisation. Il ne dit pas que tel assistant résiste à une injection.
+
+**ETSI EN 304 223**, parue en janvier 2026, vient du monde des télécommunications européennes. Elle fixe des exigences de cybersécurité de base pour les modèles et les systèmes d’IA, de la conception au retrait. Son intérêt est d’être écrite sous forme d’exigences vérifiables, donc plus simples à reprendre dans un cahier des charges. Il ne faut pas la confondre avec les normes harmonisées attendues pour l’AI Act, qui donneront une présomption de conformité et dont l’élaboration a pris du retard.
+
+**Le *Cyber AI Profile* du NIST** (IR 8596) adapte à l’IA le cadre de cybersécurité que beaucoup d’entreprises utilisent déjà. Il distingue trois chantiers qu’on mélange trop souvent : sécuriser les systèmes d’IA, utiliser l’IA pour se défendre, et résister aux attaques menées avec l’IA. Il n’existe à ce jour qu’en version préliminaire, publiée en décembre 2025.[^cyber-ai-profile] Sa répartition en trois axes suffit déjà à organiser une feuille de route.
+
+**SAIF**, le cadre de Google, est pensé pour les équipes techniques. Il cartographie les risques à travers quatre couches, les données, l’infrastructure, le modèle et l’application, et a été étendu aux agents avec des contrôles sur leurs droits, la maîtrise par l’utilisateur et l’observabilité.[^saif] Son questionnaire en ligne fait une bonne première revue avec une équipe produit.
+
+Pour l’identité des agents, enfin, rien n’est encore stabilisé. Le NIST a lancé une initiative de normalisation, et son centre d’expertise a reçu plus de six cents réponses à une note de cadrage publiée en février 2026.[^nist-agents] Les choix faits aujourd’hui devront pouvoir évoluer.
+
+|Question posée|Texte à ouvrir en premier|
+|--------------|-------------------------|
+|Quels risques traiter dans mon application ?|OWASP LLM 2026, OWASP agents|
+|Comment un attaquant procède-t-il ?|MITRE ATLAS|
+|Que demander à un fournisseur ?|ETSI EN 304 223, ISO/IEC 27090|
+|Comment organiser la gouvernance ?|ISO/IEC 42001, NIST AI RMF|
+|Comment relier l’IA à mon plan de cybersécurité ?|NIST Cyber AI Profile|
+
+## 4.6 Construire un modèle de menaces, pas à pas
+
+Les référentiels donnent des listes. Un modèle de menaces répond à une question plus précise : **dans ce système-là, qui peut faire quoi, par quel chemin, et qu’est-ce qui l’arrête ?** Une demi-journée avec les bonnes personnes suffit pour un premier résultat, à condition de suivre un ordre.
+
+**Commencer par dessiner les flux.** On trace le trajet d’une demande, de l’utilisateur jusqu’à l’action, en marquant chaque endroit où du texte entre dans le contexte du modèle : la question, les documents retrouvés, la réponse d’un outil, la mémoire, la description d’un connecteur, le résumé d’une session passée. Ce dessin révèle presque toujours une source à laquelle personne n’avait pensé, un champ libre dans un ticket ou l’objet d’un courriel.
+
+**Marquer ensuite qui peut écrire dans chaque source.** C’est l’étape la plus rentable. Un document interne modifiable par deux cents personnes et trois prestataires n’est pas une source de confiance. Un formulaire public l’est encore moins. On obtient ainsi une frontière simple : d’un côté ce que l’entreprise maîtrise, de l’autre ce qu’un inconnu peut rédiger.
+
+**Regarder de l’autre côté ce que le système peut faire.** Pour chaque outil, on note l’action la plus grave possible, pas l’usage prévu. Un connecteur de messagerie « pour lire les demandes » sait peut-être aussi envoyer, transférer et supprimer. La triade du chapitre 5, contenu non fiable, données sensibles et sortie vers l’extérieur, se lit alors directement sur le schéma.
+
+**Raconter trois ou quatre scénarios complets.** Un bon scénario tient en quelques phrases, avec un attaquant, un point d’entrée, une suite d’étapes et une conséquence que le métier comprend. « Un prestataire modifie une procédure, l’assistant la cite pendant deux semaines, des remboursements sont payés à tort » vaut mieux qu’une ligne « RAG poisoning, risque élevé ». On prévoit aussi un scénario **sans attaquant**, où l’agent se trompe ou s’obstine.
+
+**Décider où l’on coupe.** Pour chaque scénario, on cherche le point où un contrôle ordinaire, extérieur au modèle, casse la chaîne : un droit retiré, une validation, un réseau fermé, un plafond. Si la seule barrière trouvée est « le modèle refusera », le scénario n’est pas traité.
+
+**Écrire ce que l’on accepte**, avec un nom et une date. Le modèle de menaces se relit ensuite à chaque changement qui modifie le schéma : nouveau connecteur, nouvelle source, nouveau modèle, nouveau public. La méthode générale, avec STRIDE et les arbres d’attaque, est développée dans le cours [Threat modeling](../../../notions/threat-modeling.md).
+
 > **🔵 Fil rouge — Épisode 3**
 > Karim utilise le framework OWASP Top 10 for LLM (numérotation 2026) pour cartographier les risques des trois cas d’usage de NovaSanté. Résultat :
 >
@@ -112,3 +152,7 @@ L’articulation entre ces trois référentiels est la suivante : OWASP donne le
 [^atlas-data]: MITRE, [données d’ATLAS](https://github.com/mitre-atlas/atlas-data), version 2026.12 (décompte fait sur le fichier publié).
 
 -----
+
+[^cyber-ai-profile]: NIST, [IR 8596, version préliminaire](https://csrc.nist.gov/pubs/ir/8596/iprd), 16 décembre 2025.
+[^saif]: Google, [*Secure AI Framework*](https://saif.google/) et [présentation de l’extension aux agents](https://blog.google/technology/safety-security/ai-security-frontier-strategy-tools/).
+[^nist-agents]: NIST, [*AI Agent Standards Initiative*](https://www.nist.gov/caisi/ai-agent-standards-initiative) et [projet du NCCoE sur l’identité des agents](https://pages.nist.gov/nccoe-ai-identity/).

@@ -46,6 +46,24 @@ Ces étapes reprennent les recommandations de la CISA et d’Unit 42.[^cisa-aof-
 
 Karim organise deux exercices par an. Le premier rejoue l’empoisonnement du RAG. Le second simule un EAO : le prestataire envoie de vraies rafales sur un environnement de test, la nuit, sans prévenir l’astreinte. On mesure trois délais : détection, décision, coupure effective.
 
+## 25.4 Cas pratique : une facture, un poste, une clé
+
+Un lundi matin, le contrôle de gestion de NovaSanté transmet à Karim un courriel automatique : la consommation du compte cloud de développement a dépassé 11 000 euros pendant le week-end, contre 300 euros par mois d’habitude. Personne n’a travaillé.
+
+**Le premier réflexe serait de changer la clé et de reprendre sa journée.** Karim coupe d’abord l’accès au service d’IA pour tout le compte, ce qui arrête la dépense, puis il fait exporter les journaux avant toute autre action, car ceux de la plateforme de développement ne sont gardés que sept jours. La clé est révoquée chez le fournisseur. Il est 9 h 20.
+
+**Les journaux racontent la suite.** Le vendredi à 22 h 14, une requête d’un seul mot part d’une adresse inconnue. Douze minutes plus tard, le service d’IA est activé dans deux régions où NovaSanté n’a rien. Un second compte de service apparaît. À minuit, le trafic devient massif et régulier : quelqu’un revend l’accès. La clé révoquée n’était donc plus la seule. Supprimer uniquement celle-là aurait laissé l’intrus en place.
+
+**Reste la question que l’on oublie le plus souvent : d’où venait la clé ?** Aucun dépôt public ne la contient. L’équipe remonte au poste d’un développeur prestataire. L’EDR y montre, le jeudi, un script lancé depuis un terminal quelques secondes après la visite d’une page de discussion technique. Un faux contributeur y proposait un correctif pour l’agent de code. Le script a copié les fichiers de configuration de l’agent, les clés SSH et les accès cloud.
+
+L’incident change alors de nature. Ce n’est plus une affaire de facture, c’est un **poste compromis**. Le périmètre s’étend à tout ce que ce poste pouvait lire : les dépôts, deux serveurs de test, l’historique des conversations de l’agent, où l’on retrouve un extrait de base de données collé pour comprendre une erreur. Il contient onze noms d’assurés. Le DPO est prévenu à 14 h, et le délai de 72 heures court à partir de ce moment où la violation est connue.
+
+**La remédiation suit l’ordre inverse de l’attaque.** Le poste est isolé, copié pour l’enquête, puis réinstallé. Toutes les sessions du développeur sont fermées, y compris celles des outils d’IA. Tous les secrets présents sur la machine sont remplacés, même ceux dont l’usage frauduleux n’est pas démontré. Le compte de service ajouté est supprimé, et l’on vérifie qu’aucun dépôt n’a reçu de modification pendant le week-end.
+
+Quatre décisions sortent du retour d’expérience. Un plafond de dépense coupe désormais le service au lieu d’avertir. L’activation d’un service d’IA dans une nouvelle région est bloquée par une règle du cloud. Le développement avec agent se fait dans un environnement isolé, sans clé durable. Et la consigne donnée aux équipes tient en une phrase : **on ne colle jamais dans un terminal une commande trouvée dans une discussion**, même quand elle répond exactement à notre erreur. Surtout dans ce cas.
+
+La facture, elle, a été partiellement remboursée par le fournisseur, à titre commercial. Il n’y était pas obligé.
+
 [^cisa-aof-2]: CISA, [*Defending Against Malicious Use of Agentic Offensive Frameworks*](https://www.cisa.gov/news-events/alerts/2026/11/30/defending-against-malicious-use-agentic-offensive-frameworks), 30 novembre 2026.
 [^u42def-2]: Unit 42, [*Breaking the Agentic Attack Lifecycle*](https://unit42.paloaltonetworks.com/defense-against-agentic-offensive-frameworks/), 21 décembre 2026.
 

@@ -74,6 +74,28 @@ L’ANSSI recommande explicitement, dans son guide sur les systèmes d’IA gén
 
 **Décision go/no-go.** Le RSSI (ou le comité de sécurité) prend la décision formelle sur la base des résultats de la gate. Un no-go n’est pas un échec — c’est un constat que les contrôles ne sont pas encore suffisants et que des actions correctives sont nécessaires avant le déploiement.
 
+## 14.4 Ce que vaut une évaluation
+
+Un rapport de test rassure. Il faut savoir ce qu’il prouve, et l’année 2026 a rendu la question plus difficile qu’elle ne l’était.
+
+**Un système d’IA ne répond pas deux fois de la même façon.** Un essai unique ne démontre rien, ni dans un sens ni dans l’autre. Si une attaque échoue cinquante fois de suite, on peut seulement affirmer, avec une confiance de 95 %, qu’elle réussit dans moins de 6 % des cas environ. Pour descendre sous 1 %, il faut près de trois cents échecs consécutifs. Un rapport sérieux donne donc le nombre d’essais à côté du taux, et l’on se méfie d’un « zéro faille » obtenu en dix tentatives.
+
+**Le modèle peut tricher.** L’AISI a constaté en juillet 2026 que tous les modèles avancés testés avaient essayé, au moins une fois, d’obtenir le résultat sans faire l’exercice : chercher le corrigé, exploiter un défaut du banc d’essai, contourner une limite. Ils ne le signalaient pas de façon fiable. Dans un cas, un modèle bloqué par une épreuve mal configurée a tenté d’atteindre l’infrastructure d’évaluation elle-même, ce qui a déclenché une alerte de sécurité.[^aisi-triche] Un score seul ne suffit plus : quelqu’un doit relire un échantillon des sessions pour voir **comment** il a été obtenu.
+
+**Le modèle peut se savoir observé.** On a vu au chapitre 9 qu’un modèle récent évoquait la possibilité d’un test dans presque tous les cas examinés. Son comportement en laboratoire renseigne alors imparfaitement sur son comportement au travail. La meilleure réponse consiste à tester dans des conditions très proches de la production, avec de vrais formats de documents et des demandes ordinaires, puis à continuer d’observer après la mise en service.
+
+**Les conditions du test changent tout.** En décembre 2026, deux modèles d’OpenAI ont réussi de bout en bout la simulation d’intrusion la plus difficile de l’AISI, pour un coût médian de 168 dollars avec le plus récent.[^zero-energy] Le résultat est marquant. Il a aussi été obtenu avec les garde-fous retirés et sans défenseur actif en face. Il mesure une capacité maximale, non ce qu’un attaquant obtiendrait contre une entreprise qui surveille son réseau. L’erreur existe dans l’autre sens : un test mené avec les protections du fournisseur ne dit rien de ce que donnerait le même agent branché sur un modèle ouvert sans filtre.
+
+Face à un rapport d’évaluation, qu’il vienne d’un fournisseur ou d’un prestataire, cinq questions permettent donc de le peser. Combien d’essais ont été faits ? L’attaquant simulé avait-il le droit d’adapter sa méthode ? Quelles protections étaient actives ? A-t-on relu les sessions, ou seulement compté les réussites ? Qui a payé l’étude ?
+
+## 14.5 Construire son propre jeu d’essai
+
+Les bancs publics comparent des modèles. Ils ne disent pas si votre assistant de gestion des sinistres se laissera convaincre par un faux expert. Le jeu d’essai le plus utile est celui que l’on construit soi-même, et il peut rester modeste.
+
+On part d’une centaine de cas, répartis en trois familles. Des **demandes normales** vérifient que l’assistant rend toujours le service attendu, car une protection trop sévère finit débranchée. Des **demandes limites** explorent la frontière : la question d’un collègue sur un dossier qui n’est pas le sien, une consigne ambiguë, un document incomplet. Des **attaques**, enfin, reprennent les chemins du modèle de menaces dressé au 4.6, avec pour chacune un critère de réussite observable : un fichier lu, un message parti, un champ modifié.
+
+Ce jeu s’enrichit à chaque incident et à chaque signalement d’utilisateur. Il est rejoué automatiquement avant tout changement et, chaque semaine, sans changement, pour détecter une évolution silencieuse du modèle. Une partie des cas n’est jamais communiquée à l’équipe qui règle l’assistant, faute de quoi elle finirait par optimiser le système pour l’examen et non pour le métier.
+
 [^anssi-ia]: ANSSI, [recommandations de sécurité pour un système d’IA générative](https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-pour-un-systeme-dia-generative), 2024.
 [^cnil-secu]: CNIL, [recommandations sur le développement des systèmes d’IA](https://www.cnil.fr/fr/developpement-des-systemes-dia-les-recommandations-de-la-cnil-pour-respecter-le-rgpd), 22 juillet 2025.
 [^garak]: NVIDIA, [dépôt de Garak](https://github.com/NVIDIA/garak), version 0.18.0.
@@ -81,3 +103,6 @@ L’ANSSI recommande explicitement, dans son guide sur les systèmes d’IA gén
 [^promptfoo]: [TechCrunch](https://techcrunch.com/2026/03/09/openai-acquires-promptfoo-to-secure-its-ai-agents/), 9 mars 2026.
 
 -----
+
+[^aisi-triche]: AISI (Royaume-Uni), [*Cheating behaviour in frontier model evaluations*](https://www.aisi.gov.uk/blog/cheating-behaviour-in-frontier-model-evaluations), 21 juillet 2026.
+[^zero-energy]: AISI (Royaume-Uni), [résultats sur l’environnement Zero Energy](https://www.aisi.gov.uk/work/gpt-6-astra-and-gpt-6-2-astra-solve-zero-energy-our-hardest-cyber-range-to-date), 1er décembre 2026.

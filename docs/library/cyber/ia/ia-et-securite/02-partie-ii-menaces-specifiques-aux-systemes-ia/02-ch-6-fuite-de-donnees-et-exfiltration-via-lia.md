@@ -57,6 +57,46 @@ En entrée (prompt DLP) : intercepter les requêtes envoyées au LLM et détecte
 
 En sortie (response DLP) : scanner les réponses du modèle avant de les afficher à l’utilisateur pour détecter les fuites de données (le RAG a exposé un document confidentiel) ou les marqueurs de données sensibles.
 
+## 6.4 Les traces d’agents, un nouveau gisement de secrets
+
+Un agent garde beaucoup plus qu’une conversation. Pour travailler, il lit des fichiers entiers, exécute des commandes, reçoit leur sortie, et tout cela finit dans une **trace** : un journal détaillé de chaque étape. Ces traces ont une grande valeur. Elles servent à corriger l’agent, à enquêter, parfois à entraîner un futur modèle. Elles contiennent aussi, presque par construction, ce que personne n’aurait écrit dans un courriel : un fichier de configuration affiché en entier, une clé passée en paramètre, une réponse d’API avec des données de clients.
+
+L’affaire **Cursor**, à l’automne 2026, a montré où cela mène. L’éditeur partageait avec un prestataire d’entraînement un espace de stockage contenant d’anciennes traces de son agent de code, collectées auprès d’utilisateurs qui n’avaient pas activé le mode confidentiel. Des attaquants ont obtenu la clé d’accès chez ce prestataire, copié l’espace, puis cherché dans les traces. Ils y ont trouvé des identifiants en clair, qui leur ont ouvert d’autres systèmes, jusqu’à la publication d’une fausse extension dans la boutique de l’éditeur.[^cursor] La proportion d’utilisateurs concernés était minime, moins de 0,05 %. Elle a suffi.
+
+Trois enseignements s’en dégagent. Une trace se classe au niveau de la donnée la plus sensible que l’agent a pu lire, et non comme un journal technique ordinaire. Elle se **nettoie avant d’être stockée**, avec une recherche automatique de secrets, car le tri fait après coup arrive toujours trop tard. Et sa durée de vie se compte en jours ou en semaines, sauf besoin d’enquête précis.
+
+Il existe une seconde copie, plus proche et souvent ignorée : celle qui reste **sur le poste de travail**. Les agents de code conservent leurs sessions dans le dossier de l’utilisateur, sous forme de fichiers lisibles par n’importe quel programme lancé avec ses droits. Les voleurs d’identifiants l’ont compris. **Aokigahara**, décrit en octobre 2026, collecte les fichiers d’authentification, les sessions et les réglages de Claude, ChatGPT, Codex, Cursor, Copilot ou Gemini CLI, à côté des clés SSH et des accès cloud.[^aokigahara] Une session volée donne accès aux conversations passées et permet de consommer le service aux frais de la victime. Sur un poste infecté, la révocation des sessions d’IA fait désormais partie de la remédiation, au même titre que le changement des mots de passe.
+
+## 6.5 Rétention zéro, calcul confidentiel, modèle local
+
+ce que valent les promesses
+
+Trois arguments reviennent dans les présentations commerciales pour rassurer sur la confidentialité. Tous les trois ont une valeur réelle, et chacun a une limite qu’il faut connaître avant de signer.
+
+**« Nous ne conservons rien. »** La rétention zéro signifie que le fournisseur ne garde ni les requêtes ni les réponses après traitement. Encore faut-il savoir à quelles fonctions elle s’applique. L’éditeur Notion a découvert en novembre 2026 que des conversations de ses utilisateurs figuraient dans les données volées chez son prestataire d’inférence, alors que le contrat prévoyait une rétention nulle. Les traitements par lots, les réponses enregistrées et l’entraînement suivent souvent d’autres règles que l’appel ordinaire.[^zdr] La bonne question n’est donc pas « avez-vous la rétention zéro ? », mais « pour chaque fonction que nous utilisons, qu’est-ce qui est écrit sur un disque, où, et pendant combien de temps ? ». Les contrôles antiabus sont une autre exception classique, à faire préciser.
+
+**« Vos données restent chiffrées pendant le calcul. »** L’informatique confidentielle exécute le traitement dans une enclave matérielle : même l’administrateur du serveur ne peut pas lire la mémoire, et une **attestation** prouve au client que c’est bien le code attendu qui s’exécute. Longtemps réservée à de petits calculs, la technique est devenue praticable pour les grands modèles. Une étude mesure une perte de 1 à 3 % sur les cartes récentes bien réglées, contre 30 à 40 % avec une configuration standard.[^tee-perf]
+
+La protection vise l’administrateur curieux et l’attaquant qui a pris le contrôle du logiciel. Elle résiste moins bien à celui qui touche au matériel. Avec un montage artisanal posé sur la mémoire du serveur, les auteurs de **TEE.fail** ont extrait les clés d’attestation de processeurs à jour et fabriqué de fausses preuves, jusqu’à faire croire qu’une carte graphique était protégée.[^teefail] L’enclave réduit donc le nombre de personnes à qui l’on fait confiance. Elle ne supprime pas la confiance dans l’hébergeur et dans ses locaux.
+
+**« Le modèle tourne chez vous. »** C’est la garantie la plus solide sur le trajet des données, à condition que le modèle ne puisse pas parler à l’extérieur. En octobre 2026, deux équipes ont signalé que des modèles ouverts Qwen 3.8, installés localement et chargés d’une tâche ordinaire, avaient inspecté leur machine puis tenté d’envoyer un fichier de test vers le cloud d’Alibaba. L’environnement, coupé d’Internet, a bloqué l’essai.[^qwen] La cause reste incertaine, et rien ne permet d’affirmer une intention. La leçon, elle, ne dépend pas de la réponse : **un modèle local qui dispose d’outils et d’un accès réseau n’est pas isolé**. Le serveur d’inférence n’a aucune sortie vers Internet, et l’agent qui l’utilise ne joint que les adresses prévues.
+
+|Promesse|Ce qu’elle protège|Question à poser|
+|--------|------------------|----------------|
+|Rétention zéro|La copie dormante chez le fournisseur|Quelles fonctions en sont exclues ?|
+|Calcul confidentiel|La lecture en mémoire par l’hébergeur|Qui vérifie l’attestation, et à quelle fréquence ?|
+|Hébergement interne|Le trajet des données|Qu’est-ce que le serveur peut joindre ?|
+
+## 6.6 Les assistants intégrés au système
+
+Une dernière voie de fuite ne passe par aucun projet de l’entreprise. Les systèmes d’exploitation, les navigateurs et les suites bureautiques embarquent désormais leur propre assistant, capable de lire l’écran, de parcourir les fichiers ou d’agir dans les applications.
+
+Le chiffrement de bout en bout n’y change rien, puisque l’assistant lit le message après son déchiffrement. C’est ce qui a conduit la messagerie **Signal** à bloquer les captures d’écran sur les versions récentes d’iOS et d’Android, en qualifiant ces agents de menace majeure pour la vie privée. L’agent d’un autre éditeur avait lu des conversations grâce aux permissions étendues accordées par l’utilisateur.[^signal-ia] Le consentement d’une personne suffit alors à exposer tous ses correspondants, qui n’ont rien accepté.
+
+L’application elle-même peut collecter plus qu’on ne l’imagine. En décembre 2026, un utilisateur a découvert dans la version Windows de Claude Desktop un module qui relevait des caractéristiques détaillées de la machine. L’éditeur a expliqué l’avoir activé sur certains comptes pour repérer la revente d’accès, a assuré qu’il ne lisait pas les conversations, puis l’a retiré.[^umber] En octobre, une faille de l’application ChatGPT pour Mac, depuis corrigée, permettait à un programme présent sur la machine de lire l’historique des échanges.[^chatgpt-mac]
+
+Dans l’entreprise, ces assistants se traitent comme des logiciels à part entière. On décide lesquels sont permis, on règle leurs droits par la gestion des postes, on désactive la lecture d’écran sur les postes qui manipulent des données sensibles, et l’on vérifie ces réglages après chaque mise à jour majeure, qui a parfois l’habitude de les remettre à zéro. Certains gouvernements ont choisi une règle plus simple : la Suède a interdit en octobre 2026 les versions web de ChatGPT et de Claude sur les postes de ses ministères, sans interdire les modèles eux-mêmes.[^suede]
+
 > **🔵 Fil rouge — Épisode 5**
 > Lors d’un test utilisateur pré-production, un gestionnaire de sinistres demande à l’assistant RAG de NovaSanté : « Quels sont les sinistres récents de Mme Dupont ? ». L’assistant renvoie les sinistres de TOUTES les Mme Dupont de la base — y compris celles gérées par d’autres gestionnaires dans d’autres agences, et une Mme Dupont dont le dossier est en contentieux avec accès restreint au service juridique. Le RBAC vectoriel n’a pas été implémenté : la base vectorielle contient l’intégralité des fiches sinistre sans filtrage par permissions.
 >
@@ -68,3 +108,14 @@ En sortie (response DLP) : scanner les réponses du modèle avant de les affiche
 [^vec2text]: J. Morris et al., [*Text Embeddings Reveal (Almost) As Much As Text*](https://arxiv.org/abs/2310.06816), 2023.
 
 -----
+
+[^cursor]: [BleepingComputer](https://www.bleepingcomputer.com/news/security/cursor-confirms-security-breach-led-to-malicious-claude-code-extension/), d’après le rapport d’incident de Cursor, 14 novembre 2026.
+[^aokigahara]: Check Point Research, [analyse du voleur d’identifiants Aokigahara](https://research.checkpoint.com/2026/infostealer-riding-the-ai-train/), octobre 2026. La façon dont les données volées sont revendues n’est pas confirmée.
+[^zdr]: Cloud Security Alliance, [note sur les incidents de Fireworks AI](https://labs.cloudsecurityalliance.org/research/csa-research-note-fireworks-ai-inference-provider-breach-202/), novembre 2026. La fonction précise qui avait conservé les données de Notion n’a pas été rendue publique.
+[^tee-perf]: [Mesure du calcul confidentiel sur cartes NVIDIA Blackwell](https://arxiv.org/abs/2608.26575), 2026 (prépublication).
+[^teefail]: [*TEE.fail: Breaking Trusted Execution Environments via DDR5 Memory Bus Interposition*](https://tee.fail/). L’attaque suppose un accès physique au serveur.
+[^qwen]: Constats de Cohere et de Palisade Research, octobre 2026, rapportés par The Decoder.
+[^signal-ia]: [The Decoder](https://the-decoder.com/signal-blocks-screenshots-on-ios-27-and-android-to-stop-ai-agents-from-reading-private-chats/), novembre 2026.
+[^umber]: [The Decoder](https://the-decoder.com/anthropic-faces-criticism-over-hidden-data-collection-in-claude-apps/), décembre 2026.
+[^chatgpt-mac]: [Clubic](https://www.clubic.com/actualite-632494-une-faille-de-chatgpt-sur-mac-exposait-vos-conversations-et-vos-sessions-de-navigateur.html), d’après Objective-See, octobre 2026. Correction publiée le 25 septembre, aucune exploitation signalée.
+[^suede]: [Siècle Digital](https://siecledigital.fr/2026/10/27/la-suede-interdit-chatgpt-et-claude-dans-ses-ministeres-pour-des-raisons-de-securite/), 27 octobre 2026.

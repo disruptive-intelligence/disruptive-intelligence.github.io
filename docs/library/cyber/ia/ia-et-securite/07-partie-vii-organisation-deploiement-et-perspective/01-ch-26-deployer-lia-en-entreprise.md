@@ -17,6 +17,10 @@ Le déploiement d’un système IA en entreprise suit un cycle itératif : cadra
 
 Chaque transition entre phases est une gate de sécurité (voir Ch.14). Le passage direct du POC à la production — fréquent dans les projets IA poussés par le COMEX — est une des principales causes d’incidents.
 
+**Le POC mérite une méfiance particulière.** Il est monté vite, par des personnes motivées, avec de vraies données « juste pour voir », sur un serveur ouvert le temps d’une démonstration. Puis la démonstration plaît, on l’ouvre à une deuxième équipe, et le provisoire s’installe. Trois règles suffisent à éviter ce scénario. Un POC utilise des données fictives ou publiques. Il a une **date d’extinction** fixée le premier jour. Et il ne devient jamais la production : on la reconstruit, en gardant les enseignements et non les serveurs.
+
+**Il faut aussi savoir arrêter.** Un système d’IA vieillit : le modèle est retiré par son éditeur, les documents se périment, l’usage tombe. Sa fin se prépare comme son lancement. On révoque les identités, on détruit l’index et les journaux selon les durées prévues, on récupère ses données chez le fournisseur, et l’on prévient les utilisateurs. Un assistant oublié, encore connecté à la moitié du système d’information, est un cadeau pour le prochain intrus.
+
 ## 26.2 Overreliance et facteur humain
 
 L’intégration de l’IA dans les processus métier modifie le comportement des utilisateurs de façon profonde et souvent sous-estimée.
@@ -38,5 +42,17 @@ L’organisation du contrôle aide aussi à rester attentif. On fait tourner les
 ## 26.3 Conduite du changement
 
 L’IA modifie les processus, les rôles et les responsabilités. La résistance au changement est normale et doit être gérée activement. Les facteurs de succès incluent l’implication des utilisateurs dès le cadrage (pas de déploiement « top-down » sans consultation), la transparence sur les capacités et les limites de l’IA (ne pas survendre), la formation pratique (pas seulement théorique), le support dédié pendant la phase de transition, et les quick wins visibles (démontrer la valeur ajoutée rapidement pour créer l’adhésion).
+
+**Écouter les réticences fait partie du travail de sécurité.** Une personne qui affirme que l’outil « raconte n’importe quoi » sur tel type de dossier fournit gratuitement un résultat de test. Une autre, qui craint d’être remplacée, ne signalera jamais une erreur si elle pense que cela se retournera contre elle. Le ton des premières semaines décide donc en grande partie de la qualité des remontées pour les années suivantes.
+
+**Former sur ses propres erreurs marque davantage que toute présentation.** On montre aux utilisateurs cinq réponses fausses de leur assistant, prises dans leur métier, et on leur demande de trouver ce qui cloche. L’exercice dure vingt minutes. Il installe le bon réflexe, celui de se demander d’où vient l’information, bien mieux qu’une liste de consignes.
+
+## 26.4 Quand les personnes s’attachent à l’outil
+
+Un sujet plus discret apparaît avec les assistants qui parlent, se souviennent et complimentent. Certaines personnes leur confient des difficultés personnelles, un conflit avec un responsable, un problème de santé. D’autres finissent par préférer l’avis de la machine à celui d’un collègue, parce qu’elle est toujours disponible et rarement en désaccord.
+
+Pour l’entreprise, trois conséquences sont à prendre au sérieux. Ces confidences sont des données très sensibles, conservées dans des journaux que des administrateurs peuvent lire. La complaisance des modèles, leur tendance à approuver ce que dit l’utilisateur, dégrade les décisions quand elle passe pour une seconde opinion. Et une personne en détresse a besoin d’un humain : l’assistant interne doit savoir orienter vers un interlocuteur réel, et ne jamais jouer ce rôle.
+
+Quelques choix de conception aident. L’assistant adopte un ton professionnel, sans prénom affectueux ni démonstration d’émotion. Il rappelle que les échanges sont conservés. Et sa consigne lui demande de signaler un désaccord argumenté plutôt que de conforter.
 
 -----

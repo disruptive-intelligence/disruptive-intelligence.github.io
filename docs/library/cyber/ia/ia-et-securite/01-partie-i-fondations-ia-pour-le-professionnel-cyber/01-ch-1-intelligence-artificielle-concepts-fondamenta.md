@@ -91,6 +91,26 @@ En entreprise, les deux types de systèmes coexistent et continueront de coexist
 
 Les profils de risque sont sensiblement différents. Le ML classique est vulnérable aux adversarial examples (perturbations calculées pour tromper le classifieur), au data poisoning (corruption des données d’entraînement), au model stealing (extraction des paramètres par interrogation répétée), et au concept drift (évolution naturelle des données qui dégrade la performance sans qu’on le détecte). L’IA générative hérite de ces risques mais y ajoute le prompt injection (direct et indirect), l’exfiltration de données via les réponses, les hallucinations, et l’excessive agency dans le cas des agents. Le Ch.7 détaille les attaques spécifiques au ML classique, souvent négligées dans les formations orientées LLM.
 
+## 1.6 Modèles fermés, modèles ouverts : ce que l’on contrôle vraiment
+
+Le choix d’un modèle est souvent présenté comme une question de performance ou de prix. C’est d’abord une question de contrôle, et les deux grandes familles ne donnent pas le même.
+
+**Le modèle fermé** s’utilise par une API. Le fournisseur garde les poids, applique ses filtres, observe les abus et peut couper un compte. L’entreprise profite de cette surveillance, mais elle dépend d’un service qu’elle ne voit pas de l’intérieur : le modèle peut changer sous le même nom, une fonction peut disparaître, et les conditions d’utilisation peuvent évoluer d’un mois à l’autre.
+
+**Le modèle à poids ouverts** se télécharge. Il tourne où l’on veut, même sans Internet, et reste identique tant qu’on ne le remplace pas. En contrepartie, personne ne le surveille à votre place. Il faut aussi se méfier du mot « ouvert » : dans la plupart des cas, seuls les poids sont publiés. Les données d’entraînement et le code qui permettraient de vérifier d’où vient un comportement ne le sont pas. On peut donc exécuter le modèle, l’étudier, le modifier, sans pouvoir reconstruire son histoire.
+
+**Les garde-fous d’un modèle ouvert ne protègent pas contre celui qui le possède.** C’est le point le plus important pour un défenseur. Une équipe de recherche a montré, sur treize modèles ouverts, que le refus tient à une seule direction dans les calculs internes du réseau. En effaçant cette direction, le modèle cesse de refuser, sans perdre ses autres capacités ; en l’ajoutant, il refuse même des demandes anodines.[^refus-dir] Cette opération porte un nom, l’*abliteration*, et des variantes déjà traitées circulent sur les plateformes de partage.
+
+La conséquence se tire en deux temps. Côté attaque, il ne faut jamais compter sur le refus d’un modèle ouvert pour freiner un adversaire. Côté entreprise, un modèle téléchargé auprès d’un tiers qui l’a « amélioré » peut avoir perdu ses protections sans que rien ne l’indique. On télécharge donc chez l’éditeur d’origine, et l’on rejoue ses propres tests de sécurité.
+
+**Un biais peut aussi être installé, puis retiré.** Fin 2026, une société américaine a réentraîné un modèle chinois pour en ôter les réponses alignées sur le discours officiel de Pékin : selon ses propres tests, leur part est passée de 22 % à moins de 1 %, sans perte de capacités générales.[^arete] Le résultat est instructif dans les deux sens. Une orientation politique ou commerciale peut être une couche mince, ajoutée tard et invisible sur les questions ordinaires. Un modèle utilisé pour résumer l’actualité, noter des fournisseurs ou assister une décision mérite donc un jeu de questions sensibles, comparé d’un modèle à l’autre.
+
+**Des modèles qui raisonnent sans l’écrire.** Jusqu’en 2025, lire le raisonnement d’un modèle donnait une assez bonne idée de ce qu’il faisait. Cette fenêtre se referme. L’AISI, l’institut britannique de sécurité de l’IA, a mesuré en décembre 2026 que GPT-6 Astra résout, sans aucune étape visible, des problèmes de mathématiques qui demandent une quarantaine de minutes à un très bon lycéen ; les modèles précédents plafonnaient à six minutes environ.[^aisi-surv] Le même institut constate que les modèles récents contrôlent mieux ce qu’ils laissent paraître et que leur raisonnement, plus abrégé, devient difficile à lire.
+
+Pour l’auditeur, cela change la valeur d’une preuve. La trace de raisonnement reste utile, elle suffit encore à repérer beaucoup d’erreurs, mais son silence ne prouve plus rien. Ce qui compte de plus en plus, ce sont les actions, enregistrées par un composant que le modèle ne contrôle pas (ch. 9 et 15).
+
+**Réussir une fois n’est pas réussir toujours.** Un dernier trait distingue ces systèmes d’un logiciel classique. Google DeepMind a soumis dix-huit modèles à des tâches simples en exigeant seize réponses justes d’affilée. Les meilleurs savent presque tout faire au moins une fois, et trébuchent dès qu’on leur demande la régularité ; la lecture d’images explique 73 % des erreurs.[^first-exam] Une démonstration réussie ne dit donc presque rien de la fiabilité en production. Pour un contrôle de sécurité, on mesure un taux d’échec sur un grand nombre d’essais, jamais un exemple.
+
 > **🔵 Fil rouge — Épisode 1**
 > Karim reçoit la commande du COMEX de NovaSanté : « On veut de l’IA partout, les concurrents ont un chatbot pour leurs gestionnaires, un système anti-fraude, et un help desk automatisé — on veut la même chose en 12 mois. » Karim note immédiatement que les trois cas d’usage couvrent les deux mondes : le module anti-fraude repose sur du ML classique (gradient boosting pour le scoring de sinistres + enrichissement LLM pour l’analyse textuelle des déclarations), tandis que l’assistant RAG et l’agent help desk sont de l’IA générative pure. Deux profils de risque radicalement différents. Sa première action : refuser de traiter « l’IA » comme un bloc monolithique et exiger un threat model par cas d’usage.
 
@@ -101,3 +121,8 @@ Les profils de risque sont sensiblement différents. Le ML classique est vulnér
 [^cot-fidele]: Y. Chen et al. (Anthropic), [*Reasoning Models Don’t Always Say What They Think*](https://arxiv.org/abs/2505.05410), 2025.
 
 -----
+
+[^refus-dir]: A. Arditi et al., [*Refusal in Language Models Is Mediated by a Single Direction*](https://arxiv.org/abs/2406.11717), 2024.
+[^arete]: Tests de l’éditeur Nous Research sur 803 requêtes, rapportés par [The Decoder](https://the-decoder.com/state-propaganda-in-some-chinese-ai-models-is-only-a-thin-layer-that-fine-tuning-can-strip-away/), novembre 2026.
+[^aisi-surv]: AISI (Royaume-Uni), [*How AI systems are becoming harder to monitor*](https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor), 2 décembre 2026.
+[^first-exam]: Google DeepMind, *Humanity’s First Exam*, présenté par [The Decoder](https://the-decoder.com/google-deepminds-humanitys-first-exam-shows-top-ai-models-still-fail-simple-everyday-tasks-under-repeated-runs/), novembre 2026.

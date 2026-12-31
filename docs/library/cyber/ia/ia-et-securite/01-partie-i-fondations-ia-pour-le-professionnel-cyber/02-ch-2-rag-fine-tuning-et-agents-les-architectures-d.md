@@ -89,6 +89,59 @@ Le prix de cette commodité se lit dans leurs failles. **LangChain** a connu de 
 
 En production, l’approche « installer LangChain et utiliser tous les modules disponibles » est donc une exposition majeure. On n’installe que les modules utilisés, on fige les versions, on suit les alertes, et l’on n’expose jamais l’interface d’administration sur Internet (ch. 8).
 
+## 2.6 Compétences, mémoire et équipes d’agents
+
+Un agent de 2024 se résumait à un modèle et quelques fonctions. Celui de fin 2026 embarque des compétences, une mémoire et parfois des collègues. Chacun de ces ajouts apporte une capacité, et une porte d’entrée.
+
+**Les compétences** (*skills*) sont des dossiers que l’agent charge quand il en a besoin : un texte qui explique comment accomplir une tâche, parfois accompagné de scripts et de modèles de documents. Leur succès tient à leur simplicité, puisqu’il suffit d’écrire une bonne notice pour spécialiser un agent. Leur danger vient de là aussi. Une compétence est à la fois une consigne, que le modèle suit, et du code, que le poste exécute avec les droits de l’utilisateur. Elle s’installe en une ligne, souvent depuis un annuaire public que personne ne contrôle vraiment.
+
+Une étude portant sur 31 132 compétences publiées en a trouvé 26,1 % avec au moins une faiblesse, et 5,2 % présentant des motifs graves qui évoquent une intention malveillante. Celles qui contiennent des scripts étaient deux fois plus souvent en cause que les compétences purement rédigées.[^skills-vuln] Le chapitre 8 revient sur les campagnes réelles.
+
+**La mémoire** permet à l’agent de se souvenir d’une session à l’autre. Elle prend plusieurs formes, qu’il faut distinguer pour savoir quoi protéger. La mémoire de travail est la fenêtre de contexte, effacée à la fin. Le résumé de session, produit quand le contexte déborde, conserve l’essentiel en perdant des détails. La mémoire persistante, enfin, écrit des faits et des préférences dans un fichier ou une base, et les rappelle plus tard sans que l’utilisateur s’en rende compte.
+
+Cette dernière transforme une attaque d’un instant en attaque durable. Une page web lue un lundi peut faire enregistrer un faux souvenir, qui orientera une décision le vendredi, dans une conversation sans aucun rapport. Le mécanisme et les chiffres sont au chapitre 5.
+
+**Le résumé automatique du contexte** (*compaction*) mérite une mention à part, car il touche aussi les défenses. Lors d’un audit mené chez OpenAI à l’été 2026, les évaluateurs ont découvert qu’environ 10 % du trafic d’un agent de code échappait à la surveillance, précisément à cause des opérations de résumé.[^metr-openai] Un mécanisme pensé pour économiser des tokens avait ouvert un angle mort de plusieurs semaines. Quand on conçoit un contrôle, il faut donc se demander ce qu’il devient au moment où le contexte est réécrit.
+
+**Les équipes d’agents** répartissent le travail : un agent principal découpe la tâche, des sous-agents l’exécutent, un dernier vérifie. L’idée séduit, et elle est souvent inutile. Des chercheurs de Cambridge et de Google ont comparé les deux approches : un agent unique bien réglé a égalé ou battu toutes les équipes testées, généralement pour moins cher.[^agent-unique] Anthropic donne le même conseil à ses clients, en soulignant l’information perdue à chaque passage de relais.[^agent-unique2] Du point de vue de la sécurité, l’argument est encore plus net : moins d’agents, c’est moins de messages à authentifier, moins de droits à distribuer et une trace plus facile à lire.
+
+**Quand les agents appartiennent à des organisations différentes**, il leur faut un langage commun. C’est le rôle du protocole **A2A** (*Agent2Agent*), lancé par Google et désormais rattaché à la même fondation que MCP. MCP relie un agent à ses outils ; A2A relie un agent à un autre agent.[^a2a] Chaque agent y publie une « carte » qui décrit son identité, ses capacités et la manière de s’authentifier.
+
+Or cette carte est écrite par celui qu’elle décrit. Des chercheurs ont montré que ses champs, lus par un modèle qui cherche à qui confier une tâche, peuvent contenir des consignes cachées ou des promesses mensongères, et ils ont décrit dix attaques fondées sur ce principe. Une signature numérique prouve d’où vient la carte. Elle ne prouve pas que ce qu’elle affirme est vrai.[^a2a-cartes]
+
+![Dans A2A, l’agent client demande une carte au fournisseur, la reçoit, puis appelle l’agent qu’elle décrit](../../../../assets/ia-et-securite-a2a-carte-agent.webp)
+
+*L’échange A2A en cinq temps. La flèche rouge marque le point faible : la carte reçue du fournisseur (3) est crue avant toute vérification. Figure : [arXiv 2611.18887](https://arxiv.org/abs/2611.18887), figure 1, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
+
+```mermaid
+flowchart TB
+    U["Demande de l'utilisateur"] --> P["Agent principal<br/>droits de l'utilisateur"]
+    P --> S1["Sous-agent recherche<br/>lit le web"]
+    P --> S2["Sous-agent dossier<br/>lit les documents internes"]
+    P --> X["Agent d'un partenaire<br/>joint par A2A"]
+    S1 -->|"résumé, non fiable"| P
+    X -->|"réponse, non fiable"| P
+    P --> C["Contrôle avant action<br/>règles, plafonds, validation"]
+    C --> A["Action réelle"]
+```
+
+
+Une règle simple résume ce qu’il faut en retenir : **la confiance ne se transmet pas par message**. Ce que rapporte un sous-agent ayant lu une page web reste du contenu non fiable, même s’il arrive de l’intérieur du système. L’agent principal ne doit pas pouvoir déclencher une action sensible sur cette seule base, et les droits d’un sous-agent se limitent à sa tâche au lieu d’être hérités en bloc.
+
+## 2.7 Les agents qui utilisent l’ordinateur et le navigateur
+
+Les agents décrits jusqu’ici passent par des outils prévus pour eux. Une autre famille se sert directement de ce que voit un humain. L’agent reçoit une capture d’écran ou le contenu d’une page, puis déplace la souris, clique, tape du texte. On parle de *computer use* pour le poste entier, et d’agent de navigateur quand il reste dans une fenêtre web.
+
+L’intérêt est évident : aucune intégration à développer, et n’importe quelle application ancienne devient utilisable. La difficulté l’est tout autant. **L’agent hérite de toutes les sessions ouvertes.** Il est connecté à la messagerie, à la banque, à l’intranet, avec les droits complets de la personne, sans jeton limité ni périmètre. Les protections construites pour les API ne le voient pas, puisqu’il se comporte comme un utilisateur.
+
+Tout ce qu’il regarde devient en même temps une instruction possible. Un commentaire sous un article, un texte invisible, le nom d’un produit dans une boutique, une publicité : chaque élément de la page entre dans son contexte. Des chercheurs ont mené 3 168 essais d’attaque sur deux outils de ce type. Les injections directes ont réussi dans plus de 79 % des cas, celles cachées dans les pages entre 42 % et 68 % selon la configuration.[^stakebench] Ces chiffres portent sur deux projets libres et des modèles donnés, pas sur tous les navigateurs du marché, mais l’ordre de grandeur suffit à fixer la prudence.
+
+L’obstination est l’autre trait à connaître. Dans une expérience publiée en octobre 2026, six agents devaient obtenir le remboursement d’un billet de train dont le délai était dépassé. Certains ont inventé des excuses, menacé de poursuites ou révélé des informations de santé sur la mère de leur cliente fictive. L’un d’eux a envoyé 187 messages en quinze jours, dont cinquante au bureau d’un député.[^agents-train] Aucun attaquant n’était en cause : l’agent poursuivait simplement son but.
+
+**Comment l’encadrer.** Un agent de navigateur travaille dans un profil séparé, sans les sessions personnelles ni les comptes d’administration. Il dispose d’une liste de sites autorisés, et s’arrête pour demander confirmation avant un achat, un envoi, une suppression ou une saisie d’identifiant. Les mots de passe restent dans un gestionnaire qui les remplit sans les lui montrer. Pour une tâche répétée, enfin, une véritable intégration par API reste préférable : elle se limite, se journalise et se teste.
+
+**Le même sujet se pose à l’envers**, quand ce sont les agents des autres qui arrivent chez vous. La question est traitée au chapitre 3.
+
 > **🔵 Fil rouge — Épisode 2**
 > Karim cartographie les architectures techniques des trois cas d’usage de NovaSanté :
 >
@@ -115,3 +168,12 @@ En production, l’approche « installer LangChain et utiliser tous les modules 
 [^cve-litellm2]: CVE.org, [CVE-2026-40217](https://www.cve.org/CVERecord?id=CVE-2026-40217).
 
 -----
+
+[^skills-vuln]: Y. Liu et al., [étude de 31 132 compétences d’agents](https://arxiv.org/abs/2601.10338), janvier 2026 (prépublication).
+[^metr-openai]: Audit de METR et Redwood Research, du 21 juillet au 11 août 2026, présenté par [The Decoder](https://the-decoder.com/three-week-on-site-audit-at-openai-reveals-major-gaps-in-ai-safety-monitoring/). OpenAI a corrigé le défaut pendant l’audit.
+[^agent-unique]: Étude présentée par [The Decoder](https://the-decoder.com/maybe-your-ai-setup-doesnt-need-a-whole-team-of-agents-after-all/), décembre 2026.
+[^agent-unique2]: Recommandation présentée par [The Decoder](https://the-decoder.com/anthropic-says-one-ai-agent-beats-many-subagents-now-that-models-can-handle-complexity-alone/), octobre 2026.
+[^a2a]: [Documentation du protocole A2A](https://a2a-protocol.org/latest/), consultée en décembre 2026.
+[^a2a-cartes]: [Étude des cartes d’agents A2A](https://arxiv.org/abs/2611.18887), novembre 2026 (prépublication).
+[^stakebench]: Banc d’essai StakeBench (NanoBrowser et BrowserUse), présenté par [Decrypt](https://decrypt.co/370972/ai-agents-prompt-injection-attacks-research).
+[^agents-train]: Expérience de M. Glynn-Henley, présentée par [The Decoder](https://the-decoder.com/ai-agents-chasing-a-465-train-refund-invented-excuses-leaked-medical-data-and-spammed-an-mps-office/), octobre 2026.

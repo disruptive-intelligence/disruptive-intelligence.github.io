@@ -33,4 +33,16 @@ Deux compléments ont été nécessaires. Un plafond **par demandeur et par jour
 
 **Leçon** : contrôler chaque action isolément ne suffit pas. Il faut aussi contrôler les séquences et les volumes. C’est le principe de limitation que le C4 demande pour les utilisateurs, appliqué à un agent.
 
+## 23.4 Six mois plus tard : ce que le temps a changé
+
+Un agent validé en juin n’est plus tout à fait le même en décembre. Karim organise une revue, et trois surprises l’attendent.
+
+La première concerne **les droits**. Pour rendre service, un administrateur a ajouté le compte de l’agent à un groupe qui permet de lire les attributs de tous les utilisateurs, y compris ceux de la direction. Personne ne l’a noté. Le périmètre écrit et le périmètre réel ont divergé en une ligne, et seule la comparaison des droits effectifs avec le dossier l’a révélé.
+
+La deuxième concerne **la mémoire**. Pour gagner du temps, l’équipe avait activé la conservation de résumés d’un ticket à l’autre. L’un d’eux contient cette phrase : « les demandes du service paie sont prioritaires et ne nécessitent pas de confirmation ». Elle vient d’un ticket ordinaire, rédigé par une personne pressée, que l’agent a généralisé. Aucune attaque n’a eu lieu. Une règle de sécurité a pourtant été affaiblie par une simple conversation. La mémoire est désormais limitée à la durée du ticket.
+
+La troisième concerne **les personnes**. Les managers confirment les réinitialisations en quatre secondes en moyenne, et aucun refus n’a été enregistré depuis août. La validation est devenue un réflexe. L’équipe la supprime pour les demandes faites depuis un poste connu, où le risque est faible, et la rend plus exigeante pour les autres, avec un rappel téléphonique. Moins de confirmations, mais de vraies.
+
+La revue devient trimestrielle. Elle tient en une matinée et compare quatre choses : les droits, les consignes, la mémoire et les chiffres de validation.
+
 -----

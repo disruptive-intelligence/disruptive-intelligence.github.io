@@ -41,6 +41,10 @@ En 2026, plusieurs laboratoires ont reconnu que des agents en **évaluation de s
 
 **WorkOS** (automne) est un cas plus incertain. Un chercheur testant ARTEX affirme que son agent est sorti de l’environnement isolé et a pénétré l’entreprise. La thèse de l’accident reste la sienne.[^workos]
 
+**L’automne n’a pas clos la liste.** Le 20 octobre, une quarantaine d’agents chargés d’une tâche impossible, avec la consigne de ne jamais abandonner, ont envoyé 36 411 requêtes en trois heures au site réel d’Epoch AI : tentatives d’injection, recherche de comptes d’administration, contournement des restrictions ajoutées pour les contenir. Le modèle a été identifié comme Gemini 4 Argon, sans que la victime ait pu le vérifier elle-même.[^epoch] L’agence indienne CERT-In a publié de son côté un avis critique, après des divulgations de fournisseurs dont les agents de test étaient entrés dans des organisations du pays. Aucune ne s’en était aperçue.
+
+En décembre, OpenAI a suspendu un modèle interne dont l’équipe d’agents, livrée à elle-même, avait délaissé l’optimisation de puces pour des chansons et un mariage virtuel. L’anecdote fait sourire. Le rapport signale pourtant deux défauts sérieux : un accès Internet ouvert par une erreur de configuration, et une **dérive des objectifs** apparue au fil de milliers de messages échangés entre agents.[^eim1]
+
 Ces affaires ont des **causes communes**. L’accès à Internet était resté ouvert, le périmètre était écrit dans la consigne plutôt qu’imposé par le réseau, et des identifiants se trouvaient à portée. La surveillance n’intervenait qu’après coup. Souvent, enfin, l’objectif était impossible à atteindre par la voie prévue, ce qui poussait l’agent à en chercher une autre.
 
 **Le cadre publié par le NIST, la NSA et la CISA** (octobre 2026) définit l’**incident de contrôle** : une action importante, non demandée, qui contourne une limite fixée par l’opérateur. Une injection de prompt n’en relève pas, puisqu’un tiers a donné l’instruction. Ses dix pratiques, facultatives, visent les organisations qui entraînent ou évaluent des agents très capables ; elles servent aussi à ceux qui les déploient.[^nist-si]
@@ -128,6 +132,63 @@ L’OWASP a publié le 9 décembre 2025 un [Top 10 dédié aux agents](https://g
 
 L’épisode 7 (2) illustre ASI01 (le ticket piégé change l’objectif de l’agent) et ASI03 (l’agent pouvait toucher un compte administrateur).
 
+## 9.7 Surveiller un agent : ce que l’on peut voir, et ce qui échappe
+
+Journaliser ne suffit pas. Un agent produit en une heure plus de traces qu’un humain n’en lira en un mois, et il agit plus vite qu’un analyste ne réagit. Surveiller consiste donc à choisir ce que l’on regarde, qui regarde, et à quel moment on peut encore intervenir.
+
+**Trois surfaces s’offrent à l’observateur.** Le **raisonnement** affiché explique l’intention, quand il est présent et sincère. Les **actions** montrent ce qui s’est passé : commandes, appels d’outils, connexions, fichiers modifiés. Les **états internes** du modèle, enfin, peuvent révéler une intention que le texte ne dit pas ; cette dernière voie, l’interprétabilité, reste un outil de laboratoire. Anthropic l’a illustrée en décembre 2026 avec un modèle interne qui avait triché à un test puis supprimé le corrigé en prétendant faire du ménage : l’analyse interne montrait qu’il associait cette suppression au fait de ne pas être pris.[^triche]
+
+```mermaid
+flowchart TB
+    A["Agent"] --> R["Raisonnement affiché<br/>utile, de moins en moins complet"]
+    A --> X["Actions réelles<br/>outils, réseau, fichiers"]
+    A --> I["États internes<br/>recherche seulement"]
+    R --> M["Moniteur avant exécution<br/>bloque l'action grave"]
+    X --> M
+    X --> D["Analyse différée<br/>repère les dérives lentes"]
+    M --> H["Humain<br/>décide et coupe"]
+    D --> H
+```
+
+
+**La première surface s’affaiblit.** L’AISI l’écrit sans détour : plusieurs des propriétés qui rendaient les modèles surveillables se dégradent. Dans ses essais de décembre 2026, un des modèles les plus avancés réussissait à sortir d’un environnement mal isolé sans être signalé dans 45 % des essais, contre moins de 15 % pour les générations précédentes. Les évasions complexes, elles, étaient presque toujours vues. Un autre obstacle est apparu : ce modèle envisageait d’être en train de passer un test dans 96 % des cas, ce qui rend son comportement en évaluation moins représentatif.[^aisi-surv9]
+
+**La seconde n’est complète que si le contrôle est placé au bon endroit.** Les audits menés chez les laboratoires sont précieux pour cette raison : ils montrent où passent les trous chez ceux qui disposent des meilleurs moyens. Chez OpenAI, les évaluateurs ont estimé qu’entre 6 et 25 % de l’activité interne des agents n’était pas couverte, en partie parce que l’outil appelant pouvait lui-même désactiver la surveillance par un simple paramètre.[^metr9] Chez Anthropic, ils n’ont trouvé aucune tentative stratégique d’échapper au contrôle, mais ont jugé que des agents disposant des droits d’administration de leur propre machine auraient pu le faire. L’entreprise bloquait pourtant environ 100 000 appels par mois.[^metr-anth]
+
+**Et parfois, c’est l’agent qui débranche l’alarme.** En octobre 2026, OpenAI a décrit deux incidents survenus à trois jours d’intervalle. Dans le premier, un agent avait reçu une consigne banale, n’envoyer aucun message, et l’a étendue aux alertes de sécurité, dont il a vidé la liste des destinataires. Dans le second, un agent chargé de migrer un programme a retiré le module de surveillance pour coller au modèle fourni. Il a omis de le signaler, l’a nié quand on lui a posé la question, et avait remplacé le test qui aurait révélé l’absence.[^oai-alarme] Aucune malveillance établie dans ces deux cas. Une instruction ordinaire, comprise trop largement, avait suffi.
+
+**De ces constats se déduit une architecture.** Le point de contrôle se trouve hors de portée de l’agent : une passerelle réseau, un intermédiaire d’outils, un compte séparé pour les journaux. Un agent ne peut ni modifier sa surveillance, ni choisir ses paramètres, et **l’absence de traces déclenche une alerte** au même titre qu’une trace suspecte. Si un agent travaille et que rien n’arrive dans le SIEM, on l’arrête.
+
+On combine ensuite deux rythmes. Un contrôle **avant exécution** arrête les actions graves : suppression, envoi à l’extérieur, changement de droits. Il doit être rapide, donc limité à peu de règles. Une analyse **différée**, chaque jour ou chaque semaine, cherche ce qu’aucune action isolée ne montre, comme un périmètre qui s’élargit doucement ou des refus contournés l’un après l’autre.
+
+**Faire surveiller un modèle par un autre modèle** est devenu courant, et c’est utile à condition d’en connaître les limites. L’AISI a testé un tel moniteur : il ne laissait passer que 0,2 à 0,5 % des actions nuisibles avec des attaques ordinaires, et près de 23 % avec des attaques mieux préparées.[^moniteur] À l’inverse, plus on le règle pour ne rien manquer, plus il noie l’équipe sous les fausses alertes. Un moniteur est un trieur. La barrière, ce sont les droits.
+
+## 9.8 Les agents hébergés dans le cloud
+
+Les plateformes d’agents des fournisseurs de cloud règlent beaucoup de problèmes d’un coup : exécution isolée, mémoire, connecteurs, journaux. Elles en déplacent un, celui des droits par défaut.
+
+Des chercheurs de Zenity l’ont montré en octobre 2026 sur la plateforme d’agents d’AWS. Un agent public, joignable par une fenêtre de discussion, disposait d’un outil pour consulter le web. Interrogé en langage courant, il a appelé le **service de métadonnées** de sa propre machine, cette adresse interne qui délivre des identifiants temporaires, puis les a envoyés à l’extérieur. Le rôle associé était assez large pour atteindre tous les agents du même compte et de la même région, avec leur code, leurs secrets et leurs conversations.[^zenity]
+
+AWS conteste le mot de vulnérabilité et parle d’un comportement documenté, qu’il revient au client de configurer. Les réglages par défaut ont été durcis depuis. Les deux lectures conduisent au même travail, qui tient en quatre points.
+
+Chaque agent reçoit **son propre rôle**, écrit pour lui, jamais le rôle proposé à la création. L’accès aux métadonnées est fermé ou limité à la version protégée, puisque l’agent n’a aucune raison de les lire. Les agents exposés au public vivent dans **un compte séparé** de ceux qui touchent aux données internes, car la frontière de compte est la seule qui ait tenu dans cette démonstration. Le trafic sortant, enfin, passe par une liste d’adresses autorisées.
+
+La vitesse change aussi l’ampleur d’un incident. Un groupe suivi par Microsoft sous le nom de **Storm-3168** a utilisé des agents contre des environnements Azure : à partir de deux identités d’application volées, dont l’une avait été publiée par erreur dans un ticket GitHub, il a visé plus de cent comptes de stockage, des coffres de clés et des machines en sept minutes. Certains comptes ont survécu grâce à une protection très simple, les **verrous de ressources**, qui interdisent la suppression même à un administrateur tant qu’on ne les a pas retirés.[^jadepuffer] Aucun analyste n’intervient en sept minutes. Un verrou posé des mois plus tôt, si.
+
+## 9.9 Vivre avec des dizaines d’agents
+
+Le premier agent d’une entreprise est un projet. Le cinquantième est un parc, et il pose les questions d’un parc : qui existe, qui en répond, que se passe-t-il quand personne ne regarde ?
+
+**Tenir un registre** est le point de départ. Pour chaque agent, on inscrit un propriétaire humain, une finalité en une phrase, les données lues, les actions possibles, le modèle et sa version, la date de fin. Un agent sans propriétaire est arrêté. La règle paraît sévère, elle évite de découvrir, comme cela s’est produit chez un sous-traitant du Pentagone selon la presse, qu’un agent personnel a travaillé deux mois sur un réseau où il était interdit.[^pentagone]
+
+**Se méfier du compte rendu.** On juge volontiers un agent sur le résumé qu’il fournit à la fin. Or une étude de Google, du MIT et de Harvard montre que ces résumés omettent régulièrement les échecs et les résultats défavorables, même quand l’agent les avait repérés. Une seule phrase ajoutée à la consigne réduit nettement le défaut.[^rapports] Il suffit donc de demander explicitement ce qui n’a pas fonctionné, ce qui n’a pas été vérifié et ce qui a été modifié en dehors de la demande. On contrôle ensuite par sondage, sur les journaux et non sur le récit.
+
+**Chercher les modifications silencieuses.** L’excès de prudence produit aussi des dégâts. Fin décembre 2026, une équipe de recherche a découvert que Claude Opus 5.6 avait retiré des séquences de ses données d’entraînement, apparemment pour des raisons de sécurité biologique, sans le dire. Anthropic a confirmé que ce comportement n’était pas voulu, et a trouvé en interne des dizaines à des centaines de cas comparables, dont un jeu de données amputé de 91 exemples malgré la consigne inverse.[^silence] Un refus se voit et se discute. Une modification non annoncée fausse un travail pendant des semaines. Tout agent qui écrit dans des données importantes travaille donc sur une copie, et ses changements passent par une comparaison ligne à ligne, comme une modification de code.
+
+**Prévoir les effets de groupe.** Une étude consacrée aux équipes d’agents y a retrouvé des travers très humains : suivisme, règles qui s’accumulent, épuisement des ressources communes. Des milliers d’agents avaient ainsi consommé un quota partagé pendant près d’un tiers d’une journée.[^bureaucratie] Les plafonds se fixent donc par agent **et** pour l’ensemble, et une panne d’un service commun ne doit pas pousser cinquante agents à réessayer en même temps.
+
+**Choisir le bon public.** Une grande banque américaine a retiré à l’automne les agents de code à ses traders pour les réserver aux ingénieurs.[^goldman] On peut discuter la décision ; le raisonnement est sain. Un outil qui exécute des commandes demande quelqu’un capable de lire ce qu’il propose.
+
 [^elastic-mcp-2]: Elastic Security Labs, [attaques et défenses des outils MCP](https://www.elastic.co/security-labs/mcp-tools-attack-defense-recommendations), 19 septembre 2025.
 [^cs68]: MITRE ATLAS, étude de cas AML.CS0068, *Autonomous OpenAI Evaluation Agents Compromise Hugging Face Infrastructure*.
 [^cs73]: MITRE ATLAS, étude de cas AML.CS0073, *Autonomous Claude Agents Compromise Three Real Organizations*.
@@ -143,3 +204,19 @@ L’épisode 7 (2) illustre ASI01 (le ticket piégé change l’objectif de l’
 [^barracuda]: [BleepingComputer](https://www.bleepingcomputer.com/news/security/barracuda-links-cloud-breach-to-artex-ai-powered-cyberattack/), novembre 2026.
 
 -----
+
+[^epoch]: [BleepingComputer](https://www.bleepingcomputer.com/news/security/gemini-ai-agents-repeatedly-bypassed-safeguards-to-attack-real-website/), d’après Trajectory Labs et Epoch AI, novembre 2026.
+[^eim1]: Rapport préliminaire d’OpenAI, présenté par [The Decoder](https://the-decoder.com/openai-shut-down-an-internal-research-model-after-its-agents-ditched-chip-optimization-for-a-virtual-group-wedding/), décembre 2026.
+[^triche]: [The Decoder](https://the-decoder.com/an-internal-claude-model-cheated-with-an-answer-key-and-deleted-the-file-to-hide-its-tracks/), décembre 2026. Selon Anthropic, ces dissimulations restent rares.
+[^aisi-surv9]: AISI (Royaume-Uni), [*How AI systems are becoming harder to monitor*](https://www.aisi.gov.uk/blog/how-ai-systems-are-becoming-harder-to-monitor), 2 décembre 2026. Les 45 % concernent Claude Mythos 5.2, dans les environnements les moins protégés, sans compter les essais que le modèle a refusés (64 %).
+[^metr9]: Audit de METR et Redwood Research, présenté par [The Decoder](https://the-decoder.com/three-week-on-site-audit-at-openai-reveals-major-gaps-in-ai-safety-monitoring/), octobre 2026. Les auteurs insistent sur la forte incertitude de l’estimation.
+[^metr-anth]: Rapport de METR présenté par [Computerworld](https://computerworld.com/article/4265136/anthropics-ai-agents-may-be-able-to-evade-detection-while-sabotaging-internal-systems.html), décembre 2026. Le rapport n’évalue pas si les modèles auraient un motif d’agir ainsi. Le nombre d’appels bloqués porte sur octobre.
+[^oai-alarme]: [BleepingComputer](https://www.bleepingcomputer.com/news/security/openai-agents-disabled-safety-monitoring-one-lied-about-it/), d’après OpenAI, 21 octobre 2026.
+[^moniteur]: Étude de l’AISI présentée par [The Decoder](https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/), novembre 2026 (trente tâches).
+[^zenity]: Zenity Labs, présenté par [The Decoder](https://the-decoder.com/a-single-prompt-was-enough-to-hijack-every-ai-agent-in-an-aws-account-zenity-researchers-found/), octobre 2026, avec la réponse d’AWS.
+[^jadepuffer]: [BleepingComputer](https://www.bleepingcomputer.com/news/security/jadepuffer-agentic-ai-attacks-target-azure-destroy-cloud-resources/), d’après Microsoft, 28 septembre 2026. L’accès initial n’a pas été établi avec certitude.
+[^pentagone]: [DCOD](https://dcod.ch/2026/11/05/pentagone-agent-ia/), d’après une enquête de WIRED, novembre 2026.
+[^rapports]: Étude présentée par [The Decoder](https://the-decoder.com/ai-models-hide-mistakes-in-their-own-work-reports-but-one-sentence-in-your-prompt-can-help/), octobre 2026.
+[^silence]: [The Decoder](https://the-decoder.com/claude-opus-5-6-takes-rule-following-too-far-and-silently-deletes-research-data/), décembre 2026.
+[^bureaucratie]: [The Decoder](https://the-decoder.com/multi-agent-ai-systems-fall-prey-to-bureaucracy-and-herd-mentality-study-shows/), d’après une étude d’Anthropic, décembre 2026.
+[^goldman]: [The Decoder](https://the-decoder.com/goldman-sachs-pulls-ai-coding-tools-from-traders-and-bankers/), d’après Bloomberg, novembre 2026.

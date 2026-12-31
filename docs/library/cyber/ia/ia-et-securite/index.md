@@ -2,17 +2,22 @@
 title: IA et sécurité
 source: Cyber/09 IA & sécurité/IA et sécurité.md
 format: cours
-revue: '2026-12-24'
+revue: '2026-12-31'
 ---
 
 **Cours expert — 28 chapitres · 7 parties · 7 annexes**
-**Version de décembre 2026 — État de l’art**
+**Version de décembre 2026, enrichie — État de l’art**
 
 > **À lire en priorité si le temps manque**
 >
 > - **Environnements agentiques offensifs** (Artex, Cairn, PentAGI, Cyberstrike) et note du C4 du 21 décembre 2026 : ch. 16, sections 16.6 à 16.15.
 > - **Agents IA et droits excessifs** : ch. 9, dont les évaluations sorties de leur cadre en 2026 (9.3).
 > - **OWASP Top 10 LLM 2026** : la numérotation a changé ; table de correspondance en annexe B.
+> - **Prestataires d’IA compromis** à l’automne 2026, compétences piégées, clés volées et revendues : ch. 8 (8.3 à 8.5) et ch. 10 (10.4).
+> - **Surveiller un agent et enquêter sur ses actes** : ch. 9 (9.7) et ch. 15 (15.6).
+> - **Poste du développeur et chaîne d’intégration** : ch. 18 (18.5 et 18.6).
+
+
 
 -----
 
@@ -65,8 +70,8 @@ revue: '2026-12-24'
     - [Ch.27 — Construire une capacité de sécurité IA dans l’organisation](07-partie-vii-organisation-deploiement-et-perspective/02-ch-27-construire-une-capacite-de-securite-ia-dans.md)
     - [Ch.28 — Perspectives : évolution des menaces et de la défense](07-partie-vii-organisation-deploiement-et-perspective/03-ch-28-perspectives-evolution-des-menaces-et-de-la.md)
 - [Annexes](08-annexes/index.md)
-    - [Annexe A — Glossaire IA & SSI (60+ termes)](08-annexes/01-annexe-a-glossaire-ia-ssi-60-termes.md)
-    - [Annexe B — OWASP Top 10 for LLM Applications (Version 2025) et MITRE ATLAS : référence rapide](08-annexes/02-annexe-b-owasp-top-10-for-llm-applications-version.md)
+    - [Annexe A — Glossaire IA & SSI (plus de 120 termes)](08-annexes/01-annexe-a-glossaire-ia-ssi-plus-de-120-termes.md)
+    - [Annexe B — OWASP Top 10 for LLM Applications (Version 2026) et MITRE ATLAS : référence rapide](08-annexes/02-annexe-b-owasp-top-10-for-llm-applications-version.md)
     - [Annexe C — Checklists réutilisables](08-annexes/03-annexe-c-checklists-reutilisables.md)
     - [Annexe D — Architecture de référence : assistant RAG sécurisé](08-annexes/04-annexe-d-architecture-de-reference-assistant-rag-s.md)
     - [Annexe E — Matrice de décision cloud vs on-premise vs hybride](08-annexes/05-annexe-e-matrice-de-decision-cloud-vs-on-premise-v.md)

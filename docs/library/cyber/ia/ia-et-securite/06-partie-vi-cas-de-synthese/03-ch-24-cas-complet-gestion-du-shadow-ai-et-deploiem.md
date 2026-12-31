@@ -23,4 +23,12 @@ L’audit shadow AI révèle que 85 % des gestionnaires utilisent ChatGPT pour r
 
 **Ce qui reste à suivre** : un outil bloqué sur le poste peut être utilisé sur le téléphone personnel, et les fonctions d’IA apparaissent dans des logiciels déjà autorisés. L’audit est refait chaque semestre, avec les consentements OAuth et les extensions de navigateur.
 
+## 24.4 La seconde vague : les agents clandestins
+
+Au semestre suivant, l’audit trouve autre chose. Les gestionnaires ont adopté l’outil interne, mais trois personnes du service statistique ont installé un agent de code sur leur poste, et une assistante de direction utilise une extension qui lit ses courriels pour préparer des réponses. Personne n’a cherché à contourner une règle. L’outil était gratuit, utile et installé en deux minutes.
+
+La méthode qui avait fonctionné la première fois ne suffit plus. Bloquer un site ne sert à rien quand l’agent dialogue avec un fournisseur autorisé. L’équipe croise donc trois sources : l’inventaire des logiciels et des extensions, les applications autorisées à lire les messageries, les connexions vers les fournisseurs d’IA depuis des programmes inattendus.
+
+Chaque cas reçoit une réponse différente. Le service statistique avait un besoin réel : il obtient un environnement isolé, avec un agent approuvé et des données pseudonymisées. L’extension de messagerie est retirée, car elle donnait à un éditeur inconnu l’accès à la boîte d’une dirigeante. Karim va le lui expliquer en personne, sans reproche, et repart avec une demande précise que l’assistant interne pourra satisfaire au printemps.
+
 -----

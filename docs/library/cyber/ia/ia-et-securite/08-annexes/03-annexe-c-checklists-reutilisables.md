@@ -70,6 +70,37 @@ up:
 - [ ] Sauvegardes immuables, administrées séparément, restauration testée
 - [ ] Mode dégradé écrit pour chaque métier (PCA)
 
+## Checklist pour un agent de code
+
+- [ ] Agent exécuté dans un conteneur ou une machine distante, sans secret de longue durée
+- [ ] Accès réseau limité aux dépôts de paquets et services nécessaires
+- [ ] Jeton propre à l’agent, limité au dépôt, expirant vite
+- [ ] Fichiers de configuration d’agent relus à l’ouverture d’un projet et suivis comme du code
+- [ ] Extensions, compétences et serveurs MCP pris dans une liste interne
+- [ ] Délai de quelques jours avant d’accepter une nouvelle version de paquet
+- [ ] Dossiers de sessions de l’agent couverts par l’EDR et purgés régulièrement
+- [ ] Dans la chaîne d’intégration : lecture du contenu non fiable séparée de toute étape disposant de secrets
+- [ ] Fusion et publication approuvées par une personne identifiée
+
+## Checklist pour un agent de navigateur ou de bureau
+
+- [ ] Profil ou session dédié, sans les comptes personnels ni les accès d’administration
+- [ ] Liste des sites et applications autorisés
+- [ ] Validation humaine avant tout envoi, achat, publication ou suppression
+- [ ] Lecture d’écran désactivée sur les postes qui traitent des données sensibles
+- [ ] Mémoire consultable, effaçable, sans secret
+- [ ] Réglages vérifiés après chaque mise à jour majeure du système ou du navigateur
+
+## Checklist avant de choisir un fournisseur de modèle ou d’inférence
+
+- [ ] Ce qui est écrit sur disque est connu, fonction par fonction (réponses, lots, entraînement, contrôle des abus)
+- [ ] Hébergeur réel du modèle et sous-traitants nommés dans le contrat
+- [ ] Clés limitées par modèle, réseau et montant, révocables à la source en quelques minutes
+- [ ] Plafond de dépense qui coupe le service
+- [ ] Version du modèle figée, avec préavis de retrait
+- [ ] Notification d’incident rapide, y compris pour un sous-traitant de second rang
+- [ ] Solution de repli testée si le fournisseur s’arrête
+
 ## Checklist en cas d’incident IA
 
 - [ ] Activation du kill switch si nécessaire, puis révocation des identités de l’agent

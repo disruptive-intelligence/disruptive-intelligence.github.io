@@ -19,13 +19,21 @@ Tout traitement de données personnelles dans un système IA doit reposer sur un
 
 **L’exécution d’un contrat** peut fonder un traitement IA directement lié à l’exécution du service contractuel (un assistant pour les gestionnaires de sinistres qui traite les données des sinistres dans le cadre du contrat d’assurance).
 
+**La base légale se choisit par finalité, et non par outil.** C’est l’erreur de méthode la plus fréquente. « L’assistant » n’a pas une base légale ; il en a autant que d’usages. Résumer un dossier pour le gestionnaire relève du contrat. Repérer une fraude relève plutôt de l’intérêt légitime. Réutiliser les conversations pour améliorer le modèle est une troisième finalité, que la personne n’attendait pas et qui demande sa propre analyse. Cette dernière est souvent celle que l’on oublie, parce qu’elle arrive après coup, quand les données sont déjà là.
+
+**Le salarié est aussi une personne concernée.** Ses questions à l’assistant révèlent ses lacunes, ses inquiétudes, parfois son état de santé. Les conserver sans le lui dire, ou s’en servir pour l’évaluer, expose l’entreprise bien plus sûrement qu’une attaque.
+
 ## 19.2 Minimisation et DPIA
 
 Le principe de minimisation (article 5.1.c) exige de ne traiter que les données adéquates, pertinentes et limitées à ce qui est nécessaire. En IA, cela signifie ne pas indexer toute la base RH dans le RAG si seules les fiches de poste sont nécessaires, ne pas conserver les historiques de conversation au-delà de la durée nécessaire, et ne pas utiliser de données personnelles réelles quand des données synthétiques ou anonymisées suffisent.
 
+**La minimisation demande un effort particulier avec l’IA**, car la pente naturelle est inverse. Plus on donne de contexte, meilleures sont les réponses, et le coût technique d’un document de plus est nul. Il faut donc décider à l’avance. Une méthode simple consiste à retirer un champ, puis à mesurer si la qualité baisse. Très souvent, le nom, la date de naissance et l’adresse ne servent à rien pour résumer un courrier. On les remplace par des repères neutres avant l’envoi, et l’application remet les vraies valeurs à la réception. Cette **pseudonymisation** ne sort pas du RGPD, mais elle réduit fortement ce qu’une fuite révélerait.
+
 La DPIA (Data Protection Impact Assessment / AIPD en français) est obligatoire pour les traitements susceptibles d’engendrer un risque élevé pour les droits et libertés des personnes. La CNIL considère que la réalisation d’une AIPD est présumée nécessaire pour le déploiement de tout système d’IA à haut risque au sens de l’AI Act dès lors qu’il implique des données personnelles, et que le développement de modèles de fondation ou de systèmes d’IA à usage général nécessite dans la majorité des cas une AIPD.[^cnil-aipd]
 
 L’AIPD peut s’articuler avec la documentation exigée par l’AI Act : la CNIL encourage la réutilisation d’éléments entre les deux cadres pour éviter la redondance.
+
+**Une bonne AIPD d’IA contient quatre éléments que les modèles classiques oublient.** Elle décrit le trajet de la donnée jusqu’au fournisseur du modèle et à ses sous-traitants. Elle traite l’**erreur** comme un risque pour la personne, au même titre que la fuite : un assuré à qui l’on refuse un droit sur la base d’une réponse inventée subit un préjudice réel. Elle envisage la manipulation du système par un tiers. Et elle dit ce qui déclenchera sa révision, un nouveau modèle, un nouvel outil ou une nouvelle source, sans quoi elle décrira bientôt un système qui n’existe plus.
 
 ## 19.3 Sous-traitance et transferts
 

@@ -41,4 +41,19 @@ Cinq erreurs reviennent systématiquement dans les déploiements IA en entrepris
 
 La cinquième est apparue avec les agents : brancher un outil supplémentaire sans revoir les droits. Chaque ajout paraît anodin, mais c’est leur réunion dans une même session qui rend l’agent dangereux (voir Ch.9).
 
+## 3.4 Les agents des autres : quand le visiteur n’est plus humain
+
+Une entreprise qui n’a déployé aucun agent en reçoit déjà. Ses clients leur confient une réservation, ses fournisseurs un appel d’offres, ses candidats une lettre de motivation. Ce trafic n’est ni tout à fait un robot d’indexation, ni tout à fait un client, et il met en défaut des règles écrites pour l’un ou pour l’autre.
+
+Plusieurs grandes entreprises ont tranché pendant l’automne 2026. **United Airlines** a interdit aux agents tiers de réserver et de gérer les billets. Elle invoque les identifiants confiés à un outil extérieur, les achats non voulus et l’obligation légale d’une confirmation humaine à certaines étapes ; **Bank of America** avait déjà mis ses clients en garde contre le partage de leurs accès.[^united] **Google** exigera, à partir de janvier 2027, une autorisation explicite pour tout agent qui lit ou modifie des comptes publicitaires, et renvoie vers ses API officielles.[^google-ads]
+
+Interdire n’est pas la seule voie, et ce n’est pas la plus facile à faire respecter. Un agent qui utilise le navigateur du client est presque impossible à distinguer de lui. La question utile est donc de savoir **ce que l’on accepte qu’un automate fasse au nom d’un client**, puis de le rendre techniquement vrai.
+
+On peut distinguer trois zones. La consultation publique reste ouverte, avec des limites de débit. Les opérations courantes passent de préférence par une API où l’agent s’identifie, avec des droits accordés par le client et révocables. Les actes qui engagent, comme un changement de coordonnées bancaires, un virement ou une résiliation, exigent une confirmation que l’agent ne peut pas donner seul : validation dans l’application mobile, clé d’accès, rappel.
+
+Il faut aussi prévoir **le litige**. Quand un client affirme que son agent a commandé par erreur, l’entreprise doit pouvoir montrer ce qui a été affiché, ce qui a été confirmé et par quel moyen. Le service client, de son côté, doit savoir que l’interlocuteur bavard et inépuisable qui relance toutes les heures n’est peut-être pas une personne.
+
 -----
+
+[^united]: [The Record](https://therecord.media/united-airlines-to-block-customers-using-ai-agents), novembre 2026.
+[^google-ads]: [The Decoder](https://the-decoder.com/google-will-ban-ai-agents-from-accessing-its-ad-platforms-starting-in-january-2027/), décembre 2026.
