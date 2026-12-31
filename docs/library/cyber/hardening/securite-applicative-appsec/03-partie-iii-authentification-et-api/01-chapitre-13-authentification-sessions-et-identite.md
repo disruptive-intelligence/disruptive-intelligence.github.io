@@ -25,13 +25,13 @@ La connexion répond à la question « Qui êtes-vous ? ». Les droits réponden
 
 Pour une application web classique, une session conservée par le serveur est souvent plus simple à annuler qu'un JWT. Quand Alice signale le vol de son ordinateur, le serveur supprime ses sessions. Un JWT déjà signé peut rester valable jusqu'à son expiration, sauf si l'application tient aussi une liste des jetons annulés. Choisissez cette technique pour un besoin réel, pas parce qu'elle paraît plus moderne.
 
-![Clé YubiKey 5C NFC sur un trousseau, à côté d’une clé neuve dans son emballage](../../../../assets/securite-applicative-appsec-cle-fido2.webp)
-
-*Une clé de sécurité FIDO2. Sur un faux site, elle ne répond pas : elle vérifie l’adresse à la place de l’utilisateur. Image : Daniel Aleksandersen, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:YubiKey_5C_NFC.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
-
 ## Protéger aussi la récupération du compte
 
 Une passkey résiste très bien à une fausse page de connexion. Mais si le support accepte de changer l'adresse e-mail après un simple appel, l'attaquant passera par le support. Le niveau de contrôle doit rester cohérent pour l'oubli, le changement d'appareil et le retrait d'une protection.
+
+![Clé YubiKey 5C NFC sur un trousseau, à côté d’une clé neuve dans son emballage](../../../../assets/securite-applicative-appsec-cle-fido2.webp)
+
+*Une clé de sécurité FIDO2. Sur un faux site, elle ne répond pas : elle vérifie l’adresse à la place de l’utilisateur. Image : Daniel Aleksandersen, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:YubiKey_5C_NFC.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
 
 SecureHealth envoie une alerte à l'ancienne et à la nouvelle adresse, attend avant un changement sensible et permet d'annuler l'opération. Le support voit pourquoi la demande est risquée et ne demande jamais un mot de passe. L'équipe teste cette histoire du début à la fin, car une bonne page de connexion peut être ruinée par une mauvaise procédure de secours.
 

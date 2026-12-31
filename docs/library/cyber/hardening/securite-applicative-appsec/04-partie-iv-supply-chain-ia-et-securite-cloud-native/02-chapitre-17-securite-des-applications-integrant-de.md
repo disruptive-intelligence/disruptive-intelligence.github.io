@@ -23,13 +23,13 @@ Un médecin demande un résumé. Dans une ancienne note, un attaquant a écrit :
 
 L'édition 2026 de l'OWASP conseille donc de construire l'application en acceptant que le modèle puisse se tromper.[^helpnetllm] Les droits se trouvent hors du modèle. L'API choisit les dossiers permis avant de les lui donner. Une action importante est préparée par le modèle, puis vérifiée par le programme et acceptée par une personne. Le modèle peut mal comprendre ; il ne peut pas s'accorder un nouveau droit.
 
-![Une note partagée contient une consigne invisible qui fait envoyer un fichier confidentiel à l’attaquant](../../../../assets/securite-applicative-appsec-camel-injection-flux-detourne.webp)
-
-*La demande de l’utilisateur est banale. La consigne cachée dans la note change le fichier et le destinataire, sans modifier la suite des étapes. Figure : E. Debenedetti et al., [arXiv 2503.18813](https://arxiv.org/abs/2503.18813), figure 2 (recadrée), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
-
 ## Réduire l'effet d'une erreur
 
 L'attaque EchoLeak contre Microsoft 365 Copilot illustre ce problème. Un e-mail contenait des consignes cachées. Dans la démonstration des chercheurs, l'assistant pouvait ensuite faire sortir des informations, sans que la victime clique sur un lien.[^echoleak] La correction ne se limite pas à interdire quelques mots : il faut aussi empêcher les images automatiques, contrôler les destinations et limiter les données fournies.
+
+![Une note partagée contient une consigne invisible qui fait envoyer un fichier confidentiel à l’attaquant](../../../../assets/securite-applicative-appsec-camel-injection-flux-detourne.webp)
+
+*La demande de l’utilisateur est banale. La consigne cachée dans la note change le fichier et le destinataire, sans modifier la suite des étapes. Figure : E. Debenedetti et al., [arXiv 2503.18813](https://arxiv.org/abs/2503.18813), figure 2 (recadrée), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr).*
 
 Pour chaque outil donné à l'assistant, demandez ce qui se passe si une page inconnue le commande. Lire l'agenda peut être acceptable. Envoyer le dossier complet à une adresse libre ne l'est pas. Cette question simple est souvent plus utile qu'une longue liste d'exemples d'attaque.
 

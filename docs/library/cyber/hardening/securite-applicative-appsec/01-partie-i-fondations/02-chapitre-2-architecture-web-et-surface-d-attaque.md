@@ -15,6 +15,10 @@ Les **architectures modernes** : monolithe (surface limitée, vulnérabilités c
 
 La cartographie de la surface d'attaque : formulaires (injection, XSS), endpoints API (IDOR, auth bypass, mass assignment), uploads (webshell), webhooks (SSRF), WebSockets (injection, auth bypass), headers HTTP (host injection, CRLF).
 
+## Suivre une demande de bout en bout
+
+Un médecin clique sur « Ouvrir le dossier ». Le navigateur prépare une demande HTTP avec l'adresse, son cookie et parfois d'autres données. Le CDN reçoit cette demande, le répartiteur choisit un serveur, l'API vérifie la session, puis la base renvoie les informations. Chaque étape ajoute ou transforme quelque chose. Pour trouver une faille, il faut savoir où l'information a été contrôlée et quelle étape suivante lui fait confiance.
+
 ```mermaid
 flowchart TB
     U[Navigateur<br/>code contrôlé par l'utilisateur] --> W[WAF ou proxy<br/>premier filtre]
@@ -25,10 +29,6 @@ flowchart TB
     A --> J[Journaux<br/>sans secret]
 ```
 
-
-## Suivre une demande de bout en bout
-
-Un médecin clique sur « Ouvrir le dossier ». Le navigateur prépare une demande HTTP avec l'adresse, son cookie et parfois d'autres données. Le CDN reçoit cette demande, le répartiteur choisit un serveur, l'API vérifie la session, puis la base renvoie les informations. Chaque étape ajoute ou transforme quelque chose. Pour trouver une faille, il faut savoir où l'information a été contrôlée et quelle étape suivante lui fait confiance.
 
 Prenons l'en-tête `X-Forwarded-For`, qui doit indiquer l'adresse du visiteur. Le répartiteur peut l'écrire pour l'application. Mais si l'application accepte aussi des connexions directes, un attaquant écrit lui-même l'adresse de son choix. La bonne règle n'est donc pas « refuser cet en-tête ». Elle est : n'accepter sa valeur que lorsqu'elle vient d'un serveur connu, et empêcher les connexions qui contournent ce serveur.
 

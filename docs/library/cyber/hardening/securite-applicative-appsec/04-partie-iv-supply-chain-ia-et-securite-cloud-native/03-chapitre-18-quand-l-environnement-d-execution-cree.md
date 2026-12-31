@@ -25,13 +25,13 @@ Un visiteur réussit à exécuter une commande dans le service PDF. Que voit-il 
 
 Vous pouvez faire cet exercice sans pirater quoi que ce soit. Ouvrez une session de test dans le conteneur et regardez l'utilisateur, les fichiers visibles, les secrets, le réseau et le compte cloud. Pour chaque accès, demandez pourquoi le service PDF en a besoin. Retirez-le si personne ne sait répondre, puis refaites les parcours utiles.
 
-![Trois empilements : machines virtuelles, conteneurs sur serveur physique, conteneurs dans des machines virtuelles](../../../../assets/securite-applicative-appsec-vm-conteneurs.webp)
-
-*Qui faut-il maintenir ? À gauche, chaque machine virtuelle a son propre système : autant de systèmes à corriger. Au centre, les conteneurs partagent celui de l’hôte. À droite, le cas le plus courant, les deux se cumulent. Figure : NIST, [SP 800-190](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf), figure 2 (recadrée).*
-
 ## Un conteneur n'est pas une petite machine virtuelle
 
 Les conteneurs partagent le noyau du serveur. Une option comme `privileged` peut retirer une grande partie de leur séparation. Le compte non administrateur, les limites de ressources et les règles réseau gardent donc leur importance. Le fait que le programme se trouve dans Docker ne suffit pas à le qualifier d'isolé.
+
+![Trois empilements : machines virtuelles, conteneurs sur serveur physique, conteneurs dans des machines virtuelles](../../../../assets/securite-applicative-appsec-vm-conteneurs.webp)
+
+*Qui faut-il maintenir ? À gauche, chaque machine virtuelle a son propre système : autant de systèmes à corriger. Au centre, les conteneurs partagent celui de l’hôte. À droite, le cas le plus courant, les deux se cumulent. Figure : NIST, [SP 800-190](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-190.pdf), figure 2 (recadrée).*
 
 Dans Kubernetes, les règles réseau ne fonctionnent que si le module réseau du cluster les prend en charge. Créer un fichier `NetworkPolicy` qui n'a aucun effet donne une impression trompeuse. SecureHealth essaie donc vraiment de joindre la base depuis un service interdit. Le test doit échouer, et l'équipe conserve cette preuve après chaque mise à jour du cluster.
 

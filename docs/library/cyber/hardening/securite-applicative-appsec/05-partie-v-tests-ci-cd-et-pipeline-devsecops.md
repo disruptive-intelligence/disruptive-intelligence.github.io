@@ -56,6 +56,10 @@ Le pipeline comme surface d'attaque (un pipeline compromis injecte du code malve
 
 Le workflow de gestion des vulnérabilités : découverte → triage (vrai positif ?) → priorisation (SLA par sévérité : critique = 24h, élevé = 1 semaine, moyen = 1 mois) → correction → vérification → clôture. Les exceptions documentées avec justification et date de revue. Dashboard de suivi (Grafana, Jira).
 
+### Donner peu de pouvoir à la construction
+
+Le programme qui construit l'application lit du code venu de plusieurs personnes. S'il possède aussi une clé capable de modifier toute la production, une petite modification malveillante peut faire beaucoup de dégâts. Séparez donc deux étapes : la première teste sans secret ; la seconde publie uniquement un résultat accepté.
+
 ```mermaid
 flowchart TB
     P[Modification proposée] --> T[Tests sans secret]
@@ -67,10 +71,6 @@ flowchart TB
     V --> O[Observation et<br/>retour possible]
 ```
 
-
-### Donner peu de pouvoir à la construction
-
-Le programme qui construit l'application lit du code venu de plusieurs personnes. S'il possède aussi une clé capable de modifier toute la production, une petite modification malveillante peut faire beaucoup de dégâts. Séparez donc deux étapes : la première teste sans secret ; la seconde publie uniquement un résultat accepté.
 
 Voici la forme de la première étape. Dans un vrai projet, remplacez les deux textes en capitales par les empreintes complètes obtenues sur les dépôts officiels :
 
