@@ -107,9 +107,10 @@ up:
 | Contre-mesures défensives | MITRE D3FEND |
 | Patterns d'attaque | MITRE CAPEC |
 | Faiblesses logicielles | CWE |
-| Risques applicatifs web | OWASP Top 10 |
+| Risques applicatifs web | OWASP Top 10 (édition 2025) |
+| Risques des applications fondées sur l'IA | OWASP Top 10 for LLM Applications (2025) |
 | Risques API | OWASP API Security Top 10 (2023) |
-| Vérification applicative | OWASP ASVS |
+| Vérification applicative | OWASP ASVS 5.0 |
 | Intégrité de la supply chain | SLSA, SBOM |
 | Analyse de risque | EBIOS RM, ISO 27005, FAIR |
 | Gestion de la sécurité | ISO/IEC 27001 |
@@ -179,16 +180,16 @@ Principes pour progresser de façon **légale et éthique** :
 ## Annexe I — Bibliographie indicative et standards à surveiller
 
 - **NIST Cybersecurity Framework 2.0** — organisation des fonctions de sécurité.
-- **MITRE ATT&CK** — base de connaissances des TTP adverses (à suivre, mise à jour régulière).
+- **MITRE ATT&CK** — base de connaissances des TTP adverses, mise à jour deux fois par an. La version 20 date d'octobre 2026.[^att20]
 - **MITRE D3FEND** — contre-mesures défensives.
 - **MITRE CAPEC** — patterns d'attaque.
-- **CWE** — faiblesses logicielles (Top 25 mis à jour périodiquement).
-- **OWASP Top 10** (web) et **OWASP API Security Top 10** (API) — révisés régulièrement.
-- **OWASP ASVS** — exigences de vérification applicative.
+- **CWE** — faiblesses logicielles ; la liste des 25 plus dangereuses est publiée chaque année, la dernière en 2026.[^cwe-2026-2]
+- **OWASP Top 10** (web, édition 2025)[^owasp25-4] et **OWASP API Security Top 10** (édition 2023)[^api23] — révisés à intervalles irréguliers ; citez toujours l'année.
+- **OWASP ASVS** — exigences de vérification applicative ; la version 5.0 est la version stable de référence.[^asvs]
 - **ISO/IEC 27001 / 27005** — management et risque.
 - **EBIOS Risk Manager (ANSSI)** — méthode d'analyse de risque.
 - **CIS Benchmarks / CIS Controls** — durcissement et contrôles prioritaires.
-- **SLSA** et travaux SBOM (formats type CycloneDX/SPDX) — intégrité de la supply chain.
+- **SLSA** (version 1.2)[^slsa] et travaux SBOM (formats CycloneDX et SPDX) — intégrité de la supply chain.
 - **Catalogue KEV (CISA)** — vulnérabilités activement exploitées, pour prioriser.
 
 > **Note de mise à jour.** La cybersécurité évolue vite : versions de référentiels, nouvelles techniques, nouveaux outils. La *taxonomie* de ce référentiel (les familles et les principes) reste stable ; les *détails* (versions, CVE, produits) doivent être réactualisés via les sources ci-dessus.
@@ -282,3 +283,10 @@ Mail → [Filtrage mail] → [Sensibilisation] → [EDR] → [Moindre privilège
 > Ce document est un **référentiel-pivot** : la colonne vertébrale d'une bibliothèque cyber. Les cours spécialisés (CTI, forensic, AD, cloud, web, malware…) approfondissent ensuite chaque territoire que cette carte permet de situer.
 >
 > *« Comprendre les familles, c'est comprendre les attaques qu'on n'a jamais vues. »*
+
+[^att20]: MITRE ATT&CK, [mise à jour d'octobre 2026](https://attack.mitre.org/resources/updates/updates-october-2026/).
+[^cwe-2026-2]: MITRE, [CWE Top 25 de 2026](https://cwe.mitre.org/top25/archive/2026/2026_cwe_top25.html).
+[^owasp25-4]: OWASP, [Top 10:2025, introduction](https://owasp.org/Top10/2025/0x00_2025-Introduction/).
+[^api23]: OWASP, [API Security Top 10, édition 2023](https://owasp.org/API-Security/editions/2023/en/0x11-t10/).
+[^asvs]: OWASP, [Application Security Verification Standard](https://owasp.org/www-project-application-security-verification-standard/).
+[^slsa]: SLSA, [spécification](https://slsa.dev/spec/).

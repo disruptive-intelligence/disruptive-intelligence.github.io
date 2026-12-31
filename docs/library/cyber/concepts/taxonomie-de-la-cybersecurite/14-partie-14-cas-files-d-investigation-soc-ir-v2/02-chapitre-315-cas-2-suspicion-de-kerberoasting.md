@@ -9,6 +9,12 @@ up:
   - index.md
 ---
 
+*Jeudi, 14 h 05.* Un poste de la comptabilité demande des billets d'accès pour vingt-trois services en quarante secondes. Le contrôleur de domaine les remet tous, puisque la demande est régulière. Aucun mot de passe n'a échoué, aucun programme n'a été bloqué. Une seule règle, écrite six mois plus tôt par un analyste, remarque qu'une comptable n'a pas besoin de vingt-trois services à la fois.
+
+À partir de cet instant, une course invisible commence. L'attaquant essaie de deviner les mots de passe sur son propre ordinateur, où personne ne peut l'observer. L'équipe ignore s'il lui faudra dix minutes ou dix ans. Elle ne peut agir que sur une chose : rendre ces mots de passe inutiles avant qu'il ne les découvre. C'est pourquoi la liste des comptes concernés, avec leurs droits et l'âge de leur mot de passe, est le premier document à réunir.
+
+Une précision s'impose sur le signal. Pendant des années, la demande d'un chiffrement ancien, le RC4, a trahi cette attaque. Microsoft le retire progressivement des réglages par défaut depuis 2026.[^rc4-2] Une détection fondée uniquement sur ce critère perdra donc de sa valeur. Le nombre de services demandés par une même personne et l'emploi d'un compte leurre restent de meilleurs indices.
+
 **Contexte.** Domaine Active Directory on-premise. Un poste utilisateur a déjà été compromis (accès initial obtenu).
 
 **Signal initial.** Le SIEM remonte un **volume anormal de demandes de tickets de service** (TGS-REQ) émanant d'un seul poste, ciblant plusieurs comptes de service dotés d'un SPN, avec demande d'un chiffrement faible.
@@ -41,5 +47,7 @@ up:
 ⚠️ **Erreurs à éviter.** Traiter l'alerte comme un simple « bruit Kerberos » sans vérifier le cassage réussi ; réinitialiser les comptes de service sans corriger leur faiblesse de fond (gMSA) ; ignorer la progression possible vers le Tier 0.
 
 🎯 **À retenir.** Le Kerberoasting est silencieux et hors-ligne : la détection se fait sur le *comportement de demande* (volume TGS-REQ, chiffrement faible), et la correction de fond est gMSA + tiering.
+
+[^rc4-2]: Microsoft, [gestion de l'usage de RC4 par le KDC](https://support.microsoft.com/kb/5073381), KB5073381.
 
 ---

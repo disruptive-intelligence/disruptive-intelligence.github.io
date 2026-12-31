@@ -2,7 +2,7 @@
 title: Taxonomie de la cybersécurité
 source: Cyber/11 Concepts/Cartes & familles/Taxonomie de la cybersécurité.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-31'
 ---
 
 ## Référentiel complet de taxonomie cyber — principes, familles d'attaques, défenses et raisonnement SOC/IR
@@ -88,6 +88,24 @@ Apprendre « le reflected XSS » isolément, c'est mémoriser un cas. Comprendre
 
 C'est la différence entre retenir 300 faits et comprendre 12 principes qui génèrent ces 300 faits.
 
+Le schéma suivant montre comment les grandes parties du cours s'enchaînent. On peut y entrer par n'importe quelle case : une alerte conduit à une attaque, une attaque à une faiblesse, une faiblesse à un choix de protection.
+
+```mermaid
+flowchart TB
+    A["Ce que l'on protège<br/>actifs et surfaces<br/>(parties 1 et 4)"] --> B["Ce qui cède<br/>familles de vulnérabilités<br/>(partie 5)"]
+    B --> C["Ce qui se produit<br/>attaques par surface<br/>(parties 6 à 10)"]
+    C --> D["Ce que l'on voit et ce que l'on fait<br/>détection et réponse<br/>(parties 11 et 14)"]
+    D --> E["Ce que l'on change<br/>principes, contrôles, gouvernance<br/>(parties 2, 3 et 12)"]
+    E --> A
+```
+
+
+### Les limites d'une taxonomie
+
+Ranger aide à penser, à condition de ne pas prendre le rangement pour la réalité. Un rançongiciel est à la fois un programme, une intrusion, une extorsion et une crise d'entreprise. Il figure dans une seule partie de ce cours, parce qu'il fallait bien le mettre quelque part. Lorsqu'une situation semble appartenir à deux familles, ne cherchez pas laquelle est la bonne : les deux vous apportent des défenses.
+
+Les référentiels évoluent aussi. En 2025, l'OWASP a rattaché la SSRF au contrôle d'accès, a élargi la catégorie des composants vulnérables à toute la chaîne d'approvisionnement et a créé une catégorie pour la mauvaise gestion des situations exceptionnelles.[^owasp25] En avril 2026, ATT&CK a séparé son ancienne tactique d'évasion en deux.[^att19] Les attaques n'ont pas changé ce jour-là ; seule la manière de les décrire a progressé. Notez donc toujours l'édition que vous utilisez, surtout lorsque vous comparez deux années.
+
 ### Le fil rouge du cours
 
 Tout le cours suit une chaîne de raisonnement unique, déclinée encore et encore :
@@ -101,6 +119,9 @@ Et au niveau d'un objet de sécurité, la chaîne canonique est :
 Retenez cette chaîne : elle est le squelette de toute la discipline. Chaque chapitre du cours occupe une position précise sur cette chaîne.
 
 🎯 **À retenir** — La cybersécurité ne se mémorise pas, elle se *classe*. Une bonne taxonomie est un multiplicateur : elle vous fait comprendre des attaques que vous n'avez jamais vues.
+
+[^owasp25]: OWASP, [Top 10:2025, introduction](https://owasp.org/Top10/2025/0x00_2025-Introduction/).
+[^att19]: MITRE ATT&CK, [notes de version d'avril 2026 (v19)](https://attack.mitre.org/resources/updates/updates-april-2026/).
 
 ---
 

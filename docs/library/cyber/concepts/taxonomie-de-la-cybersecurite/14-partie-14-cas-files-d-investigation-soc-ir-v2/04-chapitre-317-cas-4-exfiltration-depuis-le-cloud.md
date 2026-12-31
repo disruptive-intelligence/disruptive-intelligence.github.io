@@ -9,6 +9,12 @@ up:
   - index.md
 ---
 
+*Vendredi, 18 h 20.* Une développeuse publie un petit exemple de code pour aider un inconnu sur un forum. Le fichier contient une clé d'accès qu'elle croyait désactivée. Quelques minutes plus tard, un programme automatique la trouve et l'essaie. À 18 h 41, une identité technique qui ne travaille jamais le week-end énumère tous les espaces de stockage de l'entreprise.
+
+Deux erreurs guettent l'équipe. La première consiste à chercher la coupable, alors que la clé reste valable. La seconde consiste à désactiver la clé, à pousser un soupir et à rentrer chez soi. Entre 18 h 41 et la désactivation, l'intrus a pu créer une nouvelle clé, un nouvel utilisateur ou une relation de confiance. Il ne passe plus par la fenêtre cassée, il possède désormais son propre badge.
+
+La journalisation joue aussi un rôle décisif. Dans plusieurs offres de cloud, la lecture de chaque fichier n'est pas enregistrée par défaut. Sans ce réglage, l'entreprise saura que quelqu'un est entré, mais ne pourra pas dire ce qu'il a emporté. Elle devra alors supposer le pire dans sa notification.
+
 **Contexte.** Environnement cloud IaaS. Une clé d'accès a fuité (dépôt public — ch. 222).
 
 **Signal initial.** Les journaux d'audit cloud montrent un usage d'une clé d'accès depuis une adresse inhabituelle, avec une rafale d'opérations de **listing et de lecture sur des buckets** de stockage.

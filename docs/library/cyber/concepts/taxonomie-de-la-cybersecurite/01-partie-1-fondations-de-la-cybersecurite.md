@@ -17,6 +17,8 @@ up:
 
 **Pourquoi la distinction compte.** Un chiffrement parfait (sécurité informatique) ne protège pas contre un employé qui exfiltre des données par négligence (relève de la SSI : processus, sensibilisation) ni contre une campagne d'espionnage ciblée (relève de la cybersécurité : renseignement sur la menace).
 
+Dans la vie courante, les trois mots s'emploient l'un pour l'autre, et personne n'en souffre. La différence devient utile au moment de répartir le travail. Si l'on confie « la cybersécurité » à l'équipe réseau, elle fera très bien la première partie, et personne ne s'occupera du comptable qui envoie un fichier de paie à la mauvaise adresse, ni du concurrent qui s'intéresse au bureau d'études. Le mot choisi décide de ce que l'on oublie.
+
 🧭 **Taxonomie** — Pensez en cercles concentriques : sécurité informatique ⊂ SSI ⊂ cybersécurité.
 
 ⚠️ **Erreur fréquente** — Croire qu'« acheter un firewall » règle un problème de cybersécurité. Le firewall est de la sécurité informatique ; le risque, lui, est souvent organisationnel.
@@ -37,6 +39,8 @@ Cinq grandes catégories d'actifs structurants :
 - **Actifs immatériels** : réputation, conformité, propriété intellectuelle.
 
 🔧 **Exemple concret** — Dans une banque, la *donnée* « solde du compte » est l'actif ; le *service* « virement » la manipule ; le *système* « core banking » l'héberge ; l'*identité* « administrateur » peut tout modifier.
+
+Commencez l'inventaire par les services rendus et non par les machines. Demandez à chaque métier : « Qu'est-ce qui vous empêcherait de travailler demain ? » Vous obtiendrez dix réponses claires, et chacune conduira aux systèmes, puis aux données et aux comptes qui la soutiennent. L'exercice inverse, qui part d'une liste de deux mille serveurs, produit un tableau exact que personne ne relit.
 
 🧭 **Taxonomie** — Tout le reste du cours protège ces cinq familles d'actifs. Une attaque vise toujours, in fine, un actif.
 
@@ -59,6 +63,8 @@ Cinq grandes catégories d'actifs structurants :
 
 🔧 **Exemple concret** — Menace : un cambrioleur. Vulnérabilité : une fenêtre sans verrou. Impact : vol des biens. Risque : élevé si le quartier est exposé (vraisemblance) et les biens précieux (impact). Poser un verrou réduit la *vulnérabilité*, donc le risque — sans supprimer la menace.
 
+Le vocabulaire a une conséquence budgétaire directe. On n'agit presque jamais sur la menace : le criminel existe et ne vous demandera pas votre avis. On agit sur la vulnérabilité, sur l'exposition et sur l'impact. Devant une proposition d'achat, demandez laquelle des trois elle réduit. Si personne ne sait répondre, la dépense repose probablement sur la peur de la menace, c'est-à-dire sur la seule partie que l'on ne contrôle pas.
+
 ⚠️ **Erreur fréquente** — Dire « j'ai une vulnérabilité, donc j'ai un gros risque ». Faux : une vulnérabilité sans menace réaliste ni impact significatif est un risque faible. C'est la combinaison qui compte.
 
 🧭 **Taxonomie** — Position sur le fil rouge : `menace` et `vulnérabilité` sont les *causes*, `risque` est l'*évaluation*, `impact` est la *conséquence*.
@@ -77,6 +83,8 @@ Cinq grandes catégories d'actifs structurants :
 - **Fuite de données** (data breach/leak) : une *catégorie d'impact* où des données confidentielles sortent du périmètre de contrôle, par attaque ou par erreur.
 
 🔧 **Exemple concret** — Un attaquant envoie un mail piégé (**attaque**). Un employé clique et l'attaquant obtient un accès (**intrusion**). Il installe une porte dérobée et contrôle le poste (**compromission**). Le SOC ouvre un ticket (**incident**). L'attaquant exfiltre le fichier clients (**fuite de données**).
+
+Le choix du mot engage aussi l'organisation. « Violation de données personnelles » déclenche un délai légal de notification ; « incident important » en déclenche un autre. Dans les premières heures, employez des termes prudents et factuels : « connexion non autorisée constatée, portée en cours d'analyse ». Un mot trop fort inquiète inutilement ; un mot trop faible, écrit dans un courriel, sera relu plus tard par une autorité.
 
 ⚠️ **Erreur fréquente** — Utiliser « breach » pour toute attaque. Une attaque bloquée n'est pas une compromission ; une compromission sans sortie de données n'est pas une fuite.
 
@@ -97,6 +105,8 @@ Cinq grandes catégories d'actifs structurants :
 
 🔧 **Exemple concret** — Un ransomware chiffre les fichiers : il attaque surtout la **disponibilité** (et parfois la confidentialité par double extorsion). Une falsification de relevé bancaire attaque l'**intégrité**. Un vol de base de données attaque la **confidentialité**.
 
+Les trois propriétés s'opposent parfois. Chiffrer davantage protège la confidentialité et peut rendre une donnée inaccessible si la clé se perd. Multiplier les copies protège la disponibilité et crée autant d'endroits où voler. À l'hôpital, un dossier médical inaccessible peut tuer ; mal protégé, il cause un autre dommage, plus lent. L'arbitrage dépend donc du métier. L'intégrité est la plus oubliée des trois, alors qu'un groupe sanguin modifié est plus dangereux qu'un groupe sanguin publié.
+
 🧭 **Taxonomie** — Toute attaque peut être classée par la propriété CIA qu'elle vise. C'est une des grilles de classification les plus puissantes.
 
 🎯 **À retenir** — Quand vous analysez une attaque, demandez : *quelle propriété CIA est visée ?* La réponse oriente immédiatement la défense.
@@ -114,6 +124,8 @@ Cinq grandes catégories d'actifs structurants :
 **Facteurs d'authentification** (à connaître) : ce que je *sais* (mot de passe), ce que je *possède* (téléphone, clé), ce que je *suis* (biométrie). Combiner au moins deux familles = MFA.
 
 🔧 **Exemple concret** — Confondre les deux premiers est une faute classique : un système peut parfaitement *authentifier* un utilisateur (il est bien lui) tout en l'*autorisant* à trop de choses (droits excessifs). L'IDOR (chapitre 83) est précisément une faille d'**autorisation**, pas d'authentification.
+
+À l'aéroport, le passeport prouve qui vous êtes. La carte d'embarquement indique où vous pouvez aller. Le contrôle à la porte garde la trace de votre passage. Retirez l'un des trois, et le système ne tient plus. Le partage d'un compte entre collègues casse le dernier maillon : l'action est enregistrée, au nom d'une personne qui n'existe pas. En cas de fraude, cinq innocents deviennent suspects.
 
 ⚠️ **Erreur fréquente** — « L'utilisateur est connecté donc il a le droit ». Authentification ≠ autorisation. Vérifier l'identité ne dit rien sur les permissions.
 
@@ -134,6 +146,12 @@ Cinq grandes catégories d'actifs structurants :
 
 🔧 **Exemple concret** — Un serveur exposé sur Internet avec 30 ports ouverts a une grande surface d'attaque *et* une forte exposition. Le même serveur derrière un VPN, avec 2 ports, réduit les deux.
 
+Le chemin d'attaque a une propriété réconfortante : il suffit de le couper en un point. Il est inutile de rendre chaque étape parfaite. Dessinez les trois itinéraires les plus courts entre Internet et votre donnée la plus sensible, puis cherchez le passage commun. C'est souvent un compte d'administration ou un serveur de rebond. L'effort concentré à cet endroit vaut davantage que dix améliorations réparties sur la carte.
+
+![Les sept phases de la chaîne d’attaque, de la reconnaissance aux actions sur l’objectif](../../../assets/taxonomie-de-la-cybersecurite-kill-chain.webp)
+
+*Les sept phases de la chaîne d’attaque. Couper une seule phase suffit à interrompre l’intrusion. Image : commission du Commerce du Sénat américain, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Intrusion_Kill_Chain_-_v2.png), domaine public.*
+
 🧭 **Taxonomie** — La Partie 4 entière est une *taxonomie des surfaces d'attaque*. Le chemin d'attaque, lui, est l'objet d'étude de la modélisation de menace (chapitre 25) et du graphe d'attaque en Active Directory (Partie 8).
 
 🎯 **À retenir** — On défend mieux en *réduisant la surface* qu'en empilant les contrôles sur une surface tentaculaire.
@@ -152,6 +170,8 @@ On ajoute souvent **compensatoire** (mesure de substitution quand le contrôle i
 
 🔧 **Exemple concret** — Contre le vol : un verrou (préventif), une caméra (détectif), une assurance (correctif), un panneau « sous surveillance » (dissuasif). La sécurité combine les quatre car aucun n'est suffisant seul.
 
+Une même mesure change de catégorie selon l'usage. Le journal de connexion est détectif si quelqu'un le regarde, et simplement décoratif dans le cas contraire. La sauvegarde est corrective si on sait la restaurer. Pour chaque contrôle de votre liste, ajoutez une colonne : « Quand a-t-il fonctionné pour la dernière fois ? » Les cases vides forment votre vrai programme de travail.
+
 🧭 **Taxonomie** — Cette grille croise parfaitement le NIST CSF : *Protect* ≈ préventif, *Detect* ≈ détectif, *Respond/Recover* ≈ correctif. Toute défense de la Partie 12 peut être classée ici.
 
 ⚠️ **Erreur fréquente** — Tout miser sur le préventif (« assume breach » nous dira que la prévention échouera un jour). Sans détection ni correction, une seule faille devient catastrophique.
@@ -168,6 +188,8 @@ On ajoute souvent **compensatoire** (mesure de substitution quand le contrôle i
 
 **Conséquence défensive.** Contre l'opportuniste, l'hygiène de base suffit souvent (être « moins faible que le voisin »). Contre le ciblé, l'hygiène ne suffit pas : il faut détection avancée, threat hunting, renseignement (CTI).
 
+La frontière bouge pendant l'attaque. Un accès obtenu au hasard peut être revendu à quelqu'un qui, lui, vous a choisi. La phrase « nous ne sommes pas une cible » décrit donc le début de l'histoire, pas sa fin. Les agents d'IA réduisent encore l'écart : personnaliser un message ou étudier une entreprise demandait des heures, et ne coûte presque plus rien.
+
 🧭 **Taxonomie** — Cette distinction structure la *modélisation de menace* (qui m'attaque ?) et le niveau d'investissement défensif justifié.
 
 🎯 **À retenir** — La question « suis-je une cible choisie ou de passage ? » change radicalement la stratégie de défense.
@@ -183,6 +205,8 @@ On ajoute souvent **compensatoire** (mesure de substitution quand le contrôle i
 **Pourquoi la traduction est cruciale.** La direction ne décide pas sur des CVE, elle décide sur des conséquences métier. Le rôle de la GRC (Partie 3) est précisément de traduire le technique en métier pour permettre l'arbitrage et le financement.
 
 🔧 **Exemple concret** — « Le serveur SAP n'est pas patché » (technique) devient « la paie de 2 000 salariés peut être bloquée » (métier). Seule la seconde formulation débloque un budget.
+
+La traduction doit rester honnête. « La paie peut être bloquée » appelle aussitôt deux questions : pendant combien de temps, et avec quelle probabilité ? Répondez par une fourchette et expliquez d'où elle vient. Un chiffre exact inventé pour impressionner se retourne contre son auteur dès la première contestation. Dites aussi ce qui se passe si l'on ne fait rien pendant six mois : c'est la véritable alternative.
 
 ⚠️ **Erreur fréquente** — Présenter à la direction des risques uniquement techniques : ils ne seront ni compris ni priorisés.
 

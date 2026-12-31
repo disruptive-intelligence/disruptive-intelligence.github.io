@@ -9,6 +9,10 @@ up:
   - index.md
 ---
 
+*Mardi, 9 h 12.* Claire, assistante commerciale, reçoit un message l'informant que sa session va expirer. Elle clique, saisit son mot de passe, valide la notification sur son téléphone et reprend son travail. Rien d'étrange ne s'est produit. À 9 h 31, son compte se connecte depuis un autre pays. À 9 h 40, une règle déplace vers un dossier discret tous les messages contenant le mot « facture ». À 11 h, un client appelle : il voudrait confirmer le changement de coordonnées bancaires reçu ce matin.
+
+Ce récit est inventé, mais son rythme est réaliste. Moins de trente minutes séparent la connexion de l'installation de l'intrus. L'appel du client, purement humain, arrive avant la moindre alerte grave. Gardez ces deux idées en tête pendant la lecture : le mot de passe n'est déjà plus le sujet principal, et quelqu'un à l'extérieur sait peut-être avant vous que quelque chose ne va pas.
+
 **Contexte.** Une PME en environnement cloud + SaaS. Un employé reçoit un e-mail « sécurité » imitant le fournisseur d'identité.
 
 **Signal initial (événement → alerte).** Le SIEM corrèle : une connexion réussie à la messagerie cloud depuis un pays inhabituel, quelques minutes après que l'utilisateur a soumis ses identifiants sur un domaine récemment enregistré (vu dans les logs proxy/DNS).

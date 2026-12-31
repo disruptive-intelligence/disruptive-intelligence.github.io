@@ -9,6 +9,16 @@ up:
   - index.md
 ---
 
+*Samedi, 3 h 10.* Le téléphone d'astreinte sonne : la supervision signale quatre serveurs muets. Le technicien pense à une panne électrique. À 3 h 25, il ouvre un dossier partagé et trouve des fichiers aux noms étranges, accompagnés d'un texte en anglais. À 3 h 26, l'incident change de nature, et ses vingt prochaines minutes vont peser plus lourd que la semaine suivante.
+
+Remontons le temps. Dix jours plus tôt, un accès a été vendu. Six jours plus tôt, l'antivirus d'un serveur a été arrêté ; un ticket a été ouvert, puis fermé avec la mention « redémarré ». La veille, un volume inhabituel est sorti vers un service de stockage. Chacun de ces trois moments était visible. Aucun n'a été relié aux deux autres.
+
+Que faire à 3 h 26 ? Couper les liaisons entre les sites et isoler les sauvegardes avant toute chose, sans éteindre les machines encore saines ni effacer celles qui sont touchées. Appeler ensuite la personne qui a le pouvoir de décider. Le technicien ne doit pas avoir à demander la permission de débrancher : ce droit s'accorde à l'avance, par écrit, un jour où tout va bien.
+
+![Page de rançon de REvil : prix en Monero, compte à rebours, prix doublé à l’échéance](../../../../assets/taxonomie-de-la-cybersecurite-revil-demande-rancon.webp)
+
+*L’autre face du leak site, la page de paiement. Ici REvil en juillet 2021 : 5 millions de dollars en Monero, doublés à la fin du compte à rebours. Image : groupe REvil, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Revil-ransom-demand.png), domaine public.*
+
 **Contexte.** Réseau d'entreprise mixte. Accès initial obtenu (ex. RDP exposé — ch. 140, ou phishing), suivi d'un mouvement latéral.
 
 **Signal initial.** Vague d'alertes EDR/SIEM : **chiffrement massif de fichiers** sur plusieurs serveurs, **suppression des clichés/sauvegardes** accessibles, comptes d'administration utilisés à des heures inhabituelles. Souvent précédée (rétrospectivement) de signaux faibles : reconnaissance interne, désactivation de défenses.

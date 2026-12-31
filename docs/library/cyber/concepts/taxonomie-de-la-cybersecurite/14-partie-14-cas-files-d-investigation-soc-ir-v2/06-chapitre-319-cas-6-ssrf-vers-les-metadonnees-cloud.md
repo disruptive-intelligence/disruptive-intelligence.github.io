@@ -9,6 +9,12 @@ up:
   - index.md
 ---
 
+*Mercredi, 16 h 02.* Un site propose à ses clients d'importer leur logo à partir d'une adresse web. Quelqu'un y inscrit une adresse étrange, faite de chiffres, et obtient un message d'erreur. Il recommence en la modifiant légèrement. À la onzième tentative, l'image ne s'affiche toujours pas, mais le texte de l'erreur contient les identifiants temporaires de la machine.
+
+L'équipe web voit une anomalie mineure dans un formulaire. L'équipe cloud, elle, découvre une heure plus tard une identité de serveur utilisée depuis une adresse extérieure. Si ces deux équipes ne se parlent pas, chacune ferme son ticket avec une explication raisonnable et fausse. La valeur de la taxonomie apparaît ici très concrètement : celui qui sait qu'une SSRF mène aux métadonnées posera immédiatement la question à l'équipe voisine.
+
+Un détail aide l'enquête. Les identifiants d'une machine doivent normalement être utilisés *par* cette machine. Leur emploi depuis une autre adresse n'a presque jamais d'explication innocente, et constitue l'une des alertes les plus précises que l'on puisse écrire dans le cloud.
+
 **Contexte.** Application web hébergée sur une instance cloud, exposant une fonctionnalité qui récupère une ressource à partir d'une URL fournie.
 
 **Signal initial.** Le NDR/journaux applicatifs montrent que le **serveur applicatif initie des requêtes vers l'adresse interne du service de métadonnées** de l'instance, puis un usage anormal des identifiants de rôle de l'instance apparaît dans les journaux cloud.
