@@ -29,7 +29,7 @@ C'est pourquoi, chez HELIOMED, plusieurs zones resteront non couvertes au début
 
 ## 45.3 Ce que l'architecture impose à la détection
 
-Les *points de passage* sont les endroits où le réseau s'observe. Le *chiffrement* limite ce qu'une sonde peut lire. La *position du mandataire* détermine si l'identité réelle reste visible en aval. Les *composants sans agent* créent des angles morts. Et la *segmentation* détermine si un attaquant qui se déplace traverse un point observable.
+Les *points de passage* sont les endroits où le réseau s'observe. Le *chiffrement* limite ce qu'une sonde peut lire. La *position du reverse proxy* détermine si l'identité réelle reste visible en aval. Les *composants sans agent* créent des angles morts. Et la *segmentation* détermine si un attaquant qui se déplace traverse un point observable.
 
 Ce dernier point pèse lourd. Dans une architecture plate, le déplacement d'un attaquant ne traverse aucun point de contrôle réseau. Segmenter n'est donc pas seulement protéger, c'est aussi se donner les moyens de voir. Le cours [Analyste SOC](../../../../cyber/detection/analyste-soc/index.md) en montre l'usage quotidien.
 
@@ -59,13 +59,13 @@ Aucune de ces lignes ne se rattrape vraiment par un produit ou une procédure au
 
 L'objectif est de décider où placer chaque action, et de déclarer ce que l'on ne couvre pas. Comptez quarante minutes.
 
-L'architecture est celle du mini-lab 7 : cinq zones, aucune frontière visible entre la zone démilitarisée et l'intérieur, un annuaire dans le segment des 400 postes, une supervision industrielle joignable depuis ces postes. Votre budget permet trois actions cette année. Lesquelles choisissez-vous, où, et que déclarez-vous non couvert ?
+L'architecture est celle du mini-lab 7 : cinq zones, aucune frontière visible entre la DMZ et l'intérieur, un annuaire dans le segment des 400 postes, une supervision industrielle joignable depuis ces postes. Votre budget permet trois actions cette année. Lesquelles choisissez-vous, où, et que déclarez-vous non couvert ?
 
 **Corrigé**
 
 *Première action : segmenter entre les 400 postes et l'industriel.* Aujourd'hui, un poste compromis atteint la supervision sans traverser de filtre. C'est le chemin le plus court vers le risque le plus grave, puisque la sûreté des personnes peut être en jeu.
 
-*Deuxième action : créer la seconde frontière,* entre la zone démilitarisée et l'intérieur. Sans elle, un composant exposé compromis atteint tout.
+*Deuxième action : créer la seconde frontière,* entre la DMZ et l'intérieur. Sans elle, un composant exposé compromis atteint tout.
 
 *Troisième action : journaliser l'applicatif et l'annuaire.* L'un connaît l'action métier, l'autre l'authentification. Ensemble, ils relient une personne à ce qu'elle a fait.
 
@@ -79,7 +79,7 @@ Trois erreurs sont attendues : choisir la sonde au périmètre par réflexe ; ch
 
 ## Ce que vous savez à la fin de la Partie VIII
 
-Vous savez que la sécurité opérationnelle se ramène à cinq actions, et que chacune exige un point d'observation ou de décision. Vous savez où elles sont impossibles, et pour quelle raison. Vous savez que le mandataire inverse est le point le plus riche techniquement, mais seulement pour ce qui le traverse, et que l'applicatif relie l'utilisateur à l'action.
+Vous savez que la sécurité opérationnelle se ramène à cinq actions, et que chacune exige un point d'observation ou de décision. Vous savez où elles sont impossibles, et pour quelle raison. Vous savez que le reverse proxy est le point le plus riche techniquement, mais seulement pour ce qui le traverse, et que l'applicatif relie l'utilisateur à l'action.
 
 Vous savez que le bon emplacement dépend de l'architecture et non du produit. Vous savez que, face à une impossibilité, on déplace, on remplace ou l'on déclare. Vous savez enfin qu'une décision d'architecture ancienne détermine ce que vous pourrez faire en pleine crise.
 

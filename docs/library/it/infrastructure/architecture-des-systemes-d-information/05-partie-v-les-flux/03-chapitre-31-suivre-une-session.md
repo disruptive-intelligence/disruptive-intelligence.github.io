@@ -19,25 +19,13 @@ Ce mécanisme a une conséquence d'architecture majeure :
 
 ## 31.2 Les trois emplacements possibles
 
-```mermaid
-flowchart TB
-  subgraph A["A. Session locale au serveur"]
-    A1["Web 1<br/>la session est ici"]
-    A2["Web 2<br/>ne la connaît pas"]
-  end
-  subgraph B["B. Session partagée"]
-    B1[Web 1] --> B3[("Magasin de sessions")]
-    B2[Web 2] --> B3
-  end
-  subgraph C["C. Session portée par le client"]
-    C1["Navigateur<br/>jeton signé"] --> C2["Web 1 ou Web 2<br/>vérifie la signature"]
-  end
-```
+![Une session gardée par le serveur, dans un stockage partagé, ou portée par le client](../../../../assets/architecture-des-systemes-d-information-ch31-trois-emplacements-de-session.svg){ width="743" }
 
+*Trois endroits où garder une session.*
 
 Quand la session est **locale au serveur**, un utilisateur qui bascule sur un autre serveur est déconnecté. La redondance existe, mais elle ne le protège pas. Quand la session est **partagée**, la bascule est transparente ; il y a en revanche un composant de plus, qui devient critique. Quand la session est **portée par le client**, sous la forme d'un jeton signé, le serveur n'a rien à stocker ; mais ce jeton reste valable jusqu'à son expiration.
 
-Le premier modèle explique beaucoup d'architectures où la redondance ne tient pas ses promesses. Trois serveurs, un répartiteur, et pourtant des utilisateurs déconnectés dès qu'un serveur redémarre.
+Le premier modèle explique beaucoup d'architectures où la redondance ne tient pas ses promesses. Trois serveurs, un load balancer, et pourtant des utilisateurs déconnectés dès qu'un serveur redémarre.
 
 Le compromis du troisième modèle est plus intéressant que la formule habituelle, « on ne peut pas révoquer ». Un jeton autoporté se vérifie sans interroger personne, et c'est tout son intérêt. On peut rétablir une révocation, mais chaque moyen réintroduit une part de ce que l'on voulait éviter. Une *durée de vie très courte* impose des appels fréquents au service qui émet les jetons. Une *liste de jetons révoqués* est un état partagé à consulter. Un *numéro de version de session* oblige à une vérification à chaque requête. L'*introspection* du jeton crée une dépendance au service d'émission. Et révoquer seulement le *jeton de renouvellement* ne produit qu'un effet différé.
 
@@ -53,15 +41,15 @@ Tous les utilisateurs sont déconnectés au même instant, alors que les serveur
 
 ## 31.4 Où passe le jeton, et où il fuit
 
-Dans le **navigateur**, une extension malveillante ou un logiciel voleur d'identifiants peut le dérober. Ces logiciels, appelés *infostealers*, visent aujourd'hui en priorité les cookies de session, parce qu'un cookie volé permet de contourner le second facteur : l'authentification a déjà eu lieu. Dans les **journaux**, il apparaît s'il est passé dans une adresse consultée. Au **mandataire inverse**, il est lisible dès que le chiffrement y est terminé. Dans un **cache intermédiaire**, une réponse mal marquée peut être servie à quelqu'un d'autre.
+Dans le **navigateur**, une extension malveillante ou un logiciel voleur d'identifiants peut le dérober. Ces logiciels, appelés *infostealers*, visent aujourd'hui en priorité les cookies de session, parce qu'un cookie volé permet de contourner le second facteur : l'authentification a déjà eu lieu. Dans les **journaux**, il apparaît s'il est passé dans une adresse consultée. Au **reverse proxy**, il est lisible dès que le chiffrement y est terminé. Dans un **cache intermédiaire**, une réponse mal marquée peut être servie à quelqu'un d'autre.
 
-Le cas des journaux est un cas d'école. Un jeton placé dans une adresse est enregistré par le navigateur, le mandataire, le serveur web et la collecte. Il devient lisible par tous ceux qui ont accès à l'un de ces journaux.
+Le cas des journaux est un cas d'école. Un jeton placé dans une adresse est enregistré par le navigateur, le proxy, le serveur web et la collecte. Il devient lisible par tous ceux qui ont accès à l'un de ces journaux.
 
 ### Vocabulaire de réunion
 
 | Ce que vous entendrez | Ce que la personne veut dire | À vérifier |
 |---|---|---|
-| « On a de la persistance de session » | Le répartiteur renvoie toujours vers le même serveur | Les sessions sont probablement locales |
+| « On a de la persistance de session » | Le load balancer renvoie toujours vers le même serveur | Les sessions sont probablement locales |
 | « Les sessions sont dans Redis » | Un magasin partagé est utilisé | Est-il redondé ? Est-il sur le schéma ? |
 | « On utilise des JWT » | Le jeton est porté par le client | Quelle durée de vie ? Comment révoque-t-on ? |
 | « Les gens se font déconnecter » | Un symptôme | Tous en même temps, ou un tiers seulement ? |

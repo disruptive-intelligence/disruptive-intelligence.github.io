@@ -29,20 +29,19 @@ Trois notions comptent en architecture. La **table de routage** décide du chemi
 
 Cette dernière notion explique une famille entière d'incidents. Un pare-feu qui suit l'état des connexions doit voir l'aller *et* le retour. Si le retour passe ailleurs, il refuse un trafic pourtant légitime, et le diagnostic est difficile parce que chaque configuration, prise à part, paraît correcte.
 
+### Exemple — une route oubliée
+
+HELIOMED ajoute un segment pour ses nouveaux scanners de documents. Les scanners ont une adresse, les règles de pare-feu sont ouvertes, et pourtant rien n'arrive au serveur de fichiers. Le serveur, lui, répond bien aux postes. L'aller fonctionne : la demande parvient au serveur. C'est le *retour* qui se perd, parce que personne n'a dit au routeur du serveur où se trouve le nouveau segment, et qu'il renvoie les réponses vers Internet par la route par défaut. Quand un échange échoue sans qu'aucun refus n'apparaisse dans les journaux du pare-feu, pensez au chemin du retour.
+
 ### À reconnaître — BGP
 
 **BGP** est le protocole par lequel des réseaux indépendants s'échangent des informations de joignabilité[^c9-bgp]. Chacun annonce les plages d'adresses que l'on peut atteindre par son intermédiaire, et applique ses propres politiques pour choisir parmi les chemins reçus. C'est ce qui fait tenir Internet.
 
 À grande échelle, personne ne peut écrire à la main « pour joindre ce réseau, passer par ce routeur ». Et quand plusieurs chemins existent, il faut pouvoir choisir selon d'autres critères que la distance : un contrat, un coût, une préférence. BGP ne cherche donc pas simplement le plus court chemin ; les politiques comptent, et elles se décident de part et d'autre.
 
-```mermaid
-flowchart TB
-  E[Entreprise] -- annonce ses adresses --> A[Opérateur A]
-  E -- annonce ses adresses --> B[Opérateur B]
-  A --- I((Internet))
-  B --- I
-```
+![Une organisation raccordée à deux opérateurs, avec BGP vers chacun d'eux](../../../../assets/architecture-des-systemes-d-information-ch09-bgp-deux-operateurs.svg){ width="668" }
 
+*Deux opérateurs, et un choix de chemin de chaque côté.*
 
 On rencontre BGP dans quatre contextes : quand une organisation a deux fournisseurs d'accès et veut choisir par où sortir et entrer ; quand elle s'interconnecte avec un opérateur ; dans les grands centres de données, pour le routage interne ; et sur les liaisons privées vers un fournisseur cloud, où les routes s'échangent souvent ainsi.
 
@@ -54,27 +53,13 @@ En réunion, « on est en BGP avec les deux opérateurs » appelle la question d
 
 ## 9.3 Trois architectures de routage
 
-```mermaid
-flowchart TB
-  subgraph A["A. Routeur unique"]
-    A1[Segments internes] --> A2[Routeur] --> A3((Internet))
-  end
-  subgraph B["B. Routage interne et sortie séparés"]
-    B1[Segments internes] --> B2[Routeur interne] --> B3[Pare-feu] --> B4((Internet))
-  end
-  subgraph C["C. Deux sites"]
-    C1[Site A] --> C2[Routeur A]
-    C3[Site B] --> C4[Routeur B]
-    C2 == lien inter-sites === C4
-    C2 --> C5((Internet))
-    C4 --> C5
-  end
-```
+![Trois façons d'organiser le routage entre le réseau interne, la sortie et les sites](../../../../assets/architecture-des-systemes-d-information-ch09-trois-architectures-de-routage.svg){ width="743" }
 
+*Les trois modèles de routage.*
 
 Le modèle A est simple, mais tout passe par un seul point. Le modèle B sépare le routage interne de la sortie : le premier survit à une panne de la seconde, au prix de deux équipements et de deux configurations. Dans le modèle C, chaque site sort localement et joint l'autre par le lien. Si ce lien tombe, chaque site garde son accès à Internet, mais perd les services hébergés dans l'autre.
 
-La contrainte qui départage B et C tient en une question : *un site doit-il continuer à fonctionner si le lien vers le siège tombe ?* La réponse est souvent « en partie », et le [§26.1](../04-partie-iv-les-reseaux-et-les-zones/03-chapitre-26-le-reseau-etendu-et-les-sites-distants.md#261-ce-que-la-distance-change) dira pourquoi.
+La contrainte qui départage B et C tient en une question : *un site doit-il continuer à fonctionner si le lien vers le siège tombe ?* La réponse est souvent « en partie », et le [§26.1](../04-partie-iv-les-reseaux-et-les-zones/04-chapitre-26-le-wan-reseau-etendu-et-les-sites-dist.md#261-ce-que-la-distance-change) dira pourquoi.
 
 ## 9.4 Ce qu'il fait à la donnée
 

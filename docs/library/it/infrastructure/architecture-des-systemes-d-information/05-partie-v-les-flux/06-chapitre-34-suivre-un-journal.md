@@ -17,8 +17,8 @@ C'est le flux d'exploitation par excellence. Sa rupture n'arrête aucun service 
 |---|---|---|
 | **Poste** | Les processus, l'activité de la session | Ce qui se passe ensuite sur le réseau |
 | **Pare-feu** | Ce qui le traverse et ce qu'il refuse | Le contenu, sauf inspection |
-| **Mandataire** | Les destinations, et le contenu s'il est déchiffré | Ce qui ne passe pas par lui |
-| **Serveur web** | Les requêtes reçues | L'adresse réelle du client, si un mandataire est devant |
+| **Proxy** | Les destinations, et le contenu s'il est déchiffré | Ce qui ne passe pas par lui |
+| **Serveur web** | Les requêtes reçues | L'adresse réelle du client, si un reverse proxy est devant |
 | **Applicatif** | Les actions métier et les autorisations | Ce qui se passe sous lui |
 | **Base** | Les requêtes, parfois les données lues | L'utilisateur final, si l'applicatif utilise un compte unique |
 | **Annuaire** | Les authentifications | Ce qui est fait après |
@@ -28,18 +28,18 @@ C'est le flux d'exploitation par excellence. Sa rupture n'arrête aucun service 
 Voici le problème le plus structurant du chapitre. Marie consulte un dossier. Quatre journaux enregistrent l'action, chacun à sa manière :
 
 ```text
-Mandataire    marie.durand a demandé /dossiers/4821
-Web           [adresse du mandataire] a demandé /dossiers/4821
+Reverse proxy    marie.durand a demandé /dossiers/4821
+Web           [adresse du reverse proxy] a demandé /dossiers/4821
 Applicatif    marie.durand a consulté le dossier 4821
 Base          svc_app a exécuté SELECT ...
 ```
 
 
-Le serveur web a noté l'adresse du mandataire, et non celle de Marie. La base a noté le compte de service. Seul l'applicatif relie l'utilisatrice à l'action métier.
+Le serveur web a noté l'adresse du reverse proxy, et non celle de Marie. La base a noté le compte de service. Seul l'applicatif relie l'utilisatrice à l'action métier.
 
 Remonter d'une requête en base jusqu'à une personne oblige donc à traverser plusieurs journaux, et suppose qu'ils partagent la même heure. C'est pour cela que la synchronisation d'horloge compte parmi les flux de dépendance.
 
-Deux mécanismes atténuent le problème. Un mandataire peut transmettre l'adresse d'origine dans un en-tête, souvent `X-Forwarded-For` ; il ne faut lui faire confiance que s'il vient de votre propre mandataire, car un client peut en fabriquer un. Une application peut aussi propager l'identité de l'utilisateur, ou un identifiant de requête, jusqu'à la base. Les deux se configurent, et l'on ne peut pas supposer qu'ils sont actifs.
+Deux mécanismes atténuent le problème. Un reverse proxy peut transmettre l'adresse d'origine dans un en-tête, souvent `X-Forwarded-For` ; il ne faut lui faire confiance que s'il vient de votre propre reverse proxy, car un client peut en fabriquer un. Une application peut aussi propager l'identité de l'utilisateur, ou un identifiant de requête, jusqu'à la base. Les deux se configurent, et l'on ne peut pas supposer qu'ils sont actifs.
 
 ## 34.3 Le chemin d'un journal
 
@@ -69,7 +69,7 @@ Une observation vaut méthode :
 
 > **Un composant peut produire un journal utile s'il est en position de savoir quelque chose.**
 
-Il y a deux façons de l'être. Un composant peut se trouver **sur un chemin** : il sait ce qui le traverse. C'est le cas du pare-feu, du mandataire ou du routeur. Il peut aussi se trouver **à l'origine d'une décision** : il sait ce qu'il a décidé, sans que rien ne le traverse. C'est le cas d'une application qui autorise ou refuse, d'un poste qui lance un processus, d'un annuaire qui valide une identité.
+Il y a deux façons de l'être. Un composant peut se trouver **sur un chemin** : il sait ce qui le traverse. C'est le cas du pare-feu, du proxy ou du routeur. Il peut aussi se trouver **à l'origine d'une décision** : il sait ce qu'il a décidé, sans que rien ne le traverse. C'est le cas d'une application qui autorise ou refuse, d'un poste qui lance un processus, d'un annuaire qui valide une identité.
 
 La seconde position échappe à ceux qui ne pensent qu'en points de passage. Une application qui écrit « Marie a exporté 4 000 lignes » produit un événement métier qu'aucun équipement réseau ne peut fournir.
 

@@ -23,21 +23,9 @@ Une précision compte ici. Un serveur web n'est pas, par nature, dépourvu d'ét
 
 ## 18.3 Trois architectures de frontal
 
-```mermaid
-flowchart TB
-  subgraph A["A. Tout sur une machine"]
-    A1["Web + application + base"]
-  end
-  subgraph B["B. Web séparé de l'application"]
-    B1[Web 1] --> B3[Application]
-    B2[Web 2] --> B3 --> B4[(Base)]
-  end
-  subgraph C["C. Contenu statique séparé"]
-    C1["Diffusion de contenu<br/>images, scripts, fichiers"]
-    C2["Web x2<br/>pages dynamiques"] --> C3[Application]
-  end
-```
+![Trois architectures de frontal web : tout sur une machine, frontal séparé, frontaux multiples](../../../../assets/architecture-des-systemes-d-information-ch18-trois-frontaux.svg){ width="770" }
 
+*Tout sur une machine, frontal séparé, frontaux multiples.*
 
 Tout mettre sur une machine est simple : un seul composant à exploiter. Mais une mise à jour de l'application impose d'arrêter l'ensemble. Cela convient à une petite application interne, comme on le verra au [§48.1](../09-partie-ix-concevoir/03-chapitre-48-quatre-conceptions-guidees.md#481-le-deroule-en-dix-etapes).
 
@@ -47,7 +35,7 @@ Ce qui fait passer de A à B est rarement la charge. C'est souvent le besoin de 
 
 ## 18.4 S'il disparaît
 
-S'il en reste d'autres derrière un répartiteur, rien ne se passe. S'il est seul, le service s'arrête.
+S'il en reste d'autres derrière un load balancer, rien ne se passe. S'il est seul, le service s'arrête.
 
 ### Scénario — un serveur sur trois tombe, et un tiers des utilisateurs est déconnecté
 
@@ -69,6 +57,6 @@ Surtout, l'état que l'on retire du frontal doit vivre ailleurs. Ce déplacement
 
 | Ce que vous entendrez | Ce que la personne veut dire | À vérifier |
 |---|---|---|
-| « Le frontal » | Le serveur web, ou le mandataire inverse | Lequel des deux ? Ce sont souvent deux composants distincts |
+| « Le frontal » | Le serveur web, ou le reverse proxy | Lequel des deux ? Ce sont souvent deux composants distincts |
 | « C'est du stateless » | Le serveur ne garde pas de session | Et le panier, les fichiers envoyés, le cache ? |
 | « On a scalé horizontalement » | Des exemplaires ont été ajoutés | Sur des hôtes différents ? Les sessions suivent-elles ? |

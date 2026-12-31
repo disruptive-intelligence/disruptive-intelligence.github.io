@@ -12,5 +12,5 @@ Tout ce qui précède devient ici une méthode. Trois chapitres la composent : l
 ## Dans cette partie
 
 - [Chapitre 36 — La grille de lecture en sept passes](01-chapitre-36-la-grille-de-lecture-en-sept-passes.md)
-- [Chapitre 37 — Dix architectures](02-chapitre-37-dix-architectures.md)
+- [Chapitre 37 — Seize architectures](02-chapitre-37-seize-architectures.md)
 - [Chapitre 38 — Les tiers sur un schéma](03-chapitre-38-les-tiers-sur-un-schema.md)

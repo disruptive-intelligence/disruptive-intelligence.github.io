@@ -47,7 +47,7 @@ Surtout, suivez un flux de bout en bout, une fois, en vrai, avec l'exploitation.
 
 Le 19 décembre, Amélie rend compte à Claire Nadeau de sa première semaine. Elle n'a rien inventorié. Elle apporte une liste de vingt-trois questions et une observation :
 
-> « Le schéma qu'on m'a donné date de mars 2023. Il ne mentionne pas le site de Nantes, il ne montre ni les postes, ni la zone d'administration, ni les services en ligne, ni les prestataires. Il n'est pas faux. Il a été fait pour montrer à un client que nous avons une zone démilitarisée. »
+> « Le schéma qu'on m'a donné date de mars 2023. Il ne mentionne pas le site de Nantes, il ne montre ni les postes, ni la zone d'administration, ni les services en ligne, ni les prestataires. Il n'est pas faux. Il a été fait pour montrer à un client que nous avons une DMZ. »
 
 Puis elle demande : « Est-ce que tu veux que je compte ce qui est sur le schéma, ou que je découvre ce qui existe ? »
 

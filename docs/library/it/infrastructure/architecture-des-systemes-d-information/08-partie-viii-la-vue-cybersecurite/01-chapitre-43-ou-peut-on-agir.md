@@ -27,9 +27,9 @@ Les endroits où l'on peut agir sont donc les points de passage du réseau, et l
 
 | Action | Points possibles | Où c'est difficile ou impossible |
 |---|---|---|
-| **Observer** | Pare-feu, mandataires, commutateurs, postes, serveurs | Dans un flux chiffré que l'on ne termine pas, chez un tiers |
-| **Filtrer** | Pare-feu, mandataires, pare-feu locaux | À l'intérieur d'un segment sans mécanisme dédié, chez un tiers |
-| **Authentifier** | Mandataire inverse, applicatif, annuaire, accès distant | Entre deux serveurs qui se font confiance par adresse |
+| **Observer** | Pare-feu, proxy, reverse proxy, switchs, postes, serveurs | Dans un flux chiffré que l'on ne termine pas, chez un tiers |
+| **Filtrer** | Pare-feu, proxy, reverse proxy, pare-feu locaux | À l'intérieur d'un segment sans mécanisme dédié, chez un tiers |
+| **Authentifier** | Reverse proxy, applicatif, annuaire, accès distant | Entre deux serveurs qui se font confiance par adresse |
 | **Segmenter** | Entre zones, entre segments, sur le poste | Entre machines d'un même segment, sans mesure explicite |
 | **Journaliser** | Tout composant qui voit ou qui décide | Là où aucun composant ne journalise |
 
@@ -37,7 +37,7 @@ La colonne de droite est la plus utile. Elle dit ce qu'aucun achat ne résoudra 
 
 *À l'intérieur d'un segment.* Sans pare-feu local, isolation de ports ou microsegmentation, six cents postes se joignent librement, et aucun pare-feu de périmètre n'y change rien.
 
-*Dans un flux chiffré que l'on ne termine pas.* On n'en voit que l'enveloppe : les adresses, les volumes, les horaires, parfois le nom du site demandé. Pour voir le contenu, il faut terminer le chiffrement, comme le fait un mandataire inverse, ou observer aux extrémités.
+*Dans un flux chiffré que l'on ne termine pas.* On n'en voit que l'enveloppe : les adresses, les volumes, les horaires, parfois le nom du site demandé. Pour voir le contenu, il faut terminer le chiffrement, comme le fait un reverse proxy, ou observer aux extrémités.
 
 *Chez un tiers.* Les cinq actions ne s'appliquent pas à son infrastructure. Elles se déplacent vers ce que vous maîtrisez encore : la configuration, les identités, les données et les journaux exposés.
 
@@ -48,13 +48,13 @@ Reprenons le schéma 1.1 et notons ce que l'on peut faire à chaque endroit. « 
 | Point | Observer | Filtrer | Authentifier | Segmenter | Journaliser |
 |---|---|---|---|---|---|
 | **Pare-feu** | Oui | Oui | Rarement | Oui | Oui |
-| **Mandataire inverse** | Fort | Oui | Fort | Non | Fort |
-| **Répartiteur** | Oui | En partie | Rarement | Non | Oui |
+| **Reverse proxy** | Fort | Oui | Fort | Non | Fort |
+| **Load balancer** | Oui | En partie | Rarement | Non | Oui |
 | **Web** | Oui | En partie | En partie | Non | Oui |
 | **Applicatif** | Oui | Par les droits | Fort | Non | Fort |
 | **Base** | Oui | Par les droits | En partie | Non | Oui |
 
-Deux points concentrent la valeur, et ce ne sont pas les mêmes. Le **mandataire inverse** est le plus riche sur le plan technique : il voit le trafic externe en clair, peut le filtrer, l'authentifier et le journaliser. Mais il ne voit que les accès qui passent par lui. L'**applicatif** est le seul à connaître en même temps l'utilisateur réel et l'action métier. C'est toute la différence entre une trace technique et une trace que l'on peut exploiter.
+Deux points concentrent la valeur, et ce ne sont pas les mêmes. Le **reverse proxy** est le plus riche sur le plan technique : il voit le trafic externe en clair, peut le filtrer, l'authentifier et le journaliser. Mais il ne voit que les accès qui passent par lui. L'**applicatif** est le seul à connaître en même temps l'utilisateur réel et l'action métier. C'est toute la différence entre une trace technique et une trace que l'on peut exploiter.
 
 En pratique, beaucoup d'organisations investissent d'abord au périmètre, c'est-à-dire loin de ces deux points.
 

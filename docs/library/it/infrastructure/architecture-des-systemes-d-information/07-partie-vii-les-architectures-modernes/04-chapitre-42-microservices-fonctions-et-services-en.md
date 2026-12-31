@@ -45,7 +45,7 @@ Cette propagation est contre-intuitive : *la lenteur se propage souvent plus loi
 
 Une **passerelle d'interfaces applicatives**, ou *API gateway*, est une façade contrôlée devant un ensemble d'interfaces. Quand dix services exposent chacun la leur, chacun devrait gérer l'authentification, les quotas, les versions et la journalisation. La passerelle centralise ce qui est commun et laisse aux services ce qui est métier.
 
-Son recouvrement avec le mandataire inverse est réel, et un même produit joue souvent les deux rôles. Une question permet de trancher : *existe-t-elle parce que l'on publie des applications, ou parce que l'on gouverne des interfaces ?* Le mandataire connaît un nom et un chemin. La passerelle connaît une opération, un appelant et un quota.
+Son recouvrement avec le reverse proxy est réel, et un même produit joue souvent les deux rôles. Une question permet de trancher : *existe-t-elle parce que l'on publie des applications, ou parce que l'on gouverne des interfaces ?* Le reverse proxy connaît un nom et un chemin. La passerelle connaît une opération, un appelant et un quota.
 
 Elle crée un point de passage obligé, donc un point de rupture, avec une configuration qui grossit. Elle risque aussi de devenir un fourre-tout où l'on place de la logique métier. Côté sécurité, elle vérifie en général *qui* appelle, pas si cet appelant a le droit de lire *cet objet précis*. Cette vérification reste au service, et son absence est la première faiblesse du classement OWASP consacré aux interfaces applicatives[^c42-owasp].
 
@@ -65,18 +65,11 @@ Un second modèle de communication change complètement la nature des pannes.
 
 Jusqu'ici, tout était **synchrone** : A appelle B et attend sa réponse. Dans le modèle **asynchrone**, A dépose un message chez un intermédiaire et continue. B le traite quand il peut.
 
-```mermaid
-flowchart TB
-  subgraph S["Synchrone"]
-    S1[A] -- appelle et attend --> S2[B]
-  end
-  subgraph Y["Asynchrone"]
-    Y1[A] -- dépose --> Y2[/"File de messages"/] -- est consommée par --> Y3[B]
-  end
-```
+![Un appel direct entre deux services, puis un échange par une file de messages](../../../../assets/architecture-des-systemes-d-information-ch42-synchrone-asynchrone.svg){ width="743" }
 
+*A attend B, ou A dépose un message et continue.*
 
-Cet intermédiaire, appelé file de messages, courtier ou bus d'événements, change trois choses. A ne sait plus si B a traité : il sait seulement qu'il a déposé. Si B tombe, A continue, et les messages s'accumulent. Et le diagnostic change, parce que le lien entre la cause et l'effet se distend dans le temps.
+Cet intermédiaire, appelé file de messages, *broker* (courtier) ou bus d'événements, change trois choses. A ne sait plus si B a traité : il sait seulement qu'il a déposé. Si B tombe, A continue, et les messages s'accumulent. Et le diagnostic change, parce que le lien entre la cause et l'effet se distend dans le temps.
 
 ### Ce que le découplage fait gagner
 
@@ -106,7 +99,7 @@ Ce dernier modèle est à la fois un flux et un stockage. Il contient l'historiq
 
 ### Le point de rupture déplacé
 
-Le courtier devient le composant dont tout dépend. S'il tombe, les producteurs ne peuvent plus déposer : ils échouent, ou accumulent chez eux. Les consommateurs ne reçoivent plus rien, et ne le signalent pas : ils attendent. Les messages en attente sont perdus s'ils n'étaient pas enregistrés sur disque.
+Le broker devient le composant dont tout dépend. S'il tombe, les producteurs ne peuvent plus déposer : ils échouent, ou accumulent chez eux. Les consommateurs ne reçoivent plus rien, et ne le signalent pas : ils attendent. Les messages en attente sont perdus s'ils n'étaient pas enregistrés sur disque.
 
 Un consommateur privé de messages ressemble exactement à un consommateur qui n'a rien à faire. C'est la même difficulté que pour une collecte de journaux interrompue. La protection consiste à superviser les messages déposés, les messages consommés, la taille de la file et l'âge du plus ancien message.
 
@@ -126,11 +119,11 @@ Si l'utilisateur attend le résultat, ou si ce résultat doit être cohérent im
 
 ### Contrainte et coût — l'asynchrone
 
-Il découple la disponibilité de deux services, absorbe les pointes, permet plusieurs consommateurs et autorise le rejeu. Il coûte un courtier dont tout dépend, une accumulation silencieuse possible, des doublons à gérer partout et, avec un journal d'événements, un stockage de données à part entière.
+Il découple la disponibilité de deux services, absorbe les pointes, permet plusieurs consommateurs et autorise le rejeu. Il coûte un broker dont tout dépend, une accumulation silencieuse possible, des doublons à gérer partout et, avec un journal d'événements, un stockage de données à part entière.
 
 ### Trois tailles — l'asynchrone
 
-Atelier Martin n'a pas de courtier, et rien ne le justifierait. HELIOMED a une file pour les remontées de ses dispositifs médicaux, parce qu'ils émettent en continu et que le traitement ne doit pas les bloquer. Novaris a un bus d'événements central, parce que sept systèmes doivent réagir à une même commande.
+Atelier Martin n'a pas de broker, et rien ne le justifierait. HELIOMED a une file pour les remontées de ses dispositifs médicaux, parce qu'ils émettent en continu et que le traitement ne doit pas les bloquer. Novaris a un bus d'événements central, parce que sept systèmes doivent réagir à une même commande.
 
 ### Vocabulaire de réunion — l'asynchrone
 
@@ -141,7 +134,7 @@ Atelier Martin n'a pas de courtier, et rien ne le justifierait. HELIOMED a une f
 | « On a mis un retry » | On réessaie automatiquement | Le consommateur est-il idempotent ? |
 | « C'est parti dans la DLQ » | Le message est dans la file d'échecs | Qui la regarde ? |
 | « On publie un événement » | Publication avec abonnement | Combien de services l'écoutent ? |
-| « Le broker est down » | Le courtier est indisponible | Les messages en attente étaient-ils enregistrés ? |
+| « Le broker est down » | Le courtier de messages est indisponible | Les messages en attente étaient-ils enregistrés ? |
 
 ## 42.5 Les fonctions
 
@@ -184,7 +177,7 @@ Les microservices font évoluer et grandir chaque service indépendamment, et fo
 
 Vous savez appliquer sept passes dans l'ordre et produire une page qui se termine par trois questions. Vous savez reconnaître une strate ancienne, une architecture insuffisante et une architecture excessive. Vous savez qu'un prestataire d'infogérance se trouve au cœur de la zone d'administration, même s'il est dessiné en marge.
 
-Vous savez que, dans le cloud, la responsabilité se lit service par service, et qu'une sauvegarde y est un paramètre. Vous savez que le lien d'identités est le point le plus négligé d'une architecture hybride. Vous lisez une grappe par son entrée, ses services, son état et son plan de contrôle. Vous suivez un chemin plutôt qu'une carte dans un ensemble de microservices, et vous connaissez le prix du découplage asynchrone.
+Vous savez que, dans le cloud, la responsabilité se lit service par service, et qu'une sauvegarde y est un paramètre. Vous savez que le lien d'identités est le point le plus négligé d'une architecture hybride. Vous lisez un cluster par son entrée, ses services, son état et son plan de contrôle. Vous suivez un chemin plutôt qu'une carte dans un ensemble de microservices, et vous connaissez le prix du découplage asynchrone.
 
 Il reste à savoir *où l'on peut agir* sur tout cela. C'est l'objet de la Partie VIII.
 

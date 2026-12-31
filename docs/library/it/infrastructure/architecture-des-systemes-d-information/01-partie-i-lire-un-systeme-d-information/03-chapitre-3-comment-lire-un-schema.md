@@ -48,7 +48,7 @@ VUE PHYSIQUE   3 machines dans la baie B12, site de Lyon
 
 VUE LOGIQUE    serveurs web ──► applicatif ──► base
 
-VUE DE FLUX    poste ──443──► mandataire ──8080──► web
+VUE DE FLUX    poste ──443──► reverse proxy ──8080──► web
                applicatif ──1433──► base
                applicatif ──389──► annuaire          (dépendance)
 
@@ -67,7 +67,7 @@ Cette liste est la plus utile du chapitre. Elle compte onze éléments, que le [
 
 | Ce qui manque presque toujours | Pourquoi | Conséquence |
 |---|---|---|
-| **La résolution de noms** | Tout le monde s'y connecte, le schéma serait illisible | Sa panne paraît inexplicable |
+| **Le DNS** (résolution de noms) | Tout le monde s'y connecte, le schéma serait illisible | Sa panne paraît inexplicable |
 | **L'annuaire** | Même raison | On sous-estime son caractère critique |
 | **La synchronisation d'horloge** | On la considère comme acquise | Une dérive provoque des rejets d'authentification incompréhensibles |
 | **Les chemins d'administration** | Ils ne servent pas le métier | Ce sont souvent les plus sensibles, voir le chapitre 27 |
@@ -93,14 +93,9 @@ Aucune de ces habitudes n'est garantie. Devant un schéma inconnu, la première 
 
 L'objectif est de lire un schéma minimal et de formuler ce qu'il ne dit pas. Comptez vingt-cinq minutes.
 
-```mermaid
-flowchart TB
-  I((Internet)) --- F[Pare-feu]
-  F --- W[Serveur web]
-  W --- B[(Base de données)]
-  B --- S[Sauvegarde]
-```
+![Un schéma réduit à cinq éléments reliés par des traits](../../../../assets/architecture-des-systemes-d-information-ch03-cinq-boites.svg){ width="805" }
 
+*Le schéma à commenter.*
 
 1. Combien de machines ce schéma représente-t-il ?
 2. De quelle vue s'agit-il ?
@@ -128,7 +123,7 @@ Amélie applique au schéma 1.1 la liste du §3.4, puis demande à Malik de conf
 
 | Élément absent | Existe-t-il ? | Réponse de Malik |
 |---|---|---|
-| Résolution de noms | Oui, deux serveurs | « On ne les dessine jamais » |
+| DNS (résolution de noms) | Oui, deux serveurs | « On ne les dessine jamais » |
 | Synchronisation d'horloge | Oui | « Je n'y avais jamais pensé » |
 | Chemins d'administration | Oui | « On passe par le réseau d'admin, il n'est pas sur ce schéma » |
 | Postes de travail | 620 | « Ils sont partout, ça n'aurait pas de sens de les dessiner » |

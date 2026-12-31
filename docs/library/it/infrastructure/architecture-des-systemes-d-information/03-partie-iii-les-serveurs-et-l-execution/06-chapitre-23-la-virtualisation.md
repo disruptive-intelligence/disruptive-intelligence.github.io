@@ -29,24 +29,9 @@ Le stockage partagé mérite que l'on s'y arrête. Dix hôtes redondés, quarant
 
 ## 23.3 La redondance qui n'en est pas
 
-```mermaid
-flowchart TB
-  subgraph S["Ce que le schéma montre"]
-    S1[Web 1]
-    S2[Web 2]
-    S3[Web 3]
-  end
-  subgraph R["La réalité physique"]
-    subgraph HA["Hôte A"]
-      R1[Web 1]
-      R2[Web 2]
-      R3[Web 3]
-    end
-    HB["Hôte B<br/>aucun exemplaire"]
-  end
-  S --> R
-```
+![Trois serveurs web redondés placés sur un seul et même hôte physique](../../../../assets/architecture-des-systemes-d-information-ch23-redondance-apparente.svg){ width="783" }
 
+*Trois serveurs « redondés », un seul hôte.*
 
 Si l'hôte A tombe, les trois serveurs « redondés » tombent ensemble. Devant toute redondance, le principe de preuve impose donc quatre questions :
 
@@ -63,20 +48,13 @@ Des mécanismes, dits d'*anti-affinité*, empêchent deux machines d'un même r�
 
 Avec un **VDI**, ou infrastructure de postes virtuels, le poste de travail ne s'exécute plus devant l'utilisateur mais dans le centre de données. L'utilisateur n'a plus qu'un écran, un clavier et une session distante. Les données ne quittent pas le centre, un ordinateur perdu ne contient rien, et un prestataire peut travailler sans que l'on lui confie de matériel.
 
-```mermaid
-flowchart TB
-  subgraph P["Poste classique"]
-    P1[Utilisateur] --> P2[Son poste] --> P3[Application]
-  end
-  subgraph V["VDI"]
-    V1["Terminal<br/>ne contient rien"] -- session distante --> V2["Poste centralisé<br/>tout s'exécute ici"] --> V3[Application]
-  end
-```
+![Un poste affiche une session qui s'exécute dans le centre de données](../../../../assets/architecture-des-systemes-d-information-ch23-vdi.svg){ width="743" }
 
+*Le poste n'affiche qu'une image : l'application et les données restent au centre de données.*
 
 Cela oblige à poser une question qui vaut bien au-delà du VDI : *où s'exécute réellement l'application ?* Deux variantes existent. On peut publier un *bureau complet*, ou une *application seule* qui s'affiche dans l'environnement habituel. Citrix est l'un des noms historiques de ce marché, au point d'être parfois employé pour désigner la fonction.
 
-De nouvelles dépendances apparaissent. Dans un parc classique, une panne de réseau dégrade le travail ; en VDI, elle l'arrête. La plateforme centrale devient commune à tous. Un composant peu connu, le *courtier de sessions*, qui oriente chaque utilisateur vers son poste, est un point de rupture réel. Le coût est celui d'une infrastructure dimensionnée pour tous les utilisateurs simultanés, d'une expérience dégradée pour les usages graphiques et d'une concentration du risque.
+De nouvelles dépendances apparaissent. Dans un parc classique, une panne de réseau dégrade le travail ; en VDI, elle l'arrête. La plateforme centrale devient commune à tous. Un composant peu connu, le *broker* de sessions, qui oriente chaque utilisateur vers son poste, est un point de rupture réel. Le coût est celui d'une infrastructure dimensionnée pour tous les utilisateurs simultanés, d'une expérience dégradée pour les usages graphiques et d'une concentration du risque.
 
 En réunion, « ils sont en VDI » appelle la question « bureau complet ou application publiée ? ». « Les prestataires passent par Citrix » est plutôt une bonne nouvelle : demandez ce qu'ils peuvent atteindre depuis la session. Et n'oubliez pas que la passerelle d'accès à ces sessions est exposée à Internet, donc très convoitée.
 
@@ -84,17 +62,9 @@ En réunion, « ils sont en VDI » appelle la question « bureau complet ou appl
 
 Dans l'architecture classique, les serveurs calculent et une baie de stockage conserve les disques, avec un réseau dédié entre les deux. Cela fonctionne, mais demande trois compétences. L'**hyperconvergence** réunit calcul et stockage dans des nœuds standardisés, pilotés par une couche logicielle. Pour grandir, on ajoute un nœud.
 
-```mermaid
-flowchart TB
-  subgraph C["Architecture classique"]
-    C1[Serveurs] --- C2[Réseau de stockage] --- C3[(Baie)]
-  end
-  subgraph H["Hyperconvergence"]
-    H1["Nœud 1<br/>calcul + stockage"] --- H2["Nœud 2<br/>calcul + stockage"] --- H3["Nœud 3<br/>calcul + stockage"]
-    H1 --- H3
-  end
-```
+![Une architecture classique avec baie de stockage, puis des nœuds hyperconvergés](../../../../assets/architecture-des-systemes-d-information-ch23-hyperconvergence.svg){ width="690" }
 
+*Calcul et stockage séparés, puis réunis dans les mêmes nœuds.*
 
 Le point important est contre-intuitif : *la simplification physique déplace la complexité dans le logiciel*. Il n'y a plus de baie à administrer, mais une couche de stockage distribuée, avec ses règles de copie et ses comportements quand des nœuds disparaissent. Le point de rupture a changé de nature, il n'a pas disparu.
 
@@ -127,11 +97,11 @@ Avec un stockage **local**, le serveur utilise ses propres disques. C'est simple
 
 Ce dernier cas mérite une attention particulière. Un stockage objet s'atteint par une interface, avec une clé. Il peut donc être joignable de n'importe où si la clé fuit. Votre pare-feu ne le protège pas, sauf si vous avez restreint les accès chez le fournisseur. Et il n'apparaît sur aucun schéma réseau, puisqu'il n'y a pas de lien à dessiner. C'est l'un des composants les plus souvent oubliés dans un inventaire, et l'une des causes classiques de fuite de données.
 
-### Réplication, instantané, sauvegarde — les trois qu'on confond
+### Réplication, snapshot (instantané), sauvegarde — les trois qu'on confond
 
 C'est la confusion la plus lourde de conséquences du chapitre.
 
-| | Réplication | Instantané | Sauvegarde |
+| | Réplication | Snapshot | Sauvegarde |
 |---|---|---|---|
 | Ce que c'est | Une copie continue vers un autre stockage | Un état figé, en général sur le même stockage | Une copie indépendante, ailleurs |
 | Protège contre | La panne d'un stockage | Une erreur récente | Presque tout, y compris la perte du site |
@@ -140,13 +110,13 @@ C'est la confusion la plus lourde de conséquences du chapitre.
 
 **Une réplication n'est pas une sauvegarde.** Elle copie tout, y compris les erreurs. Un fichier supprimé l'est des deux côtés en quelques secondes. Un chiffrement par rançongiciel est répliqué lui aussi.
 
-**Un instantané n'est pas une sauvegarde.** Il vit en général sur le même stockage que l'original. Si la baie tombe, il disparaît avec elle. Si un compte d'administration est compromis, il peut être supprimé.
+**Un snapshot (instantané) n'est pas une sauvegarde.** Il vit en général sur le même stockage que l'original. Si la baie tombe, il disparaît avec elle. Si un compte d'administration est compromis, il peut être supprimé.
 
 **Une sauvegarde n'en est une que si elle est indépendante** : autre support, autre système, autres comptes, idéalement hors ligne ou non modifiable. Et si elle n'a jamais été restaurée pour de vrai, c'est une croyance. L'ANSSI rassemble ces principes dans un guide consacré à la sauvegarde des systèmes d'information[^c23-sauv], et le cours [Sauvegardes et reprise d'activité](../../../../cyber/gouvernance/sauvegardes-et-reprise-d-activite/index.md) les développe.
 
 ### Scénario — « on a des snapshots » ne suffit pas
 
-Un rançongiciel a chiffré les partages. L'équipe annonce des instantanés toutes les heures : « on restaure, on perd une heure ». En réalité, ils se trouvaient sur la même baie, et le compte compromis pouvait les supprimer. Le schéma aurait dû dire où ils vivent et qui peut les effacer. Il fallait une copie hors de portée d'un compte d'exploitation.
+Un rançongiciel a chiffré les partages. L'équipe annonce des snapshots toutes les heures : « on restaure, on perd une heure ». En réalité, ils se trouvaient sur la même baie, et le compte compromis pouvait les supprimer. Le schéma aurait dû dire où ils vivent et qui peut les effacer. Il fallait une copie hors de portée d'un compte d'exploitation.
 
 ### Scénario — la baie tombe, dix hôtes redondés s'arrêtent
 
@@ -172,7 +142,7 @@ Le stockage partagé permet de déplacer une machine entre hôtes, et devient la
 
 Un **SAN** est un réseau distinct du réseau ordinaire, réservé aux échanges entre les serveurs et les baies. Ces échanges sont massifs et sensibles aux délais ; les isoler évite qu'une sauvegarde ne ralentisse une application. **Fibre Channel** en est la technologie historique.
 
-Chaque serveur possède alors deux raccordements, deux cartes et deux ensembles d'équipements. Le second n'apparaît presque jamais sur un schéma logique, alors que toutes les données y transitent. Trois mots sont à connaître : un **LUN** est un volume présenté à un serveur, le **zoning** définit qui a le droit de parler à quoi, et un **commutateur FC** relie le tout.
+Chaque serveur possède alors deux raccordements, deux cartes et deux ensembles d'équipements. Le second n'apparaît presque jamais sur un schéma logique, alors que toutes les données y transitent. Trois mots sont à connaître : un **LUN** est un volume présenté à un serveur, le **zoning** définit qui a le droit de parler à quoi, et un **switch FC** relie le tout.
 
 Quand on vous dit « c'est sur le SAN », demandez combien il y a de baies et si les serveurs voient tous les mêmes volumes. « Il y a un problème de zoning » signifie qu'un serveur ne voit plus son volume, sans qu'aucun matériel ne soit en panne.
 
@@ -190,17 +160,9 @@ Cette notion est plus fondamentale qu'elle n'en a l'air. Elle explique pourquoi 
 
 Imaginez trois nœuds, A, B et C, qui forment un même système. Le réseau se coupe entre A et les deux autres. Sans règle, A se croit seul survivant et continue ; B et C croient A mort et continuent aussi. On obtient deux systèmes actifs et deux vérités qui divergent, ce que l'on appelle le *split-brain*.
 
-```mermaid
-flowchart TB
-  subgraph M1["Minorité : 1 sur 3"]
-    A["Nœud A<br/>s'arrête"]
-  end
-  subgraph M2["Majorité : 2 sur 3"]
-    B["Nœud B<br/>continue"] --- C["Nœud C<br/>continue"]
-  end
-  A -. lien coupé .- B
-```
+![Un cluster de trois membres coupé en deux par une panne réseau](../../../../assets/architecture-des-systemes-d-information-ch23-quorum.svg){ width="690" }
 
+*A est isolé ; B et C forment la majorité.*
 
 Le **quorum** est la règle qui tranche : seule la partie majoritaire a le droit de continuer. Un membre en parfaite santé peut donc être contraint de s'arrêter, non parce qu'il est en panne, mais parce qu'il ne peut pas prouver qu'il est du bon côté.
 
@@ -214,7 +176,7 @@ Voici le composant le moins dessiné et le plus critique de cette partie. C'est 
 
 Celui qui contrôle ce plan de gestion peut cloner une machine et examiner son disque à l'écart, sans s'authentifier sur son système ni laisser de trace dans ses journaux. S'il s'agit d'un contrôleur d'annuaire, il obtient les empreintes de tous les mots de passe du domaine. Un contrôle placé à l'intérieur d'une machine protège mal contre cela ; seul un chiffrement dont la clé reste hors de portée de la plateforme y répond en partie.
 
-On retrouve l'idée du [chapitre 27](../04-partie-iv-les-reseaux-et-les-zones/04-chapitre-27-le-reseau-d-administration.md) : le chemin d'administration est plus puissant que ce qu'il administre, et il n'est pas représenté. Plusieurs groupes de rançonneurs l'ont bien compris et chiffrent directement les machines virtuelles depuis l'hyperviseur.
+On retrouve l'idée du [chapitre 27](../04-partie-iv-les-reseaux-et-les-zones/05-chapitre-27-le-reseau-d-administration.md) : le chemin d'administration est plus puissant que ce qu'il administre, et il n'est pas représenté. Plusieurs groupes de rançonneurs l'ont bien compris et chiffrent directement les machines virtuelles depuis l'hyperviseur.
 
 ## 23.7 S'il disparaît
 
@@ -274,7 +236,7 @@ SRV-07  reçoit : 389 depuis SRV-06       émet : 389 vers SRV-06
 
 **Corrigé**
 
-*Les rôles.* SRV-01 est probablement un serveur web : il reçoit du web depuis la zone démilitarisée et relaie vers un applicatif. SRV-02 est ce serveur applicatif, placé entre le web et la base. SRV-03 est la base de données : il reçoit des requêtes sur 1433 et n'émet rien. SRV-04 est un serveur de fichiers, avec son port 445 et ses six cents postes. SRV-05 est un serveur ou un relais de messagerie : il reçoit sur le port 25. SRV-06 est un contrôleur d'annuaire, interrogé de partout. SRV-07 est probablement un second contrôleur, car les échanges mutuels évoquent une réplication, à confirmer.
+*Les rôles.* SRV-01 est probablement un serveur web : il reçoit du web depuis la DMZ et relaie vers un applicatif. SRV-02 est ce serveur applicatif, placé entre le web et la base. SRV-03 est la base de données : il reçoit des requêtes sur 1433 et n'émet rien. SRV-04 est un serveur de fichiers, avec son port 445 et ses six cents postes. SRV-05 est un serveur ou un relais de messagerie : il reçoit sur le port 25. SRV-06 est un contrôleur d'annuaire, interrogé de partout. SRV-07 est probablement un second contrôleur, car les échanges mutuels évoquent une réplication, à confirmer.
 
 *Les points de rupture.* Pour SRV-01, on ne peut pas conclure : un seul est listé, mais d'autres n'ont peut-être pas été observés. SRV-02 est un point de rupture, seul applicatif du service. SRV-03 est le plus grave, car sa perte peut être définitive. SRV-04 l'est pour le partage de fichiers, SRV-05 pour la messagerie. Pour SRV-06 et SRV-07, on ne peut pas trancher : deux contrôleurs suggèrent une redondance, mais rien ne dit qu'ils ne partagent pas un hôte, un stockage ou un site.
 
@@ -286,7 +248,7 @@ Trois erreurs sont attendues. La première est de déclarer SRV-01 redondé parc
 
 Vous savez que l'on sépare des serveurs parce qu'ils n'ont pas les mêmes contraintes. Vous savez pourquoi un serveur web conçu sans état se redonde facilement, et pourquoi cet état doit alors vivre ailleurs. Vous savez pourquoi la base se trouve au fond dans le modèle à trois niveaux, et pourquoi une réplication non testée est une croyance.
 
-Vous savez que la messagerie est à la fois une voie d'entrée et le moyen de récupération de nombreux comptes. Vous distinguez les trois familles de stockage, ainsi que la réplication, l'instantané et la sauvegarde. Vous savez que des serveurs dessinés comme redondés peuvent partager le même hôte, que le plan de gestion donne accès à tout ce qu'il pilote, et que l'on peut déduire un rôle probable à partir des seules connexions.
+Vous savez que la messagerie est à la fois une voie d'entrée et le moyen de récupération de nombreux comptes. Vous distinguez les trois familles de stockage, ainsi que la réplication, le snapshot et la sauvegarde. Vous savez que des serveurs dessinés comme redondés peuvent partager le même hôte, que le plan de gestion donne accès à tout ce qu'il pilote, et que l'on peut déduire un rôle probable à partir des seules connexions.
 
 Il reste à voir comment ces serveurs sont répartis dans des zones et des segments, et ce que cette répartition permet ou interdit. C'est l'objet de la Partie IV.
 

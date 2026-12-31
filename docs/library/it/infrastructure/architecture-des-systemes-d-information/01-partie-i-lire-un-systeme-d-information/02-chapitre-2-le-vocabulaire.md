@@ -60,20 +60,25 @@ Les couches des modèles de réseau, les classes d'adresses ou les mécanismes d
 
 Entre les termes du cours et ceux que vous entendrez en réunion, il y a un écart. Le voici, avec les nuances à ne pas perdre.
 
-| Terme du cours | Ce que vous entendrez | Nuance à garder |
-|---|---|---|
-| Mandataire inverse | « le reverse », « le proxy », « le frontal » | On dit « proxy » alors qu'il fait l'inverse d'un proxy classique |
-| Mandataire sortant | « le proxy » | Le même mot, pour la fonction opposée |
-| Répartiteur de charge | « le load balancer », « le LB », « la VIP » | La « VIP » est l'adresse virtuelle, pas l'équipement |
-| Zone démilitarisée | « la DMZ » | L'image militaire est trompeuse, voir le chapitre 25 |
-| Point de rupture unique | « le SPOF » | *Single point of failure* |
-| Résolution de noms | « le DNS » | Le mot désigne à la fois le service et le serveur |
-| Annuaire | « l'AD », « le LDAP », « le domaine » | Trois choses différentes, souvent confondues |
-| Infrastructure de clés | « la PKI », « les certifs » | L'autorité et ce qu'elle émet ne se confondent pas |
-| Poste d'administration | « le bastion », « le jump », « le rebond » | Un poste et un serveur de rebond sont deux objets distincts |
-| Segment réseau | « le VLAN », « le subnet » | Deux notions distinctes, souvent alignées, pas toujours |
-| Orchestrateur | « le cluster », « K8s », « la plateforme » | Ce qui pilote les conteneurs, pas les machines elles-mêmes |
-| Flux de dépendance | Aucun terme courant | L'absence de mot est le problème |
+| Terme du cours | En français | Ce que vous entendrez | Nuance à garder |
+|---|---|---|---|
+| Proxy | Serveur mandataire, mandataire sortant | « le proxy » | Il sert à *sortir* vers Internet |
+| Reverse proxy | Mandataire inverse | « le reverse », « le proxy », « le frontal » | On dit souvent « proxy » tout court, alors qu'il fait l'inverse : il sert à *entrer* |
+| Load balancer | Répartiteur de charge | « le LB », « la VIP » | La « VIP » est l'adresse virtuelle, pas l'équipement |
+| DMZ | Zone démilitarisée | « la DMZ », « la zone exposée » | L'image militaire est trompeuse, voir le chapitre 25 |
+| Switch | Commutateur | « le switch », « le cœur » | Le « cœur » est un switch particulier, placé au centre |
+| DNS | Résolution de noms | « le DNS » | Le mot désigne à la fois le service et le serveur |
+| DHCP | Attribution d'adresses | « le DHCP » | Il donne l'adresse, il ne contrôle pas qui la demande |
+| NAT | Traduction d'adresses | « c'est natté » | Il masque les adresses, il ne filtre pas |
+| PKI | Infrastructure de clés | « la PKI », « les certifs » | L'autorité et ce qu'elle émet ne se confondent pas |
+| LAN, WAN | Réseau local, réseau étendu | « le LAN », « le WAN », « le MPLS » | Le WAN est en général la partie que l'on loue à un opérateur |
+| VPN | Réseau privé virtuel, tunnel chiffré | « le VPN » | Il relie un poste *ou* un site entier, ce qui n'a pas les mêmes effets |
+| Bastion | Serveur de rebond | « le bastion », « le jump » | Le bastion et le poste d'administration sont deux objets distincts |
+| Point de rupture unique | — | « le SPOF » | *Single point of failure* |
+| Annuaire | — | « l'AD », « le LDAP », « le domaine » | Trois choses différentes, souvent confondues |
+| Segment réseau | — | « le VLAN », « le subnet » | Deux notions distinctes, souvent alignées, pas toujours |
+| Orchestrateur | — | « le cluster », « K8s », « la plateforme » | Ce qui pilote les conteneurs, pas les machines elles-mêmes |
+| Flux de dépendance | — | Aucun terme courant | L'absence de mot est le problème |
 
 La dernière ligne est la plus significative. Il n'existe pas de mot d'usage pour désigner ce sans quoi un service ne peut pas s'établir. C'est l'une des raisons pour lesquelles ces flux sont absents des schémas : on ne dessine pas ce que l'on ne nomme pas.
 
@@ -111,7 +116,7 @@ L'objectif est de repérer une ambiguïté de vocabulaire et de poser la questio
 
 *Deuxième phrase.* L'application peut être un processus, un serveur ou un service métier composé de six éléments. La question est : « qu'est-ce qui ne marche plus, du point de vue de l'utilisateur ? » Sans elle, on redémarre une machine alors que le problème est ailleurs.
 
-*Troisième phrase.* C'est celle qui produit les erreurs les plus coûteuses. Un mandataire *sortant* permet à l'application d'accéder à Internet ; un mandataire *inverse* permet que l'on y accède depuis Internet. Les deux fonctions sont opposées et portent le même nom courant. La question est : « pour sortir, ou pour entrer ? » Sans elle, on ouvre un flux dans le mauvais sens, ou l'on expose ce qui ne devait pas l'être.
+*Troisième phrase.* C'est celle qui produit les erreurs les plus coûteuses. Un *proxy* permet à l'application d'accéder à Internet ; un *reverse proxy* permet que l'on y accède depuis Internet. Les deux fonctions sont opposées et portent le même nom courant. La question est : « pour sortir, ou pour entrer ? » Sans elle, on ouvre un flux dans le mauvais sens, ou l'on expose ce qui ne devait pas l'être.
 
 *Quatrième phrase.* Trois machines redondantes, trois machines qui se partagent la charge ou trois nœuds d'un orchestrateur ? La question est : « si un nœud tombe, que se passe-t-il ? » Sans elle, on croit avoir une redondance que l'on n'a pas.
 

@@ -42,6 +42,8 @@ Les trois premières lignes restent à votre charge dans tous les modèles. Vous
 
 Une nuance compte, surtout pour les logiciels en ligne : *responsable* ne signifie pas *maître de tous les réglages*. Le fournisseur décide de ce qui est configurable, et règle lui-même une partie du reste, comme le cloisonnement entre clients ou la durée de conservation de certains journaux. Demandez donc : *quels réglages ce service m'offre-t-il, et lesquels décide-t-il à ma place ?*
 
+Prenons trois services d'une même entreprise. Sur une *machine virtuelle louée*, une faille du système d'exploitation est à corriger par vous. Sur une *base de données managée*, le fournisseur corrige le moteur, mais un compte administrateur sans second facteur reste votre affaire, comme le choix de la rendre joignable depuis Internet. Sur une *messagerie en ligne*, vous ne corrigez plus rien ; en revanche, une règle qui transfère tous les courriels d'un directeur vers l'extérieur ne sera remarquée que si *vous* la cherchez.
+
 Une erreur courante consiste à croire qu'il existe *une* frontière de responsabilité. Il y en a une *par service*, et une organisation utilise souvent les quatre modèles à la fois.
 
 ## 39.4 Six comparaisons, et ce que chacune coûte
@@ -76,18 +78,11 @@ On n'exploite plus de passerelle de chiffrement. On conçoit toujours le routage
 
 Un avertissement d'abord : ces sigles viennent en partie de catégories de marché, inventées par des cabinets d'analyse. Deux produits qui portent le même sigle ne font pas forcément la même chose.
 
-Le **SASE** réunit dans une même offre des fonctions de réseau étendu et de sécurité, délivrées depuis le cloud. Le **SSE** en est la partie sécurité, sans le réseau étendu. Le **CASB** apporte visibilité et contrôle sur l'usage des services en ligne : qui utilise quoi, avec quelles données.
+Le **SASE** réunit dans une même offre des fonctions de WAN et de sécurité, délivrées depuis le cloud. Le **SSE** en est la partie sécurité, sans le WAN. Le **CASB** apporte visibilité et contrôle sur l'usage des services en ligne : qui utilise quoi, avec quelles données.
 
-```mermaid
-flowchart TB
-  subgraph H["Modèle historique"]
-    H1[Poste] --> H2["Siège<br/>les contrôles sont ici"] --> H3((Internet))
-  end
-  subgraph D["Modèle distribué"]
-    D1[Poste] --> D2["Point de présence du fournisseur<br/>les contrôles sont ici"] --> D3((Internet))
-  end
-```
+![Des postes nomades et des sites qui passent par un service de sécurité en ligne](../../../../assets/architecture-des-systemes-d-information-ch39-sase.svg){ width="770" }
 
+*Les contrôles se rapprochent des utilisateurs, hors de votre infrastructure.*
 
 Quand les applications sont en ligne et les postes nomades, faire remonter le trafic au siège pour le contrôler perd son sens. Les contrôles se rapprochent donc des utilisateurs. En échange, ils quittent votre infrastructure. Si le service est indisponible, vos postes peuvent ne plus accéder à rien. Votre visibilité dépend de ce que le fournisseur expose, et il est difficile d'en changer. Ce fournisseur voit aussi passer le trafic de vos salariés, y compris personnel, ce qui engage le droit des données personnelles et l'information des représentants du personnel.
 

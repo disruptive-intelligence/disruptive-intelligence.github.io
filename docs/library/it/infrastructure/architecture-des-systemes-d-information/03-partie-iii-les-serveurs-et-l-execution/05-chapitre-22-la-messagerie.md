@@ -25,17 +25,9 @@ La messagerie est ainsi, en même temps, une voie d'entrée majeure et le point 
 
 ## 22.4 Deux architectures
 
-```mermaid
-flowchart TB
-  subgraph A["A. Messagerie interne"]
-    A0((Internet)) --> A1[Relais] --> A2[Serveur de messagerie]
-  end
-  subgraph B["B. Messagerie en ligne"]
-    B0((Internet)) --> B1[Service du fournisseur]
-    B1 -. identités synchronisées .- B2[Annuaire interne]
-  end
-```
+![Une messagerie hébergée en interne, puis une messagerie en ligne](../../../../assets/architecture-des-systemes-d-information-ch22-deux-messageries.svg){ width="743" }
 
+*Messagerie interne ou messagerie en ligne.*
 
 La messagerie **interne** donne une maîtrise complète, et les données restent chez vous. Mais c'est un service critique à exploiter, à corriger et à sauvegarder, exposé en permanence à Internet. Les serveurs Microsoft Exchange, par exemple, ont été visés par plusieurs campagnes massives depuis 2021. La messagerie **en ligne** supprime le serveur à exploiter, au prix d'une disponibilité qui ne dépend plus de vous et d'un lien d'identités qui devient critique, comme on le verra au [§40.2](../07-partie-vii-les-architectures-modernes/02-chapitre-40-l-hybride.md#402-les-trois-liens-et-leurs-fragilites).
 
@@ -53,7 +45,7 @@ Trois jours après une panne de messagerie, on découvre que des commandes n'ont
 
 ## 22.6 Sur un schéma
 
-On voit en général un relais en zone démilitarisée, et un serveur ou un service en ligne derrière. Le relais est souvent le seul élément dessiné. Il le reste parfois après une migration vers le cloud : c'est l'une des anomalies du cas de synthèse A, un relais devenu inutile, toujours exposé, que plus personne ne surveille.
+On voit en général un relais en DMZ, et un serveur ou un service en ligne derrière. Le relais est souvent le seul élément dessiné. Il le reste parfois après une migration vers le cloud : c'est l'une des anomalies du cas de synthèse A, un relais devenu inutile, toujours exposé, que plus personne ne surveille.
 
 ### Contrainte et coût
 

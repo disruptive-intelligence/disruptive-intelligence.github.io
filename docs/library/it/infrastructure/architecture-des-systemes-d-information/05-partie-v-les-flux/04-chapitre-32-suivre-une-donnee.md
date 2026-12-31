@@ -15,7 +15,7 @@ Le sixième principe du cours rappelle qu'un système d'information n'existe que
 
 ```mermaid
 flowchart TB
-  A["1. Saisie<br/>sur un poste"] --> B["2. Transit<br/>mandataire, web, applicatif"]
+  A["1. Saisie<br/>sur un poste"] --> B["2. Transit<br/>reverse proxy, web, applicatif"]
   B --> C[("3. Stockage<br/>base de données")]
   C --> D["4. Réplication<br/>base secondaire, autre site"]
   C --> E["5. Sauvegarde"]
@@ -44,15 +44,9 @@ Le calcul est instructif. Prenons une base unique. On la réplique : une copie d
 
 La sauvegarde est un flux d'exploitation que l'on ne voit nulle part, et sans doute le plus transverse de toute l'architecture.
 
-```mermaid
-flowchart TB
-  S["Serveur de sauvegarde"] --> B[("Base")]
-  S --> F["Serveurs de fichiers"]
-  S --> V["Machines virtuelles"]
-  S --> A["Annuaire"]
-  S --> K[("Support de sauvegarde")]
-```
+![Un serveur de sauvegarde qui va chercher les données dans toutes les zones](../../../../assets/architecture-des-systemes-d-information-ch32-chemin-de-la-sauvegarde.svg){ width="688" }
 
+*Le serveur de sauvegarde atteint toutes les zones.*
 
 Trois questions s'imposent. *Qui initie ?* Presque toujours le serveur de sauvegarde, d'où le sens des flèches. *Avec quel compte ?* Ce compte atteint tout, donc il peut tout lire ; il mérite la même protection qu'un compte d'administration. *Le support est-il atteignable depuis le réseau ?*
 

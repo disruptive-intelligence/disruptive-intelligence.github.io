@@ -27,6 +27,12 @@ D'abord, il porte souvent de l'état : sessions, files de traitement, caches. Il
 
 Ce dernier point est un piège classique. Une application qui lance un traitement chaque nuit, doublée sans précaution, le lance deux fois. Des factures partent en double, des commandes aussi. La redondance applicative est plus difficile qu'elle n'en a l'air.
 
+### Exemple — ce que cache le bouton « Valider »
+
+Un client valide une commande. L'applicatif vérifie sa session, relit le panier, contrôle le stock dans la base, calcule le prix avec les remises, appelle le prestataire de paiement, enregistre la commande, prévient l'entrepôt et envoie un courriel. Sur le schéma, c'est une boîte et deux traits.
+
+Demandez ce qui se passe si l'appel numéro six échoue. Le client a payé, et la commande n'existe pas. Une bonne application le prévoit : elle note son intention avant de payer, puis rapproche. Une architecture bien dessinée ne le garantit pas, mais le schéma devrait au moins montrer que ce chemin dépend d'un tiers, le paiement, dont la lenteur bloquera tout le reste.
+
 ## 19.4 S'il disparaît
 
 Le site s'affiche, et plus rien ne fonctionne. La page se charge, les boutons ne répondent plus, des erreurs apparaissent.

@@ -24,19 +24,15 @@ Un même produit placé à deux endroits ne voit pas la même chose, ne protège
 | **Sonde réseau (NDR, IDS)** | Sur un point de passage, en dérivation | Les flux qui y transitent | Le contenu chiffré, et ce qui passe ailleurs |
 | **Scanner de vulnérabilités** | Au plus près des cibles | Ce qu'il peut joindre | Ce qui est filtré ou éteint |
 | **Collecte de journaux** | Centralisée | Ce que les sources envoient | Ce qui n'est pas configuré pour émettre |
-| **Point d'authentification** | Mandataire, applicatif, ou les deux | Les accès qui y passent | Les accès internes directs |
+| **Point d'authentification** | Reverse proxy, applicatif, ou les deux | Les accès qui y passent | Les accès internes directs |
 
 La dernière colonne définit la couverture réelle. Un dispositif ne protège que ce qu'il voit, et le schéma permet de dire précisément ce qu'il voit.
 
 ## 44.3 Le même dispositif, trois emplacements — l'exemple de la sonde
 
-```mermaid
-flowchart TB
-  I((Internet)) --> SA{{"SONDE A<br/>au périmètre"}} --> F[Pare-feu] --> D[Zone démilitarisée] --> S
-  P[Postes] --> SB{{"SONDE B<br/>entre postes et serveurs"}} --> S[Serveurs applicatifs]
-  S --> SC{{"SONDE C<br/>devant la base"}} --> B[(Base)]
-```
+![Une sonde placée au périmètre, entre les zones ou dans le segment des serveurs](../../../../assets/architecture-des-systemes-d-information-ch44-trois-emplacements-de-sonde.svg){ width="827" }
 
+*Trois emplacements pour une même sonde.*
 
 **Au périmètre**, la sonde voit ce qui entre et ce qui sort. Elle ne voit rien du trafic interne, entre les postes et les serveurs. Elle sert à repérer l'accès initial, les communications d'un poste compromis avec l'extérieur et une fuite de données vers Internet.
 

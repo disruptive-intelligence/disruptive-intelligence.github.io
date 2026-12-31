@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 821 619" width="821" height="619" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Architecture 16 : un site marchand dans le cloud public</title><defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1" fill="#dfe5eb"/></pattern></defs><rect y="0" width="821" height="619" fill="#fff"/><rect y="0" width="821" height="619" fill="url(#g)"/><rect x="497.2" y="22" width="295.6" height="128" rx="10" fill="#e8f2fc" fill-opacity="0.85" stroke="#4a8fd0" stroke-width="2" stroke-dasharray="9 5"/>
+<rect x="497.2" y="298" width="295.6" height="128" rx="10" fill="#e8f2fc" fill-opacity="0.85" stroke="#4a8fd0" stroke-width="2" stroke-dasharray="9 5"/>
+<path d="M118.0 222.0L204.4 222.0" fill="none" stroke="#1c6fd1" stroke-width="3.0" stroke-linejoin="round"/>
+<polygon points="209.4,222 196.972,216.918 196.972,227.082" fill="#1c6fd1"/>
+<path d="M276.4 222.0L362.8 222.0" fill="none" stroke="#1c6fd1" stroke-width="3.0" stroke-linejoin="round"/>
+<polygon points="367.8,222 355.372,216.918 355.372,227.082" fill="#1c6fd1"/>
+<path d="M427.3 200.7L529.2 118.8" fill="none" stroke="#1c6fd1" stroke-width="3.0" stroke-linejoin="round"/>
+<polygon points="533.047,115.648 520.177,119.476 526.547,127.396" fill="#1c6fd1"/>
+<path d="M606.4 84.0L692.8 84.0" fill="none" stroke="#1c6fd1" stroke-width="3.0" stroke-linejoin="round"/>
+<polygon points="697.8,84 685.372,78.9182 685.372,89.0818" fill="#1c6fd1"/>
+<path d="M440.9 254.3L542.8 336.2" fill="none" stroke="#1c6fd1" stroke-width="3.0" stroke-linejoin="round"/>
+<polygon points="546.684,339.319 540.184,327.571 533.815,335.491" fill="#1c6fd1"/>
+<path d="M606.4 360.0L692.8 360.0" fill="none" stroke="#1c6fd1" stroke-width="3.0" stroke-linejoin="round"/>
+<polygon points="697.8,360 685.372,354.918 685.372,365.082" fill="#1c6fd1"/>
+<path d="M730.8 135.5L730.8 322.0" fill="none" stroke="#1b9aa6" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="730.8,327 735.882,314.572 725.718,314.572" fill="#1b9aa6"/>
+<path d="M589.3 330.5L703.2 132.1" fill="none" stroke="#1c6fd1" stroke-width="3.0" stroke-linejoin="round"/>
+<polygon points="705.663,127.799 695.069,136.049 703.884,141.108" fill="#1c6fd1"/>
+<path d="M572.4 411.5L572.4 480.7" fill="none" stroke="#1c6fd1" stroke-width="3.0" stroke-linejoin="round"/>
+<polygon points="572.4,485.7 577.482,473.272 567.318,473.272" fill="#1c6fd1"/>
+<path d="M538.4 518.7L372.8 518.7" fill="none" stroke="#1c6fd1" stroke-width="3.0" stroke-linejoin="round"/>
+<polygon points="367.8,518.7 380.228,523.782 380.228,513.618" fill="#1c6fd1"/>
+<path d="M84.0 273.5L84.0 480.7" fill="none" stroke="#1c6fd1" stroke-width="3.0" stroke-linejoin="round"/>
+<polygon points="84,485.7 89.0818,473.272 78.9182,473.272" fill="#1c6fd1"/>
+<g transform="translate(84 222)"><rect x="-12" y="-24" width="24" height="46" rx="4" fill="#46586a" stroke="#26333f" stroke-width="1.3"/><rect x="-9" y="-18" width="18" height="32" fill="#bfe2fa"/><circle cx="0" cy="18" r="2" fill="#dfe7ee"/></g>
+<text x="84" y="267" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Clients</text>
+<g transform="translate(242.4 222)"><polygon points="-19,-24 -11,-31 23,-31 17,-24" fill="#93a8ba" stroke="#2c3d4d" stroke-width="1.3"/><polygon points="17,-24 23,-31 23,20 17,27" fill="#40566a" stroke="#2c3d4d" stroke-width="1.3"/><rect x="-19" y="-24" width="36" height="51" fill="#5d7488" stroke="#2c3d4d" stroke-width="1.3"/><rect x="-14" y="-19" width="26" height="4.6" fill="#dfe7ee" rx="1"/><circle cx="8.6" cy="-16.7" r="1.5" fill="#2fb457"/><rect x="-14" y="-11" width="26" height="4.6" fill="#dfe7ee" rx="1"/><circle cx="8.6" cy="-8.7" r="1.5" fill="#2fb457"/><rect x="-14" y="-3" width="26" height="4.6" fill="#dfe7ee" rx="1"/><circle cx="8.6" cy="-0.7000000000000002" r="1.5" fill="#2fb457"/><rect x="-16.39" y="11" width="32.78" height="17" rx="4" fill="#12507f" stroke="#fff" stroke-width="1.4"/><text x="0" y="23.6" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">CDN</text></g>
+<text x="242.4" y="267" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">CDN et WAF</text>
+<g transform="translate(400.8 222)"><polygon points="-32,-8 -22,-20 34,-20 26,-8" fill="#7fcdb6" stroke="#0e3f5f" stroke-width="1.3"/><polygon points="26,-8 34,-20 34,6 26,18" fill="#1d6450" stroke="#0e3f5f" stroke-width="1.3"/><rect x="-32" y="-8" width="58" height="26" fill="#2f8f74" stroke="#0e3f5f" stroke-width="1.3"/><path d="M-24 5L11.0644 -2.38197" stroke="#fff" stroke-width="2.2" fill="none"/><polygon points="14,-3 8.3485,-5.01508 9.64065,1.12263" fill="#fff"/><path d="M-24 5L14 5" stroke="#fff" stroke-width="2.2" fill="none"/><polygon points="17,5 11.8849,1.86388 11.8849,8.13612" fill="#fff"/><path d="M-24 5L11.0644 12.382" stroke="#fff" stroke-width="2.2" fill="none"/><polygon points="14,13 9.64065,8.87737 8.3485,15.0151" fill="#fff"/></g>
+<text x="400.8" y="267" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Load balancer</text>
+<g transform="translate(572.4 84)"><polygon points="-28,-14 0,-26 28,-14 28,14 0,26 -28,14" fill="#4a8fd0" stroke="#1f5a94" stroke-width="1.6"/><path d="M-28 -14L0 -2L28 -14M0 -2V26" fill="none" stroke="#d6e8f9" stroke-width="2"/></g>
+<text x="572.4" y="129" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Boutique x n</text>
+<g transform="translate(730.8 84)"><path d="M-23 -18V18A23 9 0 0 0 23 18V-18Z" fill="#3a8f8f" stroke="#1c5555" stroke-width="1.4"/><ellipse cx="0" cy="-18" rx="23" ry="9" fill="#7fcaca" stroke="#1c5555" stroke-width="1.4"/><path d="M-23 -6A23 9 0 0 0 23 -6M-23 6A23 9 0 0 0 23 6" fill="none" stroke="#d6f1f1" stroke-width="1.5"/></g>
+<text x="730.8" y="129" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Base primaire</text>
+<g transform="translate(572.4 360)"><polygon points="-28,-14 0,-26 28,-14 28,14 0,26 -28,14" fill="#4a8fd0" stroke="#1f5a94" stroke-width="1.6"/><path d="M-28 -14L0 -2L28 -14M0 -2V26" fill="none" stroke="#d6e8f9" stroke-width="2"/></g>
+<text x="572.4" y="405" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Boutique x n</text>
+<g transform="translate(730.8 360)"><path d="M-23 -18V18A23 9 0 0 0 23 18V-18Z" fill="#3a8f8f" stroke="#1c5555" stroke-width="1.4"/><ellipse cx="0" cy="-18" rx="23" ry="9" fill="#7fcaca" stroke="#1c5555" stroke-width="1.4"/><path d="M-23 -6A23 9 0 0 0 23 -6M-23 6A23 9 0 0 0 23 6" fill="none" stroke="#d6f1f1" stroke-width="1.5"/></g>
+<text x="730.8" y="405" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Base secours</text>
+<g transform="translate(572.4 518.7)"><rect x="-32" y="-14" width="64" height="28" rx="4" fill="#fff8e1" stroke="#b08400" stroke-width="1.8"/><rect x="-27" y="-8" width="11" height="16" fill="#f2b632" stroke="#8a6700" stroke-width="1"/><rect x="-13" y="-8" width="11" height="16" fill="#f2b632" stroke="#8a6700" stroke-width="1"/><rect x="1" y="-8" width="11" height="16" fill="#f2b632" stroke="#8a6700" stroke-width="1"/><rect x="15" y="-8" width="11" height="16" fill="#f2b632" stroke="#8a6700" stroke-width="1"/></g>
+<text x="572.4" y="563.7" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">File des commandes</text>
+<g transform="translate(334.8 518.7)"><polygon points="-19,-24 -11,-31 23,-31 17,-24" fill="#93a8ba" stroke="#2c3d4d" stroke-width="1.3"/><polygon points="17,-24 23,-31 23,20 17,27" fill="#40566a" stroke="#2c3d4d" stroke-width="1.3"/><rect x="-19" y="-24" width="36" height="51" fill="#5d7488" stroke="#2c3d4d" stroke-width="1.3"/><rect x="-14" y="-19" width="26" height="4.6" fill="#dfe7ee" rx="1"/><circle cx="8.6" cy="-16.7" r="1.5" fill="#2fb457"/><rect x="-14" y="-11" width="26" height="4.6" fill="#dfe7ee" rx="1"/><circle cx="8.6" cy="-8.7" r="1.5" fill="#2fb457"/><rect x="-14" y="-3" width="26" height="4.6" fill="#dfe7ee" rx="1"/><circle cx="8.6" cy="-0.7000000000000002" r="1.5" fill="#2fb457"/><rect x="-16.39" y="11" width="32.78" height="17" rx="4" fill="#12507f" stroke="#fff" stroke-width="1.4"/><text x="0" y="23.6" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">ERP</text></g>
+<text x="334.8" y="563.7" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Logistique</text>
+<g transform="translate(84 518.7)"><path d="M-26 18A15 15 0 0 1 -30 -9A18 18 0 0 1 0 -21A17 17 0 0 1 28 -8A14 14 0 0 1 25 18Z" fill="#dceaf7" stroke="#4a7fae" stroke-width="1.8"/><text x="-1" y="6" font-size="12" font-weight="700" fill="#1f5a94" text-anchor="middle">TIERS</text></g>
+<text x="84" y="563.7" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Paiement</text>
+<text x="507.2" y="40" font-size="13.5" font-weight="700" fill="#1f5a94" text-anchor="start" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">ZONE DE DISPONIBILITÉ A</text>
+<text x="507.2" y="316" font-size="13.5" font-weight="700" fill="#1f5a94" text-anchor="start" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">ZONE DE DISPONIBILITÉ B</text>
+<text x="739.8" y="226" font-size="12" font-weight="600" fill="#1b9aa6" text-anchor="start" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">réplication</text>
+<text x="93" y="367.35" font-size="12" font-weight="600" fill="#1c6fd1" text-anchor="start" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">paie chez</text>
+<text x="93" y="381.35" font-size="12" font-weight="600" fill="#1c6fd1" text-anchor="start" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">le prestataire</text>
+<path d="M22 598.2h34" stroke="#1c6fd1" stroke-width="3.0" fill="none"/>
+<polygon points="62,598.2 52,593.2 52,603.2" fill="#1c6fd1"/>
+<text x="68" y="602.2" font-size="12" font-weight="500" fill="#4a5663" text-anchor="start">flux métier</text>
+<path d="M146.96 598.2h34" stroke="#1b9aa6" stroke-width="3.2" fill="none"/>
+<polygon points="186.96,598.2 176.96,593.2 176.96,603.2" fill="#1b9aa6"/>
+<text x="192.96" y="602.2" font-size="12" font-weight="500" fill="#4a5663" text-anchor="start">réplication, synchronisation</text></svg>

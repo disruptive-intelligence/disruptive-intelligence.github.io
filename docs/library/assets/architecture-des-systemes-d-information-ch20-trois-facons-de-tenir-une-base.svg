@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 482" width="664" height="482" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Trois façons de tenir une base de données</title><defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1" fill="#dfe5eb"/></pattern></defs><rect y="0" width="664" height="482" fill="#fff"/><rect y="0" width="664" height="482" fill="url(#g)"/><rect x="22" y="22" width="170.2" height="128" rx="10" fill="#f1f3f5" fill-opacity="0.85" stroke="#8a96a3" stroke-width="2" stroke-dasharray="9 5"/>
+<rect x="206.8" y="22" width="440.8" height="128" rx="10" fill="#e8f2fc" fill-opacity="0.85" stroke="#4a8fd0" stroke-width="2" stroke-dasharray="9 5"/>
+<rect x="22" y="173.8" width="625.6" height="266" rx="10" fill="#e9f7ec" fill-opacity="0.85" stroke="#4aa564" stroke-width="2" stroke-dasharray="9 5"/>
+<path d="M329.2 84.0L521.2 84.0" fill="none" stroke="#1b9aa6" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="526.2,84 513.772,78.9182 513.772,89.0818" fill="#1b9aa6"/>
+<path d="M196.4 297.6L442.9 243.9" fill="none" stroke="#1b9aa6" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="447.756,242.823 434.531,240.502 436.694,250.433" fill="#1b9aa6"/>
+<polygon points="191.536,298.628 204.76,300.949 202.598,291.018" fill="#1b9aa6"/>
+<path d="M480.0 287.3L480.0 335.8" fill="none" stroke="#1b9aa6" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="480,340.8 485.082,328.372 474.918,328.372" fill="#1b9aa6"/>
+<polygon points="480,282.3 474.918,294.728 485.082,294.728" fill="#1b9aa6"/>
+<path d="M196.4 312.0L442.9 365.7" fill="none" stroke="#1b9aa6" stroke-width="3.2" stroke-linejoin="round"/>
+<polygon points="447.756,366.777 436.694,359.167 434.531,369.098" fill="#1b9aa6"/>
+<polygon points="191.536,310.972 202.598,318.582 204.76,308.651" fill="#1b9aa6"/>
+<g transform="translate(103.8 84)"><path d="M-23 -18V18A23 9 0 0 0 23 18V-18Z" fill="#3a8f8f" stroke="#1c5555" stroke-width="1.4"/><ellipse cx="0" cy="-18" rx="23" ry="9" fill="#7fcaca" stroke="#1c5555" stroke-width="1.4"/><path d="M-23 -6A23 9 0 0 0 23 -6M-23 6A23 9 0 0 0 23 6" fill="none" stroke="#d6f1f1" stroke-width="1.5"/></g>
+<text x="103.8" y="129" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Base</text>
+<g transform="translate(295.2 84)"><path d="M-23 -18V18A23 9 0 0 0 23 18V-18Z" fill="#3a8f8f" stroke="#1c5555" stroke-width="1.4"/><ellipse cx="0" cy="-18" rx="23" ry="9" fill="#7fcaca" stroke="#1c5555" stroke-width="1.4"/><path d="M-23 -6A23 9 0 0 0 23 -6M-23 6A23 9 0 0 0 23 6" fill="none" stroke="#d6f1f1" stroke-width="1.5"/></g>
+<text x="295.2" y="129" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Primaire</text>
+<g transform="translate(559.2 84)"><path d="M-23 -18V18A23 9 0 0 0 23 18V-18Z" fill="#3a8f8f" stroke="#1c5555" stroke-width="1.4"/><ellipse cx="0" cy="-18" rx="23" ry="9" fill="#7fcaca" stroke="#1c5555" stroke-width="1.4"/><path d="M-23 -6A23 9 0 0 0 23 -6M-23 6A23 9 0 0 0 23 6" fill="none" stroke="#d6f1f1" stroke-width="1.5"/></g>
+<text x="559.2" y="129" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Secondaire</text>
+<g transform="translate(163.2 304.8)"><path d="M-23 -18V18A23 9 0 0 0 23 18V-18Z" fill="#3a8f8f" stroke="#1c5555" stroke-width="1.4"/><ellipse cx="0" cy="-18" rx="23" ry="9" fill="#7fcaca" stroke="#1c5555" stroke-width="1.4"/><path d="M-23 -6A23 9 0 0 0 23 -6M-23 6A23 9 0 0 0 23 6" fill="none" stroke="#d6f1f1" stroke-width="1.5"/></g>
+<text x="163.2" y="349.8" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Nœud 1</text>
+<g transform="translate(480 235.8)"><path d="M-23 -18V18A23 9 0 0 0 23 18V-18Z" fill="#3a8f8f" stroke="#1c5555" stroke-width="1.4"/><ellipse cx="0" cy="-18" rx="23" ry="9" fill="#7fcaca" stroke="#1c5555" stroke-width="1.4"/><path d="M-23 -6A23 9 0 0 0 23 -6M-23 6A23 9 0 0 0 23 6" fill="none" stroke="#d6f1f1" stroke-width="1.5"/></g>
+<text x="480" y="280.8" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Nœud 2</text>
+<g transform="translate(480 373.8)"><path d="M-23 -18V18A23 9 0 0 0 23 18V-18Z" fill="#3a8f8f" stroke="#1c5555" stroke-width="1.4"/><ellipse cx="0" cy="-18" rx="23" ry="9" fill="#7fcaca" stroke="#1c5555" stroke-width="1.4"/><path d="M-23 -6A23 9 0 0 0 23 -6M-23 6A23 9 0 0 0 23 6" fill="none" stroke="#d6f1f1" stroke-width="1.5"/></g>
+<text x="480" y="418.8" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Nœud 3</text>
+<text x="32" y="40" font-size="13.5" font-weight="700" fill="#4a5663" text-anchor="start" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">A. Exemplaire unique</text>
+<text x="216.8" y="40" font-size="13.5" font-weight="700" fill="#1f5a94" text-anchor="start" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">B. Réplication avec bascule</text>
+<text x="32" y="191.8" font-size="13.5" font-weight="700" fill="#22683a" text-anchor="start" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">C. Répartition sur plusieurs nœuds</text>
+<text x="427.2" y="76" font-size="12" font-weight="600" fill="#1b9aa6" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">copie continue</text>
+<path d="M22 461.8h34" stroke="#1b9aa6" stroke-width="3.2" fill="none"/>
+<polygon points="62,461.8 52,456.8 52,466.8" fill="#1b9aa6"/>
+<text x="68" y="465.8" font-size="12" font-weight="500" fill="#4a5663" text-anchor="start">réplication, synchronisation</text></svg>

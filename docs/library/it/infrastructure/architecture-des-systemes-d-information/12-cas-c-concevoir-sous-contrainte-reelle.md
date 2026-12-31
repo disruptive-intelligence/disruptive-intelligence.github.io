@@ -21,7 +21,7 @@ SÉCURITÉ        Les documents techniques relèvent de la propriété industrie
 CONFORMITÉ      Données de contact des clients
 HISTOIRE        Le progiciel de gestion contient les données de commande
                 (version 2019, éditeur actif, interface applicative disponible)
-                Aucune zone démilitarisée. Rien n'est publié aujourd'hui.
+                Aucune DMZ. Rien n'est publié aujourd'hui.
 ```
 
 
@@ -40,30 +40,18 @@ Supposons pour la suite qu'une demi-journée d'arrêt soit tolérable, que les c
 
 ## C.4 Corrigé — les deux options
 
-| | Option A, publication directe | Option B, zone démilitarisée et copie des données |
+| | Option A, publication directe | Option B, DMZ et copie des données |
 |---|---|---|
-| Composants nouveaux | Un serveur de portail | Mandataire inverse, serveur de portail, base de copie, segment, règles |
+| Composants nouveaux | Un serveur de portail | Reverse proxy, serveur de portail, base de copie, segment, règles |
 | Accès au progiciel | Le portail l'interroge directement | Le portail lit une copie, alimentée depuis l'intérieur |
 | Exposition du progiciel | Atteignable depuis un serveur exposé | Jamais atteignable depuis l'extérieur |
 | Investissement (scénario) | Environ 20 k€ | Environ 45 k€ |
 | Exploitation (scénario) | 0,2 personne | 0,6 personne |
 | Si le portail est compromis | Accès possible au progiciel de 2019 | Accès à la copie, et aux documents publiés |
 
-```mermaid
-flowchart TB
-  I((Internet)) --> F1["Frontière 1"]
-  F1 --> M["Mandataire inverse"]
-  subgraph D["Zone démilitarisée"]
-    M --> P["Portail"] --> K[("Copie : commandes<br/>et documents autorisés")]
-  end
-  subgraph N["Réseau interne"]
-    X["Export planifié"]
-    E[("Progiciel de gestion")]
-    E --> X
-  end
-  X -- "à travers la frontière 2 :<br/>l'intérieur pousse, rien n'entre" --> K
-```
+![Un portail en DMZ qui ne consulte qu'une copie des données du progiciel](../../../assets/architecture-des-systemes-d-information-cas-c-copie-des-donnees.svg){ width="822" }
 
+*Option B : le portail ne voit qu'une copie, poussée depuis l'intérieur.*
 
 **Retenu : l'option B.** La contrainte forte n'est pas la disponibilité, c'est la propriété industrielle. L'option A met un serveur exposé en relation directe avec un progiciel de 2019, sans doute l'un des composants les plus difficiles à corriger de l'organisation.
 
@@ -75,9 +63,9 @@ Le point de conception le plus important est la *copie des données*. Le portail
 |---|---|---|---|---|
 | Aucune redondance du portail | Coût, exploitation | Disponibilité | Interruption jusqu'à une demi-journée | La tolérance du métier change |
 | Copie au lieu d'un accès direct | Sécurité | Fraîcheur | Données à jour à une heure près | Un besoin de temps réel apparaît |
-| Mandataire unique | Coût | Disponibilité | Portail injoignable s'il tombe | La disponibilité devient critique |
+| Reverse proxy unique | Coût | Disponibilité | Portail injoignable s'il tombe | La disponibilité devient critique |
 | Comptes clients gérés par le portail | Simplicité, indépendance de l'annuaire | Gouvernance des identités | 80 comptes à gérer, avec second facteur | Le nombre de clients dépasse 200 |
-| Pas de détection avancée sur le portail | Coût | Observation | On dépend des journaux du mandataire et du portail | Le budget suivant |
+| Pas de détection avancée sur le portail | Coût | Observation | On dépend des journaux du reverse proxy et du portail | Le budget suivant |
 
 Dans dix ans, quelqu'un découvrira ce portail et comprendra *pourquoi* il lit une copie. Il ne conclura pas à une incohérence.
 
@@ -86,7 +74,7 @@ Dans dix ans, quelqu'un découvrira ce portail et comprendra *pourquoi* il lit u
 1. **L'interface du progiciel permet-elle l'export nécessaire ?** Toute l'option en dépend. La réponse appartient à l'éditeur.
 2. **Quelle est la charge réelle des téléchargements ?** Elle dimensionne le lien Internet.
 3. **Le lien actuel supporte-t-il un usage entrant ?** Aujourd'hui, il sert surtout à sortir.
-4. **Qui exploitera le mandataire et le portail ?** 0,6 personne sur 1,5 disponible, est-ce tenable ?
+4. **Qui exploitera le reverse proxy et le portail ?** 0,6 personne sur 1,5 disponible, est-ce tenable ?
 5. **Les documents sont-ils tous partageables ?** Certains peuvent être couverts par un accord de confidentialité ou par des règles d'exportation. C'est au service juridique de le dire.
 6. **Existe-t-il un mode dégradé ?** Un envoi manuel, par exemple, si le portail tombe.
 

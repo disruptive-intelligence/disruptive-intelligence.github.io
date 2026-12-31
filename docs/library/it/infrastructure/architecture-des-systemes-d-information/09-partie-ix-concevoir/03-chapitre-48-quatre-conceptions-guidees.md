@@ -42,7 +42,7 @@ Une remarque essentielle avant de commencer : *il n'existe pas une seule bonne a
 
 | | Option A, simple | Option B, redondée |
 |---|---|---|
-| Composants | 1 applicatif, 1 base | 2 applicatifs, 1 répartiteur, base répliquée |
+| Composants | 1 applicatif, 1 base | 2 applicatifs, 1 load balancer, base répliquée |
 | Coût | Référence | Environ 2,5 fois plus |
 | Interruption en cas de panne | De 2 à 4 heures | Quelques minutes |
 | Exploitation | 0,3 personne | Environ 1 personne |
@@ -71,16 +71,16 @@ Ce cas installe un réflexe à garder partout. Une redondance *logique* demande 
 
 **Le besoin.** Publier un portail pour 3 000 clients, avec des données personnelles et une interruption tolérable de deux heures en journée.
 
-| | Option A, publication directe | Option B, mandataire inverse |
+| | Option A, publication directe | Option B, reverse proxy |
 |---|---|---|
-| Le serveur est joignable | Directement depuis Internet | Seulement par le mandataire |
+| Le serveur est joignable | Directement depuis Internet | Seulement par le reverse proxy |
 | Authentification | Dans l'application | Possible avant l'application |
 | Composants | 2 | 3 |
-| Filtrage des requêtes | Dans l'application | Possible au mandataire |
+| Filtrage des requêtes | Dans l'application | Possible au reverse proxy |
 
-**Retenu : l'option B.** Un composant de plus coûte peu, et le gain est structurel. Le serveur n'est plus joignable directement, et l'on peut authentifier et filtrer avant de l'atteindre. Le mandataire ne corrige pas pour autant une faille de l'application : une requête malveillante mais bien formée peut le traverser.
+**Retenu : l'option B.** Un composant de plus coûte peu, et le gain est structurel. Le serveur n'est plus joignable directement, et l'on peut authentifier et filtrer avant de l'atteindre. Le reverse proxy ne corrige pas pour autant une faille de l'application : une requête malveillante mais bien formée peut le traverser.
 
-**À écrire au registre, et souvent oublié.** Le mandataire voit tout le trafic en clair. On concentre un risque en un point pour le retirer d'un autre. C'est un compromis, pas un pur gain. Il faut aussi prévoir comment corriger ce composant très vite, puisqu'il est exposé, et vérifier que la seconde frontière existe derrière lui.
+**À écrire au registre, et souvent oublié.** Le reverse proxy voit tout le trafic en clair. On concentre un risque en un point pour le retirer d'un autre. C'est un compromis, pas un pur gain. Il faut aussi prévoir comment corriger ce composant très vite, puisqu'il est exposé, et vérifier que la seconde frontière existe derrière lui.
 
 ## 48.4 Cas 3 — Une extension cloud d'un existant
 
@@ -121,11 +121,9 @@ Rien d'autre. Aucune contrainte chiffrée. C'est la situation habituelle, et la 
 
 Avant de lire la suite, prenez dix minutes et dessinez sur une page. Une proposition raisonnable ressemble à ceci :
 
-```mermaid
-flowchart LR
-  I((Internet)) --> F[Pare-feu] --> M[Mandataire inverse] --> P[Portail] --> B[(Base)]
-```
+![Un portail derrière un pare-feu et un reverse proxy, avec sa base](../../../../assets/architecture-des-systemes-d-information-ch48-version-1.svg){ width="800" }
 
+*Version 1 : quatre composants.*
 
 Quatre composants : c'est proportionné à un besoin que l'on ne connaît pas encore.
 
@@ -140,13 +138,13 @@ Commencez par traduire ce que cela signifie.
 | **99,95 %** | **4 h 23** | **22 minutes** |
 | 99,99 % | 53 minutes | 4 minutes |
 
-Vingt-deux minutes par mois ne laissent pas le temps de détecter, de comprendre et d'agir à la main. Il faut une bascule *automatique*. Le pare-feu, le mandataire et le portail sont donc doublés, et la base répliquée.
+Vingt-deux minutes par mois ne laissent pas le temps de détecter, de comprendre et d'agir à la main. Il faut une bascule *automatique*. Le pare-feu, le reverse proxy et le portail sont donc doublés, et la base répliquée.
 
 Le nombre de composants double. La bascule doit être configurée *et testée*. Les sessions doivent être partagées, sinon la redondance ne protège pas les utilisateurs en cours : il faut un magasin de sessions, un composant de plus. Demandez enfin si les maintenances planifiées comptent dans l'engagement ; la réponse change beaucoup de choses.
 
 ### Événement 2 — « Ce sont des données de santé »
 
-La sécurité devient dominante, et des obligations s'ajoutent. Quatre conséquences touchent le schéma. Le trafic interne doit être chiffré lui aussi : le mandataire passe en mode C, avec terminaison puis rechiffrement. La traçabilité des accès aux dossiers devient une exigence. Une frontière supplémentaire sépare le portail et la base. L'hébergement, enfin, est contraint : en France, confier des données de santé à un hébergeur impose qu'il soit certifié pour cette activité[^c48-hds].
+La sécurité devient dominante, et des obligations s'ajoutent. Quatre conséquences touchent le schéma. Le trafic interne doit être chiffré lui aussi : le reverse proxy passe en mode C, avec terminaison puis rechiffrement. La traçabilité des accès aux dossiers devient une exigence. Une frontière supplémentaire sépare le portail et la base. L'hébergement, enfin, est contraint : en France, confier des données de santé à un hébergeur impose qu'il soit certifié pour cette activité[^c48-hds].
 
 On oublie souvent que les *sauvegardes* portent les mêmes données et les mêmes obligations, tout comme les environnements de recette s'ils contiennent des données réelles. Il faut donc revoir tous les endroits où la donnée existe.
 
@@ -164,19 +162,9 @@ Avant de dessiner quoi que ce soit, demandez : *deux sites, pour quoi faire ?* S
 
 Ce dernier cas est répandu. Il produit des architectures dont le second site n'a jamais été testé, et ne fonctionnerait pas. Si le motif est la continuité, le schéma devient :
 
-```mermaid
-flowchart TB
-  N["Résolution de noms<br/>oriente les clients"] --> A
-  N -. en cas de bascule .-> B
-  subgraph A["SITE A"]
-    A1["Pare-feu x2"] --> A2["Mandataire x2"] --> A3["Portail x2"] --> A4[("Base primaire")]
-  end
-  subgraph B["SITE B"]
-    B1["Pare-feu x2"] --> B2["Mandataire x2"] --> B3["Portail x2"] --> B4[("Base secondaire")]
-  end
-  A4 == réplication ==> B4
-```
+![Deux sites identiques, avec une bascule et une réplication entre les bases](../../../../assets/architecture-des-systemes-d-information-ch48-deux-sites.svg){ width="849" }
 
+*Deux sites, et une réplication entre eux.*
 
 Trois questions nouvelles apparaissent. La réplication est-elle synchrone ? Sinon, combien perd-on ? Qui décide de basculer, et en combien de temps ? Les certificats et l'annuaire sont-ils disponibles sur les deux sites ? On paie le double de presque tout, une bascule à tester régulièrement, et une décision que quelqu'un devra prendre en pleine nuit.
 
@@ -229,7 +217,7 @@ Comptez quarante-cinq minutes. Le même besoin, publier un service de suivi pour
 
 Chez *Atelier Martin*, la contrainte dominante est l'exploitation : une seule personne, qui a déjà autre chose à faire. Publier un service depuis ses locaux créerait une exposition qu'elle ne saurait pas surveiller. La réponse défendable est un service en ligne prêt à l'emploi, avec un second facteur pour les comptes d'administration. Le compromis est la dépendance au fournisseur.
 
-Chez *HELIOMED*, la contrainte dominante est la sensibilité des données : ce sont des données de santé. Il faut un mandataire inverse dans la zone démilitarisée existante, un chiffrement interne, une journalisation des accès aux dossiers et un hébergement conforme. L'applicatif unique reste acceptable si l'interruption tolérable le permet, à condition que ce soit écrit.
+Chez *HELIOMED*, la contrainte dominante est la sensibilité des données : ce sont des données de santé. Il faut un reverse proxy dans la DMZ existante, un chiffrement interne, une journalisation des accès aux dossiers et un hébergement conforme. L'applicatif unique reste acceptable si l'interruption tolérable le permet, à condition que ce soit écrit.
 
 Chez *Novaris*, la contrainte dominante est la variation de charge et l'exigence contractuelle de disponibilité. On justifie alors plusieurs exemplaires à chaque niveau, une diffusion de contenu, une bascule automatique et une équipe pour l'exploiter.
 
@@ -245,7 +233,7 @@ Comptez trente minutes. À partir du schéma 1.1, reconstituez le registre qui l
 |---|---|---|---|
 | Un seul applicatif derrière trois serveurs web | Coût de licence (2021) | Disponibilité | La licence change, ou l'interruption tolérable diminue |
 | Un lien entre l'industriel et la gestion (2018) | Remontée de données pour le contrôle de gestion | Séparation | Le besoin disparaît, ou une passerelle à sens unique devient finançable |
-| Un mandataire en frontal | Sécurité, contrôle | Simplicité, contenu visible en un point | Le composant n'est plus maintenu |
+| Un reverse proxy en frontal | Sécurité, contrôle | Simplicité, contenu visible en un point | Le composant n'est plus maintenu |
 | Applications centralisées à Lyon | Exploitation | Autonomie des sites | Un site ne tolère plus l'arrêt |
 | Base unique, seconde frontière non dessinée | Inconnu | Inconnu | Dès maintenant : ce sont des questions, pas des compromis |
 

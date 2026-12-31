@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 846" width="668" height="846" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Mini-lab 4 : dix composants sans légende</title><defs><pattern id="g" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1.2" cy="1.2" r="1" fill="#dfe5eb"/></pattern></defs><rect y="0" width="668" height="846" fill="#fff"/><rect y="0" width="668" height="846" fill="url(#g)"/><path d="M255.6 498.0L123.6 636.0" fill="none" stroke="#3b4652" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="214.472,534.997 220.472,545.997 208.472,545.997" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<polygon points="152.631,599.649 158.631,610.649 146.631,610.649" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<path d="M123.6 636.0L255.6 774.0" fill="none" stroke="#3b4652" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="164.728,672.997 170.728,683.997 158.728,683.997" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<polygon points="226.569,737.649 232.569,748.649 220.569,748.649" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<path d="M255.6 498.0L255.6 636.0" fill="none" stroke="#3b4652" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="255.6,551.5 261.6,562.5 249.6,562.5" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<polygon points="255.6,588 261.6,599 249.6,599" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<path d="M255.6 636.0L255.6 774.0" fill="none" stroke="#3b4652" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="255.6,689.5 261.6,700.5 249.6,700.5" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<polygon points="255.6,726 261.6,737 249.6,737" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<path d="M255.6 498.0L387.6 636.0" fill="none" stroke="#3b4652" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="296.728,534.997 302.728,545.997 290.728,545.997" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<polygon points="358.569,599.649 364.569,610.649 352.569,610.649" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<path d="M387.6 636.0L255.6 774.0" fill="none" stroke="#3b4652" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="346.472,672.997 352.472,683.997 340.472,683.997" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<polygon points="284.631,737.649 290.631,748.649 278.631,748.649" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<path d="M348.0 84.0L348.0 222.0" fill="none" stroke="#3b4652" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="348,137.5 354,148.5 342,148.5" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<polygon points="348,174 354,185 342,185" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<path d="M348.0 222.0L255.6 360.0" fill="none" stroke="#3b4652" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="314.896,265.441 320.896,276.441 308.896,276.441" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<polygon points="278.967,319.101 284.967,330.101 272.967,330.101" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<path d="M348.0 222.0L466.8 360.0" fill="none" stroke="#3b4652" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="386.819,261.093 392.819,272.093 380.819,272.093" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<polygon points="439.398,322.17 445.398,333.17 433.398,333.17" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<path d="M255.6 360.0L255.6 498.0" fill="none" stroke="#3b4652" stroke-width="2.4" stroke-linejoin="round"/>
+<polygon points="255.6,413.5 261.6,424.5 249.6,424.5" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<polygon points="255.6,450 261.6,461 249.6,461" fill="#25b34b" stroke="#fff" stroke-width="1"/>
+<g transform="translate(348 84)"><path d="M-26 18A15 15 0 0 1 -30 -9A18 18 0 0 1 0 -21A17 17 0 0 1 28 -8A14 14 0 0 1 25 18Z" fill="#dceaf7" stroke="#4a7fae" stroke-width="1.8"/><g fill="none" stroke="#2b7fb4" stroke-width="1.6"><circle cx="-1" cy="0" r="13"/><ellipse cx="-1" cy="0" rx="5.4" ry="13"/><path d="M-14 0H12M-12 -6.4H10M-12 6.4H10"/></g></g>
+<text x="348" y="129" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">Internet</text>
+<g transform="translate(348 222)"><rect x="-24" y="-26" width="48" height="52" rx="6" fill="#f7f8fa" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><text x="0" y="10" font-size="30" font-weight="700" fill="#8a96a3" text-anchor="middle">?</text></g>
+<text x="348" y="267" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">A</text>
+<g transform="translate(255.6 360)"><rect x="-24" y="-26" width="48" height="52" rx="6" fill="#f7f8fa" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><text x="0" y="10" font-size="30" font-weight="700" fill="#8a96a3" text-anchor="middle">?</text></g>
+<text x="255.6" y="405" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">B</text>
+<g transform="translate(466.8 360)"><rect x="-24" y="-26" width="48" height="52" rx="6" fill="#f7f8fa" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><text x="0" y="10" font-size="30" font-weight="700" fill="#8a96a3" text-anchor="middle">?</text></g>
+<text x="466.8" y="405" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">C</text>
+<g transform="translate(255.6 498)"><rect x="-24" y="-26" width="48" height="52" rx="6" fill="#f7f8fa" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><text x="0" y="10" font-size="30" font-weight="700" fill="#8a96a3" text-anchor="middle">?</text></g>
+<text x="255.6" y="543" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">D</text>
+<g transform="translate(123.6 636)"><rect x="-24" y="-26" width="48" height="52" rx="6" fill="#f7f8fa" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><text x="0" y="10" font-size="30" font-weight="700" fill="#8a96a3" text-anchor="middle">?</text></g>
+<text x="123.6" y="681" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">E1</text>
+<g transform="translate(255.6 636)"><rect x="-24" y="-26" width="48" height="52" rx="6" fill="#f7f8fa" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><text x="0" y="10" font-size="30" font-weight="700" fill="#8a96a3" text-anchor="middle">?</text></g>
+<text x="255.6" y="681" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">E2</text>
+<g transform="translate(387.6 636)"><rect x="-24" y="-26" width="48" height="52" rx="6" fill="#f7f8fa" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><text x="0" y="10" font-size="30" font-weight="700" fill="#8a96a3" text-anchor="middle">?</text></g>
+<text x="387.6" y="681" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">E3</text>
+<g transform="translate(255.6 774)"><rect x="-24" y="-26" width="48" height="52" rx="6" fill="#f7f8fa" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><text x="0" y="10" font-size="30" font-weight="700" fill="#8a96a3" text-anchor="middle">?</text></g>
+<text x="255.6" y="819" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">F</text>
+<g transform="translate(612 498)"><rect x="-24" y="-26" width="48" height="52" rx="6" fill="#f7f8fa" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><text x="0" y="10" font-size="30" font-weight="700" fill="#8a96a3" text-anchor="middle">?</text></g>
+<text x="612" y="543" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">G</text>
+<g transform="translate(612 636)"><rect x="-24" y="-26" width="48" height="52" rx="6" fill="#f7f8fa" stroke="#8a96a3" stroke-width="2" stroke-dasharray="5 4"/><text x="0" y="10" font-size="30" font-weight="700" fill="#8a96a3" text-anchor="middle">?</text></g>
+<text x="612" y="681" font-size="13.5" font-weight="600" fill="#1d2733" text-anchor="middle" stroke="#fff" stroke-width="3.6" paint-order="stroke" stroke-linejoin="round">H</text></svg>

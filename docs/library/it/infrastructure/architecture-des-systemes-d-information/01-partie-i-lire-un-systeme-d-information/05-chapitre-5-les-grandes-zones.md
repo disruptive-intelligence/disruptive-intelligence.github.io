@@ -29,25 +29,13 @@ Ce dernier point est le plus mal anticipé. Une zone contournée est pire qu'une
 
 On retrouve, dans la plupart des architectures, tout ou partie de six zones. Le schéma ci-dessous, que nous appellerons le schéma 5.1, les empile de la moins fiable à la plus sensible, avec l'industriel à part.
 
-```mermaid
-flowchart TB
-  E["EXTÉRIEUR<br/>Internet, partenaires, mobilité<br/>confiance : aucune"]
-  B["BORDURE<br/>pare-feu, accès distant, publication<br/>filtre ce qui traverse"]
-  D["ZONE DÉMILITARISÉE<br/>ce qui est exposé volontairement<br/>confiance : faible"]
-  I["INTERNE<br/>postes, serveurs métier, données<br/>confiance : moyenne"]
-  A["ADMINISTRATION<br/>ce qui pilote tout le reste<br/>confiance : maximale requise, rarement dessinée"]
-  X["INDUSTRIEL OU SPÉCIFIQUE<br/>contraintes inversées<br/>règles à part"]
-  E --> B --> D --> I
-  A -.pilote.-> B
-  A -.pilote.-> D
-  A -.pilote.-> I
-  I --- X
-```
+![Les six zones de référence, de l'extérieur à l'administration, avec l'industriel à part](../../../../assets/architecture-des-systemes-d-information-ch05-six-zones.svg){ width="842" }
 
+*Schéma 5.1. Les six zones de référence, de la moins fiable à la plus sensible.*
 
-L'**extérieur** regroupe ce que l'on ne maîtrise pas ; on ne lui accorde aucune confiance et l'on ne fait aucune hypothèse à son sujet. La **bordure** contient les pare-feu et les passerelles d'accès distant : elle est exposée par conception, et le [chapitre 10](../02-partie-ii-les-composants-d-infrastructure/04-chapitre-10-le-pare-feu.md) montrera pourquoi ce point est devenu si sensible. La **zone démilitarisée** accueille ce qui doit être joignable de l'extérieur ; on la conçoit en supposant qu'elle sera compromise un jour. La zone **interne** rassemble les postes, les serveurs et les données : c'est le plus grand volume et la plus grande valeur.
+L'**extérieur** regroupe ce que l'on ne maîtrise pas ; on ne lui accorde aucune confiance et l'on ne fait aucune hypothèse à son sujet. La **bordure** contient les pare-feu et les passerelles d'accès distant : elle est exposée par conception, et le [chapitre 10](../02-partie-ii-les-composants-d-infrastructure/04-chapitre-10-le-pare-feu.md) montrera pourquoi ce point est devenu si sensible. La **DMZ** (*demilitarized zone*, zone démilitarisée) accueille ce qui doit être joignable de l'extérieur ; on la conçoit en supposant qu'elle sera compromise un jour. La zone **interne** rassemble les postes, les serveurs et les données : c'est le plus grand volume et la plus grande valeur.
 
-La zone d'**administration** réunit les postes d'administration, les consoles et les outils d'automatisation. Sa compromission donne tout le reste. C'est la plus importante et la moins dessinée, et le [chapitre 27](../04-partie-iv-les-reseaux-et-les-zones/04-chapitre-27-le-reseau-d-administration.md) lui est consacré. La zone **industrielle**, enfin, obéit à des priorités inversées : on y protège d'abord la continuité physique, comme l'expliquera le [chapitre 28](../04-partie-iv-les-reseaux-et-les-zones/05-chapitre-28-le-reseau-industriel.md).
+La zone d'**administration** réunit les postes d'administration, les consoles et les outils d'automatisation. Sa compromission donne tout le reste. C'est la plus importante et la moins dessinée, et le [chapitre 27](../04-partie-iv-les-reseaux-et-les-zones/05-chapitre-27-le-reseau-d-administration.md) lui est consacré. La zone **industrielle**, enfin, obéit à des priorités inversées : on y protège d'abord la continuité physique, comme l'expliquera le [chapitre 28](../04-partie-iv-les-reseaux-et-les-zones/06-chapitre-28-le-reseau-industriel.md).
 
 ## 5.3 Ce qui définit une frontière
 
@@ -58,16 +46,16 @@ Une zone ne se définit pas par un trait sur un schéma, mais par ce qu'il faut 
 | **Physique** | Des réseaux distincts, sans lien | Maximale, et rare | Un support amovible, un portable branché tour à tour sur les deux |
 | **Filtrage** | Un pare-feu entre deux segments | Forte, si les règles sont fines | Une règle trop large, un chemin oublié |
 | **Segmentation logique** | Des segments distincts, routés | Moyenne, dépend du routage | Une route ajoutée sans filtrage |
-| **Applicative** | Un mandataire inverse, une passerelle | Forte sur un protocole, nulle sur les autres | Tout ce qui n'emprunte pas ce protocole |
+| **Applicative** | Un reverse proxy, une passerelle | Forte sur un protocole, nulle sur les autres | Tout ce qui n'emprunte pas ce protocole |
 | **Déclarative** | « C'est la DMZ », sans mécanisme | Nulle | Il n'y a rien à contourner |
 
 La dernière ligne est un piège de lecture très répandu. Sur beaucoup de schémas, une zone est dessinée sans qu'aucun mécanisme ne la matérialise. Devant toute frontière, demandez : *qu'est-ce qui empêche de passer ?*
 
-Reprenez le schéma 1.1. La zone démilitarisée est protégée par des pare-feu en haut, mais rien n'est dessiné entre elle et le réseau interne. Soit la frontière existe et n'est pas représentée, soit elle n'existe pas. Le schéma ne permet pas de trancher, et c'est l'une des questions les plus importantes qu'on puisse lui poser.
+Reprenez le schéma 1.1. La DMZ est protégée par des pare-feu en haut, mais rien n'est dessiné entre elle et le réseau interne. Soit la frontière existe et n'est pas représentée, soit elle n'existe pas. Le schéma ne permet pas de trancher, et c'est l'une des questions les plus importantes qu'on puisse lui poser.
 
 ## 5.4 Les composants à cheval
 
-Le cas le plus intéressant, en lecture, est celui du composant qui appartient à deux zones. Un *mandataire inverse* reçoit de l'extérieur et appelle l'intérieur : c'est sa fonction. Un *serveur de sauvegarde* atteint toutes les zones. Un *poste d'administration* en pilote plusieurs. Un *serveur à deux interfaces réseau* est souvent un contournement historique, à interroger systématiquement. Un *portable d'intervenant*, enfin, se branche successivement sur deux réseaux et forme un pont différé dans le temps, que l'on retrouvera au §28.5.
+Le cas le plus intéressant, en lecture, est celui du composant qui appartient à deux zones. Un *reverse proxy* reçoit de l'extérieur et appelle l'intérieur : c'est sa fonction. Un *serveur de sauvegarde* atteint toutes les zones. Un *poste d'administration* en pilote plusieurs. Un *serveur à deux interfaces réseau* est souvent un contournement historique, à interroger systématiquement. Un *portable d'intervenant*, enfin, se branche successivement sur deux réseaux et forme un pont différé dans le temps, que l'on retrouvera au §28.5.
 
 La règle de lecture est simple : un composant à cheval sur deux zones est soit une frontière assumée, soit une brèche. On les distingue en demandant si c'était voulu.
 
@@ -85,7 +73,7 @@ Ce qu'il faut en retenir : une zone de calcul obéit à d'autres priorités, com
 
 Faut-il six zones ? La question revient à chaque projet.
 
-Deux zones, l'intérieur et l'extérieur, suffisent quand aucun service n'est publié et qu'aucun équipement n'est à part ; cela ne coûte presque rien. Une troisième, la zone démilitarisée, se justifie dès qu'un service est publié, et demande deux jeux de règles. Une quatrième, l'administration, se justifie quand des administrateurs sont distincts des utilisateurs ; elle suppose des postes dédiés. Une cinquième, industrielle ou spécifique, répond à un environnement aux contraintes inversées, auquel il faut donner une autonomie. Au-delà, des entités, des sensibilités ou des obligations distinctes peuvent en demander davantage, mais la complexité croît vite.
+Deux zones, l'intérieur et l'extérieur, suffisent quand aucun service n'est publié et qu'aucun équipement n'est à part ; cela ne coûte presque rien. Une troisième, la DMZ, se justifie dès qu'un service est publié, et demande deux jeux de règles. Une quatrième, l'administration, se justifie quand des administrateurs sont distincts des utilisateurs ; elle suppose des postes dédiés. Une cinquième, industrielle ou spécifique, répond à un environnement aux contraintes inversées, auquel il faut donner une autonomie. Au-delà, des entités, des sensibilités ou des obligations distinctes peuvent en demander davantage, mais la complexité croît vite.
 
 Le principe de la contrainte s'applique pleinement. Le nombre de zones ne se déduit pas de la taille. Il se déduit du nombre de niveaux de confiance *réellement* différents. Une organisation de deux mille personnes avec un seul métier et aucun service publié peut légitimement s'en tenir à trois zones.
 
@@ -99,7 +87,7 @@ La vérification prend dix minutes et ne demande aucun outil particulier, seulem
 
 Amélie compte trois zones sur le schéma 1.1 : démilitarisée, interne, industrielle. Elle vérifie auprès de Malik. Il y en a six.
 
-L'extérieur est implicite, et la bordure correspond bien aux deux pare-feu. La zone démilitarisée est correcte. En revanche, la zone interne regroupe en réalité trois segments : les serveurs, les postes de Lyon et les postes de Nantes. La zone industrielle est exacte, mais le lien de 2018 la traverse. Quant à la zone d'administration, elle n'est pas dessinée du tout. Elle existe pourtant : un segment dédié, deux postes, un accès possible depuis Lyon uniquement.
+L'extérieur est implicite, et la bordure correspond bien aux deux pare-feu. La DMZ est correcte. En revanche, la zone interne regroupe en réalité trois segments : les serveurs, les postes de Lyon et les postes de Nantes. La zone industrielle est exacte, mais le lien de 2018 la traverse. Quant à la zone d'administration, elle n'est pas dessinée du tout. Elle existe pourtant : un segment dédié, deux postes, un accès possible depuis Lyon uniquement.
 
 Le schéma cache donc plusieurs frontières là où il en dessine une, et il omet la zone la plus sensible. Amélie demande pourquoi. « Parce que ce schéma, on le montre aux clients », répond Malik.
 
@@ -116,7 +104,7 @@ Elle en tire un principe de lecture à part entière : *un schéma est fait pour
 
 ## Synthèse mentale du chapitre 5
 
-On sépare ce qui n'a pas le même niveau de confiance ni les mêmes conséquences en cas de compromission. Six zones reviennent souvent : extérieur, bordure, zone démilitarisée, interne, administration, industriel. La zone d'administration est la plus importante et la moins dessinée.
+On sépare ce qui n'a pas le même niveau de confiance ni les mêmes conséquences en cas de compromission. Six zones reviennent souvent : extérieur, bordure, DMZ, interne, administration, industriel. La zone d'administration est la plus importante et la moins dessinée.
 
 Une frontière se définit par ce qui empêche réellement de passer, pas par un trait. Un composant à cheval sur deux zones est une frontière assumée ou une brèche. Le nombre de zones découle du nombre de niveaux de confiance, pas de la taille, et une zone contournée est pire qu'une zone absente. Enfin, un schéma est toujours fait pour quelqu'un.
 

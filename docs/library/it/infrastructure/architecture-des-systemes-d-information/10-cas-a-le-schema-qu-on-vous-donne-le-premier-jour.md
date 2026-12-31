@@ -13,23 +13,9 @@ Comptez deux heures. Vous devez produire une lecture en sept passes, la liste de
 
 Vous arrivez comme référent sécurité dans une organisation de services de 700 personnes, répartie sur trois sites. On vous remet un schéma daté de *mars 2021* et un accès en lecture à l'outil d'inventaire.
 
-```mermaid
-flowchart TB
-  I((Internet)) --> FE["FW-EXT"]
-  FE --> W["WEB-PUB"]
-  FE --> M["MAIL-RELAY"]
-  FE --> V["VPN-GW"]
-  W --> FI["FW-INT"]
-  M --> FI
-  V --> FI
-  FI --> A["APP-01"]
-  FI --> D[("DB-01")]
-  FI --> F["FILE-01"]
-  FI --> C["DC-01"]
-  FI --> S["SAUV-01"]
-  FI --> P["Segment des postes"]
-```
+![Le schéma de mars 2021 remis au référent sécurité](../../../assets/architecture-des-systemes-d-information-cas-a-schema-de-2021.svg){ width="800" }
 
+*Le document remis, daté de mars 2021.*
 
 Voici ce que l'on vous dit par ailleurs :
 

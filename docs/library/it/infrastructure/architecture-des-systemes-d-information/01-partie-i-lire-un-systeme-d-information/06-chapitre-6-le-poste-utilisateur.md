@@ -21,16 +21,9 @@ Sur un schéma sans poste, vous ne voyez donc ni le point de départ de la plupa
 
 ## 6.2 Ce qu'un poste contient et ce qu'il ouvre
 
-```mermaid
-flowchart TB
-  P["POSTE"]
-  P --> I((Internet))
-  P --> SL[Services en ligne]
-  P --> SI["Serveurs internes<br/>fichiers, applications,<br/>messagerie, bases"]
-  P -.dépendance.-> AN[Annuaire]
-  P --- SA[Stockage amovible]
-```
+![Un poste de travail et tout ce à quoi il donne accès](../../../../assets/architecture-des-systemes-d-information-ch06-ce-que-le-poste-ouvre.svg){ width="676" }
 
+*Ce que contient un poste, et ce qu'il permet d'atteindre.*
 
 Un poste contient des identifiants en mémoire : le compromettre donne accès à ce que son utilisateur peut atteindre. Il contient des documents locaux, donc souvent des copies de données sensibles. Il garde des accès enregistrés, comme des mots de passe de navigateur, des clés et des jetons, dont le [chapitre 33](../05-partie-v-les-flux/05-chapitre-33-suivre-un-secret.md) parlera. Il héberge des logiciels que l'on ne maîtrise pas toujours, à commencer par les extensions de navigateur et, de plus en plus, des assistants d'intelligence artificielle capables d'agir au nom de l'utilisateur.
 
@@ -44,19 +37,9 @@ Le poste **fixe interne**, raccordé au réseau de l'organisation, est le cas de
 
 Le poste nomade bouscule le raisonnement en zones du [chapitre 5](05-chapitre-5-les-grandes-zones.md). Il n'est plus dans la zone interne, et pourtant il y accède. Deux configurations existent.
 
-```mermaid
-flowchart TB
-  subgraph A["A. Tunnel complet"]
-    PA[Poste] == tunnel ==> RA[Réseau interne]
-    RA --> SA[Serveurs internes]
-    RA --> IA((Internet))
-  end
-  subgraph B["B. Tunnel partiel"]
-    PB[Poste] == tunnel ==> RB[Réseau interne] --> SB[Serveurs internes]
-    PB --> IB((Internet))
-  end
-```
+![Un poste nomade avec un tunnel VPN complet, puis avec un tunnel partiel](../../../../assets/architecture-des-systemes-d-information-ch06-tunnel-complet-ou-partiel.svg){ width="822" }
 
+*Tunnel complet : tout remonte au siège. Tunnel partiel : seul le trafic interne y passe.*
 
 Avec un tunnel **complet**, tout le trafic remonte vers le réseau interne et les contrôles de l'organisation s'appliquent, au prix d'un lien central qui porte tout le trafic Internet des nomades. Avec un tunnel **partiel**, seul le trafic interne passe par le tunnel. Le lien est soulagé, mais le trafic Internet du poste échappe au filtrage et aux journaux centraux, sauf si un autre dispositif prend le relais sur le poste ou dans le cloud.
 
@@ -91,7 +74,7 @@ Un indice aide à s'orienter. Une lenteur qui *varie* évoque une question de ch
 
 L'objectif est de reconstituer le point de départ réel d'un incident. Comptez vingt minutes.
 
-Une organisation de 400 personnes a subi une attaque : un rançongiciel a chiffré un serveur de fichiers. Le schéma d'architecture montre Internet, puis le pare-feu, la zone démilitarisée, les serveurs internes et le serveur de fichiers.
+Une organisation de 400 personnes a subi une attaque : un rançongiciel a chiffré un serveur de fichiers. Le schéma d'architecture montre Internet, puis le pare-feu, la DMZ, les serveurs internes et le serveur de fichiers.
 
 1. À en croire ce schéma, par où l'attaquant est-il entré ?
 2. Qu'est-ce que le schéma ne permet pas d'envisager ?
@@ -99,7 +82,7 @@ Une organisation de 400 personnes a subi une attaque : un rançongiciel a chiffr
 
 **Corrigé**
 
-Le schéma suggère une entrée par Internet, à travers la zone démilitarisée. C'est la seule voie qu'il représente.
+Le schéma suggère une entrée par Internet, à travers la DMZ. C'est la seule voie qu'il représente.
 
 Il ne permet pas d'envisager le poste utilisateur, qui n'y figure pas, ni le poste nomade, ni le prestataire, ni un support amovible, ni un message piégé. Il ne montre pas davantage la passerelle d'accès distant.
 

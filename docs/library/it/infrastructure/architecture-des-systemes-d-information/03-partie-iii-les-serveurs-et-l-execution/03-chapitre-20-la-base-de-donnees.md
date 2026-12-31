@@ -17,12 +17,9 @@ Pourquoi un composant séparé ? Si deux personnes modifient la même donnée au
 
 ## 20.2 Pourquoi elle est au fond, et pourquoi c'est un choix
 
-```mermaid
-flowchart TB
-  W["Web x3<br/>exposé et remplaçable<br/>perte d'un exemplaire : aucune conséquence"] --> A["Applicatif<br/>perte : service arrêté, données intactes"]
-  A --> B[("Base x1<br/>protégée et irremplaçable<br/>perte : données perdues")]
-```
+![La base de données placée derrière plusieurs couches successives](../../../../assets/architecture-des-systemes-d-information-ch20-la-base-au-fond.svg){ width="690" }
 
+*Plus on descend, moins il y a de composants et plus il y a de valeur.*
 
 Plus on descend, moins il y a de composants et plus il y a de valeur. L'exposition diminue et les conséquences augmentent. Quatre raisons expliquent cette position. Ce qui est irremplaçable doit se trouver le plus loin possible de l'extérieur. Chaque couche traversée peut constituer un contrôle de plus. Redonder une base est difficile et coûteux, d'où un petit nombre d'exemplaires. Enfin, une base vit dix ou vingt ans, alors qu'une couche web se remplace tous les quelques ans.
 
@@ -30,20 +27,9 @@ Ce schéma décrit le modèle à trois niveaux, pas une propriété générale d
 
 ## 20.3 Trois façons de tenir une base
 
-```mermaid
-flowchart TB
-  subgraph A["A. Exemplaire unique"]
-    A1[(Base)]
-  end
-  subgraph B["B. Réplication avec bascule"]
-    B1[(Primaire)] == copie continue ==> B2[(Secondaire)]
-  end
-  subgraph C["C. Répartition sur plusieurs nœuds"]
-    C1[(Nœud 1)] --- C2[(Nœud 2)] --- C3[(Nœud 3)]
-    C1 --- C3
-  end
-```
+![Une base unique, une base avec un secours, un cluster de bases](../../../../assets/architecture-des-systemes-d-information-ch20-trois-facons-de-tenir-une-base.svg){ width="664" }
 
+*Exemplaire unique, primaire et secondaire, cluster.*
 
 L'**exemplaire unique** est simple. Une panne provoque un arrêt, suivi d'une restauration depuis la sauvegarde. Il convient quand l'interruption tolérable dépasse le délai de restauration *mesuré*, et non estimé.
 

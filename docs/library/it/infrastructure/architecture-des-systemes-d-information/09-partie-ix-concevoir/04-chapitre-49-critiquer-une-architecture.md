@@ -26,7 +26,7 @@ L'ordre compte, à commencer par le premier point. Une critique qui commence par
 
 | Critique inutile | Critique utile |
 |---|---|
-| « Il n'y a pas de zone démilitarisée » | « Aucun service n'est publié aujourd'hui. Si l'un devait l'être, la publication directe deviendrait un problème : c'est ce qu'il faut surveiller » |
+| « Il n'y a pas de DMZ » | « Aucun service n'est publié aujourd'hui. Si l'un devait l'être, la publication directe deviendrait un problème : c'est ce qu'il faut surveiller » |
 | « L'applicatif n'est pas redondé » | « L'applicatif est unique. Est-ce un arbitrage documenté ? Quelle interruption a été jugée tolérable ? » |
 | « Cette passerelle ne devrait pas exister » | « Cette passerelle date de 2018 et porte un export vers le contrôle de gestion. Le besoin existe-t-il encore, et peut-il passer autrement ? » |
 | « C'est du legacy » | « Ce composant a quinze ans. Qu'est-ce qui en dépend, et l'éditeur le maintient-il encore ? » |
@@ -56,7 +56,7 @@ La troisième ligne change la réception. « Je n'ai pas su pourquoi l'applicati
 
 ## 49.5 🔬 Mini-lab 13 — Critiquer trois architectures
 
-L'objectif est d'appliquer la grille, puis de rédiger une critique en cinq lignes. Comptez quarante-cinq minutes. Critiquez celle d'Atelier Martin, celle du mini-lab 7 et celle du [§37.4](../06-partie-vi-lire-une-architecture/02-chapitre-37-dix-architectures.md#374-architecture-4-un-systeme-herite-mal-documente), avec `HERMES`.
+L'objectif est d'appliquer la grille, puis de rédiger une critique en cinq lignes. Comptez quarante-cinq minutes. Critiquez celle d'Atelier Martin, celle du mini-lab 7 et celle du [§37.4](../06-partie-vi-lire-une-architecture/02-chapitre-37-seize-architectures.md#374-architecture-4-un-systeme-herite-mal-documente), avec `HERMES`.
 
 **Corrigé — Atelier Martin**
 
@@ -72,7 +72,7 @@ Voici la critique telle qu'on la formulerait :
 >
 > *Le risque : un poste compromis atteint directement les machines. La production s'arrête et, selon les machines, la sûreté est en cause.*
 >
-> *Ce que je propose : filtrer entre l'atelier et la bureautique, avec une règle sur le boîtier existant et, si nécessaire, un commutateur. C'est peu coûteux, et c'est la seule action que je recommande cette année.*
+> *Ce que je propose : filtrer entre l'atelier et la bureautique, avec une règle sur le boîtier existant et, si nécessaire, un switch. C'est peu coûteux, et c'est la seule action que je recommande cette année.*
 
 Cette critique ne dit pas que l'annuaire n'est pas redondé. C'est pourtant vrai, mais ce n'est pas la priorité. La grille relève six éléments, et la critique n'en propose qu'un ; les autres ont servi à établir que celui-ci est bien le plus urgent.
 

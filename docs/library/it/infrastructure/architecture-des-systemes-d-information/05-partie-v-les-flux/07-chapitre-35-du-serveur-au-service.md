@@ -15,7 +15,7 @@ Ce chapitre transforme une lecture technique en décision métier.
 
 Un service est ce qui produit une valeur pour l'organisation. Il ne correspond à aucun composant : il en mobilise plusieurs, et n'apparaît donc pas en tant que tel sur un schéma technique.
 
-Chez HELIOMED, le service « Télésuivi HelioLink » mobilise neuf éléments : le lien Internet, le mandataire inverse, le répartiteur, les serveurs web, l'applicatif, la base, l'annuaire, la résolution de noms et les certificats. Les trois derniers ne figurent sur aucun schéma.
+Chez HELIOMED, le service « Télésuivi HelioLink » mobilise neuf éléments : le lien Internet, le reverse proxy, le load balancer, les serveurs web, l'applicatif, la base, l'annuaire, la résolution de noms et les certificats. Les trois derniers ne figurent sur aucun schéma.
 
 ## 35.2 Ce qui tombe si ceci tombe
 
@@ -27,8 +27,8 @@ flowchart TB
   S --> T[Traitement]
   S --> D[Données]
   A --> A1[Lien Internet]
-  A --> A2[Mandataire inverse]
-  A --> A3[Répartiteur]
+  A --> A2[Reverse proxy]
+  A --> A3[Load balancer]
   T --> T1["Web x3"]
   T --> T2["Applicatif x1"]
   D --> D1[("Base x1")]
@@ -40,7 +40,7 @@ flowchart TB
 ```
 
 
-La lecture donne au moins cinq points de rupture. Si la **base** tombe, le service s'arrête et des données peuvent être perdues. Si l'**applicatif** tombe, le service s'arrête. Ces deux-là sont visibles. Si la **résolution de noms** tombe, le service devient injoignable. Si l'**annuaire** tombe, plus personne ne s'authentifie. Si un **certificat** expire, les navigateurs refusent le service, *à une date connue d'avance*. Ces trois-là ne figurent pas sur le schéma d'architecture. Restent le lien, le mandataire et le répartiteur, dont il faut vérifier la redondance.
+La lecture donne au moins cinq points de rupture. Si la **base** tombe, le service s'arrête et des données peuvent être perdues. Si l'**applicatif** tombe, le service s'arrête. Ces deux-là sont visibles. Si la **résolution de noms** tombe, le service devient injoignable. Si l'**annuaire** tombe, plus personne ne s'authentifie. Si un **certificat** expire, les navigateurs refusent le service, *à une date connue d'avance*. Ces trois-là ne figurent pas sur le schéma d'architecture. Restent le lien, le reverse proxy et le load balancer, dont il faut vérifier la redondance.
 
 ## 35.3 La superposition des flux
 
@@ -48,7 +48,7 @@ C'est la section la plus importante du chapitre. Le lecteur croit voir une ligne
 
 | | Flux | Famille | Dessiné ? | S'il s'interrompt |
 |---|---|---|---|---|
-| 1 | Résolution de noms | Dépendance | Non | Le service devient injoignable |
+| 1 | DNS (résolution de noms) | Dépendance | Non | Le service devient injoignable |
 | 2 | Requête de l'utilisateur | Métier | Oui | Le service ne remplit plus son objet |
 | 3 | Frontal vers application | Métier | Oui | Idem |
 | 4 | Application vers base | Métier | Oui | Idem |
@@ -61,22 +61,9 @@ C'est la section la plus importante du chapitre. Le lecteur croit voir une ligne
 
 Trois flux sur dix sont dessinés. Les sept autres se partagent entre trois dépendances, dont la rupture arrête le service, et quatre flux d'exploitation, dont la rupture rend aveugle ou impuissant sans arrêter le service.
 
-```mermaid
-flowchart TB
-  P[Poste] == 2 ==> F[Frontal]
-  F == 3 ==> A[Application]
-  A == 4 ==> B[(Base)]
-  P -. 1 .-> R[Résolution de noms]
-  F -. 5 .-> N[Annuaire]
-  A -. 6 .-> K[Secrets]
-  F -. 7 .-> J[Collecte des journaux]
-  A -. 7 .-> J
-  M[Administration] -. 8 .-> F
-  M -. 8 .-> A
-  G[Sauvegarde] -. 9 .-> B
-  V[Supervision] -. 10 .-> A
-```
+![Les dix flux d'un service superposés sur un même schéma](../../../../assets/architecture-des-systemes-d-information-ch35-superposition-des-flux.svg){ width="818" }
 
+*Les trois familles de flux superposées.*
 
 ## 35.4 La méthode, en cinq étapes
 
@@ -119,42 +106,42 @@ L'objectif est de distinguer les trois familles sur une architecture unique. Com
 1. une requête d'un client externe ;
 2. une authentification d'un salarié interne ;
 3. une sauvegarde nocturne ;
-4. l'envoi d'un journal du mandataire vers la collecte ;
+4. l'envoi d'un journal du reverse proxy vers la collecte ;
 5. le renouvellement d'un certificat ;
 6. un export de données vers un tableur.
 
 **Corrigé**
 
-*La requête du client* est un flux métier. Elle va d'Internet au pare-feu, au mandataire, au répartiteur, au web, à l'applicatif, puis à la base. Le schéma la montre en partie, sans la résolution ni l'authentification. *L'authentification interne* est une dépendance, du poste vers l'annuaire ; aucun trait ne la représente. *La sauvegarde* est un flux d'exploitation. Le serveur est dessiné, son chemin ne l'est pas.
+*La requête du client* est un flux métier. Elle va d'Internet au pare-feu, au reverse proxy, au load balancer, au web, à l'applicatif, puis à la base. Le schéma la montre en partie, sans la résolution ni l'authentification. *L'authentification interne* est une dépendance, du poste vers l'annuaire ; aucun trait ne la représente. *La sauvegarde* est un flux d'exploitation. Le serveur est dessiné, son chemin ne l'est pas.
 
 *L'envoi du journal* est aussi de l'exploitation, et la collecte ne figure pas sur le schéma. *Le renouvellement du certificat* prépare une dépendance ; rien ne le montre. *L'export vers un tableur* est un flux métier sortant : de la base à l'applicatif, au poste, puis à un fichier local. Le poste n'est pas dessiné.
 
 Un seul flux sur six est donc représenté, et seulement en partie.
 
-Trois erreurs sont attendues. La première est de classer la sauvegarde parmi les dépendances. Son absence n'arrête pas le service : elle empêche de le restaurer. La deuxième est de négliger l'export, qui n'a rien de spectaculaire sur le plan technique, alors que c'est par lui que les données sortent du périmètre contrôlé. La troisième est de tracer l'authentification interne vers le mandataire, alors que le chemin interne ne passe pas par là.
+Trois erreurs sont attendues. La première est de classer la sauvegarde parmi les dépendances. Son absence n'arrête pas le service : elle empêche de le restaurer. La deuxième est de négliger l'export, qui n'a rien de spectaculaire sur le plan technique, alors que c'est par lui que les données sortent du périmètre contrôlé. La troisième est de tracer l'authentification interne vers le reverse proxy, alors que le chemin interne ne passe pas par là.
 
 ## 🔬 Mini-lab 9 — Les points de rupture d'un service
 
 L'objectif est de construire un arbre de dépendance et d'identifier les ruptures invisibles. Comptez trente-cinq minutes.
 
-Le service s'appelle « Commande en ligne », dans une organisation de distribution. Voici ce que l'on vous a dit : deux serveurs web, un applicatif, une base répliquée, un mandataire inverse, un lien Internet redondé, un service de paiement externe. Construisez l'arbre, trouvez les points de rupture et dites lesquels sont visibles.
+Le service s'appelle « Commande en ligne », dans une organisation de distribution. Voici ce que l'on vous a dit : deux serveurs web, un applicatif, une base répliquée, un reverse proxy, un lien Internet redondé, un service de paiement externe. Construisez l'arbre, trouvez les points de rupture et dites lesquels sont visibles.
 
 **Corrigé**
 
 | Composant | Point de rupture ? | Visible ? | Commentaire |
 |---|---|---|---|
 | Lien Internet | À vérifier | Oui | Annoncé redondé : mêmes opérateurs ? même arrivée ? |
-| Mandataire inverse | À vérifier | Oui | Un seul est mentionné |
+| Reverse proxy | À vérifier | Oui | Un seul est mentionné |
 | Deux serveurs web | Non | Oui | Sauf si les sessions sont locales |
 | Applicatif | **Oui** | Oui | Il est unique |
 | Base répliquée | À vérifier | Oui | La bascule a-t-elle été testée ? |
-| Résolution de noms | **Oui**, sauf preuve contraire | Non | Personne ne l'a citée |
+| DNS (résolution de noms) | **Oui**, sauf preuve contraire | Non | Personne ne l'a citée |
 | Annuaire ou fournisseur d'identité | **Oui**, sauf preuve contraire | Non | Idem |
 | Certificats | **Oui**, à une date connue | Non | Idem |
 | Paiement externe | **Oui** | Oui | Hors de votre maîtrise |
 | Magasin de sessions | À vérifier | Non | Existe-t-il ? |
 
-Deux questions font la différence. *Le mandataire inverse est-il redondé ?* On n'en a cité qu'un, et un seul mandataire annule la redondance de tout ce qui est derrière. *Où sont les sessions ?* Si elles sont locales, la redondance des serveurs web ne protège pas le client en pleine commande. L'énoncé ne disait rien des sessions, et c'est volontaire : le lecteur doit penser à le demander.
+Deux questions font la différence. *Le reverse proxy est-il redondé ?* On n'en a cité qu'un, et un seul reverse proxy annule la redondance de tout ce qui est derrière. *Où sont les sessions ?* Si elles sont locales, la redondance des serveurs web ne protège pas le client en pleine commande. L'énoncé ne disait rien des sessions, et c'est volontaire : le lecteur doit penser à le demander.
 
 ## Ce que vous savez à la fin de la Partie V
 

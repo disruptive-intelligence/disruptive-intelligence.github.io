@@ -2,12 +2,12 @@
 title: Architecture des systèmes d'information
 source: IT/06 Infrastructure & architecture/Infrastructure & SI/Architecture des systèmes d'information.md
 format: cours
-revue: '2026-12-30'
+revue: '2026-12-31'
 ---
 
 *Comprendre, lire et concevoir un système d'information*
 
-**Cours complet — 50 chapitres • 9 parties • 3 cas de synthèse • 14 mini-labs • annexes** — *à jour au 30 décembre 2026*
+**Cours complet — 51 chapitres • 9 parties • 16 architectures • 3 cas de synthèse • 15 mini-labs • annexes** — *à jour au 31 décembre 2026*
 
 *Composants • Réseaux et zones • Flux • Lecture de schémas • Cloud • Sécurité • Conception*
 
@@ -27,7 +27,7 @@ Il convient aussi à l'administrateur qui connaît très bien sa partie du syst�
 
 ### Les huit principes de lecture
 
-Huit principes reviennent dans les cinquante chapitres. Ils sont présentés ici une fois pour toutes, puis appelés par leur nom.
+Huit principes reviennent dans tout le cours. Ils sont présentés ici une fois pour toutes, puis appelés par leur nom.
 
 **Le principe des trois flux.** Dans un système d'information circulent trois choses différentes, et il ne faut jamais les confondre. Le *flux métier* est ce que le service transporte ou traite : une page, un fichier, un enregistrement. S'il s'interrompt, le service ne remplit plus son objet. Le *flux de dépendance* est ce sans quoi le service ne peut pas s'établir : la traduction d'un nom en adresse, l'authentification, la validation d'un certificat, la synchronisation des horloges. S'il s'interrompt, le service s'arrête sans que l'on comprenne pourquoi. Le *flux d'exploitation*, enfin, permet de tenir, d'observer et de restaurer le service : journaux, métriques, supervision, sauvegarde, administration. S'il s'interrompt, le service continue, mais l'on devient aveugle.
 
@@ -37,7 +37,7 @@ La distinction entre les deux derniers est la plus utile. Tout ce qui n'est pas 
 
 **Le principe de coupe.** On descend dans le fonctionnement interne d'un mécanisme jusqu'au niveau nécessaire pour comprendre une décision d'architecture, et pas plus bas. Prenons la résolution de noms. Il faut savoir qu'un client demande un nom, reçoit une adresse et se connecte ; qu'il existe des serveurs qui cherchent la réponse et d'autres qui la détiennent ; qu'un cache peut masquer une panne ; que la vue depuis l'intérieur et la vue depuis l'extérieur peuvent différer. En revanche, le format des messages, les algorithmes de choix du serveur ou la configuration d'un logiciel précis n'aident pas à lire un schéma. La même coupe s'applique à l'annuaire, aux certificats, au routage, au stockage et à l'orchestration.
 
-**Le principe du coût.** Ajouter n'est jamais gratuit. Avant d'ajouter un composant, il faut savoir énoncer la contrainte qu'il résout et le coût qu'il introduit. Un répartiteur de charge permet de survivre à la panne d'un serveur, mais c'est un équipement de plus à exploiter, à corriger, à surveiller, et un nouveau point de rupture s'il est seul. Une infrastructure de clés interne donne la maîtrise des certificats, mais impose une hiérarchie à maintenir et des expirations à suivre. Une segmentation supplémentaire limite la propagation d'une attaque, mais ajoute des flux à ouvrir et rend le dépannage plus difficile. Un second site protège d'un sinistre, à condition de tester régulièrement le basculement. Quant à l'orchestration de conteneurs, elle apporte densité et reproductibilité, au prix d'un système distribué complet à exploiter. Ce principe combat un réflexe courant : construire une architecture en collectionnant des briques.
+**Le principe du coût.** Ajouter n'est jamais gratuit. Avant d'ajouter un composant, il faut savoir énoncer la contrainte qu'il résout et le coût qu'il introduit. Un load balancer (répartiteur de charge) permet de survivre à la panne d'un serveur, mais c'est un équipement de plus à exploiter, à corriger, à surveiller, et un nouveau point de rupture s'il est seul. Une PKI (infrastructure de clés) interne donne la maîtrise des certificats, mais impose une hiérarchie à maintenir et des expirations à suivre. Une segmentation supplémentaire limite la propagation d'une attaque, mais ajoute des flux à ouvrir et rend le dépannage plus difficile. Un second site protège d'un sinistre, à condition de tester régulièrement le basculement. Quant à l'orchestration de conteneurs, elle apporte densité et reproductibilité, au prix d'un système distribué complet à exploiter. Ce principe combat un réflexe courant : construire une architecture en collectionnant des briques.
 
 **Le principe du visuel.** Un schéma porte de l'information, il ne décore pas le texte. Quand une figure apparaît dans ce cours, prenez le temps de la lire avant l'explication qui suit.
 
@@ -54,7 +54,7 @@ Mémoriser vingt-cinq sigles au même niveau ne sert à rien. Le cours distingue
 | Niveau | Ce qui est attendu | Exemples |
 |---|---|---|
 | **À maîtriser** | Savoir raisonner avec : expliquer le rôle, les dépendances, l'effet d'une panne et les compromis | Résolution de noms, routage, pare-feu, segmentation, identité, certificats, virtualisation, stockage |
-| **À reconnaître** | Savoir ce que cela signifie sur un schéma ou en réunion, et quelle question poser | BGP, MPLS, SD-WAN, VXLAN, HSM, NAC, hyperconvergence, maillage de services |
+| **À reconnaître** | Savoir ce que cela signifie sur un schéma ou en réunion, et quelle question poser | BGP, MPLS, SD-WAN, VXLAN, HSM, NAC, hyperconvergence, service mesh |
 | **À approfondir** | Savoir que cela existe et où chercher | Configuration des protocoles de routage, administration d'un réseau de stockage, conception d'un système distribué |
 
 Le premier niveau est le corps du cours. Le deuxième est traité dans des sections intitulées « À reconnaître », placées là où la notion devient naturelle. Elles expliquent toujours ce que c'est, le problème résolu, l'endroit où on le rencontre, ce que cela change dans les flux et les dépendances, le coût ou le risque ajouté, et la question à poser. Vous n'avez pas besoin de savoir configurer ces technologies ; vous devez comprendre ce que leur présence implique.
@@ -89,16 +89,16 @@ Deux organisations servent de comparaison. **Atelier Martin** est une menuiserie
     - [Chapitre 7 — Ce que fait un architecte, ce que fait un lecteur](01-partie-i-lire-un-systeme-d-information/07-chapitre-7-ce-que-fait-un-architecte-ce-que-fait-u.md)
 - [PARTIE II — Les composants d'infrastructure](02-partie-ii-les-composants-d-infrastructure/index.md)
     - [Préambule — Le socle réseau minimal](02-partie-ii-les-composants-d-infrastructure/01-preambule-le-socle-reseau-minimal.md)
-    - [Chapitre 8 — Le commutateur](02-partie-ii-les-composants-d-infrastructure/02-chapitre-8-le-commutateur.md)
+    - [Chapitre 8 — Le switch (commutateur)](02-partie-ii-les-composants-d-infrastructure/02-chapitre-8-le-switch-commutateur.md)
     - [Chapitre 9 — Le routeur](02-partie-ii-les-composants-d-infrastructure/03-chapitre-9-le-routeur.md)
     - [Chapitre 10 — Le pare-feu](02-partie-ii-les-composants-d-infrastructure/04-chapitre-10-le-pare-feu.md)
-    - [Chapitre 11 — Le mandataire sortant](02-partie-ii-les-composants-d-infrastructure/05-chapitre-11-le-mandataire-sortant.md)
-    - [Chapitre 12 — Le mandataire inverse](02-partie-ii-les-composants-d-infrastructure/06-chapitre-12-le-mandataire-inverse.md)
-    - [Chapitre 13 — Le répartiteur de charge](02-partie-ii-les-composants-d-infrastructure/07-chapitre-13-le-repartiteur-de-charge.md)
-    - [Chapitre 14 — La résolution de noms](02-partie-ii-les-composants-d-infrastructure/08-chapitre-14-la-resolution-de-noms.md)
-    - [Chapitre 15 — L'attribution d'adresses](02-partie-ii-les-composants-d-infrastructure/09-chapitre-15-l-attribution-d-adresses.md)
-    - [Chapitre 16 — L'annuaire](02-partie-ii-les-composants-d-infrastructure/10-chapitre-16-l-annuaire.md)
-    - [Chapitre 17 — L'infrastructure de clés](02-partie-ii-les-composants-d-infrastructure/11-chapitre-17-l-infrastructure-de-cles.md)
+    - [Chapitre 11 — Le proxy (serveur mandataire)](02-partie-ii-les-composants-d-infrastructure/05-chapitre-11-le-proxy-serveur-mandataire.md)
+    - [Chapitre 12 — Le reverse proxy (mandataire inverse)](02-partie-ii-les-composants-d-infrastructure/06-chapitre-12-le-reverse-proxy-mandataire-inverse.md)
+    - [Chapitre 13 — Le load balancer (répartiteur de charge)](02-partie-ii-les-composants-d-infrastructure/07-chapitre-13-le-load-balancer-repartiteur-de-charge.md)
+    - [Chapitre 14 — Le DNS (résolution de noms)](02-partie-ii-les-composants-d-infrastructure/08-chapitre-14-le-dns-resolution-de-noms.md)
+    - [Chapitre 15 — Le DHCP (attribution d'adresses)](02-partie-ii-les-composants-d-infrastructure/09-chapitre-15-le-dhcp-attribution-d-adresses.md)
+    - [Chapitre 16 — L'annuaire (Active Directory, LDAP)](02-partie-ii-les-composants-d-infrastructure/10-chapitre-16-l-annuaire-active-directory-ldap.md)
+    - [Chapitre 17 — La PKI (infrastructure de clés)](02-partie-ii-les-composants-d-infrastructure/11-chapitre-17-la-pki-infrastructure-de-cles.md)
 - [PARTIE III — Les serveurs et l'exécution](03-partie-iii-les-serveurs-et-l-execution/index.md)
     - [Chapitre 18 — Le serveur web](03-partie-iii-les-serveurs-et-l-execution/01-chapitre-18-le-serveur-web.md)
     - [Chapitre 19 — Le serveur applicatif](03-partie-iii-les-serveurs-et-l-execution/02-chapitre-19-le-serveur-applicatif.md)
@@ -107,11 +107,12 @@ Deux organisations servent de comparaison. **Atelier Martin** est une menuiserie
     - [Chapitre 22 — La messagerie](03-partie-iii-les-serveurs-et-l-execution/05-chapitre-22-la-messagerie.md)
     - [Chapitre 23 — La virtualisation](03-partie-iii-les-serveurs-et-l-execution/06-chapitre-23-la-virtualisation.md)
 - [PARTIE IV — Les réseaux et les zones](04-partie-iv-les-reseaux-et-les-zones/index.md)
-    - [Chapitre 24 — Le réseau local et la segmentation](04-partie-iv-les-reseaux-et-les-zones/01-chapitre-24-le-reseau-local-et-la-segmentation.md)
-    - [Chapitre 25 — La zone démilitarisée](04-partie-iv-les-reseaux-et-les-zones/02-chapitre-25-la-zone-demilitarisee.md)
-    - [Chapitre 26 — Le réseau étendu et les sites distants](04-partie-iv-les-reseaux-et-les-zones/03-chapitre-26-le-reseau-etendu-et-les-sites-distants.md)
-    - [Chapitre 27 — Le réseau d'administration](04-partie-iv-les-reseaux-et-les-zones/04-chapitre-27-le-reseau-d-administration.md)
-    - [Chapitre 28 — Le réseau industriel](04-partie-iv-les-reseaux-et-les-zones/05-chapitre-28-le-reseau-industriel.md)
+    - [Chapitre 24 — Le LAN (réseau local) et la segmentation](04-partie-iv-les-reseaux-et-les-zones/01-chapitre-24-le-lan-reseau-local-et-la-segmentation.md)
+    - [Chapitre 25 — La DMZ (zone démilitarisée)](04-partie-iv-les-reseaux-et-les-zones/02-chapitre-25-la-dmz-zone-demilitarisee.md)
+    - [Chapitre 25 bis — L'interconnexion, le RIE et l'accès à Internet](04-partie-iv-les-reseaux-et-les-zones/03-chapitre-25-bis-l-interconnexion-le-rie-et-l-acces.md)
+    - [Chapitre 26 — Le WAN (réseau étendu) et les sites distants](04-partie-iv-les-reseaux-et-les-zones/04-chapitre-26-le-wan-reseau-etendu-et-les-sites-dist.md)
+    - [Chapitre 27 — Le réseau d'administration](04-partie-iv-les-reseaux-et-les-zones/05-chapitre-27-le-reseau-d-administration.md)
+    - [Chapitre 28 — Le réseau industriel](04-partie-iv-les-reseaux-et-les-zones/06-chapitre-28-le-reseau-industriel.md)
 - [PARTIE V — Les flux](05-partie-v-les-flux/index.md)
     - [Chapitre 29 — Suivre une requête](05-partie-v-les-flux/01-chapitre-29-suivre-une-requete.md)
     - [Chapitre 30 — Suivre une authentification](05-partie-v-les-flux/02-chapitre-30-suivre-une-authentification.md)
@@ -122,7 +123,7 @@ Deux organisations servent de comparaison. **Atelier Martin** est une menuiserie
     - [Chapitre 35 — Du serveur au service](05-partie-v-les-flux/07-chapitre-35-du-serveur-au-service.md)
 - [PARTIE VI — Lire une architecture](06-partie-vi-lire-une-architecture/index.md)
     - [Chapitre 36 — La grille de lecture en sept passes](06-partie-vi-lire-une-architecture/01-chapitre-36-la-grille-de-lecture-en-sept-passes.md)
-    - [Chapitre 37 — Dix architectures](06-partie-vi-lire-une-architecture/02-chapitre-37-dix-architectures.md)
+    - [Chapitre 37 — Seize architectures](06-partie-vi-lire-une-architecture/02-chapitre-37-seize-architectures.md)
     - [Chapitre 38 — Les tiers sur un schéma](06-partie-vi-lire-une-architecture/03-chapitre-38-les-tiers-sur-un-schema.md)
 - [PARTIE VII — Les architectures modernes](07-partie-vii-les-architectures-modernes/index.md)
     - [Chapitre 39 — Le cloud](07-partie-vii-les-architectures-modernes/01-chapitre-39-le-cloud.md)
@@ -142,4 +143,17 @@ Deux organisations servent de comparaison. **Atelier Martin** est une menuiserie
 - [Cas A — Le schéma qu'on vous donne le premier jour](10-cas-a-le-schema-qu-on-vous-donne-le-premier-jour.md)
 - [Cas B — Le service qui tombe](11-cas-b-le-service-qui-tombe.md)
 - [Cas C — Concevoir sous contrainte réelle](12-cas-c-concevoir-sous-contrainte-reelle.md)
-- [Annexes](13-annexes.md)
+- [Annexes](13-annexes/index.md)
+    - [Annexe A — Glossaire](13-annexes/01-annexe-a-glossaire.md)
+    - [Annexe B — Fiches composants](13-annexes/02-annexe-b-fiches-composants.md)
+    - [Annexe B bis — Index des notions à reconnaître](13-annexes/03-annexe-b-bis-index-des-notions-a-reconnaitre.md)
+    - [Annexe C — La grille en sept passes](13-annexes/04-annexe-c-la-grille-en-sept-passes.md)
+    - [Annexe D — Conventions de schéma](13-annexes/05-annexe-d-conventions-de-schema.md)
+    - [Annexe E — Catalogue des schémas](13-annexes/06-annexe-e-catalogue-des-schemas.md)
+    - [Annexe F — Les seize architectures](13-annexes/07-annexe-f-les-seize-architectures.md)
+    - [Annexe G — Pièges de lecture](13-annexes/08-annexe-g-pieges-de-lecture.md)
+    - [Annexe H — Ce qui n'est jamais dessiné](13-annexes/09-annexe-h-ce-qui-n-est-jamais-dessine.md)
+    - [Annexe I — Les cinq actions et leurs emplacements](13-annexes/10-annexe-i-les-cinq-actions-et-leurs-emplacements.md)
+    - [Annexe J — Grille de conception et registre des compromis](13-annexes/11-annexe-j-grille-de-conception-et-registre-des-comp.md)
+    - [Annexe K — Raccordement aux autres cours](13-annexes/12-annexe-k-raccordement-aux-autres-cours.md)
+    - [Annexe L — Checklists](13-annexes/13-annexe-l-checklists.md)

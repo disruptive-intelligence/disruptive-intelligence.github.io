@@ -15,23 +15,9 @@ Une architecture hybride a une partie sur site et une partie chez un fournisseur
 
 ## 40.2 Les trois liens, et leurs fragilités
 
-```mermaid
-flowchart LR
-  subgraph S["SUR SITE"]
-    S1[Réseau]
-    S2[Annuaire]
-    S3[(Données)]
-  end
-  subgraph C["CLOUD"]
-    C1[Réseau]
-    C2[Fournisseur d'identité]
-    C3[(Copies)]
-  end
-  S1 -- "1. lien réseau" --> C1
-  S2 -- "2. synchronisation des identités" --> C2
-  S3 -- "3. flux de données" --> C3
-```
+![Un système interne et un cloud reliés par le réseau, les identités et les données](../../../../assets/architecture-des-systemes-d-information-ch40-trois-liens.svg){ width="717" }
 
+*Les trois liens d'une architecture hybride.*
 
 Le lien **réseau** est souvent unique, parfois un simple accès à Internet ; sa perte coupe les échanges entre les deux mondes. Le lien d'**identités** est un flux de dépendance critique, dont la panne peut bloquer les authentifications ou laisser ouverts des accès qui devraient être fermés. Le lien de **données** rassemble réplications, sauvegardes croisées et exports ; c'est le plus difficile à cartographier.
 

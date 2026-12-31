@@ -95,6 +95,6 @@ Ce qui distingue un compromis assumé d'un compromis subi, c'est qu'il est écri
 | Compromis | Privilégié | Dégradé | Conséquence acceptée | Décideur | Revoir si |
 |---|---|---|---|---|---|
 | Un seul serveur applicatif | Coût | Disponibilité | Interruption possible de 4 h | (nom) | Le coût de licence change |
-| Pas de zone démilitarisée | Simplicité | Sécurité | Aucune, tant qu'aucun service n'est publié | (nom) | Un service devient public |
+| Pas de DMZ | Simplicité | Sécurité | Aucune, tant qu'aucun service n'est publié | (nom) | Un service devient public |
 
 Ce registre est le vrai livrable d'une conception. Le schéma montre le résultat, le registre montre *pourquoi*. C'est lui qui permettra, dans dix ans, de répondre à la question du [chapitre 4](../01-partie-i-lire-un-systeme-d-information/04-chapitre-4-la-sedimentation.md) : pourquoi est-ce comme ça ? Sans registre, vos successeurs devront redécouvrir vos raisons, ou vous jugeront naïvement. Les équipes de développement utilisent un format voisin, l'ADR, pour *Architecture Decision Record* : une page par décision, avec le contexte, le choix et ses conséquences.

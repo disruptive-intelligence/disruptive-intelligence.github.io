@@ -19,11 +19,9 @@ Ces tiers sont devenus un chemin d'attaque à part entière. Fin 2020, des attaq
 
 On rencontre trois représentations. Le **nuage** dit honnêtement que l'on ne détaille pas, mais n'apprend presque rien. La **boîte noire** ne prétend pas décrire l'intérieur ; elle documente l'interface, le sens du flux et la nature de l'authentification. L'**omission**, très fréquente, consiste à ne rien dessiner.
 
-```mermaid
-flowchart LR
-  V["Votre système"] -- "HTTPS, sortant,<br/>authentification par certificat" --> F["Fournisseur<br/>(boîte noire)"]
-```
+![Un prestataire représenté par une boîte noire dont seule l'interface est décrite](../../../../assets/architecture-des-systemes-d-information-ch38-boite-noire.svg){ width="742" }
 
+*Une boîte noire bien documentée : l'interface, le sens et l'authentification.*
 
 La boîte noire est la plus utile, car elle documente ce qui compte.
 
@@ -34,6 +32,12 @@ La boîte noire est la plus utile, car elle documente ce qui compte.
 3. **Comment s'authentifie-t-il, et qui peut révoquer cet accès ?** Quelqu'un le pourrait-il en urgence, un dimanche ?
 
 La troisième est celle que l'on oublie. Un accès de prestataire créé en 2018 fonctionne parfois encore en 2026, et personne ne sait qui a le pouvoir de le couper.
+
+### Exemple — trois tiers, trois réponses
+
+HELIOMED pose ces questions à trois de ses tiers. L'**éditeur de la paie en ligne** ne peut rien atteindre à l'intérieur ; s'il tombe en fin de mois, on sait verser un acompte ; ses comptes se coupent dans son propre portail. Le **mainteneur de la climatisation** atteint une passerelle dans le segment du bâtiment ; s'il tombe, rien ne s'arrête ; mais son accès est un boîtier 4G que personne n'avait déclaré. L'**infogérant** atteint tous les postes ; s'il tombe, le support s'arrête ; et ses quatorze comptes sont dans l'annuaire, dont trois appartiennent à des personnes qui ont quitté l'entreprise.
+
+Le plus dangereux n'est donc pas forcément le plus gros. Le plus mal connu mérite d'être traité en premier.
 
 ## 38.4 Le cas du prestataire d'infogérance
 

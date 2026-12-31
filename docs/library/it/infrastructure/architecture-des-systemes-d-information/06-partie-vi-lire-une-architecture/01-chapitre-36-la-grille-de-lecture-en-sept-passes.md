@@ -29,7 +29,7 @@ L'ordre compte, car chaque passe s'appuie sur les précédentes. On ne peut pas 
 
 ## 36.2 Les sept passes, en détail
 
-**Première passe, les zones.** Comptez-les et comparez-les aux six zones de référence du [chapitre 5](../01-partie-i-lire-un-systeme-d-information/05-chapitre-5-les-grandes-zones.md). Pour chaque frontière, demandez ce qui la matérialise : un filtrage, une segmentation, ou rien. Cherchez la seconde frontière après la zone démilitarisée. Repérez les composants à cheval sur deux zones, qui sont soit des frontières assumées, soit des brèches.
+**Première passe, les zones.** Comptez-les et comparez-les aux six zones de référence du [chapitre 5](../01-partie-i-lire-un-systeme-d-information/05-chapitre-5-les-grandes-zones.md). Pour chaque frontière, demandez ce qui la matérialise : un filtrage, une segmentation, ou rien. Cherchez la seconde frontière après la DMZ. Repérez les composants à cheval sur deux zones, qui sont soit des frontières assumées, soit des brèches.
 
 **Deuxième passe, l'entrée.** Il y en a trois à chercher, pas une seule. Celle de l'utilisateur externe est en général dessinée. Celle de l'utilisateur interne est souvent plus courte, et moins contrôlée. Celle de l'administrateur manque presque toujours.
 
@@ -49,13 +49,13 @@ Une méthode ne s'apprend pas en la lisant. Voici les sept passes appliquées au
 
 ### Première passe — Les zones
 
-« Je compte trois zones dessinées : la zone démilitarisée, l'interne et l'industriel. J'ajoute l'extérieur, qui est implicite, et la bordure, avec les deux pare-feu. Cela fait cinq. La première frontière est matérialisée. La seconde, entre la zone démilitarisée et l'interne, n'est pas dessinée. Soit elle existe sans être représentée, soit elle n'existe pas. C'est ma première question. Le site industriel n'a qu'un lien. Par quoi passe-t-il ? Rien ne l'indique. Deuxième question. »
+« Je compte trois zones dessinées : la DMZ, l'interne et l'industriel. J'ajoute l'extérieur, qui est implicite, et la bordure, avec les deux pare-feu. Cela fait cinq. La première frontière est matérialisée. La seconde, entre la DMZ et l'interne, n'est pas dessinée. Soit elle existe sans être représentée, soit elle n'existe pas. C'est ma première question. Le site industriel n'a qu'un lien. Par quoi passe-t-il ? Rien ne l'indique. Deuxième question. »
 
 *Constat :* cinq zones, une seule frontière matérialisée sur trois, deux questions.
 
 ### Deuxième passe — L'entrée
 
-« Pour l'utilisateur externe, c'est clair : Internet, pare-feu, mandataire. Pour l'utilisateur interne, rien n'est dessiné : les postes n'apparaissent pas. Or une grande partie des flux part de là. Et selon ce que répond la résolution interne, ils atteignent peut-être le serveur web sans passer par le mandataire. Troisième question. Pour l'administrateur, aucun chemin. Quatrième question, et c'est celle qui compte le plus. »
+« Pour l'utilisateur externe, c'est clair : Internet, pare-feu, reverse proxy. Pour l'utilisateur interne, rien n'est dessiné : les postes n'apparaissent pas. Or une grande partie des flux part de là. Et selon ce que répond la résolution interne, ils atteignent peut-être le serveur web sans passer par le reverse proxy. Troisième question. Pour l'administrateur, aucun chemin. Quatrième question, et c'est celle qui compte le plus. »
 
 *Constat :* une entrée sur trois est dessinée.
 
@@ -67,19 +67,19 @@ Une méthode ne s'apprend pas en la lisant. Voici les sept passes appliquées au
 
 ### Quatrième passe — L'identité
 
-« L'annuaire est dessiné, mais aucun trait ne s'y connecte. C'est le cas typique : tout s'y connecte, rien ne le montre. Combien y a-t-il de contrôleurs ? Un seul apparaît. S'il est vraiment seul, c'est un point de rupture majeur. S'il y en a deux, sont-ils sur des hôtes différents ? Septième question. Où s'authentifie-t-on, au mandataire ou dans l'application ? La réponse change ce que traverse un poste interne. Huitième question. »
+« L'annuaire est dessiné, mais aucun trait ne s'y connecte. C'est le cas typique : tout s'y connecte, rien ne le montre. Combien y a-t-il de contrôleurs ? Un seul apparaît. S'il est vraiment seul, c'est un point de rupture majeur. S'il y en a deux, sont-ils sur des hôtes différents ? Septième question. Où s'authentifie-t-on, au reverse proxy ou dans l'application ? La réponse change ce que traverse un poste interne. Huitième question. »
 
 *Constat :* un composant dessiné, aucune relation, deux questions.
 
 ### Cinquième passe — Les flux
 
-« Je suis une requête externe : sur les douze étapes, j'en retrouve à peu près la moitié. Je suis une requête interne : le chemin est plus court, et aucun des contrôles du mandataire ne s'y applique. Je suis une authentification : elle n'est pas dessinée. Je suis un journal : la collecte n'est pas sur le schéma. »
+« Je suis une requête externe : sur les douze étapes, j'en retrouve à peu près la moitié. Je suis une requête interne : le chemin est plus court, et aucun des contrôles du reverse proxy ne s'y applique. Je suis une authentification : elle n'est pas dessinée. Je suis un journal : la collecte n'est pas sur le schéma. »
 
 *Constat :* sur quatre flux suivis, un seul est dessiné, et en partie.
 
 ### Sixième passe — Les ruptures
 
-« Composants uniques dessinés : l'applicatif, la base et peut-être le mandataire. Composants uniques non dessinés : la résolution de noms, l'annuaire, les certificats. Redondance apparente : trois serveurs web. Sont-ils sur des hôtes différents ? Où vivent les sessions ? Sans réponse, je ne peux pas conclure. Neuvième et dixième questions. »
+« Composants uniques dessinés : l'applicatif, la base et peut-être le reverse proxy. Composants uniques non dessinés : la résolution de noms, l'annuaire, les certificats. Redondance apparente : trois serveurs web. Sont-ils sur des hôtes différents ? Où vivent les sessions ? Sans réponse, je ne peux pas conclure. Neuvième et dixième questions. »
 
 *Constat :* trois ruptures visibles, trois invisibles, une redondance non vérifiable.
 

@@ -30,21 +30,17 @@ Mardi, 10 h 15. Le « Portail clients » est inaccessible depuis l'extérieur. V
 
 C'est l'information la plus précieuse du dossier. Elle écarte tout ce qui est commun aux deux chemins : les serveurs web, l'applicatif, la base, l'annuaire et le segment des serveurs. Il reste ce qui est *propre au chemin externe*.
 
-```mermaid
-flowchart LR
-  E((Internet)) --> F[Pare-feu] --> M[Mandataire] --> R[Répartiteur]
-  P[Poste interne] --> R
-  R --> W[Web] --> A[Applicatif] --> B[(Base)]
-```
+![Le chemin externe et le chemin interne, qui se rejoignent au load balancer](../../../assets/architecture-des-systemes-d-information-cas-b-deux-chemins.svg){ width="902" }
 
+*Deux chemins vers le même service, communs à partir du load balancer.*
 
-Les deux chemins se rejoignent au répartiteur. Le problème se trouve donc très probablement avant lui, du côté d'Internet.
+Les deux chemins se rejoignent au load balancer. Le problème se trouve donc très probablement avant lui, du côté d'Internet.
 
 ## B.4 Corrigé — les causes, par ordre de probabilité
 
-1. **Un certificat expiré sur le mandataire.** C'est une cause fréquente, conforme aux symptômes, et qui survient sans intervention.
+1. **Un certificat expiré sur le reverse proxy.** C'est une cause fréquente, conforme aux symptômes, et qui survient sans intervention.
 2. **Une résolution de noms externe défaillante.** L'enregistrement public a été modifié ou supprimé, ou les serveurs qui font autorité ne répondent plus. L'interne utilise une autre vue.
-3. **Un mandataire en panne ou saturé.** Sa panne n'affecte que l'externe.
+3. **Un reverse proxy en panne ou saturé.** Sa panne n'affecte que l'externe.
 4. **Une règle de pare-feu modifiée.** « Aucune intervention planifiée » n'exclut pas une intervention non planifiée.
 5. **Un lien Internet dégradé.** On s'attendrait à ce que la sortie des postes soit touchée aussi.
 6. **Une attaque par déni de service.** C'est possible, mais rien ne l'indique pour l'instant.
@@ -58,7 +54,7 @@ Le mot « expiration » recouvre d'ailleurs trois choses en résolution de noms 
 1. **Ouvrir le service depuis l'extérieur et lire l'erreur exacte** (2 minutes). Une erreur de certificat, de nom ou de connexion désigne directement l'une des trois premières causes.
 2. **Vérifier la date d'expiration du certificat** (3 minutes).
 3. **Résoudre le nom public depuis l'extérieur** (3 minutes).
-4. **Examiner le mandataire** : processus, charge, journaux depuis 9 h 30 (5 minutes).
+4. **Examiner le reverse proxy** : processus, charge, journaux depuis 9 h 30 (5 minutes).
 5. **Chercher un changement récent sur le pare-feu** (5 minutes).
 
 L'ensemble prend moins de vingt minutes, et les trois premières vérifications couvrent les deux causes les plus probables en huit minutes. Un simple téléphone, déconnecté du Wi-Fi de l'entreprise, permet de tester depuis l'extérieur.

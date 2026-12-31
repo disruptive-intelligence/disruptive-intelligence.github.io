@@ -13,37 +13,9 @@ up:
 
 Voici le système d'information du groupe HELIOMED, tel qu'il est dessiné en décembre 2025. Le cours va l'éclairer morceau par morceau. Nous l'appellerons le schéma 1.1.
 
-```mermaid
-flowchart TB
-  NET((Internet)) --> FA[Pare-feu]
-  NET --> FB[Pare-feu]
-  subgraph DMZ["ZONE DÉMILITARISÉE"]
-    MI[Mandataire inverse] --> RC[Répartiteur de charge]
-    RM[Relais de messagerie]
-  end
-  FA --> MI
-  FB --> MI
-  FA --> RM
-  FB --> RM
-  subgraph INT["RÉSEAU INTERNE"]
-    W1[Web 1] --> APP[Applicatif]
-    W2[Web 2] --> APP
-    W3[Web 3] --> APP
-    APP --> BD[(Base de données)]
-    AN[Annuaire]
-    FI[Fichiers]
-    SA[Sauvegarde]
-    PO[Postes]
-  end
-  RC --> W1
-  RC --> W2
-  RC --> W3
-  subgraph IND["SITE INDUSTRIEL, Saint-Étienne"]
-    SU[Supervision] --- AU[Automates]
-  end
-  INT --- IND
-```
+![Schéma 1.1 : le système d'information d'HELIOMED, d'Internet aux serveurs, avec la DMZ, le réseau interne et le site industriel](../../../../assets/architecture-des-systemes-d-information-ch01-heliomed-schema-1-1.svg){ width="822" }
 
+*Schéma 1.1. Le système d'information d'HELIOMED tel qu'il est dessiné en décembre 2025. Un clic agrandit le schéma.*
 
 Ne cherchez pas à tout comprendre. Répondez seulement à cinq questions, et notez vos réponses :
 
@@ -107,19 +79,9 @@ Cette sixième contrainte est celle que l'on oublie, et c'est souvent la plus pu
 
 Prenons un seul besoin : publier une application interne pour 200 salariés nomades. Selon la contrainte que l'on fait passer en premier, on obtient trois architectures différentes.
 
-```mermaid
-flowchart TB
-  subgraph A["Arbitrage A : le coût d'abord"]
-    A0((Internet)) --> A1[Pare-feu] --> A2[Serveur applicatif]
-  end
-  subgraph B["Arbitrage B : la disponibilité d'abord"]
-    B0((Internet)) --> B1[Pare-feu x2] --> B2[Répartiteur x2] --> B3[Serveurs x3]
-  end
-  subgraph C["Arbitrage C : la sécurité d'abord"]
-    C0((Internet)) --> C1[Pare-feu] --> C2[Mandataire inverse] --> C3[Authentification] --> C4[Serveur applicatif]
-  end
-```
+![Trois architectures pour publier la même application, selon que l'on privilégie le coût, la disponibilité ou la sécurité](../../../../assets/architecture-des-systemes-d-information-ch01-trois-arbitrages.svg){ width="822" }
 
+*Le même besoin, trois arbitrages : le coût, la disponibilité, la sécurité.*
 
 L'arbitrage A est simple et peu cher. Une panne arrête le service, et le serveur est directement exposé. L'arbitrage B résiste aux pannes, mais il faut exploiter environ trois fois plus de composants. L'arbitrage C ne laisse aucun accès direct au serveur et contrôle l'identité avant tout ; il ajoute en échange un composant, un délai et une dépendance forte à l'authentification.
 
@@ -129,26 +91,15 @@ Aucun des trois n'est meilleur dans l'absolu. Ils répondent à trois priorités
 
 Reprenons le principe des trois flux sur un exemple. Un salarié ouvre une application interne depuis son poste.
 
-Le **flux métier** suit le chemin que l'on dessine : du poste au mandataire, puis au serveur web, à l'applicatif et à la base de données. C'est la réponse à la question « qu'est-ce que le service transporte ? ».
+Le **flux métier** suit le chemin que l'on dessine : du poste au reverse proxy, puis au serveur web, à l'applicatif et à la base de données. C'est la réponse à la question « qu'est-ce que le service transporte ? ».
 
 Les **flux de dépendance** partent en parallèle, et on ne les dessine presque jamais. Le poste interroge la résolution de noms : sans elle, il ne trouve rien. Il s'adresse à l'annuaire : sans lui, pas d'accès. Il fait valider un certificat : sans cela, un avertissement ou un refus. Les serveurs, de leur côté, consultent un serveur de temps : si les horloges divergent, des authentifications sont rejetées.
 
 Les **flux d'exploitation**, enfin, partent des serveurs vers la collecte de journaux, la supervision et la sauvegarde. Sans eux, l'application fonctionne, mais on ne sait plus ce qui s'y passe et l'on ne pourra peut-être pas la reconstruire.
 
-```mermaid
-flowchart TB
-  P[Poste] ==> M[Mandataire] ==> W[Web] ==> A[Applicatif] ==> B[(Base)]
-  P -.-> D[Résolution de noms]
-  P -.-> AN[Annuaire]
-  P -.-> C[Validation du certificat]
-  A -.-> T[Serveur de temps]
-  W --> J[Collecte de journaux]
-  A --> S[Supervision]
-  B --> SA[Sauvegarde]
-```
+![Une requête du poste à la base de données, avec les flux métier, de dépendance et d'exploitation](../../../../assets/architecture-des-systemes-d-information-ch01-trois-familles-de-flux.svg){ width="831" }
 
-
-*Trait épais : flux métier. Pointillés : flux de dépendance. Trait fin : flux d'exploitation.*
+*Trait bleu plein : flux métier. Tirets verts : flux de dépendance. Pointillés orange : flux d'exploitation.*
 
 Trois observations sont à retenir. D'abord, les flux de dépendance ne figurent presque jamais sur le schéma, alors que leur rupture arrête le service. C'est l'explication la plus courante de la phrase « tout est vert, et pourtant ça ne marche pas ». Ensuite, les flux d'exploitation ne conditionnent pas le service immédiat : si la collecte de journaux tombe, l'application continue, et vous devenez aveugle, ce qui est grave d'une autre manière. Enfin, les trois familles empruntent des chemins différents, traversent des zones différentes et échouent pour des raisons différentes.
 
@@ -165,7 +116,7 @@ Les trois organisations présentées en ouverture reviendront tout au long du co
 | Informatique | 1 personne à mi-temps | 14 personnes | 180 personnes |
 | Activité | Menuiserie industrielle | Dispositifs médicaux connectés | Distribution |
 
-La tentation est grande de lire ce tableau comme une échelle : petite, moyenne, grande architecture. C'est précisément ce qu'il faut éviter. On ne dira pas « une organisation de 12 000 personnes a plusieurs forêts d'annuaire », mais « Novaris a plusieurs forêts parce qu'elle a absorbé des sociétés et n'a jamais fusionné leurs annuaires ». On ne dira pas « une petite entreprise n'a pas de zone démilitarisée », mais « Atelier Martin n'en a pas parce qu'elle ne publie aucun service : la contrainte n'existe pas ». On ne dira pas « à partir de mille salariés, il faut une infrastructure de clés interne », mais « HELIOMED en a une parce qu'elle doit émettre des certificats pour des équipements médicaux qu'aucune autorité publique ne signera ».
+La tentation est grande de lire ce tableau comme une échelle : petite, moyenne, grande architecture. C'est précisément ce qu'il faut éviter. On ne dira pas « une organisation de 12 000 personnes a plusieurs forêts d'annuaire », mais « Novaris a plusieurs forêts parce qu'elle a absorbé des sociétés et n'a jamais fusionné leurs annuaires ». On ne dira pas « une petite entreprise n'a pas de DMZ », mais « Atelier Martin n'en a pas parce qu'elle ne publie aucun service : la contrainte n'existe pas ». On ne dira pas « à partir de mille salariés, il faut une PKI interne », mais « HELIOMED en a une parce qu'elle doit émettre des certificats pour des équipements médicaux qu'aucune autorité publique ne signera ».
 
 La question revient à chaque composant : **à partir de quelle contrainte devient-il nécessaire ?**
 
@@ -196,11 +147,11 @@ Cette phrase explique la construction du cours. Un chapitre entier est consacré
 
 Le 15 décembre 2025, Claire Nadeau propose à Amélie une mission d'un an : établir l'inventaire du système d'information d'HELIOMED. Trois sources donnent trois nombres de serveurs différents, 96, 71 et 118, et personne ne sait lequel est vrai. Amélie accepte et demande le schéma d'architecture du groupe.
 
-Elle reçoit le schéma 1.1. Il date de mars 2023, tient sur une page et porte la mention « version de travail ». Elle comprend qu'il existe des zones séparées, que les serveurs web sont en trois exemplaires, que le site industriel est à part et que la base de données se trouve en bas. Elle ne comprend pas pourquoi la zone du milieu s'appelle « démilitarisée », pourquoi l'applicatif est seul, ni à quoi sert le mandataire inverse, qu'elle prend pour un pare-feu. Elle se demande aussi ce qui se passe si la base tombe.
+Elle reçoit le schéma 1.1. Il date de mars 2023, tient sur une page et porte la mention « version de travail ». Elle comprend qu'il existe des zones séparées, que les serveurs web sont en trois exemplaires, que le site industriel est à part et que la base de données se trouve en bas. Elle ne comprend pas pourquoi la zone du milieu s'appelle « démilitarisée », pourquoi l'applicatif est seul, ni à quoi sert le reverse proxy, qu'elle prend pour un pare-feu. Elle se demande aussi ce qui se passe si la base tombe.
 
 Elle pose cinq questions à Malik Ferhaoui, et ces questions structurent le cours :
 
-1. « Le mandataire inverse, c'est un pare-feu ? » La réponse est au [chapitre 12](../02-partie-ii-les-composants-d-infrastructure/06-chapitre-12-le-mandataire-inverse.md).
+1. « Le reverse proxy, c'est un pare-feu ? » La réponse est au [chapitre 12](../02-partie-ii-les-composants-d-infrastructure/06-chapitre-12-le-reverse-proxy-mandataire-inverse.md).
 2. « Pourquoi trois serveurs web et un seul applicatif ? » Chapitres 13 et 35.
 3. « Si la base tombe, qu'est-ce qui s'arrête ? » Chapitre 35.
 4. « Où sont les postes de travail ? Ils ne sont pas dessinés. » Chapitre 6.

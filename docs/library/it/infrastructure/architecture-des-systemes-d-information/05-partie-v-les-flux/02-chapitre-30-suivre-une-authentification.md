@@ -13,9 +13,9 @@ C'est l'un des flux de dépendance les plus universels, et l'un des moins repré
 
 ## 30.1 Trois questions à ne jamais confondre
 
-*Qui es-tu ?* C'est l'**authentification**. Elle se traite dans l'annuaire, chez un fournisseur d'identité ou au mandataire. *As-tu le droit de faire ceci ?* C'est l'**autorisation**. Elle se traite presque toujours dans l'application. *Qu'as-tu fait ?* C'est la **traçabilité**. Elle se trouve dans l'application et dans les journaux.
+*Qui es-tu ?* C'est l'**authentification**. Elle se traite dans l'annuaire, chez un fournisseur d'identité ou au reverse proxy. *As-tu le droit de faire ceci ?* C'est l'**autorisation**. Elle se traite presque toujours dans l'application. *Qu'as-tu fait ?* C'est la **traçabilité**. Elle se trouve dans l'application et dans les journaux.
 
-Confondre les deux premières est une erreur courante. Un mandataire qui authentifie sait qui entre. Il ne sait pas ce que cette personne a le droit de faire. C'est pourquoi une faille d'autorisation dans l'application n'est pas rattrapée par le mandataire, si bien configuré soit-il. Si l'application affiche le dossier de n'importe quel patient dès que l'on change un numéro dans l'adresse, l'utilisateur est parfaitement authentifié, et la fuite a lieu quand même.
+Confondre les deux premières est une erreur courante. Un reverse proxy qui authentifie sait qui entre. Il ne sait pas ce que cette personne a le droit de faire. C'est pourquoi une faille d'autorisation dans l'application n'est pas rattrapée par le reverse proxy, si bien configuré soit-il. Si l'application affiche le dossier de n'importe quel patient dès que l'on change un numéro dans l'adresse, l'utilisateur est parfaitement authentifié, et la fuite a lieu quand même.
 
 ## 30.2 Où l'on prouve son identité, et combien de fois
 
@@ -44,20 +44,9 @@ C'est l'un des diagnostics les plus difficiles du cours : deux composants invisi
 
 ## 30.4 Les trois modèles d'authentification
 
-```mermaid
-flowchart TB
-  subgraph A["A. Chaque application authentifie"]
-    A1["Application 1<br/>ses comptes"]
-    A2["Application 2<br/>ses comptes"]
-  end
-  subgraph B["B. Authentification centralisée"]
-    B1[Applications] --> B2[Annuaire]
-  end
-  subgraph C["C. Fédération"]
-    C1[Applications] --> C2["Fournisseur d'identité<br/>souvent externe"] --> C3[Annuaire interne]
-  end
-```
+![Des comptes propres à chaque application, un annuaire central, puis un fournisseur d'identité](../../../../assets/architecture-des-systemes-d-information-ch30-trois-modeles-d-authentification.svg){ width="743" }
 
+*Comptes locaux, annuaire central, fournisseur d'identité.*
 
 Dans le premier modèle, **chaque application a ses comptes**. Une panne n'affecte qu'une application et la maîtrise est complète. Mais il y a autant de bases d'identités que d'applications, et un départ demande autant de suppressions : on en oublie toujours.
 
@@ -67,9 +56,9 @@ Dans le troisième, la **fédération** confie l'authentification à un fourniss
 
 ## 30.5 Le second facteur, et où il se place
 
-Un second facteur ne protège que ce qui passe par lui. Placé à l'ouverture de session, il protège l'accès au poste, mais pas ce qui est déjà ouvert. Placé au mandataire inverse, il protège les accès externes, pas les accès internes directs. Placé dans une application, il ne protège qu'elle. Placé sur l'accès distant, il protège l'entrée dans le réseau, pas ce qui se passe ensuite.
+Un second facteur ne protège que ce qui passe par lui. Placé à l'ouverture de session, il protège l'accès au poste, mais pas ce qui est déjà ouvert. Placé au reverse proxy, il protège les accès externes, pas les accès internes directs. Placé dans une application, il ne protège qu'elle. Placé sur l'accès distant, il protège l'entrée dans le réseau, pas ce qui se passe ensuite.
 
-Le deuxième cas cache une erreur fréquente : on place le second facteur au mandataire et l'on croit l'application protégée, alors qu'un poste interne l'atteint sans passer par là.
+Le deuxième cas cache une erreur fréquente : on place le second facteur au reverse proxy et l'on croit l'application protégée, alors qu'un poste interne l'atteint sans passer par là.
 
 Tous les seconds facteurs ne se valent pas non plus. Un code reçu par message, ou une simple notification à approuver, peut être détourné par une page d'hameçonnage qui relaie la connexion en temps réel. Les clés de sécurité et les *passkeys*, fondées sur le standard FIDO2, y résistent, car elles vérifient l'adresse du site avant de répondre. Pour les comptes d'administration, c'est ce qu'il faut viser.
 

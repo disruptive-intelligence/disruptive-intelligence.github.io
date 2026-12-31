@@ -35,25 +35,29 @@ AVEC SUIVI D'ÉTAT
 
 Un jeu de règles qui autorise de larges plages en entrée signale donc souvent un équipement ancien, ou une configuration héritée d'une époque où le suivi d'état n'était pas disponible. C'est un signe de strate, au sens du [chapitre 4](../01-partie-i-lire-un-systeme-d-information/04-chapitre-4-la-sedimentation.md).
 
+### Exemple — lire cinq règles
+
+Voici un extrait de politique de filtrage, avec des noms plutôt que des adresses.
+
+| N° | Source | Destination | Service | Action | Commentaire |
+|---|---|---|---|---|---|
+| 1 | Postes | Proxy | Web | Autoriser | Navigation |
+| 2 | Postes d'administration | Serveurs | SSH, RDP | Autoriser | Exploitation |
+| 3 | Postes | Serveurs | Tout | Autoriser | Temporaire, projet 2023 |
+| 4 | Postes | Serveur de paie | Tout | Refuser | Demande des RH |
+| 5 | Tout | Tout | Tout | Refuser | Règle finale |
+
+Sur la plupart des pare-feu, on lit de haut en bas et la première règle qui correspond s'applique. La règle 4 ne sert donc jamais : la règle 3 a déjà laissé passer. Les RH croient la paie protégée, le tableau semble le confirmer, et un poste ordinaire l'atteint. La règle 3 rend aussi la règle 2 inutile, puisqu'elle ouvre l'administration des serveurs à tous les postes. Une seule ligne « temporaire » a vidé la politique de son sens. La règle 5, elle, est la bonne pratique : ce qui n'est pas explicitement autorisé est refusé.
+
 ## 10.3 Le même composant, trois placements différents
 
 C'est en variant le placement que l'on comprend la fonction.
 
-```mermaid
-flowchart TB
-  subgraph A["A. Pare-feu unique, en coupure"]
-    A0((Internet)) --> A1[Pare-feu] --> A2[Serveur]
-  end
-  subgraph B["B. Deux pare-feu, zone intermédiaire"]
-    B0((Internet)) --> B1[Pare-feu 1] --> B2[Zone démilitarisée] --> B3[Pare-feu 2] --> B4[Interne]
-  end
-  subgraph C["C. Service en ligne et lien privé"]
-    C0((Internet)) --> C1[Service du fournisseur] -- lien privé --> C2[Pare-feu] --> C3[Interne]
-  end
-```
+![Le même pare-feu placé en bordure, entre deux zones, puis au cœur du réseau](../../../../assets/architecture-des-systemes-d-information-ch10-trois-placements-du-pare-feu.svg){ width="822" }
 
+*Un même pare-feu, trois placements, trois protections différentes.*
 
-Dans le cas A, une seule frontière protège le serveur contre l'extérieur. Si elle est contournée ou compromise, plus rien ne protège. Dans le cas B, un composant compromis dans la zone démilitarisée ne suffit pas pour atteindre l'intérieur ; il faut en revanche maintenir deux jeux de règles, parfois chez deux constructeurs, et les échanges au sein de chaque zone restent hors de portée. Dans le cas C, la frontière côté Internet ne vous appartient plus : votre pare-feu ne protège que le lien privé, et rien de ce qui se passe chez le fournisseur.
+Dans le cas A, une seule frontière protège le serveur contre l'extérieur. Si elle est contournée ou compromise, plus rien ne protège. Dans le cas B, un composant compromis dans la DMZ ne suffit pas pour atteindre l'intérieur ; il faut en revanche maintenir deux jeux de règles, parfois chez deux constructeurs, et les échanges au sein de chaque zone restent hors de portée. Dans le cas C, la frontière côté Internet ne vous appartient plus : votre pare-feu ne protège que le lien privé, et rien de ce qui se passe chez le fournisseur.
 
 Devant un pare-feu dessiné sur un schéma, posez six questions :
 

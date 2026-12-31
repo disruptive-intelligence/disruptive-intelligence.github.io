@@ -19,7 +19,7 @@ L'**adresse de niveau liaison**, dite adresse MAC, est attribuée à l'interface
 
 L'**adresse de niveau réseau**, l'adresse IP, est attribuée et modifiable. Elle sert à joindre une machine *n'importe où*, et traverse les routeurs.
 
-Pourquoi deux ? Parce qu'elles répondent à deux questions différentes : *qui est ici, à côté de moi* et *où se trouve cette machine dans l'ensemble*. Cela explique trois observations courantes. Un commutateur relie des machines sans routeur, car il travaille au niveau liaison : tout est « à côté ». Deux machines branchées sur le même équipement peuvent ne pas se joindre, si elles appartiennent à des sous-réseaux différents. Et il faut un routeur entre deux segments, puisque le niveau liaison ne sort pas du sien.
+Pourquoi deux ? Parce qu'elles répondent à deux questions différentes : *qui est ici, à côté de moi* et *où se trouve cette machine dans l'ensemble*. Cela explique trois observations courantes. Un switch relie des machines sans routeur, car il travaille au niveau liaison : tout est « à côté ». Deux machines branchées sur le même équipement peuvent ne pas se joindre, si elles appartiennent à des sous-réseaux différents. Et il faut un routeur entre deux segments, puisque le niveau liaison ne sort pas du sien.
 
 ## P.2 Adresse, sous-réseau, passerelle
 
@@ -30,7 +30,7 @@ Avec ces trois éléments, toute machine applique une seule règle avant d'émet
 ```mermaid
 flowchart TB
   A["Une machine veut joindre une destination"] --> Q{"La destination est-elle<br/>dans mon sous-réseau ?"}
-  Q -- Oui --> D["Je la joins directement<br/>par le commutateur"]
+  Q -- Oui --> D["Je la joins directement<br/>par le switch"]
   Q -- Non --> P["J'envoie à ma passerelle"]
   P --> R["Un routeur prend le relais,<br/>puis peut-être d'autres"]
 ```
@@ -46,7 +46,7 @@ La notion la plus utile de ce préambule est le **sens d'établissement**, c'est
 
 En lecture de schéma, une flèche sans sens est donc ambiguë. Le sens d'établissement est l'une des informations les plus déterminantes d'un flux, et l'une de celles qui manquent le plus souvent.
 
-## P.4 Traduction d'adresses
+## P.4 Le NAT (traduction d'adresses)
 
 Ce mécanisme est omniprésent dans les architectures réelles et presque absent des schémas. Les adresses employées à l'intérieur d'une organisation sont réservées à cet usage privé et ne circulent pas sur Internet[^c0-1918]. Il faut donc les traduire au passage. On distingue deux sens.
 
@@ -65,13 +65,13 @@ ENTRANTE : une adresse publique redirigée vers une machine interne
 
 Dans le premier cas, les trois machines ont la même adresse pour le monde extérieur. Dans le second, un service interne devient joignable de l'extérieur.
 
-Quatre conséquences en découlent. L'adresse observée dans un journal n'est pas forcément celle de la machine d'origine. Plusieurs machines partagent une adresse vue de l'extérieur, si bien que bloquer cette adresse les bloque toutes. Un service exposé n'est pas à l'adresse que l'on croit. Enfin, un composant intermédiaire, comme un mandataire ou un répartiteur, peut lui aussi masquer l'origine.
+Quatre conséquences en découlent. L'adresse observée dans un journal n'est pas forcément celle de la machine d'origine. Plusieurs machines partagent une adresse vue de l'extérieur, si bien que bloquer cette adresse les bloque toutes. Un service exposé n'est pas à l'adresse que l'on croit. Enfin, un composant intermédiaire, comme un proxy ou un load balancer, peut lui aussi masquer l'origine.
 
 La première conséquence est la plus lourde. Elle explique pourquoi il est difficile de relier un journal applicatif à un utilisateur réel, et pourquoi une adresse dans un journal n'identifie pas une machine sans information complémentaire. Le [§34.1](../05-partie-v-les-flux/06-chapitre-34-suivre-un-journal.md#341-dou-nait-un-journal-et-ce-que-chacun-voit) y reviendra.
 
 ## P.5 Deux familles d'adressage
 
-Deux familles d'adresses IP coexistent. **IPv4** dispose d'un espace limité, d'où la traduction d'adresses, sur laquelle reposent la plupart des réseaux internes. **IPv6** offre un espace immense : la traduction devient généralement inutile, et une machine peut avoir une adresse directement routable. Dans le premier cas, l'adresse observée n'est souvent pas l'origine ; dans le second, elle peut l'être.
+Deux familles d'adresses IP coexistent. **IPv4** dispose d'un espace limité, d'où le NAT (traduction d'adresses), sur lequel reposent la plupart des réseaux internes. **IPv6** offre un espace immense : la traduction devient généralement inutile, et une machine peut avoir une adresse directement routable. Dans le premier cas, l'adresse observée n'est souvent pas l'origine ; dans le second, elle peut l'être.
 
 Pourquoi en parler ici ? Parce que l'image « adresse interne plus traduction », employée dans tout le cours, n'est pas universelle. IPv6 est aujourd'hui largement déployé chez les opérateurs, et les systèmes récents l'activent par défaut. Une machine peut donc disposer des deux familles en même temps, ce que l'on appelle la *double pile*, et suivre deux chemins différents selon celle qu'elle emploie.
 
