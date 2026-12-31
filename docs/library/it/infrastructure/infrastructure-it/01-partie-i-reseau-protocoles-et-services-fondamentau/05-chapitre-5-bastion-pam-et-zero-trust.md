@@ -15,13 +15,13 @@ Le **PAM** (Privileged Access Management) est la solution de gestion des accès 
 
 **Zero Trust vs périmétrique :** le modèle périmétrique traditionnel (intérieur = sûr, extérieur = dangereux — le firewall est la frontière ; problème : une fois à l'intérieur, mouvement latéral facile) cède la place au Zero Trust (ne jamais faire confiance, toujours vérifier — chaque accès est authentifié et autorisé même depuis le LAN ; MFA, micro-segmentation, vérification continue, context-aware access).
 
-![Pyramide à trois niveaux : domaine, serveurs, postes, chacun avec ses propres comptes et postes d'administration](../../../../assets/infrastructure-it-administration-en-niveaux.webp)
-
-*L'administration en niveaux : chaque compte n'administre que son étage, depuis un poste dédié. Schéma : [ANSSI, La remédiation du tier 0 Active Directory](https://messervices.cyber.gouv.fr/documents-guides/20231218_Volet_technique_cyberattaquesetremediation_a5_v1h.pdf), [Licence ouverte 1.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), recadré.*
-
 ## Le poste de l'administrateur, le maillon oublié
 
 Un bastion enregistre tout et impose une double authentification. Mais si l'administrateur s'y connecte depuis l'ordinateur qui lui sert à lire ses courriels, un programme installé sur ce poste voit son écran et ses frappes, et peut utiliser la session déjà ouverte. Le bastion enregistre alors fidèlement les actions de l'attaquant, sous le nom de l'administrateur.
+
+![Pyramide à trois niveaux : domaine, serveurs, postes, chacun avec ses propres comptes et postes d'administration](../../../../assets/infrastructure-it-administration-en-niveaux.webp)
+
+*L'administration en niveaux : chaque compte n'administre que son étage, depuis un poste dédié. Schéma : [ANSSI, La remédiation du tier 0 Active Directory](https://messervices.cyber.gouv.fr/documents-guides/20231218_Volet_technique_cyberattaquesetremediation_a5_v1h.pdf), [Licence ouverte 1.0](https://www.etalab.gouv.fr/licence-ouverte-open-licence/), recadré.*
 
 C'est pour cela que l'on parle de poste d'administration dédié. Il ne reçoit pas de courrier, ne navigue pas librement et n'accepte que les logiciels prévus. Certaines équipes utilisent deux machines, d'autres une machine d'administration sur laquelle la bureautique tourne à distance. L'inverse, administrer à distance depuis le poste bureautique, ne protège pas, car c'est la machine la plus exposée qui contrôle l'autre.
 

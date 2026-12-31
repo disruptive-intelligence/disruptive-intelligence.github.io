@@ -37,13 +37,13 @@ Le **vCenter exposé** avec un mot de passe faible est le scénario le plus crit
 
 Mot de passe robuste et unique sur chaque ESXi et sur vCenter. MFA sur l'accès vCenter. Patching de l'hyperviseur en priorité (les CVE ESXi/vCenter sont exploitées dans les jours suivant la publication). Réseau de management dédié (vCenter et les interfaces ESXi accessibles uniquement depuis le réseau d'administration via le bastion — jamais depuis le réseau utilisateur). Désactivation des services inutiles sur ESXi (SSH désactivé sauf maintenance, shell interactif désactivé). Logging vers le SIEM (vCenter génère des logs d'audit — connexions, opérations sur les VMs, modifications de configuration). Nettoyage des snapshots (pas de snapshot de plus de 72h en production sauf justification documentée).
 
-![Châssis de serveurs lames installé dans une baie](../../../../assets/infrastructure-it-lames.webp)
-
-*Un châssis de serveurs lames. Chaque lame est un hôte ; réunies, elles forment souvent un seul cluster de virtualisation. Image : Seeweb, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HP_BladeSystem_c7000_Enclosure.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/deed.fr).*
-
 ## Pourquoi les rançongiciels visent l'hyperviseur
 
 Chiffrer deux cents serveurs un par un demande du temps, et chacun possède son outil de protection. L'hyperviseur, lui, voit les disques de toutes les machines sous forme de quelques gros fichiers. Un attaquant qui le contrôle éteint les machines, chiffre ces fichiers, et tout s'arrête d'un coup. Les outils de détection installés dans les machines virtuelles ne voient rien : de leur point de vue, le serveur s'est simplement éteint.
+
+![Châssis de serveurs lames installé dans une baie](../../../../assets/infrastructure-it-lames.webp)
+
+*Un châssis de serveurs lames. Chaque lame est un hôte ; réunies, elles forment souvent un seul cluster de virtualisation. Image : Seeweb, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:HP_BladeSystem_c7000_Enclosure.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/deed.fr).*
 
 Le plus frappant est que ce scénario se passe souvent de toute faille. Dans beaucoup d'entreprises, les hyperviseurs sont rattachés à l'annuaire Active Directory et un groupe nommé « administrateurs ESXi » donne tous les droits. Celui qui contrôle le domaine s'ajoute au groupe et se connecte normalement. Séparer l'administration de la virtualisation du domaine bureautique casse donc le chemin le plus court entre un poste piégé et l'arrêt complet.
 

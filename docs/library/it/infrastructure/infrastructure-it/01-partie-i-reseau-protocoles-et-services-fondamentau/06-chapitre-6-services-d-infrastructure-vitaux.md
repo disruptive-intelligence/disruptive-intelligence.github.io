@@ -39,6 +39,10 @@ AD Connect (renommé Entra Connect) synchronise les identités de l'Active Direc
 
 Le risque : lorsque la synchronisation des empreintes de mots de passe est activée, le compte utilisé par Entra Connect possède des droits de réplication sur l'annuaire. Il peut donc obtenir les empreintes de **tous les mots de passe**, même s'il n'envoie vers le cloud qu'une version retraitée de ces empreintes — c'est une cible critique, aussi sensible qu'un contrôleur de domaine. Les erreurs de configuration courantes : synchronisation de comptes admin vers le cloud (le compte Domain Admin ne devrait PAS être synchronisé), pas de filtering (tous les comptes sont synchronisés, y compris les comptes de service et les comptes à privilèges), et serveur AD Connect non durci (pas de tiering, pas de monitoring, pas d'EDR).
 
+## L'ordre dans lequel tout redémarre
+
+Imaginez une coupure électrique générale. Le courant revient et tout s'allume en même temps. Les serveurs demandent l'heure, un nom, une adresse, une identité, et n'obtiennent rien, car les machines qui fournissent ces services démarrent aussi. Certains logiciels attendent patiemment. D'autres s'arrêtent sur une erreur et ne réessaient jamais.
+
 ```mermaid
 flowchart TB
     A[Électricité et réseau] --> B[Stockage et hyperviseurs]
@@ -48,10 +52,6 @@ flowchart TB
     E --> F[Postes, terminaux<br/>et partenaires]
 ```
 
-
-## L'ordre dans lequel tout redémarre
-
-Imaginez une coupure électrique générale. Le courant revient et tout s'allume en même temps. Les serveurs demandent l'heure, un nom, une adresse, une identité, et n'obtiennent rien, car les machines qui fournissent ces services démarrent aussi. Certains logiciels attendent patiemment. D'autres s'arrêtent sur une erreur et ne réessaient jamais.
 
 Écrire l'ordre de démarrage révèle les dépendances cachées. En général, on relance le réseau, le stockage et l'hyperviseur, puis le DNS, l'heure et l'annuaire, puis les bases de données, et enfin les applications. Les surprises apparaissent dans les détails : l'hyperviseur qui utilise l'annuaire pour connecter ses administrateurs, alors que l'annuaire est une machine virtuelle qu'il héberge ; ou le stockage déclaré par son nom, alors que le DNS n'est pas encore là.
 

@@ -15,13 +15,13 @@ up:
 
 **Kubernetes** : pods (la plus petite unité — 1+ containers), deployments (gestion du cycle de vie des pods), services (exposition réseau des pods), namespaces (isolation logique), ConfigMaps (configuration), Secrets (données sensibles — encodées en base64, PAS chiffrées par défaut → utiliser un KMS externe), Ingress (exposition HTTP/HTTPS externe ; l'API est figée au profit de Gateway API, et le contrôleur le plus répandu, Ingress NGINX, ne reçoit plus de correctifs depuis mars 2026[^ingress]). La sécurité K8s : **RBAC** (Role-Based Access Control — le mécanisme d'autorisation ; risque : cluster-admin attribué à tout le monde), **Network Policies** (segmentation réseau entre pods — par défaut, tous les pods peuvent communiquer entre eux), **Pod Security Standards** (baseline/restricted — restreindre les capabilities, forcer le non-root). Les risques majeurs : API server exposé sur Internet sans authentification, RBAC trop permissif, secrets en clair dans les ConfigMaps, images non vérifiées, et mouvement latéral entre pods (sans Network Policies, compromettre un pod = accéder à tous les pods du cluster). Le **service mesh** (Istio, Linkerd) ajoute le mTLS automatique entre tous les services, le rate limiting, et l'observabilité — couche d'infrastructure sécurité pour les microservices.
 
-![Un nœud maître avec API Server, contrôleur, ordonnanceur et etcd ; deux nœuds avec Kubelet, Kube-Proxy et pods](../../../../assets/infrastructure-it-kubernetes-architecture.webp)
-
-*Autant d’objets à maintenir : le plan de contrôle en vert (aujourd’hui appelé « control plane »), les nœuds en bleu, et les images qui tournent dans les pods. Image : Khtan66, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kubernetes.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
-
 ## Ce qui change quand un serveur ne vit que dix minutes
 
 Sur un serveur classique, on installe un correctif. Un conteneur, lui, ne se répare pas : on reconstruit l'image, puis on remplace toutes les copies en service. C'est plus propre, mais cela demande de savoir quelles images tournent et depuis quand. Une image construite il y a un an contient les failles d'il y a un an, même si elle a été démarrée ce matin.
+
+![Un nœud maître avec API Server, contrôleur, ordonnanceur et etcd ; deux nœuds avec Kubelet, Kube-Proxy et pods](../../../../assets/infrastructure-it-kubernetes-architecture.webp)
+
+*Autant d’objets à maintenir : le plan de contrôle en vert (aujourd’hui appelé « control plane »), les nœuds en bleu, et les images qui tournent dans les pods. Image : Khtan66, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Kubernetes.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
 L'enquête change aussi. Le conteneur attaqué a pu disparaître avant que quelqu'un le regarde, avec ses fichiers et ses journaux. Il faut donc envoyer les journaux à l'extérieur en continu, garder les événements du cluster et savoir mettre un pod de côté sans le détruire. Prévoir ce geste à l'avance, et l'essayer une fois, évite de supprimer la seule preuve en voulant bien faire.
 

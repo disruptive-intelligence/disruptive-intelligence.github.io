@@ -41,8 +41,6 @@ Suivre une seule action de bout en bout relie toutes ces notions. Un employé de
 
 Le poste ouvre ensuite une connexion TCP sur le port 443. Les deux machines échangent trois messages pour vérifier qu'elles s'entendent bien. Vient alors TLS : le serveur présente son certificat, le navigateur vérifie qu'il porte le bon nom, qu'il n'est pas expiré et qu'une autorité connue l'a signé. Les deux côtés fabriquent une clé temporaire. C'est seulement après tout cela que la première requête HTTP part, déjà chiffrée. L'ensemble prend souvent moins de deux dixièmes de seconde.
 
-Cette histoire sert aussi de méthode de dépannage. Quand « le site ne marche pas », remontez les étapes dans l'ordre. Le nom se résout-il ? La machine répond-elle ? Le port est-il ouvert ? Le certificat est-il valable ? L'application renvoie-t-elle une erreur ? Chaque réponse élimine une couche entière, alors qu'un redémarrage au hasard n'apprend rien, même quand il fonctionne.
-
 ```mermaid
 flowchart TB
     A[Le poste demande<br/>l'adresse du nom] --> B[Le DNS répond<br/>avec une adresse IP]
@@ -52,6 +50,8 @@ flowchart TB
     E --> F[Requête HTTP<br/>déjà chiffrée]
 ```
 
+
+Cette histoire sert aussi de méthode de dépannage. Quand « le site ne marche pas », remontez les étapes dans l'ordre. Le nom se résout-il ? La machine répond-elle ? Le port est-il ouvert ? Le certificat est-il valable ? L'application renvoie-t-elle une erreur ? Chaque réponse élimine une couche entière, alors qu'un redémarrage au hasard n'apprend rien, même quand il fonctionne.
 
 ## Ce que chaque étape laisse derrière elle
 

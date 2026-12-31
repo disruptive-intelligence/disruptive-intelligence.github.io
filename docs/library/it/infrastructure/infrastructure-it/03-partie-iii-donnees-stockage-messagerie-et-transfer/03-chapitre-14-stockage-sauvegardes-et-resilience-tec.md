@@ -33,13 +33,13 @@ Une sauvegarde réussie affiche une coche verte. Elle ne dit pas combien de temp
 
 Si la direction pensait redémarrer en quatre heures, la découverte doit avoir lieu maintenant, autour d'une table. On choisit alors ce qui revient d'abord, on accélère certaines sauvegardes, ou l'on change la promesse. Ces deux mesures portent un nom : le **RTO** est le temps d'arrêt acceptable, le **RPO** est la quantité de données que l'on accepte de perdre. Tant qu'elles n'ont pas été comparées à un essai réel, ce sont des souhaits.
 
-![Pile de cartouches de sauvegarde LTO dans leurs boîtiers en plastique](../../../../assets/infrastructure-it-cartouches-lto.webp)
-
-*Une bande rangée sur une étagère ne peut pas être chiffrée à distance. Photo : [Hannes Grobe](https://commons.wikimedia.org/w/index.php?curid=22033197), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.fr).*
-
 ## Restaurer dans un endroit propre
 
 Après une attaque, remettre les machines sauvegardées sur le même réseau peut remettre l'attaquant en place. Il a pu entrer trois semaines plus tôt, et son accès se trouve alors dans la sauvegarde. On prépare donc un environnement séparé, où l'on restaure, examine, corrige et change les secrets avant de rouvrir.
+
+![Pile de cartouches de sauvegarde LTO dans leurs boîtiers en plastique](../../../../assets/infrastructure-it-cartouches-lto.webp)
+
+*Une bande rangée sur une étagère ne peut pas être chiffrée à distance. Photo : [Hannes Grobe](https://commons.wikimedia.org/w/index.php?curid=22033197), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/deed.fr).*
 
 La difficulté est de choisir la date. Trop récente, elle contient l'intrus ; trop ancienne, elle fait perdre du travail. C'est l'enquête qui donne la réponse, et c'est pourquoi l'équipe de restauration et l'équipe d'enquête doivent se parler dès le premier jour. On peut aussi reconstruire les systèmes à neuf et ne reprendre que les données, ce qui est plus long mais plus sûr pour les serveurs les plus sensibles.
 

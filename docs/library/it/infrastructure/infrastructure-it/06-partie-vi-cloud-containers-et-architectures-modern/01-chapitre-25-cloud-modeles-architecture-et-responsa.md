@@ -15,13 +15,13 @@ Les concepts cloud transversaux : régions et zones de disponibilité (résilien
 
 Les **erreurs de configuration** les plus courantes : S3 bucket public (données exposées sur Internet), security group 0.0.0.0/0 sur SSH (le serveur est accessible depuis n'importe où), IAM trop permissif (AdministratorAccess pour tout le monde), logs non activés (CloudTrail/Activity Log désactivés → aucune traçabilité), et chiffrement désactivé (données au repos en clair).
 
-![Rangées de serveurs sur des rayonnages dans un centre de données](../../../../assets/infrastructure-it-centre-donnees.webp)
-
-*Un centre de données en Lituanie. Le cloud, c'est d'abord cela : des machines, dans un bâtiment, chez quelqu'un. Image : BalticServers.com, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
-
 ## Tracer la ligne de responsabilité service par service
 
 La formule « le fournisseur sécurise le cloud, vous sécurisez ce que vous y mettez » se retient bien, mais reste floue. Prenons une base de données gérée. Le fournisseur remplace les disques, met à jour le moteur et fait les sauvegardes. Vous décidez qui se connecte, si la base est visible d'Internet, combien de jours les sauvegardes sont gardées et si quelqu'un peut les supprimer. Une fuite causée par un accès ouvert à tous reste donc votre affaire, même si le service est « géré ».
+
+![Rangées de serveurs sur des rayonnages dans un centre de données](../../../../assets/infrastructure-it-centre-donnees.webp)
+
+*Un centre de données en Lituanie. Le cloud, c'est d'abord cela : des machines, dans un bâtiment, chez quelqu'un. Image : BalticServers.com, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:BalticServers_data_center.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/deed.fr).*
 
 L'exercice se fait dans un tableau, pour chaque service important : qui corrige, qui sauvegarde, qui surveille, qui prévient en cas d'incident. Les cases vides sont les plus intéressantes. Pour un logiciel en ligne, la sauvegarde est la surprise habituelle. Le fournisseur se protège de ses propres pannes. Il ne garantit pas toujours de vous rendre un dossier supprimé par erreur il y a quatre mois.
 

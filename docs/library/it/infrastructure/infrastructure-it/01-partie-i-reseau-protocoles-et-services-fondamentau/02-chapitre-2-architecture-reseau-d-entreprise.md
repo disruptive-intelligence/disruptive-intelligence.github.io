@@ -33,13 +33,13 @@ Le schéma type : Internet → firewall externe (+ WAF) → DMZ (reverse proxy, 
 
 NAT (Network Address Translation) traduit les adresses IP privées en publiques — permet à plusieurs machines de partager une seule IP publique. VPN (tunnel chiffré — IPSec pour le site-to-site, OpenVPN/WireGuard pour le remote access). Proxy forward (intermédiaire pour les requêtes sortantes — filtrage URL, logging, cache).
 
-![Baie de brassage : des panneaux de prises et des commutateurs reliés par de nombreux câbles](../../../../assets/infrastructure-it-baie-brassage.webp)
-
-*Une baie de brassage : les câbles relient les prises des bureaux aux ports des commutateurs. Image : Dsimic, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
-
 ## Dessiner le réseau à partir des flux, pas des machines
 
 Beaucoup de schémas montrent des boîtes et des traits, sans dire qui a besoin de parler à qui. Or c'est cette seconde information qui permet de protéger quelque chose. Prenez le logiciel de gestion d'entrepôt : il parle à sa base de données, à l'ERP, aux automates et aux terminaux des caristes. Il n'a aucune raison de parler au serveur de messagerie ni aux postes de la comptabilité. Une fois ces quatre flux écrits, la règle de filtrage est presque rédigée.
+
+![Baie de brassage : des panneaux de prises et des commutateurs reliés par de nombreux câbles](../../../../assets/infrastructure-it-baie-brassage.webp)
+
+*Une baie de brassage : les câbles relient les prises des bureaux aux ports des commutateurs. Image : Dsimic, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:19-inch_rackmount_Ethernet_switches_and_patch_panels.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr).*
 
 L'exercice se fait mieux à deux, avec une personne du réseau et une personne du métier. La première sait ce qui circule, la seconde sait pourquoi. Les désaccords sont précieux : un flux que personne ne sait expliquer est soit un oubli dans la documentation, soit un ancien accès à fermer, soit le début d'un incident.
 
