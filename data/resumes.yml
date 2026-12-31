@@ -41,6 +41,7 @@
 "Réponse à incident — synthèse": "Les phases NIST de la réponse à incident, en version courte et pratique."
 
 # Cyber — Vulnérabilités & MCS
+"Chaîne logicielle et CI-CD": "Dépendances, workflows, identités fédérées, provenance et contrôle à l'entrée de la production, avec l'autopsie des grandes compromissions de 2025 et 2026."
 "Vulnerability management & intelligence": "Sources, scoring, exploitabilité réelle et priorisation des vulnérabilités en entreprise."
 "Vulnerability intelligence": "Produire le renseignement sur les failles : identifiants et scores, collecte, preuves d'exploitation, groupes, terrains particuliers, chasse, études de cas et projet final corrigé."
 "Maintien en condition de sécurité (MCS)": "Tenir un système sûr dans la durée : correctifs, configuration, obsolescence et industrialisation."

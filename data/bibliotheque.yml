@@ -78,7 +78,7 @@
           liens: [Certificats numériques et PKI en entreprise]
         - label: 🧩 Applications
           description: "Sécuriser le code, les API et la chaîne de livraison."
-          notes: [Sécurité applicative (AppSec)]
+          notes: [Sécurité applicative (AppSec), Chaîne logicielle et CI-CD]
           liens: [Threat modeling]
     - id: detection
       label: 🛰️ Détection & réponse
