@@ -77,39 +77,6 @@ Ne te juge pas si un chapitre demande deux lectures. **La régularité compte pl
 
 ---
 
-## Table des matières
-
-**Partie 0 — Introduction** *(tu es ici)*
-
-**Partie 1 — Préparer le lab**
-
-**Partie 2 — Inventaire et premières commandes**
-
-**Partie 3 — Comprendre les sorties et l'idempotence**
-
-**Partie 4 — YAML et premiers playbooks**
-
-**Partie 5 — Modules essentiels d'administration Linux**
-
-**Partie 6 — Variables, facts, conditions et boucles**
-
-**Partie 7 — Templates et handlers**
-
-**Partie 8 — Bonnes pratiques débutant**
-
-**Partie 9 — Ansible Vault et secrets**
-
-**Partie 10 — Organiser un projet Ansible**
-
-**Partie 11 — Roles simples**
-
-**Partie 12 — Mini-projets pratiques (récapitulatif)**
-
-**Annexes** — cheat-sheet, erreurs fréquentes, rappel YAML, rappel SSH, écosystème infra, roadmap
-
----
----
-
 ## Sommaire
 
 - [Partie 0 — Introduction](01-partie-0-introduction/index.md)
@@ -138,14 +105,35 @@ Ne te juge pas si un chapitre demande deux lectures. **La régularité compte pl
     - [Chapitre 4.3 — become : les droits root](05-partie-4-yaml-et-premiers-playbooks/03-chapitre-4-3-become-les-droits-root.md)
     - [Chapitre 4.4 — Vérifier avant d'agir : --syntax-check et --check](05-partie-4-yaml-et-premiers-playbooks/04-chapitre-4-4-verifier-avant-d-agir-syntax-check-et.md)
 - [Partie 5 — Modules essentiels d'administration Linux](06-partie-5-modules-essentiels-d-administration-linux.md)
+    - [Chapitre 5.1 — Gérer les paquets (apt / dnf)](06-partie-5-modules-essentiels-d-administration-linux.md#chapitre-51-gerer-les-paquets-apt-dnf)
+    - [Chapitre 5.2 — Gérer les services (service)](06-partie-5-modules-essentiels-d-administration-linux.md#chapitre-52-gerer-les-services-service)
+    - [Chapitre 5.3 — Fichiers et permissions (copy, file)](06-partie-5-modules-essentiels-d-administration-linux.md#chapitre-53-fichiers-et-permissions-copy-file)
+    - [Chapitre 5.4 — Modifier une ligne (lineinfile)](06-partie-5-modules-essentiels-d-administration-linux.md#chapitre-54-modifier-une-ligne-lineinfile)
+    - [Chapitre 5.5 — Utilisateurs et groupes (user, group)](06-partie-5-modules-essentiels-d-administration-linux.md#chapitre-55-utilisateurs-et-groupes-user-group)
 - [Partie 6 — Variables, facts, conditions et boucles](07-partie-6-variables-facts-conditions-et-boucles.md)
+    - [Chapitre 6.1 — Variables et {{ }}](07-partie-6-variables-facts-conditions-et-boucles.md#chapitre-61-variables-et)
+    - [Chapitre 6.2 — group_vars et host_vars](07-partie-6-variables-facts-conditions-et-boucles.md#chapitre-62-group_vars-et-host_vars)
+    - [Chapitre 6.3 — Les facts et le module setup](07-partie-6-variables-facts-conditions-et-boucles.md#chapitre-63-les-facts-et-le-module-setup)
+    - [Chapitre 6.4 — Les conditions (when)](07-partie-6-variables-facts-conditions-et-boucles.md#chapitre-64-les-conditions-when)
+    - [Chapitre 6.5 — Les boucles (loop)](07-partie-6-variables-facts-conditions-et-boucles.md#chapitre-65-les-boucles-loop)
+    - [Chapitre 6.6 — Afficher et diagnostiquer (debug)](07-partie-6-variables-facts-conditions-et-boucles.md#chapitre-66-afficher-et-diagnostiquer-debug)
 - [Partie 7 — Templates et handlers](08-partie-7-templates-et-handlers/index.md)
     - [Chapitre 7.1 — Les templates Jinja2 (template)](08-partie-7-templates-et-handlers/01-chapitre-7-1-les-templates-jinja2-template.md)
     - [Chapitre 7.2 — copy vs template (bien choisir)](08-partie-7-templates-et-handlers/02-chapitre-7-2-copy-vs-template-bien-choisir.md)
     - [Chapitre 7.3 — Les handlers (notify)](08-partie-7-templates-et-handlers/03-chapitre-7-3-les-handlers-notify.md)
 - [Partie 8 — Bonnes pratiques débutant](09-partie-8-bonnes-pratiques-debutant.md)
+    - [Chapitre 8.1 — Lisibilité et modules dédiés](09-partie-8-bonnes-pratiques-debutant.md#chapitre-81-lisibilite-et-modules-dedies)
+    - [Chapitre 8.2 — Vérifier avant d'agir (--check, --diff)](09-partie-8-bonnes-pratiques-debutant.md#chapitre-82-verifier-avant-dagir-check-diff)
+    - [Chapitre 8.3 — Cibler avec prudence (--limit)](09-partie-8-bonnes-pratiques-debutant.md#chapitre-83-cibler-avec-prudence-limit)
+    - [Chapitre 8.4 — Hygiène de sécurité de base](09-partie-8-bonnes-pratiques-debutant.md#chapitre-84-hygiene-de-securite-de-base)
 - [Partie 9 — Ansible vault et secrets](10-partie-9-ansible-vault-et-secrets.md)
+    - [Chapitre 9.1 — Pourquoi ne pas mettre de secret en clair](10-partie-9-ansible-vault-et-secrets.md#chapitre-91-pourquoi-ne-pas-mettre-de-secret-en-clair)
+    - [Chapitre 9.2 — Chiffrer avec Ansible Vault](10-partie-9-ansible-vault-et-secrets.md#chapitre-92-chiffrer-avec-ansible-vault)
+    - [Chapitre 9.3 — Utiliser un secret chiffré](10-partie-9-ansible-vault-et-secrets.md#chapitre-93-utiliser-un-secret-chiffre)
 - [Partie 10 — Organiser un projet Ansible](11-partie-10-organiser-un-projet-ansible.md)
+    - [Chapitre 10.1 — Une arborescence propre](11-partie-10-organiser-un-projet-ansible.md#chapitre-101-une-arborescence-propre)
+    - [Chapitre 10.2 — Le fichier ansible.cfg](11-partie-10-organiser-un-projet-ansible.md#chapitre-102-le-fichier-ansiblecfg)
+    - [Chapitre 10.3 — Git, .gitignore et documentation](11-partie-10-organiser-un-projet-ansible.md#chapitre-103-git-gitignore-et-documentation)
 - [Partie 11 — Roles simples](12-partie-11-roles-simples/index.md)
     - [Chapitre 11.1 — Pourquoi les roles existent](12-partie-11-roles-simples/01-chapitre-11-1-pourquoi-les-roles-existent.md)
     - [Chapitre 11.2 — La structure d'un role](12-partie-11-roles-simples/02-chapitre-11-2-la-structure-d-un-role.md)

@@ -91,36 +91,6 @@ Python a ses propres outils, souvent plus puissants et plus lisibles que les com
 
 -----
 
-## Table des matières
-
-### Partie 1 — Fondamentaux Python (orientés cyber défensive)
-
-1. [Découverte de Python et premier script](01-chapitre-1-decouverte-de-python-et-premier-script.md)
-2. [Variables, types, affichage et saisie utilisateur](02-chapitre-2-variables-types-affichage-et-saisie-uti.md)
-3. [Arguments, terminal et scripts paramétrés](03-chapitre-3-arguments-terminal-et-scripts-parametre.md)
-4. [Opérateurs, calculs et logique](04-chapitre-4-operateurs-calculs-et-logique.md)
-5. Conditions
-6. Chaînes de caractères
-7. Listes et boucles
-8. Fonctions
-9. Dictionnaires
-10. Fichiers, chemins, CSV, JSON
-11. Erreurs, débogage et code propre
-12. Cas pratiques et automatisation
-
-### Partie 2 — Python pour la cybersécurité défensive
-
-13. Regex avec `re` — extraire IP, emails, domaines, URLs, hash
-14. Parsing de logs : SSH, web et événements structurés
-15. Manipulation d'IOC : IP, domaines, URLs, hash
-16. Requêtes HTTP et APIs CTI avec `requests`
-17. JSON avancé pour APIs CTI/SIEM
-18. Calcul de hash avec `hashlib`
-19. Validation d'IP et réseaux avec `ipaddress`
-20. Mini-projets cyber défensifs
-
------
-
 ## Sommaire
 
 - [Chapitre 1 — Découverte de Python et premier script](01-chapitre-1-decouverte-de-python-et-premier-script.md)

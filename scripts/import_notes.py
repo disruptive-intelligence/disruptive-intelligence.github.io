@@ -10,7 +10,7 @@ Le coffre suit l'arborescence de data/bibliotheque.yml : Domaine/NN Rubrique[/So
 Pour chaque note :
   - rubrique = dossiers du coffre (libellés de data/bibliotheque.yml sans emoji ni numéro), ou --to dom/cat ;
   - titre = nom du fichier (la note prévue de même nom, « : » s'écrivant « - »), ou --title ;
-  - propriétés Obsidian lues : format, provenance, niveau, objectif, prerequis, termes, rubrique ;
+  - propriétés Obsidian lues : format, provenance, niveau, objectif, prerequis, termes, rubrique, tomes ;
   - syntaxe Obsidian convertie hors du code : [[Note]], [[#Titre]] et [[Note#Titre]] (page et ancre du titre) -> vrais liens, ![[image]] et images
     locales -> copiées dans docs/library/assets/, liens locaux introuvables -> texte ;
   - titres : le titre de tête laisse la place au titre de la page, les autres « # » descendent d'un niveau ;
@@ -534,7 +534,8 @@ def heading_text(raw, shield):
     text = shield.plain(raw)
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
     text = re.sub(r"<[^>]+>", "", text)
-    return re.sub(r"[*_=]{1,3}", "", text).strip().rstrip("#").strip()
+    # « _ » : seulement celui de l'italique ; « group_vars » le garde (titre affiché et ancre)
+    return re.sub(r"[*=]{1,3}|(?<![^\W_])_{1,3}|_{1,3}(?![^\W_])", "", text).strip().rstrip("#").strip()
 
 
 # Début de titre trop vague pour servir seul (« Chapitre 34 — Cas complet : profilage… ») : titre gardé entier
@@ -692,6 +693,11 @@ def structure(body, shield, sections_only=False):
         h = HEADING.match(line)
         if skipping is not None and h and len(h.group(1)) > skipping:
             continue                                  # titres internes du sommaire : omis avec lui
+        if skipping is not None and h:
+            skipping = None                           # titre de même niveau : le sommaire est fini
+        if h and not started and i not in bounds and TOC_TITLE.match(heading_text(h.group(2), shield)):
+            skipping, current = len(h.group(1)), None  # « ## Table des matières » d'un cours aux chapitres en « # »
+            continue
         if i in bounds:
             lv, kind = bounds[i]
             title = heading_text(h.group(2), shield)
@@ -747,6 +753,7 @@ def structure(body, shield, sections_only=False):
     def tidy(siblings):
         for node in siblings:
             node["title"] = tidy_title(node["title"], acronyms)
+            node["inside"] = [(tidy_title(t, acronyms), github_slug(t)) for t in node.get("inside", [])]
             tidy(node["children"])
 
     tidy(nodes)
@@ -832,6 +839,7 @@ def merge_small(nodes, pre, shield):
         if kids and sum(size(c, shield) for c in kids) / len(kids) < MIN_CHAPTER_AVG:
             for c in kids:                                   # fiches de référentiel : la partie tient en une page
                 node["lines"] += [""] + c["lines"]
+            node["inside"] = [c["title"] for c in kids if kind_of(c["title"]) in ("chapter", "annex")]
             node["children"] = []
         chapter = kind_of(node["title"]) in ("chapter", "annex", "part")
         keep_lab = LAB_TITLE.match(node["title"]) and size(node, shield) > 0
@@ -973,6 +981,17 @@ def strip_numbers(nodes):
         strip_numbers(node["children"])
 
 
+def mark_tomes(nodes, tomes):
+    """Propriété Obsidian « tomes » d'un cours en plusieurs tomes : {« Tome II — Titre »: « Partie VII »}, la partie
+    étant la première du tome. Le sommaire affiche le tome au-dessus d'elle ; adresses et titres ne changent pas."""
+    for tome, first in (tomes.items() if isinstance(tomes, dict) else ()):
+        start = re.compile(re.escape(str(first)) + r"(?!\w)", re.I)
+        node = next((n for n in nodes if start.match(n["title"])), None)
+        if node is None:
+            raise ValueError(f"tomes : « {first} » introuvable pour « {tome} »")
+        node["tome"] = str(tome)
+
+
 def build(vault, rel, tree, title=None, to=None, index=None):
     """Convertit une note ; renvoie (pages {chemin docs/: contenu}, images, remarques)."""
     source = vault / rel
@@ -1038,9 +1057,16 @@ def build(vault, rel, tree, title=None, to=None, index=None):
                 node["up"] = up
 
         def summary(siblings, depth=0):
-            return "\n".join("    " * depth + f"- [{n['title']}]({LINK_MARK}{n['path']})"
-                             + ("\n" + summary(n["children"], depth + 1) if n["children"] else "")
-                             for n in siblings)
+            out = []
+            for n in siblings:
+                if n.get("tome"):                      # « tomes » : un intertitre avant la première partie du tome
+                    out.append(f"\n### {n['tome']}\n")
+                out.append("    " * depth + f"- [{n['title']}]({LINK_MARK}{n['path']})")
+                if n["children"]:
+                    out.append(summary(n["children"], depth + 1))
+                # chapitres courts réunis dans la page de leur partie : un lien vers chacun, à son ancre
+                out += ["    " * (depth + 1) + f"- [{t}](#{frag})" for t, frag in n.get("inside", [])]
+            return "\n".join(out).strip("\n")
 
         def emit(siblings):
             for node in siblings:
@@ -1050,13 +1076,16 @@ def build(vault, rel, tree, title=None, to=None, index=None):
                 content = "\n".join(page_lines(node)).strip("\n")
                 if node["children"]:
                     content += f"\n\n## Dans cette partie\n\n{summary(node['children'])}"
-                pages.append((node["path"], content, {"title": node["title"], "source": meta["source"],
-                                                      "note": title, "up": up}))
+                head = {"title": node["title"], "source": meta["source"], "note": title, "up": up}
+                if node.get("tome"):                   # menu des cours (hooks/portal.py) : même intertitre
+                    head["tome"] = node["tome"]
+                pages.append((node["path"], content, head))
                 for key in (github_slug(node["title"]), toc_slugify(node["title"], "-")):
                     tops.setdefault(key, (node["path"], None))   # titre devenu celui de la page
                 emit(node["children"])
 
         place(nodes, folder, [])
+        mark_tomes(nodes, props.get("tomes"))
         pre = "\n".join(rebase(pre.split("\n")))       # introduction : ses titres juste sous celui de la page
         pages.append((entry, (pre + "\n\n" if pre.strip() else "") + f"## Sommaire\n\n{summary(nodes)}", meta))
         emit(nodes)

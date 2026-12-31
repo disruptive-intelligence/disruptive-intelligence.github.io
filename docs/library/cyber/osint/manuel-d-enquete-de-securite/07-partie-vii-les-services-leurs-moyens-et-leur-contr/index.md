@@ -5,6 +5,7 @@ note: Manuel d'enquête de sécurité
 up:
 - - Manuel d'enquête de sécurité
   - ../index.md
+tome: Tome II — La dimension institutionnelle
 ---
 
 Le premier tome apprenait à enquêter avec les moyens d'une organisation ordinaire. Celui-ci décrit la **dimension institutionnelle** : qui sont les services de l'État, ce que la loi leur permet, comment ils sont contrôlés, et comment se déroulent les procédures qui ouvrent un accès sensible. Tout provient de textes et de rapports publics. Le lecteur n'y trouvera aucune méthode interne, parce que l'auteur n'en connaît pas et parce qu'un cours public n'est pas l'endroit pour en discuter.

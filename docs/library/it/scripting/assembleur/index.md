@@ -202,79 +202,6 @@ Ne te juge pas. La patience compte plus que la vitesse.
 
 ---
 
-## Table des matières
-
-**PARTIE 0 — PRÉAMBULE** *(tu es ici)*
-
-**PARTIE I — COMPRENDRE LA MACHINE**
-
-1. [Qu'est-ce que l'assembleur et pourquoi l'apprendre ?](01-partie-i-comprendre-la-machine/01-chapitre-1-qu-est-ce-que-l-assembleur-et-pourquoi.md)
-2. [CPU, RAM, registres : le modèle mental minimum](01-partie-i-comprendre-la-machine/02-chapitre-2-cpu-ram-registres-le-modele-mental-mini.md)
-3. [Binaire, hexadécimal, ASCII et tailles de données](01-partie-i-comprendre-la-machine/03-chapitre-3-binaire-hexadecimal-ascii-et-tailles-de.md)
-
-**PARTIE II — INSTALLER, ÉCRIRE, EXÉCUTER**
-
-4. [Environnement de travail et premier programme](02-partie-ii-installer-ecrire-executer/01-chapitre-4-environnement-de-travail-et-premier-pro.md)
-5. [Anatomie d'un fichier .asm](02-partie-ii-installer-ecrire-executer/02-chapitre-5-anatomie-d-un-fichier-asm.md)
-6. [Premier affichage avec `write`](02-partie-ii-installer-ecrire-executer/03-chapitre-6-premier-affichage-avec-write.md)
-
-**PARTIE III — REGISTRES, CALCULS ET OBSERVATION**
-
-7. [Déplacer des données avec `mov`](03-partie-iii-registres-calculs-et-observation/01-chapitre-7-deplacer-des-donnees-avec-mov.md)
-8. [Calculer avec les registres](03-partie-iii-registres-calculs-et-observation/02-chapitre-8-calculer-avec-les-registres.md)
-9. [GDB pour observer les registres](03-partie-iii-registres-calculs-et-observation/03-chapitre-9-gdb-pour-observer-les-registres.md)
-
-**PARTIE IV — MÉMOIRE, ADRESSES ET CHAÎNES**
-
-10. [Mémoire, adresses et variables](04-partie-iv-memoire-adresses-et-chaines/01-chapitre-10-memoire-adresses-et-variables.md)
-11. [Chaînes de caractères et octets](04-partie-iv-memoire-adresses-et-chaines/02-chapitre-11-chaines-de-caracteres-et-octets.md)
-12. [`lea` et modes d'adressage](04-partie-iv-memoire-adresses-et-chaines/03-chapitre-12-lea-et-modes-d-adressage.md)
-
-**PARTIE V — ENTRÉES, SORTIES ET CONVERSIONS**
-
-13. [Lire au clavier avec `read`](05-partie-v-entrees-sorties-et-conversions/01-chapitre-13-lire-au-clavier-avec-read.md)
-14. [Convertir texte et nombres](05-partie-v-entrees-sorties-et-conversions/02-chapitre-14-convertir-texte-et-nombres.md)
-15. [Fichiers et syscalls utiles](05-partie-v-entrees-sorties-et-conversions/03-chapitre-15-fichiers-et-syscalls-utiles.md)
-
-**PARTIE VI — LOGIQUE ET CONTRÔLE DE FLUX**
-
-16. [Comparaisons, flags et sauts](06-partie-vi-logique-et-controle-de-flux/01-chapitre-16-comparaisons-flags-et-sauts.md)
-17. [Boucles](06-partie-vi-logique-et-controle-de-flux/02-chapitre-17-boucles.md)
-
-**PARTIE VII — PILE ET FONCTIONS**
-
-18. [La pile avec `push`, `pop` et `rsp`](07-partie-vii-pile-et-fonctions/01-chapitre-18-la-pile-avec-push-pop-et-rsp.md)
-19. [Fonctions avec `call` et `ret`](07-partie-vii-pile-et-fonctions/02-chapitre-19-fonctions-avec-call-et-ret.md)
-20. [Stack frame, `rbp` et variables locales](07-partie-vii-pile-et-fonctions/03-chapitre-20-stack-frame-rbp-et-variables-locales.md)
-
-**PARTIE VIII — LIEN AVEC C ET LIBC**
-
-21. [Appeler la libc depuis l'assembleur](08-partie-viii-lien-avec-c-et-libc/01-chapitre-21-appeler-la-libc-depuis-l-assembleur.md)
-22. [Du C vers l'assembleur](08-partie-viii-lien-avec-c-et-libc/02-chapitre-22-du-c-vers-l-assembleur.md)
-
-**PARTIE IX — LECTURE DE BINAIRES ET REVERSE DÉBUTANT**
-
-23. [Désassembler un binaire ELF](09-partie-ix-lecture-de-binaires-et-reverse-debutant/01-chapitre-23-desassembler-un-binaire-elf.md)
-24. [Reverse engineering débutant avec GDB](09-partie-ix-lecture-de-binaires-et-reverse-debutant/02-chapitre-24-reverse-engineering-debutant-avec-gdb.md)
-
-**PARTIE X — SYNTHÈSE**
-
-25. [Récapitulatif complet du débutant](10-partie-x-synthese-et-boite-a-outils/01-chapitre-25-recapitulatif-complet-du-debutant.md)
-
-**ANNEXES**
-
-- A. [Syntaxe AT&T pour la lecture](11-annexes.md#annexe-a-syntaxe-att-pour-la-lecture)
-- B. [x86 32 bits vs x86-64](11-annexes.md#annexe-b-x86-32-bits-vs-x86-64)
-- C. [Linux System V ABI vs Windows x64 ABI](11-annexes.md#annexe-c-linux-system-v-abi-vs-windows-x64-abi)
-- D. [Nombres signés, complément à deux et débordements](11-annexes.md#annexe-d-nombres-signes-complement-a-deux-et-debordements)
-- E. [Little-endian](11-annexes.md#annexe-e-little-endian)
-- F. [Makefile et commandes utiles](11-annexes.md#annexe-f-makefile-et-commandes-utiles)
-- G. [Glossaire assembleur / reverse](11-annexes.md#annexe-g-glossaire-assembleur-reverse)
-- H. [Panorama des outils de reverse](11-annexes.md#annexe-h-panorama-des-outils-de-reverse)
-- I. [Suite logique après ce cours](11-annexes.md#annexe-i-suite-logique-apres-ce-cours)
-
----
-
 ## Sommaire
 
 - [Partie I — Comprendre la machine](01-partie-i-comprendre-la-machine/index.md)
@@ -313,3 +240,12 @@ Ne te juge pas. La patience compte plus que la vitesse.
 - [Partie X — Synthèse et boîte à outils](10-partie-x-synthese-et-boite-a-outils/index.md)
     - [Chapitre 25 — Récapitulatif complet du débutant](10-partie-x-synthese-et-boite-a-outils/01-chapitre-25-recapitulatif-complet-du-debutant.md)
 - [Annexes](11-annexes.md)
+    - [Annexe A — Syntaxe AT&T pour la lecture](11-annexes.md#annexe-a-syntaxe-att-pour-la-lecture)
+    - [Annexe B — x86 32 bits vs x86-64](11-annexes.md#annexe-b-x86-32-bits-vs-x86-64)
+    - [Annexe C — Linux System V ABI vs Windows x64 ABI](11-annexes.md#annexe-c-linux-system-v-abi-vs-windows-x64-abi)
+    - [Annexe D — Nombres signés, complément à deux et débordements](11-annexes.md#annexe-d-nombres-signes-complement-a-deux-et-debordements)
+    - [Annexe E — Little-endian](11-annexes.md#annexe-e-little-endian)
+    - [Annexe F — Makefile et commandes utiles](11-annexes.md#annexe-f-makefile-et-commandes-utiles)
+    - [Annexe G — Glossaire assembleur / reverse](11-annexes.md#annexe-g-glossaire-assembleur-reverse)
+    - [Annexe H — Panorama des outils de reverse](11-annexes.md#annexe-h-panorama-des-outils-de-reverse)
+    - [Annexe I — Suite logique après ce cours](11-annexes.md#annexe-i-suite-logique-apres-ce-cours)

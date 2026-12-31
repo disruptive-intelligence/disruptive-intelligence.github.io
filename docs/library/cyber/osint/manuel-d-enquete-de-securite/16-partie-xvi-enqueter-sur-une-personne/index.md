@@ -5,6 +5,7 @@ note: Manuel d'enquête de sécurité
 up:
 - - Manuel d'enquête de sécurité
   - ../index.md
+tome: Tome IV — Enquêter sur une personne, retrouver quelqu'un
 ---
 
 COMMENT TRAVAILLENT LES SERVICES

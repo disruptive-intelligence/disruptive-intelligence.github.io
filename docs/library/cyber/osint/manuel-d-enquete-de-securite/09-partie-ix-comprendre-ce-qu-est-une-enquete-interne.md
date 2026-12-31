@@ -5,6 +5,7 @@ note: Manuel d'enquête de sécurité
 up:
 - - Manuel d'enquête de sécurité
   - index.md
+tome: Tome III — L'enquête interne, après un incident
 ---
 
 Le tome III commence ici. On quitte la vérification préalable d'une personne pour l'enquête **après un événement**. La question change : il ne s'agit plus d'apprécier un risque, mais d'établir ce qui s'est passé. Les règles deviennent plus strictes, parce que quelqu'un peut perdre son emploi ou sa réputation.

@@ -2,7 +2,7 @@
 title: JavaScript
 source: IT/07 Scripting & programmation/Langages/JavaScript.md
 format: cours
-revue: '2026-06-14'
+revue: '2026-12-31'
 ---
 
 *De zéro aux scripts web, au DOM, aux APIs et aux bases de la sécurité web*
@@ -146,102 +146,47 @@ Pont rapide pour les profils Python : ce que tu appelais `print()` devient `cons
 
 -----
 
-## Table des matières
-
-
-### Partie 0 — Ouverture
-*(Glossaire, Comment penser JavaScript, différence avec Python/Bash, Boîte à risques — ci-dessus.)*
-
-
-### Partie 1 — Fondamentaux du langage
-
-*(dans la console et un premier fichier)*
-
-1. Découverte de JavaScript et premier code
-2. Console, fichier `.js` et page minimale
-3. Variables et types
-4. Opérateurs, comparaisons et logique
-5. Conditions
-6. Boucles
-
-
-### Partie 2 — Structurer les données et le code
-
-7. Fonctions
-8. Chaînes de caractères et l'objet `URL`
-9. Regex simples pour OSINT / SOC *(chapitre court)*
-10. Tableaux et méthodes utiles (`map`, `filter`, `find`…)
-11. Objets
-12. JSON
-13. Erreurs, exceptions et débogage
-
-
-### Partie 3 — JavaScript dans le navigateur : DOM et événements
-
-14. Le DOM : comprendre et sélectionner
-15. Modifier le DOM en sécurité (`textContent` vs `innerHTML`)
-16. Événements
-17. Formulaires et limites de la validation côté client
-
-
-### Partie 4 — Stockage navigateur et sécurité des données client
-
-18. LocalStorage et SessionStorage
-19. Cookies et les limites de JavaScript
-
-
-### Partie 5 — Le web dynamique : requêtes HTTP et asynchrone
-
-20. Comprendre l'asynchrone
-21. Promesses
-22. `fetch` et requêtes HTTP
-23. `async` / `await`
-24. CORS : comprendre le blocage
-
-
-### Partie 6 — Node.js : automatiser et scripter hors navigateur
-
-25. Découverte de Node.js
-26. Lire et écrire des fichiers
-27. Arguments et petits outils CLI
-28. Modules
-29. `npm`, `package.json` et dépendances
-
 ## Sommaire
 
-- [Partie 7 — Sécurité web côté client : synthèse défensive](01-partie-7-securite-web-cote-client-synthese-defensi/index.md)
-    - [Chapitre 1 — Découverte de JavaScript et premier code](01-partie-7-securite-web-cote-client-synthese-defensi/01-chapitre-1-decouverte-de-javascript-et-premier-cod.md)
-    - [Chapitre 2 — Console, fichier .js et page minimale](01-partie-7-securite-web-cote-client-synthese-defensi/02-chapitre-2-console-fichier-js-et-page-minimale.md)
-    - [Chapitre 3 — Variables et types](01-partie-7-securite-web-cote-client-synthese-defensi/03-chapitre-3-variables-et-types.md)
-    - [Chapitre 4 — Opérateurs, comparaisons et logique](01-partie-7-securite-web-cote-client-synthese-defensi/04-chapitre-4-operateurs-comparaisons-et-logique.md)
-    - [Chapitre 5 — Conditions](01-partie-7-securite-web-cote-client-synthese-defensi/05-chapitre-5-conditions.md)
-    - [Chapitre 6 — Boucles](01-partie-7-securite-web-cote-client-synthese-defensi/06-chapitre-6-boucles.md)
-    - [Chapitre 7 — Fonctions](01-partie-7-securite-web-cote-client-synthese-defensi/07-chapitre-7-fonctions.md)
-    - [Chapitre 8 — Chaînes de caractères et l'objet URL](01-partie-7-securite-web-cote-client-synthese-defensi/08-chapitre-8-chaines-de-caracteres-et-l-objet-url.md)
-    - [Chapitre 9 — Regex simples pour OSINT / SOC](01-partie-7-securite-web-cote-client-synthese-defensi/09-chapitre-9-regex-simples-pour-osint-soc.md)
-    - [Chapitre 10 — Tableaux et méthodes utiles](01-partie-7-securite-web-cote-client-synthese-defensi/10-chapitre-10-tableaux-et-methodes-utiles.md)
-    - [Chapitre 11 — Objets](01-partie-7-securite-web-cote-client-synthese-defensi/11-chapitre-11-objets.md)
-    - [Chapitre 12 — JSON](01-partie-7-securite-web-cote-client-synthese-defensi/12-chapitre-12-json.md)
-    - [Chapitre 13 — Erreurs, exceptions et débogage](01-partie-7-securite-web-cote-client-synthese-defensi/13-chapitre-13-erreurs-exceptions-et-debogage.md)
-    - [Chapitre 14 — Le DOM : comprendre et sélectionner](01-partie-7-securite-web-cote-client-synthese-defensi/14-chapitre-14-le-dom-comprendre-et-selectionner.md)
-    - [Chapitre 15 — Modifier le DOM en sécurité (textContent vs innerHTML)](01-partie-7-securite-web-cote-client-synthese-defensi/15-chapitre-15-modifier-le-dom-en-securite-textconten.md)
-    - [Chapitre 16 — Événements](01-partie-7-securite-web-cote-client-synthese-defensi/16-chapitre-16-evenements.md)
-    - [Chapitre 17 — Formulaires et limites de la validation côté client](01-partie-7-securite-web-cote-client-synthese-defensi/17-chapitre-17-formulaires-et-limites-de-la-validatio.md)
-    - [Chapitre 18 — LocalStorage et SessionStorage](01-partie-7-securite-web-cote-client-synthese-defensi/18-chapitre-18-localstorage-et-sessionstorage.md)
-    - [Chapitre 19 — Cookies et les limites de JavaScript](01-partie-7-securite-web-cote-client-synthese-defensi/19-chapitre-19-cookies-et-les-limites-de-javascript.md)
-    - [Chapitre 20 — Comprendre l'asynchrone](01-partie-7-securite-web-cote-client-synthese-defensi/20-chapitre-20-comprendre-l-asynchrone.md)
-    - [Chapitre 21 — Promesses](01-partie-7-securite-web-cote-client-synthese-defensi/21-chapitre-21-promesses.md)
-    - [Chapitre 22 — fetch et requêtes HTTP](01-partie-7-securite-web-cote-client-synthese-defensi/22-chapitre-22-fetch-et-requetes-http.md)
-    - [Chapitre 23 — async / await](01-partie-7-securite-web-cote-client-synthese-defensi/23-chapitre-23-async-await.md)
-    - [Chapitre 24 — CORS : comprendre le blocage](01-partie-7-securite-web-cote-client-synthese-defensi/24-chapitre-24-cors-comprendre-le-blocage.md)
-    - [Chapitre 25 — Découverte de Node.js](01-partie-7-securite-web-cote-client-synthese-defensi/25-chapitre-25-decouverte-de-node-js.md)
-    - [Chapitre 26 — Lire et écrire des fichiers](01-partie-7-securite-web-cote-client-synthese-defensi/26-chapitre-26-lire-et-ecrire-des-fichiers.md)
-    - [Chapitre 27 — Arguments et petits outils CLI](01-partie-7-securite-web-cote-client-synthese-defensi/27-chapitre-27-arguments-et-petits-outils-cli.md)
-    - [Chapitre 28 — Modules](01-partie-7-securite-web-cote-client-synthese-defensi/28-chapitre-28-modules.md)
-    - [Chapitre 29 — npm, package.json et dépendances](01-partie-7-securite-web-cote-client-synthese-defensi/29-chapitre-29-npm-package-json-et-dependances.md)
-    - [Chapitre 30 — XSS et DOM XSS expliqués](01-partie-7-securite-web-cote-client-synthese-defensi/30-chapitre-30-xss-et-dom-xss-expliques.md)
-    - [Chapitre 31 — CSP, en-têtes et défenses navigateur](01-partie-7-securite-web-cote-client-synthese-defensi/31-chapitre-31-csp-en-tetes-et-defenses-navigateur.md)
-    - [Chapitre 32 — Le réflexe fondamental](01-partie-7-securite-web-cote-client-synthese-defensi/32-chapitre-32-le-reflexe-fondamental.md)
-    - [Chapitre 33 — Lire un script JavaScript inconnu](01-partie-7-securite-web-cote-client-synthese-defensi/33-chapitre-33-lire-un-script-javascript-inconnu.md)
-- [Synthèse finale & cheat-sheets](02-synthese-finale-cheat-sheets.md)
-- [Annexes](03-annexes.md)
+- [Partie 1 — Fondamentaux du langage](01-partie-1-fondamentaux-du-langage/index.md)
+    - [Chapitre 1 — Découverte de JavaScript et premier code](01-partie-1-fondamentaux-du-langage/01-chapitre-1-decouverte-de-javascript-et-premier-cod.md)
+    - [Chapitre 2 — Console, fichier .js et page minimale](01-partie-1-fondamentaux-du-langage/02-chapitre-2-console-fichier-js-et-page-minimale.md)
+    - [Chapitre 3 — Variables et types](01-partie-1-fondamentaux-du-langage/03-chapitre-3-variables-et-types.md)
+    - [Chapitre 4 — Opérateurs, comparaisons et logique](01-partie-1-fondamentaux-du-langage/04-chapitre-4-operateurs-comparaisons-et-logique.md)
+    - [Chapitre 5 — Conditions](01-partie-1-fondamentaux-du-langage/05-chapitre-5-conditions.md)
+    - [Chapitre 6 — Boucles](01-partie-1-fondamentaux-du-langage/06-chapitre-6-boucles.md)
+- [Partie 2 — Structurer les données et le code](02-partie-2-structurer-les-donnees-et-le-code/index.md)
+    - [Chapitre 7 — Fonctions](02-partie-2-structurer-les-donnees-et-le-code/01-chapitre-7-fonctions.md)
+    - [Chapitre 8 — Chaînes de caractères et l'objet URL](02-partie-2-structurer-les-donnees-et-le-code/02-chapitre-8-chaines-de-caracteres-et-l-objet-url.md)
+    - [Chapitre 9 — Regex simples pour OSINT / SOC](02-partie-2-structurer-les-donnees-et-le-code/03-chapitre-9-regex-simples-pour-osint-soc.md)
+    - [Chapitre 10 — Tableaux et méthodes utiles](02-partie-2-structurer-les-donnees-et-le-code/04-chapitre-10-tableaux-et-methodes-utiles.md)
+    - [Chapitre 11 — Objets](02-partie-2-structurer-les-donnees-et-le-code/05-chapitre-11-objets.md)
+    - [Chapitre 12 — JSON](02-partie-2-structurer-les-donnees-et-le-code/06-chapitre-12-json.md)
+    - [Chapitre 13 — Erreurs, exceptions et débogage](02-partie-2-structurer-les-donnees-et-le-code/07-chapitre-13-erreurs-exceptions-et-debogage.md)
+- [Partie 3 — JavaScript dans le navigateur : DOM et événements](03-partie-3-javascript-dans-le-navigateur-dom-et-even/index.md)
+    - [Chapitre 14 — Le DOM : comprendre et sélectionner](03-partie-3-javascript-dans-le-navigateur-dom-et-even/01-chapitre-14-le-dom-comprendre-et-selectionner.md)
+    - [Chapitre 15 — Modifier le DOM en sécurité (textContent vs innerHTML)](03-partie-3-javascript-dans-le-navigateur-dom-et-even/02-chapitre-15-modifier-le-dom-en-securite-textconten.md)
+    - [Chapitre 16 — Événements](03-partie-3-javascript-dans-le-navigateur-dom-et-even/03-chapitre-16-evenements.md)
+    - [Chapitre 17 — Formulaires et limites de la validation côté client](03-partie-3-javascript-dans-le-navigateur-dom-et-even/04-chapitre-17-formulaires-et-limites-de-la-validatio.md)
+- [Partie 4 — Stockage navigateur et sécurité des données client](04-partie-4-stockage-navigateur-et-securite-des-donne/index.md)
+    - [Chapitre 18 — LocalStorage et SessionStorage](04-partie-4-stockage-navigateur-et-securite-des-donne/01-chapitre-18-localstorage-et-sessionstorage.md)
+    - [Chapitre 19 — Cookies et les limites de JavaScript](04-partie-4-stockage-navigateur-et-securite-des-donne/02-chapitre-19-cookies-et-les-limites-de-javascript.md)
+- [Partie 5 — Le web dynamique : requêtes HTTP et asynchrone](05-partie-5-le-web-dynamique-requetes-http-et-asynchr/index.md)
+    - [Chapitre 20 — Comprendre l'asynchrone](05-partie-5-le-web-dynamique-requetes-http-et-asynchr/01-chapitre-20-comprendre-l-asynchrone.md)
+    - [Chapitre 21 — Promesses](05-partie-5-le-web-dynamique-requetes-http-et-asynchr/02-chapitre-21-promesses.md)
+    - [Chapitre 22 — fetch et requêtes HTTP](05-partie-5-le-web-dynamique-requetes-http-et-asynchr/03-chapitre-22-fetch-et-requetes-http.md)
+    - [Chapitre 23 — async / await](05-partie-5-le-web-dynamique-requetes-http-et-asynchr/04-chapitre-23-async-await.md)
+    - [Chapitre 24 — CORS : comprendre le blocage](05-partie-5-le-web-dynamique-requetes-http-et-asynchr/05-chapitre-24-cors-comprendre-le-blocage.md)
+- [Partie 6 — Node.js : automatiser et scripter hors navigateur](06-partie-6-node-js-automatiser-et-scripter-hors-navi/index.md)
+    - [Chapitre 25 — Découverte de Node.js](06-partie-6-node-js-automatiser-et-scripter-hors-navi/01-chapitre-25-decouverte-de-node-js.md)
+    - [Chapitre 26 — Lire et écrire des fichiers](06-partie-6-node-js-automatiser-et-scripter-hors-navi/02-chapitre-26-lire-et-ecrire-des-fichiers.md)
+    - [Chapitre 27 — Arguments et petits outils CLI](06-partie-6-node-js-automatiser-et-scripter-hors-navi/03-chapitre-27-arguments-et-petits-outils-cli.md)
+    - [Chapitre 28 — Modules](06-partie-6-node-js-automatiser-et-scripter-hors-navi/04-chapitre-28-modules.md)
+    - [Chapitre 29 — npm, package.json et dépendances](06-partie-6-node-js-automatiser-et-scripter-hors-navi/05-chapitre-29-npm-package-json-et-dependances.md)
+- [Partie 7 — Sécurité web côté client : synthèse défensive](07-partie-7-securite-web-cote-client-synthese-defensi/index.md)
+    - [Chapitre 30 — XSS et DOM XSS expliqués](07-partie-7-securite-web-cote-client-synthese-defensi/01-chapitre-30-xss-et-dom-xss-expliques.md)
+    - [Chapitre 31 — CSP, en-têtes et défenses navigateur](07-partie-7-securite-web-cote-client-synthese-defensi/02-chapitre-31-csp-en-tetes-et-defenses-navigateur.md)
+    - [Chapitre 32 — Le réflexe fondamental](07-partie-7-securite-web-cote-client-synthese-defensi/03-chapitre-32-le-reflexe-fondamental.md)
+    - [Chapitre 33 — Lire un script JavaScript inconnu](07-partie-7-securite-web-cote-client-synthese-defensi/04-chapitre-33-lire-un-script-javascript-inconnu.md)
+- [Synthèse finale & cheat-sheets](08-synthese-finale-cheat-sheets.md)
+- [Annexes](09-annexes.md)

@@ -2,7 +2,7 @@
 title: Systèmes technologiques (vol. 1)
 source: IT/09 Technologies & prospective/Systèmes technologiques (vol. 1).md
 format: cours
-revue: '2026-12-30'
+revue: '2026-12-31'
 ---
 
 *Comprendre les technologies, leurs contraintes et leur diffusion*
@@ -27,71 +27,6 @@ revue: '2026-12-30'
 
 **Autonomie.** Ce volume est autosuffisant. Aucun renvoi vers le second volume n'est nécessaire à sa compréhension.
 
-
-## Table des matières
-
-**Partie I — Comment lire une technologie**
-
-1. Pourquoi les analyses technologiques échouent
-2. L'échelle d'abstraction
-3. Les neuf conditions de diffusion
-4. Les quatre questions
-5. Ordres de grandeur
-6. L'administration de la preuve technologique
-7. Lois, courbes et heuristiques : ce qui est vrai, et à quel titre
-
-**Partie II — La carte : les briques du monde technologique**
-
-8. Les contraintes qui ne se négocient pas
-9. Information, calcul et logiciel
-10. Semi-conducteurs et électronique
-11. Matière, matériaux et fabrication
-12. Énergie : produire, convertir, stocker, transporter
-13. Réseaux, infrastructures numériques et datacenters
-14. Capteurs, mesure et perception
-15. Intelligence artificielle
-16. Contrôle, actionneurs et robotique
-17. Biologie et biotechnologies
-18. Spatial, orbite et navigation
-19. Calcul non classique : socle conceptuel minimal
-20. Première mise en autonomie : que comprend-on avec la carte seule ?
-
-**Partie III — Pourquoi les technologies gagnent, perdent ou stagnent**
-
-21. La fiabilité : le mur invisible
-22. Le coût et la courbe d'apprentissage
-23. La demande solvable
-24. L'industrialisation
-25. Chaînes d'approvisionnement, matières et géographie
-26. Infrastructures complémentaires et compétences
-27. Standards, effets de réseau et dépendance de sentier
-28. Institutions : norme, droit, responsabilité, assurance
-29. Accident, risque perçu et acceptabilité
-30. Le temps de la diffusion
-31. Le passage à l'échelle change la nature du problème
-32. Goulets mouvants et convergence
-
-**Partie IV — La méthode à l'épreuve : trajectoires closes**
-
-33. Lire une trajectoire sans se raconter d'histoire
-34. Quand le coût s'effondre par la production
-35. Quand la technologie attend son écosystème
-36. Quand une bonne technologie perd
-37. Quand la promesse revient tous les quinze ans
-38. Quand la trajectoire est longue, freinée ou détournée
-39. Ce que treize trajectoires nous apprennent
-
-**Partie V — Raisonner seul**
-
-40. Protocole d'approche d'un domaine inconnu
-41. Décider sous incertitude
-42. Bilan et passerelle
-
-**Sections ajoutées en révision :** 23.6 (un cas de demande absente) · 26.6 (les compétences d'installation) · 29.6 (le dégel) · 30.7 (les durées de vie) · 31.7 (le facteur mille déroulé).
-
-**Annexes.** A Glossaire · B Fiche des neuf conditions · C Fiche de l'échelle d'abstraction · D Fiche des quatre questions · E Fiches d'ordres de grandeur · F Hiérarchie des sources et des preuves · G Catalogue des pièges · H Traçabilité de la doctrine · I Registre des informations périssables · J Registre terminologique · K Modèle de note d'analyse · L Plan de maintenance · M Corrigés des labs.
-
----
 
 ## Comment lire ce volume
 
@@ -136,43 +71,60 @@ revue: '2026-12-30'
     - [Chapitre 6 — L'administration de la preuve technologique](01-partie-i-comment-lire-une-technologie/06-chapitre-6-l-administration-de-la-preuve-technolog.md)
     - [Chapitre 7 — Lois, courbes et heuristiques](01-partie-i-comment-lire-une-technologie/07-chapitre-7-lois-courbes-et-heuristiques.md)
     - [Fin de la Partie I — Bilan](01-partie-i-comment-lire-une-technologie/08-fin-de-la-partie-i-bilan.md)
-    - [Chapitre 8 — Les contraintes qui ne se négocient pas](01-partie-i-comment-lire-une-technologie/09-chapitre-8-les-contraintes-qui-ne-se-negocient-pas.md)
-    - [Bloc A — Énergie et matière](01-partie-i-comment-lire-une-technologie/10-bloc-a-energie-et-matiere.md)
-    - [Bloc B — Information et mesure](01-partie-i-comment-lire-une-technologie/11-bloc-b-information-et-mesure.md)
-    - [Bloc C — Espace, temps et échelle](01-partie-i-comment-lire-une-technologie/12-bloc-c-espace-temps-et-echelle.md)
-    - [Chapitre 9 — Information, calcul et logiciel](01-partie-i-comment-lire-une-technologie/13-chapitre-9-information-calcul-et-logiciel.md)
-    - [Chapitre 10 — Semi-conducteurs et électronique](01-partie-i-comment-lire-une-technologie/14-chapitre-10-semi-conducteurs-et-electronique.md)
-    - [Chapitre 11 — Matière, matériaux et fabrication](01-partie-i-comment-lire-une-technologie/15-chapitre-11-matiere-materiaux-et-fabrication.md)
-    - [Chapitre 12 — Énergie : produire, convertir, stocker, transporter](01-partie-i-comment-lire-une-technologie/16-chapitre-12-energie-produire-convertir-stocker-tra.md)
-    - [Chapitre 13 — Réseaux, infrastructures numériques et datacenters](01-partie-i-comment-lire-une-technologie/17-chapitre-13-reseaux-infrastructures-numeriques-et.md)
-    - [Chapitre 14 — Capteurs, mesure et perception](01-partie-i-comment-lire-une-technologie/18-chapitre-14-capteurs-mesure-et-perception.md)
-    - [Chapitre 15 — Intelligence artificielle](01-partie-i-comment-lire-une-technologie/19-chapitre-15-intelligence-artificielle.md)
-    - [Chapitre 16 — Contrôle, actionneurs et robotique](01-partie-i-comment-lire-une-technologie/20-chapitre-16-controle-actionneurs-et-robotique.md)
-    - [Chapitre 17 — Biologie et biotechnologies](01-partie-i-comment-lire-une-technologie/21-chapitre-17-biologie-et-biotechnologies.md)
-    - [Chapitre 18 — Spatial, orbite et navigation](01-partie-i-comment-lire-une-technologie/22-chapitre-18-spatial-orbite-et-navigation.md)
-    - [Chapitre 19 — Calcul non classique : socle conceptuel minimal](01-partie-i-comment-lire-une-technologie/23-chapitre-19-calcul-non-classique-socle-conceptuel.md)
-    - [Chapitre 20 — Première mise en autonomie](01-partie-i-comment-lire-une-technologie/24-chapitre-20-premiere-mise-en-autonomie.md)
-    - [Chapitre 21 — La fiabilité : le mur invisible](01-partie-i-comment-lire-une-technologie/25-chapitre-21-la-fiabilite-le-mur-invisible.md)
-    - [Chapitre 22 — Le coût et la courbe d'apprentissage](01-partie-i-comment-lire-une-technologie/26-chapitre-22-le-cout-et-la-courbe-d-apprentissage.md)
-    - [Chapitre 23 — La demande solvable](01-partie-i-comment-lire-une-technologie/27-chapitre-23-la-demande-solvable.md)
-    - [Chapitre 24 — L'industrialisation](01-partie-i-comment-lire-une-technologie/28-chapitre-24-l-industrialisation.md)
-    - [Chapitre 25 — Chaînes d'approvisionnement, matières et géographie](01-partie-i-comment-lire-une-technologie/29-chapitre-25-chaines-d-approvisionnement-matieres-e.md)
-    - [Chapitre 26 — Infrastructures complémentaires et compétences](01-partie-i-comment-lire-une-technologie/30-chapitre-26-infrastructures-complementaires-et-com.md)
-    - [Chapitre 27 — Standards, effets de réseau et dépendance de sentier](01-partie-i-comment-lire-une-technologie/31-chapitre-27-standards-effets-de-reseau-et-dependan.md)
-    - [Chapitre 28 — Institutions : norme, droit, responsabilité, assurance](01-partie-i-comment-lire-une-technologie/32-chapitre-28-institutions-norme-droit-responsabilit.md)
-    - [Chapitre 29 — Accident, risque perçu et acceptabilité](01-partie-i-comment-lire-une-technologie/33-chapitre-29-accident-risque-percu-et-acceptabilite.md)
-    - [Chapitre 30 — Le temps de la diffusion](01-partie-i-comment-lire-une-technologie/34-chapitre-30-le-temps-de-la-diffusion.md)
-    - [Chapitre 31 — Le passage à l'échelle change la nature du problème](01-partie-i-comment-lire-une-technologie/35-chapitre-31-le-passage-a-l-echelle-change-la-natur.md)
-    - [Chapitre 32 — Goulets mouvants et convergence](01-partie-i-comment-lire-une-technologie/36-chapitre-32-goulets-mouvants-et-convergence.md)
-    - [Fin de la Partie III — Bilan](01-partie-i-comment-lire-une-technologie/37-fin-de-la-partie-iii-bilan.md)
-    - [Chapitre 33 — Lire une trajectoire sans se raconter d'histoire](01-partie-i-comment-lire-une-technologie/38-chapitre-33-lire-une-trajectoire-sans-se-raconter.md)
-    - [Chapitre 34 — Quand le coût s'effondre par la production](01-partie-i-comment-lire-une-technologie/39-chapitre-34-quand-le-cout-s-effondre-par-la-produc.md)
-    - [Chapitre 35 — Quand la technologie attend son écosystème](01-partie-i-comment-lire-une-technologie/40-chapitre-35-quand-la-technologie-attend-son-ecosys.md)
-    - [Chapitre 36 — Quand une bonne technologie perd](01-partie-i-comment-lire-une-technologie/41-chapitre-36-quand-une-bonne-technologie-perd.md)
-    - [Chapitre 37 — Quand la promesse revient tous les quinze ans](01-partie-i-comment-lire-une-technologie/42-chapitre-37-quand-la-promesse-revient-tous-les-qui.md)
-    - [Chapitre 38 — Quand la trajectoire est longue, freinée ou détournée](01-partie-i-comment-lire-une-technologie/43-chapitre-38-quand-la-trajectoire-est-longue-freine.md)
-    - [Chapitre 39 — Ce que treize trajectoires nous apprennent](01-partie-i-comment-lire-une-technologie/44-chapitre-39-ce-que-treize-trajectoires-nous-appren.md)
-    - [Chapitre 40 — Protocole d'approche d'un domaine inconnu](01-partie-i-comment-lire-une-technologie/45-chapitre-40-protocole-d-approche-d-un-domaine-inco.md)
-    - [Chapitre 41 — Décider sous incertitude](01-partie-i-comment-lire-une-technologie/46-chapitre-41-decider-sous-incertitude.md)
-    - [Chapitre 42 — Bilan et passerelle](01-partie-i-comment-lire-une-technologie/47-chapitre-42-bilan-et-passerelle.md)
-- [Annexes](02-annexes.md)
+- [Partie II — La carte : les briques du monde technologique](02-partie-ii-la-carte-les-briques-du-monde-technologi/index.md)
+    - [Chapitre 8 — Les contraintes qui ne se négocient pas](02-partie-ii-la-carte-les-briques-du-monde-technologi/01-chapitre-8-les-contraintes-qui-ne-se-negocient-pas.md)
+    - [Bloc A — Énergie et matière](02-partie-ii-la-carte-les-briques-du-monde-technologi/02-bloc-a-energie-et-matiere.md)
+    - [Bloc B — Information et mesure](02-partie-ii-la-carte-les-briques-du-monde-technologi/03-bloc-b-information-et-mesure.md)
+    - [Bloc C — Espace, temps et échelle](02-partie-ii-la-carte-les-briques-du-monde-technologi/04-bloc-c-espace-temps-et-echelle.md)
+    - [Chapitre 9 — Information, calcul et logiciel](02-partie-ii-la-carte-les-briques-du-monde-technologi/05-chapitre-9-information-calcul-et-logiciel.md)
+    - [Chapitre 10 — Semi-conducteurs et électronique](02-partie-ii-la-carte-les-briques-du-monde-technologi/06-chapitre-10-semi-conducteurs-et-electronique.md)
+    - [Chapitre 11 — Matière, matériaux et fabrication](02-partie-ii-la-carte-les-briques-du-monde-technologi/07-chapitre-11-matiere-materiaux-et-fabrication.md)
+    - [Chapitre 12 — Énergie : produire, convertir, stocker, transporter](02-partie-ii-la-carte-les-briques-du-monde-technologi/08-chapitre-12-energie-produire-convertir-stocker-tra.md)
+    - [Chapitre 13 — Réseaux, infrastructures numériques et datacenters](02-partie-ii-la-carte-les-briques-du-monde-technologi/09-chapitre-13-reseaux-infrastructures-numeriques-et.md)
+    - [Chapitre 14 — Capteurs, mesure et perception](02-partie-ii-la-carte-les-briques-du-monde-technologi/10-chapitre-14-capteurs-mesure-et-perception.md)
+    - [Chapitre 15 — Intelligence artificielle](02-partie-ii-la-carte-les-briques-du-monde-technologi/11-chapitre-15-intelligence-artificielle.md)
+    - [Chapitre 16 — Contrôle, actionneurs et robotique](02-partie-ii-la-carte-les-briques-du-monde-technologi/12-chapitre-16-controle-actionneurs-et-robotique.md)
+    - [Chapitre 17 — Biologie et biotechnologies](02-partie-ii-la-carte-les-briques-du-monde-technologi/13-chapitre-17-biologie-et-biotechnologies.md)
+    - [Chapitre 18 — Spatial, orbite et navigation](02-partie-ii-la-carte-les-briques-du-monde-technologi/14-chapitre-18-spatial-orbite-et-navigation.md)
+    - [Chapitre 19 — Calcul non classique : socle conceptuel minimal](02-partie-ii-la-carte-les-briques-du-monde-technologi/15-chapitre-19-calcul-non-classique-socle-conceptuel.md)
+    - [Chapitre 20 — Première mise en autonomie](02-partie-ii-la-carte-les-briques-du-monde-technologi/16-chapitre-20-premiere-mise-en-autonomie.md)
+- [Partie III — Pourquoi les technologies gagnent, perdent ou stagnent](03-partie-iii-pourquoi-les-technologies-gagnent-perde/index.md)
+    - [Chapitre 21 — La fiabilité : le mur invisible](03-partie-iii-pourquoi-les-technologies-gagnent-perde/01-chapitre-21-la-fiabilite-le-mur-invisible.md)
+    - [Chapitre 22 — Le coût et la courbe d'apprentissage](03-partie-iii-pourquoi-les-technologies-gagnent-perde/02-chapitre-22-le-cout-et-la-courbe-d-apprentissage.md)
+    - [Chapitre 23 — La demande solvable](03-partie-iii-pourquoi-les-technologies-gagnent-perde/03-chapitre-23-la-demande-solvable.md)
+    - [Chapitre 24 — L'industrialisation](03-partie-iii-pourquoi-les-technologies-gagnent-perde/04-chapitre-24-l-industrialisation.md)
+    - [Chapitre 25 — Chaînes d'approvisionnement, matières et géographie](03-partie-iii-pourquoi-les-technologies-gagnent-perde/05-chapitre-25-chaines-d-approvisionnement-matieres-e.md)
+    - [Chapitre 26 — Infrastructures complémentaires et compétences](03-partie-iii-pourquoi-les-technologies-gagnent-perde/06-chapitre-26-infrastructures-complementaires-et-com.md)
+    - [Chapitre 27 — Standards, effets de réseau et dépendance de sentier](03-partie-iii-pourquoi-les-technologies-gagnent-perde/07-chapitre-27-standards-effets-de-reseau-et-dependan.md)
+    - [Chapitre 28 — Institutions : norme, droit, responsabilité, assurance](03-partie-iii-pourquoi-les-technologies-gagnent-perde/08-chapitre-28-institutions-norme-droit-responsabilit.md)
+    - [Chapitre 29 — Accident, risque perçu et acceptabilité](03-partie-iii-pourquoi-les-technologies-gagnent-perde/09-chapitre-29-accident-risque-percu-et-acceptabilite.md)
+    - [Chapitre 30 — Le temps de la diffusion](03-partie-iii-pourquoi-les-technologies-gagnent-perde/10-chapitre-30-le-temps-de-la-diffusion.md)
+    - [Chapitre 31 — Le passage à l'échelle change la nature du problème](03-partie-iii-pourquoi-les-technologies-gagnent-perde/11-chapitre-31-le-passage-a-l-echelle-change-la-natur.md)
+    - [Chapitre 32 — Goulets mouvants et convergence](03-partie-iii-pourquoi-les-technologies-gagnent-perde/12-chapitre-32-goulets-mouvants-et-convergence.md)
+    - [Fin de la Partie III — Bilan](03-partie-iii-pourquoi-les-technologies-gagnent-perde/13-fin-de-la-partie-iii-bilan.md)
+- [Partie IV — La méthode à l'épreuve : trajectoires closes](04-partie-iv-la-methode-a-l-epreuve-trajectoires-clos/index.md)
+    - [Chapitre 33 — Lire une trajectoire sans se raconter d'histoire](04-partie-iv-la-methode-a-l-epreuve-trajectoires-clos/01-chapitre-33-lire-une-trajectoire-sans-se-raconter.md)
+    - [Chapitre 34 — Quand le coût s'effondre par la production](04-partie-iv-la-methode-a-l-epreuve-trajectoires-clos/02-chapitre-34-quand-le-cout-s-effondre-par-la-produc.md)
+    - [Chapitre 35 — Quand la technologie attend son écosystème](04-partie-iv-la-methode-a-l-epreuve-trajectoires-clos/03-chapitre-35-quand-la-technologie-attend-son-ecosys.md)
+    - [Chapitre 36 — Quand une bonne technologie perd](04-partie-iv-la-methode-a-l-epreuve-trajectoires-clos/04-chapitre-36-quand-une-bonne-technologie-perd.md)
+    - [Chapitre 37 — Quand la promesse revient tous les quinze ans](04-partie-iv-la-methode-a-l-epreuve-trajectoires-clos/05-chapitre-37-quand-la-promesse-revient-tous-les-qui.md)
+    - [Chapitre 38 — Quand la trajectoire est longue, freinée ou détournée](04-partie-iv-la-methode-a-l-epreuve-trajectoires-clos/06-chapitre-38-quand-la-trajectoire-est-longue-freine.md)
+    - [Chapitre 39 — Ce que treize trajectoires nous apprennent](04-partie-iv-la-methode-a-l-epreuve-trajectoires-clos/07-chapitre-39-ce-que-treize-trajectoires-nous-appren.md)
+- [Partie V — Raisonner seul](05-partie-v-raisonner-seul/index.md)
+    - [Chapitre 40 — Protocole d'approche d'un domaine inconnu](05-partie-v-raisonner-seul/01-chapitre-40-protocole-d-approche-d-un-domaine-inco.md)
+    - [Chapitre 41 — Décider sous incertitude](05-partie-v-raisonner-seul/02-chapitre-41-decider-sous-incertitude.md)
+    - [Chapitre 42 — Bilan et passerelle](05-partie-v-raisonner-seul/03-chapitre-42-bilan-et-passerelle.md)
+- [Annexes](06-annexes.md)
+    - [Annexe A — Glossaire](06-annexes.md#annexe-a-glossaire)
+    - [Annexe B — Fiche : les neuf conditions de diffusion](06-annexes.md#annexe-b-fiche-les-neuf-conditions-de-diffusion)
+    - [Annexe C — Fiche : l'échelle d'abstraction](06-annexes.md#annexe-c-fiche-lechelle-dabstraction)
+    - [Annexe D — Fiche : les quatre questions](06-annexes.md#annexe-d-fiche-les-quatre-questions)
+    - [Annexe E — Fiches d'ordres de grandeur](06-annexes.md#annexe-e-fiches-dordres-de-grandeur)
+    - [Annexe F — Hiérarchie des sources et des preuves](06-annexes.md#annexe-f-hierarchie-des-sources-et-des-preuves)
+    - [Annexe G — Catalogue des pièges](06-annexes.md#annexe-g-catalogue-des-pieges)
+    - [Annexe H — Traçabilité de la doctrine](06-annexes.md#annexe-h-tracabilite-de-la-doctrine)
+    - [Annexe I — Registre des informations périssables](06-annexes.md#annexe-i-registre-des-informations-perissables)
+    - [Annexe J — Registre des décisions terminologiques](06-annexes.md#annexe-j-registre-des-decisions-terminologiques)
+    - [Annexe K — Modèle de note d'analyse technologique](06-annexes.md#annexe-k-modele-de-note-danalyse-technologique)
+    - [Annexe L — Plan de maintenance du volume](06-annexes.md#annexe-l-plan-de-maintenance-du-volume)
+    - [Annexe M — Corrigés et éléments attendus des labs](06-annexes.md#annexe-m-corriges-et-elements-attendus-des-labs)

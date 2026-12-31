@@ -248,6 +248,32 @@ class SplitTests(VaultCase):
         short = pages["library/it/culture/sql/01-partie-i-bases/02-chapitre-2-modele.md"]
         self.assertIn("## Détail", short)                      # chapitre court (presque que du code) gardé
 
+    def test_handwritten_toc_below_chapter_level_is_dropped(self):
+        f = self.FILLER
+        text = ("# SQL\n\n## À propos\n\nIntro.\n\n## Table des matières\n\n### Partie I — Bases\n\n1. Sujet mort\n\n"
+                "## Comment lire\n\nMode d'emploi.\n\n# Partie I — Bases\n\n"
+                + "".join(f"# Chapitre {i} — Sujet {i}\n\n{f}\n\n" for i in (1, 2, 3)))
+        index = self.build(f"{CULTURE}/SQL.md", text)[0]["library/it/culture/sql/index.md"]
+        self.assertNotIn("Table des matières", index)
+        self.assertNotIn("Sujet mort", index)
+        self.assertIn("Intro.", index)
+        self.assertIn("Mode d'emploi.", index)                # la section suivante reste
+
+    def test_tomes_and_short_chapters_in_the_summary(self):
+        f = self.FILLER
+        short = "Quelques mots. " * 60
+        text = ("---\ntomes:\n  Tome I — Avant: Partie I\n  Tome II — Après: Partie II\n---\n"
+                "# Partie I — Bases\n\n" + "".join(f"# Chapitre {i} — Sujet {i}\n\n{f}\n\n" for i in (1, 2))
+                + "# Partie II — Suite\n\n" + "".join(f"# Chapitre {i} — Sujet {i}\n\n{short}\n\n" for i in (3, 4)))
+        pages, _ = self.build(f"{CULTURE}/SQL.md", text)
+        index = pages["library/it/culture/sql/index.md"]
+        self.assertIn("### Tome I — Avant\n\n- [Partie I — Bases](01-partie-i-bases/index.md)", index)
+        self.assertIn("### Tome II — Après\n\n- [Partie II — Suite](02-partie-ii-suite.md)\n"
+                      "    - [Chapitre 3 — Sujet 3](02-partie-ii-suite.md#chapitre-3-sujet-3)", index)
+        self.assertIn("tome: Tome II — Après", pages["library/it/culture/sql/02-partie-ii-suite.md"])
+        with self.assertRaises(ValueError):
+            self.build(f"{CULTURE}/SQL.md", text.replace(": Partie II\n", ": Partie IX\n"))
+
     def test_intermediate_review_stays_in_its_part(self):
         f = self.FILLER
         text = ("# Partie I — Bases\n\n" + "".join(f"# Chapitre {i} — Sujet {i}\n\n{f}\n\n" for i in (1, 2))

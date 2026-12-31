@@ -34,14 +34,3 @@ C'est l'objet de la Partie II : onze familles technologiques, traitées selon un
 ---
 
 ---
-
-
-## Ouverture de la Partie II
-
-Vous disposez d'instruments. Ils sont affûtés et vides.
-
-Cette partie leur donne de la matière : onze familles technologiques, traitées selon une structure commune, suffisamment pour raisonner et pas davantage. Ce n'est pas une encyclopédie et vous ne la retiendrez pas en entier — ce n'est pas nécessaire. Ce qui compte est que vous commenciez à reconnaître, sous des noms différents, **les mêmes murs**.
-
-C'est l'objet de ce premier chapitre. Il ne traite d'aucune technologie. Il traite de ce qui les contraint toutes.
-
----

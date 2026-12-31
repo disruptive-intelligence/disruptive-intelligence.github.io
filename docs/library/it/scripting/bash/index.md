@@ -58,23 +58,6 @@ Tous les scripts, même les plus complexes, sont une combinaison de ces 5 brique
 
 ---
 
-## Table des matières
-
-1. [Découverte de Bash et premier script](01-chapitre-1-decouverte-de-bash-et-premier-script.md)
-2. [Variables, affichage et saisie utilisateur](02-chapitre-2-variables-affichage-et-saisie-utilisate.md)
-3. [Arguments et variables spéciales](03-chapitre-3-arguments-et-variables-speciales.md)
-4. [Redirections, erreurs et pipes](04-chapitre-4-redirections-erreurs-et-pipes.md)
-5. [Opérateurs, calculs et logique](05-chapitre-5-operateurs-calculs-et-logique.md)
-6. [Conditions, comparaisons et tests](06-chapitre-6-conditions-comparaisons-et-tests.md)
-7. [Boucles](07-chapitre-7-boucles.md)
-8. [Fonctions et case](08-chapitre-8-fonctions-et-case.md)
-9. [Chaînes de caractères](09-chapitre-9-chaines-de-caracteres.md)
-10. [Tableaux](10-chapitre-10-tableaux.md)
-11. [Déboguer et écrire des scripts propres](11-chapitre-11-deboguer-et-ecrire-des-scripts-propres.md)
-12. [Cas pratiques et automatisation](12-chapitre-12-cas-pratiques-et-automatisation.md)
-
----
-
 ## Sommaire
 
 - [Chapitre 1 — Découverte de Bash et premier script](01-chapitre-1-decouverte-de-bash-et-premier-script.md)

@@ -2,7 +2,7 @@
 title: Python pour l'OSINT et le scraping
 source: Cyber/02 OSINT/Méthode & enquête/Python pour l'OSINT et le scraping.md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-31'
 ---
 
 *De la collecte web à l’automatisation d’enquête*
@@ -137,51 +137,6 @@ Les bases de Python couvrent les variables, les fichiers, les dossiers et les sc
 |Tu peux relancer 1000 fois    |Relancer 1000 fois peut s’apparenter à du déni de service|
 
 Tu vas devoir apprendre des **réflexes nouveaux** : prudence, lenteur volontaire, journalisation systématique, et minimisation.
-
------
-
-## Table des matières
-
-### Partie I — Fondations
-
-- **Chapitre 0 — Préparer son environnement de travail**
-- Chapitre 1 — Qu’est-ce que l’OSINT et le web scraping ?
-- Chapitre 2 — Cadre légal, éthique et OPSEC du scraping
-- Chapitre 3 — Comment fonctionne le web (vu côté collecteur)
-- Chapitre 4 — Choisir la source la plus propre
-
-### Partie II — Premières collectes
-
-- Chapitre 5 — Premières requêtes avec `requests`
-- Chapitre 6 — Parser du HTML avec BeautifulSoup
-- Chapitre 7 — Extraction structurée d’une page
-
-### Partie III — Structurer et nettoyer les données
-
-- Chapitre 8 — Stocker les résultats (CSV, JSON, JSONL)
-- Chapitre 9 — Nettoyer, normaliser, enrichir
-
-### Partie IV — Passer à l’échelle
-
-- Chapitre 10 — Pagination et collecte multi-pages
-- Chapitre 11 — Utiliser des APIs publiques
-- Chapitre 12 — Bonnes pratiques professionnelles
-
-### Partie V — Enquête, veille et reporting
-
-- Chapitre 13 — Veille et détection de changements
-- Chapitre 14 — Du script au rapport d’enquête
-
-### Partie VI — Projet final
-
-- Chapitre 15 — Outil OSINT de collecte web défensive
-
-### Annexes
-
-- A — Sites d’entraînement légaux
-- B — Modules à explorer ensuite
-- C — Repères juridiques à vérifier avant usage réel
-- D — Modèle de fiche d’enquête
 
 -----
 

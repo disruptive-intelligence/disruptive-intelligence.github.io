@@ -1538,6 +1538,7 @@ body[data-md-color-scheme="default"]::after {
 .md-typeset .kw-bv-toc a { color: var(--md-default-fg-color--light); }
 .md-typeset .kw-bv-toc a:hover { color: var(--md-accent-fg-color); }
 .md-typeset .kw-bv-toc .kw-bv-part { font-weight: 600; color: var(--kw-strong); }
+.md-typeset .kw-bv-toc .kw-bv-tome { list-style: none; counter-increment: list-item 0; margin: .7rem 0 .25rem -.6rem; font-weight: 700; color: var(--md-accent-fg-color); }
 /* champ « Filtrer par titre » des pages de rubrique */
 .md-typeset .kw-bv-quick { display: flex; gap: .5rem; max-width: 40rem; margin: .4rem auto 1rem; }
 .md-typeset .kw-bv-quick input { flex: 1; min-width: 0; padding: .4rem .8rem; font: inherit; font-size: .74rem; color: var(--md-default-fg-color);

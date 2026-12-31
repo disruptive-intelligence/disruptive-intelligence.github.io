@@ -41,6 +41,7 @@
     if (!note.c || !note.c.length) return null;
     var ol = el("ol", "kw-bv-toc");
     note.c.forEach(function (p) {
+      if (p.tome) ol.appendChild(el("li", "kw-bv-tome", p.tome));
       var li = el("li");
       li.appendChild(link(root, p, (p.c && p.c.length ? "kw-bv-part" : "") + (isLab(p.t) ? " kw-bv-lab" : "")));
       if (p.c && p.c.length) {

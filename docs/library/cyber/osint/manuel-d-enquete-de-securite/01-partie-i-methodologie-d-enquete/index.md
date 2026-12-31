@@ -5,6 +5,7 @@ note: Manuel d'enquête de sécurité
 up:
 - - Manuel d'enquête de sécurité
   - ../index.md
+tome: Tome I — L'investigation de sécurité des personnes
 ---
 
 Avant de chercher quoi que ce soit, il faut savoir ce que l'on cherche, pour qui, et de quel droit. Les quatre premiers chapitres apprennent à ouvrir un dossier, à le cadrer et à écrire un plan. Ils paraîtront lents à qui voudrait déjà taper un nom dans un moteur de recherche. C'est pourtant là que se jouent la légalité, l'utilité et la solidité de tout le reste.

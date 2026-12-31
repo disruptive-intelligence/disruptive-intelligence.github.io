@@ -3744,9 +3744,13 @@ def library_tree(docs_dir, library):
                 _, meta = get_data((p / "index.md").read_text(encoding="utf-8"))
                 out.append({"t": str(meta.get("title") or p.name), "u": url_of((p / "index.md").relative_to(docs_dir).as_posix()),
                             "c": walk(p)})
+                if meta.get("tome"):                  # première partie d'un tome : intertitre du sommaire
+                    out[-1]["tome"] = str(meta["tome"])
             elif p.suffix == ".md":
                 _, meta = get_data(p.read_text(encoding="utf-8"))
                 out.append({"t": str(meta.get("title") or p.stem), "u": url_of(p.relative_to(docs_dir).as_posix())})
+                if meta.get("tome"):
+                    out[-1]["tome"] = str(meta["tome"])
         return out
 
     def icon(label):
