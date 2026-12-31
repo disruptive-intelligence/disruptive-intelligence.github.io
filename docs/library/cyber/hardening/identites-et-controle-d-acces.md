@@ -3,7 +3,7 @@ title: Identités et contrôle d'accès
 source: Cyber/05 Hardening/Identités & accès/Identités et contrôle d'accès.md
 format: synthese
 provenance: HTB Academy
-revue: '2026-09-30'
+revue: '2026-12-31'
 ---
 
 ## Définitions et concepts de base
@@ -742,7 +742,7 @@ Access Request
 - nécessite une bonne gouvernance des policies.
 ### RBAC vs ABAC
 
-|RBAC|ABAC|
+|Critère|RBAC|ABAC|
 |---|---|---|
 |Décision basée sur|Rôle|Attributs + contexte|
 |Exemple|`Finance → Read`|`Finance + Trusted Device + Office Hours → Read`|
