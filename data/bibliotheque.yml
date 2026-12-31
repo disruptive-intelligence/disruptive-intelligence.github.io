@@ -88,7 +88,7 @@
       groups:
         - label: 🛰️ Détection & SOC
           description: "Voir les attaques : journaux, détection, investigation."
-          notes: [Analyste SOC, Traiter les alertes de sécurité au quotidien]
+          notes: [Analyste SOC, Traiter les alertes de sécurité au quotidien, Attaque et détection dans le cloud]
           liens: ["Analyse des journaux d'événements Windows (Event Logs)", "Analyse des journaux réseau (Network Log Analysis)", Modèles d'analyse de la menace]
         - label: 🚨 Réponse à incident
           description: "Contenir, éradiquer, rétablir, puis en tirer les leçons."
