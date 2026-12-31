@@ -15,6 +15,8 @@ cybersécurité des systèmes satellitaires
 
 Le secteur spatial est désormais reconnu comme infrastructure critique par NIS2. Les dépendances sont massives : télécommunications (Starlink, constellations commerciales), navigation (GPS, Galileo), observation (imagerie satellite), défense (communications militaires, renseignement), et services financiers (synchronisation temporelle pour le trading haute fréquence). La compromission d'un système satellite peut avoir des effets en cascade sur l'ensemble des secteurs dépendants.
 
+**L'attaque spatiale la plus connue visait le sol.** Le 24 février 2022, une heure avant l'invasion de l'Ukraine, des dizaines de milliers de modems du réseau KA-SAT de Viasat ont cessé de fonctionner. En Allemagne, des milliers d'éoliennes ont perdu leur liaison de surveillance. Aucun satellite n'avait été touché. L'attaquant était passé par le réseau d'administration, puis avait envoyé aux modems une commande destructrice. Dans la plupart des scénarios réalistes, la partie vulnérable d'un système spatial se trouve dans un bureau.
+
 ## 19.2 — Taxonomie des menaces spatiales
 
 L'ENISA Space Threat Landscape 2025 fournit la première taxonomie systématique des menaces cyber pesant sur les systèmes satellitaires. La taxonomie distingue les menaces par segment (sol, spatial, utilisateur), par catégorie (activités malveillantes, écoute/interception, attaques physiques, défaillances, legacy), et par impact (confidentialité, intégrité, disponibilité).

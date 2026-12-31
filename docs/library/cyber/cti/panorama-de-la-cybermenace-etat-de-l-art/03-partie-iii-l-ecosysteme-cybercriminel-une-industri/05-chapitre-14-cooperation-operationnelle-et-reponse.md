@@ -31,6 +31,8 @@ Le **démantèlement de LummaC2** en 2025 a ciblé l'un des infostealers les plu
 
 D'autres opérations significatives incluent le takedown de la plateforme de communication chiffrée Ghost (septembre 2024), le démantèlement de forums cybercriminels (Cracked), et des opérations ciblant les réseaux de phishing ayant fait plus de 480 000 victimes dans le monde.
 
+**À quoi ressemble une saisie réussie.** L'opération contre LockBit a retourné contre le groupe ses propres armes. Le site d'extorsion a affiché un compte à rebours visant ses administrateurs, et leurs échanges avec les affiliés ont été publiés. Les serveurs se remplacent, la confiance beaucoup moins : quel affilié enverra ses rançons à un chef dont la police lit les messages ? Les opérations actuelles visent donc autant la réputation que les machines.
+
 ## 14.3 — Impact réel des disruptions : efficacité et limites
 
 L'efficacité des opérations de disruption est réelle mais limitée dans le temps. Le CSE canadien évalue que « ces disruptions n'auront presque certainement pas d'impact durable sur l'environnement ransomware parce que, à moins que les membres du noyau des groupes RaaS soient arrêtés, les acteurs trouvent souvent des moyens de s'adapter, se renommer et reprendre leurs opérations ».
@@ -41,7 +43,9 @@ Microsoft plaide pour des approches complémentaires : la désignation d'États 
 
 ## 14.4 — Convention de Budapest et évolutions juridiques
 
-La Convention de Budapest sur la cybercriminalité (2001) reste le principal instrument juridique international. Ses limitations — adoption inégale, dispositions datées, absence de mécanismes de coopération rapide — ont conduit à des efforts de modernisation. Les négociations pour un traité onusien sur la cybercriminalité se poursuivent, avec des tensions entre pays favorables à un cadre large (Russie, Chine) et pays préférant un instrument ciblé sur la cybercriminalité stricto sensu (UE, États-Unis, sociétés civiles).
+La Convention de Budapest sur la cybercriminalité (2001) reste le principal instrument juridique international. Ses limitations — adoption inégale, dispositions datées, absence de mécanismes de coopération rapide — ont conduit à des efforts de modernisation. Un second instrument existe désormais. L'Assemblée générale des Nations unies a adopté une convention contre la cybercriminalité en décembre 2024, ouverte à la signature à Hanoï en octobre 2025. La France, l'Union européenne, la Chine et la Russie l'ont signée le premier jour, les États-Unis le 29 décembre 2026. Elle n'est pas encore en vigueur : il faut quarante ratifications, et l'on n'en compte que cinq à la fin de 2026.[^onu] Les discussions ont opposé les partisans d'un cadre large à ceux qui voulaient le limiter aux infractions informatiques. Des associations et des entreprises craignent que la coopération prévue serve aussi à poursuivre des opposants ou des chercheurs en sécurité.
+
+**Déposer plainte sert à quelque chose.** Beaucoup de victimes pensent que leur cas est trop petit. Pris isolément, il l'est parfois. Rapproché de quarante autres, il fournit une adresse, une date, une erreur, et désigne un suspect. La plainte permet aussi de faire jouer une assurance et de prévenir les personnes dont les données ont fui. Conservez les courriels complets, la note de rançon, les journaux et les adresses de paiement avant de réinstaller quoi que ce soit : une machine remise à neuf ne témoigne plus.
 
 ## 14.5 — 🔴 Fil rouge : exploitation des IOCs Endgame
 
@@ -52,5 +56,7 @@ La Convention de Budapest sur la cybercriminalité (2001) reste le principal ins
 > Cette corrélation enrichit son analyse de la chaîne d'attaque et confirme la connexion entre l'écosystème CaaS (botnet → loader → ransomware) et l'incident spécifique EuroDefense. Sophie intègre cette corrélation dans son CTL comme exemple concret de la convergence CaaS documentée dans le corpus.
 
 > **🎯 CAPSTONE Partie III** : Analyser une chaîne d'attaque cybercriminelle complète : infostealer → IAB → ransomware. Pour chaque maillon, identifier : l'acteur, le mécanisme, la timeline, les IOCs, les points de détection manqués, et formuler des recommandations défensives priorisées P0 (critique — sous 72h), P1 (important — sous 30 jours), P2 (structurant — sous 6 mois).
+
+[^onu]: Nations unies, [état des signatures et ratifications](https://treaties.un.org/Pages/ViewDetails.aspx?src=TREATY&mtdsg_no=XVIII-16&chapter=18&clang=_en), relevé à la fin de décembre 2026.
 
 ---

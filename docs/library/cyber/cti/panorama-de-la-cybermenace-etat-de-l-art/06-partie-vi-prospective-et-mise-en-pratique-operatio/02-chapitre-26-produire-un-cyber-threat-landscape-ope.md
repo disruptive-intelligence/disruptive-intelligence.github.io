@@ -17,9 +17,11 @@ Le workflow est itératif : le feedback de l'audience (étape 9) alimente la pro
 
 ## 26.2 — Outils et plateformes
 
-Les plateformes CTI constituent l'infrastructure technique de la production CTL. **MISP** (Malware Information Sharing Platform) est la plateforme de partage d'IOCs la plus déployée dans la communauté CERT, gratuite et open source. Sa force est l'interopérabilité et la communauté. Sa limite est la courbe d'apprentissage et le besoin de maintenance. **OpenCTI** est une plateforme d'analyse structurée, également open source, conçue pour la gestion du renseignement CTI au-delà du simple partage d'IOCs. **TheHive** est une plateforme de gestion d'incidents qui s'intègre avec MISP et Cortex pour l'enrichissement automatisé.
+Les plateformes CTI constituent l'infrastructure technique de la production CTL. **MISP** (Malware Information Sharing Platform) est la plateforme de partage d'IOCs la plus déployée dans la communauté CERT, gratuite et open source. Sa force est l'interopérabilité et la communauté. Sa limite est la courbe d'apprentissage et le besoin de maintenance. **OpenCTI** est une plateforme d'analyse structurée, également open source, conçue pour la gestion du renseignement CTI au-delà du simple partage d'IOCs. **TheHive** est une plateforme de gestion d'incidents qui s'intègre avec MISP et Cortex pour l'enrichissement automatisé ; ses versions récentes sont distribuées sous licence commerciale, avec une édition gratuite limitée.[^thehive]
 
-Les feeds OSINT incluent les blogs techniques des éditeurs de sécurité (Mandiant/Google TI, Microsoft MSTIC/MTAC, CrowdStrike, Recorded Future, SentinelOne), les publications des CERT nationaux (CERT-FR, CERT-EU, CISA), et les flux communautaires (AlienVault OTX, Abuse.ch). Les sources commerciales (Mandiant Advantage, Recorded Future, CrowdStrike Falcon Intelligence) apportent des données exclusives mais à un coût significatif.
+Les feeds OSINT incluent les blogs techniques des éditeurs de sécurité (Mandiant/Google TI, Microsoft MSTIC/MTAC, CrowdStrike, Recorded Future, SentinelOne), les publications des CERT nationaux (CERT-FR, CERT-EU, CISA), et les flux communautaires (OTX, Abuse.ch). Les sources commerciales (Google Threat Intelligence, Recorded Future, CrowdStrike) apportent des données exclusives mais à un coût significatif.
+
+**Un planning réaliste pour une première édition.** Semaine 1 : entretiens et questions. Semaines 2 à 4 : collecte, avec une date d'arrêt annoncée à tous. Semaines 5 et 6 : analyse. Semaine 7 : rédaction, en commençant par le résumé. Semaine 8 : relecture par une personne du métier et une personne extérieure. Écrire le résumé en premier paraît étrange. Il révèle pourtant tout de suite ce que l'on ne sait pas encore dire clairement, alors qu'il reste du temps pour y remédier.
 
 ## 26.3 — Rédaction du livrable
 
@@ -37,6 +39,8 @@ Les erreurs les plus fréquentes dans la production CTL incluent : le **biais de
 
 Le garde-fou principal est la **revue par les pairs** — un analyste qui relit le travail d'un autre avec un regard critique. La culture de la contradiction constructive est un marqueur de maturité des équipes CTI.
 
+**La relecture adverse, en quinze minutes.** Donnez le texte à un collègue avec une seule consigne : « Trouve la phrase la plus fragile. » Pas trois pages de remarques, une phrase. Il cherchera un chiffre sans source, un « donc » trop rapide ou une attribution affirmée. Vous corrigez, puis vous recommencez avec une autre personne. Deux relectures de ce genre améliorent davantage un rapport qu'une semaine passée à en ajuster la mise en page.
+
 ## 26.6 — 🔴 Fil rouge : livraison du CTL v1 et bilan
 
 > **📌 FIL ROUGE — Épisode 26**
@@ -48,5 +52,7 @@ Le garde-fou principal est la **revue par les pairs** — un analyste qui relit 
 > Le RSSI Marc Vidal : « Il y a un an, on ne savait même pas qui nous menaçait. Aujourd'hui, on a un CTL qui informe nos arbitrages budgétaires, nos audits NIS2 et nos relations avec nos sous-traitants. La prochaine étape, c'est d'intégrer cette intelligence dans nos systèmes de détection en temps réel. »
 
 > **🎯 CAPSTONE Partie VI** : Produire un mini-CTL sectoriel (5-8 pages) pour le secteur aéronautique/défense/spatial, en format professionnel : executive summary, méthodologie, analyse par catégorie de menace (acteurs étatiques, cybercrime, menaces émergentes), 5 recommandations priorisées, et annexe IOCs/TTPs. Le CTL doit utiliser un langage analytique calibré (WEP, LCA) et citer ses sources.
+
+[^thehive]: StrangeBee, [tarifs et éditions de TheHive](https://strangebee.com/pricing/).
 
 ---

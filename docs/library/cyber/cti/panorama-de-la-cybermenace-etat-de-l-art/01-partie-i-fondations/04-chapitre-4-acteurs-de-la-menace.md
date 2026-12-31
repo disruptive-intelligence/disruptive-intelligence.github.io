@@ -17,15 +17,17 @@ La catégorisation des acteurs de la menace est un exercice fondamental mais int
 
 Les **acteurs étatiques** (state-sponsored ou state-aligned) opèrent au service des objectifs stratégiques d'un État. Leurs motivations incluent l'espionnage stratégique (renseignement politique, militaire, économique), le prépositionnement (installation d'accès persistants dans les infrastructures critiques en prévision d'un conflit futur), la déstabilisation (attaques destructives, manipulation de l'information) et la répression transnationale (surveillance de dissidents, opposants, diasporas). Les principaux programmes étatiques documentés dans le corpus sont ceux de la Chine, de la Russie, de l'Iran et de la Corée du Nord — traités en détail dans la Partie II.
 
-Le CERT-EU identifie, sur la période de reporting 2025, 46 ensembles d'intrusion distincts actifs contre l'UE, dont les attributions se répartissent ainsi : Russie-nexus (32%), Chine-nexus (24%), RPDC-nexus (12%), PSOA (6,7%), Iran-nexus (5,3%), Inde-nexus (4%). Environ 14,2% des activités étatiques n'ont pas pu être attribuées à un ensemble d'intrusion connu — un rappel que la visibilité est toujours partielle.
+L'ENISA identifie, dans son édition 2025, 46 ensembles d'intrusion étatiques distincts actifs dans l'UE,[^etl25-2] dont les attributions se répartissent ainsi : Russie-nexus (32%), Chine-nexus (24%), RPDC-nexus (12%), PSOA (6,7%), Iran-nexus (5,3%), Inde-nexus (4%). Environ 14,2% des activités étatiques n'ont pas pu être attribuées à un ensemble d'intrusion connu — un rappel que la visibilité est toujours partielle.
 
 Les **acteurs cybercriminels** sont motivés par le gain financier. Leur écosystème s'est industrialisé autour du modèle Crime-as-a-Service (CaaS), avec une division du travail entre développeurs de malware, opérateurs de ransomware, courtiers en accès initial, services de blanchiment, et hébergeurs bulletproof. Le détail de cet écosystème est traité dans la Partie III.
 
-Les **hacktivistes** sont motivés par des convictions idéologiques ou politiques. La résurgence hacktiviste 2024-2025 est étroitement liée aux conflits géopolitiques — guerre en Ukraine, conflit Israël-Hamas — et se manifeste principalement par des attaques DDoS contre les administrations publiques et les entreprises des pays perçus comme adversaires. Le CERT-EU et l'ENISA documentent que le hacktivisme représente 79% des incidents enregistrés contre l'UE en 2025, mais avec un impact opérationnel généralement limité.
+Les **hacktivistes** sont motivés par des convictions idéologiques ou politiques. La résurgence hacktiviste est étroitement liée aux conflits géopolitiques — guerre en Ukraine, conflit Israël-Hamas — et se manifeste principalement par des attaques DDoS contre les administrations publiques et les entreprises des pays perçus comme adversaires. L'ENISA leur attribue 79 % des incidents de son édition 2025 et 57,3 % de celle de 2026,[^etl26-3] avec un impact opérationnel généralement limité.
 
 Les **mercenaires cyber** (Private Sector Offensive Actors — PSOA) sont des entreprises privées qui vendent des capacités offensives à des clients gouvernementaux ou privés. Le marché du spyware commercial (NSO Group/Pegasus, Candiru, Paragon) est le segment le plus documenté, mais il existe également un marché de services d'intrusion, de surveillance et de déstabilisation. Les PSOA opèrent dans des zones grises juridiques et posent des risques spécifiques pour la société civile, les journalistes, les défenseurs des droits humains et les institutions démocratiques.
 
 Les **insiders** — individus disposant d'un accès légitime qui l'utilisent à des fins malveillantes — constituent une catégorie distincte dont l'importance croît dans le contexte de la compétition géopolitique. Microsoft note que les États-nations recrutent de plus en plus des insiders pour accéder au renseignement, souvent via des opérations à long terme utilisant des affiliations académiques ou professionnelles comme couverture.
+
+**Cinq visiteurs devant la même porte.** Imaginez l'entrée d'une usine. L'espion veut entrer, photographier les plans et repartir sans que personne le sache. Le criminel veut bloquer la porte et vendre la clé. Le militant veut peindre un slogan sur la façade et être filmé. Le saboteur veut un double de la clé, pour le jour où l'ordre viendra. L'employé, lui, est déjà à l'intérieur. Une caméra sur la porte suffit contre le militant. Elle ne sert à rien contre l'employé. On ne choisit donc pas une protection avant d'avoir choisi le visiteur que l'on craint.
 
 ## 4.2 — Motivations
 
@@ -41,6 +43,8 @@ La **déstabilisation** vise à perturber le fonctionnement normal d'un État, d
 
 Le **prépositionnement** est la motivation la plus préoccupante à moyen terme. Il consiste à installer des accès persistants dans les infrastructures critiques en prévision d'un conflit futur, sans les activer immédiatement. Le cas Volt Typhoon (Chine) est l'exemple le plus documenté : des accès dormants dans les infrastructures énergétiques, de transport et de communication américaines, prêts à être activés en cas de crise dans le détroit de Taïwan. L'ANSSI observe que les objectifs de ces prépositionnements « doivent collectivement nous alarmer ».
 
+**Quand la motivation trompe.** Un vol suivi d'une rançon ressemble à du crime. Mais si l'attaquant demande une somme dérisoire, ne répond pas aux messages et a copié trois semaines plus tôt les plans d'un radar, l'explication change. Regardez ce que l'intrus a fait *avant* d'être visible et ce qu'il a négligé alors qu'il pouvait le vendre. Le désintérêt pour l'argent facile est l'un des indices les plus parlants.
+
 ## 4.3 — Niveaux de sophistication et de ressources
 
 Tous les acteurs n'ont pas les mêmes capacités. Le framework CERT-EU introduit des **niveaux d'acteurs** (threat actor levels) qui évaluent la sophistication et les ressources disponibles. Cette gradation va de l'acteur opportuniste (outils publics, pas de ciblage spécifique) à l'acteur étatique avancé (développement de zero-day, capacités de cryptanalyse, opérations multi-domaines).
@@ -53,11 +57,15 @@ Le CSE canadien propose une analyse pertinente : le modèle CaaS a rendu les out
 
 Le phénomène le plus structurant du paysage 2025-2026 est l'érosion des frontières entre ces catégories. Plusieurs mécanismes sont documentés.
 
-La **convergence étatique-criminelle** prend plusieurs formes. Des acteurs étatiques utilisent des outils cybercriminels pour obscurcir l'attribution (l'ANSSI documente l'utilisation du ransomware NailaoLocker combiné aux outils d'espionnage ShadowPad et PlugX). Des réseaux criminels fournissent des services aux acteurs étatiques (ransomware contre des infrastructures critiques, vol de données stratégiques) en échange de protection ou de rémunération. Europol note dans la SOCTA 2025 que les acteurs hybrides et les réseaux criminels « coopèrent pour un bénéfice mutuel, exploitant mutuellement leurs ressources, leur expertise et leur protection ».
+La **convergence étatique-criminelle** prend plusieurs formes. Des acteurs étatiques utilisent des outils cybercriminels, par commodité ou pour obscurcir l'attribution (l'ANSSI documente l'utilisation du ransomware NailaoLocker combiné aux outils d'espionnage ShadowPad et PlugX). Des réseaux criminels fournissent des services aux acteurs étatiques (ransomware contre des infrastructures critiques, vol de données stratégiques) en échange de protection ou de rémunération. Europol note dans la SOCTA 2025 que les acteurs hybrides et les réseaux criminels « coopèrent pour un bénéfice mutuel, exploitant mutuellement leurs ressources, leur expertise et leur protection ».
 
 Le **faketivisme** est un phénomène où des opérations étatiques se déguisent en hacktivisme. Le groupe Cyber Army of Russia Reborn (CARR), précédemment documenté comme opéré par le groupe étatique Sandworm (GRU), en est l'exemple emblématique. La revendication hacktiviste sert de couverture à des opérations qui auraient des implications géopolitiques si elles étaient ouvertement attribuées à un État.
 
 La **convergence post-conflit** est un scénario prospectif documenté par Europol : dans un scenario post-guerre en Ukraine, les cybercriminels dirigés par des acteurs étatiques pourraient « rediriger leur expertise vers la cybercriminalité financière pure et continuer à cibler les institutions publiques, les entreprises et les individus ». Cette convergence pourrait intensifier la menace cybercriminelle en injectant des compétences étatiques dans l'écosystème criminel.
+
+**Quatre relations qu'il ne faut pas confondre.** Le mot « lien » recouvre des réalités très différentes. Un État peut *tolérer* un groupe criminel, tant qu'il ne vise pas ses citoyens. Il peut lui *acheter* un accès ou un outil, comme n'importe quel client. Il peut lui *demander* une opération. Il peut enfin *être* le groupe, sous un déguisement. Les trois premières relations se ressemblent de l'extérieur. Dans une note, écrivez laquelle vous avez réellement constatée ; « liés à la Russie », sans autre précision, ne dit presque rien.
+
+Les services eux-mêmes brouillent la frontière. L'ENISA cite un groupe nord-coréen qui a employé le rançongiciel criminel Qilin.[^etl26-3] Le code d'un criminel ne désigne donc plus nécessairement un criminel.
 
 ## 4.5 — Les menaces hybrides : instrumentalisation croisée
 
@@ -89,5 +97,8 @@ La réutilisation d'outillage complique encore l'analyse. Quand un acteur étati
 > 4. **RPDC** (priorité moyenne) : Lazarus cible le secteur défense via des offres d'emploi fictives. La branche spatiale d'EuroDefense est potentiellement visée pour le vol de technologie.
 >
 > Sophie note un angle mort : la filiale en Malaisie, qui partage un réseau avec des partenaires locaux dont la posture de sécurité est inconnue. C'est un risque de supply chain géographique qui n'apparaît dans aucun rapport public.
+
+[^etl25-2]: ENISA, [Threat Landscape 2025](https://www.enisa.europa.eu/publications/enisa-threat-landscape-2025), 4 875 incidents de juillet 2024 à juin 2025.
+[^etl26-3]: ENISA, [Threat Landscape 2026](https://www.enisa.europa.eu/sites/default/files/2026-09/ENISA%20Threat%20Landscape%202026_Final.pdf), septembre 2026, 8 257 incidents de l'année 2025 ; [synthèse](https://www.helpnetsecurity.com/2026/09/24/enisa-eu-cyber-threats-report/) de Help Net Security.
 
 ---

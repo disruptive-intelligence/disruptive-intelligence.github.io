@@ -15,6 +15,8 @@ up:
 
 L'ANSSI occupe une position institutionnelle singulière : agence nationale de cybersécurité, autorité nationale NIS2, et centre de réponse à incident de premier plan. La nouvelle stratégie nationale de cybersécurité 2026-2030 fait du « renforcement de la résilience de la Nation » l'une de ses priorités. L'ANSSI n'est pas seule dans cet écosystème : le GIP ACYMA (Cybermalveillance.gouv.fr), les campus cyber, les prestataires de confiance et l'InterCERT France (première communauté de CERT en France) contribuent à la mission.
 
+**Vers qui se tourner, concrètement ?** Un particulier ou une petite entreprise s'adresse d'abord à Cybermalveillance.gouv.fr, qui oriente vers un prestataire. Une collectivité ou une entreprise moyenne peut contacter le CSIRT de sa région. Un opérateur régulé suit la procédure de son autorité et prévient le CERT-FR. Dans tous les cas, on dépose plainte. Notez ces contacts sur papier : le jour où l'on en a besoin, l'annuaire est souvent chiffré avec le reste.
+
 ## 22.2 — Le NCSC UK : construction de la résilience à grande échelle
 
 Le National Cyber Security Centre britannique, rattaché au GCHQ, se distingue par son approche de la résilience à grande échelle — « Resilience at Scale ». L'approche britannique met l'accent sur les services de protection automatisés (Active Cyber Defence), le conseil aux entreprises et aux particuliers, et la coopération avec le secteur privé. Le positionnement post-Brexit a conduit à une politique de partenariats bilatéraux plus actifs avec les pays Five Eyes et les partenaires européens.
@@ -35,9 +37,13 @@ L'OTAN a avancé des cadres d'attribution collective et explore des contre-mesur
 
 Le **Cyber Diplomacy Toolbox** de l'UE permet l'utilisation de sanctions contre les acteurs de cyberattaques. Microsoft note que la mise en œuvre reste « inégale » et plaide pour des conséquences plus crédibles et proportionnées.
 
+**Pourquoi l'article 5 reste volontairement flou.** Si l'Alliance publiait un seuil, un adversaire resterait juste en dessous. L'imprécision a donc une fonction. Elle a aussi un coût : après une attaque comme celle de Pologne, chacun s'interroge sur la réponse possible. Entre l'indifférence et la guerre, les États disposent en réalité de nombreux moyens, comme la désignation publique, les sanctions, l'expulsion de diplomates, l'aide technique ou l'action judiciaire. La plupart des réponses observées se situent dans cet intervalle.
+
 ## 22.6 — Normes internationales de comportement responsable
 
 Le cadre onusien de comportement responsable des États dans le cyberespace établit des normes volontaires. La notion de **due diligence** — l'obligation pour un État de prévenir les activités cybercriminelles depuis son territoire — est un levier juridique et diplomatique contre les « safe haven states ». Microsoft propose la **désignation d'États sponsors de ransomware**, sur le modèle des États sponsors du terrorisme, comme mécanisme de pression.
+
+**Une norme sans juge sert-elle à quelque chose ?** Personne n'enverra un huissier à un État qui sabote un hôpital. La norme joue pourtant un rôle : elle permet à vingt pays de condamner le même acte avec les mêmes mots, sans négocier d'abord ce qui est acceptable. Elle rend aussi plus coûteux le soutien public d'un allié gênant. Son effet est lent et politique ; il ne remplace aucune sauvegarde.
 
 ## 22.7 — Fragmentation et harmonisation
 

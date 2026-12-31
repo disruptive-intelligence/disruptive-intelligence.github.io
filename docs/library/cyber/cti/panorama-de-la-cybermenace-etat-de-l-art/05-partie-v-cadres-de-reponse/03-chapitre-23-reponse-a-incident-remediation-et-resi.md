@@ -15,6 +15,8 @@ La réponse à incident suit un processus structuré : **détection** (identific
 
 L'ANSSI a publié en janvier 2026 un guide « Préparer la remédiation » qui fournit un cadre structuré pour la phase de remédiation — souvent la phase la plus complexe et la plus longue. Le guide insiste sur la nécessité de **préparer la remédiation en amont** de l'incident, pas pendant la crise.
 
+**Pourquoi la remédiation échoue si souvent.** L'équipe trouve la porte d'entrée, la ferme et annonce la fin de la crise. Trois semaines plus tard, l'attaquant revient par un compte de service créé le deuxième jour. Fermer l'entrée ne fait pas sortir l'occupant. Il faut d'abord comprendre toutes ses positions, puis les retirer le même jour, afin qu'il ne puisse pas en utiliser une pour rétablir les autres. Cette patience est difficile à défendre devant une direction qui veut redémarrer. Expliquez-la avant l'incident.
+
 ## 23.2 — La supply chain comme facteur aggravant
 
 Les cas documentés par l'ANSSI illustrent comment la compromission d'un prestataire peut entraîner des effets en cascade sur ses clients. La remédiation dans ce contexte est considérablement plus complexe : elle implique la coordination entre organisations indépendantes, le partage d'informations sensibles (quelles données ont été exfiltrées ?), et la gestion de relations commerciales sous tension.
@@ -38,6 +40,8 @@ Les recommandations convergentes des agences du corpus s'organisent en priorité
 **P1 — Important** : réduction de la surface d'attaque (désactivation des services inutiles, restriction des outils RMM), monitoring comportemental (EDR/XDR), gestion des accès privilégiés (PAM), sécurité de la supply chain (audit des prestataires, clauses contractuelles), sensibilisation ciblée (C-level, OT, supply chain).
 
 **P2 — Structurant** : architecture zero trust, programme de threat hunting, purple teaming régulier, SBOM et gestion des dépendances, participation aux ISACs sectoriels, automatisation de la détection et de la réponse.
+
+**Si vous ne deviez faire que cinq choses.** Restaurer réellement un serveur depuis une sauvegarde que l'attaquant n'aurait pas pu effacer. Exiger une clé d'accès pour les administrateurs. Retirer d'Internet toutes les interfaces d'administration. Séparer les comptes d'administration des comptes de tous les jours. Écrire sur une feuille qui décide de couper le réseau à 2 heures du matin. Aucune de ces mesures n'est nouvelle. Mises ensemble, elles auraient empêché ou réduit une très grande partie des incidents racontés dans ce cours.
 
 ## 23.5 — 🔴 Fil rouge : réponse complète à l'incident
 

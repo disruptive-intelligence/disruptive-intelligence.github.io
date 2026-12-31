@@ -2,7 +2,7 @@
 title: Panorama de la cybermenace — état de l'art
 source: Cyber/01 CTI & renseignement/Menace cyber/Panorama de la cybermenace — état de l'art.md
 format: cours
-revue: '2026-12-30'
+revue: '2026-12-31'
 ---
 
 *Acteurs, écosystèmes, méthodes d'analyse et stratégies de résilience (2025–2026)*
@@ -52,4 +52,11 @@ revue: '2026-12-30'
     - [Chapitre 25 — Prospective : anticiper la menace cyber 2026-2030](06-partie-vi-prospective-et-mise-en-pratique-operatio/01-chapitre-25-prospective-anticiper-la-menace-cyber.md)
     - [Chapitre 26 — Produire un Cyber Threat Landscape opérationnel : workflow complet](06-partie-vi-prospective-et-mise-en-pratique-operatio/02-chapitre-26-produire-un-cyber-threat-landscape-ope.md)
 - [PARTIE VII — Cas de synthèse](07-partie-vii-cas-de-synthese.md)
-- [Annexes](08-annexes.md)
+- [Annexes](08-annexes/index.md)
+    - [Annexe A — Glossaire](08-annexes/01-annexe-a-glossaire.md)
+    - [Annexe B — Cheat sheets par domaine](08-annexes/02-annexe-b-cheat-sheets-par-domaine.md)
+    - [Annexe C — Tableau de référence des publications CTL mondiales](08-annexes/03-annexe-c-tableau-de-reference-des-publications-ctl.md)
+    - [Annexe D — Tableau d'outils de référence pour la production CTL](08-annexes/04-annexe-d-tableau-d-outils-de-reference-pour-la-pro.md)
+    - [Annexe E — Templates opérationnels](08-annexes/05-annexe-e-templates-operationnels.md)
+    - [Annexe F — Cadre réglementaire comparatif](08-annexes/06-annexe-f-cadre-reglementaire-comparatif.md)
+    - [Annexe G — Ressources de formation continue et certifications](08-annexes/07-annexe-g-ressources-de-formation-continue-et-certi.md)

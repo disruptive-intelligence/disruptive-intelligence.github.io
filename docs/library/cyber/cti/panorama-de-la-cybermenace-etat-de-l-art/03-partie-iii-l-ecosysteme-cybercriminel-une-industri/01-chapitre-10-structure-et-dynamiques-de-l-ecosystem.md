@@ -25,6 +25,17 @@ Les **développeurs de malware** créent les outils — ransomware, infostealers
 
 Europol souligne que l'accès aux systèmes compromis est devenu « une marchandise dans l'économie CaaS, avec des accès vendus en gros ou aux enchères sur des forums du dark web ». Une victime compromise peut être soumise à « plusieurs cyberattaques simultanées ou consécutives » par différents acteurs ayant acheté l'accès au même vendeur.
 
+```mermaid
+flowchart TB
+  A["<b>Voler</b><br/>un logiciel espion copie mots de passe et sessions"] --> B["<b>Trier et vendre</b><br/>un courtier repère les accès d'entreprise"]
+  B --> C["<b>Attaquer</b><br/>un affilié entre, copie, puis chiffre"]
+  D["<b>Louer les moyens</b><br/>hébergement, programme de chiffrement, site d'extorsion"] --> C
+  C --> E["<b>Négocier et blanchir</b><br/>la rançon est partagée puis convertie"]
+```
+
+
+**Des métiers qui ne se connaissent pas.** Le voleur de mots de passe ignore quelle entreprise tombera. Le courtier ne sait pas si son client chiffrera ou espionnera. L'hébergeur dit ne rien vouloir savoir. Cette division explique pourquoi une arrestation arrête rarement tout, et pourquoi la défense peut couper la chaîne à plusieurs endroits. Un mot de passe volé le lundi et changé le mercredi ne vaut plus rien pour le courtier du vendredi.
+
 ## 10.3 — Forums, marketplaces et messageries chiffrées
 
 L'infrastructure du marché noir cybercriminel a évolué sous la pression des forces de l'ordre. Les grands forums centralisés (comme les défunts Genesis Market ou BreachForums dans sa première incarnation) ont cédé du terrain aux **messageries chiffrées de bout en bout (E2EE)**. Europol note que les applications de communication chiffrées sont « de plus en plus utilisées pour négocier, faire la promotion et effectuer des transactions commerciales concernant des données piratées ».
@@ -47,6 +58,8 @@ L'effet net est paradoxal : les grandes opérations de disruption ont **fragment
 
 Europol note que « le paysage de la cybercriminalité est devenu plus fragmenté, avec des durées de vie plus courtes pour les marketplaces et les groupes ransomware, rendant l'attribution des acteurs de la menace plus difficile ».
 
+**Plus de marques, pas forcément plus d'argent.** Europol a compté plus de 120 marques de rançongiciel actives en 2025.[^iocta] Dans le même temps, les paiements suivis sur les chaînes de blocs sont passés de 1,25 milliard de dollars en 2023 à environ 820 millions en 2025.[^rancon] Davantage de victimes sont revendiquées et une plus petite part d'entre elles paie. La fragmentation ne signifie donc pas que les opérations policières ont échoué. Elle signifie que le marché s'est émietté, que ses vendeurs se méfient les uns des autres, et que les victimes sont mieux préparées.
+
 ## 10.6 — Recrutement et rajeunissement
 
 Europol et le CSE documentent un phénomène préoccupant : le recrutement de jeunes adultes et d'adolescents techniquement compétents par les réseaux cybercriminels. La SOCTA 2025 note que « la récession économique, l'instabilité géopolitique et le creusement des inégalités mondiales ont augmenté les incitations pour les individus à s'engager dans la cybercriminalité financièrement motivée. Les adolescents et jeunes adultes techniquement compétents sont particulièrement susceptibles au recrutement par les réseaux criminels. »
@@ -62,5 +75,8 @@ Ce rajeunissement a des implications pour la réponse : les outils de disruption
 > Sophie évalue : l'accès a probablement été obtenu via un infostealer (les credentials VPN sont le type d'accès le plus fréquemment vendu par les IAB). Si un affilié ransomware achète cet accès, l'attaque peut se matérialiser en jours. Plus préoccupant : ce sous-traitant a une interconnexion réseau avec le SI d'EuroDefense pour la gestion de projets conjoints.
 >
 > Elle déclenche une procédure d'urgence : notification du sous-traitant, reset des credentials partagées, audit des connexions entre le sous-traitant et le réseau EuroDefense, et surveillance renforcée des flux entre les deux réseaux. Elle note dans son CTL en cours de rédaction : « La supply chain IT constitue le vecteur de risque principal pour EuroDefense — non pas parce que nos propres défenses sont faibles, mais parce que nos sous-traitants sont le maillon le plus exposé. »
+
+[^iocta]: Europol, [IOCTA 2026](https://www.europol.europa.eu/cms/sites/default/files/documents/IOCTA-2026.pdf).
+[^rancon]: Chainalysis, [rançongiciels, rapport 2026](https://www.chainalysis.com/blog/crypto-ransomware-2026/), février 2026.
 
 ---
