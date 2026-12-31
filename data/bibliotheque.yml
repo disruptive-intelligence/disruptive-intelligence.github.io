@@ -46,7 +46,7 @@
       groups:
         - label: 🧭 Méthode & enquête
           description: "La démarche d'enquête en sources ouvertes, et l'outillage pour l'automatiser."
-          notes: [OSINT — cours complet, OSINT — synthèse, Python pour l'OSINT et le scraping]
+          notes: [OSINT — cours complet, OSINT — synthèse, Manuel d'enquête de sécurité, Python pour l'OSINT et le scraping]
         - label: 💰 Finance & cryptoactifs
           description: "Suivre l'argent, des sociétés écrans aux blockchains."
           notes: [FININT — investigation financière, OSINT & cryptoactifs]
@@ -119,6 +119,7 @@
         - label: 🏛️ Gouvernance & conformité
           description: "Piloter la sécurité : risques, réglementation, politiques d'entreprise."
           notes: ["Gouvernance, risques et conformité (GRC)", Sécurité IT en entreprise]
+          liens: [Manuel d'enquête de sécurité]
         - label: 💾 Résilience
           description: "Sauvegarder, restaurer et reprendre l'activité."
           notes: [Sauvegardes et reprise d'activité]
