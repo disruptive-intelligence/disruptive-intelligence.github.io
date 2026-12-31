@@ -54,16 +54,16 @@ up:
 
 | # | OWASP Top 10 2025 | Chapitre |
 |---|------------------|---------|
-| A01 | Broken Access Control | Ch.7 |
-| A02 | Cryptographic Failures | Ch.9 |
-| A03 | Injection | Ch.6 |
-| A04 | Insecure Design | Ch.5 (Threat Modeling) |
-| A05 | Security Misconfiguration | Ch.15 |
-| A06 | Vulnerable and Outdated Components | Ch.15, Ch.16 |
-| A07 | Identification and Authentication Failures | Ch.13 |
-| A08 | Software and Data Integrity Failures | Ch.16 (Supply Chain) |
-| A09 | Security Logging and Monitoring Failures | Ch.25 |
-| A10 | Server-Side Request Forgery | Ch.11 |
+| A01 | Broken Access Control (inclut désormais la SSRF) | Ch.7, Ch.11 |
+| A02 | Security Misconfiguration | Ch.15, Ch.18 |
+| A03 | Software Supply Chain Failures | Ch.15, Ch.16 |
+| A04 | Cryptographic Failures | Ch.9 |
+| A05 | Injection | Ch.6, Ch.8 |
+| A06 | Insecure Design | Ch.5 (Threat Modeling) |
+| A07 | Authentication Failures | Ch.13 |
+| A08 | Software or Data Integrity Failures | Ch.12, Ch.22 |
+| A09 | Security Logging and Alerting Failures | Ch.25 |
+| A10 | Mishandling of Exceptional Conditions | Ch.19 |
 
 | # | API Top 10 2023 | Chapitre |
 |---|----------------|---------|
@@ -72,9 +72,9 @@ up:
 | API3 | Broken Object Property Level Authorization (BOPLA) | Ch.14 (mass assignment) |
 | API4 | Unrestricted Resource Consumption | Ch.14 (rate limiting) |
 | API5 | Broken Function Level Authorization (BFLA) | Ch.7 |
-| API6 | SSRF | Ch.11 |
-| API7 | Security Misconfiguration | Ch.15 |
-| API8 | Lack of Protection from Automated Threats | Ch.14, Ch.24 |
+| API6 | Unrestricted Access to Sensitive Business Flows | Ch.7, Ch.14 |
+| API7 | Server Side Request Forgery (SSRF) | Ch.11 |
+| API8 | Security Misconfiguration | Ch.15 |
 | API9 | Improper Inventory Management | Ch.14 (versioning) |
 | API10 | Unsafe Consumption of APIs | Ch.16 (supply chain) |
 

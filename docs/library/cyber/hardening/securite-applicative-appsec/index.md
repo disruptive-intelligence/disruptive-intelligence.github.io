@@ -2,7 +2,7 @@
 title: Sécurité applicative (AppSec)
 source: Cyber/05 Hardening/Applications/Sécurité applicative (AppSec).md
 format: cours
-revue: '2026-12-22'
+revue: '2026-12-31'
 revision: library/revision/hardening.md
 ---
 
@@ -34,10 +34,29 @@ L'AppSec ne s'arrête pas au secure coding. Elle couvre quatre dimensions indiss
 
 ## Sommaire
 
-- [Partie I — Fondations](01-partie-i-fondations.md)
-- [Partie II — Vulnérabilités web en profondeur](02-partie-ii-vulnerabilites-web-en-profondeur.md)
-- [Partie III — Authentification et API](03-partie-iii-authentification-et-api.md)
-- [Partie IV — Supply chain, IA et sécurité cloud-native](04-partie-iv-supply-chain-ia-et-securite-cloud-native.md)
+- [Partie I — Fondations](01-partie-i-fondations/index.md)
+    - [Chapitre 1 — Pourquoi la sécurité applicative](01-partie-i-fondations/01-chapitre-1-pourquoi-la-securite-applicative.md)
+    - [Chapitre 2 — Architecture web et surface d'attaque](01-partie-i-fondations/02-chapitre-2-architecture-web-et-surface-d-attaque.md)
+    - [Chapitre 3 — Le modèle de sécurité du navigateur](01-partie-i-fondations/03-chapitre-3-le-modele-de-securite-du-navigateur.md)
+    - [Chapitre 4 — OWASP Top 10 (2025), API Top 10, ASVS et Top 10 LLM](01-partie-i-fondations/04-chapitre-4-owasp-top-10-2025-api-top-10-asvs-et-to.md)
+    - [Chapitre 5 — Modélisation des menaces (Threat Modeling)](01-partie-i-fondations/05-chapitre-5-modelisation-des-menaces-threat-modelin.md)
+- [Partie II — Vulnérabilités web en profondeur](02-partie-ii-vulnerabilites-web-en-profondeur/index.md)
+    - [Chapitre 6 — Injection (SQL, NoSQL, OS, LDAP, templates)](02-partie-ii-vulnerabilites-web-en-profondeur/01-chapitre-6-injection-sql-nosql-os-ldap-templates.md)
+    - [Chapitre 7 — Broken Access Control, IDOR et logique métier](02-partie-ii-vulnerabilites-web-en-profondeur/02-chapitre-7-broken-access-control-idor-et-logique-m.md)
+    - [Chapitre 8 — Cross-Site Scripting (XSS)](02-partie-ii-vulnerabilites-web-en-profondeur/03-chapitre-8-cross-site-scripting-xss.md)
+    - [Chapitre 9 — Cryptographic Failures](02-partie-ii-vulnerabilites-web-en-profondeur/04-chapitre-9-cryptographic-failures.md)
+    - [Chapitre 10 — CSRF, clickjacking et attaques côté client](02-partie-ii-vulnerabilites-web-en-profondeur/05-chapitre-10-csrf-clickjacking-et-attaques-cote-cli.md)
+    - [Chapitre 11 — Server-Side Request Forgery (SSRF)](02-partie-ii-vulnerabilites-web-en-profondeur/06-chapitre-11-server-side-request-forgery-ssrf.md)
+    - [Chapitre 12 — File Upload, désérialisation et race conditions techniques](02-partie-ii-vulnerabilites-web-en-profondeur/07-chapitre-12-file-upload-deserialisation-et-race-co.md)
+- [Partie III — Authentification et API](03-partie-iii-authentification-et-api/index.md)
+    - [Chapitre 13 — Authentification, sessions et identité moderne](03-partie-iii-authentification-et-api/01-chapitre-13-authentification-sessions-et-identite.md)
+    - [Chapitre 14 — Sécurité des APIs](03-partie-iii-authentification-et-api/02-chapitre-14-securite-des-apis.md)
+    - [Chapitre 15 — Security Misconfiguration et composants vulnérables](03-partie-iii-authentification-et-api/03-chapitre-15-security-misconfiguration-et-composant.md)
+- [Partie IV — Supply chain, IA et sécurité cloud-native](04-partie-iv-supply-chain-ia-et-securite-cloud-native/index.md)
+    - [Chapitre 16 — Supply chain security](04-partie-iv-supply-chain-ia-et-securite-cloud-native/01-chapitre-16-supply-chain-security.md)
+    - [Chapitre 17 — Sécurité des applications intégrant de l'IA/LLM](04-partie-iv-supply-chain-ia-et-securite-cloud-native/02-chapitre-17-securite-des-applications-integrant-de.md)
+    - [Chapitre 18 — Quand l'environnement d'exécution crée la vulnérabilité](04-partie-iv-supply-chain-ia-et-securite-cloud-native/03-chapitre-18-quand-l-environnement-d-execution-cree.md)
+    - [Chapitre 19 — Principes de développement sécurisé](04-partie-iv-supply-chain-ia-et-securite-cloud-native/04-chapitre-19-principes-de-developpement-securise.md)
 - [Partie V — Tests, CI/CD et pipeline DevSecOps](05-partie-v-tests-ci-cd-et-pipeline-devsecops.md)
 - [Partie VI — Protection runtime et détection](06-partie-vi-protection-runtime-et-detection.md)
 - [Partie VII — Programme appsec et cas de synthèse](07-partie-vii-programme-appsec-et-cas-de-synthese.md)
