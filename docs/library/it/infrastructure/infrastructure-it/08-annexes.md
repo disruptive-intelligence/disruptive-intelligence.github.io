@@ -24,7 +24,7 @@ up:
 | POP3 | 110/995 | Possible (TLS) | Réception de mails | Credentials en clair (110) |
 | DNS | 53 | Non (sauf DoH/DoT) | Résolution de noms | Spoofing, tunneling, exfiltration |
 | LDAP | 389/636 | Possible (LDAPS) | Annuaire | Anonymous bind, clair |
-| Kerberos | 88 | Oui | Authentification AD | Kerberoasting, Golden Ticket |
+| Kerberos | 88 | En partie | Authentification AD | Kerberoasting, Golden Ticket |
 | SMB | 445 | Possible (SMBv3) | Partage fichiers Windows | EternalBlue (SMBv1) |
 | NFS | 2049 | Non | Partage fichiers Unix | no_root_squash |
 | RDP | 3389 | Oui (TLS) | Bureau à distance | Brute force, BlueKeep |
@@ -35,12 +35,12 @@ up:
 | MySQL | 3306 | Possible (TLS) | Base de données | Injection SQL |
 | PostgreSQL | 5432 | Possible (TLS) | Base de données | Injection SQL, trust auth |
 | SQL Server | 1433 | Possible (TLS) | Base de données MS | Injection SQL, xp_cmdshell |
-| MongoDB | 27017 | Possible | Base NoSQL | Accès sans auth par défaut |
+| MongoDB | 27017 | Possible | Base NoSQL | Ouverture au réseau sans authentification |
 | Redis | 6379 | Non (par défaut) | Cache / sessions | Accès sans auth → RCE |
 | Elasticsearch | 9200/9300 | Possible | Search / SIEM backend | Accès sans auth |
-| iLO/iDRAC | 443 (HTTPS) | Oui | Admin serveur physique | Credentials par défaut |
+| iLO/iDRAC | 443 (HTTPS) | Oui | Admin serveur physique | Mot de passe commun, firmware ancien |
 | IPMI | 623 | Non | Admin serveur physique | Credentials par défaut, hash leak |
-| vCenter | 443 (HTTPS) | Oui | Admin virtualisation | Credentials par défaut, CVE critiques |
+| vCenter | 443 (HTTPS) | Oui | Admin virtualisation | Mot de passe faible, CVE critiques |
 
 ---
 
@@ -105,16 +105,16 @@ up:
 
 | # | Vulnérabilité | Description | Défense en 1 ligne |
 |---|--------------|-------------|-------------------|
-| A01 | Broken Access Control | Accès non autorisé (IDOR, privesc) | Défaut deny, vérification systématique côté serveur |
-| A02 | Cryptographic Failures | Données non chiffrées | TLS partout, chiffrement au repos |
-| A03 | Injection | SQL, OS, LDAP, NoSQL | Requêtes paramétrées, validation entrées |
-| A04 | Insecure Design | Failles de conception | Threat modeling, security by design |
-| A05 | Security Misconfiguration | Config par défaut, debug activé | Hardening, review, automatisation |
-| A06 | Vulnerable Components | Dépendances avec CVE | SCA, mises à jour |
-| A07 | Auth & Identification Failures | Auth faible, sessions mal gérées | MFA, rate limiting |
-| A08 | Software & Data Integrity | Désérialisation, supply chain | Vérification d'intégrité, signatures |
-| A09 | Logging & Monitoring Failures | Pas de logs, pas d'alertes | Logging de sécurité, centralisation |
-| A10 | SSRF | Requêtes serveur vers cible contrôlée | Whitelist d'URLs, filtrage réseau |
+| A01 | Broken Access Control | Accès non autorisé (IDOR, privesc), SSRF | Refus par défaut, vérification systématique côté serveur |
+| A02 | Security Misconfiguration | Config par défaut, debug activé | Durcissement, revue, automatisation |
+| A03 | Software Supply Chain Failures | Dépendances vulnérables ou piégées | Inventaire, versions verrouillées, contrôle de la construction |
+| A04 | Cryptographic Failures | Données non ou mal chiffrées | TLS partout, chiffrement au repos |
+| A05 | Injection | SQL, OS, LDAP, NoSQL, XSS | Requêtes paramétrées, encodage |
+| A06 | Insecure Design | Failles de conception | Threat modeling dès la conception |
+| A07 | Authentication Failures | Auth faible, sessions mal gérées | MFA, limitation des essais |
+| A08 | Software or Data Integrity Failures | Données ou mises à jour acceptées sans contrôle | Vérification d'intégrité, signatures |
+| A09 | Security Logging and Alerting Failures | Pas de logs, pas d'alertes | Journaux utiles, alertes testées |
+| A10 | Mishandling of Exceptional Conditions | Erreur mal traitée qui laisse passer | Refuser en cas de doute, tester les pannes |
 
 ---
 
