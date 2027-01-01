@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Le tour du monde d'une puce d'IA en dix étapes</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="560" fill="#fff"/><rect x="20" y="40" width="172" height="82" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="106" y="76.32" font-size="17" font-weight="700" fill="#1b5185" text-anchor="middle">1. Logiciel</text>
+<text x="106" y="101.08" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">de conception</text>
+<rect x="20" y="130" width="172" height="44" rx="10" fill="#4a8fd0" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="106" y="157.27" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">États-Unis</text>
+<line x1="194" y1="81" x2="213" y2="81" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="216" y="40" width="172" height="82" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="302" y="76.32" font-size="17" font-weight="700" fill="#1b5185" text-anchor="middle">2. Blocs</text>
+<text x="302" y="101.08" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">réutilisables</text>
+<rect x="216" y="130" width="172" height="44" rx="10" fill="#4a8fd0" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="302" y="157.27" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">Royaume-Uni</text>
+<line x1="390" y1="81" x2="409" y2="81" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="412" y="40" width="172" height="82" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="498" y="76.32" font-size="17" font-weight="700" fill="#1b5185" text-anchor="middle">3. Conception</text>
+<text x="498" y="101.08" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">du plan complet</text>
+<rect x="412" y="130" width="172" height="44" rx="10" fill="#4a8fd0" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="498" y="157.27" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">États-Unis</text>
+<line x1="586" y1="81" x2="605" y2="81" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="608" y="40" width="172" height="82" rx="10" fill="#fff3e0" stroke="#e8962e" stroke-width="1.8"/>
+<text x="694" y="76.32" font-size="17" font-weight="700" fill="#8a5005" text-anchor="middle">4. Silicium</text>
+<text x="694" y="101.08" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">en plaquettes</text>
+<rect x="608" y="130" width="172" height="44" rx="10" fill="#e8962e" stroke="#e8962e" stroke-width="1.8"/>
+<text x="694" y="157.27" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">Japon</text>
+<line x1="782" y1="81" x2="801" y2="81" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="804" y="40" width="172" height="82" rx="10" fill="#fff3e0" stroke="#e8962e" stroke-width="1.8"/>
+<text x="890" y="76.32" font-size="17" font-weight="700" fill="#8a5005" text-anchor="middle">5. Chimie</text>
+<text x="890" y="101.08" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">résines et gaz</text>
+<rect x="804" y="130" width="172" height="44" rx="10" fill="#e8962e" stroke="#e8962e" stroke-width="1.8"/>
+<text x="890" y="157.27" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">Japon</text>
+<rect x="804" y="285" width="172" height="82" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="890" y="321.32" font-size="17" font-weight="700" fill="#97271f" text-anchor="middle">6. Lithographie</text>
+<text x="890" y="346.08" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">projeter le plan</text>
+<rect x="804" y="375" width="172" height="44" rx="10" fill="#d9534a" stroke="#d9534a" stroke-width="1.8"/>
+<text x="890" y="402.27" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">Pays-Bas</text>
+<line x1="802" y1="326" x2="783" y2="326" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="608" y="285" width="172" height="82" rx="10" fill="#fffbe0" stroke="#d6b92a" stroke-width="1.8"/>
+<text x="694" y="321.32" font-size="17" font-weight="700" fill="#6d5c06" text-anchor="middle">7. Machines</text>
+<text x="694" y="346.08" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">déposer, graver</text>
+<rect x="608" y="375" width="172" height="44" rx="10" fill="#d6b92a" stroke="#d6b92a" stroke-width="1.8"/>
+<text x="694" y="402.27" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">États-Unis, Japon</text>
+<line x1="606" y1="326" x2="587" y2="326" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="412" y="285" width="172" height="82" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="498" y="321.32" font-size="17" font-weight="700" fill="#97271f" text-anchor="middle">8. Fabrication</text>
+<text x="498" y="346.08" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">plus de 1 000 étapes</text>
+<rect x="412" y="375" width="172" height="44" rx="10" fill="#d9534a" stroke="#d9534a" stroke-width="1.8"/>
+<text x="498" y="402.27" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">Taïwan, Corée</text>
+<line x1="410" y1="326" x2="391" y2="326" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="216" y="285" width="172" height="82" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="302" y="321.32" font-size="17" font-weight="700" fill="#97271f" text-anchor="middle">9. Mémoire HBM</text>
+<text x="302" y="346.08" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">empilée</text>
+<rect x="216" y="375" width="172" height="44" rx="10" fill="#d9534a" stroke="#d9534a" stroke-width="1.8"/>
+<text x="302" y="402.27" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">Corée, États-Unis</text>
+<line x1="214" y1="326" x2="195" y2="326" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="20" y="285" width="172" height="82" rx="10" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.8"/>
+<text x="106" y="321.32" font-size="17" font-weight="700" fill="#1f5e33" text-anchor="middle">10. Assemblage</text>
+<text x="106" y="346.08" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">et test</text>
+<rect x="20" y="375" width="172" height="44" rx="10" fill="#4aa564" stroke="#4aa564" stroke-width="1.8"/>
+<text x="106" y="402.27" font-size="15.5" font-weight="700" fill="#fff" text-anchor="middle">Taïwan, Malaisie</text>
+<line x1="890" y1="178" x2="890" y2="281" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="60" y="468" width="22" height="22" rx="4" fill="#4a8fd0" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="92" y="485" font-size="15" font-weight="500" fill="#1d2733" text-anchor="start">dessiner</text>
+<rect x="210" y="468" width="22" height="22" rx="4" fill="#e8962e" stroke="#e8962e" stroke-width="1.8"/>
+<text x="242" y="485" font-size="15" font-weight="500" fill="#1d2733" text-anchor="start">matières</text>
+<rect x="360" y="468" width="22" height="22" rx="4" fill="#d6b92a" stroke="#d6b92a" stroke-width="1.8"/>
+<text x="392" y="485" font-size="15" font-weight="500" fill="#1d2733" text-anchor="start">outils</text>
+<rect x="490" y="468" width="22" height="22" rx="4" fill="#d9534a" stroke="#d9534a" stroke-width="1.8"/>
+<text x="522" y="485" font-size="15" font-weight="500" fill="#1d2733" text-anchor="start">goulets les plus serrés</text>
+<rect x="750" y="468" width="22" height="22" rx="4" fill="#4aa564" stroke="#4aa564" stroke-width="1.8"/>
+<text x="782" y="485" font-size="15" font-weight="500" fill="#1d2733" text-anchor="start">finir</text>
+<text x="500" y="544" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">Une dizaine de métiers, une poignée d'entreprises pour plusieurs d'entre eux</text></svg>

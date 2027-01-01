@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 540" width="1000" height="540" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Les quatre niveaux de souveraineté du cloud dans la proposition CADA</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="540" fill="#fff"/><rect x="20" y="380" width="130" height="92" rx="10" fill="#8a96a3" stroke="#8a96a3" stroke-width="1.8"/>
+<text x="85" y="432.46" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">Niveau 1</text>
+<rect x="158" y="380" width="360" height="92" rx="10" fill="#f1f3f5" stroke="#8a96a3" stroke-width="1.8"/>
+<text x="338" y="421.35" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">Fournisseur établi dans l'Union</text>
+<text x="338" y="441.19" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">Données et machines dans l'Union</text>
+<text x="532" y="431" font-size="14.5" font-weight="500" fill="#4a5663" text-anchor="start">déclaré par le fournisseur</text>
+<rect x="112" y="272" width="130" height="92" rx="10" fill="#d6b92a" stroke="#d6b92a" stroke-width="1.8"/>
+<text x="177" y="324.46" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">Niveau 2</text>
+<rect x="250" y="272" width="360" height="92" rx="10" fill="#fffbe0" stroke="#d6b92a" stroke-width="1.8"/>
+<text x="430" y="313.35" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">+ personnel dans l'Union, sécurité certifiée</text>
+<text x="430" y="333.19" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">+ si contrôle étranger : preuve de résistance</text>
+<text x="624" y="323" font-size="14.5" font-weight="500" fill="#4a5663" text-anchor="start">vérifié par un auditeur</text>
+<rect x="204" y="164" width="130" height="92" rx="10" fill="#e8962e" stroke="#e8962e" stroke-width="1.8"/>
+<text x="269" y="216.46" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">Niveau 3</text>
+<rect x="342" y="164" width="360" height="92" rx="10" fill="#fff3e0" stroke="#e8962e" stroke-width="1.8"/>
+<text x="522" y="205.35" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">+ pas de contrôle par un pays tiers</text>
+<text x="522" y="225.19" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">   (sauf pays reconnu) ; citoyens de l'Union</text>
+<text x="716" y="215" font-size="14.5" font-weight="500" fill="#4a5663" text-anchor="start">vérifié par un auditeur</text>
+<rect x="296" y="56" width="130" height="92" rx="10" fill="#4aa564" stroke="#4aa564" stroke-width="1.8"/>
+<text x="361" y="108.46" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">Niveau 4</text>
+<rect x="434" y="56" width="360" height="92" rx="10" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.8"/>
+<text x="614" y="97.35" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">+ aucun contrôle effectif d'un pays</text>
+<text x="614" y="117.19" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">   tiers sur les composants logiciels</text>
+<text x="808" y="107" font-size="14.5" font-weight="500" fill="#4a5663" text-anchor="start">vérifié par un auditeur</text>
+<line x1="960" y1="462" x2="960" y2="66" stroke="#4a5663" stroke-width="2.6" marker-end="url(#f)"/>
+<text x="984" y="264" font-size="15" font-weight="500" fill="#1d2733" text-anchor="middle" transform="rotate(-90 984 264)">exigence croissante</text>
+<text x="500" y="524" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">Proposition de juin 2026, non adoptée ; le matériel reste hors du champ à tous les niveaux</text></svg>

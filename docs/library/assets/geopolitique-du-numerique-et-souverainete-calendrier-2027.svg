@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Les rendez-vous connus de 2027</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="500" fill="#fff"/><line x1="40" y1="250" x2="975" y2="250" stroke="#4a5663" stroke-width="4" marker-end="url(#f)"/>
+<line x1="50" y1="243" x2="50" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="88" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">janv.</text>
+<line x1="126" y1="243" x2="126" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="164" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">févr.</text>
+<line x1="202" y1="243" x2="202" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="240" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">mars</text>
+<line x1="278" y1="243" x2="278" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="316" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">avril</text>
+<line x1="354" y1="243" x2="354" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="392" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">mai</text>
+<line x1="430" y1="243" x2="430" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="468" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">juin</text>
+<line x1="506" y1="243" x2="506" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="544" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">juil.</text>
+<line x1="582" y1="243" x2="582" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="620" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">août</text>
+<line x1="658" y1="243" x2="658" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="696" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">sept.</text>
+<line x1="734" y1="243" x2="734" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="772" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">oct.</text>
+<line x1="810" y1="243" x2="810" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="848" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">nov.</text>
+<line x1="886" y1="243" x2="886" y2="257" stroke="#4a5663" stroke-width="2"/>
+<text x="924" y="276" font-size="14" font-weight="500" fill="#4a5663" text-anchor="middle">déc.</text>
+<line x1="78.12" y1="250" x2="78.12" y2="122" stroke="#4a8fd0" stroke-width="2"/>
+<rect x="20" y="40" width="172" height="82" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="106" y="67.66" font-size="16" font-weight="700" fill="#1b5185" text-anchor="middle">12 janvier</text>
+<text x="106" y="91.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">fin des frais de</text>
+<text x="106" y="108.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">changement de cloud</text>
+<circle cx="78.12" cy="250" r="8" fill="#4a8fd0" stroke="#fff" stroke-width="1.5"/>
+<line x1="116.12" y1="284" x2="116.12" y2="310" stroke="#e8962e" stroke-width="2"/>
+<rect x="20" y="310" width="172" height="82" rx="10" fill="#fff3e0" stroke="#e8962e" stroke-width="1.8"/>
+<text x="106" y="337.66" font-size="16" font-weight="700" fill="#8a5005" text-anchor="middle">27 janvier</text>
+<text x="106" y="361.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">gallium, germanium :</text>
+<text x="106" y="378.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">fin de suspension</text>
+<circle cx="116.12" cy="250" r="8" fill="#e8962e" stroke="#fff" stroke-width="1.5"/>
+<line x1="209.6" y1="250" x2="209.6" y2="232" stroke="#d9534a" stroke-width="2"/>
+<rect x="130" y="150" width="172" height="82" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="216" y="177.66" font-size="16" font-weight="700" fill="#97271f" text-anchor="middle">Début mars</text>
+<text x="216" y="201.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">accès à distance</text>
+<text x="216" y="218.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">aux puces</text>
+<circle cx="209.6" cy="250" r="8" fill="#d9534a" stroke="#fff" stroke-width="1.5"/>
+<line x1="240" y1="284" x2="240" y2="310" stroke="#36a3ad" stroke-width="2"/>
+<rect x="205" y="310" width="172" height="82" rx="10" fill="#e4f7f8" stroke="#36a3ad" stroke-width="1.8"/>
+<text x="291" y="337.66" font-size="16" font-weight="700" fill="#155f67" text-anchor="middle">Mars</text>
+<text x="291" y="361.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">premiers travaux</text>
+<text x="291" y="378.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">de norme 6G</text>
+<circle cx="240" cy="250" r="8" fill="#36a3ad" stroke="#fff" stroke-width="1.5"/>
+<line x1="376.8" y1="250" x2="376.8" y2="122" stroke="#36a3ad" stroke-width="2"/>
+<rect x="292" y="40" width="172" height="82" rx="10" fill="#e4f7f8" stroke="#36a3ad" stroke-width="1.8"/>
+<text x="378" y="67.66" font-size="16" font-weight="700" fill="#155f67" text-anchor="middle">Mai</text>
+<text x="378" y="91.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">droits satellitaires</text>
+<text x="378" y="108.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">à 2 GHz expirés</text>
+<circle cx="376.8" cy="250" r="8" fill="#36a3ad" stroke="#fff" stroke-width="1.5"/>
+<line x1="426.2" y1="284" x2="426.2" y2="310" stroke="#d9534a" stroke-width="2"/>
+<rect x="390" y="310" width="172" height="82" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="476" y="337.66" font-size="16" font-weight="700" fill="#97271f" text-anchor="middle">Fin mai</text>
+<text x="476" y="361.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">MATCH Act :</text>
+<text x="476" y="378.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">fin des 150 jours</text>
+<circle cx="426.2" cy="250" r="8" fill="#d9534a" stroke="#fff" stroke-width="1.5"/>
+<line x1="468" y1="250" x2="468" y2="232" stroke="#8c6bc4" stroke-width="2"/>
+<rect x="410" y="150" width="172" height="82" rx="10" fill="#f2ecfb" stroke="#8c6bc4" stroke-width="1.8"/>
+<text x="496" y="177.66" font-size="16" font-weight="700" fill="#4f347f" text-anchor="middle">Juin</text>
+<text x="496" y="201.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">section 702 :</text>
+<text x="496" y="218.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">expiration</text>
+<circle cx="468" cy="250" r="8" fill="#8c6bc4" stroke="#fff" stroke-width="1.5"/>
+<line x1="531.08" y1="284" x2="531.08" y2="310" stroke="#e8962e" stroke-width="2"/>
+<rect x="575" y="310" width="172" height="82" rx="10" fill="#fff3e0" stroke="#e8962e" stroke-width="1.8"/>
+<text x="661" y="337.66" font-size="16" font-weight="700" fill="#8a5005" text-anchor="middle">10 juillet</text>
+<text x="661" y="361.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">fin de la trêve</text>
+<text x="661" y="378.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">sur les terres rares</text>
+<circle cx="531.08" cy="250" r="8" fill="#e8962e" stroke="#fff" stroke-width="1.5"/>
+<line x1="779.6" y1="250" x2="779.6" y2="122" stroke="#36a3ad" stroke-width="2"/>
+<rect x="720" y="40" width="172" height="82" rx="10" fill="#e4f7f8" stroke="#36a3ad" stroke-width="1.8"/>
+<text x="806" y="67.66" font-size="16" font-weight="700" fill="#155f67" text-anchor="middle">18 oct. - 12 nov.</text>
+<text x="806" y="91.14" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">conférence mondiale</text>
+<text x="806" y="108.42" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">des fréquences</text>
+<circle cx="779.6" cy="250" r="8" fill="#36a3ad" stroke="#fff" stroke-width="1.5"/>
+<rect x="20" y="412" width="960" height="44" rx="10" fill="#f1f3f5" stroke="#8a96a3" stroke-width="1.8"/>
+<text x="500" y="439.1" font-size="15" font-weight="500" fill="#33404d" text-anchor="middle">Sans date fixe : CADA, Chips Act 2.0, règlement cybersécurité, décrets Résilience, gigafactories d'IA, essai de l'euro numérique</text>
+<text x="500" y="484" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">Dates connues au 1er janvier 2027, susceptibles d'être repoussées</text></svg>

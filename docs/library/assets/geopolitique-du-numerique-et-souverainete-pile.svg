@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>La pile numérique et ceux qui tiennent chaque étage</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="700" fill="#fff"/><text x="230" y="30" font-size="16" font-weight="700" fill="#4a5663" text-anchor="middle">L'étage</text>
+<text x="700" y="30" font-size="16" font-weight="700" fill="#4a5663" text-anchor="middle">Qui domine, fin 2026</text>
+<rect x="60" y="46" width="340" height="52" rx="10" fill="#f1f3f5" stroke="#8a96a3" stroke-width="1.8"/>
+<text x="230" y="67.47" font-size="16.5" font-weight="700" fill="#3c4753" text-anchor="middle">Règles</text>
+<text x="230" y="91.59" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">lois et normes</text>
+<rect x="412" y="46" width="568" height="52" rx="10" fill="#f1f3f5" stroke="#8a96a3" stroke-width="1.8"/>
+<text x="696" y="77.27" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">Union européenne pour le droit, tous les grands pour les normes</text>
+<rect x="60" y="106" width="340" height="52" rx="10" fill="#fdebf3" stroke="#cf5f92" stroke-width="1.8"/>
+<text x="230" y="127.47" font-size="16.5" font-weight="700" fill="#8a2a57" text-anchor="middle">Paiements</text>
+<text x="230" y="151.59" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">cartes, virements, monnaies</text>
+<rect x="412" y="106" width="568" height="52" rx="10" fill="#fdebf3" stroke="#cf5f92" stroke-width="1.8"/>
+<text x="696" y="137.27" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">Réseaux américains Visa et Mastercard</text>
+<rect x="60" y="166" width="340" height="52" rx="10" fill="#f2ecfb" stroke="#8c6bc4" stroke-width="1.8"/>
+<text x="230" y="187.47" font-size="16.5" font-weight="700" fill="#4f347f" text-anchor="middle">Modèles d'IA</text>
+<text x="230" y="211.59" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">les grands modèles de langage</text>
+<rect x="412" y="166" width="568" height="52" rx="10" fill="#f2ecfb" stroke="#8c6bc4" stroke-width="1.8"/>
+<text x="696" y="197.27" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">États-Unis ; Chine en tête des modèles ouverts</text>
+<rect x="60" y="226" width="340" height="52" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="230" y="247.47" font-size="16.5" font-weight="700" fill="#1b5185" text-anchor="middle">Logiciels</text>
+<text x="230" y="271.59" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">systèmes, bureautique, métier</text>
+<rect x="412" y="226" width="568" height="52" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="696" y="257.27" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">États-Unis, sur un socle commun de logiciels libres</text>
+<rect x="60" y="286" width="340" height="52" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="230" y="307.47" font-size="16.5" font-weight="700" fill="#1b5185" text-anchor="middle">Cloud</text>
+<text x="230" y="331.59" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">la location d'ordinateurs</text>
+<rect x="412" y="286" width="568" height="52" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="696" y="317.27" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">Amazon, Microsoft, Google : plus de 70 % du marché européen</text>
+<rect x="60" y="346" width="340" height="52" rx="10" fill="#e4f7f8" stroke="#36a3ad" stroke-width="1.8"/>
+<text x="230" y="367.47" font-size="16.5" font-weight="700" fill="#155f67" text-anchor="middle">Réseaux</text>
+<text x="230" y="391.59" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">câbles, satellites, antennes</text>
+<rect x="412" y="346" width="568" height="52" rx="10" fill="#e4f7f8" stroke="#36a3ad" stroke-width="1.8"/>
+<text x="696" y="377.27" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">Partagé ; géants du web pour les câbles, Starlink en orbite</text>
+<rect x="60" y="406" width="340" height="52" rx="10" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.8"/>
+<text x="230" y="427.47" font-size="16.5" font-weight="700" fill="#1f5e33" text-anchor="middle">Puces conçues</text>
+<text x="230" y="451.59" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">le dessin</text>
+<rect x="412" y="406" width="568" height="52" rx="10" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.8"/>
+<text x="696" y="437.27" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">États-Unis : Nvidia, AMD</text>
+<rect x="60" y="466" width="340" height="52" rx="10" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.8"/>
+<text x="230" y="487.47" font-size="16.5" font-weight="700" fill="#1f5e33" text-anchor="middle">Puces gravées</text>
+<text x="230" y="511.59" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">les fonderies</text>
+<rect x="412" y="466" width="568" height="52" rx="10" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.8"/>
+<text x="696" y="497.27" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">Taïwan : TSMC, 74 % des revenus des dix premières</text>
+<rect x="60" y="526" width="340" height="52" rx="10" fill="#fffbe0" stroke="#d6b92a" stroke-width="1.8"/>
+<text x="230" y="547.47" font-size="16.5" font-weight="700" fill="#6d5c06" text-anchor="middle">Machines</text>
+<text x="230" y="571.59" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">pour fabriquer les puces</text>
+<rect x="412" y="526" width="568" height="52" rx="10" fill="#fffbe0" stroke="#d6b92a" stroke-width="1.8"/>
+<text x="696" y="557.27" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">Pays-Bas (ASML), Japon, États-Unis</text>
+<rect x="60" y="586" width="340" height="52" rx="10" fill="#fff3e0" stroke="#e8962e" stroke-width="1.8"/>
+<text x="230" y="607.47" font-size="16.5" font-weight="700" fill="#8a5005" text-anchor="middle">Matières</text>
+<text x="230" y="631.59" font-size="13.5" font-weight="500" fill="#33404d" text-anchor="middle">gallium, germanium, terres rares</text>
+<rect x="412" y="586" width="568" height="52" rx="10" fill="#fff3e0" stroke="#e8962e" stroke-width="1.8"/>
+<text x="696" y="617.27" font-size="15.5" font-weight="500" fill="#33404d" text-anchor="middle">Chine : 84 % du raffinage des terres rares pour aimants</text>
+<line x1="30" y1="640" x2="30" y2="54" stroke="#4a5663" stroke-width="2.6" marker-end="url(#f)"/>
+<text x="500" y="684" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">Chaque étage repose sur ceux du dessous ; aucun pays ne tient tout l'immeuble</text></svg>

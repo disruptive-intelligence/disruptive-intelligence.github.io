@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 480" width="1000" height="480" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Trois zones de risque le long d'un câble sous-marin</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="480" fill="#fff"/><path d="M0 150L1000 150L1000 430L0 430Z" fill="#e8f2fc" stroke="none" stroke-width="0" fill-opacity="1"/>
+<path d="M0 110L150 128L230 200L330 330L420 385L600 385L700 330L790 200L860 128L1000 110L1000 430L0 430Z" fill="#e9dfc9" stroke="#b59f6a" stroke-width="2" fill-opacity="1"/>
+<path d="M90 121L150 130L230 202L330 332L420 387L600 387L700 332L790 202L860 130L920 121" fill="none" stroke="#d9534a" stroke-width="5" fill-opacity="1"/>
+<rect x="40" y="66" width="110" height="54" rx="10" fill="#f1f3f5" stroke="#8a96a3" stroke-width="1.8"/>
+<text x="95" y="88.28" font-size="15" font-weight="700" fill="#3c4753" text-anchor="middle">Station</text>
+<text x="95" y="110.48" font-size="13" font-weight="500" fill="#33404d" text-anchor="middle">à terre</text>
+<rect x="850" y="66" width="110" height="54" rx="10" fill="#f1f3f5" stroke="#8a96a3" stroke-width="1.8"/>
+<text x="905" y="88.28" font-size="15" font-weight="700" fill="#3c4753" text-anchor="middle">Station</text>
+<text x="905" y="110.48" font-size="13" font-weight="500" fill="#33404d" text-anchor="middle">à terre</text>
+<path d="M262 128L330 128L318 150L274 150Z" fill="#8a96a3" stroke="#3c4753" stroke-width="2" fill-opacity="1"/>
+<line x1="296" y1="150" x2="268" y2="244" stroke="#3c4753" stroke-width="2.5" marker-end="url(#f)"/>
+<text x="296" y="112" font-size="14.5" font-weight="500" fill="#1d2733" text-anchor="middle">navire, filet, ancre</text>
+<rect x="350" y="166" width="300" height="60" rx="10" fill="#fff3e0" stroke="#e8962e" stroke-width="1.8"/>
+<text x="500" y="190.83" font-size="16.5" font-weight="700" fill="#8a5005" text-anchor="middle">Petits fonds</text>
+<text x="500" y="214.95" font-size="14.5" font-weight="500" fill="#33404d" text-anchor="middle">86 % des pannes : pêche et ancres</text>
+<line x1="350" y1="200" x2="262" y2="226" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="375" y="290" width="250" height="60" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="500" y="315.15" font-size="16.5" font-weight="700" fill="#1b5185" text-anchor="middle">Grands fonds</text>
+<text x="500" y="339.27" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">peu d'accidents, réparation longue</text>
+<line x1="500" y1="352" x2="500" y2="380" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="190" y="22" width="290" height="58" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="335" y="46.15" font-size="16.5" font-weight="700" fill="#97271f" text-anchor="middle">Stations</text>
+<text x="335" y="70.27" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">rares, connues, souvent partagées</text>
+<line x1="190" y1="58" x2="155" y2="76" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<rect x="690" y="22" width="150" height="58" rx="10" fill="#fdecea" stroke="#d9534a" stroke-width="1.8"/>
+<text x="765" y="46.15" font-size="16.5" font-weight="700" fill="#97271f" text-anchor="middle">Détroits</text>
+<text x="765" y="70.27" font-size="14" font-weight="500" fill="#33404d" text-anchor="middle">routes obligées</text>
+<line x1="770" y1="82" x2="790" y2="186" stroke="#4a5663" stroke-width="2.4" marker-end="url(#f)"/>
+<text x="500" y="464" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">Le câble résiste mieux au fond de l'océan que près des côtes</text></svg>
