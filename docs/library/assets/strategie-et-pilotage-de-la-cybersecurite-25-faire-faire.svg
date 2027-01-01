@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Garder ou confier une activité</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="560" fill="#fff"/><text x="560" y="30" font-size="17" font-weight="700" fill="#1d2733" text-anchor="middle">Faut-il bien connaître la maison ?</text>
+<text x="345" y="60" font-size="16" font-weight="500" fill="#1d2733" text-anchor="middle">peu</text>
+<text x="775" y="60" font-size="16" font-weight="500" fill="#1d2733" text-anchor="middle">beaucoup</text>
+<text x="14" y="160" font-size="16" font-weight="700" fill="#1d2733" text-anchor="start">Activité</text>
+<text x="14" y="180.48" font-size="16" font-weight="700" fill="#1d2733" text-anchor="start">régulière</text>
+<text x="14" y="390" font-size="16" font-weight="700" fill="#1d2733" text-anchor="start">Activité</text>
+<text x="14" y="410.48" font-size="16" font-weight="700" fill="#1d2733" text-anchor="start">rare</text>
+<rect x="135" y="76" width="415" height="208" rx="10" fill="#e8f2fc" stroke="#4a8fd0" stroke-width="1.8"/>
+<text x="342.5" y="153.34" font-size="22" font-weight="700" fill="#1b5185" text-anchor="middle">Confier</text>
+<text x="342.5" y="184.5" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">lire les alertes la nuit</text>
+<text x="342.5" y="206.26" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">filtrer la messagerie</text>
+<text x="342.5" y="228.02" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">surveiller les accès Internet</text>
+<rect x="565" y="76" width="415" height="208" rx="10" fill="#e9f7ec" stroke="#4aa564" stroke-width="1.8"/>
+<text x="772.5" y="153.34" font-size="22" font-weight="700" fill="#1f5e33" text-anchor="middle">Garder</text>
+<text x="772.5" y="184.5" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">fixer les priorités</text>
+<text x="772.5" y="206.26" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">gérer les accès</text>
+<text x="772.5" y="228.02" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">donner un avis sur les projets</text>
+<rect x="135" y="300" width="415" height="208" rx="10" fill="#e4f7f8" stroke="#36a3ad" stroke-width="1.8"/>
+<text x="342.5" y="377.34" font-size="22" font-weight="700" fill="#155f67" text-anchor="middle">Acheter au besoin</text>
+<text x="342.5" y="408.5" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">test d'intrusion</text>
+<text x="342.5" y="430.26" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">analyse d'un code malveillant</text>
+<text x="342.5" y="452.02" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">audit de certification</text>
+<rect x="565" y="300" width="415" height="208" rx="10" fill="#fff3e0" stroke="#e8962e" stroke-width="1.8"/>
+<text x="772.5" y="377.34" font-size="22" font-weight="700" fill="#8a5005" text-anchor="middle">Partager</text>
+<text x="772.5" y="408.5" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">conduite d'une crise</text>
+<text x="772.5" y="430.26" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">enquête après une intrusion</text>
+<text x="772.5" y="452.02" font-size="17" font-weight="500" fill="#33404d" text-anchor="middle">migration majeure</text>
+<text x="500" y="544" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">Le niveau de risque accepté, l'arrêt d'une activité et la parole publique ne se confient jamais.</text></svg>

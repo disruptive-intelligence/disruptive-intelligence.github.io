@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Budget de sécurité par poste, en milliers d'euros</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="560" fill="#fff"/><rect x="30.0" y="391.9" width="118.0" height="86.6" rx="3" fill="#4a8fd0"/>
+<text x="89" y="440.925" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">215</text>
+<rect x="30.0" y="383.7" width="118.0" height="6.7" rx="3" fill="#d9534a"/>
+<rect x="30.0" y="359.1" width="118.0" height="23.1" rx="3" fill="#e8962e"/>
+<text x="89" y="376.35" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">60</text>
+<rect x="30.0" y="307.8" width="118.0" height="49.8" rx="3" fill="#8a96a3"/>
+<text x="89" y="338.425" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">125</text>
+<rect x="30.0" y="291.4" width="118.0" height="14.9" rx="3" fill="#4aa564"/>
+<rect x="30.0" y="283.2" width="118.0" height="6.7" rx="3" fill="#d6b92a"/>
+<text x="89" y="273.2" font-size="17" font-weight="700" fill="#1d2733" text-anchor="middle">480 K€</text>
+<text x="89" y="504" font-size="16" font-weight="700" fill="#1d2733" text-anchor="middle">Avant</text>
+<rect x="195.0" y="357.0" width="118.0" height="121.5" rx="3" fill="#4a8fd0"/>
+<text x="254" y="423.5" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">300</text>
+<rect x="195.0" y="291.4" width="118.0" height="64.1" rx="3" fill="#36a3ad"/>
+<text x="254" y="329.2" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">160</text>
+<rect x="195.0" y="246.3" width="118.0" height="43.6" rx="3" fill="#d9534a"/>
+<text x="254" y="273.85" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">110</text>
+<rect x="195.0" y="197.1" width="118.0" height="47.7" rx="3" fill="#e8962e"/>
+<text x="254" y="226.7" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">120</text>
+<rect x="195.0" y="143.8" width="118.0" height="51.8" rx="3" fill="#8a96a3"/>
+<text x="254" y="175.45" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">130</text>
+<rect x="195.0" y="123.3" width="118.0" height="19.0" rx="3" fill="#4aa564"/>
+<text x="254" y="138.55" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">50</text>
+<rect x="195.0" y="111.0" width="118.0" height="10.8" rx="3" fill="#d6b92a"/>
+<text x="254" y="101" font-size="17" font-weight="700" fill="#1d2733" text-anchor="middle">900 K€</text>
+<text x="254" y="504" font-size="16" font-weight="700" fill="#1d2733" text-anchor="middle">Année 1</text>
+<rect x="360.0" y="320.1" width="118.0" height="158.4" rx="3" fill="#4a8fd0"/>
+<text x="419" y="405.05" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">390</text>
+<rect x="360.0" y="250.4" width="118.0" height="68.2" rx="3" fill="#36a3ad"/>
+<text x="419" y="290.25" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">170</text>
+<rect x="360.0" y="213.5" width="118.0" height="35.4" rx="3" fill="#d9534a"/>
+<text x="419" y="236.95" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">90</text>
+<rect x="360.0" y="184.8" width="118.0" height="27.2" rx="3" fill="#e8962e"/>
+<text x="419" y="204.15" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">70</text>
+<rect x="360.0" y="131.5" width="118.0" height="51.8" rx="3" fill="#8a96a3"/>
+<text x="419" y="163.15" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">130</text>
+<rect x="360.0" y="78.2" width="118.0" height="51.8" rx="3" fill="#8c6bc4"/>
+<text x="419" y="109.85" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">130</text>
+<rect x="360.0" y="57.7" width="118.0" height="19.0" rx="3" fill="#4aa564"/>
+<text x="419" y="72.95" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">50</text>
+<rect x="360.0" y="49.5" width="118.0" height="6.7" rx="3" fill="#d6b92a"/>
+<text x="419" y="39.5" font-size="17" font-weight="700" fill="#1d2733" text-anchor="middle">1 050 K€</text>
+<text x="419" y="504" font-size="16" font-weight="700" fill="#1d2733" text-anchor="middle">Année 2</text>
+<rect x="525.0" y="316.0" width="118.0" height="162.5" rx="3" fill="#4a8fd0"/>
+<text x="584" y="403" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">400</text>
+<rect x="525.0" y="244.2" width="118.0" height="70.2" rx="3" fill="#36a3ad"/>
+<text x="584" y="285.125" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">175</text>
+<rect x="525.0" y="215.6" width="118.0" height="27.2" rx="3" fill="#d9534a"/>
+<text x="584" y="234.9" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">70</text>
+<rect x="525.0" y="191.0" width="118.0" height="23.1" rx="3" fill="#e8962e"/>
+<text x="584" y="208.25" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">60</text>
+<rect x="525.0" y="135.6" width="118.0" height="53.8" rx="3" fill="#8a96a3"/>
+<text x="584" y="168.275" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">135</text>
+<rect x="525.0" y="102.8" width="118.0" height="31.3" rx="3" fill="#8c6bc4"/>
+<text x="584" y="124.2" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">80</text>
+<rect x="525.0" y="78.2" width="118.0" height="23.1" rx="3" fill="#4aa564"/>
+<text x="584" y="95.5" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">60</text>
+<rect x="525.0" y="70.0" width="118.0" height="6.7" rx="3" fill="#d6b92a"/>
+<text x="584" y="60" font-size="17" font-weight="700" fill="#1d2733" text-anchor="middle">1 000 K€</text>
+<text x="584" y="504" font-size="16" font-weight="700" fill="#1d2733" text-anchor="middle">Année 3</text>
+<line x1="20" y1="480" x2="660" y2="480" stroke="#8a96a3" stroke-width="1.6"/>
+<rect x="705.0" y="92.0" width="26.0" height="20.0" rx="3" fill="#d6b92a"/>
+<text x="742" y="108" font-size="15.5" font-weight="500" fill="#1d2733" text-anchor="start">Formation</text>
+<rect x="705.0" y="138.0" width="26.0" height="20.0" rx="3" fill="#4aa564"/>
+<text x="742" y="154" font-size="15.5" font-weight="500" fill="#1d2733" text-anchor="start">Tests, audits, exercices</text>
+<rect x="705.0" y="184.0" width="26.0" height="20.0" rx="3" fill="#8c6bc4"/>
+<text x="742" y="200" font-size="15.5" font-weight="500" fill="#1d2733" text-anchor="start">Cloisonnement, ateliers</text>
+<rect x="705.0" y="230.0" width="26.0" height="20.0" rx="3" fill="#8a96a3"/>
+<text x="742" y="246" font-size="15.5" font-weight="500" fill="#1d2733" text-anchor="start">Postes, messagerie, licences</text>
+<rect x="705.0" y="276.0" width="26.0" height="20.0" rx="3" fill="#e8962e"/>
+<text x="742" y="292" font-size="15.5" font-weight="500" fill="#1d2733" text-anchor="start">Sauvegarde, reprise</text>
+<rect x="705.0" y="322.0" width="26.0" height="20.0" rx="3" fill="#d9534a"/>
+<text x="742" y="338" font-size="15.5" font-weight="500" fill="#1d2733" text-anchor="start">Identités et accès</text>
+<rect x="705.0" y="368.0" width="26.0" height="20.0" rx="3" fill="#36a3ad"/>
+<text x="742" y="384" font-size="15.5" font-weight="500" fill="#1d2733" text-anchor="start">Surveillance externe</text>
+<rect x="705.0" y="414.0" width="26.0" height="20.0" rx="3" fill="#4a8fd0"/>
+<text x="742" y="430" font-size="15.5" font-weight="500" fill="#1d2733" text-anchor="start">Équipe</text>
+<text x="500" y="544" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">Après le rattrapage, la dépense se stabilise à un niveau double du départ.</text></svg>

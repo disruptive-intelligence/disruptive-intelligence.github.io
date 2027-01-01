@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Délai de correction de vingt serveurs</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="500" fill="#fff"/><rect x="60.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="106.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="152.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="198.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="244.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="290.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="336.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="382.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="428.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="474.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="520.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="566.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="612.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="658.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="704.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="750.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="796.0" y="385.2" width="32.0" height="14.8" rx="3" fill="#4aa564"/>
+<rect x="842.0" y="67.0" width="32.0" height="333.0" rx="3" fill="#d9534a"/>
+<rect x="888.0" y="67.0" width="32.0" height="333.0" rx="3" fill="#d9534a"/>
+<rect x="934.0" y="67.0" width="32.0" height="333.0" rx="3" fill="#d9534a"/>
+<line x1="50" y1="400" x2="980" y2="400" stroke="#8a96a3" stroke-width="1.6"/>
+<line x1="50" y1="337.1" x2="980" y2="337.1" stroke="#4a8fd0" stroke-width="2.6" stroke-dasharray="8 5"/>
+<text x="60" y="325.1" font-size="16" font-weight="700" fill="#1b5185" text-anchor="start">moyenne : 17 jours, le délai d'aucun serveur</text>
+<text x="450" y="428" font-size="16" font-weight="700" fill="#1f5e33" text-anchor="middle">17 serveurs corrigés en 4 jours</text>
+<text x="911" y="428" font-size="16" font-weight="700" fill="#97271f" text-anchor="middle">3 serveurs</text>
+<text x="911" y="448.48" font-size="16" font-weight="700" fill="#97271f" text-anchor="middle">à 90 jours</text>
+<text x="500" y="484" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">La médiane (4 jours) et le 90e centile (90 jours) racontent la même situation sans la cacher.</text></svg>
