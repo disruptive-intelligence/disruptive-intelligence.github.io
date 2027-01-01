@@ -145,12 +145,13 @@ Un certificat d'AC racine valable vingt ans doit être dimensionné pour la **fi
 - **3 et 4 décembre** : Chrome, puis Microsoft, annoncent la fin de la confiance dans les autorités publiques en P-256 (tableau plus bas).
 - **18 décembre** : l'ANSSI recommande **au moins 384 bits** pour les courbes elliptiques et **au moins 3072 bits** pour RSA, à titre transitoire, en attendant le post-quantique.[^anssi-ecc]
 - **Même période** : le BSI allemand conseille lui aussi 384 bits, en prévenant que même cette taille pourrait passer sous son objectif de sécurité si les travaux se confirment.[^bsi-ecc]
+- **30 décembre** : cinq organismes américains, dont la NSA, la CISA et le NIST, **nomment** les algorithmes. Les courbes autres que P-384 et P-521, dont P-256 et Ed25519, sont à quitter rapidement. DSA, les groupes Diffie-Hellman 22 à 24 et la cryptographie à couplages sont à traiter immédiatement. Le même jour, le NIST avance son calendrier.[^usg-3012]
 
 **Ce qu'on sait, et ce qu'on ne sait pas**
 
 - Aucune clé P-256 n'a été cassée publiquement, et aucune agence n'a déclaré P-256 compromise.[^hicks-ee]
 - La nature exacte de la faiblesse n'est pas publiée. Toute explication détaillée lue en ligne est, à ce jour, une hypothèse.
-- P-384 est un **répit**, pas une destination : la cible reste le post-quantique.
+- P-384 est un **répit**, pas une destination : le NIST la déprécie déjà après 2028. La cible reste le post-quantique.
 
 **Ce qui change, et quand**
 
@@ -188,7 +189,11 @@ L'état des normes est tenu à jour par le NIST.[^nist-pqc]
 
 **Les échéances officielles**
 
-- **NIST** : RSA, ECDSA et EdDSA sont *dépréciés* après 2030 et *interdits* après 2035, quelle que soit la taille de clé. La version finale du document (octobre 2026) ne fait plus de différence entre 112 et 128 bits de sécurité.[^ir8547]
+- **NIST**, calendrier du 30 décembre 2026, qui remplace les dates de 2030 et 2035 encore citées un peu partout :[^nist-tl]
+    - **dès maintenant** : courbes de moins de 384 bits (P-256, Ed25519) *dépréciées*, donc encore permises mais à ses risques ;
+    - **après le 31 décembre 2027** : ces courbes sont *interdites* pour toute nouvelle signature et tout nouvel échange de clé. On peut encore vérifier une signature existante ;
+    - **après le 31 décembre 2028** : RSA, P-384 et P-521 *dépréciés*, quelle que soit la taille de clé ;
+    - **après le 31 décembre 2032** : interdiction générale *prévue* des algorithmes vulnérables au quantique.
 - **ANSSI** : migration des systèmes sensibles terminée **fin 2030**, et plus aucun déploiement sans post-quantique ensuite. La menace quantique entre dans les exigences de qualification dès 2027 pour les produits les plus critiques, en 2028 pour les autres.[^anssi-2030]
 - **Union européenne** : feuille de route par pays et premières actions fin 2026, cas à haut risque fin 2030, le reste autant que possible fin 2035.[^ue-pqc]
 - **Microsoft** : cible avancée de 2029 à **fin 2027** pour ses propres produits et services critiques.[^ms-2027]
@@ -235,7 +240,8 @@ Savoir changer d'algorithme sans tout reconstruire s'appelle la **crypto-agilit�
 [^edge-pqc]: Microsoft, [Post-quantum certificate changes coming to Microsoft Edge](https://blogs.windows.com/msedgedev/2026/12/04/post-quantum-certificate-changes-coming-to-microsoft-edge/), 4 décembre 2026.
 [^ms-trp]: Microsoft Trusted Root Program, [Announcements](https://github.com/TrustedRootProgram/Program-Requirements/blob/main/Announcements.md), consulté en décembre 2026.
 [^nist-pqc]: NIST, [Post-Quantum Cryptography](https://csrc.nist.gov/projects/post-quantum-cryptography).
-[^ir8547]: NIST, [IR 8547 : Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final), version finale, octobre 2026.
+[^nist-tl]: NIST, [Transition Timelines](https://csrc.nist.gov/projects/crypto-transitions/timelines), 30 décembre 2026 ; ces dates remplacent celles de SP 800-131A et d'IR 8547.
+[^usg-3012]: NIST, [USG Follow-Up Joint Statement on Post Quantum Cryptography](https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography), 30 décembre 2026.
 [^anssi-2030]: Le Monde informatique, [IA et cryptographie : l'ANSSI maintient le cap sur 2030](https://www.lemondeinformatique.fr/cybersecurite-conformite/ia-et-cryptographie-l-anssi-maintient-le-cap-sur-2030), décembre 2026.
 [^ue-pqc]: Commission européenne, [Coordinated Implementation Roadmap for the Transition to Post-Quantum Cryptography](https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography), juin 2025.
 [^ms-2027]: Microsoft, [Accelerating the transition to stronger cryptography](https://www.microsoft.com/en-us/security/blog/2026/12/18/accelerating-the-transition-to-stronger-cryptography/), 18 décembre 2026.

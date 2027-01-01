@@ -36,9 +36,12 @@ Le renouvellement d'une AC se prépare : une AC qui expire dans un an ne peut pl
 | 23 février 2027 | Windows retire les racines publiques P-256 | Sites et logiciels qui en dépendent |
 | **15 mars 2027** | TLS public : 100 jours ; plus d'EKU client ; AC P-256 refusées par Chrome et Edge | Tous les certificats publics |
 | Fin 2027 | Cible hybride de Microsoft pour ses produits critiques | Compatibilité des clients |
+| **Après le 31 décembre 2027** | NIST : P-256 et Ed25519 interdits pour toute nouvelle protection | Modèles, AC et clés encore en 256 bits |
+| Après le 31 décembre 2028 | NIST : RSA, P-384 et P-521 dépréciés | Toute la PKI |
 | 15 mars 2029 | TLS public : 47 jours | Tout ce qui n'est pas automatisé |
-| Fin 2030 | ANSSI et UE : systèmes sensibles migrés ; NIST : RSA et ECC dépréciés | Toute la PKI |
-| 2035 | NIST : RSA et ECC interdits | Archives, équipements à longue durée de vie |
+| Fin 2030 | ANSSI et UE : systèmes sensibles migrés | Toute la PKI |
+| Après le 31 décembre 2032 | NIST : interdiction générale prévue de RSA et des courbes elliptiques | Équipements à longue durée de vie |
+| Fin 2035 | UE : reste de la migration, autant que possible | Systèmes moins exposés |
 
 Le détail et les sources sont aux chapitres 3, 10 et 11. Pour Microsoft, la page dédiée est mise à jour au fil des annonces.[^ms-trust]
 

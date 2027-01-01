@@ -2,7 +2,7 @@
 title: Certificats numériques et PKI en entreprise
 source: Cyber/03 Cryptographie/Certificats numériques et PKI en entreprise.md
 format: cours
-revue: '2026-12-24'
+revue: '2027-01-01'
 revision: library/revision/cryptographie.md
 ---
 
