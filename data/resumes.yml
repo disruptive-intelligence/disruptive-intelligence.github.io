@@ -36,6 +36,7 @@
 
 # Cyber — Détection & réponse
 "Attaque et détection dans le cloud": "Identités volées, élévation de droits, Kubernetes, journaux : voir une attaque cloud et y répondre."
+"Cryptographie appliquée et post-quantique": "Chiffrer, signer, échanger des clés sans se tromper, puis migrer vers le post-quantique."
 "Analyste SOC": "Détecter, investiguer par domaine, dérouler des use cases et chasser la menace."
 "Traiter les alertes de sécurité au quotidien": "Antivirus, EDR, messagerie, web, identité : que faire devant chaque alerte, comment analyser un mail, une pièce jointe ou un lien sans sandbox, avec 22 procédures et trois cas corrigés."
 "Réponse à incident": "Préparer, qualifier, investiguer, confiner, éradiquer et capitaliser — avec la gestion de crise."

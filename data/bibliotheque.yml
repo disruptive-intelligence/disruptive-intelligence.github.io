@@ -58,7 +58,7 @@
       description: Les bases du chiffrement et de ses usages — certificats, PKI, signature électronique.
       debut: Certificats numériques et PKI en entreprise
       mots: [cryptographie, chiffrement, post-quantique, certificat, certificats, PKI, IGC, signature électronique, eIDAS, TLS]
-      notes: [Certificats numériques et PKI en entreprise]
+      notes: [Certificats numériques et PKI en entreprise, Cryptographie appliquée et post-quantique]
     - id: forensic
       label: 🧬 Forensic
       description: Collecter et analyser les traces d'un incident sur disque, en mémoire et dans les journaux.
