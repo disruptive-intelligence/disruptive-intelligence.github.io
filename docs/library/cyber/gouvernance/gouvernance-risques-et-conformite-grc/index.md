@@ -2,12 +2,12 @@
 title: Gouvernance, risques et conformité (GRC)
 source: Cyber/08 Gouvernance & résilience/Gouvernance & conformité/Gouvernance, risques et conformité (GRC).md
 format: cours
-revue: '2026-12-30'
+revue: '2027-01-01'
 ---
 
 *Le cadre qui donne sens à la technique*
 
-**Cours complet — 34 chapitres • 7 parties • 11 annexes**
+**Cours complet — 44 chapitres • 8 parties • 13 annexes**
 
 *Gouvernance • Analyse de risques • Conformité • Résilience • Maturité*
 
@@ -15,7 +15,7 @@ revue: '2026-12-30'
 
 ## Fil rouge : Opération COMPLIANCE
 
-> **Contexte narratif — ce fil rouge traverse les 30 premiers chapitres et se conclut au Ch.31.**
+> **Contexte narratif — ce fil rouge traverse les 30 premiers chapitres et se conclut au Ch.31. La partie VIII retrouve Marine pour sa deuxième année.**
 >
 > **Marine Vasseur** vient d'être nommée RSSI de **Néoforma**, une ETI française de 1 200 collaborateurs qui édite des logiciels SaaS pour le secteur médical : gestion de dossiers patients, télémédecine, facturation. L'entreprise réalise 45 M€ de chiffre d'affaires, s'appuie sur un hébergement hybride (Azure et un datacenter propre à Nantes) et sert 200 clients, hôpitaux, cliniques et cabinets. Elle détient les données de santé de 3 millions de patients. Elle n'a jamais eu de RSSI.
 >
@@ -68,4 +68,28 @@ revue: '2026-12-30'
     - [Chapitre 32 — Cas complet : gestion de crise ransomware dans une ETI](07-partie-vii-maturite-programme-et-cas-de-synthese/05-chapitre-32-cas-complet-gestion-de-crise-ransomwar.md)
     - [Chapitre 33 — Cas complet : mise en conformité NIS 2 pour un opérateur](07-partie-vii-maturite-programme-et-cas-de-synthese/06-chapitre-33-cas-complet-mise-en-conformite-nis-2-p.md)
     - [Chapitre 34 — Cas complet : homologuer un téléservice d'une administration](07-partie-vii-maturite-programme-et-cas-de-synthese/07-chapitre-34-cas-complet-homologuer-un-teleservice.md)
-- [Annexes](08-annexes.md)
+- [Partie VIII — Les chantiers de la deuxième année](08-partie-viii-les-chantiers-de-la-deuxieme-annee/index.md)
+    - [Chapitre 35 — Intégrer la sécurité dans les projets](08-partie-viii-les-chantiers-de-la-deuxieme-annee/01-chapitre-35-integrer-la-securite-dans-les-projets.md)
+    - [Chapitre 36 — Chiffrer un risque : FAIR pas à pas](08-partie-viii-les-chantiers-de-la-deuxieme-annee/02-chapitre-36-chiffrer-un-risque-fair-pas-a-pas.md)
+    - [Chapitre 37 — Le contrôle permanent](08-partie-viii-les-chantiers-de-la-deuxieme-annee/03-chapitre-37-le-controle-permanent.md)
+    - [Chapitre 38 — Externaliser la sécurité sans perdre la main](08-partie-viii-les-chantiers-de-la-deuxieme-annee/04-chapitre-38-externaliser-la-securite-sans-perdre-l.md)
+    - [Chapitre 39 — Les personnes et les lieux](08-partie-viii-les-chantiers-de-la-deuxieme-annee/05-chapitre-39-les-personnes-et-les-lieux.md)
+    - [Chapitre 40 — Gouverner l'intelligence artificielle](08-partie-viii-les-chantiers-de-la-deuxieme-annee/06-chapitre-40-gouverner-l-intelligence-artificielle.md)
+    - [Chapitre 41 — Cyber Resilience Act](08-partie-viii-les-chantiers-de-la-deuxieme-annee/07-chapitre-41-cyber-resilience-act.md)
+    - [Chapitre 42 — Entités critiques](08-partie-viii-les-chantiers-de-la-deuxieme-annee/08-chapitre-42-entites-critiques.md)
+    - [Chapitre 43 — Être contrôlé : le déroulé, du courrier à la décision](08-partie-viii-les-chantiers-de-la-deuxieme-annee/09-chapitre-43-etre-controle-le-deroule-du-courrier-a.md)
+    - [Chapitre 44 — Cas complet : un prestataire informatique face à DORA](08-partie-viii-les-chantiers-de-la-deuxieme-annee/10-chapitre-44-cas-complet-un-prestataire-informatiqu.md)
+- [Annexes](09-annexes/index.md)
+    - [Annexe A — Glossaire GRC](09-annexes/01-annexe-a-glossaire-grc.md)
+    - [Annexe B — Templates de livrables GRC](09-annexes/02-annexe-b-templates-de-livrables-grc.md)
+    - [Annexe C — Evidence pack : preuves par contrôle](09-annexes/03-annexe-c-evidence-pack-preuves-par-controle.md)
+    - [Annexe D — Top 20 contrôles à plus fort ROI](09-annexes/04-annexe-d-top-20-controles-a-plus-fort-roi.md)
+    - [Annexe E — Mapping réglementaire](09-annexes/05-annexe-e-mapping-reglementaire.md)
+    - [Annexe F — Mapping de la bibliothèque](09-annexes/06-annexe-f-mapping-de-la-bibliotheque.md)
+    - [Annexe G — Ressources et formation](09-annexes/07-annexe-g-ressources-et-formation.md)
+    - [Annexe H — Modèle de charte informatique](09-annexes/08-annexe-h-modele-de-charte-informatique.md)
+    - [Annexe I — Modèles pour l'homologation](09-annexes/09-annexe-i-modeles-pour-l-homologation.md)
+    - [Annexe J — Plan de 90 jours et calendrier annuel](09-annexes/10-annexe-j-plan-de-90-jours-et-calendrier-annuel.md)
+    - [Annexe K — Écrire à une direction : note type](09-annexes/11-annexe-k-ecrire-a-une-direction-note-type.md)
+    - [Annexe L — Dix exercices corrigés](09-annexes/12-annexe-l-dix-exercices-corriges.md)
+    - [Annexe M — Modèles pour la deuxième année](09-annexes/13-annexe-m-modeles-pour-la-deuxieme-annee.md)

@@ -49,4 +49,48 @@ L'auditeur n'est pas un adversaire, et l'audit n'est pas un examen oral. Quelque
 
 Il faut enfin savoir ce que le certificat ne dit pas. Il atteste qu'un système de management fonctionne sur un périmètre donné. Il ne garantit ni l'absence de vulnérabilité ni l'absence d'incident. Quand un fournisseur en présente un, on demande donc deux pièces de plus : le périmètre exact et la déclaration d'applicabilité.
 
+## 13.5 ISO 27001, clause par clause
+
+La norme compte dix articles. Les trois premiers sont introductifs. Les sept suivants contiennent toutes les exigences, et se lisent comme une suite de questions posées à la direction. L'annexe A, avec ses 93 mesures, vient après : on y pioche selon les risques.
+
+| Clause | La question posée | Ce que l'auditeur regarde |
+|---|---|---|
+| **4. Contexte** | Qui êtes-vous, qui attend quoi de vous, quel périmètre ? | Parties intéressées, périmètre écrit avec ses interfaces |
+| **5. Leadership** | La direction est-elle engagée ? | Politique signée, rôles attribués, entretien avec un dirigeant |
+| **6. Planification** | Quels risques, quels objectifs, quels changements ? | Méthode, appréciation des risques, plan de traitement, déclaration d'applicabilité |
+| **7. Support** | Avez-vous les moyens ? | Compétences, sensibilisation, maîtrise des documents |
+| **8. Fonctionnement** | Faites-vous ce que vous avez prévu ? | Traitement des risques réalisé, prestataires maîtrisés |
+| **9. Évaluation** | Comment savez-vous que cela marche ? | Indicateurs, audit interne, revue de direction |
+| **10. Amélioration** | Que faites-vous des écarts ? | Non-conformités, analyse des causes, corrections vérifiées |
+
+Une lecture attentive réserve deux surprises. La norme ne parle presque pas de technique dans ses clauses. Et l'essentiel des non-conformités relevées dans une jeune organisation vient des clauses 9 et 10, parce qu'on a installé des mesures sans prouver qu'on les évaluait. Depuis 2024, un amendement demande aussi de déterminer si le changement climatique est un enjeu pertinent. Pour un centre de données exposé aux inondations, la réponse est oui.
+
+## 13.6 Conduire un audit interne
+
+Un audit interne se prépare en une journée, se déroule en deux et se rédige en une. Il commence par un **plan** d'une page : périmètre, critères (les clauses et les mesures vérifiées), personnes rencontrées, horaires.
+
+Sur place, l'auditeur suit un fil plutôt qu'une liste de cases. Il prend un salarié arrivé il y a trois mois et remonte : demande d'accès, validation, droits réels, formation reçue. Il prend un incident clos et vérifie l'analyse des causes. En suivant un cas réel d'un bout à l'autre, il traverse cinq mesures et voit les raccords, là où les processus cassent. Le chapitre 37 explique comment choisir un échantillon.
+
+Un constat bien écrit contient quatre éléments : **l'exigence**, **le fait observé**, **la preuve**, **la conséquence**. Comparons deux rédactions.
+
+- « La gestion des départs est perfectible. » Personne ne sait quoi corriger ni pourquoi.
+- « La procédure prévoit la désactivation des comptes sous 24 heures. Sur 25 départs tirés au sort entre janvier et juin, 4 comptes étaient encore actifs le 3 juillet, dont un avec un accès VPN. Un ancien salarié pourrait se connecter à distance. » Le responsable sait quoi faire l'après-midi même.
+
+La réponse distingue ensuite la **correction** (fermer les quatre comptes) et l'**action corrective** (traiter la cause : les ressources humaines n'informaient pas la DSI des fins de contrat d'intérim). On vérifie l'efficacité de la seconde quelques mois plus tard, sur un nouvel échantillon. Sans cette vérification, le même constat revient à l'audit suivant.
+
+## 13.7 Les normes voisines
+
+ISO 27001 appartient à une famille de normes qui partagent la même structure. Une seule revue de direction et un seul programme d'audit peuvent en couvrir plusieurs.
+
+| Norme | Objet | Quand l'envisager |
+|---|---|---|
+| **ISO 22301** | Management de la continuité d'activité | Les clients exigent une preuve de résilience |
+| **ISO/IEC 27701** | Management de la protection des données personnelles | Un sous-traitant veut démontrer son sérieux sur le RGPD |
+| **ISO/IEC 42001** | Management de l'intelligence artificielle | On développe ou l'on vend des fonctions d'IA (Ch.40) |
+| **ISO/IEC 27017 et 27018** | Mesures propres au cloud et aux données personnelles dans le cloud | Fournisseur de cloud |
+
+ISO/IEC 27701 a changé de nature le 14 octobre 2025. Sa nouvelle édition peut être suivie et certifiée sans ISO 27001, alors que la précédente en était une extension[^c13-27701]. Un certificat de ce type ne vaut pas certification au sens du RGPD : il aide à démontrer une démarche, sans lier la CNIL.
+
+[^c13-27701]: DNV, [Updated version of ISO/IEC 27701 standard released](https://www.dnv.com/news/2025/iso-iec-27701-standard-update-release/), octobre 2025.
+
 ---

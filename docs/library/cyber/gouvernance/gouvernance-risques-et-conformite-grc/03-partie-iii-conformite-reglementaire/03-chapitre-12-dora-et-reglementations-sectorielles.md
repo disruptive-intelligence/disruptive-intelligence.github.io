@@ -41,7 +41,7 @@ Ses cinq piliers sont les suivants :
 
 La notification suit un rythme serré, fixé par le règlement délégué (UE) 2025/301[^c12-dora]. La notification initiale part au plus tard quatre heures après que l'incident a été classé majeur, et au plus tard 24 heures après sa détection. Le rapport intermédiaire suit dans les 72 heures, et le rapport final dans le mois. Le point difficile n'est pas l'envoi du formulaire, c'est la classification : il faut savoir en quelques heures combien de clients, combien de transactions et quels pays sont touchés.
 
-Pour une entité financière, DORA prime sur NIS 2 : c'est une *lex specialis*. Un prestataire informatique qui sert des banques doit donc s'attendre à recevoir des clauses issues de DORA, même s'il n'est pas lui-même une entité financière.
+Pour une entité financière, DORA prime sur NIS 2 : c'est une *lex specialis*. Un prestataire informatique qui sert des banques doit donc s'attendre à recevoir des clauses issues de DORA, même s'il n'est pas lui-même une entité financière. Le chapitre 44 suit l'un d'eux de la réception du contrat au premier audit.
 
 ## 12.3 HDS : héberger des données de santé
 
@@ -59,7 +59,7 @@ La meilleure stratégie est la **réduction du périmètre**. Une entreprise qui
 
 ## 12.5 Opérateurs d'importance vitale et systèmes sensibles
 
-Les **opérateurs d'importance vitale** (OIV) sont désignés par l'État parce que leur défaillance menacerait la Nation. Leurs systèmes d'information d'importance vitale (SIIV) suivent depuis la loi de programmation militaire de 2013 des règles précises : homologation, cartographie, journalisation, détection par un prestataire qualifié, déclaration d'incident à l'ANSSI. La loi Résilience rénove ce dispositif ; ses dispositions sur les opérateurs entreront en vigueur par décret, au plus tard un an après sa promulgation.
+Les **opérateurs d'importance vitale** (OIV) sont désignés par l'État parce que leur défaillance menacerait la Nation. Leurs systèmes d'information d'importance vitale (SIIV) suivent depuis la loi de programmation militaire de 2013 des règles précises : homologation, cartographie, journalisation, détection par un prestataire qualifié, déclaration d'incident à l'ANSSI. La loi Résilience rénove ce dispositif ; ses dispositions sur les opérateurs entreront en vigueur par décret, au plus tard un an après sa promulgation (Ch.42).
 
 L'**instruction interministérielle n° 901** fixe les règles de protection des systèmes qui traitent des informations sensibles, dont celles qui portent la mention Diffusion Restreinte. Elle concerne les administrations, mais aussi toute entreprise qui reçoit ce type d'information, par exemple un sous-traitant industriel de la défense. L'ANSSI l'accompagne d'un guide d'architecture dédié[^c12-dr].
 
@@ -73,9 +73,9 @@ Sa base juridique vient de changer. La loi du 23 décembre 2026 abroge les artic
 
 ## 12.7 Règlement sur l'IA et Cyber Resilience Act
 
-Le **règlement européen sur l'intelligence artificielle** classe les systèmes selon leur risque : pratiques interdites, haut risque, obligations de transparence, risque minimal. Un système à haut risque exige une gestion des risques, une gouvernance des données, une documentation technique, une supervision humaine et un niveau de cybersécurité adapté. Le calendrier a été modifié en juillet 2026 par le règlement (UE) 2026/1744 : l'essentiel des obligations sur le haut risque est repoussé au 2 décembre 2027[^c12-ia]. Pour la GRC, la priorité immédiate est un inventaire des usages, y compris ceux que personne n'a déclarés. Le cours « IA et sécurité » de la bibliothèque détaille le sujet.
+Le **règlement européen sur l'intelligence artificielle** classe les systèmes selon leur risque : pratiques interdites, haut risque, obligations de transparence, risque minimal. Un système à haut risque exige une gestion des risques, une gouvernance des données, une documentation technique, une supervision humaine et un niveau de cybersécurité adapté. Le calendrier a été modifié en juillet 2026 par le règlement (UE) 2026/1744 : l'essentiel des obligations sur le haut risque est repoussé au 2 décembre 2027[^c12-ia]. Pour la GRC, la priorité immédiate est un inventaire des usages, y compris ceux que personne n'a déclarés (Ch.40). Le cours « IA et sécurité » de la bibliothèque détaille le sujet.
 
-Le **Cyber Resilience Act** (règlement (UE) 2024/2847) vise les fabricants de produits comportant des éléments numériques, logiciels compris. Depuis le 11 septembre 2026, ils doivent signaler sous 24 heures une vulnérabilité activement exploitée ; l'application générale est prévue pour le 11 décembre 2027[^c12-cra]. Un service purement SaaS relève plutôt de NIS 2, mais une application mobile ou un agent installé chez le client peut entrer dans le champ. Un acheteur, de son côté, y gagne un argument : exiger une durée de support et une politique de divulgation des vulnérabilités.
+Le **Cyber Resilience Act** (règlement (UE) 2024/2847) vise les fabricants de produits comportant des éléments numériques, logiciels compris. Depuis le 11 septembre 2026, ils doivent signaler sous 24 heures une vulnérabilité activement exploitée ; l'application générale est prévue pour le 11 décembre 2027[^c12-cra]. Un service purement SaaS relève plutôt de NIS 2, mais une application mobile ou un agent installé chez le client peut entrer dans le champ. Un acheteur, de son côté, y gagne un argument : exiger une durée de support et une politique de divulgation des vulnérabilités. Le chapitre 41 détaille ces obligations.
 
 ## 12.8 Le calendrier à garder sous les yeux
 
@@ -84,12 +84,36 @@ Le **Cyber Resilience Act** (règlement (UE) 2024/2847) vise les fabricants de p
 | 17 janvier 2025 | Application de DORA |
 | 17 avril 2026 | Entrée en vigueur du décret sur les données sensibles de l'État dans le cloud |
 | 16 mai 2026 | Seuls les certificats HDS version 2 sont valables |
+| 2 août 2026 | Règles de transparence du règlement sur l'IA |
+| 18 août 2026 | Application du règlement sur les preuves électroniques |
 | 11 septembre 2026 | Signalement des vulnérabilités exploitées au titre du Cyber Resilience Act |
 | 24 décembre 2026 | Publication de la loi Résilience, qui transpose NIS 2 |
+| 12 janvier 2027 | Fin des frais de changement de fournisseur de cloud (règlement sur les données) |
 | 28 février 2027 | MFA attendue sur les systèmes à enjeux de l'État |
 | Courant 2027 | Décrets d'application de la loi Résilience attendus |
-| 2 décembre 2027 | Obligations sur les systèmes d'IA à haut risque |
+| 2 décembre 2027 | Obligations sur les systèmes d'IA à haut risque de l'annexe III |
 | 11 décembre 2027 | Application générale du Cyber Resilience Act |
+| 2 août 2028 | Obligations sur l'IA à haut risque intégrée à des produits réglementés |
+| Fin 2028 | Conformité de toutes les entités NIS 2 visée par l'ANSSI, sans échéance dans la loi |
+
+## 12.9 Trois textes européens que l'on oublie souvent
+
+**Le règlement sur les données** (*Data Act*, règlement (UE) 2023/2854) s'applique depuis le 12 septembre 2025. Il intéresse la GRC par un point précis : le droit de quitter un fournisseur de cloud. Les contrats doivent organiser le changement, et les **frais de changement de fournisseur**, sortie des données comprise, sont interdits à partir du **12 janvier 2027**[^c12-data]. L'abonnement restant dû et une pénalité proportionnée de résiliation anticipée ne sont pas concernés. Le plan de sortie du chapitre 26 devient donc moins coûteux, à condition de relire les contrats en cours.
+
+**Le règlement sur les preuves électroniques** (*e-evidence*, règlement (UE) 2023/1543) s'applique depuis le 18 août 2026[^c12-evid]. Une autorité judiciaire d'un État membre peut demander directement à un prestataire établi dans un autre État de produire des données pour une enquête pénale. La réponse est due sous **dix jours**, et sous **huit heures** en cas d'urgence. Un hébergeur ou un éditeur de services en ligne a besoin d'un point de contact, d'une personne capable de vérifier l'authenticité de la demande et d'une procédure validée par un juriste. Sans cela, le premier courrier reçu sera traité comme un hameçonnage, ou suivi trop vite.
+
+**Le règlement sur l'identité numérique** (eIDAS révisé) met en place les portefeuilles européens d'identité. Une organisation qui identifie ses clients en ligne doit prévoir ce nouveau moyen de connexion. Le cours « Gestion des identités et des accès (IAM) » présente le sujet.
+
+```mermaid
+flowchart TB
+    Q["Que protège le texte ?"] --> A["Les personnes<br/>RGPD"]
+    Q --> B["Les services essentiels<br/>NIS 2, REC"]
+    Q --> C["Les produits<br/>CRA, règlement IA"]
+    Q --> D["Un secteur<br/>DORA, HDS, PCI DSS"]
+```
+
+
+Ce classement aide à s'orienter devant un nouveau sigle. On demande d'abord ce que le texte protège, puis qui il oblige, et enfin à partir de quand. Un même événement peut relever de plusieurs familles à la fois.
 
 [^c12-dora]: [Règlement délégué (UE) 2025/301](https://eur-lex.europa.eu/eli/reg_del/2025/301/2025-02-20/eng) sur la notification des incidents majeurs.
 [^c12-hds]: Ministère de la Santé, [un décret renforce les obligations des hébergeurs de données de santé](https://sante.gouv.fr/actualites-presse/presse/communiques-de-presse/article/un-decret-renforce-les-obligations-des-hebergeurs-de-donnees-de-sante-en), mars 2026.
@@ -98,5 +122,7 @@ Le **Cyber Resilience Act** (règlement (UE) 2024/2847) vise les fabricants de p
 [^c12-rgs]: Sénat, [rapport n° 393 (2024-2025) de la commission spéciale](https://www.senat.fr/rap/l24-393/l24-393_mono.html), commentaire sur l'ordonnance de 2005 et le RGS.
 [^c12-ia]: ActuIA, [état des obligations du règlement sur l'IA après l'omnibus 2026/1744](https://www.actuia.com/en/news/ai-act-obligations-in-force-and-delays-under-omnibus-2026-1744/), 2026.
 [^c12-cra]: Commission européenne, [obligations de signalement du CRA](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting).
+[^c12-data]: Parlement européen, [résumé du règlement sur les données](https://oeil.europarl.europa.eu/oeil/fr/procedure-document-summary/pdf?id=1770742) ; Datacenter Dynamics, [cloud switching fees to be prohibited in the EU from January 2027](https://datacenterdynamics.com/en/news/cloud-switching-fees-to-be-prohibited-in-the-eu-from-january-2027).
+[^c12-evid]: Parlement européen, [résumé du règlement (UE) 2023/1543 sur les preuves électroniques](https://oeil.europarl.europa.eu/oeil/fr/procedure-document-summary/pdf?id=1754183).
 
 ---

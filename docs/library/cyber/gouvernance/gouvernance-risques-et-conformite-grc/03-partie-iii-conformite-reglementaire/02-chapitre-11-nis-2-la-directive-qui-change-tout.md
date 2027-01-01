@@ -104,13 +104,13 @@ L'article 19 de la loi organise la notification à l'ANSSI en plusieurs temps :
 flowchart LR
     I["Prise de connaissance<br/>de l'incident important"] --> A["Notification initiale<br/>sous 24 heures"]
     A --> B["Notification<br/>intermédiaire<br/>sous 72 heures"]
-    B --> C["Rapport final<br/>un mois après<br/>la notification"]
+    B --> C["Rapport final<br/>un mois après la<br/>notification intermédiaire"]
 ```
 
 
-La notification initiale dit « quelque chose se passe » et indique si l'on soupçonne un acte malveillant ou un effet au-delà des frontières. La notification intermédiaire apporte une première évaluation de la gravité et de l'impact, avec les indicateurs de compromission s'ils sont disponibles. Le rapport final donne l'analyse complète, les causes et les mesures prises. Si l'incident n'est pas terminé au bout d'un mois, on remet un rapport d'avancement, puis le rapport final dans le mois qui suit son traitement. Pour les prestataires de services de confiance, le délai de la notification intermédiaire est ramené à 24 heures. L'ANSSI répond à la première notification, si possible sous 24 heures. L'entité informe aussi les destinataires de ses services quand l'incident peut leur nuire.
+La notification initiale dit « quelque chose se passe » et indique si l'on soupçonne un acte malveillant ou un effet au-delà des frontières. La notification intermédiaire apporte une première évaluation de la gravité et de l'impact, avec les indicateurs de compromission s'ils sont disponibles. Le rapport final donne l'analyse complète, les causes et les mesures prises. Il est dû un mois après la notification intermédiaire, et non après la découverte. Si l'incident n'est pas terminé au bout d'un mois, on remet un rapport d'avancement, puis le rapport final dans le mois qui suit son traitement. Pour les prestataires de services de confiance, le délai de la notification intermédiaire est ramené à 24 heures. L'ANSSI répond à la première notification, si possible sous 24 heures. L'entité informe aussi les destinataires de ses services quand l'incident peut leur nuire.
 
-Un incident est important lorsqu'il a causé ou peut causer une perturbation grave ou une perte financière, ou des dommages considérables à d'autres. On fixe ces seuils à l'avance, dans l'échelle de gravité interne, parce que personne ne tranche sereinement une définition juridique à trois heures du matin. Le service de déclaration est déjà ouvert aux futures entités assujetties.
+Un incident est important lorsqu'il a causé ou peut causer une perturbation grave ou une perte financière, ou des dommages considérables à d'autres. On fixe ces seuils à l'avance, dans l'échelle de gravité interne, parce que personne ne tranche sereinement une définition juridique à trois heures du matin. La section 11.11 donne les seuils chiffrés déjà fixés pour les entreprises du numérique. Le service de déclaration est déjà ouvert aux futures entités assujetties.
 
 Cette notification ne remplace pas les autres. Un même rançongiciel peut obliger à notifier l'ANSSI au titre de NIS 2, la CNIL au titre du RGPD, un régulateur sectoriel, ses clients par contrat et à porter plainte pour l'assurance. Le chapitre 22 rassemble tous ces délais.
 
@@ -124,7 +124,7 @@ L'ANSSI contrôle les entités essentielles à tout moment, et les entités impo
 | Amende maximale | 10 M€ ou 2 % du chiffre d'affaires mondial | 7 M€ ou 1,4 % du chiffre d'affaires mondial |
 | Mesures sur la direction | Interdiction temporaire d'exercer possible, hors administrations | — |
 
-L'État, les collectivités territoriales et leurs établissements publics administratifs ne peuvent pas recevoir d'amende, mais ils doivent alors présenter un plan de remédiation dans les trois mois. La loi évite aussi la double peine : l'amende ne se cumule pas avec celle que la CNIL prononcerait pour les mêmes faits. Une décision peut être rendue publique, ce qui inquiète souvent davantage que le montant.
+L'État, les collectivités territoriales et leurs établissements publics administratifs ne peuvent pas recevoir d'amende, mais ils doivent alors présenter un plan de remédiation dans les trois mois. La loi évite aussi la double peine : l'amende ne se cumule pas avec celle que la CNIL prononcerait pour les mêmes faits. Une décision peut être rendue publique, ce qui inquiète souvent davantage que le montant. Le déroulé d'un contrôle est décrit au chapitre 43.
 
 L'implication personnelle des dirigeants est l'élément le plus commenté. Elle n'est pas une nouveauté absolue, puisque DORA la prévoit aussi pour la finance, mais elle s'étend ici à des milliers d'organisations. Pour un RSSI, elle change la conversation : la question n'est plus de convaincre la direction de s'intéresser au sujet, mais de lui donner les moyens d'exercer une responsabilité qu'elle a déjà.
 
@@ -147,10 +147,56 @@ Une révision ciblée de NIS 2 est déjà en discussion à Bruxelles. Le 20 janv
 9. Construire un plan pluriannuel, budgété et approuvé par la direction.
 10. Suivre la parution des décrets et ajuster.
 
+## 11.10 Les vingt objectifs de ReCyF, traduits en preuves
+
+Lire un référentiel ne dit pas par où le prendre. Le tableau suivant résume chaque objectif par la question qu'un contrôleur pourrait poser, et par ce qu'une entité bien préparée lui montrerait. Il condense le texte de la version 2.5 et ne le remplace pas[^c11-recyf2].
+
+| N° | La question derrière l'objectif | Ce que l'on montre |
+|:---:|---|---|
+| 1 | Savez-vous quels systèmes soutiennent vos activités ? | Liste des activités, des systèmes et de leurs responsables ; motifs écrits des exclusions ; date de la revue annuelle |
+| 2 | Qui dirige et qui décide ? | PSSI signée par le dirigeant exécutif, rôles, comptes rendus de comité, écarts avec échéance |
+| 3 | De qui dépendez-vous ? | Carte des fournisseurs et des interconnexions, contacts, clauses, vérifications faites |
+| 4 | Les personnes connaissent-elles leurs obligations ? | Charte opposable, programme de sensibilisation, procédure d'arrivée et de départ |
+| 5 | Vos systèmes sont-ils connus et à jour ? | Inventaire, versions maintenues, délais de correction, mesures pour ce qui ne peut être corrigé |
+| 6 | Qui peut entrer dans les locaux ? | Droits selon le besoin, registre des visiteurs, visites accompagnées |
+| 7 | Une intrusion peut-elle se propager ? | Schéma des zones, filtrage qui refuse par défaut, points de passage contrôlés |
+| 8 | Comment travaille-t-on à distance ? | Accès chiffrés, MFA (exigée des entités essentielles), disques chiffrés |
+| 9 | Comment arrêtez-vous un code malveillant ? | Couverture de la protection ; pour une EE, seules les machines gérées se connectent |
+| 10 | Chaque accès correspond-il à une personne ? | Comptes individuels, secrets par défaut changés, revue annuelle, désactivations |
+| 11 | Les pouvoirs d'administration sont-ils isolés ? | Comptes réservés à cet usage, liste à jour, annuaire sécurisé pour une EE |
+| 12 | Que faites-vous d'une alerte ? | Procédure, outils de signalement, fiches traitées, analyse des causes |
+| 13 | Savez-vous restaurer ? | Procès-verbal annuel de restauration, copie protégée ; PCA, PRA et durées maximales pour une EE |
+| 14 | Et si tout s'arrête ? | Procédure de crise, annuaire imprimé des personnes et des partenaires, retours d'expérience |
+| 15 | L'avez-vous essayé ? | Au moins un exercice sur table ; programme sur trois ans pour une EE |
+| 16 | La direction connaît-elle ses risques ? | Analyse de risques par système, plan de traitement, acceptation des risques résiduels |
+| 17 | Qui vous a audités ? | Programme d'audit, rapports, suivi des corrections |
+| 18 | Vos machines sont-elles durcies ? | Modèles de configuration, logiciels inutiles retirés |
+| 19 | D'où administre-t-on ? | Postes et flux dédiés à l'administration |
+| 20 | Qui regarde les journaux ? | Traitement sous 24 heures ouvrées au plus, conservation de trois mois au moins, amélioration suivie |
+
+Les deux colonnes de droite de n'importe quel plan de mise en conformité peuvent partir de là : ce que l'on a déjà, ce qui manque. L'exercice prend deux jours avec les bonnes personnes, et donne à la direction une image plus juste qu'un pourcentage.
+
+## 11.11 Quand un incident devient-il « important » ?
+
+Pour les entreprises du numérique, le règlement d'exécution (UE) 2024/2690 a déjà fixé des seuils chiffrés[^c11-exec]. Ils ne valent officiellement que pour elles, mais donnent aux autres un repère en attendant les décrets.
+
+| Critère | Seuil |
+|---|---|
+| Perte financière directe | Plus de 500 000 €, ou 5 % du chiffre d'affaires annuel si ce montant est inférieur |
+| Secrets d'affaires | Exfiltration avérée ou possible |
+| Personnes | Décès ou atteinte considérable à la santé |
+| Intrusion | Accès non autorisé, soupçonné d'être malveillant, pouvant causer une perturbation grave |
+| Répétition | Au moins deux incidents en six mois, de même cause apparente, qui atteignent ensemble le seuil financier |
+
+Des critères propres à chaque service s'y ajoutent. Pour un **service de cloud**, l'incident est important si le service est totalement indisponible pendant plus de trente minutes, ou si sa disponibilité est limitée pendant plus d'une heure pour plus de 5 % des utilisateurs de l'Union, ou pour plus d'un million d'entre eux. Une maintenance programmée ne compte pas.
+
+Appliquons ces critères à Néoforma. Une panne complète de quarante minutes causée par une mauvaise mise à jour dépasse le seuil : elle se notifie, sans qu'aucun attaquant soit en cause. Un compte d'administrateur utilisé depuis l'étranger se notifie également, même si rien n'a encore été volé. Un phishing bloqué par le filtre ne se notifie pas. Ces trois exemples, écrits à l'avance dans la procédure, évitent un débat en pleine nuit.
+
 [^c11-loi]: Sénat, [dossier législatif de la loi relative à la résilience des infrastructures critiques et au renforcement de la cybersécurité](https://www.senat.fr/dossier-legislatif/pjl24-033.html), loi n° 2026-1234 du 23 décembre 2026 ; [texte définitif](https://www.senat.fr/leg/tas26-045.html). Les numéros d'articles cités sont ceux de ce texte.
 [^c11-msc]: ANSSI, [MesServicesCyber, page NIS 2](https://messervices.cyber.gouv.fr/nis2) : test, pré-enregistrement, déclaration d'incident.
 [^c11-recyf]: ANSSI, [suivi des modifications de ReCyF, version 2.4 vers 2.5](https://messervices.cyber.gouv.fr/documents-ressources/20260317_NIS_V2_Suivi%20des%20modifications%20ReCyF%20v2.4%20vers%20v2.5-vfinale.pdf), 17 mars 2026 ; [présentation de l'ANSSI](https://numeum.fr/wp-content/uploads/2026/04/ANSSI-nis2-lancons-collectivement-la-dynamique-de-securisation.pdf).
 [^c11-exec]: [Règlement d'exécution (UE) 2024/2690](https://eur-lex.europa.eu/eli/reg_impl/2024/2690/oj) du 17 octobre 2024.
 [^c11-csa2]: Parlement européen, [fiche de procédure « Règlement sur la cybersécurité 2 »](https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1884092), 2026.
+[^c11-recyf2]: ANSSI, [MesServicesCyber, documents relatifs à NIS 2](https://messervices.cyber.gouv.fr/nis2), Référentiel Cyber France, version 2.5 du 17 mars 2026 (document de travail).
 
 ---

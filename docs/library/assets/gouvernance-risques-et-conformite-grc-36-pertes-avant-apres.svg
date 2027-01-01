@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" role="img"><title>Répartition des pertes simulées sur une année, avant et après les mesures</title><defs><marker id="f" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker><marker id="g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5663"/></marker></defs><rect width="1000" height="560" fill="#fff"/><text x="20" y="36" font-size="17" font-weight="700" fill="#1d2733" text-anchor="start">Sur 100 années simulées, combien coûtent…</text>
+<rect x="640" y="18" width="26" height="20" rx="4" fill="#d9534a" stroke="#d9534a" stroke-width="1.8"/>
+<text x="674" y="34" font-size="15" font-weight="500" fill="#1d2733" text-anchor="start">avant les mesures</text>
+<rect x="820" y="18" width="26" height="20" rx="4" fill="#4aa564" stroke="#4aa564" stroke-width="1.8"/>
+<text x="854" y="34" font-size="15" font-weight="500" fill="#1d2733" text-anchor="start">après</text>
+<rect x="40" y="171.4" width="54" height="298.6" fill="#d9534a"/>
+<text x="67" y="163.423" font-size="15" font-weight="700" fill="#97271f" text-anchor="middle">79</text>
+<rect x="102" y="130.0" width="54" height="340.0" fill="#4aa564"/>
+<text x="129" y="121.984" font-size="15" font-weight="700" fill="#1f5e33" text-anchor="middle">89</text>
+<text x="98" y="492" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">aucune</text>
+<text x="98" y="509.92" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">perte</text>
+<rect x="200" y="470.0" width="54" height="0.0" fill="#d9534a"/>
+<text x="227" y="462" font-size="15" font-weight="700" fill="#97271f" text-anchor="middle">0</text>
+<rect x="262" y="469.9" width="54" height="0.1" fill="#4aa564"/>
+<text x="289" y="461.894" font-size="15" font-weight="700" fill="#1f5e33" text-anchor="middle">&lt;1</text>
+<text x="258" y="492" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">moins de</text>
+<text x="258" y="509.92" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">250 K€</text>
+<rect x="360" y="470.0" width="54" height="0.0" fill="#d9534a"/>
+<text x="387" y="462" font-size="15" font-weight="700" fill="#97271f" text-anchor="middle">0</text>
+<rect x="422" y="461.8" width="54" height="8.2" fill="#4aa564"/>
+<text x="449" y="453.777" font-size="15" font-weight="700" fill="#1f5e33" text-anchor="middle">2</text>
+<text x="418" y="492" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">250 à</text>
+<text x="418" y="509.92" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">500 K€</text>
+<rect x="520" y="467.2" width="54" height="2.8" fill="#d9534a"/>
+<text x="547" y="459.177" font-size="15" font-weight="700" fill="#97271f" text-anchor="middle">&lt;1</text>
+<rect x="582" y="441.4" width="54" height="28.6" fill="#4aa564"/>
+<text x="609" y="433.435" font-size="15" font-weight="700" fill="#1f5e33" text-anchor="middle">8</text>
+<text x="578" y="492" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">500 K€</text>
+<text x="578" y="509.92" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">à 1 M€</text>
+<rect x="680" y="425.8" width="54" height="44.2" fill="#d9534a"/>
+<text x="707" y="417.783" font-size="15" font-weight="700" fill="#97271f" text-anchor="middle">12</text>
+<rect x="742" y="466.9" width="54" height="3.1" fill="#4aa564"/>
+<text x="769" y="458.911" font-size="15" font-weight="700" fill="#1f5e33" text-anchor="middle">&lt;1</text>
+<text x="738" y="492" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">1 à</text>
+<text x="738" y="509.92" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">2 M€</text>
+<rect x="840" y="435.6" width="54" height="34.4" fill="#d9534a"/>
+<text x="867" y="427.618" font-size="15" font-weight="700" fill="#97271f" text-anchor="middle">9</text>
+<rect x="902" y="470.0" width="54" height="0.0" fill="#4aa564"/>
+<text x="929" y="462" font-size="15" font-weight="700" fill="#1f5e33" text-anchor="middle">0</text>
+<text x="898" y="492" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">plus de</text>
+<text x="898" y="509.92" font-size="14" font-weight="500" fill="#1d2733" text-anchor="middle">2 M€</text>
+<line x1="24" y1="470" x2="976" y2="470" stroke="#8a96a3" stroke-width="1.6"/>
+<text x="500" y="544" font-size="14.5" font-weight="600" fill="#4a5663" text-anchor="middle">Les mesures rendent l'incident deux fois plus rare, et font presque disparaître les pertes de plus d'un million.</text></svg>

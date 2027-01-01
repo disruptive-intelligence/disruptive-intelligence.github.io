@@ -41,6 +41,22 @@ L'assurance couvre le risque financier qui reste **après** la réduction. Elle 
 >
 > L'assureur accepte le dossier, avec un délai de 90 jours pour corriger les trois points et une prime majorée jusque-là. Le directeur financier s'étonne que l'on ait « payé pour avoir été honnête ». Marine lui montre la clause de déclaration, puis le montant du plafond. La discussion s'arrête là, et les trois points sont corrigés en 60 jours.
 
-[^c25-plainte]: [Article L. 12-10-1 du code des assurances](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047052970), créé par la loi n° 2023-22 du 24 janvier 2023. Une évolution du délai a été évoquée début 2026 : vérifier la version en vigueur.
+## 25.5 Le marché français en chiffres
+
+L'étude LUCY de l'AMRAE, l'association des gestionnaires de risques, compile chaque année les contrats de treize intermédiaires et assureurs. Son édition 2026 porte sur 20 996 polices[^c25-lucy]. Elle donne des repères utiles pour préparer une discussion avec un courtier.
+
+| En 2025, en moyenne | Garantie | Franchise | Prime annuelle |
+|---|---:|---:|---:|
+| Grande entreprise (plus de 1 Md€ de chiffre d'affaires) | 50 M€ | 5,1 M€ | 641 000 € |
+| ETI (50 M€ à 1 Md€) | 4,2 M€ | 91 000 € | 34 000 € |
+| Entreprise moyenne (10 à 50 M€) | 1,4 M€ | 11 000 € | 5 000 € |
+| Petite entreprise (2 à 10 M€) | 701 000 € | 2 300 € | 1 600 € |
+
+Deux mouvements se croisent. Les prix baissent : le taux de prime a reculé de 32 % pour les grandes entreprises et de 23 % pour les ETI en un an. Les sinistres augmentent : 83,2 M€ indemnisés contre 54,5 M€ l'année précédente, et un montant multiplié par quatre chez les ETI. L'étude avertit que cet écart ne durera pas forcément, et qu'un sinistre majeur pourrait faire remonter les tarifs brutalement.
+
+Un responsable en tire une conclusion pratique. La baisse des prix est l'occasion de relever une garantie trop faible ou de placer l'économie dans la prévention. Bâtir un budget sur trois ans avec la prime de cette année serait en revanche imprudent.
+
+[^c25-plainte]: [Article L. 12-10-1 du code des assurances](https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000047052970), créé par la loi n° 2023-22 du 24 janvier 2023. Un changement de délai a été demandé début 2026 ; la loi Résilience du 23 décembre 2026 ne l'a pas repris. Vérifier la version en vigueur.
+[^c25-lucy]: AMRAE, [LUCY, Lumière sur la cyberassurance, édition 2026](https://www.amrae.fr/sites/default/files/public/2026-06/AMRAE_LUCY_2026_FR_Hdef.pdf). Les collectivités publiques et une partie des petites entreprises n'y figurent pas.
 
 ---

@@ -51,6 +51,6 @@ Trois présentations valent mieux qu'une. L'**option minimale** couvre les oblig
 | Modèle hybride | Garde la décision en interne | Coordination à soigner | La plupart des ETI |
 | RSSI à temps partagé | Expérience accessible à une petite structure | Peu de présence, autorité limitée | PME, petites collectivités |
 
-On externalise une activité, jamais la responsabilité. Il faut donc garder en interne au moins une personne capable de comprendre ce que dit le prestataire, de le contredire et de décider.
+On externalise une activité, jamais la responsabilité. Il faut donc garder en interne au moins une personne capable de comprendre ce que dit le prestataire, de le contredire et de décider. Le chapitre 38 traite du contrat et du suivi.
 
 ---

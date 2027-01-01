@@ -51,6 +51,10 @@ Le point de départ de chaque délai se note dans la main courante, avec l'heure
 
 Une administration de l'État ajoute la remontée par sa chaîne de sécurité, du RSSI au fonctionnaire de sécurité des systèmes d'information puis à l'ANSSI. Toute victime peut aussi obtenir une première assistance auprès du service 17Cyber[^c22-17].
 
+![Frise des délais de notification par autorité](../../../../assets/gouvernance-risques-et-conformite-grc-22-horloge-notifications.svg)
+
+*Un même incident déclenche plusieurs horloges. La colonne « contrats » s'y ajoute, avec ses propres délais.*
+
 ## 22.4 La coordination GRC-SOC-IR
 
 Le RSSI coordonne : il garde la vision globale, arbitre et informe la direction. Le SOC détecte et investigue. L'équipe de réponse confine et remédie. Le DPO évalue la violation de données et prépare la notification à la CNIL. Le service juridique qualifie les obligations et protège les intérêts de l'organisation. La communication s'adresse à l'interne et à l'externe. Le RSSI ne fait pas tout, il orchestre.

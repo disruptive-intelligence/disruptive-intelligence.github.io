@@ -9,7 +9,7 @@ up:
 
 *Ce que la loi exige — et comment transformer l'obligation en levier de sécurité réelle.*
 
-> Les textes présentés ici sont à jour au 30 décembre 2026. Plusieurs d'entre eux, en particulier la loi française qui transpose NIS 2, attendent encore leurs décrets d'application. Ce cours aide à comprendre et à préparer ; il ne remplace pas l'avis d'un juriste sur un cas précis.
+> Les textes présentés ici sont à jour au 1er janvier 2027. Plusieurs d'entre eux, en particulier la loi française qui transpose NIS 2, attendent encore leurs décrets d'application. Ce cours aide à comprendre et à préparer ; il ne remplace pas l'avis d'un juriste sur un cas précis.
 
 ---
 

@@ -55,4 +55,12 @@ Il existe une exception importante : les logiciels créés par des salariés dan
 
 Pour la sécurité, le contrat prévoit aussi l'accès au code source ou son dépôt chez un tiers de confiance, la liste des composants réutilisés avec leurs licences, la correction des vulnérabilités après la livraison et sa durée. Un logiciel dont personne ne peut corriger les défauts est une dette, même quand il fonctionne.
 
+## 21.5 Négocier quand on n'est pas en position de force
+
+Une PME ne fera pas modifier les conditions générales d'un grand fournisseur de cloud. Elle garde pourtant des moyens d'action. Elle peut **choisir l'offre** : beaucoup d'éditeurs réservent la journalisation, la localisation ou un avenant de protection des données à une formule professionnelle dont le surcoût est modeste. Elle peut **lire ce qui existe déjà**, car l'engagement recherché figure souvent dans un document annexe que personne n'a demandé. Elle peut **réduire ce qu'elle confie**, en chiffrant avant l'envoi ou en excluant les données sensibles. Elle peut enfin **écrire le risque résiduel** et le faire accepter.
+
+Le rapport de force s'inverse avec un prestataire local de taille comparable. On lui demande alors peu de choses, mais vérifiables : un délai d'alerte, des comptes nominatifs, un test de restauration, une liste de sous-traitants, une aide chiffrée au départ. Cinq engagements tenus protègent davantage qu'un contrat de soixante pages que le prestataire a signé sans le lire.
+
+Une clause sans conséquence reste un souhait. Une **pénalité** modérée et automatique, par exemple un pourcentage de la facture mensuelle au-delà du délai, s'applique réellement. Une pénalité énorme et laissée à l'appréciation des juristes ne s'applique jamais.
+
 ---

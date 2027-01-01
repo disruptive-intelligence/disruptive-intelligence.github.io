@@ -77,11 +77,57 @@ Néoforma traite des données de santé au sens de l'article 9 pour 3 millions d
 
 Marine articule ce chantier avec le programme de sécurité global. Les mesures de l'article 32 sont celles du plan de traitement des risques. Il n'y a pas deux plans d'action, il y en a un, avec une colonne qui indique à quelles obligations chaque mesure répond.
 
+## 10.8 En pratique : une ligne du registre des traitements
+
+Le registre effraie parce qu'on l'imagine comme un recensement de toutes les bases de données. On le tient en réalité par **finalité** : une ligne par raison d'utiliser des données. Voici celle de la prise de rendez-vous en ligne, vue par un hôpital client de Néoforma.
+
+| Rubrique | Contenu |
+|---|---|
+| Finalité | Permettre aux patients de prendre, déplacer et annuler un rendez-vous |
+| Responsable | L'hôpital |
+| Base légale | Mission d'intérêt public |
+| Personnes concernées | Patients, représentants légaux |
+| Données | Identité, coordonnées, spécialité demandée, date. La spécialité révèle une information de santé |
+| Destinataires | Secrétariats, service concerné |
+| Sous-traitants | Néoforma (plateforme), hébergeur certifié HDS, opérateur d'envoi de SMS |
+| Transferts hors Union | Aucun ; vérifié auprès de l'opérateur de SMS |
+| Durée | Deux ans après le rendez-vous, puis suppression |
+| Sécurité | MFA des agents, chiffrement, journalisation des consultations, SMS sans mention de la spécialité |
+
+La remarque sur la spécialité montre l'intérêt de l'exercice. « Rendez-vous le 12 en oncologie » est une donnée de santé, même si personne ne l'avait envisagé. Le contenu du SMS a été modifié à la suite de cette ligne. Une durée de conservation écrite n'a par ailleurs de valeur que si un traitement automatique l'applique.
+
+## 10.9 Conduire une analyse d'impact, étape par étape
+
+L'AIPD est obligatoire lorsque le risque pour les personnes est élevé. Les autorités européennes ont retenu **neuf critères** pour le repérer : notation ou profilage, décision automatisée, surveillance systématique, données sensibles, grande échelle, croisement de fichiers, personnes vulnérables, technologie nouvelle, traitement qui peut priver d'un droit ou d'un service. À partir de deux critères, l'analyse est en principe requise[^c10-aipd]. La plateforme de Néoforma en réunit au moins trois : données sensibles, grande échelle, personnes vulnérables.
+
+Le travail suit quatre temps.
+
+1. **Décrire** le traitement : finalité, données, parcours de la donnée, acteurs, durées.
+2. **Justifier** : chaque donnée est-elle nécessaire ? La base légale tient-elle ? Comment les personnes sont-elles informées, et comment exercent-elles leurs droits ?
+3. **Apprécier les risques pour les personnes**, autour de trois événements : accès illégitime, modification non désirée, disparition. Pour chacun, on décrit ce que vivrait un patient, et non ce que perdrait l'entreprise.
+4. **Décider** : mesures, risque résiduel, avis du DPO, validation par le responsable de traitement.
+
+La CNIL met à disposition une méthode, des modèles et un logiciel libre. Si le risque résiduel reste élevé, elle doit être consultée avant la mise en œuvre. Le document se révise lorsque le traitement change, par exemple à l'ajout d'un outil d'IA.
+
+## 10.10 Répondre à une demande d'accès sans se tromper
+
+Une personne écrit : « Je veux toutes les données que vous avez sur moi. » Le délai est d'un mois, prolongeable de deux mois si la demande est complexe, à condition de prévenir la personne dans le premier mois. La réponse est gratuite, sauf demande manifestement infondée ou excessive.
+
+1. **Enregistrer** la date de réception. Une demande faite oralement ou adressée au mauvais service compte aussi.
+2. **Vérifier l'identité** de manière proportionnée. Exiger une pièce d'identité d'un client déjà connecté à son compte est excessif.
+3. **Transmettre** si l'on est sous-traitant : Néoforma renvoie la demande à l'hôpital, qui répond.
+4. **Chercher partout** : application, messagerie, dossiers partagés, enregistrements téléphoniques, prestataires.
+5. **Protéger les autres** : masquer les informations qui concernent un tiers.
+6. **Répondre** de façon compréhensible, par un canal sûr, et conserver la trace de l'envoi.
+
+La quatrième étape prend neuf dixièmes du temps quand l'inventaire des données n'existe pas. La cinquième provoque les pires erreurs : envoyer le dossier à la mauvaise personne transforme une demande ordinaire en violation de données.
+
 [^c10-omnibus]: Journal du Net, [ce que change le mandat du Conseil du 21 octobre 2026](https://www.journaldunet.com/cybersecurite/1557131-digital-omnibus-ce-que-change-le-mandat-du-conseil-du-21-octobre-2026/).
 [^c10-bilan]: CNIL, [Sanctions et mesures correctrices : bilan 2025](https://cnil.fr/fr/bilan-sanctions-2025).
 [^c10-nex]: CNIL, [sanction de 1,7 M€ à l'encontre de Nexpublica France](https://cnil.fr/fr/securite-des-donnees-sanction-de-1-700-000-euros-lencontre-de-la-societe-nexpublica-france), décembre 2025.
 [^c10-free]: CNIL, [sanction de 42 M€ à l'encontre de Free Mobile et Free](https://cnil.fr/fr/sanction-free-2026), janvier 2026.
 [^c10-ft]: CNIL, [sanction de 5 M€ à l'encontre de France Travail](https://cnil.fr/en/node/168112), janvier 2026.
 [^c10-bases]: CNIL, [consignes pour renforcer la sécurité des grandes bases de données](https://cnil.fr/fr/consignes-pour-renforcer-la-securite-des-grandes-bases-de-donnees), avril 2025.
+[^c10-aipd]: CNIL, [L'analyse d'impact relative à la protection des données](https://cnil.fr/fr/RGPD-analyse-impact-protection-des-donnees-aipd).
 
 ---
