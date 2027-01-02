@@ -102,7 +102,7 @@ flowchart TD
 
 **Là où la méthode se retourne.** Trop de messages produisent le même effet que trop peu : plus personne ne lit. Six projets qui communiquent bien, chacun de son côté, font un vacarme. Une parole juste ne remplace pas non plus une action absente ; expliquer très clairement pourquoi les gants ne fonctionnent pas avec l'écran ne répare pas l'écran. À Rivemont, le message aux habitants a été relu par trois services, et il est devenu incompréhensible. C'est une bénévole de l'épicerie sociale qui l'a réécrit : *« Vous pouvez toujours venir au guichet. »* Cette phrase était la seule information que les gens cherchaient.
 
-*La prise de parole en public, les médias et la communication de crise demandent un entraînement particulier, qui fera l'objet d'un cours séparé.*
+*La prise de parole en public, les médias et la communication de crise demandent un entraînement particulier : voir* [Prise de parole, communication et média training](../../prise-de-parole-communication-et-media-training/index.md).
 
 ## 53.8 Exercice : annoncer une mauvaise nouvelle
 
