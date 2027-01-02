@@ -65,7 +65,7 @@ Les signaux d'alerte d'une tentative d'élicitation par un service de renseignem
 
 L'HUMINT d'entreprise — collecte d'information concurrentielle par des moyens humains légaux — partage des techniques avec l'HUMINT de renseignement (élicitation, observation, debriefing) mais opère dans un cadre juridique et éthique radicalement différent.
 
-L'HUMINT d'entreprise légal se limite à la collecte d'informations disponibles ou accessibles par des moyens licites : conversations en salon professionnel (sans faux prétexte), debriefing de collaborateurs après un événement, analyse des déclarations publiques de concurrents, observation du marché. Il ne recourt ni à la tromperie, ni à l'usurpation d'identité, ni au recrutement de sources internes chez un concurrent. Le cadre est celui de la veille concurrentielle et de l'intelligence économique (renvoi vers le cours IE, Ch.8).
+L'HUMINT d'entreprise légal se limite à la collecte d'informations disponibles ou accessibles par des moyens licites : conversations en salon professionnel (sans faux prétexte), debriefing de collaborateurs après un événement, analyse des déclarations publiques de concurrents, observation du marché. Il ne recourt ni à la tromperie, ni à l'usurpation d'identité, ni au recrutement de sources internes chez un concurrent. Le cadre est celui de la veille concurrentielle et de l'intelligence économique (voir le chapitre 29 du cours [Intelligence économique](../../../cti/intelligence-economique-tome-ii-savoir-et-anticiper/index.md)).
 
 La ligne de démarcation est claire dans le principe, plus floue en pratique. Un concurrent qui parle librement, lors d'une conférence, à quelqu'un qui s'est présenté honnêtement relève de l'intelligence économique légitime.
 

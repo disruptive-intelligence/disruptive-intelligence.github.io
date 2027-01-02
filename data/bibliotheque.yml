@@ -34,7 +34,7 @@
           liens: [Threat modeling]
         - label: 📣 Influence & intelligence économique
           description: "La guerre de l'information et la protection de l'entreprise."
-          notes: [Guerre informationnelle et opérations d'influence (L2I), Intelligence économique, Due diligence]
+          notes: [Guerre informationnelle et opérations d'influence (L2I), Intelligence économique, "Intelligence économique — Tome I, Comprendre la guerre économique", "Intelligence économique — Tome II, Savoir et anticiper", "Intelligence économique — Tome III, Protéger et conquérir", "Intelligence économique — Tome IV, Influencer, piloter, s'exercer", Due diligence]
         - label: 🕶️ OPSEC
           description: "Protéger l'enquêteur, ses identités et ses communications."
           notes: [OPSEC & privacy, OPSEC & privacy — synthèse]

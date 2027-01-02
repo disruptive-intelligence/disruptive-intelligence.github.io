@@ -112,7 +112,7 @@ up:
 | Renseignement financier | [FININT — investigation financière](../finint-investigation-financiere/index.md) | Ch.17 : OSINT financier |
 | Dark web | [Dark Web](../../cti/dark-web/index.md) | Ch.12 : vue opérationnelle |
 | CTI | [CTI — les fondamentaux](../../cti/cti-les-fondamentaux/index.md) | Ch.18 : OSINT pour la CTI |
-| Intelligence économique | [Intelligence économique](../../cti/intelligence-economique/index.md) | Ch.9 corporate, Ch.17 due diligence |
+| Intelligence économique | [Intelligence économique](../../cti/intelligence-economique.md) | Ch.9 corporate, Ch.17 due diligence |
 | Écosystèmes cybercriminels | [Cartographie des écosystèmes cybercriminels](../../cti/cartographie-des-ecosystemes-cybercriminels/index.md) | Ch.12 : DARKINT |
 | Sécurité de l'enquêteur | [OPSEC & privacy](../../cti/opsec-privacy/index.md) | Ch.3 : OPSEC |
 | Désinformation | [Guerre informationnelle et opérations d'influence (L2I)](../../cti/guerre-informationnelle-et-operations-d-influence-l2i/index.md) | Ch.24 |

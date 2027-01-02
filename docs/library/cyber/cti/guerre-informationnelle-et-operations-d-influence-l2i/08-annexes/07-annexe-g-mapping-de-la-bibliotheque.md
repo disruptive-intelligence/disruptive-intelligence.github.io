@@ -11,7 +11,7 @@ up:
 
 | Cours de la bibliothèque | Articulation avec le présent cours |
 |-------------------------|-----------------------------------|
-| **Intelligence économique** | Ch.18-22 IE traitent de l'influence dans le prisme entreprise. Le présent cours complète par le prisme étatique et géopolitique |
+| **Intelligence économique** | Ses chapitres 60 à 64 et 67 traitent de l'influence dans le prisme entreprise. Le présent cours complète par le prisme étatique et géopolitique |
 | **CTI** | Méthodes d'attribution technique et suivi d'infrastructure directement transposables (Ch.13, Ch.16). Le hack-and-leak (Ch.9) fait le pont entre CTI et guerre informationnelle |
 | **OSINT Mastery** | Socle technique pour la détection : analyse de réseau social, analyse d'images, investigation d'infrastructure, collecte Telegram. Le présent cours contextualise ces techniques dans la LMI |
 | **APT** | Certains groupes APT opèrent dans le domaine informationnel (APT28/GRU, unité 29155). La convergence cyberespionnage/influence est traitée aux Ch.9, Ch.23, Ch.24 |

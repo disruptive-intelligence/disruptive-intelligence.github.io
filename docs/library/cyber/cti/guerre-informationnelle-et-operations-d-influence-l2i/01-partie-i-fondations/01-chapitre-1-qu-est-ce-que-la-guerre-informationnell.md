@@ -96,7 +96,7 @@ Le **dividende du menteur** (*liar's dividend*) est le bénéfice qu'un menteur 
 
 Ce cours couvre la guerre informationnelle comme phénomène stratégique, opérationnel et analytique. Il s'articule avec plusieurs autres cours de la bibliothèque sans en dépendre.
 
-Le cours **Intelligence économique** (IE) traite de l'influence dans un prisme entreprise et souveraineté économique — les chapitres 18-22 de ce cours IE couvrent la guerre économique informationnelle, les campagnes de déstabilisation visant des entreprises, et la protection du patrimoine informationnel. Le présent cours complète cette perspective par le prisme étatique et géopolitique.
+Le cours **Intelligence économique** (IE) traite de l'influence dans un prisme entreprise et souveraineté économique — ses chapitres 60 à 64 et 67 ([tome IV](../../intelligence-economique-tome-iv-influencer-piloter-s-exercer/index.md)) couvrent la guerre économique informationnelle, les campagnes de déstabilisation visant des entreprises, et la protection du patrimoine informationnel. Le présent cours complète cette perspective par le prisme étatique et géopolitique.
 
 Le cours **CTI** (Cyber Threat Intelligence) traite de l'attribution technique des cyberattaques — les méthodes de suivi d'infrastructure, d'analyse de TTPs et d'attribution sont directement transposables aux opérations d'influence (Ch.13, Ch.16). Les opérations de type hack-and-leak (Ch.9) font le pont entre CTI et guerre informationnelle.
 

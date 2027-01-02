@@ -113,7 +113,7 @@ L'analyse de l'environnement se juge aux questions qu'elle ajoute à la décisio
 
 **Question de transfert.** Qui, dans votre environnement, pourrait satisfaire le besoin de vos clients ou usagers en se passant complètement de vous ?
 
-**Pour continuer.** [Intelligence économique](../../../../cyber/cti/intelligence-economique/index.md) pour organiser la veille, [Géopolitique du numérique et souveraineté](../../../prospective/geopolitique-du-numerique-et-souverainete/index.md) pour les dépendances, [Red teaming analytique](../../../../cyber/cti/red-teaming-analytique/index.md) pour mettre une hypothèse à l'épreuve.
+**Pour continuer.** [Intelligence économique](../../../../cyber/cti/intelligence-economique.md) pour organiser la veille, [Géopolitique du numérique et souveraineté](../../../prospective/geopolitique-du-numerique-et-souverainete/index.md) pour les dépendances, [Red teaming analytique](../../../../cyber/cti/red-teaming-analytique/index.md) pour mettre une hypothèse à l'épreuve.
 
 **Bibliographie commentée.** *Doctrine :* Porter, 1979, puis sa mise à jour de 2008. *Étude empirique :* McGahan et Porter, 1997 ; données américaines, entreprises cotées. *Texte applicable :* règlement (UE) 2024/2847, article 2 ; une révision du règlement sur les dispositifs médicaux est en discussion, à vérifier au moment de la décision.
 

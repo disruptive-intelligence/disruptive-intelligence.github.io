@@ -13,7 +13,7 @@ up:
 
 Une loi s'applique en principe sur un territoire. Le numérique a brouillé cette évidence : les données d'un Français peuvent être en Irlande, gérées par une société américaine. Plusieurs pays ont répondu en accrochant la loi **à l'entreprise** plutôt qu'au lieu. Une entreprise soumise au droit du pays A doit obéir à ses juges, où que soient ses serveurs.
 
-On parle d'**extraterritorialité**. L'histoire d'Alstom et le rôle du dollar sont racontés dans le cours [Intelligence économique](../../../../cyber/cti/intelligence-economique/index.md) ; ici, on s'en tient aux données.
+On parle d'**extraterritorialité**. L'histoire d'Alstom et le rôle du dollar sont racontés dans le cours [Intelligence économique](../../../../cyber/cti/intelligence-economique.md) ; ici, on s'en tient aux données.
 
 ## 16.2 États-Unis : deux textes, deux logiques
 

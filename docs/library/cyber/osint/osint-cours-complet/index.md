@@ -70,7 +70,7 @@ Le tableau suivant cartographie les renvois entre ce cours et les cours spécial
 | Investigation financière | Vue d’ensemble (Ch.70-71, 77) | [FININT — investigation financière](../finint-investigation-financiere/index.md) |
 | Dark web / DARKINT | Vue opérationnelle (Ch.44) | [Dark Web](../../cti/dark-web/index.md) |
 | Cyber Threat Intelligence | Chapitres dédiés (Ch.74-75) | [CTI — les fondamentaux](../../cti/cti-les-fondamentaux/index.md) |
-| Intelligence économique / due diligence | Chapitres dédiés (Ch.36-38, 77) | [Intelligence économique](../../cti/intelligence-economique/index.md) |
+| Intelligence économique / due diligence | Chapitres dédiés (Ch.36-38, 77) | [Intelligence économique](../../cti/intelligence-economique.md) |
 | Forensic numérique | Méthodologie + chaîne de conservation (Ch.15-16) | [Investigation numérique (forensic)](../../forensic/investigation-numerique-forensic/index.md) |
 
 L'annexe O fournit la cartographie complète.
