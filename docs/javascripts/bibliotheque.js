@@ -41,7 +41,11 @@
     if (!note.c || !note.c.length) return null;
     var ol = el("ol", "kw-bv-toc");
     note.c.forEach(function (p) {
-      if (p.tome) ol.appendChild(el("li", "kw-bv-tome", p.tome));
+      if (p.tome) {
+        var head = el("li", "kw-bv-tome", p.tu ? undefined : p.tome);
+        if (p.tu) head.appendChild(link(root, { t: p.tome, u: p.tu }, ""));
+        ol.appendChild(head);
+      }
       var li = el("li");
       li.appendChild(link(root, p, (p.c && p.c.length ? "kw-bv-part" : "") + (isLab(p.t) ? " kw-bv-lab" : "")));
       if (p.c && p.c.length) {
@@ -223,6 +227,7 @@
                         f: n.f, p: n.p, kind: "note" });
             (function walk(items, trail) {
               (items || []).forEach(function (it) {
+                if (it.tu) rows.push({ t: it.tome, u: it.tu, dom: d.t, cat: c.t, catId: c.id, grp: g.t, where: n.t, f: "chapitre", p: n.p, kind: "page" });
                 rows.push({ t: it.t, u: it.u, dom: d.t, cat: c.t, catId: c.id, grp: g.t, where: [n.t].concat(trail).join(" › "),
                             f: isLab(it.t) ? "lab" : "chapitre", p: n.p, kind: "page" });
                 if (it.c) walk(it.c, trail.concat([it.t]));

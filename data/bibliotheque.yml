@@ -7,6 +7,7 @@
 #
 # Une note IMPORTÉE est un fichier Markdown déposé dans docs/library/<domaine>/<catégorie>/ : elle apparaît
 # dans le menu et sur la page de la catégorie. Une note listée ici et pas encore importée s'affiche « à importer ».
+# tomes ({cours: début du titre de ses tomes}) : cours en plusieurs notes, présenté comme un seul cours.
 # Sous-rubrique (groups) : label, description (une phrase), notes, liens.
 # Par catégorie : description (une phrase de périmètre), debut (note conseillée pour commencer) et mots
 # (mots-clés qui relient la rubrique aux analyses et dossiers de la veille). liens (rubrique ou sous-rubrique) :
@@ -24,6 +25,7 @@
       description: Comprendre les acteurs de la menace, produire du renseignement, analyser l'influence et protéger l'enquêteur.
       debut: CTI — les fondamentaux
       mots: [CTI, renseignement, APT, ransomware, cybercriminalité, cybercriminel, dark web, attribution, espionnage, influence, désinformation, ingérence, intelligence économique, guerre cognitive, guerre informationnelle, OPSEC]
+      tomes: {"Intelligence économique": "Intelligence économique — Tome"}
       groups:
         - label: 🧭 Menace cyber
           description: "Qui attaque, comment et pourquoi : les acteurs, leurs écosystèmes et l'état de la menace."
@@ -277,4 +279,5 @@
       description: Décider, conduire une transformation numérique, diriger la cybersécurité et prendre la parole.
       debut: "Management stratégique, transformation numérique et conduite du changement"
       mots: [transformation numérique, conduite du changement, comité de direction, portefeuille de projets, prise de parole, média training, présentation orale]
+      tomes: {"Management stratégique, transformation numérique et conduite du changement": "Management stratégique — Tome"}
       notes: ["Management stratégique, transformation numérique et conduite du changement", "Management stratégique — Tome I, Penser comme une direction", "Management stratégique — Tome II, Concevoir et piloter une transformation numérique", "Management stratégique — Tome III, Conduire le changement et en mesurer les effets", "Management stratégique — Tome IV, Exercer le management stratégique de la cybersécurité", "Prise de parole, communication et média training"]

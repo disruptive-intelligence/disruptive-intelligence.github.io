@@ -2,7 +2,7 @@
 title: Management stratégique, transformation numérique et conduite du changement
 source: IT/10 Management & stratégie/Management stratégique, transformation numérique et conduite du changement.md
 format: cours
-resume: 'Entrée du cursus en quatre tomes : 80 chapitres et 16 ateliers pour décider, conduire le changement et diriger la cybersécurité. Parcours, glossaire, index et calculateur.'
+resume: 'Quatre tomes, 80 chapitres et 16 ateliers pour décider, conduire le changement et diriger la cybersécurité. Parcours, glossaire, index et calculateur.'
 revue: '2027-01-02'
 ---
 

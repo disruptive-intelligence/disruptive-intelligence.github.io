@@ -2144,6 +2144,7 @@ def load_library(docs_dir, tree):
             groups = list(dict.fromkeys(n.get("group") for n in notes))   # dans chaque sous-rubrique : cours d'abord
             notes = [n for _, _, _, n in sorted((groups.index(n.get("group")), n.get("format") != "cours", i, n)
                                                 for i, n in enumerate(notes))]
+            notes = attach_tomes(notes, cat.get("tomes") or {})
             pair_up(notes)
             revision = f"{REVISION_DIR}/{cat['id']}.md"
             cats.append({"id": cat["id"], "label": cat["label"], "src": f"{base}/index.md", "notes": notes,
@@ -2154,6 +2155,26 @@ def load_library(docs_dir, tree):
         out.append({"id": dom["id"], "label": dom["label"], "categories": cats})
     attach_links(out, tree or [])
     return out
+
+
+def attach_tomes(notes, rules):
+    """« tomes » de data/bibliotheque.yml ({cours: début du titre de ses tomes}) : les tomes, publiés comme des notes
+    à part, deviennent les premières divisions du cours. Une seule entrée dans les listes, les comptes et le menu."""
+    for title, prefix in rules.items():
+        course = next((n for n in notes if n["title"] == title and n["imported"]), None)
+        tomes = [n for n in notes if n is not course and n["imported"] and n["title"].startswith(prefix)]
+        if not course or not tomes:
+            continue
+        for t in tomes:
+            t.update(full=t["title"], title=re.sub(r"^.*?(?=Tome [IVX]+\b)", "", t["title"]), course=course)
+        course["tomes"] = tomes
+        own = course.get("chapters", [])              # pages du cours : présentation avant les tomes, repères après
+        first = [c for c in own if re.search(r"\btomes\b|\bparcours\b", c["title"], re.I)]
+        course["chapters"] = first + tomes + [c for c in own if c not in first]
+        course["minutes"] = course.get("minutes", 0) + sum(t.get("minutes", 0) for t in tomes)
+        course["revue"] = max([course.get("revue") or ""] + [t.get("revue") or "" for t in tomes])
+        notes = [n for n in notes if not any(n is t for t in tomes)]
+    return notes
 
 
 def attach_links(library, tree):
@@ -3767,6 +3788,16 @@ def library_tree(docs_dir, library):
                 items = []
                 for n in notes + (c.get("links", {}).get(label, []) if label else []):   # notes rappelées d'une autre rubrique
                     kids = walk(docs_dir / posixpath.dirname(n["src"])) if n["src"].endswith("/index.md") else []
+                    if n.get("tomes"):                 # cours en plusieurs notes : un intertitre cliquable par tome
+                        own, kids, after = {k["u"]: k for k in kids}, [], False
+                        for page in n["chapters"]:
+                            parts = walk(docs_dir / posixpath.dirname(page["src"])) if page.get("full") else [own[url_of(page["src"])]]
+                            if page.get("full") and parts:
+                                parts[0].update(tome=page["title"], tu=url_of(page["src"]))
+                                after = True
+                            elif after:
+                                parts[0]["tome"], after = "Repères", False
+                            kids += parts
                     items.append({"t": n["title"], "u": url_of(n["src"]), "f": n.get("format") or "",
                                   "p": n.get("provenance") or "", "m": n.get("minutes") or 0,
                                   "r": n.get("resume") or resumes.get(n["title"], ""), "c": kids,
@@ -4610,6 +4641,7 @@ def on_config(config):
     link_formats(library)
     STATE["library"] = library
     STATE["notes_by_src"] = {n["src"]: n for d in library for c in d["categories"] for n in c["notes"]}
+    STATE["notes_by_src"].update({t["src"]: t for n in list(STATE["notes_by_src"].values()) for t in n.get("tomes", [])})
     STATE["note_urls"] = {url_of(src): n["title"] for src, n in STATE["notes_by_src"].items() if n["imported"]}
     STATE["revisions"] = load_revisions(docs_dir, library)
     from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
@@ -4739,7 +4771,12 @@ def decorate_note(markdown, page):
         crumbs.append(f"[📖 Glossaire & notions]({rel(GLOSSARY_SRC)})")
     elif dom and cat:
         crumbs.append(f"{esc(dom['label'])} · [{esc(cat['label'])}]({rel(cat['src'])})")
+    tome = next((t for c in (cat["notes"] if cat else []) for t in c.get("tomes", [])
+                 if here.startswith(posixpath.dirname(t["src"]) + "/")), None)
+    if tome:                                          # cours en plusieurs notes : le cours, puis le tome
+        crumbs.append(f"[{esc(tome['course']['title'])}]({rel(tome['course']['src'])})")
     for label, path in page.meta.get("up") or []:
+        label = tome["title"] if tome and label == tome["full"] else label
         crumbs.append(f"[{esc(label)}]({path})")
     head = f'<span class="kw-muted">{" · ".join(crumbs)}</span>'
     note = STATE.get("notes_by_src", {}).get(here)    # page d'entrée d'une note

@@ -2,7 +2,7 @@
 title: Intelligence économique
 source: Cyber/01 CTI & renseignement/Influence & intelligence économique/Intelligence économique.md
 format: cours
-resume: 'Entrée du cursus en quatre tomes : 82 chapitres, 12 ateliers corrigés et un exercice final pour veiller, analyser, protéger, conquérir et influencer.'
+resume: 'Quatre tomes, 82 chapitres, 12 ateliers corrigés et un exercice final pour veiller, analyser, protéger, conquérir et influencer.'
 revue: '2027-01-02'
 ---
 
