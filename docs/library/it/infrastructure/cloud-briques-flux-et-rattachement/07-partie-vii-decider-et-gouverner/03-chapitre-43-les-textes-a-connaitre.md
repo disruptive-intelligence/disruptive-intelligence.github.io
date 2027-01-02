@@ -26,7 +26,7 @@ En France, la loi qui transpose NIS 2 a été promulguée le 23 décembre 2026, 
 
 Un fournisseur affiche vingt certifications. Elles attestent *sa* partie. Pour la vôtre, elles ne prouvent rien. Une application non conforme hébergée chez un fournisseur certifié reste non conforme.
 
-On demande donc le **périmètre** du certificat, le nom des services et des régions couverts, la date, et le document qui répartit les responsabilités. Le cours [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md) développe cette démarche.
+On demande donc le **périmètre** du certificat, le nom des services et des régions couverts, la date, et le document qui répartit les responsabilités. Le cours [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md) développe cette démarche.
 
 ## 43.3 Les données personnelles dans le cloud
 

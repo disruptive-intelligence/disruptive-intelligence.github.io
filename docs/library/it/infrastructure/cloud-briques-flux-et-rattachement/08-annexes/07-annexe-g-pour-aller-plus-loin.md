@@ -14,7 +14,7 @@ up:
 - [Architecture des systèmes d'information](../../architecture-des-systemes-d-information/index.md), qui traite aussi les zones, les flux et le SASE.
 - [Virtualisation, conteneurs et automatisation](../../../conteneurs/virtualisation-conteneurs-et-automatisation/index.md), pour ce qui se trouve sous le cloud.
 - [Certificats numériques et PKI en entreprise](../../../../cyber/cryptographie/certificats-numeriques-et-pki-en-entreprise/index.md), pour les certificats.
-- [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md), pour les fournisseurs et l'homologation.
+- [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md), pour les fournisseurs et l'homologation.
 - [Réponse à incident](../../../../cyber/detection/reponse-a-incident/index.md) et [Analyste SOC](../../../../cyber/detection/analyste-soc/index.md), pour la détection et la réponse.
 
 ## G.2 À lire ailleurs

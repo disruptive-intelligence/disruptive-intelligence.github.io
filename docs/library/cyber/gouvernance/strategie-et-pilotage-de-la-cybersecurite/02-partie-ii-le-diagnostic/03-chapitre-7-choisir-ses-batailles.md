@@ -17,7 +17,7 @@ Une direction peut garder trois histoires en tête. Au-delà, elle retient qu'il
 - **La facture détournée.** Un faux changement de coordonnées bancaires, appuyé par une voix imitée au téléphone, détourne un paiement de 600 K€.
 - **Les plans copiés.** Un concurrent ou un État récupère les plans de la nouvelle gamme avant sa sortie. Personne ne s'en aperçoit avant deux ans.
 
-Chaque scénario décrit une suite d'événements que l'on peut interrompre à plusieurs endroits. Le chapitre 8 du cours GRC montre comment les construire avec la méthode EBIOS RM, et son chapitre 36 comment les chiffrer.
+Chaque scénario décrit une suite d'événements que l'on peut interrompre à plusieurs endroits. Les chapitres 27 à 30 du cours GRC montrent comment les construire avec la méthode EBIOS RM, et son chapitre 31 comment les chiffrer.
 
 ## 7.2 Chercher l'étape commune
 

@@ -43,7 +43,7 @@ La documentation est arrêtée au 2 janvier 2027. Les méthodes vieillissent len
 
 Ce cursus ne répète pas les cours techniques. Il pose, à côté d'eux, une question de direction.
 
-- [Gouvernance, risques et conformité (GRC)](../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md) explique comment organiser la conformité. Ici, on se demande quand la sécurité doit céder des moyens à une autre priorité.
+- [Gouvernance, risques et conformité (GRC)](../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md) explique comment organiser la conformité. Ici, on se demande quand la sécurité doit céder des moyens à une autre priorité.
 - [Architecture des systèmes d'information](../../infrastructure/architecture-des-systemes-d-information/index.md) raconte HELIOMED depuis la salle des serveurs.
 - [Stratégie et pilotage de la cybersécurité](../../../cyber/gouvernance/strategie-et-pilotage-de-la-cybersecurite/index.md) développe le programme de sécurité lui-même.
 - [Maintien en condition de sécurité (MCS)](../../../cyber/vulnerabilites/maintien-en-condition-de-securite-mcs/index.md) traite du fonctionnement quotidien que les projets ne doivent pas casser.

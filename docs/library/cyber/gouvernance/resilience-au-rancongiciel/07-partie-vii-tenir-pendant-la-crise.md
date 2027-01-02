@@ -109,7 +109,7 @@ Certaines organisations paient parce qu'elles n'ont plus rien : aucune sauvegard
 
 ### 31.1 Les délais qui courent
 
-Certaines horloges démarrent le premier matin. Le détail figure dans [Gouvernance, risques et conformité (GRC)](../gouvernance-risques-et-conformite-grc/index.md) et dans [Réponse à incident](../../detection/reponse-a-incident/index.md). On retient ici celles qui gênent la reprise si on les oublie.
+Certaines horloges démarrent le premier matin. Le détail figure dans [Gouvernance, risques et conformité (GRC)](../gouvernance-risques-et-conformite-grc.md) et dans [Réponse à incident](../../detection/reponse-a-incident/index.md). On retient ici celles qui gênent la reprise si on les oublie.
 
 | Délai | Quoi | Auprès de qui |
 |---|---|---|

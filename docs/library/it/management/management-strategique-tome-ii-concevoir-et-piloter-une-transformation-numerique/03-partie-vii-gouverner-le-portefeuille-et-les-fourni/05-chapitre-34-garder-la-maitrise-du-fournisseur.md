@@ -121,7 +121,7 @@ Une confirmation porte sur un fait vérifié, non sur un futur. La dépendance p
 
 **Question de transfert.** Si votre principal fournisseur de sécurité fermait demain, qui saurait encore lire vos propres journaux ?
 
-**Pour continuer.** Chapitre 40 pour la fin d'un système, chapitre 72 pour la maintenance par un tiers. [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md) développe l'évaluation et les clauses de sécurité des fournisseurs.
+**Pour continuer.** Chapitre 40 pour la fin d'un système, chapitre 72 pour la maintenance par un tiers. [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md) développe l'évaluation et les clauses de sécurité des fournisseurs.
 
 **Bibliographie commentée.** *Décision de sanction :* l'avis de la PRA, pour son analyse de la lettre de SABIS. *Décision de justice :* le jugement de 2019, § 991 et 995. *Texte applicable :* le règlement sur les données, chapitre VI, à lire avec ses définitions, car tous les logiciels n'y entrent pas.
 

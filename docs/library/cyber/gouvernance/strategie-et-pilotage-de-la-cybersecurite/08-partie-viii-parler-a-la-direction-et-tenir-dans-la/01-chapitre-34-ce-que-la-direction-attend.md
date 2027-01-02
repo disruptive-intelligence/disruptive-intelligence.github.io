@@ -21,7 +21,7 @@ Le code de gouvernance britannique s'adresse aux administrateurs, et sa lecture 
 
 L'expression la plus fréquente du texte est « obtenir l'assurance que ». L'administrateur n'a pas à faire le travail. Il doit obtenir une raison solide de croire qu'il est fait. La différence entre « on me l'a dit » et « on me l'a montré » revient ici, comme au chapitre 27.
 
-En France, la loi Résilience du 23 décembre 2026 rend les dirigeants des entités concernées responsables de l'approbation et du suivi des mesures, et leur impose une formation. Le chapitre 11 du cours GRC donne le détail.
+En France, la loi Résilience du 23 décembre 2026 rend les dirigeants des entités concernées responsables de l'approbation et du suivi des mesures, et leur impose une formation. Le chapitre 74 du cours GRC donne le détail.
 
 ## 34.3 Trois publics
 

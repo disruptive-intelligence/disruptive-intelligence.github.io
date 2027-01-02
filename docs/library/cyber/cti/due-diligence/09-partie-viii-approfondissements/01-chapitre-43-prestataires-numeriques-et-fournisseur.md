@@ -49,7 +49,7 @@ Les notes de sécurité calculées depuis l'extérieur par des sociétés spéci
 
 Le **RGPD** impose de ne recourir qu'à des sous-traitants présentant des garanties suffisantes et de signer un contrat conforme à son article 28. **NIS 2** fait de la sécurité de la chaîne d'approvisionnement une mesure obligatoire pour les entités concernées. **DORA** va plus loin pour le secteur financier : registre de tous les contrats informatiques, évaluation préalable, clauses obligatoires, stratégie de sortie, et surveillance européenne directe des prestataires les plus critiques. Les autorités en ont désigné dix-neuf en décembre 2026, parmi lesquels les grands fournisseurs de cloud, mais aussi des sociétés de conseil, de télécommunications et d'hébergement.[^dora]
 
-Le cours [Gouvernance, risques et conformité (GRC)](../../../gouvernance/gouvernance-risques-et-conformite-grc/index.md) détaille ces régimes, et [Cloud — briques, flux et rattachement](../../../../it/infrastructure/cloud-briques-flux-et-rattachement/index.md) les questions propres à l'hébergement.
+Le cours [Gouvernance, risques et conformité (GRC)](../../../gouvernance/gouvernance-risques-et-conformite-grc.md) détaille ces régimes, et [Cloud — briques, flux et rattachement](../../../../it/infrastructure/cloud-briques-flux-et-rattachement/index.md) les questions propres à l'hébergement.
 
 En France, la loi n° 2026-1234 du 23 décembre 2026 transpose NIS 2. Ses décrets d'application préciseront le détail des obligations. On ne présume donc pas qu'un fournisseur est concerné : on lui demande sa propre analyse, avec sa date.
 

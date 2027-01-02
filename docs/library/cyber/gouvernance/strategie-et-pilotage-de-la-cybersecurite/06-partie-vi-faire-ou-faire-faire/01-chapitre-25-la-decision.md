@@ -28,7 +28,7 @@ Une activité qui exige une connaissance intime et revient tous les jours reste 
 
 ## 25.3 Ce qui ne se confie pas
 
-Quatre décisions restent toujours internes : le niveau de risque accepté, l'arrêt d'une activité, la parole publique, et le choix des prestataires eux-mêmes. Le chapitre 38 du cours GRC détaille les contrats de surveillance ; son récit de l'affaire Capita montre ce qui arrive lorsqu'un service de surveillance manque de bras.
+Quatre décisions restent toujours internes : le niveau de risque accepté, l'arrêt d'une activité, la parole publique, et le choix des prestataires eux-mêmes. Le chapitre 100 du cours GRC détaille les contrats de surveillance ; son récit de l'affaire Capita montre ce qui arrive lorsqu'un service de surveillance manque de bras.
 
 ## 25.4 Le responsable à temps partagé
 

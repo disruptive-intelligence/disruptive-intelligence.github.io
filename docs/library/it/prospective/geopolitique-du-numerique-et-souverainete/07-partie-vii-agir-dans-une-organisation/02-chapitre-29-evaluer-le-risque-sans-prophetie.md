@@ -46,7 +46,7 @@ Dans la case « ne rien faire », il faut vraiment ne rien faire. Une politique 
 
 ## 29.4 Rattacher à l'analyse existante
 
-Ce travail n'appelle pas un nouveau comité. Dans la méthode **EBIOS RM** de l'ANSSI, un État étranger ou un fournisseur peut figurer parmi les sources de risque, et l'atelier 3 étudie l'écosystème des parties prenantes. Les entités soumises à NIS 2 doivent de toute façon traiter la sécurité de leur chaîne d'approvisionnement. Le cours [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md) présente la méthode.
+Ce travail n'appelle pas un nouveau comité. Dans la méthode **EBIOS RM** de l'ANSSI, un État étranger ou un fournisseur peut figurer parmi les sources de risque, et l'atelier 3 étudie l'écosystème des parties prenantes. Les entités soumises à NIS 2 doivent de toute façon traiter la sécurité de leur chaîne d'approvisionnement. Le cours [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md) présente la méthode.
 
 ## 29.5 Le mot juste devant la direction
 

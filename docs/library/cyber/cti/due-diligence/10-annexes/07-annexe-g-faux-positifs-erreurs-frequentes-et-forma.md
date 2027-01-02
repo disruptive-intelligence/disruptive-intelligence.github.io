@@ -84,7 +84,7 @@ La dernière erreur empêche de corriger toutes les autres. Une équipe qui reli
 | Droits humains | Indicateurs de l'[OIT](https://www.ilo.org/), guides de l'OCDE sur la conduite responsable |
 | Protection des entreprises | *Flash ingérence* de la [DGSI](https://www.dgsi.interieur.gouv.fr/) |
 
-Dans la bibliothèque, plusieurs cours prolongent celui-ci : [FININT — investigation financière](../../../osint/finint-investigation-financiere/index.md) pour suivre l'argent, [Vulnerability management & intelligence](../../../vulnerabilites/vulnerability-management-intelligence/index.md) pour la part technique, [Gouvernance, risques et conformité (GRC)](../../../gouvernance/gouvernance-risques-et-conformite-grc/index.md) pour le dispositif, [Gestion des identités et des accès (IAM)](../../../hardening/gestion-des-identites-et-des-acces-iam/index.md) pour les accès confiés à des tiers.
+Dans la bibliothèque, plusieurs cours prolongent celui-ci : [FININT — investigation financière](../../../osint/finint-investigation-financiere/index.md) pour suivre l'argent, [Vulnerability management & intelligence](../../../vulnerabilites/vulnerability-management-intelligence/index.md) pour la part technique, [Gouvernance, risques et conformité (GRC)](../../../gouvernance/gouvernance-risques-et-conformite-grc.md) pour le dispositif, [Gestion des identités et des accès (IAM)](../../../hardening/gestion-des-identites-et-des-acces-iam/index.md) pour les accès confiés à des tiers.
 
 ## G.4 S'évaluer : vingt questions pour un dispositif
 

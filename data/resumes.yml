@@ -51,7 +51,12 @@
 "Gestion de la surface d'attaque (ASM)": "Les surfaces d'attaque, la démarche ASM en cinq étapes et ses outils."
 
 # Cyber — Gouvernance & résilience
-"Gouvernance, risques et conformité (GRC)": "Gouvernance, analyse de risques, réglementation (NIS2, DORA…), tiers et continuité."
+"Gouvernance, risques et conformité (GRC)": "Cinq tomes, 114 chapitres et 17 ateliers : gouverner, gérer les risques, appliquer les normes, respecter la loi, contrôler. Avec un classeur à télécharger."
+"GRC — Tome I, Gouverner la sécurité": "Rôles, comités, dirigeants, politiques, fiches réflexes, projets, accès et vulnérabilités."
+"GRC — Tome II, Maîtriser les risques": "ISO 31000, ISO 27005, EBIOS RM et FAIR suivis pas à pas, puis appétence, dérogations, IA et assurance."
+"GRC — Tome III, Comprendre et appliquer les normes": "ISO 27001 clause par clause, les 93 mesures d'ISO 27002, puis NIST, CIS, PCI DSS, SOC 2, 62443, TISAX et les autres."
+"GRC — Tome IV, Maîtriser les réglementations": "RGPD, NIS 2 et loi Résilience, DORA, CRA, IA, défense, santé, droit pénal et étranger, réunis dans une seule matrice."
+"GRC — Tome V, Contrôler, prouver, durer": "Audit, preuves, fournisseurs, continuité, crise et métiers ; cinq cas complets, un exercice final et seize annexes."
 "Sécurité IT en entreprise": "Inventaire, phishing, navigation, correctifs, analyse de risque et protection des données."
 "Résilience au rançongiciel": "Reconstruire après une destruction volontaire : hyperviseurs, sauvegardes inatteignables, restauration de l'annuaire, environnement isolé, mode dégradé et exercices."
 "Sauvegardes et reprise d'activité": "Types de sauvegarde, restauration, sécurité des sauvegardes et reprise après sinistre."

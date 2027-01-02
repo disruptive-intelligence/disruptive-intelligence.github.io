@@ -21,7 +21,7 @@ up:
 | Contester sa propre analyse | [Red teaming analytique](../../red-teaming-analytique/index.md) | Chapitres 31, 41 |
 | Puces, cloud, plateformes | [Géopolitique du numérique et souveraineté](../../../../it/prospective/geopolitique-du-numerique-et-souverainete/index.md) | Chapitres 8 à 14, 23 |
 | IA, usages et risques | [IA et sécurité](../../../ia/ia-et-securite/index.md) | Chapitre 37 |
-| Risques, conformité, fournisseurs | [Gouvernance, risques et conformité (GRC)](../../../gouvernance/gouvernance-risques-et-conformite-grc/index.md) | Chapitres 5, 47 |
+| Risques, conformité, fournisseurs | [Gouvernance, risques et conformité (GRC)](../../../gouvernance/gouvernance-risques-et-conformite-grc.md) | Chapitres 5, 47 |
 | Lire des comptes, décider | [Management stratégique — Tome I, Penser comme une direction](../../../../it/management/management-strategique-tome-i-penser-comme-une-direction/index.md) | Chapitres 38, 51 |
 | Parler à un comité, à un journaliste | [Prise de parole, communication et média training](../../../../it/management/prise-de-parole-communication-et-media-training/index.md) | Chapitres 38, 63, 69 |
 

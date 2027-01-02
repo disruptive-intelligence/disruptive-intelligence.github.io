@@ -132,7 +132,7 @@ On centralise des décisions, pas des sujets. La règle va là où les conséque
 
 **Pour continuer.** Chapitre 32 pour la gouvernance, chapitre 64 pour la sécurité entre un groupe et ses filiales.
 
-**Bibliographie commentée.** *Étude :* Weill et Ross, 2004, à partir d'entreprises surtout grandes ; l'échelle des PME n'y est pas traitée. *Voir aussi* le cours [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md) pour les dérogations.
+**Bibliographie commentée.** *Étude :* Weill et Ross, 2004, à partir d'entreprises surtout grandes ; l'échelle des PME n'y est pas traitée. *Voir aussi* le cours [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md) pour les dérogations.
 
 [^c25-weill]: P. Weill et J. W. Ross, *IT Governance: How Top Performers Manage IT Decision Rights for Superior Results*, Harvard Business School Press, 2004.
 

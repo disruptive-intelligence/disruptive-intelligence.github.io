@@ -153,7 +153,7 @@ Un comité arbitre ; il faut donc lui donner une décision à prendre, dès la p
 
 **Question de transfert.** Reprenez la dernière note que vous avez écrite à une direction. À quelle ligne apparaît la décision demandée ?
 
-**Pour continuer.** Chapitre 32 pour la gouvernance, chapitre 49 pour les entretiens préalables, chapitre 78 pour la sécurité en termes de direction. L'annexe K de [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md) donne un autre modèle de note.
+**Pour continuer.** Chapitre 32 pour la gouvernance, chapitre 49 pour les entretiens préalables, chapitre 78 pour la sécurité en termes de direction. L'annexe K de [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md) donne un autre modèle de note.
 
 **Bibliographie commentée.** *Théorie et cas :* Janis, à lire pour les récits de décisions, avec le recul critique indiqué plus haut. *Pratique :* le chapitre repose surtout sur des usages professionnels répandus, et non sur des études démontrant qu'une note d'une page améliore les décisions.
 

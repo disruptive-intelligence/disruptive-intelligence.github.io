@@ -25,7 +25,7 @@ L'arsenal s'est étoffé. En voici les pièces, avec ce que chacune apporte au s
 | **NIS 2, CRA** | Sécurité des organisations, sécurité des produits | Prise en compte des fournisseurs |
 | **Filtrage des investissements** (règlement 2026/1386) | Contrôler les rachats étrangers | Examen obligatoire dans les secteurs sensibles ; application le 17 janvier 2028[^c24-jonesday-fdi] |
 
-Le cours [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md) détaille ceux qui créent des obligations pour les organisations.
+Le cours [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md) détaille ceux qui créent des obligations pour les organisations.
 
 ## 24.2 La limite de la règle
 

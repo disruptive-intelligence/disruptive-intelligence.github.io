@@ -24,7 +24,7 @@ Le règlement impose au fabricant une **diligence** à l'égard des composants q
 
 ### 29.2 Le reste
 
-NIS 2, transposée en France par la loi Résilience de décembre 2026, cite la sécurité de la chaîne d'approvisionnement parmi les mesures obligatoires. DORA impose au secteur financier un registre de ses prestataires informatiques. [Gouvernance, risques et conformité (GRC)](../../gouvernance/gouvernance-risques-et-conformite-grc/index.md) présente ces textes.
+NIS 2, transposée en France par la loi Résilience de décembre 2026, cite la sécurité de la chaîne d'approvisionnement parmi les mesures obligatoires. DORA impose au secteur financier un registre de ses prestataires informatiques. [Gouvernance, risques et conformité (GRC)](../../gouvernance/gouvernance-risques-et-conformite-grc.md) présente ces textes.
 
 [^cra29]: Commission européenne, [*Cyber Resilience Act, reporting obligations*](https://digital-strategy.ec.europa.eu/en/policies/cra-reporting) ; [règlement (UE) 2024/2847](https://eur-lex.europa.eu/eli/reg/2024/2847/oj).
 

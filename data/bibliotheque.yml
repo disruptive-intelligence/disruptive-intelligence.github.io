@@ -116,11 +116,12 @@
       label: 🏛️ Gouvernance & résilience
       description: Piloter la sécurité — risques, conformité, sécurité de l'entreprise, sauvegarde et reprise.
       debut: "Gouvernance, risques et conformité (GRC)"
+      tomes: {"Gouvernance, risques et conformité (GRC)": "GRC — Tome"}
       mots: [gouvernance cyber, conformité, NIS2, RGPD, DORA, AI Act, gestion des risques, sauvegarde, résilience, continuité d'activité]
       groups:
         - label: 🏛️ Gouvernance & conformité
           description: "Piloter la sécurité : risques, réglementation, politiques d'entreprise."
-          notes: ["Gouvernance, risques et conformité (GRC)", Sécurité IT en entreprise]
+          notes: ["Gouvernance, risques et conformité (GRC)", "GRC — Tome I, Gouverner la sécurité", "GRC — Tome II, Maîtriser les risques", "GRC — Tome III, Comprendre et appliquer les normes", "GRC — Tome IV, Maîtriser les réglementations", "GRC — Tome V, Contrôler, prouver, durer", Sécurité IT en entreprise]
           liens: [Manuel d'enquête de sécurité]
         - label: 💾 Résilience
           description: "Sauvegarder, restaurer et reprendre l'activité."

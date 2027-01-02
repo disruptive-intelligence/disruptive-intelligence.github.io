@@ -123,7 +123,7 @@ La directrice générale des services de Rivemont vous dit : « Nous venons d'ê
 
 **Question de transfert.** Si votre direction devait citer de mémoire deux résultats attendus de la sécurité, que dirait-elle ?
 
-**Pour continuer.** Chapitre 64 pour le rattachement, chapitre 65 pour les services, chapitre 78 pour le dialogue avec le conseil. Les obligations détaillées sont dans [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md).
+**Pour continuer.** Chapitre 64 pour le rattachement, chapitre 65 pour les services, chapitre 78 pour le dialogue avec le conseil. Les obligations détaillées sont dans [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md).
 
 **Bibliographie commentée.** *Méthode :* ANSSI, *EBIOS Risk Manager*, dont le premier atelier part des missions de l'organisation avant les menaces ; gratuit et en français. *Cadre de référence :* le *Cybersecurity Framework 2.0* du NIST (2024) a ajouté une fonction « Gouverner », utile pour vérifier que rien n'a été oublié. *Texte applicable :* la loi, et ses décrets lorsqu'ils paraîtront.
 

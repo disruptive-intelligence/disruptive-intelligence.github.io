@@ -135,7 +135,7 @@ Un désaccord de direction s'explique d'abord par les mandats, ensuite seulement
 
 **Question de transfert.** Pour le dernier projet de sécurité auquel vous avez participé, la sécurité était-elle un objectif ou une contrainte ? Qu'est-ce que l'autre réponse aurait changé au budget ?
 
-**Pour continuer.** Le chapitre 32 détaille les droits de décision, le chapitre 60 la vérification des bénéfices et de leur répartition. Le rôle de la direction en matière de sécurité est traité dans [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md).
+**Pour continuer.** Le chapitre 32 détaille les droits de décision, le chapitre 60 la vérification des bénéfices et de leur répartition. Le rôle de la direction en matière de sécurité est traité dans [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md).
 
 **Bibliographie commentée.** *Textes applicables :* articles L. 225-35 du Code de commerce et 1833 du Code civil ; vérifiez la version en vigueur et la forme juridique de la société étudiée, car une SAS s'organise librement par ses statuts. *Ouvrages de doctrine :* Freeman pour les parties prenantes ; Fisher et Ury pour la négociation, écrit par des praticiens et très accessible.
 

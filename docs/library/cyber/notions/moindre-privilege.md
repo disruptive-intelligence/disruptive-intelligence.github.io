@@ -52,4 +52,4 @@ Les principes de gouvernance IAM : moindre privilège (ne donner que les droits 
 [^3]: [SQL](../../it/scripting/sql/index.md).
 [^4]: [HUMINT & social engineering](../osint/humint-social-engineering/index.md).
 [^5]: [Conteneurs — Docker & Kubernetes](../../it/conteneurs/conteneurs-docker-kubernetes/index.md).
-[^6]: [GRC](../gouvernance/gouvernance-risques-et-conformite-grc/index.md).
+[^6]: [GRC](../gouvernance/gouvernance-risques-et-conformite-grc.md).

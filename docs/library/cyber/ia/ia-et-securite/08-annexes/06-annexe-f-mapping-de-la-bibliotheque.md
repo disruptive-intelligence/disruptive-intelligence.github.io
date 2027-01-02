@@ -11,13 +11,13 @@ up:
 
 |Thématique|Ce cours|À lire ensuite|
 |----------|--------|--------------|
-|Threat model et gestion des risques|Ch. 4, 11|[Threat modeling](../../../notions/threat-modeling.md), [Gouvernance, risques et conformité (GRC)](../../../gouvernance/gouvernance-risques-et-conformite-grc/index.md)|
+|Threat model et gestion des risques|Ch. 4, 11|[Threat modeling](../../../notions/threat-modeling.md), [Gouvernance, risques et conformité (GRC)](../../../gouvernance/gouvernance-risques-et-conformite-grc.md)|
 |Détection et monitoring|Ch. 15, 16, 17|[Analyste SOC](../../../detection/analyste-soc/index.md), [Threat hunting avec l'EDR](../../../detection/threat-hunting-avec-l-edr/index.md)|
 |Réponse à incident|Ch. 25|[Réponse à incident](../../../detection/reponse-a-incident/index.md), [DFIR avec l'EDR](../../../forensic/dfir-avec-l-edr/index.md)|
 |Vulnérabilités et délai de correction|Ch. 16 (16.12)|[Vulnerability management & intelligence](../../../vulnerabilites/vulnerability-management-intelligence/index.md), [Maintien en condition de sécurité (MCS)](../../../vulnerabilites/maintien-en-condition-de-securite-mcs/index.md)|
 |Exposition sur Internet|Ch. 12, 16|[Gestion de la surface d'attaque (ASM)](../../../vulnerabilites/gestion-de-la-surface-d-attaque-asm/index.md)|
 |Sécurité applicative et supply chain|Ch. 8, 12, 18|[Sécurité applicative (AppSec)](../../../hardening/securite-applicative-appsec/index.md)|
-|Cadre réglementaire|Ch. 19, 20, 21|[Gouvernance, risques et conformité (GRC)](../../../gouvernance/gouvernance-risques-et-conformite-grc/index.md)|
+|Cadre réglementaire|Ch. 19, 20, 21|[Gouvernance, risques et conformité (GRC)](../../../gouvernance/gouvernance-risques-et-conformite-grc.md)|
 |Acteurs et groupes|Ch. 16|[APT — menaces persistantes avancées](../../../cti/apt-menaces-persistantes-avancees/index.md), [Cartographie des écosystèmes cybercriminels](../../../cti/cartographie-des-ecosystemes-cybercriminels/index.md)|
 |Ingénierie sociale et deepfakes|Ch. 16|[HUMINT & social engineering](../../../osint/humint-social-engineering/index.md)|
 |OSINT assisté par IA|Ch. 16|[OSINT — cours complet](../../../osint/osint-cours-complet/index.md)|

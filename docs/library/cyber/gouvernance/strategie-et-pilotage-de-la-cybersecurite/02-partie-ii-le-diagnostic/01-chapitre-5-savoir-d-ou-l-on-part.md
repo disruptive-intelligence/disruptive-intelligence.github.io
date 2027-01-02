@@ -32,7 +32,7 @@ Un cadre de référence évite d'oublier un pan entier du sujet. Le **NIST CSF 2
 
 Il propose une méthode simple. On décrit un **profil actuel**, c'est-à-dire ce que l'on obtient aujourd'hui pour chaque résultat, puis un **profil cible**, et l'on travaille sur l'écart. Le mot important est « résultat ». On n'écrit pas « nous avons un outil de sauvegarde », mais « nous restaurons la gestion commerciale en huit heures ».
 
-Les organisations françaises soumises à NIS 2 utiliseront plutôt le référentiel ReCyF de l'ANSSI, décrit au chapitre 11 du cours GRC. Un seul cadre suffit. On traduit ensuite vers les autres par une table de correspondance.
+Les organisations françaises soumises à NIS 2 utiliseront plutôt le référentiel ReCyF de l'ANSSI, décrit au chapitre 74 du cours GRC. Un seul cadre suffit. On traduit ensuite vers les autres par une table de correspondance.
 
 ## 5.4 Écrire ce que l'on ignore
 

@@ -140,7 +140,7 @@ Une référence se mesure avant et ne se rattrape pas après. La médiane décri
 
 **Question de transfert.** Si votre principal projet de sécurité se terminait demain, avec quel chiffre d'avant pourriez-vous le comparer ?
 
-**Pour continuer.** Chapitre 37 pour les seuils du pilote, chapitre 59 pour attribuer un effet. [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md) discute la maturité en sécurité au chapitre 29.
+**Pour continuer.** Chapitre 37 pour les seuils du pilote, chapitre 59 pour attribuer un effet. [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md) discute la maturité en sécurité au chapitre 107.
 
 **Bibliographie commentée.** *Modèle :* CMMI, aujourd'hui porté par l'ISACA. *Statistique élémentaire :* n'importe quel manuel convient pour les centiles ; la difficulté est dans la définition des données, rarement dans le calcul. Le plafond de 20 % cité dans le corrigé vient de la probabilité d'observer dix réussites de suite : 0,8<sup>10</sup> ≈ 11 %, ce qui n'a rien d'exceptionnel.
 

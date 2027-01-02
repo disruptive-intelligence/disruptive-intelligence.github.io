@@ -79,4 +79,4 @@ Le **TTPatch — Time to Patch** mesure le délai entre la disponibilité du pat
 [^2]: [Analyste SOC](../detection/analyste-soc/index.md), métriques du SOC.
 [^3]: [Vulnerability management & intelligence](../vulnerabilites/vulnerability-management-intelligence/index.md), chapitre 25.
 [^4]: [Réponse à incident](../detection/reponse-a-incident/index.md), chapitre 11.2.
-[^5]: [GRC](../gouvernance/gouvernance-risques-et-conformite-grc/index.md), indicateurs opérationnels.
+[^5]: [GRC](../gouvernance/gouvernance-risques-et-conformite-grc.md), indicateurs opérationnels.

@@ -132,7 +132,7 @@ Une heure économisée n'est pas un euro. Elle le devient si elle est regroupée
 
 **Question de transfert.** Le dernier outil d'automatisation installé dans votre équipe a libéré combien d'heures ? Où sont-elles passées ?
 
-**Pour continuer.** Chapitre 60 pour vérifier les bénéfices après coup, chapitre 66 pour l'arbitrage de sécurité. [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md) présente la méthode FAIR de quantification du risque.
+**Pour continuer.** Chapitre 60 pour vérifier les bénéfices après coup, chapitre 66 pour l'arbitrage de sécurité. [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md) présente la méthode FAIR de quantification du risque.
 
 **Bibliographie commentée.** *Guide public :* HM Treasury, *The Green Book*, distingue explicitement les économies qui libèrent de la trésorerie de celles qui n'en libèrent pas, et demande de monétiser, puis de quantifier, puis de décrire ce qui reste. *Conseil :* les gains annoncés par les fournisseurs sont des documents commerciaux ; lisez-les comme les pièces d'une partie au procès, utiles et orientées.
 

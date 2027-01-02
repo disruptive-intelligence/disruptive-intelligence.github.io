@@ -138,7 +138,7 @@ Une activité se découpe avant de se confier. Ce qui distingue une entreprise e
 
 **Question de transfert.** Dans votre équipe, quelle tâche à faible coût et sans titulaire officiel ferait le plus défaut si elle cessait ?
 
-**Pour continuer.** Chapitre 33 sur les modes de réalisation, chapitre 34 sur la maîtrise du fournisseur, chapitre 67 sur les compétences à garder. Le [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc/index.md) traite les clauses de sécurité de l'externalisation au chapitre 38.
+**Pour continuer.** Chapitre 33 sur les modes de réalisation, chapitre 34 sur la maîtrise du fournisseur, chapitre 67 sur les compétences à garder. Le [Gouvernance, risques et conformité (GRC)](../../../../cyber/gouvernance/gouvernance-risques-et-conformite-grc.md) traite les clauses de sécurité de l'externalisation au chapitre 100.
 
 **Bibliographie commentée.** *Théorie :* Barney, 1991, et Teece et ses coauteurs, 1997, sont parmi les articles les plus cités du domaine, et parmi les plus discutés pour leur caractère difficilement réfutable. *Étude :* Cohen et Levinthal, 1990, portait sur la recherche industrielle ; l'étendre à l'achat de prestations est un raisonnement du cours, plausible et non démontré par l'article.
 
