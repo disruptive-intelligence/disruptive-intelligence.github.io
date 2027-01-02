@@ -271,3 +271,10 @@
       debut: Systèmes technologiques (vol. 1)
       mots: [prospective, technologie émergente, technologies émergentes, quantique, robotique, robot, spatial, semi-conducteurs, puces, humanoïde, modèles de monde]
       notes: [Systèmes technologiques (vol. 1), Frontières technologiques (vol. 2)]
+
+    - id: management
+      label: 📈 Management & stratégie
+      description: Décider, financer et conduire une transformation numérique, puis diriger la cybersécurité.
+      debut: "Management stratégique, transformation numérique et conduite du changement"
+      mots: [transformation numérique, conduite du changement, comité de direction, portefeuille de projets]
+      notes: ["Management stratégique, transformation numérique et conduite du changement", "Management stratégique — Tome I, Penser comme une direction", "Management stratégique — Tome II, Concevoir et piloter une transformation numérique", "Management stratégique — Tome III, Conduire le changement et en mesurer les effets", "Management stratégique — Tome IV, Exercer le management stratégique de la cybersécurité"]
