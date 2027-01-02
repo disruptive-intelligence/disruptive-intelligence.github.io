@@ -2,7 +2,7 @@
 title: Ansible
 source: IT/08 Conteneurs & automatisation/Automatisation/Ansible.md
 format: cours
-revue: '2026-06-24'
+revue: '2027-01-02'
 ---
 
 *Automatiser l'administration de machines Linux pas à pas*
@@ -50,7 +50,7 @@ Si tu ne retiens qu'une chose de ce cours, c'est ceci :
 
 Avec Ansible, tu ne décris **pas** une suite d'ordres (« installe, puis démarre, puis vérifie »). Tu décris un **résultat souhaité** (« nginx doit être installé et démarré »), et Ansible se débrouille pour y arriver — **et** pour ne **rien** refaire si c'est déjà bon.
 
-Cette propriété (« rejouer ne casse rien, ne refait que ce qui manque ») s'appelle l'**idempotence**. C'est le cœur d'Ansible, et c'est ce qui le distingue d'un simple script. On y reviendra en détail (Partie 3).
+Cette propriété (« une fois l'état atteint, rejouer ne change plus rien ») s'appelle l'**idempotence**. La plupart des modules la respectent ; une tâche `command` ou `shell` ne l'a pas d'elle-même, et il faut le vérifier en rejouant. C'est le cœur d'Ansible, et c'est ce qui le distingue d'un simple script. On y reviendra en détail (Partie 3).
 
 ---
 

@@ -3,7 +3,7 @@ title: Analyse des journaux réseau (Network Log Analysis)
 source: IT/04 Réseau/Journaux & investigation/Analyse des journaux réseau (Network Log Analysis).md
 format: cours
 provenance: HTB Academy
-revue: '2026-10-06'
+revue: '2027-01-02'
 ---
 
 Ce cours passe en revue les journaux réseau qu’un SOC exploite pour reconstituer une attaque : **NetFlow**, **pare-feu**, **VPN**, **proxy**, **IDS / IPS**, **WAF**, **logs web** et **DNS**. Chaque source répond à des questions différentes ; la synthèse finale indique laquelle consulter selon ce que l’on cherche.

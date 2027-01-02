@@ -900,4 +900,4 @@ Determine Intent & Impact
 ```
 
 
-Le point essentiel est que les DNS logs donnent une excellente visibilité sur **l’intention de communication d’un système** avant même la connexion réseau elle-même. Ils sont particulièrement efficaces pour le `IOC hunting`, la détection de `DGA`, de `DNS tunneling` et de destinations inhabituelles, mais une requête DNS seule ne prouve généralement ni qu’une connexion a ensuite été établie, ni qu’une exfiltration ou une compromission a réellement eu lieu.
+Le point essentiel est que les DNS logs donnent une excellente visibilité sur **les noms qu’un système cherche à joindre**, avant même la connexion réseau elle-même. La demande peut venir d’un programme automatique, et une réponse déjà en cache ne laisse aucune trace. Ils sont particulièrement efficaces pour le `IOC hunting`, la détection de `DGA`, de `DNS tunneling` et de destinations inhabituelles, mais une requête DNS seule ne prouve généralement ni qu’une connexion a ensuite été établie, ni qu’une exfiltration ou une compromission a réellement eu lieu.

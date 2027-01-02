@@ -2,7 +2,7 @@
 title: FININT — investigation financière
 source: Cyber/02 OSINT/Finance & cryptoactifs/FININT — investigation financière.md
 format: cours
-revue: '2026-12-31'
+revue: '2027-01-02'
 ---
 
 *Suivre l’argent dans l’économie réelle — Registres, sociétés, bénéficiaires effectifs, flux bancaires, criminalité financière et asset recovery*
@@ -56,7 +56,7 @@ Plusieurs conventions sont utilisées tout au long du cours :
 - **Erreurs fréquentes** : pièges identifiés, à éviter en pratique.
 - **Limites** : ce que la méthode ne permet pas, ou seulement sous condition.
 - **Renvoi** : pointeur vers un autre chapitre, une annexe ou un autre cours.
-- **WEP** : niveau de confiance (échelle Words of Estimative Probability — chapitre 33).
+- **WEP** : probabilité d’une hypothèse (échelle Words of Estimative Probability — chapitre 33). La confiance dans l’analyse s’écrit à part.
 - **Quasi-certain / Très probable / Probable / Possible / Peu probable / Très peu probable / Indéterminable** : niveaux WEP utilisés en pratique.
 
 ### Actualité
@@ -559,7 +559,7 @@ Pas de dénouement spectaculaire : le FININT, dans la réalité, produit du rens
     - [Chapitre 30 — Construire une fiche actif](05-partie-v-cartographier-les-reseaux-financiers/04-chapitre-30-construire-une-fiche-actif.md)
     - [Chapitre 31 — Graphes relationnels FININT](05-partie-v-cartographier-les-reseaux-financiers/05-chapitre-31-graphes-relationnels-finint.md)
     - [Chapitre 32 — Distinguer lien faible, lien fort et contrôle réel](05-partie-v-cartographier-les-reseaux-financiers/06-chapitre-32-distinguer-lien-faible-lien-fort-et-co.md)
-    - [Chapitre 33 — Échelle de confiance WEP et hypothèses calibrées](05-partie-v-cartographier-les-reseaux-financiers/07-chapitre-33-echelle-de-confiance-wep-et-hypotheses.md)
+    - [Chapitre 33 — Probabilité des hypothèses et confiance dans l’analyse](05-partie-v-cartographier-les-reseaux-financiers/07-chapitre-33-probabilite-des-hypotheses-et-confianc.md)
 - [Partie VI — Analyse de flux et comptabilité forensique](06-partie-vi-analyse-de-flux-et-comptabilite-forensiq/index.md)
     - [Chapitre 34 — Lire un relevé bancaire](06-partie-vi-analyse-de-flux-et-comptabilite-forensiq/01-chapitre-34-lire-un-releve-bancaire.md)
     - [Chapitre 35 — Reconstituer des flux financiers](06-partie-vi-analyse-de-flux-et-comptabilite-forensiq/02-chapitre-35-reconstituer-des-flux-financiers.md)

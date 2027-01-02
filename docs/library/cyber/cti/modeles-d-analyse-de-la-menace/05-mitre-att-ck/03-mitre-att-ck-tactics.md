@@ -74,6 +74,8 @@ La matrice Enterprise possède **15 tactics** depuis avril 2026 (14 avant : **De
 
 ![image 7.png](../../../../assets/modeles-d-analyse-de-la-menace-image-7.png)
 
+La séparation de Defense Evasion en *Stealth* et *Defense Impairment* (v19, avril 2026) ne vaut que pour la matrice Enterprise. Mobile garde une seule tactic, [Defense Evasion](https://attack.mitre.org/tactics/TA0030/).
+
 Mobile reprend une grande partie des tactics Enterprise :
 
 ```

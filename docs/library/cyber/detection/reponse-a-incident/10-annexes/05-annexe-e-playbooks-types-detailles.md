@@ -43,7 +43,7 @@ Les playbooks complets sont structurés selon le format du Ch.7 : trigger, actio
 
 **Investigation :** Identifier les données exfiltrées (quels partages accédés, quels fichiers, quel volume). Identifier la source (quelle machine, quel compte). Établir le volume minimal que l'on peut prouver. Remonter au point d'entrée.
 
-**Notification :** CNIL sous 72h si données personnelles.
+**Notification :** CNIL sous 72h si la fuite de données personnelles présente un risque pour les personnes. Registre interne dans tous les cas.
 
 **Escalade :** données personnelles, secrets d'affaires ou données de clients.
 

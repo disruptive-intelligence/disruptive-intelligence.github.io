@@ -1,5 +1,5 @@
 ---
-title: PARTIE II — Premiers pas avec Docker
+title: Partie II — Premiers pas avec Docker
 source: IT/08 Conteneurs & automatisation/Conteneurs/Docker.md
 note: Docker
 up:

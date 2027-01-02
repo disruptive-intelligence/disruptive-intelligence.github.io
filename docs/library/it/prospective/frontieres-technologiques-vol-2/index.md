@@ -2,7 +2,7 @@
 title: Frontières technologiques (vol. 2)
 source: IT/09 Technologies & prospective/Frontières technologiques (vol. 2).md
 format: cours
-revue: '2026-12-31'
+revue: '2027-01-02'
 ---
 
 ## *Atlas raisonné des technologies émergentes, de leurs convergences et de leurs implications*

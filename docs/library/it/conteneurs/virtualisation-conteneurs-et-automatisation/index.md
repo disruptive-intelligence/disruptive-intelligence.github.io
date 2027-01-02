@@ -2,7 +2,7 @@
 title: Virtualisation, conteneurs et automatisation
 source: IT/08 Conteneurs & automatisation/Virtualisation/Virtualisation, conteneurs et automatisation.md
 format: cours
-revue: '2026-12-30'
+revue: '2027-01-02'
 ---
 
 *Comprendre les plateformes sur lesquelles tournent les applications, et la façon dont on les construit aujourd'hui*
@@ -66,4 +66,14 @@ Nous suivrons **HELIOMED**, le groupe fictif de dispositifs médicaux déjà ren
     - [Chapitre 25 — GitOps : le dépôt aux commandes](06-partie-vi-livrer-en-continu/02-chapitre-25-gitops-le-depot-aux-commandes.md)
     - [Chapitre 26 — Protéger la chaîne de fabrication](06-partie-vi-livrer-en-continu/03-chapitre-26-proteger-la-chaine-de-fabrication.md)
 - [Partie VII — Ce que cela implique](07-partie-vii-ce-que-cela-implique.md)
+    - [Chapitre 27 — Les coûts et les licences](07-partie-vii-ce-que-cela-implique.md#chapitre-27-les-couts-et-les-licences)
+    - [Chapitre 28 — Les équipes et les responsabilités](07-partie-vii-ce-que-cela-implique.md#chapitre-28-les-equipes-et-les-responsabilites)
+    - [Chapitre 29 — Les tendances à suivre](07-partie-vii-ce-que-cela-implique.md#chapitre-29-les-tendances-a-suivre)
 - [Annexes](08-annexes.md)
+    - [Annexe A — Laboratoire : construire une petite plateforme](08-annexes.md#annexe-a-laboratoire-construire-une-petite-plateforme)
+    - [Annexe B — Check-list d'une plateforme de virtualisation](08-annexes.md#annexe-b-check-list-dune-plateforme-de-virtualisation)
+    - [Annexe C — Check-list de l'automatisation](08-annexes.md#annexe-c-check-list-de-lautomatisation)
+    - [Annexe D — Fiches réflexes](08-annexes.md#annexe-d-fiches-reflexes)
+    - [Annexe E — Exercices](08-annexes.md#annexe-e-exercices)
+    - [Annexe F — Glossaire](08-annexes.md#annexe-f-glossaire)
+    - [Annexe G — Pour aller plus loin](08-annexes.md#annexe-g-pour-aller-plus-loin)

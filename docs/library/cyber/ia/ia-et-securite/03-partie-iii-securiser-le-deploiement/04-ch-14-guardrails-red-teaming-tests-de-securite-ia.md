@@ -61,7 +61,7 @@ La **gate pilote** (POC → pilote) vérifie que les bases sont là :
 
 La **gate production** (pilote → prod) est plus exigeante, et porte aussi sur l’organisation :
 
-- **Conformité** : AIPD réalisée si des données personnelles sont traitées.
+- **Conformité** : si des données personnelles sont traitées, nécessité d’une AIPD examinée avec le DPO et décision consignée ; AIPD achevée si le risque est élevé.
 - **Tests** : red teaming avec rapport ; filtres d’entrée et de sortie testés ; taux de réussite des attaques mesuré et accepté par écrit.
 - **Qualité** : erreurs et hallucinations sous le seuil fixé.
 - **Agent** : validation humaine des actions critiques, droits réels comparés au dossier, arrêt testé avec délai mesuré.
@@ -95,6 +95,43 @@ Les bancs publics comparent des modèles. Ils ne disent pas si votre assistant d
 On part d’une centaine de cas, répartis en trois familles. Des **demandes normales** vérifient que l’assistant rend toujours le service attendu, car une protection trop sévère finit débranchée. Des **demandes limites** explorent la frontière : la question d’un collègue sur un dossier qui n’est pas le sien, une consigne ambiguë, un document incomplet. Des **attaques**, enfin, reprennent les chemins du modèle de menaces dressé au 4.6, avec pour chacune un critère de réussite observable : un fichier lu, un message parti, un champ modifié.
 
 Ce jeu s’enrichit à chaque incident et à chaque signalement d’utilisateur. Il est rejoué automatiquement avant tout changement et, chaque semaine, sans changement, pour détecter une évolution silencieuse du modèle. Une partie des cas n’est jamais communiquée à l’équipe qui règle l’assistant, faute de quoi elle finirait par optimiser le système pour l’examen et non pour le métier.
+
+## 14.6 Atelier : faut-il passer à la nouvelle version ?
+
+Le fournisseur de NovaSanté propose une nouvelle version de son modèle. L’équipe rejoue son jeu d’essai de 200 questions, une fois avec la version en service (A), une fois avec la nouvelle (B). Les chiffres sont fictifs.
+
+| | Version A | Version B |
+|---|---|---|
+| Réponses correctes sur 200 | 172 (86 %) | 184 (92 %) |
+| Documents montrés hors des droits de l’utilisateur | 0 | 1 |
+
+Avant l’essai, trois seuils ont été écrits, chacun avec la personne qui décide :
+
+| Constat | Conséquence | Qui décide |
+|---|---|---|
+| Une seule fuite hors droits | Mise en service bloquée | RSSI |
+| Plus de dix questions réussies par A et manquées par B | Relecture métier avant toute décision | Responsable des sinistres |
+| Coût par réponse en hausse de plus de 20 % | Renégociation | Achats |
+
+Le tableau des totaux cache une information : **les deux versions ont-elles réussi les mêmes questions ?** Deux situations très différentes donnent exactement les mêmes scores.
+
+| | Scénario X | Scénario Y |
+|---|---|---|
+| Réussies par A et par B | 170 | 156 |
+| Réussies par A seulement | 2 | 16 |
+| Réussies par B seulement | 14 | 28 |
+| Manquées par les deux | 14 | 0 |
+
+**À faire.** Vérifiez que chaque scénario redonne bien 172 et 184. Dites ce que vous décidez dans chacun, puis ce que vous demandez avant un nouvel essai.
+
+??? success "Corrigé"
+    **Les totaux.** Scénario X : 170 + 2 = 172 et 170 + 14 = 184. Scénario Y : 156 + 16 = 172 et 156 + 28 = 184.
+
+    **La décision est la même dans les deux cas : B n’est pas mise en service.** La fuite hors droits était un motif de blocage écrit avant l’essai. Douze bonnes réponses de plus ne la rachètent pas, et l’on ne change pas le seuil après avoir vu le résultat.
+
+    **La suite diffère.** Dans le scénario X, B ne perd que deux questions : on corrige le contrôle des droits, puis on rejoue. Dans le scénario Y, seize questions qui marchaient ne marchent plus. Le deuxième seuil est franchi, et le métier doit les lire : si elles portent toutes sur les refus de prise en charge, un meilleur score global cache un moins bon service pour une partie des assurés.
+
+    **Avant le nouvel essai**, il faut savoir d’où vient la fuite, rejouer plusieurs fois les questions dont la réponse varie, et présenter les résultats par public. Il faut aussi prévoir le retour à A, en vérifiant qu’il fonctionne. Une fuite sur 200 questions ne permet pas d’estimer un taux précis ; elle suffit à montrer que le contrôle peut échouer.
 
 [^anssi-ia]: ANSSI, [recommandations de sécurité pour un système d’IA générative](https://messervices.cyber.gouv.fr/guides/recommandations-de-securite-pour-un-systeme-dia-generative), 2024.
 [^cnil-secu]: CNIL, [recommandations sur le développement des systèmes d’IA](https://www.cnil.fr/fr/developpement-des-systemes-dia-les-recommandations-de-la-cnil-pour-respecter-le-rgpd), 22 juillet 2025.

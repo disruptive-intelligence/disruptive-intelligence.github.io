@@ -2,11 +2,11 @@
 title: SPF, DKIM, DMARC
 source: Cyber/12 Fiches notions/SPF, DKIM, DMARC.md
 format: fiche
-revue: '2026-10-02'
+revue: '2027-01-02'
 terms:
   SPF: Enregistrement TXT DNS qui liste les serveurs autorisés à envoyer des mails pour un domaine.
   DKIM: Signature cryptographique du mail par le serveur d'envoi ; le destinataire la vérifie avec la clé publique publiée dans le DNS.
-  DMARC: Politique qui dit quoi faire si SPF ou DKIM échoue (none, quarantine, reject), avec du reporting.
+  DMARC: Politique publiée par un domaine. Le mail passe si SPF ou DKIM réussit et s'aligne avec l'adresse affichée ; sinon, elle dit quoi faire (none, quarantine, reject), avec du reporting.
 ---
 
 > Fiche notion assemblée à partir de mes notes (sources en fin de fiche).
@@ -17,7 +17,7 @@ Mécanismes d'*authentification de l'expéditeur* d'e-mail.
 
 - **SPF** : déclare quels serveurs peuvent envoyer pour un domaine.
 - **DKIM** : signe les messages (intégrité + origine).
-- **DMARC** : politique combinant SPF/DKIM et reporting (que faire des messages non authentifiés).[^1]
+- **DMARC** : vérifie que SPF **ou** DKIM réussit pour le domaine affiché, dit que faire sinon, et envoie des rapports.[^1]
 
 ## Comment ça fonctionne
 
@@ -29,14 +29,21 @@ Mécanismes d'*authentification de l'expéditeur* d'e-mail.
     - leur alignement avec le domaine visible dans le champ `From:`.
 
 ```
-SPF
-+
-DKIM
-+
-Domain Alignment
-→ DMARC
+(SPF réussi ET aligné)  OU  (DKIM réussi ET aligné)
+→ DMARC réussi
 ```
 
+
+*Aligné* : le domaine vérifié par SPF ou DKIM correspond à celui du champ `From:`, que le destinataire voit.
+
+| SPF | DKIM | DMARC | Cas typique |
+|---|---|---|---|
+| réussi, aligné | échec | **réussi** | Envoi direct sans signature |
+| échec | réussi, aligné | **réussi** | Message transféré : le serveur change, la signature tient |
+| réussi, **non aligné** | échec | échec | Le pirate envoie depuis son propre domaine, bien configuré, et affiche le vôtre |
+| échec | échec | échec | Usurpation simple |
+
+Depuis mai 2026, DMARC est décrit par la [RFC 9989](https://www.rfc-editor.org/rfc/rfc9989.html), qui remplace la RFC 7489. Le réglage `pct` (appliquer la politique à une partie des messages) a disparu ; `t` signale une politique en test.
 
 ### SPF
 
@@ -50,7 +57,7 @@ Domain Alignment
 
 ### DMARC
 
-- Définit la politique à appliquer lorsque les contrôles échouent.
+- Définit la politique à appliquer quand **ni** SPF **ni** DKIM ne réussit avec un domaine aligné.
 
 Politiques principales :[^2]
 
@@ -66,7 +73,7 @@ p=reject
 ```
 
 
-Les trois sont complémentaires et indispensables : SPF seul ne suffit pas (contournable), DKIM seul ne suffit pas (pas de politique de rejet), DMARC orchestre les deux et fournit du reporting.[^3]
+On déploie les trois, même si un seul contrôle aligné suffit à faire passer un message. SPF seul se contourne et casse lors d'un transfert ; DKIM seul ne dit pas quoi faire en cas d'échec ; DMARC relie les deux à l'adresse affichée et fournit des rapports.[^3]
 
 ## Pourquoi c'est important en cyber
 

@@ -244,7 +244,7 @@ Claire l'attendait. La réponse tient en un tableau de quatre lignes, projeté e
 | Postes gérés par l'infogérant | 620 | **non mesuré** | **—** |
 | Actifs orphelins en cours d'extinction | 10 | 0 | 0 % |
 
-Les 84 % portaient sur la première ligne uniquement. Rapportés à l'ensemble du périmètre connu, postes infogérés compris, ils tomberaient sous 25 % — non parce que ces postes seraient mal maintenus, mais parce que **personne n'en sait rien**.
+Les 84 % portaient sur la première ligne uniquement. Rapportés à l'ensemble du périmètre connu, postes infogérés compris, ils deviennent 148 actifs **attestés** conformes sur 820, soit 18 %. Ce chiffre ne dit pas que 82 % du parc est mal maintenu : la conformité réelle de l'ensemble est inconnue, parce que **personne n'en sait rien** pour les 620 postes.
 
 **La réaction du comité est celle qu'espérait Claire.** Personne ne conteste le travail réalisé. La discussion se déplace immédiatement là où elle est utile : *comment obtient-on la mesure des 620 postes ?* Le sujet devient contractuel, il est porté au comité stratégique, et il obtient un mandat de négociation — ce que six mois de relances n'avaient pas produit.
 

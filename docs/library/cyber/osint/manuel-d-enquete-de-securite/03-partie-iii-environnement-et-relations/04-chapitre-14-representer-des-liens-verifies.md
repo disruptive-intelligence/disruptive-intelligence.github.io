@@ -67,7 +67,7 @@ Le schéma fait apparaître deux **boucles** : Martin, Cobaltine, Orvane ; Marti
 
 ## 14.5 Les outils
 
-Une feuille de papier et un tableur suffisent à un dossier ordinaire. Mermaid, utilisé pour les schémas de ce cours, présente un avantage : le dessin est un texte, donc on peut le relire, le comparer et y retrouver les références. Des logiciels d'analyse de liens rendent service lorsque l'on étudie des dizaines de **sociétés**. Leurs fonctions d'enrichissement automatique, qui vont chercher des comptes ou des proches à partir d'un nom, restent désactivées. Elles dépasseraient le mandat en un clic. Le cours Cartographie des liens présente la discipline en détail.
+Une feuille de papier et un tableur suffisent à un dossier ordinaire. Mermaid, utilisé pour les schémas de ce cours, présente un avantage : le dessin est un texte, donc on peut le relire, le comparer et y retrouver les références. Des logiciels d'analyse de liens rendent service lorsque l'on étudie des dizaines de **sociétés**. Leurs fonctions d'enrichissement automatique, qui vont chercher des comptes ou des proches à partir d'un nom, restent désactivées. Elles dépasseraient le mandat en un clic. Le cours [Cartographie des écosystèmes cybercriminels](../../../cti/cartographie-des-ecosystemes-cybercriminels/index.md) reprend la construction du graphe dans son chapitre 26.
 
 ## 14.6 Pas à pas : du tableau au dessin
 

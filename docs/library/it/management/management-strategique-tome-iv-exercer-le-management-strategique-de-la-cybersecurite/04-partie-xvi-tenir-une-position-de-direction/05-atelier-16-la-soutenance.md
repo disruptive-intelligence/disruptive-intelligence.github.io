@@ -86,7 +86,7 @@ Une décision différente de celle du corrigé peut recevoir tous les points.
 
     *« −462 ou +234 ? »* — « Les deux. Le premier dit que, si nous avions su, nous n'aurions pas lancé le projet sous cette forme. Le second dit que, maintenant que l'argent est dépensé, continuer rapporterait plus qu'arrêter, **à condition** d'obtenir les hôpitaux et l'équipe. Le premier sert à mieux prévoir ; le second à décider. »
 
-    *« Pourquoi pas 240 ? »* — « J'ai pris nos deux projets comparables : ils ont dépassé de 20 et 16 %. Sur 185, j'en arrive à environ 215 au plus haut. Je présente 200, et je montre aussi 215. À 185, continuer vaut +234 k€ ; à 200, +184 ; à 215, +134 ; à 240, il reste +51. Au-delà de 255, il ne reste rien. » *Refaites ce calcul avec le classeur : votre interlocuteur le fera. Chaque euro de fonctionnement annuel supplémentaire, versé pendant quatre ans et actualisé, en coûte environ 3,3.*
+    *« Pourquoi pas 240 ? »* — « J'ai pris nos deux projets comparables : ils ont dépassé de 20 et 16 %. Sur 185, cela donne 222 et 215. Je présente 200, et je montre aussi les deux autres. À 185, continuer vaut +234 k€ ; à 200, +184 ; à 215, +134 ; à 222, +111 ; à 240, il reste +51. Au-delà de 255, il ne reste rien. » *Refaites ce calcul avec le classeur : votre interlocuteur le fera. Chaque euro de fonctionnement annuel supplémentaire, versé pendant quatre ans et actualisé, en coûte environ 3,3.*
 
     *« Pourquoi vous croirais-je ? »* — « Parce que je vous montre ce que je n'ai pas vérifié. Sur ce dossier : le nombre d'hôpitaux, et la capacité du partenaire allemand. »
 

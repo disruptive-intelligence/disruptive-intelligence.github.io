@@ -2,7 +2,7 @@
 title: Attaque et détection dans le cloud
 source: Cyber/06 Détection & réponse/Détection & SOC/Attaque et détection dans le cloud.md
 format: cours
-revue: '2026-12-31'
+revue: '2027-01-02'
 ---
 
 *Comprendre comment on s'introduit dans un compte cloud ou un cluster Kubernetes, savoir où cela se voit, écrire les bonnes règles et reprendre la main.*

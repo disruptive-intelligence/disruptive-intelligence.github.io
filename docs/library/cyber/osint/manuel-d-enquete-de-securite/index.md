@@ -2,7 +2,7 @@
 title: Manuel d'enquête de sécurité
 source: Cyber/02 OSINT/Méthode & enquête/Manuel d'enquête de sécurité.md
 format: cours
-revue: '2026-12-31'
+revue: '2027-01-02'
 ---
 
 *Investigation des personnes, habilitations et enquêtes internes : établir les faits, apprécier un risque, conclure sans accuser à tort*

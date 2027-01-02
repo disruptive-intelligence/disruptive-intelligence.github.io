@@ -9,13 +9,13 @@ up:
 
 - Variable : Conteneur avec étiquette, étiquette nom et à l’intérieur il y a valeur
     
-    ```powershell
+    ```text
     │ prenom = Alice │ ← "prenom" est le nom, "Alice" est la valeur
     ```
     
 - Créer et afficher variable
     
-    ```powershell
+    ```bash
     #!/bin/bash
     
     prenom="Alice"
@@ -25,7 +25,7 @@ up:
     - Règle critique : PAS d’espace autour du =
 - Accèder au contenu d’une variable : Mettre $ devant son nom
     
-    ```powershell
+    ```bash
     echo "Bonjour, $prenom"     # → Bonjour, Alice
     echo "Bonjour, prenom"      # → Bonjour, prenom
     ```
@@ -33,7 +33,7 @@ up:
     - Bonne pratique : Ecrire “$prenom” (avec guillemets plutôt que sans, évite problèmes si valeur contient espaces
 - Forme avec accolades ${variable} : Eviter ambiguïtés
     
-    ```powershell
+    ```bash
     animal="chat"
     echo "J'ai 3 ${animal}s"    # → J'ai 3 chats
     echo "J'ai 3 $animals"      # → J'ai 3  (Bash cherche la variable "animals" qui n'existe pas)
@@ -41,7 +41,7 @@ up:
     
 - Modifier variable
     
-    ```powershell
+    ```bash
     #!/bin/bash
     humeur="content"
     echo "Je suis $humeur"
@@ -52,7 +52,7 @@ up:
     
 - Guillemets simples (tout littéral) vs doubles (interprète variables)
     
-    ```powershell
+    ```bash
     prenom="Alice"
     
     echo "Bonjour, $prenom"    # Guillemets doubles → Bash remplace la variable
@@ -70,7 +70,7 @@ up:
 - Saisie utilisateur read (demande user de taper qque chose) : -s (invisible), -t (tiemout) | read -p “texte” variable
     - Commande read demande à l’user de taper quelque chose
         
-        ```powershell
+        ```bash
         #!/bin/bash
         
         read -p "Ton prénom : " prenom
@@ -81,13 +81,13 @@ up:
         - -p permet de mettre message et saisie sur même ligne.
     - Saisie invisible : -s
         
-        ```powershell
+        ```bash
         read -p "Mot de passe : " -s motdepasse  # -s : saisie invisible
         ```
         
     - Timeout de 5 secondes : -t 5
         
-        ```powershell
+        ```bash
         read -p "Choix rapide : " -t 5 choix  # -t 5 : timeout de 5 secondes
         ```
         
@@ -112,7 +112,7 @@ up:
     
     - Stocker résultat commande dans variable
     
-    ```powershell
+    ```bash
     #!/bin/bash
     
     aujourdhui=$(date)
@@ -142,13 +142,13 @@ up:
 - Variables d’environnement : Variables déjà définies : env
     - Connaitre var env :
         
-        ```powershell
+        ```bash
         env
         ```
         
     - Système contient des variables déjà définies :
         
-        ```powershell
+        ```bash
         #!/bin/bash
         
         echo "Utilisateur : $USER"
@@ -160,7 +160,7 @@ up:
 - Variables lecture seule : Jamais être modifiée : readonly
     - Pour qu’une variable ne puisse jamais être modifiée
         
-        ```powershell
+        ```bash
         readonly TEST="Texte qu'on ne pourra pas modifier"
         TEST="Essayer de modifier var" 
         ```

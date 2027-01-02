@@ -88,7 +88,7 @@ Le droit va encore évoluer. Le règlement européen sur les services de paiemen
 3. Vérifier la boîte mail concernée : règles de transfert, sessions ouvertes, applications autorisées.
 4. Prévenir le fournisseur ou le dirigeant usurpé, par un canal sûr.
 5. Déposer plainte au commissariat ou à la gendarmerie : pour les faux ordres de virement, le dépôt se fait sur place.[^osmp-2] Si une assurance cyber doit jouer, la plainte est à déposer dans les 72 heures après la connaissance de l'attaque (art. L.12-10-1 du Code des assurances).
-6. Appeler 17Cyber ou un prestataire labellisé si un système est compromis, et la CNIL dans les 72 heures si des données personnelles ont fui.
+6. Appeler 17Cyber ou un prestataire labellisé si un système est compromis, et, pour une organisation, la CNIL dans les 72 heures si une fuite de données personnelles présente un risque pour les personnes.
 
 ---
 

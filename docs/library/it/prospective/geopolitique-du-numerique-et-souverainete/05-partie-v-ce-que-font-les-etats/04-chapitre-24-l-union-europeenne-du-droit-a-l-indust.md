@@ -20,7 +20,7 @@ L'arsenal s'est étoffé. En voici les pièces, avec ce que chacune apporte au s
 | **RGPD** (2018) | Protéger les données personnelles | Encadre les transferts hors d'Europe |
 | **DMA**, règlement sur les marchés numériques | Imposer des obligations aux très grandes plateformes | Ouvre des marchés verrouillés |
 | **DSA**, règlement sur les services numériques | Responsabiliser les plateformes sur les contenus | Transparence, accès des chercheurs |
-| **Data Act**, règlement sur les données | Partage des données et changement de cloud | Frais de sortie interdits dès le 12 janvier 2027 |
+| **Data Act**, règlement sur les données | Partage des données et changement de cloud | Frais de changement de fournisseur interdits dès le 12 janvier 2027, hors pénalités de résiliation et coûts de migration |
 | **AI Act**, règlement sur l'IA | Encadrer les usages selon le risque | Exigences pour tout fournisseur, d'où qu'il vienne |
 | **NIS 2, CRA** | Sécurité des organisations, sécurité des produits | Prise en compte des fournisseurs |
 | **Filtrage des investissements** (règlement 2026/1386) | Contrôler les rachats étrangers | Examen obligatoire dans les secteurs sensibles ; application le 17 janvier 2028[^c24-jonesday-fdi] |

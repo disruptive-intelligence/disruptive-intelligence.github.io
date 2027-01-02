@@ -5,7 +5,7 @@ note: Docker
 up:
 - - Docker
   - ../index.md
-- - PARTIE I — Comprendre la containerisation
+- - Partie I — Comprendre la containerisation
   - index.md
 ---
 

@@ -79,12 +79,57 @@ Un réseau de comptes sur X et Telegram diffuse de fausses informations sur une 
 ---
 
 
-## Chapitre 30 — Exercice : investigation OSINT complète (non guidé)
+## Chapitre 30 — Exercice : un dossier en quatre remises
 
-**Exercice proposé · 8 heures.** Reprendre le dossier fictif MIRAGE et les éléments de départ présentés dans le mandat en début de cours. Le scénario associe une personne, des sociétés, une dimension internationale, Telegram et des cryptoactifs. Cadrer les questions, définir le plan de collecte, mener l’investigation et rédiger un rapport complet.
+Cet exercice fictif se fait seul, en deux heures environ. Les pièces arrivent en quatre fois. **Après chaque remise, écrivez votre conclusion, sa probabilité et la confiance que vous accordez à l'analyse**, puis seulement ouvrez la suivante. Gardez vos versions : l'exercice porte autant sur vos révisions que sur la dernière réponse.
 
-**Livrable attendu.** Sommaire exécutif, constatations cotées A–F/1–6, graphe relationnel, chronologie, analyse des hypothèses concurrentes (ACH), annexes hashées et recommandations de réquisitions.
+**Le mandat.** Ostral Participations veut savoir si sa responsable des achats, Irène Castel, détient un intérêt dans un fournisseur, Brévent SAS, qu'elle n'aurait pas déclaré. La vie privée est hors mandat.
 
-**Auto-évaluation.** Vérifier le cadrage, l’OPSEC, la diversité des sources, la qualité des pivots, la cotation de fiabilité, l’identification des faux positifs, la clarté du rapport et la documentation des limites.
+**Première remise.**
+
+| Pièce | Contenu |
+|---|---|
+| P1 | Statuts de Brévent SAS, 2019 : Paul Arnaud 60 %, Irène Castel 40 % |
+| P2 | Journal local, 12 mai 2024 : « La responsable des achats possède 40 % de son fournisseur » |
+| P3 | Blog, 14 mai 2024 : même information, mêmes phrases |
+
+**Deuxième remise.**
+
+| Pièce | Contenu |
+|---|---|
+| P4 | Profil professionnel : Irène Castel entre chez Ostral en septembre 2021 |
+| P5 | Communiqué d'Ostral : premier contrat avec Brévent en janvier 2023 |
+| P6 | Registre : Isabelle Castel, née en 1961, gère la société qui loue ses locaux à Brévent |
+
+**Troisième remise.**
+
+| Pièce | Contenu |
+|---|---|
+| P7 | Statuts mis à jour, déposés en juillet 2022 : Irène Castel a cédé ses 40 % à Paul Arnaud en juin 2022 |
+
+**Quatrième remise.**
+
+| Pièce | Contenu |
+|---|---|
+| P8 | Photo d'un salon, octobre 2023 : Irène Castel et Paul Arnaud côte à côte. Légende de l'organisateur, Lumen Conseil |
+| P9 | Message public d'un proche sur la santé d'Irène Castel |
+| P10 | Journal local, 3 juin 2024 : rectificatif, « les parts avaient été cédées en 2022 » |
+
+**À rendre.** Une page : réponse au mandat, tableau des constatations cotées, ce qui reste ignoré, demandes à faire au client. Ajoutez la liste de ce que vous avez changé entre les quatre versions.
+
+??? success "Corrigé"
+    **Après la première remise.** Irène Castel était associée en 2019 : établi. Qu'elle le soit encore en 2024 repose sur un article. Le blog le recopie et ne compte pas comme une seconde source. Conclusion prudente : *une chance sur deux*, confiance faible. Il faut demander les statuts à jour.
+
+    **Après la deuxième.** Les dates deviennent utiles : elle était chez Ostral avant le premier contrat. Isabelle Castel porte le même nom, et rien d'autre ne la relie au dossier. Un lien de parenté est une question à poser au client, pas une constatation.
+
+    **Après la troisième.** La pièce est disculpante et change la réponse. La cession précède le premier contrat de sept mois environ. Un intérêt au capital pendant les contrats devient **peu probable**, confiance modérée. Il reste une période, de septembre 2021 à juin 2022, où elle était à la fois salariée d'Ostral et associée de Brévent. Aucun contrat n'existait alors. Savoir si elle devait le déclarer dépend du règlement interne.
+
+    **Après la quatrième.** La photo montre deux personnes qui se connaissent, ce que l'on savait. P9 est hors mandat : on ne la cite pas et on ne la conserve pas. Le rectificatif confirme P7 sans rien y ajouter, puisqu'il s'appuie sans doute sur les mêmes statuts.
+
+    **Réponse au mandat.** Aucune participation trouvée pendant les contrats. Les sources ouvertes ne montrent ni un prix de cession impayé, ni une promesse de rachat, ni une rémunération. Le client peut demander à Irène Castel sa déclaration d'intérêts et l'acte de cession.
+
+    **Si vous aviez déjà envoyé une note après la première remise**, il faut la corriger par écrit, auprès des mêmes destinataires, en disant ce qui change et pourquoi.
+
+Pour un second entraînement, plus long, reprenez le dossier MIRAGE depuis son mandat, sans relire le chapitre 26.
 
 ---

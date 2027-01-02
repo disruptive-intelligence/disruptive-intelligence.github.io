@@ -2,7 +2,7 @@
 title: APT — menaces persistantes avancées
 source: Cyber/01 CTI & renseignement/Menace cyber/APT — menaces persistantes avancées.md
 format: cours
-revue: '2026-12-30'
+revue: '2027-01-02'
 ---
 
 *Advanced Persistent Threats — Acteurs étatiques, campagnes et géopolitique cyber*

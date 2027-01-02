@@ -114,11 +114,11 @@ Certaines horloges démarrent le premier matin. Le détail figure dans [Gouverna
 | Délai | Quoi | Auprès de qui |
 |---|---|---|
 | **24 heures**, puis 72 heures, puis un mois | Incident important, pour les entités soumises à NIS 2 et à la loi Résilience | ANSSI |
-| **72 heures** | Violation de données personnelles | CNIL |
-| **72 heures** | Dépôt de plainte, condition de toute indemnisation | Police, gendarmerie |
+| **72 heures** | Violation de données personnelles, si elle présente un risque pour les personnes | CNIL |
+| **72 heures** | Dépôt de plainte d'une entreprise ou d'un professionnel assuré, condition de l'indemnisation | Police, gendarmerie |
 | Celui du contrat | Déclaration de sinistre | Assureur |
 
-La troisième ligne est propre à la France. Depuis avril 2023, l'article L. 12-10-1 du code des assurances subordonne l'indemnisation d'une cyberattaque à une plainte déposée au plus tard soixante-douze heures après que la victime en a eu connaissance. Une pré-plainte ne suffit pas.[^lopmi]
+La troisième ligne est propre à la France. Depuis avril 2023, l'article L. 12-10-1 du code des assurances subordonne l'indemnisation d'une cyberattaque à une plainte déposée au plus tard soixante-douze heures après que la victime en a eu connaissance. La règle vise les personnes morales et les professionnels, pas les particuliers. Une pré-plainte ne suffit pas.[^lopmi]
 
 La loi Résilience a été publiée le 24 décembre 2026 et ses décrets sont attendus en 2027. Elle transpose la directive NIS 2, qui cite explicitement la continuité des activités, la gestion des sauvegardes, la reprise et la gestion de crise parmi les mesures obligatoires.[^nis] Le règlement européen DORA va plus loin pour le secteur financier : les systèmes qui servent à restaurer doivent être **physiquement et logiquement séparés** des systèmes d'origine.[^dora] C'est la définition d'un environnement de reprise isolé, inscrite dans le droit.
 

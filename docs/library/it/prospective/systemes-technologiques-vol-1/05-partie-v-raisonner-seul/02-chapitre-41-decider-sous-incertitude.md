@@ -17,7 +17,7 @@ Une analyse ne sert à rien si elle ne débouche pas sur une décision. Ce chapi
 
 ```mermaid
 flowchart TB
-  D1["Ignorer pour l'instant : coût nul, à dater"] -->|un signal apparaît| D2["Surveiller : très peu coûteux"]
+  D1["Ignorer pour l'instant : aucune dépense, rattrapage possible, à dater"] -->|un signal apparaît| D2["Surveiller : très peu coûteux"]
   D2 -->|la trajectoire devient crédible| D3["Préparer : garder la possibilité d'agir vite"]
   D3 -->|un essai peut lever le doute| D4["Expérimenter : budget et durée bornés"]
   D4 -->|les conditions sont réunies| D5["Agir : engagement élevé"]
@@ -38,7 +38,7 @@ L'erreur la plus fréquente est de poser la question en binaire : y aller ou non
 | **Expérimenter** | incertitude réductible par l'essai | modéré, borné | l'apprentissage |
 | **Préparer** | trajectoire crédible, échéance incertaine | faible | la capacité à agir vite |
 | **Surveiller** | verrou identifié, signal observable | très faible | l'attention au bon moment |
-| **Ignorer pour l'instant** | verrou structurel, pas de signal proche | nul | le temps et l'attention |
+| **Ignorer pour l'instant** | verrou structurel, pas de signal proche | aucune dépense, mais un rattrapage possible | le temps et l'attention |
 
 **Deux précisions.**
 
@@ -61,6 +61,16 @@ Toute décision peut se tromper de deux façons, et elles ne coûtent pas la mê
 **L'assurance incendie.** Votre maison a peut-être une chance sur trois mille de brûler cette année. La trajectoire la plus probable est donc de loin « rien ne se passe ». Vous payez pourtant une prime, et vous avez raison, parce que l'autre erreur vous ruinerait. À l'inverse, vous n'assurez pas votre parapluie, qui a une chance sur deux d'être perdu. La probabilité est mille fois plus forte et la perte est supportable. Transposez cette logique à la technologie et beaucoup de débats se simplifient. Pour un hôpital, sauvegarder ses données hors ligne contre une attaque improbable relève de la maison. Tester le dernier outil de prise de notes relève du parapluie.
 
 Ces deux questions ont des réponses différentes, et c'est la seconde qui commande la décision. Une trajectoire peu probable mais dont l'occurrence serait catastrophique justifie de préparer ; une trajectoire probable dont le retard coûterait peu justifie d'attendre.
+
+**Un calcul qui change d'avis.** Une administration traite des demandes à la main, pour 18 € l'une. Un outil les traiterait pour 12 €, après 120 000 € d'intégration. Les chiffres sont fictifs.
+
+| Moment | Coût par demande avec l'outil | Volume annuel | Seuil à atteindre en un an | Lecture |
+|---|---|---|---|---|
+| Première étude | 12 € | 30 000 | 120 000 / (18 − 12) = 20 000 | Rentable dès la première année |
+| Six mois plus tard | 9 € | 30 000 | 120 000 / (18 − 9) ≈ 13 334 | Encore mieux |
+| Un an plus tard | 9 € | 12 000 | 13 334 | Plus rentable en un an |
+
+L'outil n'a jamais été aussi bon, et la décision s'inverse, parce que la demande a baissé. Elle dépend aussi de l'horizon : sur deux ans, 12 000 demandes par an suffisent de nouveau. Avant de conclure, notez donc quelle condition ferait changer la réponse, et qui la surveille.
 
 ## 41.3 Réversibilité, option, engagement
 

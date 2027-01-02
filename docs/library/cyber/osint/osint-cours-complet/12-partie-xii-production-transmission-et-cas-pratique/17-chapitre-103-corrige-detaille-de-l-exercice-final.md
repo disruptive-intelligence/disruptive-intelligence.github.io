@@ -105,9 +105,9 @@ Le présent corrigé n'est **pas une solution unique**. Plusieurs cadrages valid
 - Adverse media multi-langues.
 - Légifrance, Doctrine.fr (contentieux).
 
-## 103.6 Cotations anticipées
+## 103.6 Repères de cotation
 
-**Cotations attendues pour les faits clés.**
+**Cotations fréquentes, à confirmer sur chaque pièce.**
 
 | Fait type | Cotation typique |
 |---|---|
@@ -146,6 +146,19 @@ Le présent corrigé n'est **pas une solution unique**. Plusieurs cadrages valid
 | Mentions par influenceurs authentiques | N | C | C |
 
 **Lecture.** Sur IR3, H2 est la plus contredite. H1 et H3 résistent toutes deux, car presque toutes les évidences leur conviennent : elles ne les départagent pas. Pour trancher, il faut mesurer la part du volume due au groupe suspect.
+
+## 103.7 bis Lecture des pièces V01 à V06
+
+??? success "Ce que les pièces permettent d'écrire"
+    **Après V01 à V04.** M. Vidal était associé en 2023 : établi. La convention a été autorisée, et Mme Faure s'est abstenue : établi aussi, et c'est un élément **à décharge** sur l'IR2. L'article V04 affirme un lien actuel que V01 ne montre qu'en 2023. Un bénéfice indirect est *une chance sur deux*, confiance faible, tant que l'on n'a pas les statuts à jour.
+
+    **Après V05.** La cession précède la convention de sept mois. Un bénéfice par les parts de M. Vidal en 2025 devient **peu probable**, confiance modérée. Restent trois questions pour le client : Lumière Stratégie a-t-elle facturé avant juin 2024 ? Le prix de la cession a-t-il été payé ? Existe-t-il une promesse de rachat ?
+
+    **Après V06.** Le montant net est de 96 − 20 = **76 k€**. On corrige le chiffre partout où il apparaît : résumé, tableau, graphe, chronologie. Les deux montants restent cités, avec leur source, car 96 k€ ont bien été facturés.
+
+    **Ce qui survit à la correction.** La convention existe, elle a été déclarée, et l'IR2 ne change pas. L'IR3 reste ouverte : trois comptes sur onze s'expliquent par l'agence, les huit autres non. L'IR4 et l'IR5 n'ont aucune pièce : on écrit « non déterminable », jamais « rien à signaler ».
+
+    **Le message de correction** part vers les mêmes destinataires, avec la même marque TLP. Il dit en trois lignes ce qui change, ce qui ne change pas et quelle version fait foi.
 
 ## 103.8 Limites identifiées
 

@@ -168,7 +168,7 @@ La plupart de ces erreurs reviennent à **faire confiance au client** ou à **co
     Il tourne sur Windows Server et s'intègre à Active Directory, suggérant un environnement AD.
 
 17. **Différence entre base SQL et NoSQL ?**
-    SQL = tables/lignes/colonnes avec schéma et relations ; NoSQL = sans schéma fixe, flexible (clé-valeur, document, etc.).
+    SQL = tables/lignes/colonnes avec schéma et relations ; NoSQL = autres modèles (clé-valeur, document, graphe, etc.), au schéma souvent souple et contrôlé par l'application plutôt que par la base.
 
 18. **Pourquoi la concaténation d'entrée utilisateur dans une requête SQL est-elle dangereuse ?**
     Elle permet une SQL injection : l'attaquant modifie la logique de la requête.

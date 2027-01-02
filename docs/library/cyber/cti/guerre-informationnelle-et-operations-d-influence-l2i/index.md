@@ -2,7 +2,7 @@
 title: Guerre informationnelle et opérations d'influence (L2I)
 source: Cyber/01 CTI & renseignement/Influence & intelligence économique/Guerre informationnelle et opérations d'influence (L2I).md
 format: cours
-revue: '2026-12-24'
+revue: '2027-01-02'
 ---
 
 *DISINT / IO — Désinformation, influence et cognitive warfare*

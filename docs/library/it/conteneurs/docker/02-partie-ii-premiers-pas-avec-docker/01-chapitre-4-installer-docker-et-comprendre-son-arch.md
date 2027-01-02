@@ -5,7 +5,7 @@ note: Docker
 up:
 - - Docker
   - ../index.md
-- - PARTIE II — Premiers pas avec Docker
+- - Partie II — Premiers pas avec Docker
   - index.md
 ---
 

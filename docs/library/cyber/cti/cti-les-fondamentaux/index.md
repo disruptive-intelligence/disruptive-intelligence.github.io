@@ -2,7 +2,7 @@
 title: CTI — les fondamentaux
 source: Cyber/01 CTI & renseignement/Menace cyber/CTI — les fondamentaux.md
 format: cours
-revue: '2026-12-31'
+revue: '2027-01-02'
 ---
 
 *Du renseignement brut à l'intelligence actionnable*
@@ -56,6 +56,11 @@ revue: '2026-12-31'
     - [Chapitre 13 — Niveaux de confiance et formulation analytique](03-partie-iii-l-analyse-le-coeur-du-metier/05-chapitre-13-niveaux-de-confiance-et-formulation-an.md)
     - [Chapitre 14 — Corrélation, recoupement et analyse multi-sources](03-partie-iii-l-analyse-le-coeur-du-metier/06-chapitre-14-correlation-recoupement-et-analyse-mul.md)
 - [Partie IV — Profilage d'acteur et attribution](04-partie-iv-profilage-d-acteur-et-attribution.md)
+    - [Chapitre 15 — Construire un Threat Actor Profile](04-partie-iv-profilage-d-acteur-et-attribution.md#chapitre-15-construire-un-threat-actor-profile)
+    - [Chapitre 16 — Analyse des TTP et du tradecraft](04-partie-iv-profilage-d-acteur-et-attribution.md#chapitre-16-analyse-des-ttp-et-du-tradecraft)
+    - [Chapitre 17 — Attribution : méthode, rigueur et limites](04-partie-iv-profilage-d-acteur-et-attribution.md#chapitre-17-attribution-methode-rigueur-et-limites)
+    - [Chapitre 18 — Le naming problem et la gestion des clusters](04-partie-iv-profilage-d-acteur-et-attribution.md#chapitre-18-le-naming-problem-et-la-gestion-des-clusters)
+    - [Chapitre 19 — Cas de profilage et d'attribution documentés](04-partie-iv-profilage-d-acteur-et-attribution.md#chapitre-19-cas-de-profilage-et-dattribution-documentes)
 - [Partie V — CTI opérationnelle : de l'intelligence à l'action](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/index.md)
     - [Chapitre 20 — CTI-to-Detection](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/01-chapitre-20-cti-to-detection.md)
     - [Chapitre 21 — Vulnerability Intelligence](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/02-chapitre-21-vulnerability-intelligence.md)
@@ -64,6 +69,10 @@ revue: '2026-12-31'
     - [Chapitre 24 — CTI pour le RSSI et la direction](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/05-chapitre-24-cti-pour-le-rssi-et-la-direction.md)
     - [Chapitre 25 — Partage de renseignement et communautés](05-partie-v-cti-operationnelle-de-l-intelligence-a-l/06-chapitre-25-partage-de-renseignement-et-communaute.md)
 - [Partie VI — Production de renseignement](06-partie-vi-production-de-renseignement.md)
+    - [Chapitre 26 — Les produits CTI : formats, audiences, temporalités](06-partie-vi-production-de-renseignement.md#chapitre-26-les-produits-cti-formats-audiences-temporalites)
+    - [Chapitre 27 — Rédiger une note analytique CTI](06-partie-vi-production-de-renseignement.md#chapitre-27-rediger-une-note-analytique-cti)
+    - [Chapitre 28 — Rédiger un profil d'acteur et cartographier une campagne](06-partie-vi-production-de-renseignement.md#chapitre-28-rediger-un-profil-dacteur-et-cartographier-une-campagne)
+    - [Chapitre 29 — Étude critique de livrables CTI](06-partie-vi-production-de-renseignement.md#chapitre-29-etude-critique-de-livrables-cti)
 - [Partie VII — Programme CTI et maturité](07-partie-vii-programme-cti-et-maturite/index.md)
     - [Chapitre 30 — Construire un programme CTI en entreprise](07-partie-vii-programme-cti-et-maturite/01-chapitre-30-construire-un-programme-cti-en-entrepr.md)
     - [Chapitre 31 — Métriques et évaluation de la performance CTI](07-partie-vii-programme-cti-et-maturite/02-chapitre-31-metriques-et-evaluation-de-la-performa.md)
@@ -74,3 +83,10 @@ revue: '2026-12-31'
     - [Chapitre 35 — Cas complet : réponse CTI à une campagne de ransomware active](08-partie-viii-etudes-de-cas-et-synthese/02-chapitre-35-cas-complet-reponse-cti-a-une-campagne.md)
     - [Chapitre 36 — Cas complet : évaluation de menace sectorielle pour un board](08-partie-viii-etudes-de-cas-et-synthese/03-chapitre-36-cas-complet-evaluation-de-menace-secto.md)
 - [Annexes](09-annexes.md)
+    - [Annexe A — Glossaire CTI](09-annexes.md#annexe-a-glossaire-cti)
+    - [Annexe B — Taxonomie des sources CTI](09-annexes.md#annexe-b-taxonomie-des-sources-cti)
+    - [Annexe C — Templates de livrables CTI](09-annexes.md#annexe-c-templates-de-livrables-cti)
+    - [Annexe D — Cheat sheets analytiques](09-annexes.md#annexe-d-cheat-sheets-analytiques)
+    - [Annexe E — Outils de référence CTI](09-annexes.md#annexe-e-outils-de-reference-cti)
+    - [Annexe F — Mapping de la bibliothèque](09-annexes.md#annexe-f-mapping-de-la-bibliotheque)
+    - [Annexe G — Ressources et formation](09-annexes.md#annexe-g-ressources-et-formation)

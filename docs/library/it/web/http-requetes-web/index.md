@@ -2,7 +2,7 @@
 title: HTTP & requêtes web
 source: IT/05 Web & applications/Le web/HTTP & requêtes web.md
 format: synthese
-revue: '2026-10-06'
+revue: '2027-01-02'
 ---
 
 > Fiche de révision orientée pratique cyber (HTB / eJPT / pentest débutant).

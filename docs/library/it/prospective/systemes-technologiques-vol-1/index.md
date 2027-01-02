@@ -2,7 +2,7 @@
 title: Systèmes technologiques (vol. 1)
 source: IT/09 Technologies & prospective/Systèmes technologiques (vol. 1).md
 format: cours
-revue: '2026-12-31'
+revue: '2027-01-02'
 ---
 
 *Comprendre les technologies, leurs contraintes et leur diffusion*

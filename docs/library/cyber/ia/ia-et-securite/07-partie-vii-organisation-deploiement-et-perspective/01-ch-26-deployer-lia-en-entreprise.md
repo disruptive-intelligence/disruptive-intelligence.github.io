@@ -29,7 +29,7 @@ L’intégration de l’IA dans les processus métier modifie le comportement de
 
 **La surconfiance dans les réponses** du RAG est le pendant de l’automation bias pour l’IA générative : le gestionnaire qui reçoit une réponse fluide et bien sourcée de l’assistant a tendance à la prendre pour argent comptant sans vérifier les sources citées. Si la réponse est une hallucination (ou pire, le résultat d’un RAG poisoning), l’absence de vérification humaine transforme une erreur IA en erreur métier.
 
-**L’effondrement de la vigilance** se produit quand les utilisateurs, habitués à ce que l’IA fonctionne correctement 95 % du temps, cessent de vérifier systématiquement. Les 5 % restants — qui incluent les cas les plus critiques et les plus subtils — ne sont plus rattrapés.
+**L’effondrement de la vigilance** se produit quand les utilisateurs, habitués à ce que l’IA réponde juste, disons dix-neuf fois sur vingt, cessent de vérifier. La vingtième réponse n’est plus rattrapée. Or le taux de réussite ne dit rien de sa gravité : elle peut porter sur une faute d’accord comme sur un refus de remboursement.
 
 **La fatigue de validation** est le risque associé au human-in-the-loop : si l’agent help desk demande une validation humaine pour chaque action AD, et que 99 % des actions sont légitimes, le validateur va finir par approuver automatiquement sans lire — annulant l’effet du contrôle. La parade : automatiser ce qui est réversible et peu risqué, et réserver la validation aux rares actions qui comptent.
 

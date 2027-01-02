@@ -2,7 +2,7 @@
 title: Analyste SOC
 source: Cyber/06 Détection & réponse/Détection & SOC/Analyste SOC.md
 format: cours
-revue: '2026-12-29'
+revue: '2027-01-02'
 ---
 
 *Détecter • Investiguer • Répondre • Construire*

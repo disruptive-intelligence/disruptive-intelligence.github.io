@@ -13,7 +13,7 @@ up:
 
 - [ ] Threat model spécifique documenté
 - [ ] Classification du système selon l’AI Act (inacceptable / haut risque / limité / minimal)
-- [ ] AIPD réalisée si données personnelles traitées
+- [ ] Si données personnelles : nécessité d’une AIPD examinée avec le DPO, décision consignée, AIPD achevée si le risque est élevé
 - [ ] Base légale RGPD identifiée et documentée
 - [ ] RBAC vectoriel implémenté et testé (si RAG)
 - [ ] Sanitization des sources activée (si RAG)

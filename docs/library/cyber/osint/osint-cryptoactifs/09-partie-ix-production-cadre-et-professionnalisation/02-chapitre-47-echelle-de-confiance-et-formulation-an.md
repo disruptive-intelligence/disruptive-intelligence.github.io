@@ -9,20 +9,20 @@ up:
   - index.md
 ---
 
-Approfondissement du chapitre 18. La **calibration de la confiance** est la signature de l’analyste sérieux. Ce chapitre formalise.
+Approfondissement du chapitre 18. La **calibration** est la signature de l’analyste sérieux : dire quelle est la probabilité d’une hypothèse, puis, à part, quelle confiance mérite l’analyse.
 
 ## 47.1 Les Words of Estimative Probability
 
-Les WEP sont une **échelle standardisée** de calibration. Origine : communauté du renseignement US (Sherman Kent, années 1960). Adoptés mondialement.
+Les WEP sont une **échelle standardisée** de calibration. Origine : communauté du renseignement US (Sherman Kent, années 1960). Plusieurs services ont repris l’idée, avec des bornes différentes : en lisant un rapport, cherchez toujours son échelle.
 
-**Échelle CIA / NATO / DGSE** (variantes mineures) :
+**Échelle retenue dans ce cours** :
 
 |WEP                                |Probabilité|Usage                  |
 |-----------------------------------|-----------|-----------------------|
 |Quasi-certain / Almost certain     |95-100%    |Preuve directe forte   |
 |Très probable / Highly likely      |80-95%     |Multiple convergence   |
 |Probable / Likely                  |60-80%     |Convergence majoritaire|
-|Possible / Even chance             |40-60%     |Hypothèse plausible    |
+|Possible / Even chance             |40-60%     |Autant d’éléments pour que contre|
 |Peu probable / Unlikely            |15-40%     |Alternative dominante  |
 |Très peu probable / Highly unlikely|<15%       |Possibilité résiduelle |
 

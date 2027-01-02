@@ -2,7 +2,7 @@
 title: Applications web
 source: IT/05 Web & applications/Applications web/Applications web.md
 format: synthese
-revue: '2026-09-30'
+revue: '2027-01-02'
 ---
 
 > Fiche intermédiaire orientée cybersécurité (HTB, eJPT, pentest débutant).

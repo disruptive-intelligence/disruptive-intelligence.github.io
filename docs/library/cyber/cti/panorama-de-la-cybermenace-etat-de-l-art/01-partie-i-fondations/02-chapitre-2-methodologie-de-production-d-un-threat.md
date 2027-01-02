@@ -120,6 +120,8 @@ Le **biais linguistique** — identifié par l'ENISA — résulte de la collecte
 
 La mitigation de ces biais passe par la **diversification des sources**, l'**explicitation des limites** dans le CTL, et la **distinction systématique entre ce qui est observé et ce qui est inféré**. Un CTL honnête ne cache pas ses angles morts — il les documente.
 
+**Une hausse qui cache une baisse.** Un CERT annonce 20 % d'incidents de plus en un an. Entre-temps, il suit 50 % d'organisations de plus. Rapporté à une organisation, le nombre d'incidents est multiplié par 1,20 / 1,50 = 0,80 : il **baisse** de 20 %. Avant d'écrire « la menace augmente », vérifiez donc que le rapport compte les mêmes organisations et les mêmes types d'incidents que l'année précédente. S'il ne le dit pas, écrivez que la comparaison est impossible.
+
 **Le piège du lampadaire.** Un homme cherche ses clés sous un réverbère. Les a-t-il perdues là ? Non, mais c'est là qu'il y a de la lumière. La veille cyber se comporte souvent de la même façon. Nous comptons les attaques par saturation parce que leurs auteurs les annoncent eux-mêmes. L'ENISA attribue ainsi l'essentiel des incidents de l'administration à des saturations de sites, dont les conséquences durent rarement plus de quelques heures.[^etl26-2] L'espion qui lit une messagerie depuis dix mois, lui, ne publie rien. Écrivez donc toujours, à côté d'un graphique, une ligne : « Ce que ce graphique ne montre pas. »
 
 ## 2.9 — 🔴 Fil rouge : Sophie structure sa méthodologie

@@ -11,7 +11,7 @@ up:
 
 #### 38.1 La sécurité est un processus, pas un état
 
-Une posture sécurisée installée en une semaine et jamais entretenue s’érode en six mois. Les mises à jour ne s’appliquent pas, les comptes oubliés s’accumulent, les habitudes glissent, les outils deviennent obsolètes. La maintenance n’est pas optionnelle.
+Une posture sécurisée installée en une semaine et jamais entretenue s’érode, souvent en quelques mois. Les mises à jour ne s’appliquent pas, les comptes oubliés s’accumulent, les habitudes glissent, les outils deviennent obsolètes. La maintenance n’est pas optionnelle.
 
 #### 38.2 Routines : hebdo, mensuelle, trimestrielle, annuelle
 

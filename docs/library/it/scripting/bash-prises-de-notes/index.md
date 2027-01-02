@@ -2,7 +2,7 @@
 title: Bash — prises de notes
 source: IT/07 Scripting & programmation/Shell/Bash — prises de notes.md
 format: synthese
-revue: '2026-05-10'
+revue: '2027-01-02'
 ---
 
 <aside>

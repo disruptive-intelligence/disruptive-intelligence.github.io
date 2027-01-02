@@ -16,7 +16,7 @@ Les dates ci-dessous sont celles que l'on connaît au 1er janvier 2027. Plusieur
 
 | Date | Rendez-vous | Ce qui se joue |
 |---|---|---|
-| **12 janvier** | Fin des frais de changement de cloud dans l'Union | La mobilité réelle des clients |
+| **12 janvier** | Fin des frais de changement de cloud dans l'Union | La mobilité réelle des clients, une fois ôtés les pénalités de résiliation et le coût de la migration |
 | **27 janvier** | Fin de la suspension chinoise sur le gallium, le germanium et l'antimoine vers les États-Unis | Le coût des composants de puissance |
 | **Début mars** | Règles américaines attendues sur l'accès à distance aux puces | La location de calcul à l'étranger |
 | **Mars** | Début de la première version technique de la 6G | La place de chaque bloc |

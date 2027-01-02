@@ -11,7 +11,7 @@ up:
 
 **Votre rôle.** Karim Lebrun vous confie le dossier complet et vous demande une recommandation de financement pour le comité.
 
-**La contrainte.** L'enveloppe est de 2 000 k€ sur les douze prochains mois. Le taux est de 8 %.
+**La contrainte.** L'enveloppe est de 2 000 k€ sur les douze prochains mois ; elle couvre la dépense de l'année 0 et la mise en place de l'an 1. Le taux est de 8 %.
 
 **Le dossier.** Les hypothèses ci-dessous suffisent à reconstruire tous les flux. Les montants sont en k€, à la fin de chaque année.
 
@@ -28,7 +28,7 @@ up:
 
 *Deux événements à simuler.*
 
-- **Retard.** Le déploiement prend neuf mois de plus. Les gains de chaque année sont remplacés par 25 % de ceux de l'année et 75 % de ceux de l'année précédente. Les dépenses ne bougent pas.
+- **Retard.** Le déploiement prend neuf mois de plus. Les gains de chaque année sont remplacés par 25 % de ceux de l'année et 75 % de ceux de l'année précédente. Les établissements arrivent avec le même décalage, et leur équipement se paie quand ils arrivent. Les autres dépenses ne bougent pas.
 - **Un seul site.** Seul Lyon change réellement ses pratiques. Il porte 45 % des gains. Les dépenses ne bougent pas.
 
 **Ce que vous devez produire.**

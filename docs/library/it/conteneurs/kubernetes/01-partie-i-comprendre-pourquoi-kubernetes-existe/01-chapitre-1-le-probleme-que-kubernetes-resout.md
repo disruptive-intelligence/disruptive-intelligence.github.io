@@ -5,7 +5,7 @@ note: Kubernetes
 up:
 - - Kubernetes
   - ../index.md
-- - PARTIE I — Comprendre pourquoi Kubernetes existe
+- - Partie I — Comprendre pourquoi Kubernetes existe
   - index.md
 ---
 

@@ -1,5 +1,5 @@
 ---
-title: Chapitre 33 — Échelle de confiance WEP et hypothèses calibrées
+title: Chapitre 33 — Probabilité des hypothèses et confiance dans l’analyse
 source: Cyber/02 OSINT/Finance & cryptoactifs/FININT — investigation financière.md
 note: FININT — investigation financière
 up:
@@ -11,11 +11,11 @@ up:
 
 ## Objectif du chapitre
 
-Formaliser et appliquer l’**échelle de confiance** inspirée des **Words of Estimative Probability** (WEP) pour calibrer toutes les conclusions d’une note FININT. C’est la discipline qui distingue un livrable professionnel d’un texte affirmatif sans nuance.
+Dire, pour chaque conclusion d’une note FININT, à quel point elle est **probable** et à quel point l’**analyse qui la porte est solide**. Les deux réponses peuvent diverger, et le lecteur a besoin des deux.
 
 ## Le concept
 
-Les WEP sont une convention sémantique pour exprimer la confiance d’une affirmation. Origine : Sherman Kent, CIA, années 1960 — repris dans le renseignement civil et militaire et adapté en FININT.
+Les WEP sont une convention sémantique pour exprimer la probabilité d’une affirmation. Origine : Sherman Kent, CIA, années 1960 — repris dans le renseignement civil et militaire et adapté en FININT.
 
 **Échelle utilisée dans ce cours** :
 
@@ -29,7 +29,13 @@ Les WEP sont une convention sémantique pour exprimer la confiance d’une affir
 |**Très peu probable**|< 15 % |Quasi-exclusion.                                                           |
 |**Indéterminable**   |n/a    |Données insuffisantes pour calibrer.                                       |
 
-Cette échelle est utilisée systématiquement dans le cours, les fiches, les cas pratiques, la note FININT et les annexes.
+Cette échelle est utilisée systématiquement dans le cours, les fiches, les cas pratiques, la note FININT et les annexes. D’autres services et d’autres cours placent les bornes ailleurs : indiquez toujours la vôtre.
+
+**La probabilité n’est pas la confiance.** La probabilité porte sur l’hypothèse. La confiance porte sur la base : qualité des sources, indépendance, lacunes. On la note faible, modérée ou élevée.
+
+> *Il est probable (60-80 %) que le virement rémunère un intermédiaire. Confiance faible : nous n’avons qu’un relevé, et le contrat manque.*
+
+Le nombre de documents ne fixe donc pas la plage. Dix pièces tirées du même communiqué peuvent laisser une hypothèse à « possible ». Un seul acte authentique, vérifié, peut la porter à « quasi-certain ». La colonne de droite du tableau décrit des situations fréquentes, pas une règle de calcul.
 
 ## L’utilité opérationnelle
 

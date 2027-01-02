@@ -23,7 +23,7 @@ Trois éléments à récupérer sont régulièrement oubliés : les **règles** 
 
 ## 28.3 Ce qui change avec les lois
 
-Le règlement européen sur les données facilite désormais le changement de fournisseur d'informatique en nuage : les frais de départ sont interdits à partir du 12 janvier 2027. La loi Résilience et le règlement DORA demandent, chacun pour son public, de maîtriser les risques liés aux fournisseurs. Le cours GRC détaille ces textes aux chapitres 12, 26 et 44, et le cours « Géopolitique du numérique et souveraineté » traite des dépendances entre États.
+Le règlement européen sur les données facilite désormais le changement de fournisseur d'informatique en nuage : les frais de changement, sortie des données comprise, sont interdits à partir du 12 janvier 2027. Les pénalités de résiliation anticipée et le travail de migration restent à prévoir au budget. La loi Résilience et le règlement DORA demandent, chacun pour son public, de maîtriser les risques liés aux fournisseurs. Le cours GRC détaille ces textes aux chapitres 12, 26 et 44, et le cours « Géopolitique du numérique et souveraineté » traite des dépendances entre États.
 
 [^c28-jlr]: Computer Weekly, [Jaguar Land Rover profit slumps after cyber attack](https://www.computerweekly.com/news/366643119/Jaguar-Land-Rover-profit-slumps-after-cyber-attack), mai 2026. L'estimation vient du Cyber Monitoring Centre, qui n'exclut pas un coût supérieur.
 

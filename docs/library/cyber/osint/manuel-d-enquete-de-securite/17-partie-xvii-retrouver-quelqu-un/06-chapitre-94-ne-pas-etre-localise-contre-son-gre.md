@@ -31,7 +31,7 @@ En cas de violence conjugale, retirer un traceur ou couper un partage peut décl
 
 ## 94.3 S'exercer sur soi
 
-L'exercice le plus honnête de ce tome consiste à se chercher soi-même. On se donne une heure et l'on n'utilise que des sources publiques. On note chaque information qui permettrait d'approcher son domicile, son lieu de travail ou ses horaires, avec sa source. On demande ensuite le retrait ou la correction de ce qui peut l'être. Le cours [OPSEC & Privacy](../../../cti/opsec-privacy/index.md) détaille ces démarches.
+L'exercice le plus honnête de ce tome consiste à se chercher soi-même. On se donne une heure et l'on n'utilise que des sources publiques. On note chaque information qui permettrait d'approcher son domicile, son lieu de travail ou ses horaires, avec sa source. On demande ensuite le retrait ou la correction de ce qui peut l'être. Le cours [OPSEC & privacy](../../../cti/opsec-privacy/index.md) détaille ces démarches.
 
 ## 94.4 Exercice
 

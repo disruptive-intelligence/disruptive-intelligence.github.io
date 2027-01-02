@@ -19,4 +19,4 @@ up:
 - [Chapitre 30 — Construire une fiche actif](04-chapitre-30-construire-une-fiche-actif.md)
 - [Chapitre 31 — Graphes relationnels FININT](05-chapitre-31-graphes-relationnels-finint.md)
 - [Chapitre 32 — Distinguer lien faible, lien fort et contrôle réel](06-chapitre-32-distinguer-lien-faible-lien-fort-et-co.md)
-- [Chapitre 33 — Échelle de confiance WEP et hypothèses calibrées](07-chapitre-33-echelle-de-confiance-wep-et-hypotheses.md)
+- [Chapitre 33 — Probabilité des hypothèses et confiance dans l’analyse](07-chapitre-33-probabilite-des-hypotheses-et-confianc.md)

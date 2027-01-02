@@ -2,7 +2,7 @@
 title: Panorama de la cybermenace — état de l'art
 source: Cyber/01 CTI & renseignement/Menace cyber/Panorama de la cybermenace — état de l'art.md
 format: cours
-revue: '2026-12-31'
+revue: '2027-01-02'
 ---
 
 *Acteurs, écosystèmes, méthodes d'analyse et stratégies de résilience (2025–2026)*
@@ -52,6 +52,10 @@ revue: '2026-12-31'
     - [Chapitre 25 — Prospective : anticiper la menace cyber 2026-2030](06-partie-vi-prospective-et-mise-en-pratique-operatio/01-chapitre-25-prospective-anticiper-la-menace-cyber.md)
     - [Chapitre 26 — Produire un Cyber Threat Landscape opérationnel : workflow complet](06-partie-vi-prospective-et-mise-en-pratique-operatio/02-chapitre-26-produire-un-cyber-threat-landscape-ope.md)
 - [PARTIE VII — Cas de synthèse](07-partie-vii-cas-de-synthese.md)
+    - [Chapitre 27 — Cas de synthèse n°1 : la convergence étatique-criminel](07-partie-vii-cas-de-synthese.md#chapitre-27-cas-de-synthese-n1-la-convergence-etatique-criminel)
+    - [Chapitre 28 — Cas de synthèse n°2 : supply chain attack multi-niveaux](07-partie-vii-cas-de-synthese.md#chapitre-28-cas-de-synthese-n2-supply-chain-attack-multi-niveaux)
+    - [Chapitre 29 — Cas de synthèse n°3](07-partie-vii-cas-de-synthese.md#chapitre-29-cas-de-synthese-n3)
+    - [Chapitre 30 — Cas de synthèse n°4](07-partie-vii-cas-de-synthese.md#chapitre-30-cas-de-synthese-n4)
 - [Annexes](08-annexes/index.md)
     - [Annexe A — Glossaire](08-annexes/01-annexe-a-glossaire.md)
     - [Annexe B — Cheat sheets par domaine](08-annexes/02-annexe-b-cheat-sheets-par-domaine.md)

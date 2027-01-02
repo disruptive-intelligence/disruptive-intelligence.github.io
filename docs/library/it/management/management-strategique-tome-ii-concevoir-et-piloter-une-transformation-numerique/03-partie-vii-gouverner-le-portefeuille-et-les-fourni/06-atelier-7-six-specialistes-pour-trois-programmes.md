@@ -59,12 +59,14 @@ up:
 
     | | Fin de A | Fin de B | Gains de A sur 12 mois |
     |---|---:|---:|---:|
-    | A puis B, comme prévu | 6,7 | 10,8 | 5,3 × 14 = 75 k€ |
-    | B puis A, comme prévu | 10,8 | 6,7 | 1,2 × 14 = 16 k€ |
+    | A puis B, comme prévu | 6,7 | 10,8 | 5,3 × 14 ≈ 75 k€ |
+    | B puis A, comme prévu | 10,8 | 6,7 | 1,2 × 14 ≈ 16 k€ |
     | A puis B, dérive 1,2 | 8,0 | **13,0** | 56 k€ |
     | B puis A, dérive 1,2 | 13,0 | 8,0 | 0 |
 
-    Le premier ordre est meilleur si tout se passe comme prévu, et il **manque l'échéance de l'assureur dans le cas ordinaire**. Le second la respecte et sacrifie presque tout le gain. (*Les mener de front* ne crée rien : les deux finissent vers le mois 10 ou 11, sans dérive.)
+    *Les durées affichées sont arrondies ; les gains sont calculés sur les durées exactes.*
+
+    Le premier ordre est meilleur si tout se passe comme prévu, et il **manque l'échéance de l'assureur dès que la dérive habituelle de 1,2 se reproduit**. Le second la respecte et sacrifie presque tout le gain. (*Les mener de front* ne crée rien : les deux finissent vers le mois 10 ou 11, sans dérive.)
 
     **3. Recommandation.** Une troisième voie, suggérée par Thomas : découper B.
 

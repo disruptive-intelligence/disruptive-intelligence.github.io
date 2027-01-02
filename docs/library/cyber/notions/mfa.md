@@ -2,7 +2,7 @@
 title: MFA
 source: Cyber/12 Fiches notions/MFA.md
 format: fiche
-revue: '2026-10-02'
+revue: '2027-01-02'
 terms:
   MFA: Authentification multi-facteur — exiger au moins deux familles de facteurs (ce que je sais, ce que je possède, ce que je suis).
 ---
@@ -23,7 +23,7 @@ terms:
 
 ## Au quotidien
 
-Les **codes de récupération** : à chaque activation de MFA, le service fournit des codes de secours. Ces codes doivent être imprimés ou stockés dans un lieu sûr — PAS dans le téléphone (c'est le téléphone qu'on perd). Sans ces codes, la perte du téléphone = la perte de l'accès aux comptes. La **fatigue MFA** : les attaquants envoient des dizaines de notifications push MFA jusqu'à ce que la victime accepte par épuisement → ne JAMAIS accepter une notification MFA qu'on n'a pas déclenchée soi-même.[^4]
+Les **codes de récupération** : beaucoup de services fournissent des codes de secours à l'activation du MFA. Les imprimer ou les stocker dans un lieu sûr — pas seulement dans le téléphone (c'est le téléphone qu'on perd). Sans ces codes ni autre méthode déjà enregistrée (seconde clé, autre appareil, administrateur pour un compte professionnel), perdre le téléphone peut faire perdre l'accès. La **fatigue MFA** : les attaquants envoient des dizaines de notifications push MFA jusqu'à ce que la victime accepte par épuisement → ne JAMAIS accepter une notification MFA qu'on n'a pas déclenchée soi-même.[^4]
 
 ## Limites
 

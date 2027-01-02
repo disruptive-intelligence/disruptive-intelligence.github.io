@@ -3,7 +3,7 @@ title: Repérer du PowerShell non managé
 source: IT/02 Windows/Repérer une attaque/Repérer du PowerShell non managé.md
 format: detection
 provenance: HTB Academy
-revue: '2026-10-19'
+revue: '2027-01-02'
 ---
 
 Du code PowerShell ou C# est injecté dans un processus qui n'utilise pas .NET : le runtime .NET (CLR) s'y charge alors de façon inattendue. Les étapes ci-dessous vont du plus large au plus précis : chacune se teste, puis s'affine.
@@ -21,7 +21,7 @@ Du code PowerShell ou C# est injecté dans un processus qui n'utilise pas .NET :
 ## Le principe
 
 - Le code C# s'exécute dans le runtime .NET : `clr.dll` (Common Language Runtime) et `clrjit.dll` (compilation Just-In-Time) se chargent dans le processus.
-- Normal dans un processus .NET (PowerShell, outils d'administration) ; inattendu dans un processus natif : signe d'une attaque [execute-assembly](https://www.cobaltstrike.com/blog/cobalt-strike-3-11-the-snake-that-eats-its-tail/) ou d'une [injection de PowerShell non managé](https://www.youtube.com/watch?v=7tvfb9poTKg&ab_channel=RaphaelMudge).
+- Normal dans un processus .NET (PowerShell, outils d'administration) ; inattendu dans un processus natif : à vérifier, car certains logiciels natifs chargent .NET pour un module légitime. C'est aussi la trace d'une attaque [execute-assembly](https://www.cobaltstrike.com/blog/cobalt-strike-3-11-the-snake-that-eats-its-tail/) ou d'une [injection de PowerShell non managé](https://www.youtube.com/watch?v=7tvfb9poTKg&ab_channel=RaphaelMudge).
 - Trace : Sysmon `7`, si la collecte `ImageLoad` est activée ([Configurer la collecte (ImageLoad)](../../../library/it/windows/sysmon-et-etw/01-detecter-avec-sysmon/01-installer-et-configurer-sysmon.md#configurer-la-collecte-imageload)).
 
 ## Chercher, étape par étape

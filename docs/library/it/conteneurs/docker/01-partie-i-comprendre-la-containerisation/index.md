@@ -1,5 +1,5 @@
 ---
-title: PARTIE I — Comprendre la containerisation
+title: Partie I — Comprendre la containerisation
 source: IT/08 Conteneurs & automatisation/Conteneurs/Docker.md
 note: Docker
 up:

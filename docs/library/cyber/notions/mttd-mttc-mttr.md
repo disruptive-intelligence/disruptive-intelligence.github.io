@@ -2,7 +2,7 @@
 title: MTTD, MTTC, MTTR
 source: Cyber/12 Fiches notions/MTTD, MTTC, MTTR.md
 format: fiche
-revue: '2026-10-02'
+revue: '2027-01-02'
 terms:
   MTTD: Mean Time To Detect — délai moyen entre la compromission (ou l'événement malveillant) et sa détection.
   MTTC: Mean Time To Contain — délai moyen entre la détection et le confinement effectif.
@@ -40,6 +40,8 @@ Le **MTTRemediate — Mean Time to Remediate** mesure le délai entre la détect
 > En réponse à incident, MTTR = *Recover* (du confinement à la reprise) ; au SOC, MTTR = *Respond* (de la détection au confinement, ce que la réponse à incident appelle MTTC) ; en gestion des vulnérabilités, MTTR = *Remediate*. Toujours écrire le mot entier dans un tableau de bord.
 
 *Remarque de synthèse sur les trois passages ci-dessus.*
+
+**Avant de publier un temps moyen**, écrire d'où part le chronomètre (premier événement retrouvé, alerte ou ouverture du ticket) et combien d'incidents sont comptés. Les incidents encore ouverts n'ont pas de durée finale : les exclure améliore artificiellement la moyenne, donc on affiche leur nombre à côté.
 
 ## Dwell time — le temps de séjour
 

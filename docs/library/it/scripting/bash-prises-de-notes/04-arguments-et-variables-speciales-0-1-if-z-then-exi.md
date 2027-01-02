@@ -237,22 +237,25 @@ up:
         - Marie
     - `"$*"` = 1 seul argument
         - Jean Pierre Marie
-- Variable $$ : Contient numéro de processus (PID) du script, uttile script temp uniques : fichier_*temp*="/tmp/script_$$.tmp” : Moyen d'avoir numéro garanti unique à disposition dans  script.
-    - Juste un moyen d'avoir un numéro garanti unique à disposition dans ton script.
+- Variable $$ : Contient numéro de processus (PID) du script, uttile script temp uniques : fichier_*temp*="/tmp/script_$$.tmp” : Moyen d'avoir un numéro unique parmi les processus en cours (réutilisable plus tard) à disposition dans  script.
+    - Juste un moyen d'avoir un numéro unique à cet instant à disposition dans ton script.
     - Quand script lancé, système attribue numéro unique (PID). $$ contient ce numéro.
         
         ```bash
         echo "Mon PID est : $$"
         # → Mon PID est : 1234  (un nombre quelconque)
-        
-        Lancé deux fois de suite :
         ```
+
+
+        Lancé deux fois de suite :
+
+        ```text
         → Mon PID : 1401
         → Mon PID : 1402
-        
-        # À chaque lancement num différent car nouveau programme qui démarre
-
         ```
+
+
+        À chaque lancement, numéro différent car nouveau programme qui démarre.
         
     - Utile pour fichiers temporaires ? Parfois script besoin de créer fichier temp pour stocker données intermédiaires :
         

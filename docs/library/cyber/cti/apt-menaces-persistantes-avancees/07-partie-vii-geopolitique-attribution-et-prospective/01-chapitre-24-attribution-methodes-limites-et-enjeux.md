@@ -81,7 +81,7 @@ Plusieurs pièges classiques doivent être systématiquement écartés.
 
 ## 24.4 Les niveaux de confiance et le vocabulaire calibré
 
-L’attribution ne produit jamais de certitudes absolues. La communication analytique utilise un **vocabulaire calibré** — les **Words of Estimative Probability** (WEP), hérités de la tradition analytique CIA et adoptés par les services occidentaux et les vendors CTI sérieux.
+L’attribution ne produit jamais de certitudes absolues. La communication analytique utilise un **vocabulaire calibré** — les **Words of Estimative Probability** (WEP), hérités de la tradition analytique CIA et repris par de nombreux services et vendors CTI, avec des bornes qui varient. L’échelle ci-dessous suit la directive américaine ICD 203.
 
 |Expression                                   |Probabilité|
 |---------------------------------------------|-----------|

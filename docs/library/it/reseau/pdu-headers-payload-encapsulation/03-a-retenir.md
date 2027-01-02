@@ -29,8 +29,8 @@ up:
 ✅ **MAC vs IP** : la MAC change à chaque saut (locale, saut par saut), l'IP reste la même de bout en bout (globale, end-to-end)
 
 **Taille & performance :**
-✅ **MTU Ethernet** = 1500 octets → **MSS TCP** = 1460 octets (1500 - 20 IP - 20 TCP)
+✅ **MTU Ethernet** = 1500 octets → **MSS TCP** = 1460 octets (1500 - 20 IPv4 - 20 TCP, sans options)
 ✅ Si données > MSS → TCP découpe en plusieurs segments → plusieurs paquets IP → plusieurs trames
-✅ **Overhead standard** = 58 octets (~4%) / **Overhead VPN** = ~120-140 octets (~8-10%)
+✅ **Overhead standard** = 58 octets (18 Ethernet + 20 IPv4 + 20 TCP, soit ~4% d'une trame pleine) / **Overhead VPN** = ~120-140 octets (~8-10%, ordre de grandeur selon le tunnel)
 ✅ **Jumbo Frames** = MTU 9000 → overhead réduit à ~0.6%, nécessite support matériel sur tout le chemin
 ✅ **VPN (IPsec Tunnel Mode)** = couche d'encapsulation supplémentaire, paquet IP original chiffré encapsulé dans un nouveau paquet IP

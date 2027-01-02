@@ -2,7 +2,7 @@
 title: 'Fonctionnement du web : URL, DNS, HTTPS'
 source: IT/05 Web & applications/Le web/Fonctionnement du web - URL, DNS, HTTPS.md
 format: synthese
-revue: '2026-09-30'
+revue: '2027-01-02'
 ---
 
 > Cours intermédiaire orienté cybersécurité (Hack The Box, eJPT, pentest débutant, analyse web).

@@ -3,7 +3,7 @@ title: Repérer une relation parent-enfant anormale
 source: IT/02 Windows/Repérer une attaque/Repérer une relation parent-enfant anormale.md
 format: detection
 provenance: HTB Academy
-revue: '2026-10-19'
+revue: '2027-01-02'
 ---
 
 Chaque processus Windows a des parents et des enfants attendus : une calculatrice ou un service d'impression ne lance pas d'invite de commandes. Les étapes ci-dessous vont du plus large au plus précis : chacune se teste, puis s'affine.
@@ -22,7 +22,7 @@ Quand le parent affiché est lui-même faux : [Démasquer un faux processus pare
 
 ## Le principe
 
-- Les relations parent → enfant suivent la fonction des programmes : `spoolsv.exe` → `conhost.exe` est normal, `spoolsv.exe` → `whoami.exe` ne l'est pas.
+- Les relations parent → enfant suivent la fonction des programmes : `spoolsv.exe` → `conhost.exe` est attendu, `spoolsv.exe` → `whoami.exe` ne l'est pas sur un poste ordinaire et se vérifie.
 - Référence des filiations courantes : la [carte de Samir Bousseaden](https://twitter.com/SBousseaden/status/1195373669930983424).
 - Trace : Sysmon `1`, avec `Image` (l'enfant), `ParentImage` (le parent) et `CommandLine`.
 

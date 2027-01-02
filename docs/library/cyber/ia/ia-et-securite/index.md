@@ -2,7 +2,7 @@
 title: IA et sécurité
 source: Cyber/09 IA & sécurité/IA et sécurité.md
 format: cours
-revue: '2026-12-31'
+revue: '2027-01-02'
 ---
 
 **Cours expert — 28 chapitres · 7 parties · 7 annexes**

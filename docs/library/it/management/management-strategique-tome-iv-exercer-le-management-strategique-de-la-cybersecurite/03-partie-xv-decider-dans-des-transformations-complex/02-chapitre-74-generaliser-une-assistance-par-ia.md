@@ -33,14 +33,16 @@ On mesure quatre tâches, sur trente cas chacune, chronométrés et relus par un
 
 | Tâche | Sans IA | Avec IA, vérification comprise | Erreurs sans IA | Erreurs avec IA, après vérification |
 |---|---:|---:|---:|---:|
-| Compte rendu de réunion | 45 min | 22 min | 7 % | 7 % |
-| Réponse à un client, cas courant | 18 min | 16 min | 5 % | 4 % |
-| Recherche dans la documentation technique | 25 min | 11 min | 3 % | **13 %** |
-| Note réglementaire | 3 h | 3 h 20 | 3 % | 10 % |
+| Compte rendu de réunion | 45 min | 22 min | 2 sur 30 | 2 sur 30 |
+| Réponse à un client, cas courant | 18 min | 16 min | 1 sur 30 | 1 sur 30 |
+| Recherche dans la documentation technique | 25 min | 11 min | 1 sur 30 | **4 sur 30** |
+| Note réglementaire | 3 h | 3 h 20 | 1 sur 30 | 3 sur 30 |
 
-Trois situations apparaissent. Pour la première tâche : utiliser. Pour la deuxième, le gain est mince, parce que **la vérification mange l'économie** ; l'outil sert surtout aux débutants. Pour la troisième, on va deux fois plus vite et l'on se trompe quatre fois plus, sur des procédures de réparation de pompes. La quatrième ne gagne rien.
+Trois situations apparaissent. Pour la première tâche : utiliser. Pour la deuxième, le gain est mince, parce que **la vérification mange l'économie** ; l'outil sert surtout aux débutants. Pour la troisième, on va deux fois plus vite et l'on compte quatre erreurs au lieu d'une, sur des procédures de réparation de pompes. La quatrième ne gagne rien.
 
-La troisième ligne est la plus dangereuse, précisément parce qu'elle séduit. Les techniciens avaient cessé d'ouvrir le document d'origine. On a donc modifié le service : l'assistant **montre le passage exact** et ne répond pas s'il n'en trouve pas. Le temps remonte à 15 minutes, et les erreurs redescendent à 4 %.
+La troisième ligne est la plus dangereuse, précisément parce qu'elle séduit. Les techniciens avaient cessé d'ouvrir le document d'origine. On a donc modifié le service : l'assistant **montre le passage exact** et ne répond pas s'il n'en trouve pas. Le temps remonte à 15 minutes, et l'on ne relève plus qu'une erreur sur trente.
+
+Trente cas par tâche, c'est peu. Passer d'une erreur à quatre est un signal, pas une mesure précise : le hasard pourrait en produire une partie. On agit pourtant, parce que corriger coûte quatre minutes et que l'erreur peut coûter un patient. On continue ensuite de compter.
 
 Combien vaut une erreur ? Le tome II donnait la règle : comparez le temps gagné au coût de l'erreur, et non à rien. Une erreur de compte rendu coûte un courriel. Une erreur de procédure peut coûter un patient.
 

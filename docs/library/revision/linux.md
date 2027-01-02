@@ -42,7 +42,7 @@ sources:
 
 - **Fichiers clés** → `/etc` (config), `/var/log` (logs), `/home` (users), `/tmp` (temporaire), `/bin` (binaires).
 - **su vs sudo** → su = change d'user (mot de passe cible). sudo = exécute en tant que (votre mot de passe, journalisé, granulaire).
-- **Logs investigation** → `auth.log` (auth), `syslog` (système), `wtmp`/`btmp` (connexions), `.bash_history` (commandes).
+- **Logs investigation** → `auth.log` (auth) et `syslog` (système) sur Debian/Ubuntu, `secure` et `messages` sur RHEL, `wtmp`/`btmp` (connexions), `.bash_history` (commandes).
 - **Persistence** → crontab, services systemd, /etc/init.d, .bashrc.
 - **Boot** → BIOS/UEFI → GRUB → Kernel → systemd (PID 1).
 

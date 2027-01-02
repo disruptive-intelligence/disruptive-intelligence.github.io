@@ -25,7 +25,7 @@ Salomé relit le profil et les actes de colloque avec une grille courte.
 
 Le dernier point est clair dans les textes : on ne se prévaut pas publiquement de son habilitation. Beaucoup de candidats l'inscrivent pourtant de bonne foi, parce qu'une offre d'emploi le demandait.
 
-On ne modifie rien soi-même. On ne demande pas non plus un « nettoyage » complet, qui serait suspect et inutile. On indique trois lignes à changer et pourquoi. L'exposition se réduit en vingt minutes. Le cours OPSEC approfondit cette démarche, qui vaut pour chacun.
+On ne modifie rien soi-même. On ne demande pas non plus un « nettoyage » complet, qui serait suspect et inutile. On indique trois lignes à changer et pourquoi. L'exposition se réduit en vingt minutes. Le cours [OPSEC & privacy](../../../cti/opsec-privacy/index.md) approfondit cette démarche, qui vaut pour chacun.
 
 L'exposition vient souvent **de l'employeur** : organigramme détaillé, offre d'emploi qui énumère les logiciels, photographie de badge lors d'un événement. Il serait injuste de reprocher au salarié ce que le service de communication a publié. Le constat va alors dans une recommandation générale.
 

@@ -2,7 +2,7 @@
 title: Géopolitique du numérique et souveraineté
 source: IT/09 Technologies & prospective/Géopolitique du numérique et souveraineté.md
 format: cours
-revue: '2027-01-01'
+revue: '2027-01-02'
 ---
 
 *Qui contrôle les puces, les câbles, le cloud et l'IA, comment ce contrôle devient une arme, et ce qu'une organisation peut faire de ses dépendances*

@@ -66,7 +66,7 @@ Une même IP peut ainsi héberger simultanément un serveur web (80/443), SSH (2
 | Windows | 128 |
 | Équipements réseau (Cisco) | 255 |
 
-> **Estimer la distance.** Un `ping` qui revient avec `ttl=117` vient très probablement d'un système Windows (TTL initial 128), situé à environ 128 − 117 = **11 routeurs** sur le chemin du retour. Un TTL initial de 64 est impossible : on ne peut pas recevoir une valeur supérieure.
+> **Estimer la distance.** Un `ping` qui revient avec `ttl=117` a sans doute été émis avec un TTL initial de 128, valeur habituelle de Windows. Dans ce cas, **11 routeurs** séparent les deux machines sur le chemin du retour (128 − 117). C'est un indice, pas une identification : le TTL initial se règle, et un équipement intermédiaire peut le réécrire. Un TTL initial de 64 est impossible : on ne peut pas recevoir une valeur supérieure.
 
 **MTU, MSS et fragmentation.**
 

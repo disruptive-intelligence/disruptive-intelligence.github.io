@@ -2,7 +2,7 @@
 title: Défense en profondeur
 source: Cyber/12 Fiches notions/Défense en profondeur.md
 format: fiche
-revue: '2026-10-02'
+revue: '2027-01-02'
 terms:
   Défense en profondeur: Empiler plusieurs couches de sécurité indépendantes, pour qu'aucune faille unique ne soit fatale.
 ---
@@ -26,6 +26,8 @@ C'est le fait de superposer plusieurs couches de sécurité plutôt que de compt
 🔧 **Exemple concret** — Un mail malveillant doit franchir : filtrage mail → sensibilisation de l'utilisateur → antivirus → EDR → segmentation → moindre privilège → détection SOC. Chaque couche réduit la probabilité de succès complet.[^1]
 
 La stratégie de défense en profondeur : code sécurisé (fondation) → tests automatisés (vérification) → WAF (filet) → monitoring et alerting (détection) → incident response (réaction). Si une couche échoue, la suivante rattrape.[^4]
+
+Vérifie aussi que les couches ne **dépendent pas de la même chose**. Si l'EDR, les sauvegardes et le pare-feu s'administrent avec le même compte, trois barrières tombent quand ce compte est volé. Sur le schéma, elles paraissaient indépendantes.
 
 **Défense en profondeur** : ne jamais miser sur une seule barrière. Si ton mot de passe est ta seule défense, sa compromission est totale. Si tu as un mot de passe fort + MFA matériel + alertes de connexion + sessions audités + procédure de récupération hors-ligne, la compromission de l’un ne renverse pas tout.[^5]
 

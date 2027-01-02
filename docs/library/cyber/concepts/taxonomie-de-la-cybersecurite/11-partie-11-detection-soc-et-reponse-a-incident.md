@@ -15,8 +15,8 @@ up:
 **Définition.** Trois niveaux d'objets du SOC, à ne pas confondre.
 
 - **Événement** : tout fait journalisé (une connexion, une requête). Neutre, massif.
-- **Alerte** : un événement (ou une corrélation) jugé *suspect* par une règle/un modèle, qui mérite examen.
-- **Incident** : une alerte *confirmée* comme atteinte (ou menace) réelle à la sécurité, qui déclenche la réponse.
+- **Alerte** : un événement (ou une corrélation) jugé *suspect* par une règle, un modèle ou une personne, qui mérite examen.
+- **Incident** : une atteinte à la sécurité *confirmée*, ou assez probable pour déclencher la réponse. Une alerte la révèle souvent ; un utilisateur ou un tiers peuvent aussi la signaler.
 
 **Principe.** Le SOC filtre un déluge d'événements → quelques alertes → encore moins d'incidents réels. La qualité du filtrage (réduire le bruit sans rater le signal) est l'enjeu central.
 

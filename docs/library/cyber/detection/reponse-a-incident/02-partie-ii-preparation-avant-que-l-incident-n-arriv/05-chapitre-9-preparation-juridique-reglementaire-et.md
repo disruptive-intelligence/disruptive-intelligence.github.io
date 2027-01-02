@@ -13,7 +13,9 @@ up:
 
 Le paysage réglementaire français impose plusieurs obligations de notification en cas d'incident cyber, avec des délais et des destinataires différents.
 
-**CNIL — Violations de données personnelles.** La notification se fait sous 72 heures après la « prise de connaissance » de la violation (article 33 du RGPD). La « prise de connaissance » n'est pas le moment de la détection de l'incident, mais celui où l'organisation acquiert une certitude raisonnable que des données personnelles sont compromises. La notification décrit la nature de la violation, les catégories de données concernées, le nombre de personnes touchées, les conséquences probables et les mesures prises. Si la violation présente un risque élevé pour les personnes (données de santé, données bancaires, données permettant l'usurpation d'identité), il faut également prévenir les personnes concernées (article 34 du RGPD).
+**CNIL — Violations de données personnelles.** Une violation qui présente un risque pour les personnes se notifie sous 72 heures après la « prise de connaissance » de la violation (article 33 du RGPD). La « prise de connaissance » n'est pas le moment de la détection de l'incident, mais celui où l'organisation acquiert une certitude raisonnable que des données personnelles sont compromises. La notification décrit la nature de la violation, les catégories de données concernées, le nombre de personnes touchées, les conséquences probables et les mesures prises. Si la violation présente un risque élevé pour les personnes (données de santé, données bancaires, données permettant l'usurpation d'identité), il faut également prévenir les personnes concernées (article 34 du RGPD).
+
+Un **sous-traitant** ne notifie pas la CNIL à la place de son client : il le prévient dans les meilleurs délais, et c'est le responsable du traitement qui notifie.
 
 Trois malentendus reviennent sans cesse. Le premier est d'attendre d'avoir tout compris : une notification incomplète à 72 heures vaut mieux qu'une notification parfaite en retard, et la CNIL prévoit justement un envoi en deux temps[^c9-cnil]. Le deuxième est de croire qu'un chiffrement sans vol n'est pas concerné : la disponibilité des données est atteinte, c'est donc aussi une violation. Le troisième est d'oublier le registre interne : toute violation s'y inscrit, même celle que l'on décide de ne pas notifier, avec la raison de cette décision.
 
@@ -27,13 +29,13 @@ Un incident est dit **important** s'il cause, ou peut causer, une perturbation g
 
 **ANSSI — OIV.** Les opérateurs d'importance vitale doivent notifier l'ANSSI dans les délais prescrits par les arrêtés sectoriels, typiquement « sans délai » pour les incidents majeurs. La loi Résilience prévoit pour eux un nouveau régime, avec une notification sous 24 heures, mais ce volet n'entrera en vigueur que par décret, au plus tard un an après la promulgation. D'ici là, les règles sectorielles actuelles s'appliquent. Le CERT-FR peut déployer des équipes en appui.
 
-**Forces de l'ordre et assurance.** Le dépôt de plainte n'est pas une obligation réglementaire, mais il est nécessaire à l'enquête, et il conditionne l'indemnisation. Une victime assurée doit déposer plainte dans les **72 heures** après avoir eu connaissance de l'atteinte[^c9-lopmi]. Cette règle vaut pour tous les dommages assurés, pas seulement pour la rançon. Il n'est pas nécessaire d'avoir terminé l'investigation : la plainte se dépose dès que l'incident est confirmé, avec les éléments disponibles, et on la complète ensuite.
+**Forces de l'ordre et assurance.** Le dépôt de plainte n'est pas une obligation réglementaire, mais il est nécessaire à l'enquête, et il conditionne l'indemnisation. Une entreprise ou un professionnel assuré doit déposer plainte dans les **72 heures** après avoir eu connaissance de l'atteinte[^c9-lopmi]. Cette règle vaut pour tous les dommages assurés, pas seulement pour la rançon. Il n'est pas nécessaire d'avoir terminé l'investigation : la plainte se dépose dès que l'incident est confirmé, avec les éléments disponibles, et on la complète ensuite.
 
 D'autres régimes s'ajoutent selon le secteur, notamment la finance et la santé. Voici le tableau à garder sous la main :
 
 | Qui | À qui | Délai | Point de départ |
 |---|---|---|---|
-| **Responsable d'un traitement de données personnelles** | CNIL | 72 h | Prise de connaissance de la violation |
+| **Responsable d'un traitement de données personnelles** | CNIL | 72 h, si risque pour les personnes | Prise de connaissance de la violation |
 | | Personnes concernées, si risque élevé | Dans les meilleurs délais | |
 | **Entité essentielle ou importante** (NIS 2) | ANSSI | 24 h, puis 72 h, puis rapport à un mois | Connaissance d'un incident important |
 | | Destinataires du service, s'ils sont touchés | Sans retard injustifié | |

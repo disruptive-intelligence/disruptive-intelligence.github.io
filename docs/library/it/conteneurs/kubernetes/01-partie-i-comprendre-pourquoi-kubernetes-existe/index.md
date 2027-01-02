@@ -1,5 +1,5 @@
 ---
-title: PARTIE I — Comprendre pourquoi Kubernetes existe
+title: Partie I — Comprendre pourquoi Kubernetes existe
 source: IT/08 Conteneurs & automatisation/Conteneurs/Kubernetes.md
 note: Kubernetes
 up:

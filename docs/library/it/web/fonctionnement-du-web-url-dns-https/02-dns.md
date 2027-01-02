@@ -35,7 +35,7 @@ DNS = nom → IP, couche application, port 53 UDP/TCP. Pas d'IP = pas de communi
 ## 4. Résolution DNS : le chemin complet
 
 ### À retenir
-La résolution suit un ordre précis, du **plus local au plus global**, en s'arrêtant dès qu'une réponse est trouvée.
+La résolution va en général du **plus local au plus global** et s'arrête dès qu'une réponse est trouvée. Un cache fait donc sauter des étapes.
 
 ### Comment ça fonctionne
 Le client vérifie d'abord ses **mécanismes locaux de résolution** : cache navigateur, cache OS et fichier hosts, **selon la configuration du système** (l'ordre exact peut varier selon l'OS, le navigateur et la config).

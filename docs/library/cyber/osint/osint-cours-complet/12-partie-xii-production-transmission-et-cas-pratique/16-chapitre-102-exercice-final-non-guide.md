@@ -45,7 +45,7 @@ Cabinet **Marchand & Partenaires** mandate l'analyste pour :
 **Conduire mentalement / par écrit.**
 
 - Pour chaque IR, identification des outils et méthodes mobilisés.
-- Anticipation des cotations attendues.
+- Critères de cotation : qu'est-ce qui ferait passer cette source de C à B ? La cote se donne une fois la pièce lue.
 - Identification des limites et zones d'ombre.
 - Préparation des escalades possibles (cours spécialisés).
 
@@ -62,6 +62,26 @@ L'exercice est **non guidé**. Cependant, quelques jalons sont fournis pour cadr
 - L'enquête doit articuler les chapitres précédents (cadrage Ch.12, sources Ch.13, méthodologie Ch.18, identité Ch.26, SOCMINT Ch.31-35, sociétés Ch.36-38, infrastructure Ch.39-41, breaches Ch.42-43, deepfakes / désinfo Ch.53-59 et 76, FININT Ch.70-71, raisonnement Ch.79-86, production Ch.87-92).
 - Le candidat doit utiliser le vocabulaire Admiralty + WEP systématiquement.
 - Le candidat doit identifier explicitement les points d'escalade vers les cours [FININT — investigation financière](../../finint-investigation-financiere/index.md) et [OSINT & cryptoactifs](../../osint-cryptoactifs/index.md) (si applicable).
+
+## Les pièces du dossier
+
+Une fois votre plan écrit, travaillez sur ces pièces fictives. Lisez les quatre premières et rédigez un résumé provisoire. Ouvrez ensuite V05 et V06, qui arrivent **après** la livraison de ce résumé.
+
+| Pièce | Source | Contenu |
+|---|---|---|
+| V01 | Registre luxembourgeois, statuts de 2023 | Lumière Stratégie Sàrl : Pierre Vidal 60 %, Hugo Lenoir 40 %. Gérant : Hugo Lenoir |
+| V02 | Rapport spécial du commissaire aux comptes, exercice 2025, remis par le client | Convention de conseil avec Lumière Stratégie, autorisée par le conseil le 14 février 2025. Solène Faure n'a pas pris part au vote. Montant facturé : 96 k€ |
+| V03 | X, mars 2025 | Onze comptes reprennent le même communiqué en deux minutes. Trois appartiennent à l'agence de presse de VenturaTech |
+| V04 | Presse locale, mai 2025 | « La directrice verse 96 k€ à la société de son compagnon » |
+
+??? note "Pièces reçues après le résumé provisoire"
+
+    | Pièce | Source | Contenu |
+    |---|---|---|
+    | V05 | Registre luxembourgeois, acte déposé en juillet 2024 | Pierre Vidal a cédé ses 60 % à Hugo Lenoir le 30 juin 2024 |
+    | V06 | Annexe des comptes 2025 | Transactions avec Lumière Stratégie : 76 k€, après un avoir de 20 k€ |
+
+Rendez alors une version corrigée, la liste des paragraphes et des schémas touchés, et le message envoyé à ceux qui avaient reçu la première.
 
 ## 102.5 Critères d'évaluation
 

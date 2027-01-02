@@ -5,7 +5,7 @@ note: Kubernetes
 up:
 - - Kubernetes
   - ../index.md
-- - PARTIE I — Comprendre pourquoi Kubernetes existe
+- - Partie I — Comprendre pourquoi Kubernetes existe
   - index.md
 ---
 
@@ -177,6 +177,6 @@ C'est le moment de vérifier tes **fondations**. Avant de passer à l'anatomie d
 - [ ] Avoir un cluster **Minikube qui démarre**, avec un node **`Ready`** confirmé par `kubectl get nodes`.
 - [ ] Savoir que le **kubeconfig** contient des identifiants d'accès au cluster.
 
-> **Si tu coches tout, tu as le socle mental ET le terrain de jeu.** La Partie II va te faire **visiter** ce cluster de l'intérieur — sans rien y construire encore — pour que tu saches *qui fait quoi* avant de commander quoi que ce soit. C'est là que `kube-system` et les premiers **namespaces** entrent en scène.
+> **Si tu coches tout, tu as le socle mental ET le terrain de jeu.** Passe à [Conteneurs — Docker & Kubernetes](../../conteneurs-docker-kubernetes/index.md) : le chapitre 12 te fait **visiter** ce cluster de l'intérieur, pour que tu saches *qui fait quoi*, puis les chapitres 13 et 14 te font déployer.
 
 ---

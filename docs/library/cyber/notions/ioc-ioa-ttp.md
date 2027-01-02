@@ -2,7 +2,7 @@
 title: IOC, IOA, TTP
 source: Cyber/12 Fiches notions/IOC, IOA, TTP.md
 format: fiche
-revue: '2026-10-02'
+revue: '2027-01-02'
 terms:
   IOC: Indicator of Compromise — trace technique d'une compromission (adresse, condensat de fichier, domaine malveillant), concrète mais éphémère.
   IOA: Indicator of Attack — signe d'un comportement d'attaque en cours, indépendant des artefacts précis.
@@ -23,7 +23,7 @@ terms:
 
 ## Comment l'expliquer
 
-Un IOC (Indicator of Compromise) est un artefact observable qui indique qu'une compromission a eu lieu ou est en cours. Ça peut être un hash de fichier malveillant, une adresse IP ou un domaine C2, une clé de registre suspecte, un user-agent inhabituel. Les IOC sont utiles pour la détection immédiate mais ils sont fragiles — l'attaquant les change facilement entre chaque campagne. C'est pour ça que la détection basée sur les TTP (comportements) est plus durable.[^2]
+Un IOC (Indicator of Compromise) est un artefact observable qui, dans son contexte, peut signaler une compromission passée ou en cours. Seul, il ne la prouve pas : on vérifie. Ça peut être un hash de fichier malveillant, une adresse IP ou un domaine C2, une clé de registre suspecte, un user-agent inhabituel. Les IOC sont utiles pour la détection immédiate mais ils sont fragiles — l'attaquant les change facilement entre chaque campagne. C'est pour ça que la détection basée sur les TTP (comportements) est plus durable.[^2]
 
 ## En pratique
 
@@ -31,7 +31,7 @@ Un IOC (Indicator of Compromise) est un artefact observable qui indique qu'une c
 
 La **corrélation TTP** est plus nuancée : les mêmes techniques ATT&CK sont observées dans deux incidents. C'est un indice de possible lien — mais les techniques ATT&CK sont partagées par de nombreux acteurs (T1059.001 PowerShell est utilisé par quasiment tout le monde). C'est la procédure (le « comment exactement ») qui discrimine, pas la technique générique.[^4]
 
-**Métriques de maturité :** pourcentage des détections basées sur les TTP vs les IoC (plus le % TTP est élevé, plus la CTI est mature — un SOC qui ne détecte que les IoC est au bas de la Pyramid of Pain), […][^4]
+**Métriques de maturité :** pourcentage des détections basées sur les TTP vs les IoC (un SOC qui ne détecte que les IoC reste au bas de la Pyramid of Pain ; les deux se complètent pourtant, car un IoC frais bloque tout de suite et une règle TTP dure plus longtemps).[^4]
 
 ## À retenir
 

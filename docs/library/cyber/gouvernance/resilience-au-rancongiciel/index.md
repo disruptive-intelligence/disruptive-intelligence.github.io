@@ -2,7 +2,7 @@
 title: Résilience au rançongiciel
 source: Cyber/08 Gouvernance & résilience/Résilience/Résilience au rançongiciel.md
 format: cours
-revue: '2026-12-31'
+revue: '2027-01-02'
 ---
 
 *Perdre son informatique et la retrouver : hyperviseurs, sauvegardes, annuaire, reprise*

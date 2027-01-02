@@ -54,7 +54,7 @@ On les pose un par un, dans un compte d'essai, puis partout. On documente la pro
 ### 28.1 Premier mois
 
 - [ ] activer la détection native dans tous les comptes et toutes les régions ;
-- [ ] centraliser les journaux de gestion et d'annuaire, conservés un an, protégés ;
+- [ ] centraliser les journaux de gestion et d'annuaire, conservés le temps fixé par votre politique (un an est un point de départ courant), protégés ;
 - [ ] traiter les comptes privilégiés sans second facteur résistant ;
 - [ ] inventorier les clés permanentes et désactiver celles qui dorment ;
 - [ ] poser les trois premiers garde-fous ;

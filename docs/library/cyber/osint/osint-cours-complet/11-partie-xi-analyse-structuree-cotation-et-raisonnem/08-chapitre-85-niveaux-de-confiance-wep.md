@@ -28,7 +28,9 @@ Inspirées de **Sherman Kent** (CIA, 1964), formalisées dans la directive **ICD
 
 On peut juger une chose **probable** avec une confiance **faible**. La directive demande de ne pas mêler les deux dans la même phrase, car le lecteur les additionne. Écrivez deux phrases.
 
-## 85.2 Échelle WEP standard
+## 85.2 L'échelle de ce cours
+
+Les bornes suivent la directive américaine [ICD 203](https://www.dni.gov/files/documents/ICD/ICD-203.pdf). D'autres services et d'autres cours les placent autrement : joignez toujours votre échelle au rapport.
 
 - **Presque certain** (*almost certain*) : 95 à 99 %.
 - **Très probable** (very likely) : 80-95 %.
@@ -67,7 +69,7 @@ Une enquête mature produit des conclusions à **divers niveaux**, pas toutes au
 - Quelques « une chance sur deux » (éléments partagés).
 - Quelques « indéterminable » (questions ouvertes).
 
-**Si tout est « quasi-certain », méfiance.** Probable sur-affirmation.
+**Si tout est « quasi-certain », méfiance.** Relisez les preuves une par une : un dossier simple et bien documenté peut le justifier, une habitude d'écriture non.
 
 ## 85.6 WEP dans le rapport
 

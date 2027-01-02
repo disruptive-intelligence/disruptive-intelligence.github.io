@@ -22,7 +22,7 @@ up:
 | État du protocole final | chapitre 47 | 1 ligne ⏱ | sa propre ligne 🔄 |
 | Dettes de sourcing | fiches concernées | 4, toutes soldées | veille via les lignes 🔄 |
 
-**Ce qui ne se périme pas** : l'explication du mécanisme, les verrous et les relations entre couches. Depuis l'édition de décembre 2026, les fiches contiennent aussi un paragraphe daté, intitulé « Où en est-on à la fin de 2026 », qui nomme des acteurs et donne des chiffres sourcés. **Ce paragraphe est périssable, comme la ligne ⏱.** Le reste de la fiche a été écrit pour rester lisible si l'on supprime les deux.
+**Ce qui ne se périme pas** : l'explication du mécanisme, la nature des verrous et les relations entre couches. L'état d'un verrou, lui, peut changer : un prix, un rendement ou une règle le desserrent. Depuis l'édition de décembre 2026, les fiches contiennent aussi un paragraphe daté, intitulé « Où en est-on à la fin de 2026 », qui nomme des acteurs et donne des chiffres sourcés. **Ce paragraphe est périssable, comme la ligne ⏱.** Le reste de la fiche a été écrit pour rester lisible si l'on supprime les deux.
 
 ## M.2 Les dettes de sourcing
 

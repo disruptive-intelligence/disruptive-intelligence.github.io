@@ -113,6 +113,6 @@ Le poste du directeur (`192.168.1.200/25`) n'arrive pas à joindre le serveur de
 - Le **serveur** (/24) considère que tout `192.168.1.1-254` est local : il répondrait directement.
 - Le **directeur** (/25) coupe le réseau en deux (0-127 et 128-255) : il est dans la moitié haute et juge que `.10` est **hors de son réseau**. Il n'émet donc pas de requête ARP vers le serveur, mais envoie le trafic à sa passerelle — qui n'a peut-être pas de route adaptée.
 
-> **À retenir.** Tous les hôtes d'un même segment doivent avoir le **même masque** ; un masque incohérent produit des pannes « inexplicables » et asymétriques.
+> **À retenir.** Tous les hôtes d'un même sous-réseau IP doivent avoir le **même masque** ; un masque incohérent produit des pannes « inexplicables » et asymétriques.
 
 ---

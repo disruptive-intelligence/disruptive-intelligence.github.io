@@ -2,7 +2,7 @@
 title: Réponse à incident
 source: Cyber/06 Détection & réponse/Réponse à incident/Réponse à incident.md
 format: cours
-revue: '2026-12-29'
+revue: '2027-01-02'
 revision: library/revision/detection.md
 ---
 

@@ -52,7 +52,7 @@ up:
 
     | Explication | Ce qu'elle prédit | Donnée à demander |
     |---|---|---|
-    | **A. Le portail recueille de moins bonnes demandes** | Les reprises se concentrent sur les demandes vagues ; les 20 passées par téléphone vont bien | 50 demandes tirées au sort : combien ont dû être complétées, et pourquoi ? |
+    | **A. Le portail recueille de moins bonnes demandes** | Les reprises se concentrent sur les demandes vagues ; les demandes complètes, elles, tiennent toujours le délai | 50 demandes tirées au sort : combien ont dû être complétées, et pourquoi ? (Les 20 passées hors portail sont trop peu nombreuses, et sans doute trop particulières, pour servir de comparaison) |
     | **B. Il manque un technicien** | Le délai s'allonge pour *toutes* les demandes, y compris bien remplies | Délai des demandes complètes ; effectif présent par semaine |
     | **C. Les mois ne sont pas comparables** | Un site non équipé a connu la même baisse entre avril et septembre | Les mêmes mesures sur un autre site ; nature des cas |
 
@@ -80,5 +80,22 @@ up:
     *Autre réponse recevable :* étendre à un second site très différent, avec les trois questions ajoutées, pour tester la correction et la comparaison en même temps. Le risque est limité si l'on s'engage à revenir en arrière.
 
     **Erreurs fréquentes.** Conclure que « le portail fait perdre 6 points » : on ne le sait pas. Additionner 100 heures de gain et oublier les 115. Proposer une formation des hôpitaux à la rédaction de leurs demandes.
+
+**Seconde enveloppe.** Ne l'ouvrez qu'après avoir rendu votre page. Calyx a trié les demandes selon qu'elles étaient complètes ou non à leur arrivée.
+
+| | Avant | Dans le délai | Après | Dans le délai |
+|---|---:|---:|---:|---:|
+| Demandes complètes | 900 | 855 (95 %) | 500 | 480 (96 %) |
+| Demandes incomplètes | 100 | 65 (65 %) | 500 | 380 (76 %) |
+| **Ensemble** | **1 000** | **920 (92 %)** | **1 000** | **860 (86 %)** |
+
+Chaque ligne s'améliore, et le total baisse. Comment est-ce possible, et que changez-vous dans votre recommandation ?
+
+??? success "Corrigé de la seconde enveloppe"
+    Le **mélange** a changé. Les demandes incomplètes, plus lentes, étaient une sur dix ; elles sont maintenant une sur deux. Avec les proportions d'avril, les nouveaux taux donneraient 0,9 × 96 + 0,1 × 76 = **94 %**, mieux qu'avant.
+
+    L'équipe ne travaille donc pas moins bien, ce qui affaiblit l'explication du technicien manquant. Le portail laisse entrer des demandes que le téléphone complétait. L'explication A sort renforcée, sans être prouvée : il faut vérifier que « incomplète » voulait dire la même chose en avril et en septembre, et regarder un site non équipé.
+
+    La décision se précise : ne pas embaucher d'abord, **corriger le formulaire**. La prochaine mesure est la part de demandes incomplètes, chaque semaine. Si elle redescend vers 10 % et que le délai remonte, on étend. Si elle redescend et que le délai ne bouge pas, l'explication était ailleurs.
 
 ---

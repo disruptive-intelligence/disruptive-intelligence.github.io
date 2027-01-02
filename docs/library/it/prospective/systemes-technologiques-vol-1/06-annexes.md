@@ -355,7 +355,7 @@ Croire que la meilleure technologie gagne (1.4, 27.5) · Ignorer le coût de bas
 
 **Règle de conception, à vérifier à chaque révision :** aucun chiffre de ce registre ne doit être nécessaire à la validité d'un principe durable. Si une mise à jour oblige à réécrire un raisonnement, le passage est mal construit et doit être signalé.
 
-**Périodicité recommandée :** annuelle pour les classes A et B, à chaque réédition pour la classe C.
+**Périodicité recommandée :** chaque année pour la classe A, à chaque réédition pour les classes B et C.
 
 ### Classe A — Vérification annuelle obligatoire
 

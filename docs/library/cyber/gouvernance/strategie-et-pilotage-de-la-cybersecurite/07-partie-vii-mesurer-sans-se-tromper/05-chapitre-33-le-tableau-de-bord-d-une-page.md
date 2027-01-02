@@ -25,7 +25,7 @@ Le commentaire vaut plus que le graphique. Comparons.
 
 > Le taux de couverture EDR progresse de 7 points et s'établit à 91 %.
 
-> Nous voyons maintenant 91 % de nos machines. Les 9 % restants sont presque tous dans l'atelier de Nantes ; ils seront traités pendant l'arrêt d'août.
+> 91 % de nos machines nous envoient maintenant leurs alertes. Les 9 % restants sont presque tous dans l'atelier de Nantes ; ils seront traités pendant l'arrêt d'août.
 
 La seconde version dit ce que le chiffre signifie, où est le problème et quand il finit. Elle ne contient aucun sigle.
 

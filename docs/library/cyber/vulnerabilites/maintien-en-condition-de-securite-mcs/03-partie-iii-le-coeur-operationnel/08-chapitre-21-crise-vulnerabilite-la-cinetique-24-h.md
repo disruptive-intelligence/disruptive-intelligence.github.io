@@ -138,7 +138,7 @@ Le CERT-FR publie une fiche réflexe pour ce cas précis, l'équipement de bordu
 | Clients | Si leur service est affecté, ou si contractuellement prévu | Factuel, sans spéculation |
 | Assureur | Selon contrat, souvent sous 48-72 h | Déclaration conservatoire |
 | Police, gendarmerie ou procureur | **Plainte sous 72 h** après avoir eu connaissance de l'atteinte | Condition légale pour être indemnisé par une assurance cyber |
-| CNIL | 72 h si des données personnelles sont touchées | Notification, complétable ensuite |
+| CNIL | 72 h si la violation de données personnelles présente un risque pour les personnes ; registre interne dans tous les cas | Notification, complétable ensuite |
 | Autres autorités | Selon obligations applicables (ch. 8, ch. 33) | Délais réglementaires, à connaître **avant** |
 
 L'obligation de plainte vient du code des assurances, depuis avril 2023[^lopmi]. Elle vise les professionnels, et le délai court à partir du moment où vous savez : d'où l'intérêt d'horodater la découverte dans le journal de crise.

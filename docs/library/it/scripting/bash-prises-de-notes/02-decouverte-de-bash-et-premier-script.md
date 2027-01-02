@@ -14,27 +14,27 @@ up:
         - **Windows** : installe WSL (Windows Subsystem for Linux)
     - Vérifier quel shell on utiliser
         
-        ```powershell
+        ```bash
         echo $SHELL
         ```
         
 - Premier script : plusieurs commandes rangées dans un fichier.
     1. Crée un dossier de travail 
         
-        ```powershell
+        ```bash
         mkdir -p ~/mes_scripts
         cd ~/mes_scripts
         ```
         
     2. Crée fichier 
         
-        ```powershell
+        ```bash
         nano hello.sh
         ```
         
     3. Ecrire script 
         
-        ```powershell
+        ```bash
         #!/bin/bash
         # Mon tout premier script
         echo "Hello, World !"
@@ -43,13 +43,13 @@ up:
         
     4. Rendre exédcutable fichier
         
-        ```powershell
+        ```bash
         chmod +x fichier.sh
         ```
         
     5. Lancer le script
         
-        ```powershell
+        ```bash
         ./hello.sh
         ```
         
@@ -90,7 +90,7 @@ up:
 
 - ❌ Erreur classique
     
-    ```powershell
+    ```bash
     # Oublier le shebang → le script peut ne pas fonctionner avec ./script.sh
     # Oublier chmod +x → "Permission denied" quand tu lances le script
     # Oublier le ./ → "command not found"

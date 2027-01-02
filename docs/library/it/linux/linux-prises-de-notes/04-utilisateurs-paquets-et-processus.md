@@ -61,7 +61,7 @@ btmp : connexion échouée |
     - **$id$…** : **algorithme + hash**.
         - **$6$** = **sha512crypt**, **$5$** = sha256crypt, **$2y$** = bcrypt, **$y$** = yescrypt.
         - Peut contenir des paramètres, ex. **`$6$rounds=10000$`**.
-        - Préfixe **`!`** ou  → **compte verrouillé** (login par mot de passe impossible).
+        - Préfixe **`!`** ou **`*`**  → **compte verrouillé** (login par mot de passe impossible ; une clé SSH peut encore ouvrir une session).
     - **salt** : sel (random) utilisé par l’algo.
     - **hash** : résultat chiffré du mot de passe.
     - **last** : **jour depuis 1970** du **dernier changement** de mot de passe (entier).

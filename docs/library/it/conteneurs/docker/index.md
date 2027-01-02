@@ -2,10 +2,10 @@
 title: Docker
 source: IT/08 Conteneurs & automatisation/Conteneurs/Docker.md
 format: cours
-revue: '2026-06-14'
+revue: '2027-01-02'
 ---
 
-*De zéro à la conteneurisation, au diagnostic et à la sécurité défensive — Guide pour débutant*
+*Comprendre les conteneurs et lancer les premiers — Guide pour débutant*
 
 ---
 
@@ -15,13 +15,13 @@ revue: '2026-06-14'
 ---
 
 > **Variante de ce cours : "orienté cyber / cloud security junior".**
-> Ce cours garde **tout le tronc commun opérationnel** (lancer, diagnostiquer, construire, connecter, orchestrer des conteneurs), parce qu'on ne sécurise bien que ce qu'on sait opérer. Mais il ajoute, partout, une **coloration cybersécurité défensive** : surface d'attaque, isolation, privilèges, secrets, exposition réseau, durcissement. L'esprit du cours tient en une phrase :
+> Cette initiation pose le modèle mental et les premiers gestes : lancer, observer, arrêter, supprimer un conteneur. Elle ajoute partout une **coloration cybersécurité défensive** : surface d'attaque, isolation, privilèges, secrets, exposition réseau, durcissement. L'esprit tient en une phrase :
 >
-> **Docker débutant IT/cyber : savoir conteneuriser, diagnostiquer, puis sécuriser — pour préparer Kubernetes.**
+> **Docker débutant IT/cyber : savoir lancer et observer un conteneur, et connaître les risques, avant de construire et de durcir.**
 
 ---
 
-> **Ce cours est le jumeau de mon cours Kubernetes.** Docker est la **fondation** de Kubernetes : un conteneur, une image, un runtime, un réseau de conteneurs… tout ce que tu apprends ici resservira directement quand tu passeras à l'orchestration. Le dernier chapitre construit explicitement le **pont** entre les deux.
+> **Cette note va avec [Kubernetes](../kubernetes/index.md).** Docker est la **fondation** de Kubernetes : un conteneur, une image, un runtime, un réseau de conteneurs… tout ce que tu apprends ici resservira directement quand tu passeras à l'orchestration.
 
 ---
 
@@ -43,22 +43,31 @@ Pour rester pédagogique et accessible, certains sujets sont **volontairement ex
 - ❌ Ce n'est **pas** un cours **cloud provider** — on reste en **lab local**.
 - ❌ Ce n'est **pas** un cours d'**exploitation offensive** des conteneurs. On reste **défensif** : comprendre les risques pour les **réduire**, pas pour les exploiter.
 
-Ces sujets peuvent venir **après**, une fois les fondamentaux acquis (voir l'annexe « Suite logique » — qui commence d'ailleurs par **Kubernetes**).
+Ces sujets peuvent venir **après**, une fois les fondamentaux acquis.
 
 ## 🎯 L'objectif final, concrètement
 
-Pour que tu saches exactement où tu vas, à la **fin de ce cours** tu dois être capable de :
+À la **fin de cette note**, tu dois être capable de :
 
 - **Expliquer** ce qu'est vraiment un conteneur, et le distinguer d'une image, d'un processus et d'une VM.
+- **Installer** Docker et dire à quoi servent le client et le daemon.
 - **Lancer, observer, arrêter, supprimer** un conteneur sans hésiter.
-- **Diagnostiquer** un conteneur en panne avec `logs`, `exec`, `inspect`, `stats`, `events`.
-- **Comprendre et choisir** des images (Docker Hub, tags, layers, digest, registries).
-- **Lire et écrire** un Dockerfile simple, et le **builder** proprement (`.dockerignore`, build context).
-- **Gérer** la persistance (volumes, bind mounts), la configuration (variables d'env) et le réseau.
-- **Lancer une petite stack multi-services** avec Docker Compose (v2).
-- **Repérer et corriger** les mauvaises configurations de sécurité les plus courantes (root, `--privileged`, Docker socket, secrets dans l'image, `latest`, bind mount large, ports exposés…).
-- **Auditer** un environnement Docker mal configuré et proposer un durcissement de base.
-- **Faire le pont** vers Kubernetes en sachant ce qui se transpose directement.
+- **Repérer** les options dangereuses (`--privileged`, montage du socket, port publié partout).
+
+## Où lire la suite
+
+Cette note couvre les parties I et II, soit les chapitres 1 à 6. Elle annonce parfois un chapitre 7 ou suivant : ces sujets sont traités dans [Conteneurs — Docker & Kubernetes](../conteneurs-docker-kubernetes/index.md), aux chapitres ci-dessous.
+
+| Chapitre annoncé ici | Sujet | Où le lire |
+|---|---|---|
+| 7 | Diagnostiquer : logs, exec, inspect, stats | Chapitres 3 et 19 |
+| 8 et 9 | Images, registries, tags, layers, digest | Chapitres 4 et 9 |
+| 10 et 11 | Dockerfile, build, `.dockerignore` | Chapitres 6 et 7 |
+| 12 à 14 | Volumes, variables d'environnement, ports, réseaux | Chapitre 5 |
+| 15 et 16 | Docker Compose | Chapitre 8 |
+| 17 | Root, privileged, Docker socket | Chapitres 21 et 23 |
+| 18 et 19 | Images minimales, secrets, limites, scan | Chapitres 7, 22 et 23 |
+| Mini-projets et pont vers Kubernetes | Application complète, audit, orchestration | Chapitres 10, 11 et 29 |
 
 ---
 
@@ -144,7 +153,7 @@ Docker est plus léger qu'un cluster Kubernetes, mais autant cadrer l'environnem
 | **Terminal** | Lancer des commandes, lire une sortie | Supposé acquis |
 | **Réseau** | Comprendre IP, port, DNS (juste les bases) | Rappelé au fil du cours |
 | **Processus Linux** | Savoir ce qu'est un processus, `ps` | Rappelé au **Chapitre 3** |
-| **YAML** | Aucune connaissance requise | **Introduit en Partie VII (Compose)** |
+| **YAML** | Aucune connaissance requise | **Introduit avec Compose, dans la suite** |
 
 > Si « IP », « port » et « processus » sont totalement flous pour toi, fais d'abord un détour par les bases Linux/réseau. Le reste, le cours te le donne.
 
@@ -272,7 +281,7 @@ Les risques sont regroupés en **4 familles** pour les mémoriser plus facilemen
 |--------|--------------------------|-----------|
 | **Croire qu'un conteneur isole comme une VM** | Fausse confiance : le noyau est **partagé** avec l'hôte | Ch. 2 |
 
-> Tu retrouveras cette boîte, **complétée et exploitée**, dans la Partie VIII et dans le capstone « audit d'un environnement Docker mal configuré ».
+> Tu retrouveras ces risques, avec les parades, dans les chapitres 21 à 25 de [Conteneurs — Docker & Kubernetes](../conteneurs-docker-kubernetes/index.md).
 
 ---
 
@@ -280,7 +289,7 @@ Les risques sont regroupés en **4 familles** pour les mémoriser plus facilemen
 
 Docker est **plus concret** que Kubernetes : tu lanceras ton premier conteneur dès la Partie II. La Partie I (conceptuelle) est donc **courte** — juste de quoi poser le vocabulaire qui piège tout le monde (VM, conteneur, image, processus) avant de mettre les mains dedans.
 
-À partir de la Partie IV (images) et surtout de la Partie V (Dockerfile), le cours demande **plus de pratique**. Il est normal de devoir :
+Quand tu passeras aux images et au Dockerfile, dans la suite, il te faudra **plus de pratique**. Il est normal de devoir :
 
 - Refaire un build plusieurs fois (le cache et l'ordre des instructions déroutent au début).
 - Bloquer sur les volumes, le réseau ou Compose — c'est **normal**.
@@ -296,11 +305,11 @@ Ne te juge pas. **La patience compte plus que la vitesse.**
 
 ## Sommaire
 
-- [PARTIE I — Comprendre la containerisation](01-partie-i-comprendre-la-containerisation/index.md)
+- [Partie I — Comprendre la containerisation](01-partie-i-comprendre-la-containerisation/index.md)
     - [Chapitre 1 — Pourquoi la containerisation existe](01-partie-i-comprendre-la-containerisation/01-chapitre-1-pourquoi-la-containerisation-existe.md)
     - [Chapitre 2 — VM vs conteneur, image vs conteneur, processus](01-partie-i-comprendre-la-containerisation/02-chapitre-2-vm-vs-conteneur-image-vs-conteneur-proc.md)
     - [Chapitre 3 — Sous le capot : namespaces et cgroups (en clair)](01-partie-i-comprendre-la-containerisation/03-chapitre-3-sous-le-capot-namespaces-et-cgroups-en.md)
-- [PARTIE II — Premiers pas avec Docker](02-partie-ii-premiers-pas-avec-docker/index.md)
+- [Partie II — Premiers pas avec Docker](02-partie-ii-premiers-pas-avec-docker/index.md)
     - [Chapitre 4 — Installer Docker et comprendre son architecture](02-partie-ii-premiers-pas-avec-docker/01-chapitre-4-installer-docker-et-comprendre-son-arch.md)
     - [Chapitre 5 — docker run : lancer son premier conteneur](02-partie-ii-premiers-pas-avec-docker/02-chapitre-5-docker-run-lancer-son-premier-conteneur.md)
     - [Chapitre 6 — Le cycle de vie d'un conteneur](02-partie-ii-premiers-pas-avec-docker/03-chapitre-6-le-cycle-de-vie-d-un-conteneur.md)

@@ -2,7 +2,7 @@
 title: Triade CIA
 source: Cyber/12 Fiches notions/Triade CIA.md
 format: fiche
-revue: '2026-10-02'
+revue: '2027-01-02'
 terms:
   Triade CIA: Confidentialité, intégrité, disponibilité (DIC en français) — la boussole de la sécurité ; toute mesure sert au moins l'une de ces trois propriétés.
   Triptyque CIA: Confidentialité, intégrité, disponibilité (DIC en français) — la boussole de la sécurité ; toute mesure sert au moins l'une de ces trois propriétés.
@@ -24,9 +24,9 @@ terms:
 
 🔧 **Exemple concret** — Un ransomware chiffre les fichiers : il attaque surtout la **disponibilité** (et parfois la confidentialité par double extorsion). Une falsification de relevé bancaire attaque l'**intégrité**. Un vol de base de données attaque la **confidentialité**.[^1]
 
-**Disponibilité prioritaire.** En IT, la triade CIA priorise souvent la confidentialité. En OT, c'est l'inverse : la disponibilité prime, puis l'intégrité, puis la confidentialité. Un arrêt de production a un coût immédiat (et parfois un risque safety) qui dépasse souvent le risque d'une vulnérabilité.[^2]
+**Priorités différentes en OT.** En IT, on place souvent la confidentialité en tête. En OT, la sûreté des personnes et du procédé passe d'abord, et la disponibilité pèse en général plus lourd que la confidentialité. L'ordre dépend de la situation : si une mesure est faussée, continuer à produire peut devenir dangereux. Un arrêt de production a un coût immédiat (et parfois un risque safety) qui dépasse souvent le risque d'une vulnérabilité.[^2]
 
-Un incident c'est une alerte confirmée qui compromet effectivement la confidentialité, l'intégrité ou la disponibilité.[^3]
+Un incident, c'est une atteinte confirmée à la confidentialité, à l'intégrité ou à la disponibilité, qu'une alerte l'ait signalée ou non.[^3]
 
 ## Authentification, autorisation, traçabilité
 

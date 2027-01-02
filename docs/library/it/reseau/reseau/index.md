@@ -2,7 +2,7 @@
 title: Réseau
 source: IT/04 Réseau/Comprendre le réseau/Réseau.md
 format: cours
-revue: '2026-10-06'
+revue: '2027-01-02'
 revision: library/revision/reseau.md
 ---
 
@@ -39,4 +39,8 @@ revision: library/revision/reseau.md
     - [Chapitre 17 — Pare-feu, proxys, IDS et IPS](04-partie-iv-securiser-les-echanges/04-chapitre-17-pare-feu-proxys-ids-et-ips.md)
     - [Chapitre 18 — Réseaux sans fil (Wi-Fi)](04-partie-iv-securiser-les-echanges/05-chapitre-18-reseaux-sans-fil-wi-fi.md)
 - [Partie V — Synthèse et pratique](05-partie-v-synthese-et-pratique.md)
+    - [Chapitre 19 — Du navigateur au site web : la vie d'une requête](05-partie-v-synthese-et-pratique.md#chapitre-19-du-navigateur-au-site-web-la-vie-dune-requete)
+    - [Chapitre 20 — Diagnostiquer un problème réseau](05-partie-v-synthese-et-pratique.md#chapitre-20-diagnostiquer-un-probleme-reseau)
 - [Annexes](06-annexes.md)
+    - [Annexe A — Ports à connaître](06-annexes.md#annexe-a-ports-a-connaitre)
+    - [Annexe B — Glossaire](06-annexes.md#annexe-b-glossaire)

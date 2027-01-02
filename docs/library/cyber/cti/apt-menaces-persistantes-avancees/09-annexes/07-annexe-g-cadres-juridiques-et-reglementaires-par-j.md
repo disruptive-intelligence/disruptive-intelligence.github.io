@@ -255,7 +255,7 @@ Face à un incident APT, l’analyste mobilise les cadres pertinents selon plusi
 
 **Si données personnelles affectées** :
 
-- Notification CNIL (en France) sous 72h, RGPD art. 33.
+- Notification CNIL (en France) sous 72h si la violation présente un risque pour les personnes, RGPD art. 33.
 - Communication aux personnes concernées si risque élevé (art. 34).
 
 **Si attribution à acteur sanctionné** :

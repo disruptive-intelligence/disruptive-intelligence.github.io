@@ -32,7 +32,7 @@ Ce chiffre se lit de deux façons. Les Européens n'ont pas disparu : leur chiff
 Le prix n'explique pas tout. Quatre mécanismes retiennent un client.
 
 - **Les services propriétaires.** Un fournisseur propose une base de données très pratique, qui n'existe que chez lui. L'application qui s'appuie dessus devra être réécrite pour partir.
-- **Les frais de sortie.** Faire entrer des données était gratuit, les faire sortir était payant. Le règlement européen sur les données y met fin : **les frais de changement de fournisseur sont interdits à partir du 12 janvier 2027**[^c15-dcd-dataact]. Les pénalités contractuelles de résiliation anticipée, elles, ne sont pas couvertes.
+- **Les frais de sortie.** Faire entrer des données était gratuit, les faire sortir était payant. Le règlement européen sur les données y met fin : **les frais de changement de fournisseur, sortie des données comprise, sont interdits à partir du 12 janvier 2027**[^c15-dcd-dataact]. Trois coûts demeurent : les pénalités de résiliation anticipée prévues au contrat, le travail de migration lui-même et, si l'on garde deux fournisseurs en parallèle, des frais de transfert que le premier peut encore facturer à prix coûtant.
 - **Les crédits et les remises.** Un engagement de trois ans donne un bon prix et supprime la menace de partir.
 - **Les compétences.** Une équipe formée à un cloud pendant cinq ans hésite à tout réapprendre.
 

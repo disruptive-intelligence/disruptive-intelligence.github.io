@@ -2,7 +2,7 @@
 title: PDU, headers, payload & encapsulation
 source: IT/04 Réseau/Comprendre le réseau/PDU, headers, payload & encapsulation.md
 format: synthese
-revue: '2026-10-06'
+revue: '2027-01-02'
 ---
 
 *Objectif de la section*

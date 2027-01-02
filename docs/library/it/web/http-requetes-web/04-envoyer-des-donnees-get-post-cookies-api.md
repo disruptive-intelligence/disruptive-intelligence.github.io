@@ -21,16 +21,18 @@ curl 'http://SERVER/search.php?search=le' -H 'Authorization: Basic YWRtaW46YWRta
 Repérer la page réelle interrogée par une fonction (ex. une recherche appelle `search.php`) permet de l'attaquer directement, souvent en récupérant du JSON brut.
 
 ### Point clé à mémoriser
-GET = paramètres visibles dans l'URL → faciles à manipuler et à logger.
+GET = paramètres visibles dans l'URL → faciles à manipuler, et enregistrés dans les journaux du serveur, des proxys et l'historique du navigateur.
 
 ---
 
 ## 13. POST, formulaires et JSON
 
 ### À retenir
-POST place les données dans le **body** (pas dans l'URL).
+POST place les données dans le **body** (pas dans l'URL, même si celle-ci peut garder ses propres paramètres).
 
-**3 avantages du POST :** moins de logs, moins d'encodage (accepte le binaire), plus de données possibles (l'URL est limitée à ~2000 caractères).
+**Ce que le POST change :** le corps n'apparaît pas dans les journaux d'accès par défaut, il accepte le binaire et il transporte plus de données. Pour une URL, la limite dépend du navigateur et du serveur ; la [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html) recommande d'accepter au moins 8 000 octets.
+
+POST ne protège pas les données : sans HTTPS, le corps se lit aussi, et un WAF ou l'application peuvent l'enregistrer.
 
 ```bash
 # Formulaire classique

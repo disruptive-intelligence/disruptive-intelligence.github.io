@@ -131,7 +131,7 @@ Désactiver les deux comptes, révoquer le certificat et publier la CRL, dépubl
 
 ### Réponses flash
 
-- **Triade** → Encodage (réversible sans clé, pas de sécurité). Chiffrement (réversible avec clé). Hachage (irréversible).
+- **Encodage, chiffrement, hachage** → Encodage (réversible sans clé, pas de sécurité). Chiffrement (réversible avec clé). Hachage (irréversible).
 - **Hybride** → Asymétrique = échange de clé. Symétrique = chiffrement du trafic. Modèle TLS/SSH/GPG.
 - **Forward Secrecy** → ECDHE, clés éphémères, calculées pas transmises. Compromise future ≠ déchiffrement du passé.
 - **Mots de passe** → Argon2id/bcrypt + salt unique. Jamais MD5/SHA brut. Pepper en complément.

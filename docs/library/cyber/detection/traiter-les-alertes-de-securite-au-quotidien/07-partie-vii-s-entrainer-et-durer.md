@@ -136,7 +136,7 @@ up:
 | Moment | Action |
 |---|---|
 | **Début** | Alertes critiques de la nuit, puis agents muets et échecs de nettoyage |
-| **En continu** | Traiter par gravité, puis par ancienneté. Une alerte ouverte à la fois |
+| **En continu** | Traiter par gravité, puis par ancienneté. Une alerte ouverte à la fois. Si une alerte critique arrive, noter où l'on en est dans le ticket en cours, dire qui le reprend, puis basculer |
 | **Avant de partir** | Aucun ticket sans note. Transmettre ce qui reste, avec la prochaine action |
 | **Chaque semaine** | Les cinq alertes les plus fréquentes : corriger la **cause** |
 | **Chaque mois** | Exclusions, comptes administrateurs, machines sans agent |

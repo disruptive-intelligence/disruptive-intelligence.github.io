@@ -28,7 +28,7 @@ up:
 - Comment penser un script : Recevoir > Stocker > Tester > Répéter > Afficher ou enregistrer
     - Tout script suit le même schéma
         
-        ```powershell
+        ```text
           ENTRÉE           TRAITEMENT           SORTIE
           Ce que le    →   Ce que le script  →  Ce que le script
           script reçoit    fait avec            produit comme résultat

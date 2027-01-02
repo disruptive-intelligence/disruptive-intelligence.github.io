@@ -2,7 +2,7 @@
 title: Stratégie et pilotage de la cybersécurité
 source: Cyber/08 Gouvernance & résilience/Gouvernance & conformité/Stratégie et pilotage de la cybersécurité.md
 format: cours
-revue: '2027-01-01'
+revue: '2027-01-02'
 ---
 
 *Choisir, financer, organiser, mesurer, convaincre : le métier de la personne qui décide*

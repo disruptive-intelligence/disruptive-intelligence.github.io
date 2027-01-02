@@ -5,7 +5,7 @@ note: Docker
 up:
 - - Docker
   - ../index.md
-- - PARTIE II — Premiers pas avec Docker
+- - Partie II — Premiers pas avec Docker
   - index.md
 ---
 
@@ -126,6 +126,6 @@ Tu as maintenant **les mains dans Docker**. Avant de passer au diagnostic approf
 > 3. Arrête proprement `web`, puis **nettoie** tout ce qui traîne (`stop` puis `rm`), en faisant **systématiquement un `docker ps -a` avant chaque `rm`** pour vérifier ce que tu supprimes.
 > Objectif : intégrer le cycle complet **lancer → observer → arrêter → nettoyer**, avec le bon réflexe « regarder avant de supprimer ».
 
-> **La suite :** en Partie III, on installe les **réflexes de diagnostic** — `logs`, `exec`, `inspect`, `stats`, `cp`, `events` — pour ne plus jamais être bloqué devant un conteneur qui « ne marche pas ». C'est ce qui te rend vraiment **autonome**.
+> **La suite :** passe à [Conteneurs — Docker & Kubernetes](../../conteneurs-docker-kubernetes/index.md). Son chapitre 3 reprend le cycle de vie, puis les chapitres 4 à 8 installent les images, les volumes, le Dockerfile et Compose. Le chapitre 19 donne les réflexes de diagnostic.
 
 ---

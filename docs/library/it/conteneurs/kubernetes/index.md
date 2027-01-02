@@ -2,10 +2,10 @@
 title: Kubernetes
 source: IT/08 Conteneurs & automatisation/Conteneurs/Kubernetes.md
 format: cours
-revue: '2026-06-13'
+revue: '2027-01-02'
 ---
 
-*De zéro à l'opération, au diagnostic et à la sécurité défensive — Guide pour débutant*
+*Comprendre l'idée et monter son premier cluster — Guide pour débutant*
 
 ---
 
@@ -15,9 +15,9 @@ revue: '2026-06-13'
 ---
 
 > **Variante de ce cours : "orienté cyber / cloud security junior".**
-> Ce cours garde **tout le tronc commun admin/opérationnel** (Pods, Deployments, Services, config, diagnostic), parce qu'on ne sécurise bien que ce qu'on sait opérer. Mais il ajoute, partout, une **coloration cybersécurité défensive** : surface d'attaque, exposition de services, secrets, RBAC, namespaces, durcissement. L'esprit du cours tient en une phrase :
+> Cette initiation pose le modèle mental et monte un cluster local. Elle ajoute partout une **coloration cybersécurité défensive** : surface d'attaque, exposition de services, secrets, RBAC, namespaces, durcissement. L'esprit tient en une phrase :
 >
-> **Kubernetes débutant IT/cyber : savoir opérer, diagnostiquer, puis sécuriser.**
+> **Kubernetes débutant IT/cyber : comprendre ce que l'on pilote avant d'opérer et de sécuriser.**
 
 ---
 
@@ -39,20 +39,32 @@ Pour rester pédagogique et accessible, certains sujets sont **volontairement ex
 - ❌ Ce n'est **pas** un cours **cloud provider** (EKS, GKE, AKS) — on reste en **lab local**.
 - ❌ Ce n'est **pas** un cours d'**exploitation offensive** de Kubernetes. On reste **défensif** : comprendre les risques pour les **réduire**, pas pour les exploiter.
 
-Ces sujets peuvent venir **après**, une fois les fondamentaux de ce cours acquis (voir l'annexe « Suite logique »).
+Ces sujets peuvent venir **après**, une fois les fondamentaux acquis.
 
 ## 🎯 L'objectif final, concrètement
 
-Pour que tu saches exactement où tu vas, à la **fin de ce cours** tu dois être capable de :
+À la **fin de cette note**, tu dois être capable de :
 
-- **Expliquer** ce qu'est un cluster, un node, un Pod, et le modèle « état désiré → état réel ».
-- **Lire et écrire** un manifest YAML simple (Pod, Deployment, Service, ConfigMap, Secret, Ingress).
-- **Déployer** une application, la **scaler**, la **mettre à jour** et faire un **rollback**.
-- **Exposer** une application proprement (Service, puis Ingress).
-- **Diagnostiquer** un Pod en panne avec `logs`, `describe`, `events`, `exec`.
-- **Inventorier** un cluster et faire une « photo » de ce qui s'y trouve.
-- **Repérer et corriger** les mauvaises configurations de sécurité les plus courantes (Secrets en clair, RBAC trop large, Pod root, NodePort inutile…).
-- **Auditer** un petit cluster mal configuré et proposer un durcissement de base.
+- **Expliquer** pourquoi Kubernetes existe et le modèle « état désiré → état réel ».
+- **Distinguer** image, conteneur, Docker et Kubernetes, sans les opposer.
+- **Monter** un cluster local avec Minikube et vérifier que le node est `Ready`.
+- **Reconnaître** ce qui est sensible : le kubeconfig, l'API server, les Secrets, les droits.
+
+## Où lire la suite
+
+Cette note couvre la partie I, soit les chapitres 1 à 4. Elle annonce parfois un chapitre 5 ou suivant : ces sujets sont traités dans [Conteneurs — Docker & Kubernetes](../conteneurs-docker-kubernetes/index.md), aux chapitres ci-dessous.
+
+| Chapitre annoncé ici | Sujet | Où le lire |
+|---|---|---|
+| 5 à 7 | Nodes, control plane, composants internes | Chapitre 12 |
+| 8 et 9 | kubectl et manifests YAML | Chapitre 14 |
+| 10, 13 à 16 | Pods, ReplicaSets, Deployments, labels, Services | Chapitres 13 et 14 |
+| 11 et 12 | Diagnostiquer un Pod | Chapitre 19 |
+| 17 et 26 bis | Réseau du cluster, NetworkPolicies | Chapitre 24 |
+| 18, 21 et 22 | Ingress, volumes, probes, requests et limits | Chapitre 15 |
+| 19, 20 et 23 | ConfigMaps, Secrets, namespaces | Chapitres 13 et 25 |
+| 24 à 27 | RBAC, ServiceAccounts, durcissement, audit | Chapitres 25 et 29 |
+| Mini-projets, Helm, observabilité | Déployer, surveiller | Chapitres 14, 16 et 18 |
 
 ---
 
@@ -252,9 +264,9 @@ Voici la **carte des dangers** que tu vas apprendre à reconnaître et à neutra
 
 ## Sur la montée en difficulté
 
-Le cours commence **très doux** : les Parties I et II ne contiennent **presque aucune commande qui modifie le cluster**. On installe le lab, on **observe**, on construit un modèle mental. La manipulation réelle commence en **Partie III**.
+Cette note commence **très doux** : elle ne contient **presque aucune commande qui modifie le cluster**. On installe le lab, on **observe**, on construit un modèle mental. La manipulation réelle commence dans la suite.
 
-À partir de la Partie V (Deployments, réseau, config), le cours reste accessible mais demande **plus de pratique**. Il est normal de devoir :
+Avec les Deployments, le réseau et la configuration, il te faudra **plus de pratique**. Il est normal de devoir :
 
 - Refaire un exercice plusieurs fois.
 - Relire un chapitre à tête reposée.
@@ -268,7 +280,7 @@ Ne te juge pas. **La patience compte plus que la vitesse.**
 
 ## Sommaire
 
-- [PARTIE I — Comprendre pourquoi Kubernetes existe](01-partie-i-comprendre-pourquoi-kubernetes-existe/index.md)
+- [Partie I — Comprendre pourquoi Kubernetes existe](01-partie-i-comprendre-pourquoi-kubernetes-existe/index.md)
     - [Chapitre 1 — Le problème que Kubernetes résout](01-partie-i-comprendre-pourquoi-kubernetes-existe/01-chapitre-1-le-probleme-que-kubernetes-resout.md)
     - [Chapitre 2 — Rappel minimal sur les conteneurs](01-partie-i-comprendre-pourquoi-kubernetes-existe/02-chapitre-2-rappel-minimal-sur-les-conteneurs.md)
     - [Chapitre 3 — Docker vs Kubernetes : la bascule](01-partie-i-comprendre-pourquoi-kubernetes-existe/03-chapitre-3-docker-vs-kubernetes-la-bascule.md)

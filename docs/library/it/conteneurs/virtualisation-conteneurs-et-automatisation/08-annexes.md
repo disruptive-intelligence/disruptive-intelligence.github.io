@@ -289,6 +289,6 @@ Un audit révèle qu'un pipeline public s'exécute à chaque proposition de modi
 
 ## Annexe G — Pour aller plus loin
 
-Pour manipuler, suivez dans l'ordre [Docker](../docker/index.md), [Ansible](../ansible/index.md), puis [Kubernetes](../kubernetes/index.md) et [Conteneurs — Docker & Kubernetes](../conteneurs-docker-kubernetes/index.md). Pour la conception d'ensemble, revenez à [Architecture des systèmes d'information](../../infrastructure/architecture-des-systemes-d-information/index.md).
+Pour manipuler, commencez par deux initiations courtes : [Docker](../docker/index.md) (lancer et observer un conteneur) et [Kubernetes](../kubernetes/index.md) (comprendre l'idée et monter un cluster local). Continuez avec [Conteneurs — Docker & Kubernetes](../conteneurs-docker-kubernetes/index.md), le cours complet : images, Compose, déploiement, diagnostic et sécurité. [Ansible](../ansible/index.md) couvre l'automatisation des serveurs. Pour la conception d'ensemble, revenez à [Architecture des systèmes d'information](../../infrastructure/architecture-des-systemes-d-information/index.md).
 
 Parmi les documents officiels, les plus utiles sont les guides de l'ANSSI sur la virtualisation et sur VMware, cités au [chapitre 14](03-partie-iii-securiser-la-couche-de-virtualisation/02-chapitre-14-proteger-la-plateforme.md), la documentation de Proxmox VE, celle de Kubernetes et les guides de sécurité de GitHub ou de GitLab. Ils sont tenus à jour, contrairement à la plupart des articles.

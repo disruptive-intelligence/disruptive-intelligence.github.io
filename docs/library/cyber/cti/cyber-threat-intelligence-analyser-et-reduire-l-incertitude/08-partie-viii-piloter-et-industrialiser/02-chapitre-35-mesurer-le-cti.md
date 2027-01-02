@@ -103,8 +103,8 @@ Deux lignes par produit diffusé : *quelle décision a été prise, et qu'aurait
 **On ne peut pas juger une probabilité sur un seul cas.** Dire « 70 % » et voir l'événement ne pas se produire n'est pas une erreur : cela doit arriver trois fois sur dix. La question ne se juge que sur une série.
 
 1. **Écrire chaque estimation avec un chiffre, une échéance et un critère de vérification.** « La faille X sera au catalogue KEV avant le 31 mars : 70 %. » Sans critère, on ne peut rien vérifier.
-2. **Regrouper par niveau.** Parmi toutes vos estimations à « 70 % environ », combien se sont réalisées ? Bien réglé : 7 sur 10. Neuf sur dix : vous êtes trop prudent. Quatre sur dix : vous êtes trop sûr de vous.
-3. **Calculer un score de Brier** pour suivre le progrès : la moyenne des carrés des écarts entre la probabilité annoncée et le résultat (1 si réalisé, 0 sinon). Zéro est parfait ; répondre toujours 50 % donne 0,25.
+2. **Regrouper par niveau.** Parmi toutes vos estimations à « 70 % environ », combien se sont réalisées ? Bien réglé : environ 7 sur 10 à la longue. Nettement plus, vous êtes peut-être trop prudent ; nettement moins, peut-être trop sûr de vous. Sur une courte série, l'écart est un signal à suivre, pas un verdict.
+3. **Calculer un score de Brier** pour suivre le progrès : la moyenne des carrés des écarts entre la probabilité annoncée et le résultat (1 si réalisé, 0 sinon). Zéro est parfait ; répondre toujours 50 % donne 0,25. Comparez aussi à un repère simple : si les événements de ce type se réalisent neuf fois sur dix, annoncer toujours 90 % donne déjà 0,09.
 
 | Estimation | Résultat | Écart au carré |
 |---|---|---|
@@ -113,9 +113,19 @@ Deux lignes par produit diffusé : *quelle décision a été prise, et qu'aurait
 | 90 % | non réalisé (0) | (0,9 − 0)² = 0,81 |
 | | **Moyenne** | **0,31** |
 
-**Une seule certitude mal placée ruine le score**, et c'est voulu : le Brier punit la surconfiance.
+**Une certitude mal placée coûte cher**, et c'est voulu : le Brier punit la surconfiance. Son poids dépend pourtant de la longueur de la série. Ici, l'erreur à 0,81 fait presque tout le score. Parmi cinquante estimations, elle n'ajouterait que 0,016. Un score s'affiche donc toujours avec le nombre de cas.
 
-⚠️ **Dix estimations ne suffisent pas.** Avec dix cas, 6 ou 8 réussites sur 10 ne se distinguent pas. En dessous d'une cinquantaine, regardez les erreurs une à une plutôt que le taux.
+⚠️ **Dix estimations ne suffisent pas.** Un analyste parfaitement réglé à 70 % obtient 9 ou 10 réussites sur 10 dans 15 % des séries, et 4 ou moins dans 5 % des séries, par le seul hasard. En dessous d'une cinquantaine de cas par niveau, regardez les erreurs une à une plutôt que le taux. Ce repère est indicatif. Dix alertes nées de la même campagne ne comptent pas non plus comme dix cas : elles ont raison ou tort ensemble.
+
+**Exercice : trois analystes.** Dix événements sans lien entre eux sont suivis. Neuf se réalisent. Hélène a annoncé 90 % pour chacun, Farid 50 % pour chacun, Claire 90 % pour les neuf qui se sont réalisés et 60 % pour le dixième. Calculez les trois scores. Lequel de ces analystes vous aide le plus ?
+
+??? success "Corrigé"
+
+    - **Hélène** : (9 × 0,01 + 0,81) / 10 = **0,09**. Ses 90 % sont bien réglés, mais elle dit la même chose partout. Elle n'apporte que la fréquence habituelle.
+    - **Farid** : **0,25**. Il ne prend pas de risque et n'apprend rien au lecteur.
+    - **Claire** : (9 × 0,01 + 0,36) / 10 = **0,045**. Elle a baissé son estimation là où il fallait douter. C'est elle qui aide à décider.
+
+    Une bonne estimation est réglée **et** distingue les cas entre eux. Dix événements ne suffisent pas à prouver que Claire est meilleure ; ils donnent une raison de regarder comment elle a repéré le dixième.
 
 ### Question 2 — mon niveau de confiance était-il justifié ?
 

@@ -9,7 +9,7 @@ up:
   - index.md
 ---
 
-*Trois mois, une heure par jour, suffisent pour passer de « je ne sais pas par où commencer » à une première autonomie. Ce qui compte n'est pas le nombre de vidéos regardées ou de badges obtenus, mais de produire quelque chose chaque semaine : une requête, un ticket, une règle.*
+*Trois mois, une heure par jour, permettent souvent de passer de « je ne sais pas par où commencer » à une première autonomie. Ce qui compte n'est pas le nombre de vidéos regardées ou de badges obtenus, mais de produire quelque chose chaque semaine : une requête, un ticket, une règle.*
 
 ## 54.1 Le programme
 

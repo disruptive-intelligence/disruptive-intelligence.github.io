@@ -2,7 +2,7 @@
 title: OSINT & cryptoactifs
 source: Cyber/02 OSINT/Finance & cryptoactifs/OSINT & cryptoactifs.md
 format: cours
-revue: '2026-12-22'
+revue: '2027-01-02'
 ---
 
 *Adresse → Transaction → Entité → Flux → Cashout → Attribution prudente → Rapport*
